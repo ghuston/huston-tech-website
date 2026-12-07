@@ -6,17 +6,19 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-11-26.
+Updated 2026-12-07 (read from GitHub and the live site; nothing built).
 
-- **Merged and live:** Revision 8, the website process port (#69), the hosting wording (#70) and the form-to-app hand-off
-  (#71). Merging into `main` deploys through Cloudflare Workers Builds.
-- **Open, "Catch up to the template":** one PR on `chore/catch-up-to-template`, not merged, no auto-merge. The site now
-  follows the site template (`huston-logic/site-template` main at 8c49fcd): pages are data files built from blocks,
+- **Merged and live:** Revision 8, the website process port (#69), the hosting wording (#70), the form-to-app hand-off
+  (#71), the catch-up to the site template (#73) and the owner batch (#74), the last two on 2026-11-26. Merging into
+  `main` deploys through Cloudflare Workers Builds.
+- **Since the catch-up:** the site follows the site template as it was at 8c49fcd: pages are data files built from blocks,
   testimonials, business details and brand are data files, and the site editor, uploads, collections and forms are in
-  the code, all switched off. Every page is pixel-identical to main at 390 and 1440 wide.
-- **Process:** `docs/PROCESS.md` follows the template at 8c49fcd (rules 1 to 17). The pre-commit hook still runs the full
-  `npm run check` until the owner batch below is installed.
-- **Stop queue:** the owner-only files (hooks, agents, settings, workflows), written as proposals.
+  the code, all switched off. Every page was pixel-identical to the old main at 390 and 1440 wide.
+- **Process:** `docs/PROCESS.md` follows the template at 8c49fcd (rules 1 to 17); the template now has rules 18 and 19. The
+  owner batch is installed: the pre-commit hook runs `check:fast` and a pre-push hook runs the full check.
+- **Open:** Dependabot #75 and #76. The last CI run on `main` (the #74 merge, 2026-11-26) is red: `lighthouse` stopped on
+  `NO_NAVSTART`, a trace-recording error, not a score. Workers Builds deployed that commit.
+- **Stop queue:** empty.
   **Flagged dependency:** `@cloudflare/workers-oauth-provider` 1.2.4 (exact; published 2026-10-22; no dependencies of
   its own), used only by `worker/index.ts` for the editor's sign-in.
 
@@ -24,18 +26,10 @@ Updated 2026-11-26.
 
 In order:
 
-1. **Review and merge the PR** from its preview link (it lists the pixel result per page). Merging deploys.
-2. **Owner batch** (after the merge). It makes `chore/owner-template-batch`, copies the template's hooks (pre-commit
-   runs `check:fast`, new pre-push check), the `scout` and `docs-writer` agents, `settings.json` and the three
-   workflows (`ci.yml` gains `check:config` and the non-required `change-scope` and `change-report` jobs), switches
-   `check:process` rule 7 on, then runs the hook selftest and the checks. If Dependabot PR #72 merged first, keep its
-   newer `dependency-review-action` line in `dependency-review.yml`. Then commit and open the PR yourself:
-
-   ```bash
-   zsh /private/tmp/claude-501/-Users-granthuston--claude-spares-spare-XqfR7V/37db1240-9a17-4c64-a1d0-b430252162bf/scratchpad/owner-proposals/apply-owner-batch.sh
-   ```
-
-   The scratchpad can be cleared by a reboot; the same files are the template's at 8c49fcd.
+0. **Re-run the failed `lighthouse` job on `main`** (Actions, the 2026-11-26 run of the #74 merge, "Re-run failed jobs"). If it
+   fails again, find the cause; never lower a threshold.
+1. **Done 2026-11-26:** the catch-up PR merged (#73).
+2. **Done 2026-11-26:** the owner batch merged (#74).
 3. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
@@ -82,6 +76,8 @@ In order:
 8. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
    "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
    wording ("the Huston Tech site").
+9. **Port from the site template, when you say:** the four improvements of 2026-12-07 (template STATUS, Needs Grant 0), PROCESS
+   rules 18 and 19 and, once they merge there, the search checks and the contact form fix.
 
 ## For the master
 
@@ -95,32 +91,17 @@ In order:
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
 
-## Last run: Catch up to the template (2026-11-25 to 26)
+## Last run: status brought up to date (2026-12-07)
 
-One branch, `chore/catch-up-to-template`, one PR, not merged. Plan: `docs/superpowers/plans/2026-11-25-catch-up-to-template.md`.
-Gate for every step: screenshots of 12 pages at 390 and 1440 against a build of main (all identical), head tags and
-visible text (same; extra section ids on /about, /how-i-work and /services only), anchor jumps, sticky nav and the
-mobile menu (same), plus `check:fast`. The contact Worker path is unchanged from main.
-
-- **Step 1, convert to blocks:** arbitrary Tailwind values became tokens (same pixels); the template's block system,
-  config generators (`site.config.ts`, `sync:config`, `check:config`, `check:content`, `check:design`) and libraries
-  came in; all 9 pages became `src/content/pages/*.json` made of 28 site blocks; menus come from the page files.
-- **Step 2, move the content:** 5 testimonials became collection items (every field kept), business details and brand
-  moved to `business.json` and `brand.json` (palette generated), the notice is wired and empty. No articles existed.
-- **Step 3, editor ports:** site editor and uploads (off), collections and brand settings, forms and downloads (route
-  `/api/forms/<id>`, same save chain as the contact form, no form added). Blog routes and the template's placeholder
-  example items left out: they would add a live placeholder page.
-- **Step 4, process items:** PROCESS.md rules 13 to 17, gzip in the preview server, `_redirects` and its check,
-  OFFBOARDING, TEMPLATE, proposals, the ruleset JSON, `.npmrc` without `engine-strict`.
-- **Reviews:** review-code, review-a11y and review-security once on the branch, then a design critique of `/blocks`
-  at 1440 and 390. Fixed: client code on every page, copy that had moved into a component, the showcase's extra h1s
-  and duplicate ids, README and AGENTS.md accuracy. Live pages load 11 KB more gzipped JavaScript than main (198 KB
-  against 187 KB, a chunk Next shares with the new form code); Home still scores 1.0 for performance. Decisions above
-  under Needs Grant 7.
+Docs only, from a cloud session (Claude Fable) during Grant's check of all five repos. This file still said the catch-up PR
+was open and the owner batch was waiting; both merged on 2026-11-26.
+- Current state and Needs Grant now match GitHub and `main` (read 2026-12-07).
+- The catch-up run's section moved to `docs/history/STATUS-history.md`, unchanged.
+- Not changed: any code, setting or page. The site's rate-limit ids are 2101 to 2103 (`site.config.ts`).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 2 hours 40 minutes (23:45 to about 02:25, this Mac's clock) |
-| Commits | 24 on the branch, including this file's fix |
-| Time in checks | about 75 minutes, estimated: about 13 full gate runs (build, 24 screenshots, behaviour, `check:fast`) |
-| Time waiting on CI | none in the run: CI starts with the PR, which I did not wait on |
+| Wall-clock time | about 10 minutes |
+| Commits | 1 |
+| Time in checks | under 1 minute (`check:process`) |
+| Time waiting on CI | not waited |
