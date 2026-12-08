@@ -144,3 +144,33 @@ Timing (this Mac; start time not noted, so the span is approximate):
 | Time in checks (all runs this session) | about 1.5 minutes (6 fast checks, 2 full checks) |
 | Time waiting on CI | not measured: PR A's auto-merge was queued and the run ended |
 | Reviews | review-code and review-security, once, on PR A |
+
+## Run moved 2026-12-07: Last run: Catch up to the template (2026-11-25 to 26)
+
+One branch, `chore/catch-up-to-template`, one PR, not merged. Plan: `docs/superpowers/plans/2026-11-25-catch-up-to-template.md`.
+Gate for every step: screenshots of 12 pages at 390 and 1440 against a build of main (all identical), head tags and
+visible text (same; extra section ids on /about, /how-i-work and /services only), anchor jumps, sticky nav and the
+mobile menu (same), plus `check:fast`. The contact Worker path is unchanged from main.
+
+- **Step 1, convert to blocks:** arbitrary Tailwind values became tokens (same pixels); the template's block system,
+  config generators (`site.config.ts`, `sync:config`, `check:config`, `check:content`, `check:design`) and libraries
+  came in; all 9 pages became `src/content/pages/*.json` made of 28 site blocks; menus come from the page files.
+- **Step 2, move the content:** 5 testimonials became collection items (every field kept), business details and brand
+  moved to `business.json` and `brand.json` (palette generated), the notice is wired and empty. No articles existed.
+- **Step 3, editor ports:** site editor and uploads (off), collections and brand settings, forms and downloads (route
+  `/api/forms/<id>`, same save chain as the contact form, no form added). Blog routes and the template's placeholder
+  example items left out: they would add a live placeholder page.
+- **Step 4, process items:** PROCESS.md rules 13 to 17, gzip in the preview server, `_redirects` and its check,
+  OFFBOARDING, TEMPLATE, proposals, the ruleset JSON, `.npmrc` without `engine-strict`.
+- **Reviews:** review-code, review-a11y and review-security once on the branch, then a design critique of `/blocks`
+  at 1440 and 390. Fixed: client code on every page, copy that had moved into a component, the showcase's extra h1s
+  and duplicate ids, README and AGENTS.md accuracy. Live pages load 11 KB more gzipped JavaScript than main (198 KB
+  against 187 KB, a chunk Next shares with the new form code); Home still scores 1.0 for performance. Decisions above
+  under Needs Grant 7.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 40 minutes (23:45 to about 02:25, this Mac's clock) |
+| Commits | 24 on the branch, including this file's fix |
+| Time in checks | about 75 minutes, estimated: about 13 full gate runs (build, 24 screenshots, behaviour, `check:fast`) |
+| Time waiting on CI | none in the run: CI starts with the PR, which I did not wait on |
