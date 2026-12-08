@@ -29,27 +29,27 @@
     "check:fast": "npm run check:config && npm run check:process && npm run lint && npm run typecheck && npm run test:worker && npm run test:scripts && npm run check:design && npm run check:content"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "1.2.4",
+    "@cloudflare/workers-oauth-provider": "1.4.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@lhci/cli": "0.16.0",
-    "@playwright/test": "1.64.1",
-    "@tailwindcss/turbopack": "4.3.4",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.4",
+    "tailwindcss": "4.3.5",
     "typescript": "^5",
-    "wrangler": "4.160.1"
+    "wrangler": "4.168.0"
   },
   "overrides": {
-    "playwright-core": "1.64.1",
+    "playwright-core": "1.65.1",
     "basic-ftp": "6.2.6",
     "@typescript-eslint/typescript-estree": {
       "minimatch": "11.0.1",
