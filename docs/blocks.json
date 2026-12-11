@@ -2391,16 +2391,12 @@
             "required": true,
             "fields": [
               {
-                "name": "key",
-                "kind": "choice",
-                "label": "Which screen",
+                "name": "image",
+                "kind": "image",
+                "label": "Screen",
+                "help": "A phone screenshot, shown at its own shape, never cropped.",
                 "required": true,
-                "options": [
-                  "today",
-                  "pipeline",
-                  "brief",
-                  "rule"
-                ]
+                "shape": "4:5"
               },
               {
                 "name": "label",
@@ -2408,13 +2404,6 @@
                 "label": "Name",
                 "required": true,
                 "max": 30
-              },
-              {
-                "name": "alt",
-                "kind": "text",
-                "label": "What the screen shows",
-                "required": true,
-                "max": 160
               }
             ]
           }
@@ -2473,9 +2462,11 @@
         ],
         "screens": [
           {
-            "key": "today",
-            "label": "Today",
-            "alt": "The Today screen of the follow-up app, with demo data"
+            "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            },
+            "label": "Today"
           }
         ],
         "screensLabel": "A name for this row of app screens",
@@ -2807,41 +2798,11 @@
               },
               {
                 "name": "image",
-                "kind": "object",
+                "kind": "image",
                 "label": "Screenshot",
+                "help": "Shown at its own shape, never cropped.",
                 "required": true,
-                "fields": [
-                  {
-                    "name": "src",
-                    "kind": "text",
-                    "label": "File under public/, without .avif or .webp",
-                    "required": true,
-                    "max": 80
-                  },
-                  {
-                    "name": "alt",
-                    "kind": "text",
-                    "label": "What the screenshot shows",
-                    "required": true,
-                    "max": 200
-                  },
-                  {
-                    "name": "width",
-                    "kind": "number",
-                    "label": "Width in pixels",
-                    "required": true,
-                    "min": 100,
-                    "max": 4000
-                  },
-                  {
-                    "name": "height",
-                    "kind": "number",
-                    "label": "Height in pixels",
-                    "required": true,
-                    "min": 100,
-                    "max": 4000
-                  }
-                ]
+                "shape": "16:9"
               }
             ]
           }
@@ -2871,10 +2832,8 @@
             "body": "An owner dashboard for retention, revenue and profit by coach and client.",
             "href": "/past-work#hideout-fitness",
             "image": {
-              "src": "/work/systems-1",
-              "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-              "width": 1200,
-              "height": 656
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
             }
           }
         ],
@@ -2907,6 +2866,14 @@
       "fixedAnchor": null,
       "interactive": null,
       "fields": [
+        {
+          "name": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "help": "Cropped to a circle inside the logo ring.",
+          "required": true,
+          "shape": "1:1"
+        },
         {
           "name": "heading",
           "kind": "text",
@@ -2944,6 +2911,10 @@
         }
       ],
       "example": {
+        "photo": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
         "heading": "Hi, I'm Grant.",
         "body": "Two sentences about who I am and why I started the business.",
         "link": {
@@ -3532,6 +3503,14 @@
       "interactive": null,
       "fields": [
         {
+          "name": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "help": "Cropped to a circle inside the logo ring.",
+          "required": true,
+          "shape": "1:1"
+        },
+        {
           "name": "heading",
           "kind": "text",
           "label": "Heading",
@@ -3547,6 +3526,10 @@
         }
       ],
       "example": {
+        "photo": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
         "heading": "The short version",
         "body": "Who I am and what I do, in two sentences."
       }
@@ -3961,16 +3944,12 @@
             "required": true,
             "fields": [
               {
-                "name": "key",
-                "kind": "choice",
-                "label": "Which screen",
+                "name": "image",
+                "kind": "image",
+                "label": "Screen",
+                "help": "A phone screenshot, shown at its own shape, never cropped.",
                 "required": true,
-                "options": [
-                  "today",
-                  "pipeline",
-                  "brief",
-                  "rule"
-                ]
+                "shape": "4:5"
               },
               {
                 "name": "label",
@@ -3978,13 +3957,6 @@
                 "label": "Name",
                 "required": true,
                 "max": 30
-              },
-              {
-                "name": "alt",
-                "kind": "text",
-                "label": "What the screen shows",
-                "required": true,
-                "max": 160
               }
             ]
           }
@@ -4015,9 +3987,11 @@
         ],
         "screens": [
           {
-            "key": "today",
-            "label": "Today",
-            "alt": "The Today screen of the follow-up app, with demo data"
+            "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            },
+            "label": "Today"
           }
         ],
         "screensLabel": "A name for the system's app screens",
@@ -4691,41 +4665,11 @@
                   "max": 2
                 },
                 "of": {
-                  "kind": "object",
+                  "kind": "image",
                   "label": "Screenshot",
+                  "help": "Shown at its own shape, never cropped.",
                   "required": true,
-                  "fields": [
-                    {
-                      "name": "src",
-                      "kind": "text",
-                      "label": "File under public/, with its extension",
-                      "required": true,
-                      "max": 80
-                    },
-                    {
-                      "name": "alt",
-                      "kind": "text",
-                      "label": "What the screenshot shows",
-                      "required": true,
-                      "max": 200
-                    },
-                    {
-                      "name": "width",
-                      "kind": "number",
-                      "label": "Width in pixels",
-                      "required": true,
-                      "min": 100,
-                      "max": 4000
-                    },
-                    {
-                      "name": "height",
-                      "kind": "number",
-                      "label": "Height in pixels",
-                      "required": true,
-                      "min": 100,
-                      "max": 4000
-                    }
-                  ]
+                  "shape": "16:9"
                 }
               },
               {
@@ -4903,10 +4847,8 @@
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/work/systems-1.webp",
-                "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-                "width": 1200,
-                "height": 656
+                "src": "/images/examples/vase-and-pears.jpg",
+                "alt": "Abstract still life: a pale vase and two pears in soft window light"
               }
             ],
             "phases": {

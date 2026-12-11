@@ -2,11 +2,9 @@ import { fieldAt } from "./fieldAt";
 import { Picture } from "./Picture";
 import { TiltCard } from "./PointerTilt";
 
-export type AppScreenKey = "today" | "pipeline" | "brief" | "rule";
-
 type PhoneScreensProps = {
-  /** Each screen is public/work/pipeline-<key>.{avif,webp}, 390 × 844, seeded demo data (docs/website-rev8.md §D). */
-  screens: readonly { key: AppScreenKey; label: string; alt: string }[];
+  /** Each screen is an image field: a 390 × 844 WebP in public/work/ (with an AVIF twin beside it), seeded demo data (docs/website-rev8.md §D). */
+  screens: readonly { label: string; image: { src: string; alt: string } }[];
   /** The row's accessible name. On phones it is a swipe row, so it is a focusable, named region. */
   label: string;
   /** The visible line under the row ("Demo data", AGENTS.md: mocked screenshots are labelled). */
@@ -41,16 +39,15 @@ export function PhoneScreens({
         >
           {screens.map((screen, index) => (
             <li
-              key={screen.key}
+              key={screen.image.src}
               className={`w-37.5 flex-none snap-start md:w-39 ${fluid ? "xl:w-auto" : ""}`}
             >
               <TiltCard className="rounded-panel p-1.5">
                 <Picture
-                  src={`/work/pipeline-${screen.key}`}
-                  width={390}
-                  height={844}
-                  alt={screen.alt}
+                  src={screen.image.src}
+                  alt={screen.image.alt}
                   className="block h-auto w-full rounded-card"
+                  mark={fieldAt(pointer?.screens, `/${index}/image`)}
                 />
               </TiltCard>
               <p className="mt-2 text-center font-ui text-note font-medium text-ink-2" {...fieldAt(pointer?.screens, `/${index}/label`)}>

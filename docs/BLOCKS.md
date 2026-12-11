@@ -1423,9 +1423,8 @@ A heading with the things an owner says and what the system does, the app's phon
 | `pairs[].said` | What the owner says | yes | up to 140 characters |
 | `pairs[].result` | What the system does | yes | up to 140 characters |
 | `screens` | Phone screens | yes | 1 to 4 items |
-| `screens[].key` | Which screen | yes | one of "today", "pipeline", "brief", "rule" |
+| `screens[].image` | Screen. A phone screenshot, shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `screens[].label` | Name | yes | up to 30 characters |
-| `screens[].alt` | What the screen shows | yes | up to 160 characters |
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 | `line` | Closing sentence | yes | up to 320 characters |
@@ -1449,9 +1448,11 @@ A heading with the things an owner says and what the system does, the app's phon
   ],
   "screens": [
     {
-      "key": "today",
-      "label": "Today",
-      "alt": "The Today screen of the follow-up app, with demo data"
+      "image": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
+      },
+      "label": "Today"
     }
   ],
   "screensLabel": "A name for this row of app screens",
@@ -1577,11 +1578,7 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 | `teasers[].name` | Project | yes | up to 60 characters |
 | `teasers[].body` | One sentence | yes | up to 200 characters |
 | `teasers[].href` | Page and section it links to | yes | a link (see Page rules) |
-| `teasers[].image` | Screenshot | yes | a group of fields |
-| `teasers[].image.src` | File under public/, without .avif or .webp | yes | up to 80 characters |
-| `teasers[].image.alt` | What the screenshot shows | yes | up to 200 characters |
-| `teasers[].image.width` | Width in pixels | yes | a whole number from 100 to 4000 |
-| `teasers[].image.height` | Height in pixels | yes | a whole number from 100 to 4000 |
+| `teasers[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
 | `teaserLinkLabel` | Link text on every teaser | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the score chips pop in once in view.
@@ -1606,10 +1603,8 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
       "body": "An owner dashboard for retention, revenue and profit by coach and client.",
       "href": "/past-work#hideout-fitness",
       "image": {
-        "src": "/work/systems-1",
-        "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-        "width": 1200,
-        "height": 656
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
       }
     }
   ],
@@ -1631,6 +1626,7 @@ The owner's headshot inside the logo ring, a heading, one paragraph and a link t
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
+| `photo` | Photo. Cropped to a circle inside the logo ring. | yes | a picture under /images/ with real alt text, shape 1:1 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 400 characters |
 | `link` | Link | yes | a group of fields |
@@ -1643,6 +1639,10 @@ The owner's headshot inside the logo ring, a heading, one paragraph and a link t
 
 ```json
 {
+  "photo": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  },
   "heading": "Hi, I'm Grant.",
   "body": "Two sentences about who I am and why I started the business.",
   "link": {
@@ -1916,6 +1916,7 @@ The founder's headshot in the logo ring beside a heading and a paragraph.
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
+| `photo` | Photo. Cropped to a circle inside the logo ring. | yes | a picture under /images/ with real alt text, shape 1:1 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 500 characters |
 
@@ -1925,6 +1926,10 @@ The founder's headshot in the logo ring beside a heading and a paragraph.
 
 ```json
 {
+  "photo": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  },
   "heading": "The short version",
   "body": "Who I am and what I do, in two sentences."
 }
@@ -2093,9 +2098,8 @@ A heading and a paragraph, the things an owner says with what the system does, a
 | `pairs[].said` | What the owner says | yes | up to 140 characters |
 | `pairs[].result` | What the system does | yes | up to 140 characters |
 | `screens` | Phone screens | yes | 1 to 4 items |
-| `screens[].key` | Which screen | yes | one of "today", "pipeline", "brief", "rule" |
+| `screens[].image` | Screen. A phone screenshot, shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `screens[].label` | Name | yes | up to 30 characters |
-| `screens[].alt` | What the screen shows | yes | up to 160 characters |
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 
@@ -2115,9 +2119,11 @@ A heading and a paragraph, the things an owner says with what the system does, a
   ],
   "screens": [
     {
-      "key": "today",
-      "label": "Today",
-      "alt": "The Today screen of the follow-up app, with demo data"
+      "image": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
+      },
+      "label": "Today"
     }
   ],
   "screensLabel": "A name for the system's app screens",
@@ -2380,11 +2386,7 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `studies[].meta` | Tags under the client name | yes | 1 to 5 items, each up to 60 characters |
 | `studies[].testimonialId` | The client's quote (its file name in the testimonials collection) | yes | up to 40 characters |
 | `studies[].quoteHeading` | Heading above the quote | yes | up to 40 characters |
-| `studies[].screenshots` | Screenshots | yes | 1 to 2 items |
-| `studies[].screenshots[].src` | File under public/, with its extension | yes | up to 80 characters |
-| `studies[].screenshots[].alt` | What the screenshot shows | yes | up to 200 characters |
-| `studies[].screenshots[].width` | Width in pixels | yes | a whole number from 100 to 4000 |
-| `studies[].screenshots[].height` | Height in pixels | yes | a whole number from 100 to 4000 |
+| `studies[].screenshots` | Screenshots | yes | 1 to 2 items, each a picture under /images/ with real alt text, shape 16:9 |
 | `studies[].phases` | What happened in each phase | yes | a group of fields |
 | `studies[].phases.scope` | Scoped | yes | up to 400 characters |
 | `studies[].phases.shape` | Shaped | yes | up to 400 characters |
@@ -2424,10 +2426,8 @@ A heading and the systems case studies in full (screenshots, what happened in ea
       "quoteHeading": "In his words",
       "screenshots": [
         {
-          "src": "/work/systems-1.webp",
-          "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-          "width": 1200,
-          "height": 656
+          "src": "/images/examples/vase-and-pears.jpg",
+          "alt": "Abstract still life: a pale vase and two pears in soft window light"
         }
       ],
       "phases": {

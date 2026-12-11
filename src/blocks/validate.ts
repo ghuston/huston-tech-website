@@ -16,7 +16,7 @@ import { COLLECTION_KINDS, SLUG_RE } from "../collections/schema.ts";
 import { CONTACT_FORM_ID, SHOWCASE_FORM_ID } from "../forms/schema.ts";
 import type { FormStatus } from "../forms/schema.ts";
 import { BUILT_IN_RHYTHMS, rhythmTable } from "./rhythm.ts";
-import { siteRhythms, siteSeoLimits } from "../site-blocks/design.ts";
+import { siteImageFolders, siteRhythms, siteSeoLimits } from "../site-blocks/design.ts";
 import type { RhythmRow, SeoLimits } from "../site-blocks/design.ts";
 import { audioProviders, parseAudioUrl, parseVideoUrl, videoProviders } from "./embeds.ts";
 import {
@@ -67,6 +67,12 @@ const BLOCK_KEYS = ["type", "variant", "anchor", "content"];
 const ANCHOR_RE = /^[a-z][a-z0-9-]{0,39}$/;
 const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const IMAGE_RE = /^\/images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
+/** An image path in /images/, or in one of the site's own folders (siteImageFolders in src/site-blocks/design.ts). */
+function imagePathOk(src: string): boolean {
+  if (src.includes("..")) return false;
+  if (IMAGE_RE.test(src)) return true;
+  return siteImageFolders.some((folder) => src.startsWith(folder) && IMAGE_RE.test(`/images/${src.slice(folder.length)}`));
+}
 export const MAX_HEADER_LINKS = 6;
 /** The template's limits for a page's search-result title and description. */
 export const TITLE_MAX = 70;
@@ -264,7 +270,7 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
       if (out.length > before || !isRecord(value)) return;
       const src = value["src"] as string;
       const alt = value["alt"] as string;
-      if (!IMAGE_RE.test(src) || src.includes("..")) say(`"${src}" is not an image under /images/ (jpg, png or webp).`);
+      if (!imagePathOk(src)) say(`"${src}" is not an image under /images/ (jpg, png or webp).`);
       else if (!ctx.repo.imageExists(src)) say(`"${src}" is not a file in public/images/. Add the picture first.`);
       const bad = altProblem(alt);
       if (bad) say(`${bad}. Write what the picture shows.`);
