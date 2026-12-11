@@ -9,7 +9,7 @@ type PictureProps = {
   /** What the image shows, or "" when it is decorative. */
   alt: string;
   className?: string;
-  /** Edit mode mark for the image field; it sits on the `picture`, and the editor finds the `img` inside. */
+  /** Edit mode mark for the image field; it sits on a box around the `picture`, and the editor finds the `img` inside. */
   mark?: FieldMark;
 };
 
@@ -30,10 +30,12 @@ function avifTwin(src: string): string | null {
 export function Picture({ src, alt, className = "", mark }: PictureProps) {
   const { width, height } = photoFile(src);
   const twin = avifTwin(src);
-  return (
-    <picture {...mark}>
+  const picture = (
+    <picture>
       {twin ? <source type="image/avif" srcSet={twin} /> : null}
       <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className={className} />
     </picture>
   );
+  // The editor gives a marked field role="button", which a `picture` may not take, so a mark goes on a plain box around it.
+  return mark && Object.keys(mark).length > 0 ? <div {...mark}>{picture}</div> : picture;
 }
