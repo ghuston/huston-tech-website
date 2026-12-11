@@ -143,6 +143,8 @@ npm run build:launch         # runs the gate, then builds
 
 The gate also fails while any flag in `decisionsConfirmed` (`src/content/site.ts`) is `false`: line-art style. Set each to `true` once Grant has confirmed the choice.
 
+A placeholder is a `[[...]]` inside copy: a JSON string value, a TypeScript string or JSX text, or a line of Markdown. A JSON array such as `[["09:00", "17:00"]]` (opening hours) is data and never counts. Content of a feature switched off in `site.config.ts` is listed as skipped, with the reason, and does not fail the gate: `src/content/booking.json` while `booking` is `null`, and `src/content/gift-cards.json` while `payments` is `null` (the list is `featureFiles` in `scripts/check-placeholders.mjs`). Once the feature is on, its placeholders fail the gate like any other.
+
 Normal builds (and CI) allow placeholders so the site can be previewed. **Use `npm run build:launch` as the Cloudflare build command for the real launch** (see below) so a build with unresolved placeholders cannot go live.
 
 ### Scheduler and analytics are still placeholders
@@ -278,10 +280,10 @@ A site can take bookings. Visitors pick a time, and the owner's Google Calendar 
 
 Merging a pull request into `main` deploys the site automatically through Cloudflare Workers Builds. Other branches get preview URLs (Cloudflare Worker Previews, configured by the `previews` block in `wrangler.jsonc`). Never run `wrangler deploy` by hand. The Worker config is `wrangler.jsonc`: static assets from `./out`, plus the contact form Worker (`worker/contact.ts`), which wrangler bundles at deploy time. The build and deploy commands did not change when the Worker was added.
 
-Current settings in the Cloudflare dashboard (read by the owner on 2026-11-12, so check them if they may have changed):
+Current settings in the Cloudflare dashboard (read by the owner on 2026-11-12, and the build command corrected from the production build log on 2026-12-11; check them if they may have changed):
 
 - **Production branch:** `main`
-- **Build command:** `npm run build`
+- **Build command:** `npm run build:launch` on the production branch (the launch gate runs first, so a placeholder in live content stops the deploy). Branch previews of the same code passed while production failed on the gate (#86 to #88), so previews build without it.
 - **Deploy command:** `npx wrangler deploy` (run automatically by Workers Builds)
 - **Root directory:** `/`
 - **Build variables:** `NODE_VERSION=22` is the only one set.
@@ -289,7 +291,7 @@ Current settings in the Cloudflare dashboard (read by the owner on 2026-11-12, s
 Before launch:
 
 1. Add the build variable `NEXT_PUBLIC_SITE_URL=https://<final domain>`. It is **not set yet**, so canonical URLs, Open Graph, sitemap, robots and JSON-LD use the default in `src/content/site.ts`.
-2. Change the production build command to `npm run build:launch` so a build with unresolved placeholders cannot go live.
+2. Done: the production build command is `npm run build:launch`, so a build with unresolved placeholders cannot go live.
 3. Add the custom domain, then confirm DNS, HTTPS and (for email) SPF, DKIM and DMARC.
 
 `public/_headers` is copied into `out/` and applied by Workers static assets (not to Worker responses). It also adds `X-Robots-Tag: noindex` to `*.workers.dev` (and `*.pages.dev`) URLs so preview hostnames stay out of search results.

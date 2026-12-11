@@ -12,7 +12,7 @@ export const homeDoorsDefinition = defineBlock({
       label: "Link under the doors",
       labelMax: 40,
       required: false,
-      help: "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it.",
+      help: "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off.",
     },
   },
   variants: [{ name: "default", description: "Two doors side by side (stacked on phones); each swings open on hover or focus." }],

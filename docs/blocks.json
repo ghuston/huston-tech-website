@@ -2525,7 +2525,7 @@
           "name": "tryLink",
           "kind": "action",
           "label": "Link under the doors",
-          "help": "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it.",
+          "help": "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off.",
           "required": false,
           "labelMax": 40
         }
