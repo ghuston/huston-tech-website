@@ -350,6 +350,80 @@
     transform: rotateY(14deg);
   }
 
+  /* The catalog gallery (src/blocks/library/catalog). Without JavaScript the filter bar is not drawn and every card lists. With
+     it, cards after the 24th are hidden before first paint, so the island (which takes over and sets data-ready) shifts nothing. */
+  .hl-catalog-bar,
+  .hl-js-only {
+    display: none;
+  }
+
+  .js .hl-catalog-bar,
+  .js .hl-js-only {
+    display: block;
+  }
+
+  .js [data-catalog-grid]:not([data-ready]) > [data-card]:nth-child(n + 25) {
+    display: none;
+  }
+
+  /* A card's photo lifts 2px on hover and when its link has keyboard focus, and takes the focus ring: the link's own box is
+     only its name, but the link stretches over the whole card. */
+  .hl-card-frame {
+    transition:
+      transform var(--duration-lift) var(--ease-hover),
+      box-shadow var(--duration-lift) var(--ease-hover);
+  }
+
+  .hl-card:is(:hover, :has(a:focus-visible)) .hl-card-frame {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .hl-card:has(a:focus-visible) .hl-card-frame {
+    outline: 2px solid var(--hl-rust);
+    outline-offset: 3px;
+  }
+
+  /* A piece's photos as a row that swipes (spec photo views P4): the browser's own scroll snapping, no scrollbar, and the
+     scroll stays inside the row. Smooth scrolling is allowed only without reduced motion. */
+  .hl-strip {
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .hl-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hl-strip {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* The closer look on a piece's photos is a modal dialog; the page behind does not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    /* Keeps the space of a classic scrollbar, so the page behind does not shift sideways. */
+    scrollbar-gutter: stable;
+  }
+
+  /* The card's second photo (spec photo views P2): absent from layout until a rule below shows it, so the browser never
+     requests its lazy image on a touch screen or before the card is used. */
+  .hl-card-second {
+    display: none;
+  }
+
+  .hl-card:has(a:focus-visible) .hl-card-second {
+    display: block;
+  }
+
+  @media (hover: hover) {
+    .hl-card:hover .hl-card-second {
+      display: block;
+    }
+  }
+
   /* §2 glows: radial gradients on a positioned, non-interactive element. No images, no blur filter. Place one
      per seam by giving it absolute offsets; scale is 55% on phones. */
   .hl-glow {
@@ -806,8 +880,9 @@
       var(--hl-silver-2);
   }
 
-  /* §7.1 the current page's link keeps its underline drawn. */
-  [aria-current="page"] .hl-u {
+  /* §7.1 the current page's link keeps its underline drawn; so does the section a page sits under (aria-current="true"). */
+  [aria-current="page"] .hl-u,
+  [aria-current="true"] .hl-u {
     background-position: left 100%;
     background-size: 100% 1.5px;
   }
@@ -1424,6 +1499,23 @@
   }
 }
 
+/* The card's second photo fades in when a rule shows it. Opacity only; under reduced motion it simply appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .hl-card-second {
+    animation: hl-card-second-in var(--duration-lift) var(--ease-hover);
+  }
+
+  @keyframes hl-card-second-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
 /* §9.1 #9: in-page anchor links (such as /services#websites) use the browser's own smooth scroll. Reduced motion keeps it instant
    (the reduced-motion block below forces scroll-behavior: auto). */
 @media (prefers-reduced-motion: no-preference) {
@@ -1444,7 +1536,8 @@
   }
 
   .hl-door:is(:hover, :focus-within) .hl-leaf,
-  .hl-lift:is(:hover, :focus-visible) {
+  .hl-lift:is(:hover, :focus-visible),
+  .hl-card:is(:hover, :has(a:focus-visible)) .hl-card-frame {
     transform: none;
   }
 }

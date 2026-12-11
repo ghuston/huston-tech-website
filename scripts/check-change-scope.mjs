@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { siteConfig } from "../site.config.ts";
-import { rules as defaultRules } from "./change-scope-rules.mjs";
+import { rulesFor } from "./change-scope-rules.mjs";
 import { contentModuleProblem } from "./change-scope-code.mjs";
 import { registry } from "../src/blocks/definitions.ts";
 import { validatePages as realValidatePages } from "../src/blocks/validate.ts";
@@ -21,7 +21,7 @@ import { validateSite as realValidateSite, SETTINGS_NAMES } from "../src/collect
 import { COLLECTION_KINDS, SLUG_RE } from "../src/collections/schema.ts";
 import { registryIds, registrySource } from "../src/forms/registry.ts";
 import { brandFiles } from "./config-rules.mjs";
-import { imageAltCheck } from "./image-alt.mjs";
+import { cardAltCheck, cardSourceUrls, imageAltCheck } from "./image-alt.mjs";
 import { inspectMetadata } from "./image-metadata.mjs";
 import { pdfProblem } from "./pdf-check.mjs";
 
@@ -86,10 +86,10 @@ const extensionOf = (path) => {
 const urlOf = (path) => path.slice("public".length);
 
 /** The .ts, .tsx and .json files under `dir` at `head` that mention the file's address, with their text. `git grep` exits 1 for "none". */
-function readReferences(path, head, git, dir) {
+function readReferences(path, head, git, dir, url = urlOf(path)) {
   let found;
   try {
-    found = git(["grep", "-l", "-I", "-F", "-z", "-e", urlOf(path), head, "--", dir]);
+    found = git(["grep", "-l", "-I", "-F", "-z", "-e", url, head, "--", dir]);
   } catch (error) {
     if (error.status === 1) return [];
     throw error;
@@ -101,6 +101,9 @@ function readReferences(path, head, git, dir) {
     .filter((referencePath) => /\.(?:tsx?|json)$/.test(referencePath))
     .map((referencePath) => ({ path: referencePath, content: String(git(["show", `${head}:${referencePath}`])) }));
 }
+
+/** This site's rules: the shared allow-list, with the brand files made owner-only when site.config.ts sets fixedBrand. */
+const defaultRules = rulesFor(siteConfig);
 
 /**
  * Reads a change from git. `git` is a function taking an argument array and returning a Buffer, so tests can fake it.
@@ -125,6 +128,12 @@ export function gatherChange({ base, head, git, rules = defaultRules }) {
         file.hasMarkup = /<script|<svg|<html|<iframe/i.test(bytes.toString("latin1"));
         if (Object.hasOwn(rules.imageTypes, extensionOf(path))) file.metadata = inspectMetadata(bytes, extensionOf(path));
         imageRefs[path] = readReferences(path, head, git, rules.imageReferenceDir);
+        // A catalog card (<name>-card.webp) is used when its photo is: read the files that mention the photo too.
+        for (const source of cardSourceUrls(urlOf(path))) {
+          for (const reference of readReferences(path, head, git, rules.imageReferenceDir, source)) {
+            if (!imageRefs[path].some((known) => known.path === reference.path)) imageRefs[path].push(reference);
+          }
+        }
       }
       return file;
     }
@@ -163,7 +172,7 @@ export function gatherChange({ base, head, git, rules = defaultRules }) {
     fileRefs,
     site: readSiteAt(head, git, rules),
     pages: readPagesAt(head, git, rules),
-    headImages: listAt(head, rules.imageDir, git, true),
+    headImages: [...listAt(head, rules.imageDir, git, true), ...(rules.fixedBrand === true ? listAt(head, rules.brandFileDir, git, true) : [])],
     headFiles: listAt(head, rules.fileDir, git, true),
   };
 }
@@ -273,6 +282,7 @@ function classify(file, rules, site) {
   if (status === "T" || (status !== "D" && SPECIAL_MODES.includes(file.mode))) {
     return { ok: false, reason: "symbolic links, submodules and file type changes are not allowed" };
   }
+  if (rules.ownerFiles?.includes(path)) return { ok: false, reason: rules.ownerFileReason };
   if (isCodeFile(path, rules)) {
     if (status === "D") {
       return rules.tier1Files.includes(path) ? { ok: false, reason: "the menu labels may be edited, not deleted" } : { ok: true };
@@ -362,7 +372,8 @@ export function evaluateChange(
     if (file.path.startsWith(rules.imageDir)) {
       if (file.status !== "D") {
         for (const reason of imageProblems(file, rules)) result.imageProblems.push({ path: safe(file.path), reason: safe(reason) });
-        const { problems, alts } = imageAltCheck(urlOf(file.path), imageRefs[file.path] ?? [], rules);
+        const altCheck = cardSourceUrls(urlOf(file.path)).length > 0 ? cardAltCheck : imageAltCheck;
+        const { problems, alts } = altCheck(urlOf(file.path), imageRefs[file.path] ?? [], rules);
         result.images.push({ path: safe(file.path), alts: alts.map(safe) });
         for (const reason of problems) result.altProblems.push({ path: safe(file.path), reason: safe(reason) });
       }
@@ -393,7 +404,7 @@ export function evaluateChange(
     const presentFiles = new Set(headFiles);
     const repo = { imageExists: (src) => present.has(`public${src}`), fileExists: (href) => presentFiles.has(`public${href}`) };
     // With the items and settings read, the whole site is judged; without them (a test with fake pages) only the pages are.
-    const problems = site ? validateSite({ pages, forms: [], ...site }, registry, repo, { formSettings: siteConfig.forms, ...(site.registryIds !== undefined ? { registryIds: site.registryIds } : {}) }) : validate(pages, registry, repo);
+    const problems = site ? validateSite({ pages, forms: [], ...site }, registry, repo, { formSettings: siteConfig.forms, paymentsOn: siteConfig.payments !== null, calendarOn: siteConfig.booking !== null, fixedBrand: rules.fixedBrand === true, ...(site.registryIds !== undefined ? { registryIds: site.registryIds } : {}) }) : validate(pages, registry, repo);
     for (const problem of problems) result.contentProblems.push(safe(problem));
   }
   if (result.outside.length > 0) result.tier = 3;

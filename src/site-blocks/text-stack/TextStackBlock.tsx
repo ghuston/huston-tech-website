@@ -1,6 +1,8 @@
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TextLink } from "@/components/hl/TextLink";
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
 import { Text } from "@/components/ui/Text";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -13,15 +15,17 @@ export function TextStackBlock({ content, anchor, headingId }: BlockProps<Conten
     <section id={anchor} aria-labelledby={headingId}>
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
-        <h2 id={headingId} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
         <div className={stackClass[content.width]}>
-          {content.paragraphs.map((paragraph) => (
+          {content.paragraphs.map((paragraph, index) => (
             <p key={paragraph.text}>
-              <Text>{paragraph.text}</Text>
+              <Marked mark={field(`/paragraphs/${index}/text`)}>
+                <Text>{paragraph.text}</Text>
+              </Marked>
               {paragraph.link ? (
-                <TextLink inline href={paragraph.link.href}>
+                <TextLink inline href={paragraph.link.href} mark={field(`/paragraphs/${index}/link/label`)}>
                   {paragraph.link.label}
                 </TextLink>
               ) : null}

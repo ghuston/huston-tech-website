@@ -21,7 +21,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
-      <BlockRenderer blocks={homePage().blocks} />
+      <BlockRenderer blocks={homePage().blocks} path="/" />
     </>
   );
 }

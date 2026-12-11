@@ -1,14 +1,20 @@
 import type { ComponentType } from "react";
+import { blockMark, pageMark } from "@/edit-mode/markers";
 import { Glow } from "@/components/hl/Glow";
 import type { LoadedItem } from "@/collections/schema";
 import type { BusinessData } from "@/settings/business";
+import { getCatalog } from "@/lib/catalog";
 import { getItems } from "@/lib/collections";
+import { getBooking } from "@/lib/booking";
+import { getGiftCards } from "@/lib/gift-cards";
+import { BOOKING_BLOCK } from "@/booking/schema";
+import { GIFT_CARD_BLOCK } from "@/gift-cards/schema";
 import { blockComponents } from "./components";
 import { EnterObserver } from "./EnterObserver";
 import { registry } from "./definitions";
 import { spacingFor } from "./rhythm";
 import type { AnyBlockDefinition, BlockInstance } from "./schema";
-import type { BlockProps } from "./types";
+import type { BlockProps, BookingView, CatalogView, GiftCardView } from "./types";
 
 type AnyProps = BlockProps<Record<string, unknown>>;
 
@@ -28,13 +34,21 @@ type BlockViewProps = {
   page?: number;
   /** Business details for the business-details block when they are not business.json (the showcase's example). */
   business?: BusinessData;
+  /** The catalog the catalog blocks read: the renderer builds it from the site's files, the showcase passes the example catalog. */
+  catalog?: CatalogView;
+  /** The settings the gift card block reads: the renderer takes the site's, the showcase passes the example. */
+  giftCards?: GiftCardView;
+  /** The settings the booking block reads: the renderer takes the site's, the showcase passes the example. */
+  booking?: BookingView;
+  /** The block's index in the page file (not its place on the rendered page); Edit mode marks it so an edit finds its block. */
+  fileIndex?: number;
 };
 
 /**
  * One block in its wrapper, which owns the spacing (rhythm.ts), the glows and the entrance motion, so a block's
  * component carries none of those. The page renderer and the /blocks showcase both build blocks with this.
  */
-export function BlockView({ block, index, previous, primary, items = [], page, business }: BlockViewProps) {
+export function BlockView({ block, index, previous, primary, items = [], page, business, catalog, giftCards, booking, fileIndex }: BlockViewProps) {
   const def = definitions.get(block.type);
   const Component = blockComponents[block.type] as ComponentType<AnyProps> | undefined;
   if (!def || !Component) throw new Error(`The block type "${block.type}" has no definition or component.`);
@@ -42,11 +56,11 @@ export function BlockView({ block, index, previous, primary, items = [], page, b
   const headingId = `${anchor ?? `block-${index}`}-title`;
   const animated = index > 0 && def.motion.entrance !== "none";
   return (
-    <div className={def.placement.contents === true ? "contents" : `${def.placement.plainWrapper === true ? "" : "relative "}${spacingFor(def, index, previous)}`} data-block={block.type} data-motion={animated ? "enter" : undefined}>
+    <div className={def.placement.contents === true ? "contents" : `${def.placement.plainWrapper === true ? "" : "relative "}${spacingFor(def, index, previous)}`} data-block={block.type} {...blockMark(fileIndex)} data-motion={animated ? "enter" : undefined}>
       {/* The glows belong to the template's blocks. A site block draws its own, so its section keeps exactly its own look. */}
       {def.source === "library" && def.placement.position === "first" ? <Glow variant="green" className="hl-glow-hero" /> : null}
       {def.source === "library" && def.placement.position === "last" ? <Glow variant="seam" className="hl-glow-closing" /> : null}
-      <Component content={block.content} variant={block.variant ?? def.variants[0]?.name ?? "default"} anchor={anchor} headingId={headingId} primary={primary} items={items} page={page} business={business} />
+      <Component content={block.content} variant={block.variant ?? def.variants[0]?.name ?? "default"} anchor={anchor} headingId={headingId} primary={primary} items={items} page={page} business={business} catalog={catalog} giftCards={giftCards} booking={booking} />
     </div>
   );
 }
@@ -56,23 +70,31 @@ export function BlockView({ block, index, previous, primary, items = [], page, b
  * items of its collection and is left out of the page when it has none (no heading over nothing), except the post
  * index, which shows its own empty text. `page` is the page of the post index to show (/blog/page/<n>).
  */
-export function BlockRenderer({ blocks, page }: { blocks: readonly BlockInstance[]; page?: number }) {
-  const shown = blocks.flatMap((block) => {
+export function BlockRenderer({ blocks, page, path }: { blocks: readonly BlockInstance[]; page?: number; path?: string }) {
+  const isCatalogBlock = (type: string) => definitions.get(type)?.collection === "catalog";
+  const catalog = blocks.some((block) => isCatalogBlock(block.type)) ? getCatalog() : undefined;
+  const giftCards = blocks.some((block) => block.type === GIFT_CARD_BLOCK) ? getGiftCards() : undefined;
+  const booking = blocks.some((block) => block.type === BOOKING_BLOCK) ? (getBooking() ?? undefined) : undefined;
+  const shown = blocks.flatMap((block, fileIndex) => {
     const def = definitions.get(block.type);
     const items = def?.collection === undefined ? [] : getItems(def.collection);
-    return def?.collection !== undefined && items.length === 0 && def.type !== "post-index" ? [] : [{ block, items }];
+    return def?.collection !== undefined && items.length === 0 && def.type !== "post-index" ? [] : [{ block, items, fileIndex }];
   });
   return (
-    <div className="relative overflow-x-clip">
-      {shown.map(({ block, items }, index) => (
+    <div className="relative overflow-x-clip" {...(path === undefined ? {} : pageMark(path))}>
+      {shown.map(({ block, items, fileIndex }, index) => (
         <BlockView
           key={index}
           block={block}
           index={index}
+          fileIndex={fileIndex}
           previous={index > 0 ? definitions.get(shown[index - 1]?.block.type ?? "") : undefined}
           primary={index === 0}
           items={items}
           page={page}
+          catalog={isCatalogBlock(block.type) ? catalog : undefined}
+          giftCards={block.type === GIFT_CARD_BLOCK ? giftCards : undefined}
+          booking={block.type === BOOKING_BLOCK ? booking : undefined}
         />
       ))}
       {shown.some(({ block }, index) => index > 0 && definitions.get(block.type)?.motion.entrance !== "none") ? <EnterObserver /> : null}

@@ -1,80 +1,22 @@
 import { log, retryable, TIMEOUT_MS } from "./env.ts";
+import { forgetGoogleToken, googleAccessToken, parseServiceAccount, resetGoogleTokenCache, SHEETS_SCOPE, signAssertion as signGoogleAssertion } from "./google-auth.ts";
+import type { ServiceAccount } from "./google-auth.ts";
 
 /**
- * Appends one row to Grant's Google Sheet as a service account, with no library: the OAuth JWT is signed with Web
- * Crypto (RS256) and exchanged for an access token, then the row goes in through the Sheets API.
+ * The optional "service-account" Sheet writer (`contact.sheetWriter` in site.config.ts; the default is the Apps Script
+ * writer in apps-script.ts). Appends one row to the owner's Google Sheet as a service account, with no library: the
+ * OAuth JWT is signed with Web Crypto (RS256) and exchanged for an access token, then the row goes in through the
+ * Sheets API.
  * https://developers.google.com/identity/protocols/oauth2/service-account
  */
 
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
-const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+/** A tab as A1 notation wants it: always in single quotes, a quote inside doubled (a tab with a space is not valid unquoted). */
+export const a1Range = (tab: string, columns: string): string => `'${tab.replace(/'/g, "''")}'!${columns}`;
 
-type ServiceAccount = { client_email: string; private_key: string };
+/** The signed JWT assertion for the Sheets scope. Exported for the tests. */
+export const signAssertion = (account: ServiceAccount, now: number): Promise<string> => signGoogleAssertion(account, now, SHEETS_SCOPE);
 
-let cachedToken: { value: string; expiresAt: number; account: string } | null = null;
-
-function base64url(bytes: Uint8Array): string {
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function base64urlJson(value: object): string {
-  return base64url(new TextEncoder().encode(JSON.stringify(value)));
-}
-
-function parseServiceAccount(json: string): ServiceAccount | null {
-  try {
-    const data = JSON.parse(json) as Partial<ServiceAccount>;
-    if (typeof data.client_email === "string" && typeof data.private_key === "string") {
-      return { client_email: data.client_email, private_key: data.private_key };
-    }
-  } catch {
-    // Falls through to null; the caller logs a fixed event, never the value.
-  }
-  return null;
-}
-
-async function importPrivateKey(pem: string): Promise<CryptoKey> {
-  const body = pem.replace(/-----(BEGIN|END) PRIVATE KEY-----/g, "").replace(/\s+/g, "");
-  const der = Uint8Array.from(atob(body), (c) => c.charCodeAt(0));
-  return crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-}
-
-/** The signed JWT assertion for the token exchange. Exported for the tests. */
-export async function signAssertion(account: ServiceAccount, now: number): Promise<string> {
-  const header = base64urlJson({ alg: "RS256", typ: "JWT" });
-  const claims = base64urlJson({ iss: account.client_email, scope: SCOPE, aud: TOKEN_URL, iat: now, exp: now + 3600 });
-  const key = await importPrivateKey(account.private_key);
-  const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(`${header}.${claims}`));
-  return `${header}.${claims}.${base64url(new Uint8Array(signature))}`;
-}
-
-async function accessToken(account: ServiceAccount): Promise<string | null> {
-  const now = Math.floor(Date.now() / 1000);
-  if (cachedToken && cachedToken.account === account.client_email && cachedToken.expiresAt > now + 60) return cachedToken.value;
-  try {
-    const assertion = await signAssertion(account, now);
-    const response = await fetch(TOKEN_URL, {
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!response.ok) {
-      log("sheet_token_failed", { status: response.status });
-      return null;
-    }
-    const data = (await response.json()) as { access_token?: unknown; expires_in?: unknown };
-    if (typeof data.access_token !== "string") return null;
-    const lifetime = typeof data.expires_in === "number" ? data.expires_in : 3600;
-    cachedToken = { value: data.access_token, expiresAt: now + lifetime, account: account.client_email };
-    return data.access_token;
-  } catch {
-    log("sheet_token_unreachable");
-    return null;
-  }
-}
+const accessToken = (keyJson: string | undefined): Promise<string | null> => googleAccessToken(keyJson, SHEETS_SCOPE);
 
 /**
  * Cells starting with = + - @ (or a tab or carriage return) could run as formulas if the sheet is later exported and
@@ -85,18 +27,53 @@ export function safeCell(value: string): string {
   return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
 }
 
-/** Appends `row` to the given tab. Retries once on a rate limit, server error, expired token or network failure. */
-export async function appendRow(keyJson: string | undefined, sheetId: string | undefined, tab: string, row: string[]): Promise<boolean> {
+/**
+ * Whether `value` is already in the given column of the tab (0 is column A). True means it is; false means it is not;
+ * null means the Sheet could not be read, so the caller must not append blindly. Used to add a gift card row once.
+ */
+async function columnHas(token: string, sheetId: string, tab: string, column: number, value: string): Promise<boolean | null> {
+  const letter = String.fromCharCode(65 + column);
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(a1Range(tab, `${letter}:${letter}`))}?majorDimension=COLUMNS`;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch(url, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (response.ok) {
+        const data = (await response.json().catch(() => null)) as { values?: unknown } | null;
+        const first = Array.isArray(data?.values) ? (data.values as unknown[])[0] : undefined;
+        return Array.isArray(first) && first.some((cell) => cell === value);
+      }
+      log("sheet_read_failed", { status: response.status, attempt });
+      if (!retryable(response.status)) return null;
+    } catch {
+      log("sheet_unreachable", { attempt });
+    }
+  }
+  return null;
+}
+
+/**
+ * Appends `row` to the given tab. Retries once on a rate limit, server error, expired token or network failure.
+ * With `onceColumn` (a 0-based column index) the row is added only if its value in that column is not already there, so a
+ * gift card sold once is never listed twice; "already there" counts as saved.
+ */
+export async function appendRow(keyJson: string | undefined, sheetId: string | undefined, tab: string, row: string[], onceColumn?: number): Promise<boolean> {
   const account = keyJson ? parseServiceAccount(keyJson) : null;
   if (!account || !sheetId) {
     log("sheet_config_missing");
     return false;
   }
-  const range = encodeURIComponent(`${tab}!A:K`);
+  if (onceColumn !== undefined) {
+    const token = await accessToken(keyJson);
+    if (!token) return false;
+    const present = await columnHas(token, sheetId, tab, onceColumn, row[onceColumn] ?? "");
+    if (present === null) return false;
+    if (present) return true;
+  }
+  const range = encodeURIComponent(a1Range(tab, "A:T"));
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
   const body = JSON.stringify({ values: [row.map(safeCell)] });
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const token = await accessToken(account);
+    const token = await accessToken(keyJson);
     if (!token) return false;
     try {
       const response = await fetch(url, {
@@ -107,7 +84,7 @@ export async function appendRow(keyJson: string | undefined, sheetId: string | u
       });
       if (response.ok) return true;
       log("sheet_append_failed", { status: response.status, attempt });
-      if (response.status === 401) cachedToken = null;
+      if (response.status === 401) forgetGoogleToken(SHEETS_SCOPE);
       else if (!retryable(response.status)) return false;
     } catch {
       log("sheet_unreachable", { attempt });
@@ -118,5 +95,45 @@ export async function appendRow(keyJson: string | undefined, sheetId: string | u
 
 /** Test helper: forget the cached access token. */
 export function resetTokenCache(): void {
-  cachedToken = null;
+  resetGoogleTokenCache();
+}
+
+/**
+ * Rewrites the Used and Balance cells (columns N and O) of the gift card row whose code is in column B, as plain text (RAW).
+ * True only when the code was found and the cells were written. Logs nothing: the caller logs one fixed name, never the code.
+ */
+export async function updateUseRow(keyJson: string | undefined, sheetId: string | undefined, tab: string, use: { code: string; used: string; balance: string }): Promise<boolean> {
+  const account = keyJson ? parseServiceAccount(keyJson) : null;
+  if (!account || !sheetId) return false;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const token = await accessToken(keyJson);
+    if (!token) return false;
+    try {
+      const readUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(a1Range(tab, "B:B"))}?majorDimension=COLUMNS`;
+      const read = await fetch(readUrl, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!read.ok) {
+        if (read.status === 401) forgetGoogleToken(SHEETS_SCOPE);
+        if (!retryable(read.status) && read.status !== 401) return false;
+        continue;
+      }
+      const data = (await read.json().catch(() => null)) as { values?: unknown } | null;
+      const column = Array.isArray(data?.values) ? (data.values as unknown[])[0] : undefined;
+      const index = Array.isArray(column) ? column.findIndex((cell) => cell === use.code) : -1;
+      if (index < 0) return false;
+      const row = index + 1;
+      const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(a1Range(tab, `N${row}:O${row}`))}?valueInputOption=RAW`;
+      const write = await fetch(writeUrl, {
+        method: "PUT",
+        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: JSON.stringify({ values: [[use.used, use.balance]] }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (write.ok) return true;
+      if (write.status === 401) forgetGoogleToken(SHEETS_SCOPE);
+      else if (!retryable(write.status)) return false;
+    } catch {
+      // One more try, then the caller's single fixed log line.
+    }
+  }
+  return false;
 }

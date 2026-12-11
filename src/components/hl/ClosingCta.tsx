@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { FieldMark } from "@/edit-mode/markers";
 import { ArtAside } from "@/components/illustrations/BrandArt";
 import { Container } from "./Container";
 import { Glow } from "./Glow";
@@ -13,14 +14,16 @@ type ClosingCtaProps = {
   note?: string;
   /** A drawing beside the text on desktop (BrandArt); left out on phones. */
   art?: ReactNode;
+  /** Edit mode mark for the body sentence. */
+  bodyMark?: FieldMark;
 };
 
 /** The inside of the closing call to action: the seam glow and the text. No section and no padding (the closing block owns those). */
-export function ClosingCtaInner({ heading, body, children, note, art }: ClosingCtaProps) {
+export function ClosingCtaInner({ heading, body, children, note, art, bodyMark }: ClosingCtaProps) {
   const text = (
     <>
       {heading}
-      {body ? <p className="mt-4 max-w-intro text-blurb">{body}</p> : null}
+      {body ? <p className="mt-4 max-w-intro text-blurb" {...bodyMark}>{body}</p> : null}
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">{children}</div>
       {note ? <p className="mt-6 text-label text-ink-2">{note}</p> : null}
     </>

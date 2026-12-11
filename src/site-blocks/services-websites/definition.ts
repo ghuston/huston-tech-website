@@ -16,7 +16,7 @@ export const servicesWebsitesDefinition = defineBlock({
       label: "Button",
       fields: {
         label: { kind: "text", label: "Button label", max: 40 },
-        href: { kind: "text", label: "Address", max: 80, help: "Written as /contact?topic=website; the contact form reads the topic." },
+        href: { kind: "text", label: "Address", max: 80, editInPlace: false, help: "Written as /contact?topic=website; the contact form reads the topic." },
       },
     },
   },

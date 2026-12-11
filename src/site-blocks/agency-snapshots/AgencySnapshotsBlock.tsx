@@ -1,6 +1,7 @@
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { Text } from "@/components/ui/Text";
+import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { agencySnapshotsDefinition } from "./definition";
@@ -11,23 +12,23 @@ export function AgencySnapshotsBlock({ content, anchor, headingId }: BlockProps<
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         <FadingDivider className="mb-12 md:mb-16" />
-        <h2 id={headingId} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <p className="mt-5 max-w-measure text-body">
+        <p className="mt-5 max-w-measure text-body" {...field("/intro")}>
           <Text>{content.intro}</Text>
         </p>
         <ul className="hl-leads mt-8 max-w-wide">
           {content.snapshots.map((snapshot, index) => (
             <li key={snapshot}>
               {index > 0 ? <FadingDivider className="my-6" /> : null}
-              <p className="text-control leading-list">
+              <p className="text-control leading-list" {...field(`/snapshots/${index}`)}>
                 <Text>{snapshot}</Text>
               </p>
             </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-measure text-small text-ink-2">{content.footnote}</p>
+        <p className="mt-8 max-w-measure text-small text-ink-2" {...field("/footnote")}>{content.footnote}</p>
       </Container>
     </section>
   );

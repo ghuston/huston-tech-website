@@ -1,7 +1,10 @@
 import type { EditorConfig } from "../config.ts";
 import type { AnyBlockDefinition } from "../../src/blocks/schema.ts";
 import type { FormSettings } from "../../src/forms/schema.ts";
+import type { PaymentCurrency } from "../../src/payments/config.ts";
 import type { UploadStore } from "../uploads/store.ts";
+import type { CertificateDesk } from "./certificates.ts";
+import type { DraftMethods } from "./edit-mode/drafts.ts";
 import type { GitHub } from "./github.ts";
 import type { ChangeView, ProposalView, UploadView } from "./views.ts";
 
@@ -25,11 +28,21 @@ export interface EditorDeps {
   randomId?: () => string;
   /** The owner's upload inbox; absent when uploads are not set up on this site. */
   uploads?: UploadStore;
+  /** Reads an upload's catalog card (R2 `inbox/<id>/card`); absent when uploads are not set up. A missing card is null. */
+  cardReader?: (id: string) => Promise<Uint8Array | null>;
   /** The site's form caps (`forms` in site.config.ts); missing means the defaults. */
   formSettings?: FormSettings;
+  /** Whether the site takes payments (`payments` in site.config.ts); missing means it follows site.config.ts. Gift card sales can be turned on only while it is true. */
+  paymentsOn?: boolean;
+  /** The site's payments currency, for amounts in the change list; missing means it follows site.config.ts, null reads as "$". */
+  paymentsCurrency?: PaymentCurrency | null;
+  /** Whether the calendar is connected (`booking` in site.config.ts); missing means it follows site.config.ts. Booking can be turned on only while it is true. */
+  calendarOn?: boolean;
+  /** Reads and uses gift certificates; absent when the site does not accept certificates at booking (or has no Stripe key). */
+  certificates?: CertificateDesk;
 }
 
-export interface Editor {
+export interface Editor extends DraftMethods {
   overview(): Promise<ToolResult>;
   page(path: string): Promise<ToolResult>;
   catalog(): Promise<ToolResult>;
@@ -58,6 +71,10 @@ export interface Editor {
   viewUpload(id: string): Promise<ToolResult>;
   /** Removes an upload; refused while a waiting proposal uses it. */
   removeUpload(id: string): Promise<ToolResult>;
+  /** What is on a gift certificate: sold for, left, held, used, last day. A plain sentence when certificates are not accepted at booking. */
+  certificate(code: string): Promise<ToolResult>;
+  /** Uses some of a gift certificate by hand (the owner's yes is `confirmation`). Never called without the owner's words. */
+  useCertificate(input: { code: string; amount: string; balanceSeen: string; note: string; confirmation: string }, owner: Owner): Promise<ToolResult>;
   /** Adds an upload for the owner page; a refusal is plain text with isError (data null). */
   addUpload(bytes: Uint8Array, fileName: string): Promise<ToolResult<UploadView | null>>;
   /** Renames an upload for the owner page. */

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Text } from "@/components/ui/Text";
+import { Marked } from "@/edit-mode/Marked";
 import { getTestimonialById } from "@/site-blocks/testimonials";
 import { fw } from "@/lib/framework";
 import type { FrameworkStepKey } from "@/content/site";
+import { fieldAt } from "./fieldAt";
 import { Card } from "./Card";
 import { CaseStudyPhases } from "./CaseStudyPhases";
 import { DotList } from "./DotList";
@@ -61,22 +63,28 @@ function ScreenshotFrame({ shot }: { shot: ScreenshotSlot }) {
  * strip, single-voice H4 sections, the quote and the results as a dotted list. The `id` is the anchor Home links to.
  */
 /** `phasesHeading` is the heading over the Scoped / Shaped / Shipped strip, with fw() tokens. */
-export function SystemsCaseStudy({ study, phasesHeading }: { study: CaseStudyContent; phasesHeading: string }) {
+/** `pointer` is where `study` sits in the block (for example "/studies/0"), `phasesPointer` where `phasesHeading` does; with them, the words are marked for Edit mode. */
+export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer }: { study: CaseStudyContent; phasesHeading: string; pointer?: string; phasesPointer?: string }) {
   const titleId = `${study.id}-title`;
   const testimonial = getTestimonialById(study.testimonialId);
   const [firstShot, secondShot] = study.screenshots;
+  const mk = (path: string) => fieldAt(pointer, path);
   const h4 = "font-ui text-title-sm font-semibold leading-tight tracking-item";
 
   return (
     <article id={study.id} aria-labelledby={titleId} className="scroll-mt-12">
-      <h3 id={titleId} className="max-w-statement font-ui text-head font-bold leading-head tracking-head md:text-head-lg">
+      <h3 id={titleId} className="max-w-statement font-ui text-head font-bold leading-head tracking-head md:text-head-lg" {...mk("/heading")}>
         {study.heading}
       </h3>
-      <p className="mt-4 font-ui text-copy font-semibold">{study.client}</p>
+      <p className="mt-4 font-ui text-copy font-semibold" {...mk("/client")}>
+        {study.client}
+      </p>
       <ul className="mt-3 flex flex-wrap gap-2">
-        {study.meta.map((item) => (
+        {study.meta.map((item, index) => (
           <li key={item}>
-            <Tag>{item}</Tag>
+            <Tag>
+              <Marked mark={mk(`/meta/${index}`)}>{item}</Marked>
+            </Tag>
           </li>
         ))}
       </ul>
@@ -88,23 +96,27 @@ export function SystemsCaseStudy({ study, phasesHeading }: { study: CaseStudyCon
       ) : null}
 
       <div className="mt-12">
-        <CaseStudyPhases label={fw(phasesHeading)} phases={study.phases} />
+        <CaseStudyPhases label={fw(phasesHeading)} phases={study.phases} pointer={pointer === undefined || phasesPointer === undefined ? undefined : { label: phasesPointer, phases: `${pointer}/phases` }} />
       </div>
 
       <div className="mt-12 max-w-measure">
         <h4 className={h4}>The challenge</h4>
-        <p className="mt-3 text-body">
+        <p className="mt-3 text-body" {...mk("/challenge")}>
           <Text>{study.challenge}</Text>
         </p>
       </div>
 
       <div className="mt-10 max-w-measure">
-        <h4 className={h4}>{study.builtHeading}</h4>
-        <DotList items={study.built} className="mt-4" />
+        <h4 className={h4} {...mk("/builtHeading")}>
+          {study.builtHeading}
+        </h4>
+        <DotList items={study.built} pointer={pointer === undefined ? undefined : `${pointer}/built`} className="mt-4" />
       </div>
 
       <div className="mt-10">
-        <h4 className={h4}>{study.quoteHeading}</h4>
+        <h4 className={h4} {...mk("/quoteHeading")}>
+          {study.quoteHeading}
+        </h4>
         <div className="mt-5">
           <TestimonialRow testimonials={[testimonial]} quote="long" />
         </div>
@@ -117,8 +129,10 @@ export function SystemsCaseStudy({ study, phasesHeading }: { study: CaseStudyCon
       ) : null}
 
       <div className="mt-10 max-w-measure">
-        <h4 className={h4}>{study.resultsLabel}</h4>
-        <DotList items={study.results} className="mt-4" />
+        <h4 className={h4} {...mk("/resultsLabel")}>
+          {study.resultsLabel}
+        </h4>
+        <DotList items={study.results} pointer={pointer === undefined ? undefined : `${pointer}/results`} className="mt-4" />
       </div>
     </article>
   );

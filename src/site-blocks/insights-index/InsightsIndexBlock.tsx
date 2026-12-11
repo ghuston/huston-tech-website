@@ -1,5 +1,7 @@
 import { Container } from "@/components/hl/Container";
 import { TextLink } from "@/components/hl/TextLink";
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { insightsIndexDefinition } from "./definition";
@@ -30,8 +32,8 @@ export function InsightsIndexBlock({ content, items }: BlockProps<ContentOf<type
           </ul>
         ) : null}
         <p className="max-w-intro text-body">
-          {content.emptyText}{" "}
-          <TextLink inline href={content.askLink.href}>
+          <Marked mark={field("/emptyText")}>{content.emptyText}</Marked>{" "}
+          <TextLink inline href={content.askLink.href} mark={field("/askLink/label")}>
             {content.askLink.label}
           </TextLink>
         </p>

@@ -1,12 +1,14 @@
 # Secrets and settings for the forms and the site editor
 
 Every secret and public setting the contact form, the other forms and the site editor use, in one place. **Names and places only,
-never values.** The site owner sets every secret personally, in their own Terminal or in the Cloudflare and Google dashboards.
-Claude, CI and the repo never see them, and nothing here should be pasted into chat, a pull request, an issue or a log.
+never values.** The site owner sets every secret personally, in their own Terminal or in the Cloudflare and Google dashboards (two
+exceptions, both unused while their settings are off: `ANTHROPIC_API_KEY`, the Edit mode ask box's key, and `TRY_IT_ANTHROPIC_API_KEY`,
+the try-it demo ask's key, are Huston Logic's own, because Huston Logic pays for the AI). Claude, CI and the repo never see them, and
+nothing here should be pasted into chat, a pull request, an issue or a log.
 
 ## Where a submission is saved on this site
 
-The contact form (`worker/contact.ts`) and every other form (`POST /api/forms/<id>`, `worker/forms.ts`) save the same way:
+The contact form (`worker/site-contact.ts`) and every other form (`POST /api/forms/<id>`, `worker/site-forms.ts`) save the same way:
 
 1. **The Pipeline app** (`https://pipeline.hustonlogic.com/intake`), production only, while `INTAKE_SECRET` is set.
 2. **The Google Sheet** when the app is not set up, did not take it, or the request is a preview. The Worker signs in to Google as
@@ -30,6 +32,18 @@ not used here; `docs/apps-script/contact-sheet.gs` is kept as reference only.
 | `GOOGLE_SHEET_ID` | The Sheet ID (between `/d/` and `/edit` in its URL). | The Sheet | `npx wrangler secret put GOOGLE_SHEET_ID` | `npx wrangler preview base-config secret put GOOGLE_SHEET_ID` |
 | `INTAKE_SECRET` | The shared secret the Worker sends to the Pipeline app in the `X-Intake-Secret` header. Make it long and random. Must be the same value as the app's copy of it. | The Pipeline app (production only) | `npx wrangler secret put INTAKE_SECRET` | Not used: a preview never posts to the app |
 | `GITHUB_APP_PRIVATE_KEY` | The private key file (`.pem`) of the site's GitHub App, for the site editor. | Only when `editor.enabled` is true | `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/key.pem` | Never: the editor is off on previews |
+| `ANTHROPIC_API_KEY` | The Anthropic API key the ask box uses, from a workspace with a monthly spend limit. Set by Huston Logic. With it missing the ask box does not appear. | Only when `editor.editMode.ai.enabled` is true in `site.config.ts` | `npx wrangler secret put ANTHROPIC_API_KEY` | Never: the ask box is off on previews |
+| `TRY_IT_ANTHROPIC_API_KEY` | The Anthropic API key the demo ask box in try-it mode uses, from its own workspace with its own monthly spend limit, separate from the owner's ask box key. Set by Huston Logic. With it missing the demo has no Ask button. | Only when `editor.editMode.tryIt.ai.enabled` is true in `site.config.ts` | `npx wrangler secret put TRY_IT_ANTHROPIC_API_KEY` | Never: the demo ask runs on the live site only |
+| `STRIPE_SECRET_KEY` | The Stripe restricted key (`rk_live_...` in production, `rk_test_...` in previews), with only Checkout Sessions write, PaymentIntents write and Charges read, plus Customers write and Products write while `giftCardRedemption` is `true` (see [PAYMENTS.md](PAYMENTS.md), "Permissions the restricted key needs"). The Worker refuses a key whose mode does not match the site. | Only when `payments.provider` is `"stripe"` in `site.config.ts` | `npx wrangler secret put STRIPE_SECRET_KEY` | `npx wrangler preview base-config secret put STRIPE_SECRET_KEY` (a test key) |
+| `STRIPE_WEBHOOK_SECRET` | The signing secret of the site's Stripe webhook endpoint (`whsec_...`), for `https://<site domain>/api/payments/stripe`. Test mode has its own endpoint and secret. | Only when `payments.provider` is `"stripe"` in `site.config.ts` | `npx wrangler secret put STRIPE_WEBHOOK_SECRET` | `npx wrangler preview base-config secret put STRIPE_WEBHOOK_SECRET` (the test endpoint's secret) |
+| `PAYPAL_CLIENT_ID` | The client ID of the client's PayPal REST app: the Live app's in production, the Sandbox app's in previews. The Worker talks to live PayPal only in production and to the sandbox only in previews, so keys of the wrong kind are refused and nothing is made. | Only when `payments.provider` is `"paypal"` (then neither Stripe secret is used) | `npx wrangler secret put PAYPAL_CLIENT_ID` | `npx wrangler preview base-config secret put PAYPAL_CLIENT_ID` (the sandbox one) |
+| `PAYPAL_CLIENT_SECRET` | The same app's secret. | As above | `npx wrangler secret put PAYPAL_CLIENT_SECRET` | `npx wrangler preview base-config secret put PAYPAL_CLIENT_SECRET` (the sandbox one) |
+
+`ANTHROPIC_API_KEY` is the one secret the ask box adds (see [docs/EDITING.md](EDITING.md), "The ask box"). Set a monthly spending limit on the Anthropic workspace that holds it. That limit is the backstop to the code's credit caps.
+
+`TRY_IT_ANTHROPIC_API_KEY` is the key for the demo ask box in try-it mode (see [docs/EDITING.md](EDITING.md), "Try-it mode"). It is a separate key in its own workspace, with its own monthly spending limit, so the demo has its own spend limit. Set that limit too.
+
+Setup for payments is in [docs/PAYMENTS.md](PAYMENTS.md). Setup for booking, including its calendar, is in [docs/BOOKING.md](BOOKING.md).
 
 `INTAKE_SECRET` is also set on the Pipeline app copy, with the same value. The Worker never sends it to a browser.
 
@@ -42,7 +56,7 @@ both into `wrangler.jsonc` only when `editor.enabled` and `editor.uploads.enable
 | Name | What it is | Needed by | Set by |
 | --- | --- | --- | --- |
 | `UPLOADS` | The site's private R2 bucket for the owner's upload inbox, named `<workerName>-uploads`. Not public, no custom domain. | `editor.uploads.enabled` | `npx wrangler r2 bucket create <workerName>-uploads`, then `npm run sync:config` (docs/EDITING.md, steps h and k) |
-| `IMAGES` | The Cloudflare Images binding. The Worker uses it to turn uploaded photos into WebP. It has no key. | `editor.uploads.enabled` | `npm run sync:config`. Images must be available on the account. |
+| `IMAGES` | The Cloudflare Images binding. The Worker uses it to turn uploaded photos into WebP, and to turn the logo into a PNG for the gift card certificate. It has no key. | `editor.uploads.enabled`, or `payments` set in `site.config.ts` (docs/PAYMENTS.md) | `npm run sync:config`. Images must be available on the account. |
 
 Run each command from the repo folder. It asks for the value with hidden input, so the value never appears on screen or in your
 shell history.

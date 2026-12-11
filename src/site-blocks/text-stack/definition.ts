@@ -30,6 +30,6 @@ export const textStackDefinition = defineBlock({
   example: {
     heading: "A heading for a short story",
     width: "measure",
-    paragraphs: [{ text: "The first paragraph." }, { text: "The second paragraph, with a link at its end. ", link: { label: "Read more", href: "/contact" } }],
+    paragraphs: [{ text: "The first paragraph." }, { text: "The second paragraph, with a link at its end. ", link: { label: "Get in touch", href: "/contact" } }],
   },
 });

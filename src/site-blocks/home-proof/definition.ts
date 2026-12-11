@@ -8,7 +8,7 @@ export const homeProofDefinition = defineBlock({
   fields: {
     heading: { kind: "text", label: "Heading", max: 80 },
     tag: { kind: "text", label: "Tag beside the heading", max: 60 },
-    quotesLabel: { kind: "text", label: "Name of the quotes' swipe row, for screen readers", max: 40 },
+    quotesLabel: { kind: "text", label: "Name of the quotes' swipe row, for screen readers", max: 40, editInPlace: false },
     stats: {
       kind: "list",
       label: "Survey scores",
@@ -40,8 +40,8 @@ export const homeProofDefinition = defineBlock({
             kind: "object",
             label: "Screenshot",
             fields: {
-              src: { kind: "text", label: "File under public/, without .avif or .webp", max: 80 },
-              alt: { kind: "text", label: "What the screenshot shows", max: 200 },
+              src: { kind: "text", label: "File under public/, without .avif or .webp", max: 80, editInPlace: false },
+              alt: { kind: "text", label: "What the screenshot shows", max: 200, editInPlace: false },
               width: { kind: "number", label: "Width in pixels", min: 100, max: 4000 },
               height: { kind: "number", label: "Height in pixels", min: 100, max: 4000 },
             },

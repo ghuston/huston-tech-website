@@ -1,4 +1,5 @@
 import { InViewOnce } from "@/components/ui/InViewOnce";
+import { fieldAt } from "./fieldAt";
 import { CheckTick } from "./Tick";
 
 type Stop = { title: string; line?: string };
@@ -12,7 +13,7 @@ type Stop = { title: string; line?: string };
  * The dot sits in `.hl-track-run`, a box from the first station to the dot's rest, so the travel is a percentage of
  * that box and nothing is measured. `--i` (the stop's index) times the ticks.
  */
-export function CheckTrack({ stops }: { stops: readonly Stop[] }) {
+export function CheckTrack({ stops, pointer }: { stops: readonly Stop[]; /** Edit mode: the stops list's pointer in the block (for example "/stops"). */ pointer?: string }) {
   return (
     <InViewOnce as="ol" className="hl-track" threshold={0.35}>
       {stops.map((stop, index) => {
@@ -33,8 +34,14 @@ export function CheckTrack({ stops }: { stops: readonly Stop[] }) {
               </span>
             )}
             <p className="hl-stop-text">
-              <b className="block font-ui font-semibold text-ink">{stop.title}</b>
-              {stop.line ? <span className="mt-0.5 block text-label leading-compact text-ink-2 track:mt-1">{stop.line}</span> : null}
+              <b className="block font-ui font-semibold text-ink" {...fieldAt(pointer, `/${index}/title`)}>
+                {stop.title}
+              </b>
+              {stop.line ? (
+                <span className="mt-0.5 block text-label leading-compact text-ink-2 track:mt-1" {...fieldAt(pointer, `/${index}/line`)}>
+                  {stop.line}
+                </span>
+              ) : null}
             </p>
           </li>
         );

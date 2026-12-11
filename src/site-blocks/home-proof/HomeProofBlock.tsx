@@ -3,6 +3,8 @@ import { Container } from "@/components/hl/Container";
 import { ProofChips } from "@/components/hl/ProofChips";
 import { Tag } from "@/components/hl/Tag";
 import { TestimonialRow } from "@/components/hl/TestimonialRow";
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
 import { getTestimonials } from "@/site-blocks/testimonials";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -15,20 +17,30 @@ export function HomeProofBlock({ content, anchor, headingId }: BlockProps<Conten
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-8 md:scroll-mt-0">
       <Container>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
-          <h2 id={headingId} className="font-ui text-h2 font-bold">
+          <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
             {content.heading}
           </h2>
-          <Tag>{content.tag}</Tag>
+          <Tag>
+            <Marked mark={field("/tag")}>{content.tag}</Marked>
+          </Tag>
         </div>
         <div className="mt-6 md:mt-10">
           <TestimonialRow testimonials={testimonials} swipe={content.quotesLabel} />
         </div>
         <div className="mt-7 md:mt-10">
-          <ProofChips content={{ stats: content.stats, footnote: content.footnote }} />
+          <ProofChips content={{ stats: content.stats, footnote: content.footnote }} pointer="" />
         </div>
         <div className="mt-7 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-7">
-          {content.teasers.map((teaser) => (
-            <CaseStudyTeaser key={teaser.name} name={teaser.name} body={teaser.body} href={teaser.href} linkLabel={content.teaserLinkLabel} image={teaser.image} />
+          {content.teasers.map((teaser, index) => (
+            <CaseStudyTeaser
+              key={teaser.name}
+              name={teaser.name}
+              body={teaser.body}
+              href={teaser.href}
+              linkLabel={content.teaserLinkLabel}
+              image={teaser.image}
+              marks={{ name: field(`/teasers/${index}/name`), body: field(`/teasers/${index}/body`), link: field("/teaserLinkLabel") }}
+            />
           ))}
         </div>
       </Container>

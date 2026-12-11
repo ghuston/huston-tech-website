@@ -85,4 +85,5 @@ export const decisionsConfirmed = {
 } as const;
 
 export const bookCallLabel = "Book a free 20-minute call";
-export const SCHEDULER_FALLBACK_HREF = "/contact#book";
+/** Where the booking button goes while no scheduler is set (`contact.bookingFallbackPath`, which check:config keeps on the contact page). */
+export const SCHEDULER_FALLBACK_HREF: string = base.contact.bookingFallbackPath;

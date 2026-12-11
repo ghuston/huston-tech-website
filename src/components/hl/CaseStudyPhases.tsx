@@ -1,12 +1,15 @@
 import { LineIcon } from "@/components/illustrations/LineIcon";
 import { Text } from "@/components/ui/Text";
 import { framework, type FrameworkStepKey } from "@/content/site";
+import { fieldAt } from "./fieldAt";
 import { FadingDivider } from "./FadingDivider";
 
 type CaseStudyPhasesProps = {
   /** "Scope it · Shape it · Ship it at a glance". */
   label: string;
   phases: Record<FrameworkStepKey, string>;
+  /** Edit mode: the pointers of the heading text and of the `phases` object in the block. */
+  pointer?: { label: string; phases: string };
 };
 
 /**
@@ -14,10 +17,12 @@ type CaseStudyPhasesProps = {
  * dividers. Terms come from `framework.steps[].past` in site.ts. It describes what happened in each phase; it never
  * claims a formal paid Review took place.
  */
-export function CaseStudyPhases({ label, phases }: CaseStudyPhasesProps) {
+export function CaseStudyPhases({ label, phases, pointer }: CaseStudyPhasesProps) {
   return (
     <div>
-      <p className="font-ui text-label font-semibold text-green">{label}</p>
+      <p className="font-ui text-label font-semibold text-green" {...fieldAt(pointer?.label, "")}>
+        {label}
+      </p>
       <dl className="mt-5 grid gap-10 md:grid-cols-3 md:gap-12">
         {framework.steps.map((step, index) => (
           <div key={step.key} className="relative">
@@ -26,7 +31,7 @@ export function CaseStudyPhases({ label, phases }: CaseStudyPhasesProps) {
               <LineIcon step={step.key} className="w-8 text-green" />
               <span className="mt-3 block font-ui text-copy font-semibold">{step.past}</span>
             </dt>
-            <dd className="mt-2 text-control leading-list">
+            <dd className="mt-2 text-control leading-list" {...fieldAt(pointer?.phases, `/${step.key}`)}>
               <Text>{phases[step.key]}</Text>
             </dd>
           </div>

@@ -1,5 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { DEFAULT_UPLOADS, type EditorConfig } from "../config.ts";
+import { DEFAULT_ASK_SETTINGS } from "./edit-mode/ask/contract.ts";
 import { registry as libraryRegistry } from "../../src/blocks/definitions.ts";
 import type { AnyBlockDefinition } from "../../src/blocks/schema.ts";
 import { COLLECTION_KINDS } from "../../src/collections/schema.ts";
@@ -26,6 +28,9 @@ export const testEditorConfig = (overrides: Partial<EditorConfig> = {}): EditorC
   ignoredChecks: ["change-report", "change-scope", "Workers Builds"],
   productionBranch: "main",
   uploads: DEFAULT_UPLOADS,
+  fixedBrand: false,
+  editMode: true,
+  ask: DEFAULT_ASK_SETTINGS,
   ...overrides,
 });
 
@@ -79,18 +84,21 @@ export class FakeAssets implements AssetsLike {
   }
 }
 
-const REPO = new URL("../../", import.meta.url);
+// From the working directory, not import.meta.url: Playwright loads this file as CommonJS (tests/a11y/edit-mode*.spec.ts).
+const REPO = pathToFileURL(`${process.cwd()}/`);
 // The settings files, example items and /blog page the tests seed come from worker/editor/fixtures (the template's own
 // examples), not from src/content: this site's real settings and items are its own, and the tests must not depend on them.
-const FIXTURES = new URL("./fixtures/", import.meta.url);
+const FIXTURES = new URL("worker/editor/fixtures/", REPO);
 const template = (path: string): string => readFileSync(new URL(path, FIXTURES), "utf8");
 const repoFile = (path: string): string => readFileSync(new URL(path, REPO), "utf8");
 
 /** The template's own settings files and example items, so the seeded site tracks the real template. Posts are left out (see blogFiles). */
 function templateDocuments(): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const name of ["business", "brand", "notice"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
+  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
   files["src/content/forms/contact.json"] = repoFile("src/content/forms/contact.json");
+  files["src/content/forms/quote.json"] = template("src/content/forms/quote.json");
+  files["src/content/forms/booking.json"] = template("src/content/forms/booking.json");
   files["src/forms/registry.generated.ts"] = repoFile("src/forms/registry.generated.ts");
   for (const kind of COLLECTION_KINDS) {
     if (kind === "posts") continue;
@@ -225,6 +233,7 @@ export interface TestEditor {
   kv: FakeKv;
   assets: FakeAssets;
   now: { value: Date };
+  config: EditorConfig;
 }
 
 /** An editor on a seeded site with ids p0000001, p0000002, ... and a movable clock. */
@@ -235,8 +244,9 @@ export function makeTestEditor(options: { github?: FakeGitHub; config?: Partial<
   const now = { value: new Date(TEST_NOW) };
   github.useClock(() => now.value.getTime());
   let counter = 0;
+  const config = testEditorConfig(options.config);
   const editor = createEditor({
-    config: testEditorConfig(options.config),
+    config,
     github,
     kv: kv.asNamespace(),
     assets,
@@ -246,5 +256,5 @@ export function makeTestEditor(options: { github?: FakeGitHub; config?: Partial<
     randomId: () => `p${String(++counter).padStart(7, "0")}`,
     ...options.deps,
   });
-  return { editor, github, kv, assets, now };
+  return { editor, github, kv, assets, now, config };
 }

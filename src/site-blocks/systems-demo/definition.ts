@@ -33,11 +33,11 @@ export const systemsDemoDefinition = defineBlock({
         fields: {
           key: { kind: "choice", label: "Which screen", options: ["today", "pipeline", "brief", "rule"] },
           label: { kind: "text", label: "Name", max: 30 },
-          alt: { kind: "text", label: "What the screen shows", max: 160 },
+          alt: { kind: "text", label: "What the screen shows", max: 160, editInPlace: false },
         },
       },
     },
-    screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60 },
+    screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60, editInPlace: false },
     screensNote: { kind: "text", label: "Line under the screens", max: 30 },
   },
   variants: [{ name: "default", description: "Heading and paragraph, the talk pairs, then the four phone screens." }],

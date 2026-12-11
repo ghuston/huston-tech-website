@@ -3,6 +3,7 @@ import { Container } from "@/components/hl/Container";
 import { DotList } from "@/components/hl/DotList";
 import { ArtAside, SiteFramesArt } from "@/components/illustrations/BrandArt";
 import { Text } from "@/components/ui/Text";
+import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { servicesWebsitesDefinition } from "./definition";
@@ -13,28 +14,28 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         <ArtAside art={<SiteFramesArt draw />}>
-          <h2 id={headingId} className="font-ui text-h2 font-bold">
+          <h2 id={headingId} className="font-ui text-h2 font-bold" {...field("/heading")}>
             <Text>{content.heading}</Text>
           </h2>
           <div className="mt-5 max-w-intro space-y-4 text-body">
-            {content.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {content.paragraphs.map((paragraph, index) => (
+              <p key={paragraph} {...field(`/paragraphs/${index}`)}>{paragraph}</p>
             ))}
           </div>
         </ArtAside>
-        <h3 className="font-ui text-head font-bold leading-tight tracking-head mt-10">
+        <h3 className="font-ui text-head font-bold leading-tight tracking-head mt-10" {...field("/includesHeading")}>
           <Text>{content.includesHeading}</Text>
         </h3>
-        <DotList items={content.includes} className="mt-5 max-w-measure" />
+        <DotList items={content.includes} pointer="/includes" className="mt-5 max-w-measure" />
         <div className="mt-8 max-w-measure space-y-4 text-control leading-list">
-          {content.details.map((detail) => (
-            <p key={detail}>
+          {content.details.map((detail, index) => (
+            <p key={detail} {...field(`/details/${index}`)}>
               <Text>{detail}</Text>
             </p>
           ))}
         </div>
         <div className="mt-8">
-          <Button href={content.cta.href}>{content.cta.label}</Button>
+          <Button href={content.cta.href} mark={field("/cta/label")}>{content.cta.label}</Button>
         </div>
       </Container>
     </section>

@@ -2,6 +2,7 @@ import { Container } from "@/components/hl/Container";
 import { DotList } from "@/components/hl/DotList";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TestimonialRow } from "@/components/hl/TestimonialRow";
+import { field } from "@/edit-mode/markers";
 import { getTestimonials } from "@/site-blocks/testimonials";
 import { fw } from "@/lib/framework";
 import type { BlockProps } from "@/blocks/types";
@@ -14,14 +15,16 @@ export function ServiceGroupsBlock({ content, anchor, headingId }: BlockProps<Co
     <section id={anchor} aria-labelledby={headingId}>
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
-        <h2 id={headingId} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
         <div className="mt-8 grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
-          {content.groups.map((group) => (
+          {content.groups.map((group, index) => (
             <div key={group.label}>
-              <h3 className="font-ui text-head font-bold leading-tight tracking-head">{fw(group.label)}</h3>
-              <DotList items={group.items} className="mt-5" />
+              <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/groups/${index}/label`)}>
+                {fw(group.label)}
+              </h3>
+              <DotList items={group.items} pointer={`/groups/${index}/items`} className="mt-5" />
             </div>
           ))}
         </div>

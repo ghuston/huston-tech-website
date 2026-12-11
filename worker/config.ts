@@ -1,13 +1,23 @@
 import { siteConfig } from "../site.config.ts";
+import { buildAutoReply, type AutoReply, type AutoReplyConfig } from "../src/content/auto-reply.ts";
 import { DEFAULT_FORM_SETTINGS, type FormSettings } from "../src/forms/schema.ts";
+import type { BookingConfig } from "../src/booking/schema.ts";
+import type { PaymentsConfig } from "../src/payments/config.ts";
+import { DEFAULT_ASK_SETTINGS, type AskSettings } from "./editor/edit-mode/ask/contract.ts";
+import { DEFAULT_TRY_IT, type TryItAiSettings, type TryItSettings } from "./editor/edit-mode/try-it/contract.ts";
 import type { UploadsConfig } from "./uploads/types.ts";
 
+/** Which code appends the contact form's row to the Google Sheet. */
+export type SheetWriter = "apps-script" | "service-account";
+
+/** Where each submission is saved (`contact.destination` in site.config.ts). The default is the Sheet. */
+export type Destination = "sheet" | "pipeline";
+
 /**
- * The slice of site.config.ts the editor reads. A structural type (not `typeof siteConfig`, whose values are literal
- * types), so the tests can build a Worker from a fixture instead of the real config. The contact Worker does not read it:
- * it keeps its own settings (worker/contact.ts), so neither the editor nor the forms route changes what the contact form does.
+ * The slice of site.config.ts the Worker reads. A structural type (not `typeof siteConfig`, whose values are literal
+ * types), so the tests can build a Worker from a fixture instead of the real config.
  */
-export interface WorkerSiteConfig {
+export interface WorkerSiteConfig extends AutoReplyConfig {
   domain: { url: string; workerName: string; previewHostSuffix: string; productionBranch?: string };
   /** `timeZone` is optional so an older fixture still compiles; missing means UTC. */
   business: { name: string; tagline: string; timeZone?: string };
@@ -15,26 +25,31 @@ export interface WorkerSiteConfig {
   editor?: EditorSiteConfig;
   /** Optional so an older fixture still compiles; missing means the defaults. */
   forms?: FormSettings;
-  /** Optional so an older fixture still compiles. Only the forms route (worker/forms.ts) reads it; the contact Worker keeps its own settings. */
-  contact?: FormsContactSiteConfig;
-}
-
-/** The slice of `contact` in site.config.ts that the forms route reads. */
-export interface FormsContactSiteConfig {
-  siteEmail: string | null;
-  fromName: string;
-  replyFromName: string;
-  pipelineUrl: string | null;
-  sheetTabs: { forms: string; formsPreview: string };
-}
-
-/** What the forms route needs from `contact`, resolved once. */
-export interface FormsContact {
-  siteEmail: string | null;
-  fromName: string;
-  replyFromName: string;
-  pipelineUrl: string | null;
-  sheetTabs: { forms: string; formsPreview: string };
+  /** Optional so an older fixture still compiles; missing means payments are off. */
+  payments?: PaymentsConfig | null;
+  /** Optional so an older fixture still compiles; missing means booking is off. */
+  booking?: BookingConfig | null;
+  /** Optional so an older fixture still compiles; missing means gift certificates cannot be spent at booking checkout. */
+  giftCardRedemption?: boolean;
+  /** Optional so an older fixture still compiles; missing means the brand comes from brand.json and the editor may change it. */
+  fixedBrand?: boolean;
+  contact: {
+    siteEmail: string | null;
+    fromName: string;
+    replyFromName: string;
+    schedulerUrl: string | null;
+    /** The colors the automatic reply uses inline (`contact.emailColors`); wiring, not read from brand.json. */
+    emailColors: { green: string; ink: string; ink2: string; rust: string; line: string };
+    sheetWriter: SheetWriter;
+    /** The form, gift card and booking tabs are optional so an older fixture still compiles; missing means "Forms", "Forms preview", "Gift cards", "Gift cards preview", "Bookings" and "Bookings preview". */
+    sheetTabs: { production: string; preview: string; forms?: string; formsPreview?: string; giftCards?: string; giftCardsPreview?: string; bookings?: string; bookingsPreview?: string };
+    /** PayPal sites only. Optional so an older fixture still compiles; missing means the default names. */
+    paypalTabs?: { orders?: string; ordersPreview?: string; uses?: string; usesPreview?: string };
+    /** Optional so a config without it means "sheet". */
+    destination?: Destination;
+    /** The Pipeline app copy's https origin. Only read when destination is "pipeline". */
+    pipelineUrl?: string | null;
+  };
 }
 
 /** The `editor` block of site.config.ts as the Worker reads it. Optional on WorkerSiteConfig: missing means disabled. */
@@ -54,6 +69,13 @@ export interface EditorSiteConfig {
   ignoredChecks: string[];
   /** Optional so an older fixture still compiles; missing means the spec defaults with `enabled` false. */
   uploads?: UploadsConfig;
+  /** Optional so an older fixture still compiles; missing means Edit mode is off. */
+  editMode?: {
+    enabled: boolean;
+    ai?: Partial<AskSettings>;
+    /** Try-it mode: optional, partial-friendly; needs neither the editor nor Edit mode. */
+    tryIt?: Partial<Omit<TryItSettings, "ai">> & { ai?: Partial<TryItAiSettings> };
+  };
 }
 
 /** Everything the owner's chat tools need, resolved once. */
@@ -82,6 +104,12 @@ export interface EditorConfig {
   ignoredChecks: string[];
   productionBranch: string;
   uploads: UploadsConfig;
+  /** The `fixedBrand` setting: true means the editor refuses every brand change (colors, fonts, logo) and never writes brand.json, palette.css or fonts.ts. */
+  fixedBrand: boolean;
+  /** Edit mode (`editor.editMode.enabled`): the /owner/edit routes answer only while this and `enabled` are true. */
+  editMode: boolean;
+  /** The ask box (`editor.editMode.ai`), resolved: `enabled` is true only while the editor and Edit mode are on too. The Worker also needs ANTHROPIC_API_KEY. */
+  ask: AskSettings;
 }
 
 /** The spec's defaults (docs/superpowers/specs/2026-11-25-uploads-and-photos-design.md, "Settings"). */
@@ -95,13 +123,57 @@ export const DEFAULT_UPLOADS: UploadsConfig = {
   expireDays: 30,
   types: ["jpeg", "png", "webp", "heic", "pdf"],
 };
+/** Try-it mode (`editor.editMode.tryIt`), resolved: independent of the editor and Edit mode. */
+export interface TryItConfig {
+  /** On for the production build. The Worker itself only needs `ai`. */
+  production: boolean;
+  previews: boolean;
+  /** `enabled` is true only while try-it itself is on: the demo ask runs on the live site only. The Worker also needs TRY_IT_ANTHROPIC_API_KEY and the TRY_IT_METER binding. */
+  ai: TryItAiSettings;
+}
+
 export interface WorkerConfig {
   businessName: string;
+  /** From, notify To and Reply-To. null until the owner sets it: the Worker then refuses to send (worker/contact.ts). */
+  siteEmail: string | null;
+  fromName: string;
+  replyFromName: string;
+  /** The booking link in the automatic reply. null until a scheduler is chosen: the Worker then refuses to send. */
+  bookingUrl: string | null;
   workerName: string;
   previewHostSuffix: string;
+  sheetWriter: SheetWriter;
+  sheetTabs: { production: string; preview: string; forms: string; formsPreview: string; giftCards: string; giftCardsPreview: string; bookings: string; bookingsPreview: string };
+  /** PayPal sites only: the Sheet tabs of PayPal orders and gift card uses. */
+  paypalTabs: { orders: string; ordersPreview: string; uses: string; usesPreview: string };
+  destination: Destination;
+  /** null when the destination is "sheet" or the owner has not set it. The Worker then saves nothing to the app. */
+  pipelineUrl: string | null;
+  autoReply: AutoReply;
+  /** `contact.emailColors`: the gift card certificate uses the same colors as the automatic reply. */
+  emailColors: { green: string; ink: string; ink2: string; rust: string; line: string };
   forms: FormSettings;
-  contact: FormsContact;
+  /** null means payments are off: every payments route answers 404 (design R1). */
+  payments: PaymentsConfig | null;
+  /** null means booking is off: every booking route answers 404 (booking design R1). */
+  booking: BookingConfig | null;
+  /** The `giftCardRedemption` setting, and only while payments and booking are both on: false means no certificate is opened, looked up or taken (redemption design G1). */
+  giftCardRedemption: boolean;
+  /** `business.timeZone`: every booking rule is local to it. */
+  timeZone: string;
   editor: EditorConfig;
+  /** Optional so an older fixture still compiles; missing means try-it mode is off. */
+  tryIt?: TryItConfig;
+}
+
+export function buildTryItConfig(config: WorkerSiteConfig): TryItConfig {
+  const given = config.editor?.editMode?.tryIt;
+  const production = given?.enabled === true;
+  return {
+    production,
+    previews: given?.previews === true,
+    ai: { ...DEFAULT_TRY_IT.ai, ...(given?.ai ?? {}), enabled: production && given?.ai?.enabled === true },
+  };
 }
 
 function hostOf(url: string): string {
@@ -115,6 +187,7 @@ function hostOf(url: string): string {
 export function buildEditorConfig(config: WorkerSiteConfig): EditorConfig {
   const editor = config.editor;
   const siteUrl = config.domain.url.replace(/\/+$/, "");
+  const editMode = editor?.enabled === true && editor.editMode?.enabled === true;
   return {
     enabled: editor?.enabled ?? false,
     ownerEmails: (editor?.ownerEmails ?? []).map((email) => email.trim().toLowerCase()),
@@ -136,24 +209,50 @@ export function buildEditorConfig(config: WorkerSiteConfig): EditorConfig {
     ignoredChecks: [...(editor?.ignoredChecks ?? [])],
     productionBranch: config.domain.productionBranch ?? "main",
     uploads: { ...DEFAULT_UPLOADS, ...(editor?.uploads ?? {}), types: [...(editor?.uploads?.types ?? DEFAULT_UPLOADS.types)] },
+    fixedBrand: config.fixedBrand === true,
+    editMode,
+    ask: { ...DEFAULT_ASK_SETTINGS, ...(editor?.editMode?.ai ?? {}), enabled: editMode && editor?.editMode?.ai?.enabled === true },
   };
 }
 
 export function buildWorkerConfig(config: WorkerSiteConfig): WorkerConfig {
-  const { domain } = config;
+  const { contact, domain } = config;
   return {
     businessName: config.business.name,
+    siteEmail: contact.siteEmail,
+    fromName: contact.fromName,
+    replyFromName: contact.replyFromName,
+    bookingUrl: contact.schedulerUrl,
     workerName: domain.workerName,
     previewHostSuffix: domain.previewHostSuffix,
-    forms: { ...DEFAULT_FORM_SETTINGS, ...(config.forms ?? {}) },
-    contact: {
-      siteEmail: config.contact?.siteEmail ?? null,
-      fromName: config.contact?.fromName ?? config.business.name,
-      replyFromName: config.contact?.replyFromName ?? config.business.name,
-      pipelineUrl: config.contact?.pipelineUrl ?? null,
-      sheetTabs: { forms: config.contact?.sheetTabs.forms ?? "Forms", formsPreview: config.contact?.sheetTabs.formsPreview ?? "Forms preview" },
+    sheetWriter: contact.sheetWriter,
+    sheetTabs: {
+      production: contact.sheetTabs.production,
+      preview: contact.sheetTabs.preview,
+      forms: contact.sheetTabs.forms ?? "Forms",
+      formsPreview: contact.sheetTabs.formsPreview ?? "Forms preview",
+      giftCards: contact.sheetTabs.giftCards ?? "Gift cards",
+      giftCardsPreview: contact.sheetTabs.giftCardsPreview ?? "Gift cards preview",
+      bookings: contact.sheetTabs.bookings ?? "Bookings",
+      bookingsPreview: contact.sheetTabs.bookingsPreview ?? "Bookings preview",
     },
+    paypalTabs: {
+      orders: contact.paypalTabs?.orders ?? "PayPal orders",
+      ordersPreview: contact.paypalTabs?.ordersPreview ?? "PayPal orders preview",
+      uses: contact.paypalTabs?.uses ?? "Gift card uses",
+      usesPreview: contact.paypalTabs?.usesPreview ?? "Gift card uses preview",
+    },
+    destination: contact.destination ?? "sheet",
+    pipelineUrl: contact.pipelineUrl ?? null,
+    autoReply: buildAutoReply(config),
+    emailColors: { ...contact.emailColors },
+    forms: { ...DEFAULT_FORM_SETTINGS, ...(config.forms ?? {}) },
+    payments: config.payments ? { ...config.payments } : null,
+    booking: config.booking ? { calendarId: config.booking.calendarId, busyCalendarIds: [...config.booking.busyCalendarIds], previewCalendarId: config.booking.previewCalendarId ?? null } : null,
+    giftCardRedemption: config.giftCardRedemption === true && Boolean(config.payments) && Boolean(config.booking),
+    timeZone: config.business.timeZone ?? "UTC",
     editor: buildEditorConfig(config),
+    tryIt: buildTryItConfig(config),
   };
 }
 

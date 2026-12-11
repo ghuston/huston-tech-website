@@ -1,7 +1,18 @@
 // The content check: judges page files against the block registry and returns problems in plain words, each naming the
 // file, the block number and the field. Pure (no file access): the caller passes the pages and a small view of the repo.
 // Import-free apart from its siblings, so Node scripts and Next both load it.
-import { COLLECTION_KINDS } from "../collections/schema.ts";
+import { BOOKING_FORM_ID } from "../booking/schema.ts";
+import {
+  CATALOG_BLOCK,
+  ID_RE,
+  MAX_ITEM_FILTER_VALUES,
+  MAX_ITEM_OPTIONS,
+  PRICE_MAX,
+  QUOTE_FORM_ID,
+} from "../catalog/schema.ts";
+import type { CatalogSettings, PricingTable } from "../catalog/schema.ts";
+import { BLOG_PATH } from "../lib/blog.ts";
+import { COLLECTION_KINDS, SLUG_RE } from "../collections/schema.ts";
 import { CONTACT_FORM_ID, SHOWCASE_FORM_ID } from "../forms/schema.ts";
 import type { FormStatus } from "../forms/schema.ts";
 import { BUILT_IN_RHYTHMS, rhythmTable } from "./rhythm.ts";
@@ -18,8 +29,12 @@ import {
   IMAGE_FOCUS,
   IMAGE_SHAPES,
   MENU_PLACES,
+  PAGE_PATH_RE,
   REQUIRED_LIVE,
+  RESERVED_FIRST_SEGMENTS,
   RESERVED_PATHS,
+  THANKS_PATH,
+  VAGUE_LINK_TEXT,
   fileForPath,
   pathForFile,
 } from "./schema.ts";
@@ -36,6 +51,11 @@ export type Context = {
   uploadNames?: ReadonlyMap<string, string>;
   /** Form id to status: what a `form` field may name. Missing or null means the site has no forms. */
   forms?: ReadonlyMap<string, FormStatus> | null;
+  /**
+   * The catalog the site has, for the catalog field kinds. Missing means only the shape of those values is checked (registry
+   * examples). `items` is the slugs of the live catalog items a `catalog-item` field may name.
+   */
+  catalog?: { settings: CatalogSettings | null; pricing: PricingTable | null; items?: ReadonlySet<string> };
 };
 export type PageFile = { file: string; data: unknown; error?: string };
 
@@ -44,7 +64,6 @@ const MENU_KEYS = ["label", "order", "places"];
 /** Optional menu fields: `anchor` makes the link `path#anchor`. */
 const MENU_OPTIONAL_KEYS = ["anchor"];
 const BLOCK_KEYS = ["type", "variant", "anchor", "content"];
-const PATH_RE = /^(?:\/|\/[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const ANCHOR_RE = /^[a-z][a-z0-9-]{0,39}$/;
 const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const IMAGE_RE = /^\/images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
@@ -100,7 +119,24 @@ function altProblem(text: string): string | null {
   return null;
 }
 
+// Spaces, punctuation and arrows that link text may start or end with ("→ Read more", "Learn more »").
+const LINK_TEXT_TRIM = new Set([..." \t\n.,;:!?…→←»«›‹><–—-"]);
+
+/** Why link text is too vague to say where the link goes, or null. `what` names it for the message, such as "the button text". */
+export function vagueLinkProblem(text: string, what: string): string | null {
+  const chars = [...text.toLowerCase()];
+  let start = 0;
+  let end = chars.length;
+  while (start < end && LINK_TEXT_TRIM.has(chars[start] as string)) start += 1;
+  while (end > start && LINK_TEXT_TRIM.has(chars[end - 1] as string)) end -= 1;
+  const plain = chars.slice(start, end).join("").replace(/\s+/g, " ");
+  if (!VAGUE_LINK_TEXT.includes(plain)) return null;
+  return `${what} "${text.trim()}" does not say where the link goes. Name the page or action, such as "See our services".`;
+}
+
 const LINK_HELP = "Use /page, /page#anchor, https://..., mailto:, tel:, @booking or a PDF like /files/price-sheet-k3x9q2mz.pdf.";
+
+const TRY_IT_SUFFIX = "?try-it";
 
 /** Why a link is not allowed, or null. */
 function linkProblem(href: string, ctx: Context): string | null {
@@ -134,13 +170,16 @@ function linkProblem(href: string, ctx: Context): string | null {
     return ctx.repo.fileExists(href) ? null : "is not a file in public/files/. Upload it first";
   }
   if (href.startsWith("/")) {
-    const hash = href.indexOf("#");
-    const path = hash === -1 ? href : href.slice(0, hash);
-    const anchor = hash === -1 ? null : href.slice(hash + 1);
-    if (!PATH_RE.test(path) && path !== "/contact/thanks") return `is not a page address. ${LINK_HELP}`;
+    // Try-it mode's way in (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T3): `<page path>?try-it`, nothing after it.
+    const tryIt = href.endsWith(TRY_IT_SUFFIX) && !href.includes("#");
+    const target = tryIt ? href.slice(0, -TRY_IT_SUFFIX.length) : href;
+    const hash = target.indexOf("#");
+    const path = hash === -1 ? target : target.slice(0, hash);
+    const anchor = hash === -1 ? null : target.slice(hash + 1);
+    if (!PAGE_PATH_RE.test(path) && path !== THANKS_PATH) return `is not a page address. ${LINK_HELP}`;
     if (anchor !== null && !ANCHOR_RE.test(anchor)) return `has a section name "${anchor}" that is not lowercase letters, numbers and hyphens`;
     if (ctx.pages === null) return null;
-    if (path === "/contact/thanks") return anchor === null ? null : "points to a section of the thanks page, which has none";
+    if (path === THANKS_PATH) return anchor === null ? null : "points to a section of the thanks page, which has none";
     const page = ctx.pages.get(path);
     if (page === undefined) return `points to ${path}, which is not a page on this site`;
     if (page.status !== "live") return `points to ${path}, which is archived; link to a live page or restore it`;
@@ -211,7 +250,12 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
       return;
     }
     case "action": {
+      const before = out.length;
       checkObject(value, actionFields(field), label, "a button accepts", where, ctx, out);
+      if (out.length === before && isRecord(value) && typeof value["label"] === "string") {
+        const vague = vagueLinkProblem(value["label"], `the button text in ${label}`);
+        if (vague) out.push(`${where}: ${vague}`);
+      }
       return;
     }
     case "image": {
@@ -244,6 +288,8 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
     case "form": {
       if (typeof value !== "string") return say("must be the id of a form, written as text.");
       if (value === CONTACT_FORM_ID) return say(`"${value}" is the contact form, which only the contact-form block shows; pick another form.`);
+      if (value === QUOTE_FORM_ID) return say(`"${value}" is the quote form, which only the quote builder shows; pick another form.`);
+      if (value === BOOKING_FORM_ID) return say(`"${value}" is the booking form, which only the booking section shows; pick another form.`);
       const status = ctx.forms?.get(value);
       if (status === undefined) say(`"${value}" is not a form on this site.`);
       else if (status !== "live") say(`"${value}" is archived; pick a live form or restore it.`);
@@ -263,6 +309,61 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
     case "body":
       checkBody(field, value, label, where, ctx, out);
       return;
+    case "price": {
+      if (value === "ask") return;
+      if (!isRecord(value)) return say('must be { "low": n, "high": n } in whole currency units, or "ask".');
+      for (const key of Object.keys(value)) if (key !== "low" && key !== "high") return say(`has "${key}", which is not part of a price. A price has "low" and "high".`);
+      const { low, high } = value;
+      const whole = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= PRICE_MAX;
+      if (!whole(low) || !whole(high)) return say(`needs a whole "low" and "high" from 0 to ${bigNumber(PRICE_MAX)}.`);
+      if (low > high) say(`has a low of ${bigNumber(low)} above its high of ${bigNumber(high)}.`);
+      return;
+    }
+    case "filter-values": {
+      if (!isRecord(value)) return say("must be an object of filter ids, each with a list of value ids.");
+      const settings = ctx.catalog?.settings ?? null;
+      for (const [filterId, valueIds] of Object.entries(value)) {
+        if (!ID_RE.test(filterId)) return say(`has "${filterId.slice(0, 40)}", which is not a filter id (lowercase words and digits joined by hyphens).`);
+        const filter = settings?.filters.find((f) => f.id === filterId);
+        if (settings !== null && filter === undefined) {
+          say(`names the filter "${filterId}", which is not in src/content/catalog.json. Add it there first.`);
+          continue;
+        }
+        if (!Array.isArray(valueIds) || valueIds.length < 1 || valueIds.length > MAX_ITEM_FILTER_VALUES) {
+          say(`"${filterId}" needs a list of 1 to ${MAX_ITEM_FILTER_VALUES} value ids.`);
+          continue;
+        }
+        const seen = new Set<unknown>();
+        for (const valueId of valueIds) {
+          if (typeof valueId !== "string" || !ID_RE.test(valueId)) say(`"${filterId}" has a value that is not a value id (lowercase words and digits joined by hyphens).`);
+          else if (seen.has(valueId)) say(`"${filterId}" lists "${valueId}" twice.`);
+          else if (filter !== undefined && !filter.values.some((v) => v.id === valueId)) {
+            say(`"${filterId}" names the value "${valueId}", which is not in src/content/catalog.json. Add it there first; a value a piece uses cannot be removed.`);
+          }
+          seen.add(valueId);
+        }
+      }
+      return;
+    }
+    case "option-groups": {
+      if (!Array.isArray(value)) return say("must be a list of option group ids.");
+      if (value.length > MAX_ITEM_OPTIONS) say(`has ${count(value.length, "option group", "option groups")}; a piece takes at most ${MAX_ITEM_OPTIONS}.`);
+      const pricing = ctx.catalog?.pricing ?? null;
+      const seen = new Set<unknown>();
+      for (const groupId of value) {
+        if (typeof groupId !== "string" || !ID_RE.test(groupId)) say("has an entry that is not an option group id (lowercase words and digits joined by hyphens).");
+        else if (seen.has(groupId)) say(`lists "${groupId}" twice.`);
+        else if (pricing !== null && !pricing.groups.some((g) => g.id === groupId)) say(`names the option group "${groupId}", which is not in src/content/pricing.json. Add it there first.`);
+        seen.add(groupId);
+      }
+      return;
+    }
+    case "catalog-item": {
+      if (typeof value !== "string" || !SLUG_RE.test(value)) return say("must be the slug of a catalog piece, written as text.");
+      const items = ctx.catalog?.items;
+      if (items !== undefined && !items.has(value)) say(`"${value}" is not a live piece in the catalog.`);
+      return;
+    }
     case "boolean":
       if (typeof value !== "boolean") say("must be true or false.");
       return;
@@ -355,6 +456,8 @@ function checkInline(value: unknown, label: string, max: number, where: string, 
     if (out.length === before && isRecord(piece)) {
       length += (piece["text"] as string).length;
       visible = true;
+      const vague = vagueLinkProblem(piece["text"] as string, `the link text in ${here}`);
+      if (vague) out.push(`${where}: ${vague}`);
     }
   });
   if (!visible && pieces.every((p) => typeof p === "string")) say("is empty; it needs some text.");
@@ -482,7 +585,7 @@ export function validateRegistry(
       out.push(`${name}: the rhythm "${def.placement.rhythm}" is not defined. Use ${Object.keys(rhythms).join(", ")}, or add it to siteRhythms in src/site-blocks/design.ts.`);
     }
     const onlyOn = def.placement.onlyOn;
-    if (onlyOn !== undefined && !PATH_RE.test(onlyOn)) out.push(`${name}: placement onlyOn "${onlyOn}" must be a page path like /blog.`);
+    if (onlyOn !== undefined && !PAGE_PATH_RE.test(onlyOn)) out.push(`${name}: placement onlyOn "${onlyOn}" must be a page path like /blog.`);
     if (def.collection !== undefined && !(COLLECTION_KINDS as readonly string[]).includes(def.collection)) {
       out.push(`${name}: the collection "${def.collection}" is not one of ${COLLECTION_KINDS.join(", ")}.`);
     }
@@ -535,6 +638,43 @@ function checkString(data: Record<string, unknown>, key: string, min: number, ma
   }
 }
 
+export type SeoEntry = { file: string; title: unknown; description: unknown };
+
+const seoKey = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
+
+/**
+ * Titles and descriptions that repeat one from `earlier` or from an earlier entry in `entries`. The problem lands on the
+ * later file, so search engines can tell each page apart.
+ */
+export function duplicateSeoProblems(earlier: readonly SeoEntry[], entries: readonly SeoEntry[]): string[] {
+  const out: string[] = [];
+  const seen = { title: new Map<string, string>(), description: new Map<string, string>() };
+  const remember = (entry: SeoEntry): void => {
+    for (const key of ["title", "description"] as const) {
+      const text = entry[key];
+      if (typeof text === "string" && seoKey(text) !== "" && !seen[key].has(seoKey(text))) seen[key].set(seoKey(text), entry.file);
+    }
+  };
+  earlier.forEach(remember);
+  for (const entry of entries) {
+    for (const key of ["title", "description"] as const) {
+      const text = entry[key];
+      if (typeof text !== "string" || seoKey(text) === "") continue;
+      const other = seen[key].get(seoKey(text));
+      if (other !== undefined) {
+        out.push(`${entry.file}: the ${key} "${text.trim()}" is the same as ${other}'s; every page needs its own ${key} so search engines can tell the pages apart.`);
+      }
+    }
+    remember(entry);
+  }
+  return out;
+}
+
+/** The live pages' SEO text, for the duplicate check. Archived pages are not built, so they do not count. */
+export function liveSeoEntries(files: readonly PageFile[]): SeoEntry[] {
+  return files.flatMap(({ file, data, error }) => (error === undefined && isRecord(data) && data["status"] === "live" ? [{ file, title: data["title"], description: data["description"] }] : []));
+}
+
 function checkMenu(menu: unknown, file: string, out: string[]): void {
   if (!isRecord(menu)) {
     out.push(`${file}: "menu" must be an object with ${quoted(MENU_KEYS)}.`);
@@ -555,6 +695,8 @@ function checkMenu(menu: unknown, file: string, out: string[]): void {
     else {
       const bad = textProblem(label);
       if (bad) out.push(`${file}: menu "label" ${bad}.`);
+      const vague = vagueLinkProblem(label, 'the menu label');
+      if (vague) out.push(`${file}: ${vague}`);
     }
   }
   if (menu["order"] !== undefined && !Number.isInteger(menu["order"])) out.push(`${file}: menu "order" must be a whole number.`);
@@ -642,6 +784,21 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
 }
 
 /**
+ * Why a two-level path is refused: its first segment already owns the addresses under it. null when the path is fine. An
+ * archived page is not built, so it never meets the catalog's pieces and is judged against the catalog only once it is live
+ * again (page files are never deleted, so it must not fail the check while it waits).
+ */
+function firstSegmentProblem(path: string, catalogPaths: ReadonlySet<string>, live: boolean): string | null {
+  const [first, second] = path.slice(1).split("/");
+  if (second === undefined || first === undefined) return null;
+  const owner = `/${first}`;
+  if (RESERVED_FIRST_SEGMENTS.includes(first)) return `starts with ${owner}, which the site reserves; choose another first word`;
+  if (owner === BLOG_PATH) return `starts with ${owner}, where the posts live; put the page elsewhere`;
+  if (live && catalogPaths.has(owner)) return `starts with ${owner}, the catalog page, whose pieces live under it; put the page elsewhere`;
+  return null;
+}
+
+/**
  * Judges a whole set of page files. Unreadable files are reported by name. Problems come back as plain sentences, in file
  * order; an empty list means the content is good.
  */
@@ -653,6 +810,7 @@ export function validatePages(
     links?: readonly { where: string; href: string }[];
     uploadNames?: ReadonlyMap<string, string>;
     forms?: ReadonlyMap<string, FormStatus>;
+    catalog?: Context["catalog"];
     /** The site's own title and description limits; `null` checks against the template's alone. Default: siteSeoLimits. */
     seo?: SeoLimits | null;
   } = {},
@@ -683,8 +841,10 @@ export function validatePages(
     pages: index,
     ...(extra.uploadNames !== undefined ? { uploadNames: extra.uploadNames } : {}),
     ...(extra.forms !== undefined ? { forms: extra.forms } : {}),
+    ...(extra.catalog !== undefined ? { catalog: extra.catalog } : {}),
   };
 
+  const catalogPaths = new Set(readable.filter((page) => page.data["status"] === "live" && Array.isArray(page.data["blocks"]) && page.data["blocks"].some((block) => isRecord(block) && block["type"] === CATALOG_BLOCK)).map((page) => page.path));
   const fileByPath = new Map<string, string>();
   let headerLinks = 0;
   for (const { file, data, path } of readable) {
@@ -693,8 +853,9 @@ export function validatePages(
 
     if (data["path"] !== undefined) {
       if (typeof data["path"] !== "string") out.push(`${file}: "path" must be text.`);
-      else if ((RESERVED_PATHS as readonly string[]).includes(path)) out.push(`${file}: the path "${path}" is reserved by the site; choose another.`);
-      else if (!PATH_RE.test(path)) out.push(`${file}: the path "${path}" must be / or one lowercase word like /about (letters, numbers and hyphens).`);
+      else if (RESERVED_PATHS.includes(path)) out.push(`${file}: the path "${path}" is reserved by the site; choose another.`);
+      else if (!PAGE_PATH_RE.test(path)) out.push(`${file}: the path "${path}" must be /, one lowercase word like /about, or two like /services/residential (letters, numbers and hyphens; never deeper).`);
+      else if (firstSegmentProblem(path, catalogPaths, data["status"] === "live") !== null) out.push(`${file}: the path "${path}" ${firstSegmentProblem(path, catalogPaths, data["status"] === "live")}.`);
       else {
         if (pathForFile(file) !== path) out.push(`${file}: the file name must match the path. The path "${path}" belongs in ${fileForPath(path)}.`);
         const other = fileByPath.get(path);
@@ -713,6 +874,8 @@ export function validatePages(
     }
     if (data["blocks"] !== undefined) checkBlocks(file, path, data["blocks"], defs, ctx, out);
   }
+
+  out.push(...duplicateSeoProblems([], liveSeoEntries(files)));
 
   for (const { where, href } of extra.links ?? []) {
     if (failedPaths.has(href.split("#")[0] as string)) continue;
