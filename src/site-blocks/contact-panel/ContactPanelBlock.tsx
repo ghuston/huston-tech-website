@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/hl/ContactForm";
 import { ContactFlowArt } from "@/components/illustrations/BrandArt";
 import { Text } from "@/components/ui/Text";
 import { siteConfig } from "@/content/site";
+import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { contactPanelDefinition } from "./definition";
@@ -16,11 +17,15 @@ export function ContactPanelBlock({ content, anchor }: BlockProps<ContentOf<type
     <section>
       <Container className="grid items-start gap-12 split:grid-cols-[5fr_7fr] split:gap-12">
         <div id={anchor} className="scroll-mt-24">
-          <h2 className={h2}>{content.heading}</h2>
-          <p className="mt-4 max-w-narrow text-body">{content.body}</p>
+          <h2 className={h2} {...field("/heading")}>
+            {content.heading}
+          </h2>
+          <p className="mt-4 max-w-narrow text-body" {...field("/body")}>
+            {content.body}
+          </p>
           <div className="mt-6">
             {siteConfig.schedulerUrl ? (
-              <Button href={siteConfig.schedulerUrl} fullWidthOnMobile>
+              <Button href={siteConfig.schedulerUrl} fullWidthOnMobile mark={field("/buttonLabel")}>
                 {content.buttonLabel}
               </Button>
             ) : (
@@ -28,6 +33,7 @@ export function ContactPanelBlock({ content, anchor }: BlockProps<ContentOf<type
                 <button
                   type="button"
                   disabled
+                  {...field("/buttonLabel")}
                   className="inline-flex min-h-13.5 w-full cursor-not-allowed items-center justify-center rounded-btn bg-ink/40 px-6 font-ui text-btn font-semibold text-white md:w-auto md:justify-start"
                 >
                   {content.buttonLabel}

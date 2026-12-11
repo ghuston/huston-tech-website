@@ -2,6 +2,8 @@ import { Button } from "@/components/hl/Button";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TextLink } from "@/components/hl/TextLink";
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
 import { bookCallHref } from "@/components/ui/BookCallButton";
 import { Text } from "@/components/ui/Text";
 import type { BlockProps } from "@/blocks/types";
@@ -15,30 +17,32 @@ export function TextSectionBlock({ content, anchor, headingId }: BlockProps<Cont
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
-        <h2 id={headingId} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
         <p className={paragraphClass[content.width]}>
           {content.inlineLink ? (
             <>
-              {content.body}
-              <TextLink inline href={content.inlineLink.href}>
+              <Marked mark={field("/body")}>{content.body}</Marked>
+              <TextLink inline href={content.inlineLink.href} mark={field("/inlineLink/label")}>
                 {content.inlineLink.label}
               </TextLink>
-              {content.afterLink}
+              <Marked mark={field("/afterLink")}>{content.afterLink}</Marked>
             </>
           ) : (
-            <Text>{content.body}</Text>
+            <Marked mark={field("/body")}>
+              <Text>{content.body}</Text>
+            </Marked>
           )}
         </p>
         {content.more ? (
           <div className="mt-4">
-            <TextLink href={content.more.href}>{content.more.label}</TextLink>
+            <TextLink href={content.more.href} mark={field("/more/label")}>{content.more.label}</TextLink>
           </div>
         ) : null}
         {content.cta ? (
           <div className="mt-8">
-            <Button href={bookCallHref()}>{content.cta}</Button>
+            <Button href={bookCallHref()} mark={field("/cta")}>{content.cta}</Button>
           </div>
         ) : null}
       </Container>

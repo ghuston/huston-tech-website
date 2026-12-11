@@ -12,7 +12,7 @@ export const insightsIndexDefinition = defineBlock({
       help: "Shown only once there are articles. The first is the active one.",
       min: 1,
       max: 10,
-      of: { kind: "text", label: "Category", max: 40 },
+      of: { kind: "text", label: "Category", max: 40, editInPlace: false },
     },
     emptyText: { kind: "text", label: "Line shown while there are no articles", max: 160 },
     askLink: {

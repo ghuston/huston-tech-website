@@ -1,5 +1,7 @@
 import { Container } from "@/components/hl/Container";
 import { TextLink } from "@/components/hl/TextLink";
+import { field } from "@/edit-mode/markers";
+import { Marked } from "@/edit-mode/Marked";
 import { getBusiness } from "@/lib/settings";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -10,7 +12,7 @@ export function ContactNextBlock({ content, headingId }: BlockProps<ContentOf<ty
   return (
     <section aria-labelledby={headingId}>
       <Container>
-        <h2 id={headingId} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
         <ol className="mt-8 max-w-measure space-y-5 text-control leading-list">
@@ -20,13 +22,13 @@ export function ContactNextBlock({ content, headingId }: BlockProps<ContentOf<ty
                 {index + 1}
               </span>
               <span>
-                <strong>{step.lead}</strong> {step.body}
+                <strong {...field(`/steps/${index}/lead`)}>{step.lead}</strong> <Marked mark={field(`/steps/${index}/body`)}>{step.body}</Marked>
               </span>
             </li>
           ))}
         </ol>
         <p className="mt-8 flex flex-wrap items-center gap-x-2 text-control">
-          {content.emailLabel}{" "}
+          <Marked mark={field("/emailLabel")}>{content.emailLabel}</Marked>{" "}
           {email ? (
             <TextLink inline href={`mailto:${email}`}>
               {email}

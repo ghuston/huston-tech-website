@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { InViewOnce } from "@/components/ui/InViewOnce";
 import { siteConfig } from "@/content/site";
+import { fieldAt } from "./fieldAt";
 import { Container } from "./Container";
 import { RingWithDot } from "./Marks";
 import { TextLink } from "./TextLink";
@@ -54,21 +55,25 @@ type AboutTeaserProps = {
   heading: string;
   body: string;
   link: { label: string; href: string };
+  /** Edit mode: where heading, body and link sit in the block ("" for its own content). */
+  pointer?: string;
 };
 
 /** About teaser (docs/STYLE-GUIDE.md §7.22): the headshot in the logo ring, a single-voice H2, one paragraph and a link. */
-export function AboutTeaser({ heading, body, link }: AboutTeaserProps) {
+export function AboutTeaser({ heading, body, link, pointer }: AboutTeaserProps) {
   return (
     <section aria-labelledby="about-teaser-title">
       <Container className="relative z-1 grid items-center gap-7 md:grid-cols-[260px_minmax(0,1fr)] md:gap-18">
         <RingHeadshot className="max-w-portrait md:max-w-none" orbit />
         <div className="max-w-about">
-          <h2 id="about-teaser-title" className="font-ui text-h2 font-bold">
+          <h2 id="about-teaser-title" className="font-ui text-h2 font-bold" {...fieldAt(pointer, "/heading")}>
             {heading}
           </h2>
-          <p className="mt-4 text-body md:mt-4.5">{body}</p>
+          <p className="mt-4 text-body md:mt-4.5" {...fieldAt(pointer, "/body")}>
+            {body}
+          </p>
           <div className="mt-1 md:mt-2">
-            <TextLink href={link.href}>{link.label}</TextLink>
+            <TextLink href={link.href} mark={fieldAt(pointer, "/link/label")}>{link.label}</TextLink>
           </div>
         </div>
       </Container>

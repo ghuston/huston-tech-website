@@ -1,13 +1,15 @@
 import { Text } from "@/components/ui/Text";
+import { field } from "@/edit-mode/markers";
 
 /** A list with a 7px green dot as its bullet, 12px from the text (docs/STYLE-GUIDE.md §7.28, §7.30). Items take **bold** and [[placeholders]]. */
-export function DotList({ items, className = "" }: { items: readonly string[]; className?: string }) {
+/** `pointer` is the list field's pointer (for example "/items"): each item is then marked for Edit mode with its index. */
+export function DotList({ items, className = "", pointer }: { items: readonly string[]; className?: string; pointer?: string }) {
   return (
     <ul className={`space-y-3 text-control leading-list ${className}`}>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item} className="flex gap-3">
           <span aria-hidden="true" className="mt-dot size-1.75 shrink-0 rounded-pill bg-green" />
-          <span>
+          <span {...(pointer ? field(`${pointer}/${index}`) : {})}>
             <Text>{item}</Text>
           </span>
         </li>

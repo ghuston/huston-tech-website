@@ -5,6 +5,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { editableFields } from "../../src/edit-mode/fields";
+import { ABOUT_HEADLINE, HOME_HEADLINE, HOME_HEADLINE_LABEL, HOME_HERO_TITLE } from "./site-home";
 
 // Edit mode in a real browser: the built site, with every /owner/** request answered by the real Worker route code over the
 // editor's fakes (a fake sign-in, fake GitHub, KV and uploads).
@@ -106,11 +107,11 @@ test.describe("Edit mode on the home page", () => {
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await axeClean(page);
 
-    const headline = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+    const headline = page.locator(HOME_HEADLINE).first();
     await expect(headline).toHaveAttribute("tabindex", "0");
     const original = await headline.innerText();
     await activate(page, headline, isMobile);
-    await expect(page.locator('[contenteditable][aria-label="Headline"]')).toBeFocused();
+    await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADLINE_LABEL}"]`)).toBeFocused();
     await axeClean(page);
     // The text being edited is never under the bar.
     const box = await headline.boundingBox();
@@ -125,7 +126,7 @@ test.describe("Edit mode on the home page", () => {
     await expect(headline).toBeFocused();
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await activate(page, headline, isMobile);
-    await expect(page.locator('[contenteditable][aria-label="Headline"]')).toBeFocused();
+    await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADLINE_LABEL}"]`)).toBeFocused();
 
     await page.keyboard.press("Control+A");
     await page.keyboard.type("A headline I typed");
@@ -165,7 +166,7 @@ test.describe("Edit mode on the home page", () => {
 
     await activate(page, bar.getByRole("button", { name: "Undo last change" }), isMobile);
     const undo = page.getByRole("dialog", { name: "Review your changes" });
-    await expect(undo.locator("pre")).toContainText("Hero headline");
+    await expect(undo.locator("pre")).toContainText(`${HOME_HERO_TITLE} ${HOME_HEADLINE_LABEL.toLowerCase()}`);
     await activate(page, undo.getByRole("button", { name: "Publish" }), isMobile);
     await expect(bar.getByText("Change 2: checking")).toBeVisible();
   });
@@ -176,7 +177,7 @@ test.describe("Edit mode on the home page", () => {
     await activate(page, page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "About" }), isMobile);
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.getByRole("region", { name: "Edit mode" })).toBeVisible();
-    await expect(page.locator('[data-block="hero"] [data-hl-f="/title"]').first()).toHaveAttribute("tabindex", "0");
+    await expect(page.locator(ABOUT_HEADLINE).first()).toHaveAttribute("tabindex", "0");
   });
 });
 

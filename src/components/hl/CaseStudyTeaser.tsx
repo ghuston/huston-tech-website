@@ -1,3 +1,4 @@
+import type { FieldMark } from "@/edit-mode/markers";
 import { Picture } from "./Picture";
 import { TextLink } from "./TextLink";
 import { TiltCard } from "./PointerTilt";
@@ -9,6 +10,8 @@ type CaseStudyTeaserProps = {
   linkLabel: string;
   /** The project's screenshot (names blurred), as on Past work. `src` has no extension (see Picture). */
   image?: { src: string; alt: string; width: number; height: number };
+  /** Edit mode marks for the name, the sentence and the link text. */
+  marks?: { name?: FieldMark; body?: FieldMark; link?: FieldMark };
 };
 
 /**
@@ -16,13 +19,17 @@ type CaseStudyTeaserProps = {
  * the text, and beside it on wide screens. The card is not a link itself; its "Read the project" link is, and keyboard
  * focus on it shows the glow centered (no tilt).
  */
-export function CaseStudyTeaser({ name, body, href, linkLabel, image }: CaseStudyTeaserProps) {
+export function CaseStudyTeaser({ name, body, href, linkLabel, image, marks }: CaseStudyTeaserProps) {
   const text = (
     <div>
-      <h3 className="font-ui text-item font-semibold">{name}</h3>
-      <p className="mt-2 text-control leading-list">{body}</p>
+      <h3 className="font-ui text-item font-semibold" {...marks?.name}>
+        {name}
+      </h3>
+      <p className="mt-2 text-control leading-list" {...marks?.body}>
+        {body}
+      </p>
       <div className="mt-2">
-        <TextLink href={href}>{linkLabel}</TextLink>
+        <TextLink href={href} mark={marks?.link}>{linkLabel}</TextLink>
       </div>
     </div>
   );

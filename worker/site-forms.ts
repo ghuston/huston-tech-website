@@ -1,6 +1,7 @@
 import { honeypot } from "../src/content/contact-fields.ts";
 import { formFiles } from "../src/forms/registry.generated.ts";
 import { BOOKING_FORM_ID } from "../src/booking/schema.ts";
+import { QUOTE_FORM_ID } from "../src/catalog/schema.ts";
 import { CONTACT_FORM_ID, FORM_ID_RE, type FormDefinition } from "../src/forms/schema.ts";
 import { parseForm, validateSubmission } from "../src/forms/validate.ts";
 import { workerConfig, type WorkerConfig } from "./config.ts";
@@ -43,12 +44,13 @@ export type FormSource = readonly { id: string; data: unknown }[];
 export type FormLookup = { kind: "found"; def: FormDefinition } | { kind: "missing" } | { kind: "invalid" };
 
 /**
- * The live definition for an id. Unknown, archived, the contact id and the booking id are "missing" (404); a file that
- * fails the shared check is "invalid". The booking form is bound in code to the booking block and its own routes, like
- * the contact form: never a generic form (as in the template's worker/forms.ts).
+ * The live definition for an id. Unknown, archived, the contact id, the booking id and the quote id are "missing" (404);
+ * a file that fails the shared check is "invalid". The booking form is bound in code to the booking block and its own
+ * routes, like the contact form (as in the template's worker/forms.ts). The quote form needs the template's catalog
+ * extras (worker/quote.ts), which this site's forms route does not run, so it is never answered as a generic form here.
  */
 export function findForm(config: WorkerConfig, source: FormSource, id: string): FormLookup {
-  if (!FORM_ID_RE.test(id) || id === CONTACT_FORM_ID || id === BOOKING_FORM_ID) return { kind: "missing" };
+  if (!FORM_ID_RE.test(id) || id === CONTACT_FORM_ID || id === BOOKING_FORM_ID || id === QUOTE_FORM_ID) return { kind: "missing" };
   const file = source.find((entry) => entry.id === id);
   if (!file) return { kind: "missing" };
   const raw = file.data as { status?: unknown } | null;

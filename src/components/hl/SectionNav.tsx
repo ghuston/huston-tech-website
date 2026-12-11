@@ -1,19 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { FieldMark } from "@/edit-mode/markers";
 
 type SectionNavProps = {
   label: string;
   items: readonly { label: string; href: string }[];
   /** The Services sub-nav sticks under the header (§7.28); the Past Work section nav does not (§7.30). */
   sticky?: boolean;
+  /** Edit mode marks for each link's text, in order (pass with `clientMarks`). */
+  marks?: { items: readonly FieldMark[] };
 };
 
 /**
  * In-page section links. An IntersectionObserver keeps the current section's underline drawn (`aria-current`);
  * without JS no link is marked and every link still jumps to its section. Native scrolling is never touched.
  */
-export function SectionNav({ label, items, sticky = false }: SectionNavProps) {
+export function SectionNav({ label, items, sticky = false, marks }: SectionNavProps) {
   const [current, setCurrent] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,14 +47,16 @@ export function SectionNav({ label, items, sticky = false }: SectionNavProps) {
     <nav aria-label={label} className={`hl-secnav ${position}`}>
       <div className="mx-auto w-full max-w-page px-5 md:px-10">
         <ul className="-mx-5 flex gap-7 overflow-x-auto px-5 md:mx-0 md:px-0">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <li key={item.href} className="shrink-0">
               <a
                 href={item.href}
                 aria-current={current === item.href.slice(1) ? "location" : undefined}
                 className="inline-flex min-h-11 items-center whitespace-nowrap font-ui text-chip font-medium"
               >
-                <span className="hl-u">{item.label}</span>
+                <span className="hl-u" {...marks?.items[index]}>
+                  {item.label}
+                </span>
               </a>
             </li>
           ))}

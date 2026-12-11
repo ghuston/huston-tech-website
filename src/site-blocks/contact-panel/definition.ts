@@ -9,7 +9,7 @@ export const contactPanelDefinition = defineBlock({
     heading: { kind: "text", label: "Booking heading", max: 60 },
     body: { kind: "text", label: "Booking sentence", max: 240 },
     buttonLabel: { kind: "text", label: "Booking button label", max: 40 },
-    unsetNote: { kind: "text", label: "Note shown until a booking link is set", max: 80, help: "Only ever seen while the site has no scheduler link; it fails the launch check on purpose." },
+    unsetNote: { kind: "text", label: "Note shown until a booking link is set", max: 80, editInPlace: false, help: "Only ever seen while the site has no scheduler link; it fails the launch check on purpose." },
   },
   variants: [{ name: "default", description: "Booking column on the left, the note form on the right (form first on phones)." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", joinsHero: true, plainWrapper: true },

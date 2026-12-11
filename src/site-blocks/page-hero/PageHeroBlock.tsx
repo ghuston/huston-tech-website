@@ -1,6 +1,8 @@
 import { Button } from "@/components/hl/Button";
 import { PageHeroInner } from "@/components/hl/PageHero";
 import { TextLink } from "@/components/hl/TextLink";
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
 import { bookCallHref } from "@/components/ui/BookCallButton";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -10,19 +12,26 @@ import type { pageHeroDefinition } from "./definition";
 export function PageHeroBlock({ content, primary }: BlockProps<ContentOf<typeof pageHeroDefinition.fields>>) {
   const intro = content.introLink ? (
     <>
-      {content.intro}
-      <TextLink inline href={content.introLink.href}>
+      <Marked mark={field("/intro")}>{content.intro}</Marked>
+      <TextLink inline href={content.introLink.href} mark={field("/introLink/label")}>
         {content.introLink.label}
       </TextLink>
-      {content.introAfter}
+      <Marked mark={field("/introAfter")}>{content.introAfter}</Marked>
     </>
   ) : (
     content.intro
   );
   return (
     <section>
-      <PageHeroInner ringOnTop headingLevel={primary ? "h1" : "h2"} eyebrow={content.eyebrow} title={content.title} intro={intro}>
-        {content.cta ? <Button href={bookCallHref()}>{content.cta}</Button> : null}
+      <PageHeroInner
+        ringOnTop
+        headingLevel={primary ? "h1" : "h2"}
+        eyebrow={content.eyebrow}
+        title={content.title}
+        intro={intro}
+        marks={{ eyebrow: field("/eyebrow"), title: field("/title"), intro: content.introLink ? undefined : field("/intro") }}
+      >
+        {content.cta ? <Button href={bookCallHref()} mark={field("/cta")}>{content.cta}</Button> : null}
       </PageHeroInner>
     </section>
   );

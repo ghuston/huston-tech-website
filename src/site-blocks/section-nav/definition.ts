@@ -6,7 +6,7 @@ export const sectionNavDefinition = defineBlock({
   description: "A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.",
   source: "site",
   fields: {
-    label: { kind: "text", label: "Name of the navigation, for screen readers", max: 40 },
+    label: { kind: "text", label: "Name of the navigation, for screen readers", max: 40, editInPlace: false },
     sticky: { kind: "boolean", label: "Stays under the header while scrolling", required: false },
     items: {
       kind: "list",
@@ -18,7 +18,7 @@ export const sectionNavDefinition = defineBlock({
         label: "Link",
         fields: {
           label: { kind: "text", label: "Link text", max: 30 },
-          href: { kind: "text", label: "Section address", max: 40, help: "A # and the anchor of a block further down this page, such as #websites." },
+          href: { kind: "text", label: "Section address", max: 40, editInPlace: false, help: "A # and the anchor of a block further down this page, such as #websites." },
         },
       },
     },

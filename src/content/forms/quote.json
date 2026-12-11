@@ -1,6 +1,6 @@
 {
   "name": "Quote request",
-  "status": "archived",
+  "status": "live",
   "fields": [
     { "id": "name", "type": "short-text", "label": "Your name", "purpose": "name", "max": 100, "required": true, "error": "Please add your name." },
     { "id": "email", "type": "email", "label": "Email", "required": true, "error": "That email doesn't look quite right." },

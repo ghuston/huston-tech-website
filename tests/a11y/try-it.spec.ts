@@ -5,6 +5,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
+import { HOME_HEADLINE, HOME_HEADLINE_POINTER } from "./site-home";
 
 // Try-it mode in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T12): the built site, opened the
 // way a visitor opens it. Nothing here is signed in, and no request may go to the owner's routes or write anything.
@@ -82,7 +83,7 @@ test("a visitor opens ?try-it, changes a headline, resets, and exits; nothing is
   await expect(bar.getByRole("button", { name: "Undo last change" })).toBeHidden();
   await axeClean(page);
 
-  const headline = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+  const headline = page.locator(HOME_HEADLINE).first();
   await expect(headline).toHaveAttribute("tabindex", "0");
   const original = await headline.innerText();
   await activate(page, headline, mobile);
@@ -105,12 +106,12 @@ test("a visitor opens ?try-it, changes a headline, resets, and exits; nothing is
   await Promise.all([page.waitForEvent("load"), activate(page, bar.getByRole("button", { name: "Reset" }), mobile)]);
   await expect(bar).toBeVisible();
   await expect(bar.getByText("No changes yet")).toBeVisible();
-  await expect(page.locator('[data-block="hero"] [data-hl-f="/title"]').first()).toHaveText(original);
+  await expect(page.locator(HOME_HEADLINE).first()).toHaveText(original);
 
   await activate(page, bar.getByRole("button", { name: "Exit" }), mobile);
   await expect(page).not.toHaveURL(/try-it/);
   await expect(page.getByRole("region", { name: "Edit mode demo" })).toHaveCount(0);
-  await expect(page.locator('[data-block="hero"] [data-hl-f="/title"]').first()).toHaveText(original);
+  await expect(page.locator(HOME_HEADLINE).first()).toHaveText(original);
   expect(seen.some((r) => new URL(r.url()).pathname === "/_try-it/editor.js")).toBe(true);
   expectNoWrites(seen);
 });
@@ -208,7 +209,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up butt
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: "/blocks/0/content/title", text: "Asked headline" }] }),
+        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: HOME_HEADLINE_POINTER, text: "Asked headline" }] }),
       });
       return;
     }
@@ -234,7 +235,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up butt
 
   expect(sent).toHaveLength(1);
   expect(sent[0]).toMatchObject({ page: "/", block: null, ask: "Make the headline different", edits: [], token: "test-token-1" });
-  const headline = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+  const headline = page.locator(HOME_HEADLINE).first();
   await expect(headline).toHaveText("Asked headline");
   await expect(bar.getByText("1 change, only in this tab", { exact: true })).toBeVisible();
   await expect(bar.getByRole("button", { name: "Demo asks used up today" })).toHaveAttribute("aria-disabled", "true");

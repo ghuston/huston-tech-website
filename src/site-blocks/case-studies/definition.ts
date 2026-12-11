@@ -21,7 +21,7 @@ export const caseStudiesDefinition = defineBlock({
           heading: { kind: "text", label: "Title", max: 120 },
           client: { kind: "text", label: "Client name", max: 60 },
           meta: { kind: "list", label: "Tags under the client name", min: 1, max: 5, of: { kind: "text", label: "Tag", max: 60 } },
-          testimonialId: { kind: "text", label: "The client's quote (its file name in the testimonials collection)", max: 40 },
+          testimonialId: { kind: "text", label: "The client's quote (its file name in the testimonials collection)", max: 40, editInPlace: false },
           quoteHeading: { kind: "text", label: "Heading above the quote", max: 40 },
           screenshots: {
             kind: "list",
@@ -32,8 +32,8 @@ export const caseStudiesDefinition = defineBlock({
               kind: "object",
               label: "Screenshot",
               fields: {
-                src: { kind: "text", label: "File under public/, with its extension", max: 80 },
-                alt: { kind: "text", label: "What the screenshot shows", max: 200 },
+                src: { kind: "text", label: "File under public/, with its extension", max: 80, editInPlace: false },
+                alt: { kind: "text", label: "What the screenshot shows", max: 200, editInPlace: false },
                 width: { kind: "number", label: "Width in pixels", min: 100, max: 4000 },
                 height: { kind: "number", label: "Height in pixels", min: 100, max: 4000 },
               },
@@ -60,7 +60,7 @@ export const caseStudiesDefinition = defineBlock({
       kind: "object",
       label: "The short project under the case studies",
       fields: {
-        id: { kind: "text", label: "Its address on the page", max: 40 },
+        id: { kind: "text", label: "Its address on the page", max: 40, editInPlace: false },
         heading: { kind: "text", label: "Title", max: 80 },
         tag: { kind: "text", label: "Tag", max: 60 },
         description: { kind: "text", label: "Description", max: 300 },

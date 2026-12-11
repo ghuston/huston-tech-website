@@ -17,7 +17,7 @@ export const homeHeroDefinition = defineBlock({
       label: "Link beside the button",
       fields: {
         label: { kind: "text", label: "Link text", max: 60 },
-        href: { kind: "text", label: "Section it jumps to, written #name", max: 40 },
+        href: { kind: "text", label: "Section it jumps to, written #name", max: 40, editInPlace: false },
       },
     },
     stack: {
@@ -25,7 +25,7 @@ export const homeHeroDefinition = defineBlock({
       label: "The card stack",
       help: "All names on the cards are invented stand-ins; no real person's data.",
       fields: {
-        ariaLabel: { kind: "text", label: "What the picture shows, for screen readers", max: 300 },
+        ariaLabel: { kind: "text", label: "What the picture shows, for screen readers", max: 300, editInPlace: false },
         board: {
           kind: "object",
           label: "The owner's board",

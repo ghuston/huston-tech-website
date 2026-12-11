@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
+import { HOME_HEADLINE } from "./site-home";
 
 // The ask box in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-2-design.md, A12): the built site, every
 // /owner/** request answered by the real Worker route code over the editor's fakes, with a scripted fake AI. The fake
@@ -78,7 +79,7 @@ async function activate(page: Page, target: Locator, mobile: boolean): Promise<v
   }
 }
 
-const headline = (page: Page): Locator => page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+const headline = (page: Page): Locator => page.locator(HOME_HEADLINE).first();
 const askButton = (bar: Locator): Locator => bar.getByRole("button", { name: "Ask", exact: true });
 const dialogOf = (page: Page): Locator => page.getByRole("dialog", { name: "Ask for a change" });
 

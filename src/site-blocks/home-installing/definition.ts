@@ -33,11 +33,11 @@ export const homeInstallingDefinition = defineBlock({
         fields: {
           key: { kind: "choice", label: "Which screen", options: ["today", "pipeline", "brief", "rule"] },
           label: { kind: "text", label: "Name", max: 30 },
-          alt: { kind: "text", label: "What the screen shows", max: 160 },
+          alt: { kind: "text", label: "What the screen shows", max: 160, editInPlace: false },
         },
       },
     },
-    screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60 },
+    screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60, editInPlace: false },
     screensNote: { kind: "text", label: "Line under the screens", max: 30 },
     line: { kind: "text", label: "Closing sentence", max: 320 },
     link: {

@@ -33,7 +33,7 @@ const BASE: WorkerSiteConfig = {
 
 const FORMS = [
   {
-    id: "quote",
+    id: "project-request",
     data: {
       name: "Quote request",
       status: "live",
@@ -120,7 +120,7 @@ function env(overrides: Partial<ContactEnv> = {}, limit?: (key: string) => void)
   };
 }
 
-function post(body: unknown, { id = "quote", origin = ORIGIN, host = ORIGIN, raw }: { id?: string; origin?: string; host?: string; raw?: string } = {}): Request {
+function post(body: unknown, { id = "project-request", origin = ORIGIN, host = ORIGIN, raw }: { id?: string; origin?: string; host?: string; raw?: string } = {}): Request {
   return new Request(`${host}/api/forms/${id}`, {
     method: "POST",
     headers: { origin, "content-type": "application/json", "sec-fetch-site": "same-origin", "cf-connecting-ip": "203.0.113.9" },
@@ -210,7 +210,7 @@ describe("routing", () => {
   });
 
   test("other methods are 405", async () => {
-    const response = await makeWorker().fetch(new Request(`${ORIGIN}/api/forms/quote`), env());
+    const response = await makeWorker().fetch(new Request(`${ORIGIN}/api/forms/project-request`), env());
     assert.equal(response.status, 405);
     assert.equal(response.headers.get("allow"), "POST");
   });
@@ -267,7 +267,7 @@ describe("rate limit", () => {
       }),
       env({}, (key) => keys.push(key)),
     );
-    assert.deepEqual(keys, ["quote:203.0.113.9", "203.0.113.9"]);
+    assert.deepEqual(keys, ["project-request:203.0.113.9", "203.0.113.9"]);
   });
 
   test("a refusal is 429", async () => {

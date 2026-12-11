@@ -1,4 +1,5 @@
 import { InViewOnce } from "@/components/ui/InViewOnce";
+import { fieldAt } from "./fieldAt";
 import { CircleTick } from "./Tick";
 
 type TalkPair = { said: string; result: string };
@@ -9,15 +10,18 @@ type TalkPair = { said: string; result: string };
  * it is 35% in view each bubble slides in and its tick draws, pair by pair (`--i`, hl.css). Without JS or with reduced
  * motion the pairs simply show.
  */
-export function TalkPairs({ pairs }: { pairs: readonly TalkPair[] }) {
+/** `pointer` is the list field's pointer in the block (for example "/pairs"); with it, each line is marked for Edit mode. */
+export function TalkPairs({ pairs, pointer }: { pairs: readonly TalkPair[]; pointer?: string }) {
   return (
     <InViewOnce as="ul" className="hl-pairs flex flex-col gap-5.5 md:gap-6.5" threshold={0.35}>
-      {pairs.map((pair) => (
+      {pairs.map((pair, index) => (
         <li key={pair.said} data-pair="" className="flex flex-col gap-2">
-          <p className="hl-bubble self-end">{pair.said}</p>
+          <p className="hl-bubble self-end" {...fieldAt(pointer, `/${index}/said`)}>
+            {pair.said}
+          </p>
           <p className="flex gap-2 text-chip leading-blurb">
             <CircleTick draw className="mt-0.5 size-4.5 flex-none" />
-            <span>{pair.result}</span>
+            <span {...fieldAt(pointer, `/${index}/result`)}>{pair.result}</span>
           </p>
         </li>
       ))}

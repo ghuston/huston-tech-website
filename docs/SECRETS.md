@@ -8,7 +8,7 @@ nothing here should be pasted into chat, a pull request, an issue or a log.
 
 ## Where a submission is saved on this site
 
-The contact form (`worker/contact.ts`) and every other form (`POST /api/forms/<id>`, `worker/forms.ts`) save the same way:
+The contact form (`worker/site-contact.ts`) and every other form (`POST /api/forms/<id>`, `worker/site-forms.ts`) save the same way:
 
 1. **The Pipeline app** (`https://pipeline.hustonlogic.com/intake`), production only, while `INTAKE_SECRET` is set.
 2. **The Google Sheet** when the app is not set up, did not take it, or the request is a preview. The Worker signs in to Google as

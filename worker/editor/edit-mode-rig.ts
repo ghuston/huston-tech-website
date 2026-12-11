@@ -82,7 +82,8 @@ function offeredFields(body: unknown): { id: string; label: string }[] {
 /** The headline's id when one is offered, else the first field's; and the field after it. */
 function headlineAndNext(body: unknown): [string, string] {
   const fields = offeredFields(body);
-  const at = Math.max(0, fields.findIndex((field) => field.label === "Headline"));
+  // "Headline" on the library hero; this site's home hero labels its first line "Headline, line 1 (first voice)".
+  const at = Math.max(0, fields.findIndex((field) => field.label === "Headline" || field.label.startsWith("Headline,")));
   return [fields[at]?.id ?? "f1", fields[at + 1]?.id ?? "f2"];
 }
 

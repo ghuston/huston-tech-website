@@ -1,3 +1,4 @@
+import { fieldAt } from "./fieldAt";
 import { Picture } from "./Picture";
 import { TiltCard } from "./PointerTilt";
 
@@ -12,6 +13,8 @@ type PhoneScreensProps = {
   note: string;
   /** From 1280px the frames share the row's width instead of keeping 156px (Home, where the row is a narrow column). */
   fluid?: boolean;
+  /** Edit mode: the screens list's pointer in the block (for example "/screens"), and the pointer of the note under the row. */
+  pointer?: { screens: string; note: string };
 };
 
 /**
@@ -23,6 +26,7 @@ export function PhoneScreens({
   label,
   note,
   fluid = false,
+  pointer,
 }: PhoneScreensProps) {
   return (
     <div>
@@ -35,7 +39,7 @@ export function PhoneScreens({
         <ul
           className={`flex w-max gap-3.5 md:gap-4 ${fluid ? "xl:grid xl:w-full xl:auto-cols-fr xl:grid-flow-col" : ""}`}
         >
-          {screens.map((screen) => (
+          {screens.map((screen, index) => (
             <li
               key={screen.key}
               className={`w-37.5 flex-none snap-start md:w-39 ${fluid ? "xl:w-auto" : ""}`}
@@ -49,14 +53,16 @@ export function PhoneScreens({
                   className="block h-auto w-full rounded-card"
                 />
               </TiltCard>
-              <p className="mt-2 text-center font-ui text-note font-medium text-ink-2">
+              <p className="mt-2 text-center font-ui text-note font-medium text-ink-2" {...fieldAt(pointer?.screens, `/${index}/label`)}>
                 {screen.label}
               </p>
             </li>
           ))}
         </ul>
       </div>
-      <p className="mt-1 font-ui text-note text-ink-2">{note}</p>
+      <p className="mt-1 font-ui text-note text-ink-2" {...fieldAt(pointer?.note, "")}>
+        {note}
+      </p>
     </div>
   );
 }

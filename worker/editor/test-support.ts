@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { DEFAULT_UPLOADS, type EditorConfig } from "../config.ts";
 import { DEFAULT_ASK_SETTINGS } from "./edit-mode/ask/contract.ts";
 import { registry as libraryRegistry } from "../../src/blocks/definitions.ts";
@@ -83,10 +84,11 @@ export class FakeAssets implements AssetsLike {
   }
 }
 
-const REPO = new URL("../../", import.meta.url);
+// From the working directory, not import.meta.url: Playwright loads this file as CommonJS (tests/a11y/edit-mode*.spec.ts).
+const REPO = pathToFileURL(`${process.cwd()}/`);
 // The settings files, example items and /blog page the tests seed come from worker/editor/fixtures (the template's own
 // examples), not from src/content: this site's real settings and items are its own, and the tests must not depend on them.
-const FIXTURES = new URL("./fixtures/", import.meta.url);
+const FIXTURES = new URL("worker/editor/fixtures/", REPO);
 const template = (path: string): string => readFileSync(new URL(path, FIXTURES), "utf8");
 const repoFile = (path: string): string => readFileSync(new URL(path, REPO), "utf8");
 

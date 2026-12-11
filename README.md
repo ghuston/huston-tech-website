@@ -17,7 +17,7 @@ Permanent architecture, security and content rules are in [`AGENTS.md`](./AGENTS
 | `/insights` | Insights ("coming soon" until the first article) |
 | `/contact` | Scheduler placeholder and the contact form (`?topic=website` or `?topic=system` preselects the need; an old `?topic=workflow` link is treated as `system`) |
 | `/contact/thanks` | Form confirmation, reached only after a real send (noindex) |
-| `POST /api/contact` | The contact form Worker (`worker/contact.ts`), not a page |
+| `POST /api/contact` | The contact form Worker (`worker/site-contact.ts`), not a page |
 | `/privacy` | Privacy policy (draft, needs review) |
 | `/blocks` | The block showcase: every block with its example content (noindex; built for previews, CI and local builds, removed from the production build) |
 | `404` | Not found |
@@ -167,7 +167,7 @@ With no ID set, `public/_headers` is the same as before. Country Google domains 
 
 ## Contact form
 
-The form on `/contact` (`src/components/hl/ContactForm.tsx`) posts JSON to `POST /api/contact`, handled by a small Worker script, `worker/contact.ts`. `wrangler.jsonc` runs the Worker **only for `/api/*`** (`run_worker_first`); every page and file is still the static export in `./out`.
+The form on `/contact` (`src/components/hl/ContactForm.tsx`) posts JSON to `POST /api/contact`, handled by a small Worker script, `worker/site-contact.ts` (this site's own; `worker/contact.ts` is the template's Worker, which this site uses only for the routes it keeps off, see AGENTS.md, `worker/`). `wrangler.jsonc` runs the Worker **only for `/api/*`** (`run_worker_first`); every page and file is still the static export in `./out`.
 
 **What one submission does**, in order: same-origin check, JSON only, at most 16 KB; rate limit (5 per minute per IP, the `CONTACT_RATE_LIMIT` binding); spam-trap field (`company_fax`, refused with an honest error); the same validation as the form (`src/lib/contact-validation.ts`); Cloudflare Turnstile verified server-side (hostname and `action: "contact"` must match). Then it sends the lead to Grant's Pipeline app (`POST https://pipeline.hustonlogic.com/intake`, server to server, secret in the `X-Intake-Secret` header; the form's other answers go into the message text, labelled). If `INTAKE_SECRET` is not set yet, or the app does not answer with a 2xx, it appends a row to Grant's Google Sheet instead. Then it emails the submission to grant@hustonlogic.com (Reply-To = the visitor) with a "Saved to:" line saying where it landed, and sends the visitor the B7b automatic reply. Previews never call the app. The notification is **plain text only**, through Resend, from `Huston Logic <grant@hustonlogic.com>`. The automatic reply is multipart (HTML + plain text, same words) from `Grant Huston <grant@hustonlogic.com>`, with `Auto-Submitted: auto-replied` and `X-Auto-Response-Suppress: All` headers. The Sheet is written with `valueInputOption=RAW`, and cells starting with `= + - @` get a leading `'`.
 
@@ -353,6 +353,6 @@ src/
   content/        typed copy and site settings (single source of truth)
   lib/            fonts, metadata, JSON-LD, routes and text-token helpers
 scripts/          placeholder gate, static preview server
-worker/           contact form Worker (POST /api/contact), the other forms (POST /api/forms/<id>, worker/forms.ts), the site editor when it is on (worker/editor, worker/uploads; docs/EDITING.md), and their tests
+worker/           contact form Worker (POST /api/contact), the other forms (POST /api/forms/<id>, worker/site-forms.ts), the site editor when it is on (worker/editor, worker/uploads; docs/EDITING.md), and their tests
 public/_headers   Cloudflare Workers security and cache headers (static files)
 ```
