@@ -4,12 +4,18 @@ import { Button } from "./Button";
 import { Container } from "./Container";
 import { Door } from "./Door";
 import { Glow } from "./Glow";
+import { TextLink } from "./TextLink";
+import type { FieldMark } from "@/edit-mode/markers";
 
 type DoorBandProps = {
   /** The two offers from site.ts: each door's H2 is the offering's name. */
   doors: readonly Offer[];
   /** The band's accessible name. It has no visible heading, so the two door titles carry the structure. */
   label: string;
+  /** An optional text link under the doors (the Home band's "Try editing this site"). */
+  link?: { label: string; href: string };
+  /** Edit mode mark for the link's words. */
+  linkMark?: FieldMark;
 };
 
 /**
@@ -18,7 +24,7 @@ type DoorBandProps = {
  * a little once as each door comes into view (§9.4, Door). The seam glow straddles the band's top edge, so it blends
  * into the section above.
  */
-export function DoorBand({ doors, label }: DoorBandProps) {
+export function DoorBand({ doors, label, link, linkMark }: DoorBandProps) {
   return (
     <section id="hello" aria-label={label} className="scroll-mt-6 md:scroll-mt-12">
       <Glow variant="seam" className="left-1/2 -top-65 -ml-162.5" />
@@ -35,6 +41,13 @@ export function DoorBand({ doors, label }: DoorBandProps) {
           </Door>
         ))}
       </Container>
+      {link ? (
+        <Container className="relative mt-6 md:mt-8">
+          <TextLink href={link.href} mark={linkMark}>
+            {link.label}
+          </TextLink>
+        </Container>
+      ) : null}
     </section>
   );
 }
