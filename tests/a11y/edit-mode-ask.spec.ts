@@ -1,11 +1,15 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, isTouch, openSheet, ownerSession, sheet } from "./edit-sheet-support";
+import { HOME_HEADLINE, HOME_HEADLINE_SHEET, HOME_HERO_SECTION } from "./site-home";
+import { activate, assets, axeClean, isTouch, openSheet, ownerSession, sheet } from "./edit-sheet-support";
 
 // The ask box in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-2-design.md, A12), as the sheet shows it since
 // build 5: tap (or Enter on) the words, then the sheet's "Something else" row. The built site, every /owner/** request answered by
 // the real Worker route code over the editor's fakes, with a scripted fake AI. The fake answers by keyword: "shorter" changes the
 // headline, "closed" changes two fields, "which" asks a question back (its answer changes the headline), "new page" or "add a
 // section" needs Huston Logic, "break" is unusable.
+// The fake AI changes the field labelled "Headline, ..." and the one after it: on this site, Home's two headline lines.
+const headline = (page: Page): Locator => page.locator(HOME_HEADLINE).first();
+
 type RigAi = { monthlyCredits?: number; dailyCredits?: number };
 
 async function start(page: Page, context: Parameters<typeof ownerSession>[1], browserName: string, ai: RigAi = {}): Promise<Locator> {
@@ -18,7 +22,7 @@ async function start(page: Page, context: Parameters<typeof ownerSession>[1], br
 
 /** The ask view of the sheet, opened from the headline: tap or Enter on it, then the "Something else" row. */
 async function openAsk(page: Page, touch: boolean): Promise<Locator> {
-  const dlg = await openSheet(page, headline(page), touch, "This headline");
+  const dlg = await openSheet(page, headline(page), touch, HOME_HEADLINE_SHEET);
   await activate(page, dlg.getByRole("button", { name: "Something else", exact: true }), touch);
   const view = sheet(page, "Something else");
   await expect(view).toBeVisible();
@@ -47,7 +51,7 @@ test("the ask view in the sheet is accessible, and the keyboard alone can open, 
 
   await headline(page).focus();
   await page.keyboard.press("Enter");
-  const top = sheet(page, "This headline");
+  const top = sheet(page, HOME_HEADLINE_SHEET);
   await expect(top).toBeVisible();
   // The sheet puts focus on its first row once it is up; the keyboard then moves on from there.
   await expect(top.getByRole("button", { name: "Change the words" })).toBeFocused();
@@ -55,7 +59,7 @@ test("the ask view in the sheet is accessible, and the keyboard alone can open, 
   await page.keyboard.press("Enter");
   const view = sheet(page, "Something else");
   await expect(view).toBeVisible();
-  await expect(view.getByText("About: This headline, in Hero")).toBeVisible();
+  await expect(view.getByText(`About: ${HOME_HEADLINE_SHEET}, in ${HOME_HERO_SECTION}`)).toBeVisible();
   await expect(view.getByLabel("What would you like to change?")).toBeFocused();
   await expect(view.getByText("You can type or use your phone's microphone key.")).toBeVisible();
   await expect(view.getByRole("status")).toBeAttached();
@@ -192,7 +196,7 @@ test("out of credits: the sheet says when asks are back and offers no ask or sug
   await expect(headline(page)).toHaveText("A shorter headline");
   expect((await creditsOf(page)).left).toBe(0);
 
-  const dlg = await openSheet(page, headline(page), touch, "This headline");
+  const dlg = await openSheet(page, headline(page), touch, HOME_HEADLINE_SHEET);
   await expect(dlg.getByText(/^Suggestions are back /)).toBeVisible();
   await expect(dlg.getByRole("button", { name: "Something else" })).toHaveCount(0);
   await expect(dlg.getByRole("group", { name: "Suggestions" })).toHaveCount(0);

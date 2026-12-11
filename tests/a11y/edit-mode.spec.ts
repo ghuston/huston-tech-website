@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
+import { ABOUT_HEADLINE } from "./site-home";
 import { showcase } from "../../src/content/showcase";
 import { editableFields } from "../../src/edit-mode/fields";
 import { JPEG, activate, axeClean, changeWords, chooseFile, headline, isTouch, openSheet, ownerSession, pageFiles, press, rigs, routeOwner, sheet, startWords, webkitHeaders, type OwnerRig } from "./edit-sheet-support";
@@ -100,7 +101,7 @@ test.describe("Edit mode on the home page", () => {
 
     await activate(page, bar.getByRole("button", { name: "Undo last change" }), touch);
     const undo = page.getByRole("dialog", { name: "Review your changes" });
-    await expect(undo.locator("pre")).toContainText("Hero headline");
+    await expect(undo.locator("pre")).toContainText(original);
     await activate(page, undo.getByRole("button", { name: "Publish" }), touch);
     await expect(bar.getByText("Change 2: checking")).toBeVisible();
   });
@@ -118,7 +119,7 @@ test.describe("Edit mode on the home page", () => {
     await activate(page, sheet(page).getByRole("button", { name: "Go to this page" }), touch);
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.getByRole("region", { name: "Edit mode" })).toBeVisible();
-    await expect(headline(page)).toHaveAttribute("tabindex", "0");
+    await expect(page.locator(ABOUT_HEADLINE).first()).toHaveAttribute("tabindex", "0");
   });
 });
 

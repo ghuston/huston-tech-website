@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { HOME_HEADLINE, HOME_HEADING_SECTION } from "./site-home";
 import { activate, assets, axeClean, changeWords, isTouch, order, ownerSession, press, sheet, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
@@ -49,10 +50,10 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const before = await order(page);
-    expect(before[0]).toBe("hero");
+    expect(before[0]).toBe("home-hero");
 
     // The top section cannot move or go, and says why (in the sheet's rows, not on a bar over the section).
-    const heroHeading = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+    const heroHeading = page.locator(HOME_HEADLINE).first();
     let dlg = await sectionRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: "Remove", exact: true })).toHaveAttribute("aria-disabled", "true");
     await expect(dlg.getByRole("button", { name: "Move up", exact: true })).toHaveAttribute("aria-disabled", "true");
@@ -61,8 +62,8 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
 
-    // Add a section from the picker, below Highlights.
-    dlg = await sectionRows(page, headingOf(page, "highlights"), touch);
+    // Add a section from the picker, below the second section (what I'm installing now).
+    dlg = await sectionRows(page, headingOf(page, "home-installing"), touch);
     await press(dlg.getByRole("button", { name: "Add a section below", exact: true }), touch);
     const picker = sheet(page, "Add a section");
     await expect(picker).toBeVisible();
@@ -98,14 +99,14 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(dlg).toBeHidden();
 
     // Remove another section and take it back.
-    dlg = await sectionRows(page, headingOf(page, "highlights"), touch);
+    dlg = await sectionRows(page, headingOf(page, "home-installing"), touch);
     await press(dlg.getByRole("button", { name: "Remove", exact: true }), touch);
     await expect(dlg).toBeHidden();
-    const gone = page.getByRole("group", { name: "Section removed, not published: Highlights" });
-    await expect(gone.getByRole("button", { name: "Take back: Highlights" })).toBeFocused();
+    const gone = page.getByRole("group", { name: `Section removed, not published: ${HOME_HEADING_SECTION}` });
+    await expect(gone.getByRole("button", { name: `Take back: ${HOME_HEADING_SECTION}` })).toBeFocused();
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(1);
     await axeClean(page);
-    await press(gone.getByRole("button", { name: "Take back: Highlights" }), touch);
+    await press(gone.getByRole("button", { name: `Take back: ${HOME_HEADING_SECTION}` }), touch);
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(0);
 
     // The draft is the owner's: it is still there after a reload.
@@ -121,7 +122,12 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(form.getByText("Its address will be /our-process")).toBeVisible();
     await form.getByLabel("Title for search (max 60)").fill("Our process");
     await form.getByLabel("Description for search (50 to 160)").fill("How I work with you, from the first call to the finished job, with the steps in between.");
+    // This site's header menu is already full (six pages fit), so asking for a menu entry is refused in words; the page is made without one.
     await form.getByLabel("Show it in the menu").check();
+    await press(form.getByRole("button", { name: "Make the page" }), touch);
+    await expect(form.getByRole("alert").filter({ hasText: /at most 6 fit/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await form.getByLabel("Show it in the menu").uncheck();
     await axeClean(page);
     await press(form.getByRole("button", { name: "Make the page" }), touch);
     await expect(page).toHaveURL(/\/our-process$/);

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { HOME_HEADLINE } from "./site-home";
 import { activate, axeClean, isTouch, order, press, sheet, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Sections in try-it mode (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S11), at phone width, as the sheet shows
@@ -46,11 +47,11 @@ test.describe("sections in try-it mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
     const before = await order(page);
-    expect(before[0]).toBe("hero");
-    expect(before[before.length - 1]).toBe("closing-cta");
+    expect(before[0]).toBe("home-hero");
+    expect(before[before.length - 1]).toBe("closing-call");
 
     // The top section cannot move or go, and says why.
-    const heroHeading = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+    const heroHeading = page.locator(HOME_HEADLINE).first();
     let dlg = await sectionRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: "Remove", exact: true })).toHaveAttribute("aria-disabled", "true");
     await expect(dlg.getByText("This is the top of the page.", { exact: false }).first()).toBeVisible();
@@ -135,7 +136,7 @@ test.describe("sections in try-it mode, at 390 wide", () => {
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const heroHeading = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+    const heroHeading = page.locator(HOME_HEADLINE).first();
     const rows = await pageRows(page, heroHeading, touch);
     await press(rows.getByRole("button", { name: "New page", exact: true }), touch);
     const dialog = sheet(page, "New page");
@@ -180,7 +181,7 @@ test.describe("sections in try-it mode, at 390 wide", () => {
 
     await press(note.getByRole("button", { name: "Back" }), touch);
     await expect(page.locator('[data-hl-page="/our-process"]')).toHaveCount(0);
-    await expect(page.locator('[data-hl-page="/"] [data-block="hero"]')).toBeVisible();
+    await expect(page.locator('[data-hl-page="/"] [data-block="home-hero"]')).toBeVisible();
     // A new page counts as one change, with its sections, as the Worker counts it (spec S7); the sheet offers the way back to it.
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     const home = await pageRows(page, heroHeading, touch);
