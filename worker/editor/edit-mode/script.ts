@@ -1296,9 +1296,10 @@ export const EDIT_SCRIPT = String.raw`"use strict";
         ctx.sub = "In: " + ctx.sectionName;
         return ctx;
       }
-      /* A drawing or decoration (an SVG, a picture drawn in HTML with role="img", or anything hidden from screen readers) is part of the design too. */
-      var art = t.closest("svg,[role=img],[aria-hidden=true]");
-      if (art && wrap.contains(art)) {
+      /* A drawing or decoration (an SVG, a picture drawn in HTML with role="img", or anything hidden from screen readers) is part of the design too.
+         Never a control inside one (a button, a form field), and never the whole section. */
+      var art = t.closest("button,input,select,textarea,summary,[tabindex]") ? null : t.closest("svg,[role=img],[aria-hidden=true]");
+      if (art && art !== wrap && wrap.contains(art)) {
         ctx.kind = "fixed";
         ctx.mark = art;
         ctx.heading = "This picture";

@@ -39,7 +39,7 @@ export function PhoneScreens({
         >
           {screens.map((screen, index) => (
             <li
-              key={screen.image.src}
+              key={index}
               className={`w-37.5 flex-none snap-start md:w-39 ${fluid ? "xl:w-auto" : ""}`}
             >
               <TiltCard className="rounded-panel p-1.5">
