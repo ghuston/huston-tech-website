@@ -13,7 +13,7 @@ Updated 2026-12-11 (read from GitHub; cloud session).
   everything merged since #85 is live. Try-it mode is off on the live site (previews have it) until the new editor PR merges.
 - **Merged on 2026-12-11:** #86 (catch-up to the site template, everything off), #88 (a flaky try-it test), #87 (try-it mode
   and Home's "Try editing this site" link), #89 (docs: auto-merge), #90 (the launch gate fix; try-it off on the live site).
-- **Open:** the new editor PR (template Edit mode builds 4 and 5, this site's pictures as fields, try-it back on). Not queued
+- **Open:** #91, the new editor (template Edit mode builds 4 and 5, this site's pictures as fields, try-it back on). Not queued
   for auto-merge: Grant looks at its preview on his phone first.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), and now Edit mode (tap to edit,
   the ask box, try-it mode), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
@@ -28,7 +28,7 @@ Updated 2026-12-11 (read from GitHub; cloud session).
 In order:
 
 0. **Production deploy:** done (#90). Nothing to do.
-1. **Look at the new editor PR on your iPhone** (the preview link is in the PR and the run summary), with the checklist
+1. **Look at #91 (the new editor) on your iPhone** (the preview link is in the PR and the run summary), with the checklist
    from `docs/EDITING.md`, "Check it on a real phone" (steps 1 to 15, address bar at the bottom, then at the top). Then
    say merge: its merge makes try-it public on hustonlogic.com.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
@@ -103,7 +103,7 @@ In order:
 ## Last run: launch gate fix, then the new editor (2026-12-11)
 
 Cloud live-site run. Opus planned, ported, merged and reviewed; two Sonnet implementers in worktrees (pictures as fields;
-the browser specs). #90 fixed the production deploy (merged, deploy green). The new editor PR ports template
+the browser specs). #90 fixed the production deploy (merged, deploy green). #91 ports template
 1296279..185716d (#67 documents, #68 sections and new pages, #69 the tap sheet, suggestions, `report:fixed-images`).
 - Kept from #86: no lead-source cookie, no `sameAs`, this site's contact form code. Found in the port: the template's new
   browser-file check caught `site.config.ts` in the contact form's chunk (through `fw()`); the framework steps moved to
@@ -130,7 +130,7 @@ the browser specs). #90 fixed the production deploy (merged, deploy green). The 
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 2 hours 30 minutes (20:12 to about 22:40 UTC) |
-| Commits | #90: 3 (squashed); new editor PR: 11 including 2 merges, plus this STATUS commit |
-| Time in checks | about 55 minutes (`check:fast` 9 times, `check` 2 times, 9 builds, 2 screenshot gates, the a11y suite 3 times) |
-| Time waiting on CI | about 10 minutes (#90: 20:24 to 20:31; the new editor PR in parallel with the summary) |
+| Wall-clock time | about 2 hours 20 minutes (20:12 to about 22:30 UTC) |
+| Commits | #90: 3 (squashed); #91: 15, including 3 merges (`main`, the two implementers' branches) and this STATUS commit |
+| Time in checks | about 75 minutes (`check:fast` about 12 times, `check` 4 times, 14 builds, 5 screenshot gates, the a11y suite 4 full runs plus targeted reruns) |
+| Time waiting on CI | about 20 minutes (#90: 20:24 to 20:31; #91: 22:05 to about 22:20) |
