@@ -8,15 +8,19 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 Updated 2026-12-11 (read from GitHub; cloud session).
 
-- **Live:** hustonlogic.com still serves the deploy from #85. **Production deploys have failed since #86** (Workers Builds
-  on the #86, #88 and #87 merge commits, the last at 18:54 UTC on 2026-12-11; preview builds of the same code pass, and the
-  production build passes locally). The log is only in the Cloudflare dashboard (Needs Grant 0). Nothing merged since #85
-  is live until it is fixed.
+- **Live:** hustonlogic.com still serves the deploy from #85. **Production deploys have failed since #86** (the #86, #88
+  and #87 merge commits, the last at 18:54 UTC on 2026-12-11). Cause, from the Cloudflare build log: Workers Builds runs
+  `npm run build:launch` on `main` (not `npm run build`, as this page said), and its launch gate failed on 11 items in
+  `src/content/booking.json` and `gift-cards.json`, features that are off here. The fix (the gate skips content of a
+  feature that is off and no longer reads the JSON opening hours `[["09:00", "17:00"]]` as a placeholder) is in the PR
+  "fix: the launch gate skips features that are off"; its merge is the first deploy since #85.
 - **Merged since the last update:** Dependabot and dependency PRs #75, #79, #80, #82, #83, #84, #85 (#76, #78 and #81 were
   closed, replaced by #80, #79 and #82).
 - **Last run (all merged):** #86 (04:14 UTC) brings the site up to the site template's `main` (1296279, 2026-12-11) with
   every new feature off, pixel-identical to the old `main`. #88 (04:37 UTC) steadies a flaky try-it test. #87 (Grant merged
-  it at 18:52 UTC) turns try-it mode on and adds a "Try editing this site" link on Home. **Open:** none but this docs PR.
+  it at 18:52 UTC) turns try-it mode on and adds a "Try editing this site" link on Home. Try-it is now off on the live site
+  again (previews keep it) until the new editor (template Edit mode builds 4 and 5) is in; the link shows only in a build
+  that carries try-it mode. **Open:** the launch gate fix, then the new editor PR.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), and now Edit mode (tap to edit,
   the ask box, try-it mode), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **How the Worker is laid out:** this site's own contact form and forms route (`worker/site-contact.ts`, `site-forms.ts`)
@@ -29,18 +33,17 @@ Updated 2026-12-11 (read from GitHub; cloud session).
 
 In order:
 
-0. **Fix the failed production deploy first.** Cloudflare dashboard, Workers & Pages, `huston-site`, Deployments: open the
-   failed build `6b119bc3` (or `f1170c48`, the #86 merge, or the #87 merge `b94603f`) and read where it stops (build or
-   deploy step). Paste the error to me in a new session (no secrets in it). Try-it mode (#87, merged) goes live with the fix.
-1. **Once it is live, try it on your phone:** open Home, tap "Try editing this site", change a headline, Reset, Exit.
+0. **Production deploy:** fixed in code (the launch gate, see Current state); nothing to do in the dashboard. If the
+   deploy after that merge fails, open its build log in Cloudflare (Workers & Pages, `huston-site`, Deployments).
+1. **The new editor PR** (template Edit mode builds 4 and 5, try-it back on): look at its preview on your phone (open
+   Home, tap "Try editing this site", change a headline, Reset, Exit), then say merge. Its merge makes try-it public.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
 3. **Decide: `sameAs` in the homepage JSON-LD.** The template's search basics publish the social links (your LinkedIn)
    as the Organization's `sameAs`; AGENTS.md says no social profiles until confirmed, so the site's JSON-LD is unchanged.
-4. **Launch gate:** `npm run check:placeholders` now lists 11 items, all in the template's `src/content/booking.json` and
-   `gift-cards.json` (features off). Five are a false positive (`[["09:00", "17:00"]]` is a JSON array; a template fix).
-   Production builds use `npm run build`, so nothing is blocked; it matters only if you switch to `build:launch`.
+4. **Launch gate:** production builds run `npm run build:launch`. The 6 placeholders in `src/content/booking.json` and
+   `gift-cards.json` are skipped while booking and payments are off; turning either on needs them written first.
 5. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
@@ -99,14 +102,14 @@ In order:
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
 - hustonlogic.com now matches the site template: Edit mode, tracking, catalog, payments and booking are in, all off.
-- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is merged and goes live once the deploy is fixed.
+- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) goes public with the new editor, after Grant's look on a phone.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
 ## Last run: catch-up to the site template, and try-it mode (2026-12-11)
 
 Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). #86 ports
 template 8c49fcd..1296279 with everything off (merged, every check green); #87 turns try-it on (Grant merged it at 18:52
-UTC); #88 fixed a flaky try-it test that failed on `main` after #86 (merged). Production deploys fail since #86 (Needs Grant 0).
+UTC); #88 fixed a flaky try-it test that failed on `main` after #86 (merged). Production deploys failed since #86 (see Current state).
 - Port: per-file three-way merge; this site's contact form and forms route kept, renamed `site-*.ts`, beside the
   template's Worker; lead-source capture and the homepage `sameAs` left out; the quote form refused by the forms route.
 - Found in the port: this site's 28 blocks had no Edit mode marks, so Edit mode and try-it had nothing to edit here.
