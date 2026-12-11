@@ -44,28 +44,28 @@
         "screens": [
           {
             "image": {
-              "src": "/work/pipeline-today.webp",
+              "src": "/images/work/pipeline-today.webp",
               "alt": "The Today screen of the follow-up app, with demo data"
             },
             "label": "Today"
           },
           {
             "image": {
-              "src": "/work/pipeline-pipeline.webp",
+              "src": "/images/work/pipeline-pipeline.webp",
               "alt": "The Pipeline screen of the follow-up app, with demo data"
             },
             "label": "Pipeline"
           },
           {
             "image": {
-              "src": "/work/pipeline-brief.webp",
+              "src": "/images/work/pipeline-brief.webp",
               "alt": "The Brief screen of the follow-up app, with demo data"
             },
             "label": "Brief"
           },
           {
             "image": {
-              "src": "/work/pipeline-rule.webp",
+              "src": "/images/work/pipeline-rule.webp",
               "alt": "A rule preview in the follow-up app, with demo data"
             },
             "label": "Rule preview"

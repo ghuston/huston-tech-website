@@ -3,7 +3,7 @@ import { Picture } from "./Picture";
 import { TiltCard } from "./PointerTilt";
 
 type PhoneScreensProps = {
-  /** Each screen is an image field: a 390 × 844 WebP in public/work/ (with an AVIF twin beside it), seeded demo data (docs/website-rev8.md §D). */
+  /** Each screen is an image field: a 390 × 844 WebP in public/images/work/ (with an AVIF twin beside it), seeded demo data (docs/website-rev8.md §D). */
   screens: readonly { label: string; image: { src: string; alt: string } }[];
   /** The row's accessible name. On phones it is a swipe row, so it is a focusable, named region. */
   label: string;

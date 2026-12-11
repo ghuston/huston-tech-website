@@ -4,7 +4,7 @@ import type { FieldMark } from "@/edit-mode/markers";
 import { photoFile } from "@/lib/photo-files";
 
 type PictureProps = {
-  /** The image's public path with its extension (an image field's `src`, such as `/work/systems-1.webp`). */
+  /** The image's public path with its extension (an image field's `src`, such as `/images/work/systems-1.webp`). */
   src: string;
   /** What the image shows, or "" when it is decorative. */
   alt: string;
@@ -13,7 +13,7 @@ type PictureProps = {
   mark?: FieldMark;
 };
 
-/** The AVIF twin of a WebP file (`/work/systems-1.webp` has `/work/systems-1.avif`), or null when the file is not there (an owner's upload has none). */
+/** The AVIF twin of a WebP file (`/images/work/systems-1.webp` has `/images/work/systems-1.avif`), or null when the file is not there (an owner's upload has none). */
 function avifTwin(src: string): string | null {
   if (!src.endsWith(".webp")) return null;
   const twin = `${src.slice(0, -".webp".length)}.avif`;

@@ -52,10 +52,3 @@ export const siteSeoLimits: SeoLimits | null = {
   descriptionMax: 200,
   reason: "This site's approved SEO titles and descriptions (docs/website-rev8.md) are longer than the template's defaults and must stay verbatim",
 };
-
-/**
- * Folders under public/ besides /images/ that an image field may name. This site's own photo and screenshots live in
- * /brand/ and /work/ (the headshot, the case-study and app screenshots); an owner's uploads go to /images/uploads/.
- * src/blocks/validate.ts accepts a path in /images/ or in one of these. Each entry starts and ends with "/".
- */
-export const siteImageFolders: readonly string[] = ["/brand/", "/work/"];

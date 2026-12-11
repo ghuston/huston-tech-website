@@ -17,7 +17,7 @@ export function RingHeadshot({
   className = "",
   eager = false,
   orbit = false,
-  image = { src: "/brand/grant-huston.webp", alt: siteConfig.headshotAlt },
+  image = { src: "/images/grant-huston.webp", alt: siteConfig.headshotAlt },
   mark,
 }: {
   className?: string;

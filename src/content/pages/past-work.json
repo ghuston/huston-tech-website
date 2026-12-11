@@ -80,11 +80,11 @@
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/work/systems-1.webp",
+                "src": "/images/work/systems-1.webp",
                 "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
               },
               {
-                "src": "/work/systems-2.webp",
+                "src": "/images/work/systems-2.webp",
                 "alt": "A leads board with cards grouped into columns by status"
               }
             ],
@@ -122,11 +122,11 @@
             "quoteHeading": "In her words",
             "screenshots": [
               {
-                "src": "/work/systems-3.webp",
+                "src": "/images/work/systems-3.webp",
                 "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
               },
               {
-                "src": "/work/systems-4.webp",
+                "src": "/images/work/systems-4.webp",
                 "alt": "A referral dashboard with colored summary tiles, a pie chart of referrals by stage and two rate tiles"
               }
             ],

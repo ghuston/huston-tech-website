@@ -115,10 +115,10 @@ the browser specs). #90 fixed the production deploy (merged, deploy green). The 
 
 | Block (page) | Picture | Now |
 |---|---|---|
-| about-intro (/about), home-about (/) | headshot `/brand/grant-huston.webp` | field `/photo` |
-| case-studies (/past-work) | screenshots `/work/systems-1` to `-4` | fields `/studies/N/screenshots/N` |
+| about-intro (/about), home-about (/) | headshot `/images/grant-huston.webp` | field `/photo` |
+| case-studies (/past-work) | screenshots `/images/work/systems-1` to `-4` | fields `/studies/N/screenshots/N` |
 | home-proof (/) | teaser screenshots `systems-1`, `systems-3` | fields `/teasers/N/image` |
-| home-installing (/), systems-demo (/systems) | app phone screens `/work/pipeline-*` | fields `/screens/N/image` |
+| home-installing (/), systems-demo (/systems) | app phone screens `/images/work/pipeline-*` | fields `/screens/N/image` |
 | home-hero (/) | the card stack (`role="img"`) | decoration: "This picture is part of the section's design" |
 | page-hero, about rings, art-section, services, contact | logo ring, line drawings, icons, glows | decoration, same reason |
 
