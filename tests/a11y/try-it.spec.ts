@@ -5,7 +5,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { HOME_HEADLINE, HOME_HEADLINE_POINTER } from "./site-home";
+import { HOME_HEADLINE, HOME_HEADLINE_LABEL, HOME_HEADLINE_POINTER } from "./site-home";
 
 // Try-it mode in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T12): the built site, opened the
 // way a visitor opens it. Nothing here is signed in, and no request may go to the owner's routes or write anything.
@@ -87,7 +87,7 @@ test("a visitor opens ?try-it, changes a headline, resets, and exits; nothing is
   await expect(headline).toHaveAttribute("tabindex", "0");
   const original = await headline.innerText();
   await activate(page, headline, mobile);
-  await expect(page.locator('[contenteditable][aria-label="Headline"]')).toBeFocused();
+  await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADLINE_LABEL}"]`)).toBeFocused();
   await axeClean(page);
   await page.keyboard.press("Control+A");
   await page.keyboard.type("A headline I typed");

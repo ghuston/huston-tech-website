@@ -5,7 +5,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { editableFields } from "../../src/edit-mode/fields";
-import { ABOUT_HEADLINE, HOME_HEADLINE, HOME_HEADLINE_LABEL, HOME_HERO_TITLE } from "./site-home";
+import { ABOUT_HEADLINE, HOME_HEADLINE, HOME_HEADLINE_LABEL } from "./site-home";
 
 // Edit mode in a real browser: the built site, with every /owner/** request answered by the real Worker route code over the
 // editor's fakes (a fake sign-in, fake GitHub, KV and uploads).
@@ -166,7 +166,8 @@ test.describe("Edit mode on the home page", () => {
 
     await activate(page, bar.getByRole("button", { name: "Undo last change" }), isMobile);
     const undo = page.getByRole("dialog", { name: "Review your changes" });
-    await expect(undo.locator("pre")).toContainText(`${HOME_HERO_TITLE} ${HOME_HEADLINE_LABEL.toLowerCase()}`);
+    // The undo puts the headline back to its words before the change (the template's Home headline read "Hero headline").
+    await expect(undo.locator("pre")).toContainText(original);
     await activate(page, undo.getByRole("button", { name: "Publish" }), isMobile);
     await expect(bar.getByText("Change 2: checking")).toBeVisible();
   });

@@ -10,7 +10,5 @@ export const HOME_HEADLINE = '[data-block="home-hero"] [data-hl-f="/line1"]';
 export const HOME_HEADLINE_POINTER = "/blocks/0/content/line1";
 /** The field's label, which the editor gives the text it edits as its accessible name. */
 export const HOME_HEADLINE_LABEL: string = homeHeroDefinition.fields.line1.label;
-/** The block's title, which the review shows before the field's label. */
-export const HOME_HERO_TITLE: string = homeHeroDefinition.title;
 /** The /about headline. */
 export const ABOUT_HEADLINE = `[data-block="${pageHeroDefinition.type}"] [data-hl-f="/title"]`;

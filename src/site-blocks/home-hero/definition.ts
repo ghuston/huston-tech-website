@@ -23,6 +23,8 @@ export const homeHeroDefinition = defineBlock({
     stack: {
       kind: "object",
       label: "The card stack",
+      // The stack is a decorative picture (aria-hidden); its words are part of the drawing, so Edit mode never offers them:
+      // a tappable word would be focusable inside a hidden region.
       help: "All names on the cards are invented stand-ins; no real person's data.",
       fields: {
         ariaLabel: { kind: "text", label: "What the picture shows, for screen readers", max: 300, editInPlace: false },
@@ -30,7 +32,7 @@ export const homeHeroDefinition = defineBlock({
           kind: "object",
           label: "The owner's board",
           fields: {
-            heading: { kind: "text", label: "Board heading", max: 30 },
+            heading: { kind: "text", label: "Board heading", max: 30, editInPlace: false },
             rows: {
               kind: "list",
               label: "Board rows",
@@ -40,9 +42,9 @@ export const homeHeroDefinition = defineBlock({
                 kind: "object",
                 label: "Row",
                 fields: {
-                  name: { kind: "text", label: "Name", max: 40 },
-                  detail: { kind: "text", label: "Detail", max: 60 },
-                  status: { kind: "text", label: "Status", max: 20 },
+                  name: { kind: "text", label: "Name", max: 40, editInPlace: false },
+                  detail: { kind: "text", label: "Detail", max: 60, editInPlace: false },
+                  status: { kind: "text", label: "Status", max: 20, editInPlace: false },
                   highlighted: { kind: "boolean", label: "Highlighted row" },
                 },
               },
@@ -52,31 +54,31 @@ export const homeHeroDefinition = defineBlock({
         say: {
           kind: "object",
           label: "The spoken note",
-          fields: { tag: { kind: "text", label: "Label", max: 40 }, said: { kind: "text", label: "What is said", max: 160 } },
+          fields: { tag: { kind: "text", label: "Label", max: 40, editInPlace: false }, said: { kind: "text", label: "What is said", max: 160, editInPlace: false } },
         },
         brief: {
           kind: "object",
           label: "The brief before the next call",
           fields: {
-            tag: { kind: "text", label: "Label", max: 40 },
-            name: { kind: "text", label: "Name", max: 40 },
-            time: { kind: "text", label: "Time", max: 20 },
-            line: { kind: "text", label: "Line", max: 80 },
+            tag: { kind: "text", label: "Label", max: 40, editInPlace: false },
+            name: { kind: "text", label: "Name", max: 40, editInPlace: false },
+            time: { kind: "text", label: "Time", max: 20, editInPlace: false },
+            line: { kind: "text", label: "Line", max: 80, editInPlace: false },
           },
         },
         rule: {
           kind: "object",
           label: "The rule added by asking",
           fields: {
-            tag: { kind: "text", label: "Label", max: 40 },
-            rule: { kind: "text", label: "The rule", max: 120 },
-            undo: { kind: "text", label: "The undo line", max: 80 },
+            tag: { kind: "text", label: "Label", max: 40, editInPlace: false },
+            rule: { kind: "text", label: "The rule", max: 120, editInPlace: false },
+            undo: { kind: "text", label: "The undo line", max: 80, editInPlace: false },
           },
         },
         chip: {
           kind: "object",
           label: "The chip",
-          fields: { figure: { kind: "text", label: "Figure", max: 30 }, label: { kind: "text", label: "Label", max: 60 } },
+          fields: { figure: { kind: "text", label: "Figure", max: 30, editInPlace: false }, label: { kind: "text", label: "Label", max: 60, editInPlace: false } },
         },
       },
     },
