@@ -1477,6 +1477,7 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `label` | Name of the band, for screen readers. The band has no visible heading; each door's own title carries the structure. | yes | up to 60 characters |
+| `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. | no | button words up to 40 characters, and a link |
 
 **Motion:** No entrance motion. Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4).
 
@@ -1484,7 +1485,11 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 
 ```json
 {
-  "label": "Two ways to start"
+  "label": "Two ways to start",
+  "tryLink": {
+    "label": "Try editing this site →",
+    "href": "/?try-it"
+  }
 }
 ```
 

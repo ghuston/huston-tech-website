@@ -173,8 +173,8 @@ export const siteConfig = {
        * and per visitor (1 to 20).
        */
       tryIt: {
-        enabled: false as boolean,
-        previews: false as boolean,
+        enabled: true as boolean,
+        previews: true as boolean,
         ai: {
           enabled: false as boolean,
           model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",

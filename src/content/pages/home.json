@@ -122,7 +122,11 @@
     {
       "type": "home-doors",
       "content": {
-        "label": "Two ways to start"
+        "label": "Two ways to start",
+        "tryLink": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        }
       }
     },
     {
