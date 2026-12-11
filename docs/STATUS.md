@@ -12,8 +12,8 @@ Updated 2026-12-11 (read from GitHub; cloud session).
   (#85) was green on every check, Workers Builds included.
 - **Merged since the last update:** Dependabot and dependency PRs #75, #79, #80, #82, #83, #84, #85 (#76, #78 and #81 were
   closed, replaced by #80, #79 and #82).
-- **This run:** __PR1__ brings the site up to the site template's `main` (1296279, 2026-12-11) with every new feature off,
-  pixel-identical to the old `main`. __PR2__ turns try-it mode on and adds a "Try editing this site" link on Home; it
+- **This run:** #86 brings the site up to the site template's `main` (1296279, 2026-12-11) with every new feature off,
+  pixel-identical to the old `main`. The try-it PR turns try-it mode on and adds a "Try editing this site" link on Home; it
   waits for Grant (not queued for auto-merge).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), and now Edit mode (tap to edit,
   the ask box, try-it mode), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
@@ -27,7 +27,7 @@ Updated 2026-12-11 (read from GitHub; cloud session).
 
 In order:
 
-1. **Look at __PR2__ on your phone** (the preview link is in the PR and in the run summary): open Home, tap "Try editing
+1. **Look at the try-it PR on your phone** (the preview link is in the PR and in the run summary): open Home, tap "Try editing
    this site", change a headline, Reset, Exit. Pick the button wording (two alternatives are in the PR). Then say merge.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
@@ -100,19 +100,19 @@ In order:
 
 ## Last run: catch-up to the site template, and try-it mode (2026-12-11)
 
-Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). __PR1__ ports
-template 8c49fcd..1296279 with everything off; __PR2__ turns try-it on and waits for Grant.
+Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). #86 ports
+template 8c49fcd..1296279 with everything off; the try-it PR turns try-it on and waits for Grant.
 - Port: per-file three-way merge; this site's contact form and forms route kept, renamed `site-*.ts`, beside the
   template's Worker; lead-source capture and the homepage `sameAs` left out; the quote form refused by the forms route.
 - Found in the port: this site's 28 blocks had no Edit mode marks, so Edit mode and try-it had nothing to edit here.
   They are marked now (`editInPlace: false` for text that is not words on the page).
-- Proof: production `out/` of `main` and __PR1__, 22 of 22 screens and the 404 identical at 390 and 1440; no Edit mode
+- Proof: production `out/` of `main` and #86, 22 of 22 screens and the 404 identical at 390 and 1440; no Edit mode
   file, marker or loader in production; `npm run check` green; the a11y suite run here with Chrome.
-- Reviews: review-code, review-a11y, review-security: nothing blocking; two code notes left (listed in __PR1__).
+- Reviews: review-code, review-a11y, review-security: nothing blocking; two code notes left (listed in #86).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | __TIME__ |
-| Commits | __COMMITS__ |
-| Time in checks | __CHECKS__ |
-| Time waiting on CI | __CI__ |
+| Wall-clock time | filled in by the try-it PR |
+| Commits | filled in by the try-it PR |
+| Time in checks | filled in by the try-it PR |
+| Time waiting on CI | filled in by the try-it PR |
