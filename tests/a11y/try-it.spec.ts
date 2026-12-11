@@ -188,6 +188,9 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
   // The dialog's close event comes a moment after close() and hands focus back to "Change photo"; it removes the dialog first.
   // Waiting for that keeps the next key press from landing on the button focus was handed back to.
   await expect(dialog).toHaveCount(0);
+  // On a keyboard the handoff itself must have happened too: focusing Reset before it lands lets Enter reopen the dialog
+  // (the test then waits for a load that never comes). A tap moves no focus, so the phone needs no wait.
+  if (!mobile) await expect(change).toBeFocused();
 
   await Promise.all([page.waitForEvent("load"), activate(page, bar.getByRole("button", { name: "Reset" }), mobile)]);
   await expect(page.locator('[data-block="hero"] [data-hl-f="/title"]').first()).toHaveText(original);
