@@ -25,7 +25,7 @@ export const featureFiles = [
   },
 ];
 
-/** Every [[...]] inside a string value of a JSON document, with the value's path. */
+/** Every [[...]] inside a string (a value or a key) of a JSON document, with its path. */
 export function placeholdersInJson(text) {
   const found = [];
   const walk = (value, path) => {
@@ -34,7 +34,11 @@ export function placeholdersInJson(text) {
     } else if (Array.isArray(value)) {
       value.forEach((item, i) => walk(item, `${path}[${i}]`));
     } else if (value && typeof value === "object") {
-      for (const [key, item] of Object.entries(value)) walk(item, path ? `${path}.${key}` : key);
+      for (const [key, item] of Object.entries(value)) {
+        const itemPath = path ? `${path}.${key}` : key;
+        for (const match of key.matchAll(PLACEHOLDER)) found.push({ path: itemPath, text: match[0] });
+        walk(item, itemPath);
+      }
     }
   };
   walk(JSON.parse(text), "");

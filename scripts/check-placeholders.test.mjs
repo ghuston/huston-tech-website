@@ -42,6 +42,7 @@ function withRepo(files, fn) {
 test("a JSON array of opening hours is not a placeholder; a [[...]] inside a string is", () => {
   assert.deepEqual(placeholdersInJson(bookingJson), [{ path: "policy", text: "[[Booking policy]]" }]);
   assert.deepEqual(placeholdersInJson('{ "hours": [["09:00", "17:00"]], "nested": [[1, 2]] }'), []);
+  assert.deepEqual(placeholdersInJson('{ "[[Label]]": "x" }'), [{ path: "[[Label]]", text: "[[Label]]" }]);
   assert.deepEqual(placeholdersInJson('{ "list": ["one", "a [[Name]] and [[Date]]"] }'), [
     { path: "list[1]", text: "[[Name]]" },
     { path: "list[1]", text: "[[Date]]" },
