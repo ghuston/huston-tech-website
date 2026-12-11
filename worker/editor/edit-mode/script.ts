@@ -154,16 +154,19 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   function paintImage(slot, value) {
     var img = slot.node.querySelector("img");
     if (!img) return;
-    if (!slot.orig) slot.orig = { src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), sizes: img.getAttribute("sizes"), alt: img.getAttribute("alt"), pos: img.style.objectPosition };
+    /* A picture's <source> (an AVIF twin) wins over the img, so it is set aside while another photo shows. */
+    if (!slot.orig) slot.orig = { src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), sizes: img.getAttribute("sizes"), alt: img.getAttribute("alt"), pos: img.style.objectPosition, sources: img.parentNode && img.parentNode.tagName === "PICTURE" ? Array.prototype.slice.call(img.parentNode.querySelectorAll("source")) : [] };
     var o = slot.orig;
     if (same(value, slot.field.value)) {
       [["src", o.src], ["srcset", o.srcset], ["sizes", o.sizes], ["alt", o.alt]].forEach(function (pair) {
         if (pair[1] === null) img.removeAttribute(pair[0]);
         else img.setAttribute(pair[0], pair[1]);
       });
+      o.sources.forEach(function (source) { if (!source.parentNode) img.parentNode.insertBefore(source, img); });
       img.style.objectPosition = o.pos;
       return;
     }
+    o.sources.forEach(function (source) { if (source.parentNode) source.parentNode.removeChild(source); });
     img.removeAttribute("srcset");
     img.removeAttribute("sizes");
     img.setAttribute("src", previewUrl(value.src));

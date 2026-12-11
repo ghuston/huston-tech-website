@@ -24,12 +24,12 @@ function avifTwin(src: string): string | null {
  * A pre-sized screenshot (docs/STYLE-GUIDE.md §7.34): the file at `src` with its AVIF twin as a `source` when one sits
  * beside it, explicit size read from the file, lazy-loaded. Never used in the first screen. Server only (it reads files).
  * A plain `picture`, not next/image: unoptimized in the static export, next/image renders one `img` with no AVIF
- * `source`. While the page carries Edit mode marks the `source` is left out, so a photo the owner swaps shows at once
- * (a browser prefers a `source` over the `img`).
+ * `source`. In Edit mode and try-it the editor sets the `source` aside while a swapped photo shows (a browser prefers a
+ * `source` over the `img`), so the AVIF stays on every build.
  */
 export function Picture({ src, alt, className = "", mark }: PictureProps) {
   const { width, height } = photoFile(src);
-  const twin = mark?.["data-hl-f"] === undefined ? avifTwin(src) : null;
+  const twin = avifTwin(src);
   return (
     <picture {...mark}>
       {twin ? <source type="image/avif" srcSet={twin} /> : null}
