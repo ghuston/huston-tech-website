@@ -4,6 +4,26 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+## Last run: catch-up to the site template, and try-it mode (2026-12-11)
+
+Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). #86 ports
+template 8c49fcd..1296279 with everything off (merged, every check green); #87 turns try-it on (Grant merged it at 18:52
+UTC); #88 fixed a flaky try-it test that failed on `main` after #86 (merged). Production deploys failed since #86 (see Current state).
+- Port: per-file three-way merge; this site's contact form and forms route kept, renamed `site-*.ts`, beside the
+  template's Worker; lead-source capture and the homepage `sameAs` left out; the quote form refused by the forms route.
+- Found in the port: this site's 28 blocks had no Edit mode marks, so Edit mode and try-it had nothing to edit here.
+  They are marked now (`editInPlace: false` for text that is not words on the page).
+- Proof: production `out/` of `main` and #86, 22 of 22 screens and the 404 identical at 390 and 1440; no Edit mode
+  file, marker or loader in production; `npm run check` green; the a11y suite run here with Chrome.
+- Reviews: review-code, review-a11y, review-security: nothing blocking; two code notes left (listed in #86).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 1 hour 55 minutes (02:51 to 04:45 UTC) |
+| Commits | 10 (#86: 5, squashed; #87: 3 with a merge of `main`; #88: 1; plus this STATUS commit) |
+| Time in checks | about 55 minutes (`check:fast` 10 times, `check` 3 times, 8 builds, 3 screenshot gates, a11y suite 3 full runs plus targeted reruns) |
+| Time waiting on CI | about 30 minutes (#86: 04:04 to 04:14; #88: 04:28 to 04:38; #87: 04:41 to 04:52 on its last push; Grant merged it at 18:52) |
+
 ## Moved from STATUS.md on 2026-12-11 (unchanged)
 
 ### Last run: status brought up to date (2026-12-07)

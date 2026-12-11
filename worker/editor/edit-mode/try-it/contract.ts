@@ -64,10 +64,38 @@ export const TRY_IT_LIMITS = {
 /** One field in a page file, with its value there: build 1's state answer shape. */
 export type TryItField = EditableField & { value: unknown };
 
-/** `/_try-it/pages/<file>.json`: a live page's editable blocks (blocks with no editable field are left out). */
+/** One block of a page file, for the sections bar (build 4): what it is and why it must stay, if it must. */
+export interface TryItLayoutEntry {
+  /** The block's index in the page file. */
+  index: number;
+  type: string;
+  variant: string;
+  title: string;
+  position: string;
+  maxPerPage?: number;
+  /** Why Remove is not allowed (src/edit-mode/sections.ts, mustKeep), or null. */
+  keep: string | null;
+}
+
+/** `/_try-it/pages/<file>.json`: a live page's editable blocks (blocks with no editable field are left out), and every block in `layout`. */
 export interface TryItPage {
   path: string;
   blocks: { index: number; type: string; fields: TryItField[] }[];
+  layout?: TryItLayoutEntry[];
+}
+
+/** One document in `/_try-it/docs.json` (a live post or team member, the business details): build 1's state answer shape for a document. */
+export interface TryItDoc {
+  /** `item:<kind>/<slug>` or `settings:business` (src/edit-mode/doc-fields.ts). */
+  key: string;
+  fields: TryItField[];
+}
+
+/** One document in `/_try-it/docs.json` (a live post or team member, the business details): build 1's state answer shape for a document. */
+export interface TryItDoc {
+  /** `item:<kind>/<slug>` or `settings:business` (src/edit-mode/doc-fields.ts). */
+  key: string;
+  fields: TryItField[];
 }
 
 /** GET /api/try-it/ask while the demo ask is on: 200 with this; otherwise 404. */
@@ -103,13 +131,21 @@ export interface TryItAskRequest {
   token: string;
 }
 
+/** POST /api/try-it/ask for a suggestion (build 5, P6): `suggest` in place of `block` and `ask`. Same checks, same meter. */
+export interface TryItSuggestRequest {
+  page: string;
+  suggest: { pointer: string; style: "shorter" | "friendlier" | "punchier" | "typos" };
+  edits: TryItEdit[];
+  token: string;
+}
+
 /**
  * done (200): `changes` to apply in the tab. question (200): `question`. cannot (200): `reason`. unusable (200) and
  * refused (200, `problems`): the AI answered, nothing changes. Before the AI (no ask used): bad (400), not-checked (403,
  * Turnstile), too-fast (429), visitor-used-up (429), used-up (429, the site's day). unavailable (502): no answer, the ask
  * was given back.
  */
-export type TryItOutcome = "done" | "question" | "cannot" | "unusable" | "refused" | "bad" | "not-checked" | "too-fast" | "visitor-used-up" | "used-up" | "unavailable";
+export type TryItOutcome = "done" | "question" | "cannot" | "unusable" | "refused" | "options" | "bad" | "not-checked" | "too-fast" | "visitor-used-up" | "used-up" | "unavailable";
 
 export interface TryItAskAnswer {
   ok: boolean;
@@ -123,4 +159,6 @@ export interface TryItAskAnswer {
   question?: string;
   reason?: string;
   problems?: string[];
+  /** options (200), for a suggestion: one to three versions, already within the field's limits. */
+  options?: string[];
 }

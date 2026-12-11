@@ -9,7 +9,7 @@ export function AboutIntroBlock({ content, anchor, headingId }: BlockProps<Conte
   return (
     <section id={anchor} aria-labelledby={headingId}>
       <Container className="grid items-center gap-10 md:grid-cols-[320px_1fr] md:gap-16">
-        <RingHeadshot eager className="max-w-photo md:max-w-none" />
+        <RingHeadshot eager className="max-w-photo md:max-w-none" image={content.photo} mark={field("/photo")} />
         <div>
           <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
             {content.heading}

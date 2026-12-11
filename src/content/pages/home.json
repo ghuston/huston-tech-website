@@ -95,19 +95,25 @@
         ],
         "screens": [
           {
-            "key": "today",
-            "label": "Today",
-            "alt": "The Today screen of the follow-up app, with demo data"
+            "image": {
+              "src": "/images/work/pipeline-today.webp",
+              "alt": "The Today screen of the follow-up app, with demo data"
+            },
+            "label": "Today"
           },
           {
-            "key": "pipeline",
-            "label": "Pipeline",
-            "alt": "The Pipeline screen of the follow-up app, with demo data"
+            "image": {
+              "src": "/images/work/pipeline-pipeline.webp",
+              "alt": "The Pipeline screen of the follow-up app, with demo data"
+            },
+            "label": "Pipeline"
           },
           {
-            "key": "brief",
-            "label": "Brief",
-            "alt": "The Brief screen of the follow-up app, with demo data"
+            "image": {
+              "src": "/images/work/pipeline-brief.webp",
+              "alt": "The Brief screen of the follow-up app, with demo data"
+            },
+            "label": "Brief"
           }
         ],
         "screensLabel": "App screens, demo data",
@@ -211,10 +217,8 @@
             "body": "An owner dashboard for retention, revenue and profit by coach and client.",
             "href": "/past-work#hideout-fitness",
             "image": {
-              "src": "/work/systems-1",
-              "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-              "width": 1200,
-              "height": 656
+              "src": "/images/work/systems-1.webp",
+              "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
             }
           },
           {
@@ -222,10 +226,8 @@
             "body": "A staff app, payroll submissions and dashboards for a 10-practitioner practice.",
             "href": "/past-work#irvine-family-counseling",
             "image": {
-              "src": "/work/systems-3",
-              "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row",
-              "width": 1200,
-              "height": 737
+              "src": "/images/work/systems-3.webp",
+              "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
             }
           }
         ],
@@ -236,6 +238,10 @@
       "type": "home-about",
       "anchor": "about-teaser",
       "content": {
+        "photo": {
+          "src": "/images/grant-huston.webp",
+          "alt": "Grant Huston"
+        },
         "heading": "Hi, I'm Grant.",
         "body": "I've spent my career where software meets business, as an application developer, business analyst and software consultant. I started Huston Logic to bring small businesses into the AI age, one useful system at a time.",
         "link": {

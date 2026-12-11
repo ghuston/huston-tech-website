@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { InViewOnce } from "@/components/ui/InViewOnce";
 import { siteConfig } from "@/content/site";
+import { clientMarks, type FieldMark } from "@/edit-mode/markers";
 import { fieldAt } from "./fieldAt";
 import { Container } from "./Container";
 import { RingWithDot } from "./Marks";
@@ -16,17 +17,23 @@ export function RingHeadshot({
   className = "",
   eager = false,
   orbit = false,
+  image = { src: "/images/grant-huston.webp", alt: siteConfig.headshotAlt },
+  mark,
 }: {
   className?: string;
   eager?: boolean;
   orbit?: boolean;
+  /** The photo (a block's image field); the founder's headshot when omitted (the card page). */
+  image?: { src: string; alt: string };
+  /** Edit mode mark for the image field; it sits on the ring's box, and the editor finds the `img` inside. */
+  mark?: FieldMark;
 }) {
   const classes = `relative mx-auto aspect-square w-full ${className}`;
   const drawing = (
     <>
       <Image
-        src="/brand/grant-huston.webp"
-        alt={siteConfig.headshotAlt}
+        src={image.src}
+        alt={image.alt}
         width={560}
         height={560}
         unoptimized
@@ -45,9 +52,9 @@ export function RingHeadshot({
   );
 
   return orbit ? (
-    <InViewOnce className={`hl-about-ring ${classes}`}>{drawing}</InViewOnce>
+    <InViewOnce className={`hl-about-ring ${classes}`} {...clientMarks(mark)}>{drawing}</InViewOnce>
   ) : (
-    <div className={classes}>{drawing}</div>
+    <div className={classes} {...mark}>{drawing}</div>
   );
 }
 
@@ -55,16 +62,18 @@ type AboutTeaserProps = {
   heading: string;
   body: string;
   link: { label: string; href: string };
+  /** The headshot (the block's image field). */
+  photo: { src: string; alt: string };
   /** Edit mode: where heading, body and link sit in the block ("" for its own content). */
   pointer?: string;
 };
 
 /** About teaser (docs/STYLE-GUIDE.md §7.22): the headshot in the logo ring, a single-voice H2, one paragraph and a link. */
-export function AboutTeaser({ heading, body, link, pointer }: AboutTeaserProps) {
+export function AboutTeaser({ heading, body, link, photo, pointer }: AboutTeaserProps) {
   return (
     <section aria-labelledby="about-teaser-title">
       <Container className="relative z-1 grid items-center gap-7 md:grid-cols-[260px_minmax(0,1fr)] md:gap-18">
-        <RingHeadshot className="max-w-portrait md:max-w-none" orbit />
+        <RingHeadshot className="max-w-portrait md:max-w-none" orbit image={photo} mark={fieldAt(pointer, "/photo")} />
         <div className="max-w-about">
           <h2 id="about-teaser-title" className="font-ui text-h2 font-bold" {...fieldAt(pointer, "/heading")}>
             {heading}

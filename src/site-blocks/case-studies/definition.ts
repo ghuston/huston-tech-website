@@ -28,16 +28,7 @@ export const caseStudiesDefinition = defineBlock({
             label: "Screenshots",
             min: 1,
             max: 2,
-            of: {
-              kind: "object",
-              label: "Screenshot",
-              fields: {
-                src: { kind: "text", label: "File under public/, with its extension", max: 80, editInPlace: false },
-                alt: { kind: "text", label: "What the screenshot shows", max: 200, editInPlace: false },
-                width: { kind: "number", label: "Width in pixels", min: 100, max: 4000 },
-                height: { kind: "number", label: "Height in pixels", min: 100, max: 4000 },
-              },
-            },
+            of: { kind: "image", shape: "16:9", label: "Screenshot", help: "Shown at its own shape, never cropped." },
           },
           phases: {
             kind: "object",
@@ -84,6 +75,7 @@ export const caseStudiesDefinition = defineBlock({
   },
   innerAnchors: ["hideout-fitness", "irvine-family-counseling", "orange-county-therapy"],
   variants: [{ name: "default", description: "A fading line, the heading, each case study with a fading line between, then the short project and the score chips." }],
+  notInPicker: "Its case studies and client quotes are set up for the Past work page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the phase strip and the score chips play once in view." },
   example: {
@@ -97,7 +89,7 @@ export const caseStudiesDefinition = defineBlock({
         meta: ["Personal training"],
         testimonialId: "t1-hideout",
         quoteHeading: "In his words",
-        screenshots: [{ src: "/work/systems-1.webp", alt: "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit", width: 1200, height: 656 }],
+        screenshots: [{ src: "/images/examples/vase-and-pears.jpg", alt: "Abstract still life: a pale vase and two pears in soft window light" }],
         phases: { scope: "What the owner needed.", shape: "What I built.", ship: "How it was handed over." },
         challenge: "The problem, in a few sentences.",
         builtHeading: "What I built",

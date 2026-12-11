@@ -8,35 +8,29 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 Updated 2026-12-11 (read from GitHub; cloud session).
 
-- **Live:** hustonlogic.com still serves the deploy from #85. **Production deploys have failed since #86** (the #86, #88
-  and #87 merge commits, the last at 18:54 UTC on 2026-12-11). Cause, from the Cloudflare build log: Workers Builds runs
-  `npm run build:launch` on `main` (not `npm run build`, as this page said), and its launch gate failed on 11 items in
-  `src/content/booking.json` and `gift-cards.json`, features that are off here. The fix (the gate skips content of a
-  feature that is off and no longer reads the JSON opening hours `[["09:00", "17:00"]]` as a placeholder) is in the PR
-  "fix: the launch gate skips features that are off"; its merge is the first deploy since #85.
-- **Merged since the last update:** Dependabot and dependency PRs #75, #79, #80, #82, #83, #84, #85 (#76, #78 and #81 were
-  closed, replaced by #80, #79 and #82).
-- **Last run (all merged):** #86 (04:14 UTC) brings the site up to the site template's `main` (1296279, 2026-12-11) with
-  every new feature off, pixel-identical to the old `main`. #88 (04:37 UTC) steadies a flaky try-it test. #87 (Grant merged
-  it at 18:52 UTC) turns try-it mode on and adds a "Try editing this site" link on Home. Try-it is now off on the live site
-  again (previews keep it) until the new editor (template Edit mode builds 4 and 5) is in; the link shows only in a build
-  that carries try-it mode. **Open:** the launch gate fix, then the new editor PR.
+- **Live:** hustonlogic.com deploys again. #90 fixed the launch gate that stopped every production build since #86 (Workers
+  Builds runs `npm run build:launch` on `main`); its merge commit's production build passed at 20:33 UTC on 2026-12-11, so
+  everything merged since #85 is live. Try-it mode is off on the live site (previews have it) until the new editor PR merges.
+- **Merged on 2026-12-11:** #86 (catch-up to the site template, everything off), #88 (a flaky try-it test), #87 (try-it mode
+  and Home's "Try editing this site" link), #89 (docs: auto-merge), #90 (the launch gate fix; try-it off on the live site).
+- **Open:** #91, the new editor (template Edit mode builds 4 and 5, this site's pictures as fields, try-it back on). Not queued
+  for auto-merge: Grant looks at its preview on his phone first.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), and now Edit mode (tap to edit,
   the ask box, try-it mode), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **How the Worker is laid out:** this site's own contact form and forms route (`worker/site-contact.ts`, `site-forms.ts`)
   answer `/api/contact` and `/api/forms/<id>` as before; the template's Worker (`worker/contact.ts`) answers every other
   `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
-- **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19). Cloud runs: `docs/CLOUD-RUNS.md`.
+- **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 185716d). Cloud runs: `docs/CLOUD-RUNS.md`.
 - **Stop queue:** empty. No dependency added or upgraded in this run.
 
 ## Needs Grant
 
 In order:
 
-0. **Production deploy:** fixed in code (the launch gate, see Current state); nothing to do in the dashboard. If the
-   deploy after that merge fails, open its build log in Cloudflare (Workers & Pages, `huston-site`, Deployments).
-1. **The new editor PR** (template Edit mode builds 4 and 5, try-it back on): look at its preview on your phone (open
-   Home, tap "Try editing this site", change a headline, Reset, Exit), then say merge. Its merge makes try-it public.
+0. **Production deploy:** done (#90). Nothing to do.
+1. **Look at #91 (the new editor) on your iPhone** (the preview link is in the PR and the run summary), with the checklist
+   from `docs/EDITING.md`, "Check it on a real phone" (steps 1 to 15, address bar at the bottom, then at the top). Then
+   say merge: its merge makes try-it public on hustonlogic.com.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
@@ -44,6 +38,7 @@ In order:
    as the Organization's `sameAs`; AGENTS.md says no social profiles until confirmed, so the site's JSON-LD is unchanged.
 4. **Launch gate:** production builds run `npm run build:launch`. The 6 placeholders in `src/content/booking.json` and
    `gift-cards.json` are skipped while booking and payments are off; turning either on needs them written first.
+   Pass the same fix to the site template (its check has both faults; the line is in the run summary).
 5. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
@@ -93,8 +88,7 @@ In order:
 ## For the master
 
 - This repo now follows the site template's docs/PROCESS.md.
-- The site has two offers: Accelerated Websites and AI-Centric System Redesign. The Workflow Review and the Zoho
-  specialty are no longer offers.
+- The site has two offers: Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty).
 - No price, rate or dollar amount appears anywhere on the site; prices are discussed in person.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - Site wording describes managed hosting.
@@ -102,25 +96,41 @@ In order:
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
 - hustonlogic.com now matches the site template: Edit mode, tracking, catalog, payments and booking are in, all off.
-- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) goes public with the new editor, after Grant's look on a phone.
+- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) goes public with the new editor, after Grant's phone check.
+- In Edit mode the owner can change the site's photo and screenshots; decorations stay as designed.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
-## Last run: catch-up to the site template, and try-it mode (2026-12-11)
+## Last run: launch gate fix, then the new editor (2026-12-11)
 
-Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). #86 ports
-template 8c49fcd..1296279 with everything off (merged, every check green); #87 turns try-it on (Grant merged it at 18:52
-UTC); #88 fixed a flaky try-it test that failed on `main` after #86 (merged). Production deploys failed since #86 (see Current state).
-- Port: per-file three-way merge; this site's contact form and forms route kept, renamed `site-*.ts`, beside the
-  template's Worker; lead-source capture and the homepage `sameAs` left out; the quote form refused by the forms route.
-- Found in the port: this site's 28 blocks had no Edit mode marks, so Edit mode and try-it had nothing to edit here.
-  They are marked now (`editInPlace: false` for text that is not words on the page).
-- Proof: production `out/` of `main` and #86, 22 of 22 screens and the 404 identical at 390 and 1440; no Edit mode
-  file, marker or loader in production; `npm run check` green; the a11y suite run here with Chrome.
-- Reviews: review-code, review-a11y, review-security: nothing blocking; two code notes left (listed in #86).
+Cloud live-site run. Opus planned, ported, merged and reviewed; two Sonnet implementers in worktrees (pictures as fields;
+the browser specs). #90 fixed the production deploy (merged, deploy green). #91 ports template
+1296279..185716d (#67 documents, #68 sections and new pages, #69 the tap sheet, suggestions, `report:fixed-images`).
+- Kept from #86: no lead-source cookie, no `sameAs`, this site's contact form code. Found in the port: the template's new
+  browser-file check caught `site.config.ts` in the contact form's chunk (through `fw()`); the framework steps moved to
+  the import-free `src/content/framework-steps.ts`.
+- Blocks: `notInPicker` on 8 page-bound sections; owner words for 8 section names; the tap sheet names an SVG,
+  `role="img"` or `aria-hidden` decoration "This picture" with its reason (the template knew only `<img>`).
+- Pictures (`npm run report:fixed-images`, all 16 now fields; tap any other drawing and the sheet says it is part of
+  the design):
+
+| Block (page) | Picture | Now |
+|---|---|---|
+| about-intro (/about), home-about (/) | headshot `/images/grant-huston.webp` | field `/photo` |
+| case-studies (/past-work) | screenshots `/images/work/systems-1` to `-4` | fields `/studies/N/screenshots/N` |
+| home-proof (/) | teaser screenshots `systems-1`, `systems-3` | fields `/teasers/N/image` |
+| home-installing (/), systems-demo (/systems) | app phone screens `/images/work/pipeline-*` | fields `/screens/N/image` |
+| home-hero (/) | the card stack (`role="img"`) | decoration: "This picture is part of the section's design" |
+| page-hero, about rings, art-section, services, contact | logo ring, line drawings, icons, glows | decoration, same reason |
+
+- Proof: production `out/` of `main` and the branch with try-it off: visible HTML of all 13 pages identical, 22 of 22
+  screens and the 404 identical at 390 and 1440. With try-it on: only Home differs, by the "Try editing this site" link.
+  `npm run build:launch` passes. a11y suite and the sheet specs at 390 (Chromium; WebKit is not installed here) pass.
+- Reviews: review-code, review-a11y, review-security; fixed: the decoration tap never names a control, a section's own
+  root is never "a picture", stable phone-screen keys, AVIF kept on every build. Template follow-ups listed in the PR.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 1 hour 55 minutes (02:51 to 04:45 UTC) |
-| Commits | 10 (#86: 5, squashed; #87: 3 with a merge of `main`; #88: 1; plus this STATUS commit) |
-| Time in checks | about 55 minutes (`check:fast` 10 times, `check` 3 times, 8 builds, 3 screenshot gates, a11y suite 3 full runs plus targeted reruns) |
-| Time waiting on CI | about 30 minutes (#86: 04:04 to 04:14; #88: 04:28 to 04:38; #87: 04:41 to 04:52 on its last push; Grant merged it at 18:52) |
+| Wall-clock time | about 2 hours 20 minutes (20:12 to about 22:30 UTC) |
+| Commits | #90: 3 (squashed); #91: 15, including 3 merges (`main`, the two implementers' branches) and this STATUS commit |
+| Time in checks | about 75 minutes (`check:fast` about 12 times, `check` 4 times, 14 builds, 5 screenshot gates, the a11y suite 4 full runs plus targeted reruns) |
+| Time waiting on CI | about 20 minutes (#90: 20:24 to 20:31; #91: 22:05 to about 22:20) |

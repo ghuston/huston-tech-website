@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const contactPanelDefinition = defineBlock({
   type: "contact-panel",
-  title: "Contact panel",
+  title: "The contact form and booking",
   description: "The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.",
   source: "site",
   fields: {
@@ -12,6 +12,7 @@ export const contactPanelDefinition = defineBlock({
     unsetNote: { kind: "text", label: "Note shown until a booking link is set", max: 80, editInPlace: false, help: "Only ever seen while the site has no scheduler link; it fails the launch check on purpose." },
   },
   variants: [{ name: "default", description: "Booking column on the left, the note form on the right (form first on phones)." }],
+  notInPicker: "It holds your contact form, which lives on the contact page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", joinsHero: true, plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4): the form has no entrance, the path drawing plays once." },
   interactive: "The note form is a client component: it checks the answers, loads the bot check on focus and posts the note.",

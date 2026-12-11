@@ -80,16 +80,12 @@
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/work/systems-1.webp",
-                "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-                "width": 1200,
-                "height": 656
+                "src": "/images/work/systems-1.webp",
+                "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
               },
               {
-                "src": "/work/systems-2.webp",
-                "alt": "A leads board with cards grouped into columns by status",
-                "width": 1400,
-                "height": 666
+                "src": "/images/work/systems-2.webp",
+                "alt": "A leads board with cards grouped into columns by status"
               }
             ],
             "phases": {
@@ -126,16 +122,12 @@
             "quoteHeading": "In her words",
             "screenshots": [
               {
-                "src": "/work/systems-3.webp",
-                "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row",
-                "width": 1200,
-                "height": 737
+                "src": "/images/work/systems-3.webp",
+                "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
               },
               {
-                "src": "/work/systems-4.webp",
-                "alt": "A referral dashboard with colored summary tiles, a pie chart of referrals by stage and two rate tiles",
-                "width": 1200,
-                "height": 597
+                "src": "/images/work/systems-4.webp",
+                "alt": "A referral dashboard with colored summary tiles, a pie chart of referrals by stage and two rate tiles"
               }
             ],
             "phases": {

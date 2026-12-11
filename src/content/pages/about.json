@@ -24,6 +24,10 @@
       "type": "about-intro",
       "anchor": "short",
       "content": {
+        "photo": {
+          "src": "/images/grant-huston.webp",
+          "alt": "Grant Huston"
+        },
         "heading": "The short version",
         "body": "I'm the founder of Huston Logic and, for now, the whole team. I build websites and AI-run systems for small businesses, and I check them the way a big software team would."
       }

@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const pageHeroDefinition = defineBlock({
   type: "page-hero",
-  title: "Page hero",
+  title: "The top of the page",
   description: "The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.",
   source: "site",
   fields: {

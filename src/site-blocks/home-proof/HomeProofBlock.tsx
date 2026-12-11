@@ -39,7 +39,7 @@ export function HomeProofBlock({ content, anchor, headingId }: BlockProps<Conten
               href={teaser.href}
               linkLabel={content.teaserLinkLabel}
               image={teaser.image}
-              marks={{ name: field(`/teasers/${index}/name`), body: field(`/teasers/${index}/body`), link: field("/teaserLinkLabel") }}
+              marks={{ name: field(`/teasers/${index}/name`), body: field(`/teasers/${index}/body`), link: field("/teaserLinkLabel"), image: field(`/teasers/${index}/image`) }}
             />
           ))}
         </div>
