@@ -584,6 +584,9 @@ export function validateRegistry(
     if (!Object.hasOwn(rhythms, def.placement.rhythm)) {
       out.push(`${name}: the rhythm "${def.placement.rhythm}" is not defined. Use ${Object.keys(rhythms).join(", ")}, or add it to siteRhythms in src/site-blocks/design.ts.`);
     }
+    if (def.notInPicker !== undefined && (typeof def.notInPicker !== "string" || def.notInPicker.trim() === "")) {
+      out.push(`${name}: notInPicker needs a plain reason (like "It needs a form made first.") or must be left out.`);
+    }
     const onlyOn = def.placement.onlyOn;
     if (onlyOn !== undefined && !PAGE_PATH_RE.test(onlyOn)) out.push(`${name}: placement onlyOn "${onlyOn}" must be a page path like /blog.`);
     if (def.collection !== undefined && !(COLLECTION_KINDS as readonly string[]).includes(def.collection)) {
