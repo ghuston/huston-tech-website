@@ -12,15 +12,19 @@ still uses the template's 1001 and 1002. The site editor has its own id, `editor
 
 Forms add no rate-limit id. Each form counts on the site's existing contact pair, with its own key per form, so one visitor gets the same limit on each form.
 
-**To give a new site its ids:** take the next three free ids in a row below, starting at 2001, 2002 and 2003 (the first two for the contact form, the third for the editor), then add a row in the same PR.
+**To give a new site its ids:** take the next three free ids in the row marked "(next new site)" below (the first two for the contact form, the third for the editor), then add a row in the same PR.
 
 | Site | Production | Preview | Editor | Notes |
 |---|---|---|---|---|
 | The site template | 1001 | 1002 | 1003 | Only for the template itself. A site made from it must change them. |
-| Huston Logic (this site, Worker `huston-site`) | 2101 | 2102 | 2103 (editor off) | Taken. The editor's id is reserved and not bound while `editor.enabled` is false. |
+| Huston Logic (this site, hustonlogic.com, Worker `huston-site`) | 2101 | 2102 | 2103 (editor off) | Taken. The editor's id is reserved and not bound while `editor.enabled` is false. |
+| Dylan's site | 2201 | 2202 | 2203 (editor off) | Taken (the template's register, read 2026-12-11). |
 | Pipeline app copies | picked at install | picked at install | | The Pipeline app picks its own ids when a copy is installed. Do not assign them here. |
+| Jewelry Creation Studios | 2001 | 2002 | 2003 (editor off) | Taken (the template's register, read 2026-12-11). |
+| (next new site) | 2004 | 2005 | 2006 | Next free ids. The contact form takes the first two, the editor the third. |
 
-Other sites in the same Cloudflare account must not reuse 2101, 2102 or 2103.
+Other sites in the same Cloudflare account must not reuse 2101, 2102 or 2103. The template's copy of this register
+(huston-logic/site-template `docs/HOSTING.md`) is the one to read before giving a new site its ids.
 
 ## Upload storage and Images
 

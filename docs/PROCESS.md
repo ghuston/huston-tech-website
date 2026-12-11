@@ -1,6 +1,6 @@
 # Website process
 
-This file follows huston-logic/site-template docs/PROCESS.md as of 8c49fcd. Change the template first, then port.
+This file follows huston-logic/site-template docs/PROCESS.md as of 1296279 (2026-12-11). Change the template first, then port.
 
 How sites are built from this template: the one home for the build rules. Each rule says what, why, who decided and
 what enforces it. `npm run check:process` fails if a rule has no "Why" or this file loses "Where facts live".
@@ -19,7 +19,7 @@ what enforces it. `npm run check:process` fails if a rule has no "Why" or this f
 - **What:** The home page and one inner page are mocked up and approved by link in the planning chat before any build starts. A build starts only when `incoming/` holds the approved design reference and the copy deck.
 - **Why:** Feedback comes in minutes, not hours.
 - **Decided:** Grant, 2026-11-24
-- **Enforced by:** Convention (no automatic check): a build plan's first step is to check that `incoming/` holds both files.
+- **Enforced by:** Convention (no automatic check): a build plan's first step is to check that `incoming/` holds both files (and the search brief, rule 19).
 
 ### 2. A new site is one sprint
 
@@ -132,6 +132,20 @@ what enforces it. `npm run check:process` fails if a rule has no "Why" or this f
 - **Why:** Uncompressed, a page led by a photo on a phone's first screen (a blog post with a lead photo, or a photo section right under a short hero) scored 77 to 79 and failed the required check although the live site is fast; with gzip it scored 90 and every other page 100 (`docs/proposals/lighthouse-compression.md`). The check should measure the site visitors get, not a slower test server. Gzip is a conservative stand-in for Cloudflare's brotli.
 - **Decided:** Grant, 2026-11-25
 - **Enforced by:** `scripts/preview.test.mjs` (text files come back gzipped when asked and plain when not; images and fonts never re-compressed); the required `lighthouse` check.
+
+### 18. A run is finished only when its PRs are green on GitHub
+
+- **What:** A run (or a task in it) is finished only when every required GitHub check on each of its PRs is green: `check`, `a11y`, `lighthouse`, `dependency-review` and the CodeQL code scanning rule. A passing `npm run check` on this Mac is not enough. The run's summary names each PR and the state of its required checks.
+- **Why:** `npm run check` does not run the accessibility suite or Lighthouse, and CI runs on a slower machine than this Mac. In December 2026, on a site built from this template, `lighthouse` failed on `main` for two pages sitting just under the bar, and `a11y` failed on a PR whose suite had outgrown its 5 minute cap, while `npm run check` passed locally for both.
+- **Decided:** Grant, 2026-12-02
+- **Enforced by:** The "Protect main" ruleset's required checks (a PR cannot merge until they pass); the run's summary (convention).
+
+### 19. The search brief gates every site build
+
+- **What:** A site build starts only when `incoming/` holds the search brief as well as the design reference and copy deck from rule 1. The search brief has each page's main search phrase, the customer questions to answer, the business facts sheet, and the "During the build" rows (B1 to B10) from the Drive doc "10 Huston Logic: SEO and AI SEO Process". If it is missing, stop and say so; do not write one yourself. The PR description lists every row with its result.
+- **Why:** Claude runs the SEO checklist at every checkpoint (master doc, Decisions, 2026-11-27), and Claude Code cannot read Drive.
+- **Decided:** Grant, 2026-11-27
+- **Enforced by:** Convention (no automatic check): the build plan's first step checks that `incoming/` holds all three files.
 
 ## What still stops for Grant
 

@@ -9,9 +9,14 @@ import { collections } from "../src/collections/definitions.ts";
 import { CONTRAST_PAIRS } from "../src/brand/contrast-pairs.ts";
 import { COMPANION_TOKENS } from "../src/brand/derive.ts";
 import { CURATED_FONTS, FONT_ROLES } from "../src/brand/fonts.ts";
+import {
+  ADD_MAX, ADD_MIN, CHOICE_LABEL_MAX, CURRENCIES, FILTER_LABEL_MAX, FILTER_NAME_MAX, GROUP_NAME_MAX, ITEM_WORD_MAX, MAX_CHOICES, MAX_FILTERS, MAX_FILTER_VALUES,
+  MAX_GROUPS, MIN_CHOICES, MULTIPLY_DECIMALS, MULTIPLY_MAX, MULTIPLY_MIN, NOTE_MAX, PER_PERSON_AMOUNT_MAX, PER_PERSON_LABEL_MAX, PER_PERSON_LIMIT_MAX, PRICE_MAX,
+  ROUNDING_STEPS, SPREAD_MAX,
+} from "../src/catalog/schema.ts";
 import { LOGO_MAX_RATIO, LOGO_MIN_HEIGHT, LOGO_MIN_WIDTH } from "../src/settings/brand.ts";
 import { SOCIAL_NETWORKS, WEEKDAYS } from "../src/settings/business.ts";
-import { BOOKING_LINK, GENERIC_ALT_WORDS, MENU_PLACES, REQUIRED_LIVE, RESERVED_PATHS } from "../src/blocks/schema.ts";
+import { BOOKING_LINK, CONTACT_PATH, GENERIC_ALT_WORDS, MENU_PLACES, REQUIRED_LIVE, RESERVED_PATHS } from "../src/blocks/schema.ts";
 import { MAX_BLOCKS, MAX_HEADER_LINKS, MENU_LABEL_MAX, PAGE_KEYS, seoLimits } from "../src/blocks/validate.ts";
 
 export const JSON_FILE = "docs/blocks.json";
@@ -26,7 +31,7 @@ const audioNames = audioProviders.map((p) => p.name);
 
 export function pageRules() {
   return {
-    pageFile: "One file per page in src/content/pages/. home.json is the home page (/); every other file is named after its one-segment path (services.json is /services). Paths are lowercase words joined by hyphens, one level deep, and each is used once.",
+    pageFile: "One file per page in src/content/pages/. home.json is the home page (/); every other file is named after its path (services.json is /services; services--residential.json is /services/residential, a page under another). Paths are lowercase words joined by hyphens, one or two levels deep, and each is used once. A two-level path cannot start with /blog, the catalog page or another address the site keeps, and the catalog block stays on a one-level page.",
     pageKeys: PAGE_KEYS.map((key) => ({ key, ...pageKeyRule(key) })),
     menuKeys: [
       { key: "label", required: true, rule: `The words in the menu, 1 to ${MENU_LABEL_MAX} characters.` },
@@ -57,7 +62,7 @@ export function pageRules() {
         "An https:// address.",
         "A mailto: address.",
         "A tel: number.",
-        `"${BOOKING_LINK}": the site's booking link (the scheduler when set, otherwise /contact#book).`,
+        `"${BOOKING_LINK}": the site's booking link (the scheduler when set, otherwise ${CONTACT_PATH}#book).`,
       ],
       never: ["javascript:", "data:", "http:", "//host"],
     },
@@ -90,7 +95,7 @@ export function pageRules() {
 function pageKeyRule(key) {
   switch (key) {
     case "path":
-      return { required: true, rule: "\"/\" or a one-segment path like \"/services\". Must match the file name." };
+      return { required: true, rule: "\"/\", a one-level path like \"/services\" or a two-level path like \"/services/residential\". Must match the file name." };
     case "title":
       return { required: true, rule: `The page's search-result title, 1 to ${seoLimits().titleMax} characters.` };
     case "description":
@@ -222,6 +227,44 @@ export function buildSettings() {
         { name: "endsOn", required: true, rule: "The last day it shows, YYYY-MM-DD, or null for no end date." },
       ],
     },
+    catalog: {
+      file: "src/content/catalog.json",
+      description: "The word for a catalog item and the filters visitors narrow the catalog by. Renaming a label never changes its id, so links from ads keep working.",
+      fields: [
+        { name: "itemWord", required: true, rule: `{ "singular", "plural" }: what one item and many items are called, for example "piece" and "pieces". Each 1 to ${ITEM_WORD_MAX} characters.` },
+        {
+          name: "filters",
+          required: true,
+          rule: `0 to ${MAX_FILTERS} filters, each { "id", "name", "values" }: the id is a slug (lowercase words and digits joined by hyphens, 1 to 40 characters, unique), the name is 1 to ${FILTER_NAME_MAX} characters, and "values" is 1 to ${MAX_FILTER_VALUES} of { "id", "label" } (a slug id, a label of 1 to ${FILTER_LABEL_MAX} characters). A value or filter a live item uses cannot be removed. [] for none.`,
+        },
+      ],
+    },
+    pricing: {
+      file: "src/content/pricing.json",
+      description: "The pricing table every catalog estimate comes from: currency, rounding, option groups, an optional per-person fee, exact prices and added amounts. Owners enter numbers only, never formulas.",
+      fields: [
+        { name: "currency", required: true, rule: `One of ${CURRENCIES.join(", ")}.` },
+        { name: "rounding", required: true, rule: `The step shown prices round to: ${ROUNDING_STEPS.join(", ")}.` },
+        { name: "spread", required: true, rule: `A whole percent from 0 to ${SPREAD_MAX} that widens every range.` },
+        { name: "note", required: true, rule: `The sentence shown beside every estimate, 1 to ${NOTE_MAX} characters.` },
+        {
+          name: "groups",
+          required: true,
+          rule: `0 to ${MAX_GROUPS} option groups, each { "id", "name" (1 to ${GROUP_NAME_MAX} characters), "choices" }. A group has ${MIN_CHOICES} to ${MAX_CHOICES} choices, each { "id", "label" (1 to ${CHOICE_LABEL_MAX} characters) } and exactly one of "add" (a whole number from ${ADD_MIN} to ${ADD_MAX}) or "multiply" (${MULTIPLY_MIN} to ${MULTIPLY_MAX}, at most ${MULTIPLY_DECIMALS} decimals). The first choice is the default.`,
+        },
+        { name: "perPerson", required: true, rule: `null, or { "label" (1 to ${PER_PERSON_LABEL_MAX} characters), "amount" (a whole number from 0 to ${PER_PERSON_AMOUNT_MAX}), "min", "max" (1 to ${PER_PERSON_LIMIT_MAX}, min not above max) }.` },
+        {
+          name: "exact",
+          required: true,
+          rule: `Item slug, then option group id, then choice id, then a whole amount from 0 to ${PRICE_MAX}: an exact price that replaces the item's base price when that choice is picked. Only one group per item may have exact prices, and the item must use that group.`,
+        },
+        {
+          name: "amounts",
+          required: false,
+          rule: `Optional (no key means none). Item slug, then option group id, then choice id, then a whole amount from 0 to ${PRICE_MAX} that is added to the item's base price when that choice is picked; the group's own add or multiply is then not used for that item. A piece may have amounts for any number of its groups (an estimate is the base plus one amount per such group), must have an amount for every choice it sells and for the group's first choice (unless archived), and may not have both exact prices and amounts for one group.`,
+        },
+      ],
+    },
   };
 }
 
@@ -281,7 +324,15 @@ function limitsWords(f) {
     case "audio":
       return `a ${audioNames.join(" or ")} episode link`;
     case "form":
-      return "the id of a live form (never the contact form)";
+      return "the id of a live form (never the contact form or the quote form)";
+    case "price":
+      return 'a low and a high in whole currency units (0 to 10,000,000, low not above high), or "ask" for price on request';
+    case "filter-values":
+      return "filter ids from src/content/catalog.json, each with 1 to 6 of that filter's value ids";
+    case "option-groups":
+      return "up to 4 option group ids from src/content/pricing.json";
+    case "catalog-item":
+      return "the slug of a live catalog piece";
     case "body":
       return `up to ${f.maxParts} parts and ${f.maxChars} characters: headings, paragraphs, lists, quotes and photos`;
     case "boolean":
@@ -367,8 +418,8 @@ function settingRows(fields) {
 }
 
 function settingsMarkdown(settings) {
-  const { business, brand, notice } = settings;
-  const lines = ["## Settings", "", "Three files hold the site-wide settings. Each is one JSON object and is checked by `npm run check:content`.", ""];
+  const { business, brand, notice, catalog, pricing } = settings;
+  const lines = ["## Settings", "", "Five files hold the site-wide settings. Each is one JSON object and is checked by `npm run check:content`.", ""];
   lines.push(`### Business (\`${business.file}\`)`, "", business.description, "", ...settingRows(business.fields), "");
   lines.push(`### Brand (\`${brand.file}\`)`, "", brand.description, "");
   lines.push("**Colors** (`colors`, each written as `#rrggbb`):", "");
@@ -377,6 +428,8 @@ function settingsMarkdown(settings) {
   for (const [role, list] of Object.entries(brand.fonts)) lines.push(`- \`${role}\`: ${list.map((f) => `${f.id}${f.label !== f.id ? ` (${f.label})` : ""}`).join(", ")}`);
   lines.push("", `**Logo** (\`logo\`). ${brand.logo.rule}`, "");
   lines.push(`### Notice (\`${notice.file}\`)`, "", notice.description, "", ...settingRows(notice.fields), "");
+  lines.push(`### Catalog (\`${catalog.file}\`)`, "", catalog.description, "", ...settingRows(catalog.fields), "");
+  lines.push(`### Pricing (\`${pricing.file}\`)`, "", pricing.description, "", ...settingRows(pricing.fields), "");
   return lines;
 }
 

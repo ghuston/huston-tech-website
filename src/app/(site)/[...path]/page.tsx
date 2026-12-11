@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { BlockRenderer } from "@/blocks/BlockRenderer";
+import { THANKS_PATH } from "@/blocks/schema";
+import { itemPathFor } from "@/catalog/schema";
+import { CatalogItemView } from "@/components/hl/CatalogItemView";
+import { itemView } from "@/components/hl/catalog-data";
+import { ThanksView } from "@/components/hl/ThanksView";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { thanks } from "@/content/contact";
+import { BLOG_PATH } from "@/lib/blog";
+import { getCatalog } from "@/lib/catalog";
+import { getItem } from "@/lib/collections";
+import { personJsonLd } from "@/lib/jsonld";
+import { getPage, getPages } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
+import { staticParams, targetFor } from "@/lib/path-target";
+import type { Target } from "@/lib/path-target";
+
+type Props = { params: Promise<{ path: string[] }> };
+
+// Only the live pages in src/content/pages and the visible items of the catalog page are built; any other address is the
+// 404. One segment is a page (/blog has its own route in the template; this site has no blog yet). Two segments are a catalog item when the first is
+// the catalog page, otherwise a two-level page (`services--residential.json` is /services/residential). The thank-you page
+// (`<contact.pagePath>/thanks`, site.config.ts) is built here too, so the contact page's address is one setting. A catch-all
+// always has addresses (the required contact page), which a nested route would not on a site without a catalog.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const { pagePath, items } = getCatalog();
+  return staticParams({ pagePaths: getPages().map((page) => page.path), blogPath: BLOG_PATH, catalogPagePath: pagePath, itemSlugs: items.map((item) => item.slug), thanksPath: THANKS_PATH });
+}
+
+/** What an address names: the thank-you page, a page, an item of the catalog page, or nothing. */
+function resolveAddress(path: string[]): Target | undefined {
+  return targetFor(path, { thanksPath: THANKS_PATH, catalogPagePath: getCatalog().pagePath });
+}
+
+const cut = (text: string, max: number): string => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const target = resolveAddress((await params).path);
+  if (target === undefined) return {};
+  if (target.kind === "thanks") return pageMetadata({ title: thanks.title, description: thanks.description, path: THANKS_PATH, noindex: true });
+  if (target.kind === "page") {
+    const page = getPage(target.path);
+    if (!page) return {};
+    return pageMetadata({ title: page.title, description: page.description, path: page.path });
+  }
+  const item = getItem("catalog", target.slug);
+  if (!item) return {};
+  const view = itemView(item);
+  return pageMetadata({ title: view.name, description: cut(view.description, 170), path: itemPathFor(target.pagePath, view.slug), noindex: view.draft });
+}
+
+/** The structured data a page carries besides its blocks: the Person on /about (the Organization is on Home). */
+const jsonLdFor: Record<string, () => Record<string, unknown>> = { "/about": personJsonLd };
+
+/** A page (the blocks of its file in src/content/pages), a catalog item (its own page) or the thank-you page. */
+export default async function PathPage({ params }: Props) {
+  const target = resolveAddress((await params).path);
+  if (target === undefined) notFound();
+  if (target.kind === "thanks") return <ThanksView />;
+  if (target.kind === "item") {
+    const item = getItem("catalog", target.slug);
+    if (!item) notFound();
+    return <CatalogItemView key={item.slug} view={itemView(item)} catalog={getCatalog()} />;
+  }
+  const page = getPage(target.path);
+  if (!page) notFound();
+  const jsonLd = jsonLdFor[page.path];
+  // Keyed by path: moving between two pages of this route gives fresh block wrappers, so each page gets its entrance.
+  return (
+    <>
+      {jsonLd ? <JsonLd data={jsonLd()} /> : null}
+      <BlockRenderer key={page.path} blocks={page.blocks} path={page.path} />
+    </>
+  );
+}

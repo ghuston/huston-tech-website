@@ -6,6 +6,11 @@ import { registry } from "@/blocks/definitions";
 import type { AnyBlockDefinition, BlockInstance } from "@/blocks/schema";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
+import { BOOKING_BLOCK } from "@/booking/schema";
+import { GIFT_CARD_BLOCK } from "@/gift-cards/schema";
+import { getShowcaseCatalog } from "@/lib/catalog";
+import { getShowcaseBooking } from "@/lib/booking";
+import { getShowcaseGiftCards } from "@/lib/gift-cards";
 import { showcaseRoute } from "@/lib/routes";
 import { pageMetadata } from "@/lib/metadata";
 import { exampleBusiness, showcase } from "@/content/showcase";
@@ -29,17 +34,24 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
 /** Every registered block in every variant, built from its own example content by the same wrapper pages use. A list block shows its kind's example items, so the page does not change when real items are added. */
 export default function ShowcasePage() {
   const seenHeadings = new Set<string>();
+  const showcaseCatalog = getShowcaseCatalog();
+  const showcaseGiftCards = getShowcaseGiftCards();
+  const showcaseBooking = getShowcaseBooking() ?? undefined;
+  // The showcase's own hero is block 0; each example after it counts up, so a marker's index names its example.
+  const before = registry.map((_, i) => registry.slice(0, i).reduce((sum, def) => sum + def.variants.length, 0));
   return (
     <div className="relative overflow-x-clip">
-      <BlockView block={heroBlock} index={0} primary />
-      {registry.flatMap((def) =>
-        def.variants.map((variant) => {
+      {/* fileIndex on the showcase exists for tests/a11y/edit-mode.spec.ts, which checks each block's markers against its fields; /blocks has no page file. */}
+      <BlockView block={heroBlock} index={0} fileIndex={0} primary />
+      {registry.flatMap((def, defIndex) =>
+        def.variants.map((variant, variantIndex) => {
           const block: BlockInstance = {
             type: def.type,
             variant: variant.name,
             anchor: def.fixedAnchor ? undefined : `showcase-${def.type}-${variant.name}`,
             content: exampleFor(def, variant.name, seenHeadings),
           };
+          const position = 1 + before[defIndex] + variantIndex;
           return (
             <div key={`${def.type}-${variant.name}`}>
               <Container className="mt-16">
@@ -48,7 +60,17 @@ export default function ShowcasePage() {
                 </p>
                 <FadingDivider className="mt-2" />
               </Container>
-              <BlockView block={block} index={1} primary={false} items={def.collection === undefined ? [] : (collectionFor(def.collection)?.example ?? [])} business={exampleBusiness} />
+              <BlockView
+                block={block}
+                index={1}
+                fileIndex={position}
+                primary={false}
+                items={def.collection === undefined ? [] : (collectionFor(def.collection)?.example ?? [])}
+                business={exampleBusiness}
+                catalog={def.collection === "catalog" ? showcaseCatalog : undefined}
+                giftCards={def.type === GIFT_CARD_BLOCK ? showcaseGiftCards : undefined}
+                booking={def.type === BOOKING_BLOCK ? showcaseBooking : undefined}
+              />
             </div>
           );
         }),

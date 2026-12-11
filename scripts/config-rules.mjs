@@ -2,9 +2,12 @@
 // each form destination needs. Pure functions over a config object, so they have tests (config-rules.test.mjs).
 // Names only, never values (docs/SECRETS.md).
 import { isHttpsOrigin } from "../worker/pipeline-url.ts"; // the same rule the Worker applies before it sends the secret
+import { RESERVED_PATHS } from "../src/blocks/schema.ts";
 import { fontsModule } from "../src/brand/fonts.ts";
 import { FONTS_PATH, PALETTE_PATH } from "../src/brand/generated.ts";
-import { paletteCss } from "../src/brand/palette.ts";
+import { PALETTE_VARIABLES, paletteCss } from "../src/brand/palette.ts";
+import { PAYMENT_CURRENCIES, PAYMENT_PROVIDERS } from "../src/payments/config.ts";
+import { trackingProblems } from "../src/tracking/config.ts";
 
 const DESTINATIONS = ["sheet", "pipeline"];
 const WRITERS = ["apps-script", "service-account"];
@@ -17,8 +20,17 @@ const PLACEHOLDER = /\[\[[^\]]*\]\]/;
 /**
  * Secret names for `secrets.required` in wrangler.jsonc. Always RESEND_API_KEY and TURNSTILE_SECRET_KEY; then
  * INTAKE_SECRET for the "pipeline" destination, or the Sheet writer's pair for "sheet" (a missing destination is "sheet").
+ * A set `payments` (site.config.ts) appends its provider's two secrets. A set `booking` appends the Google service-account key
+ * (the calendar is read and written with it), once, even when the Sheet writer already needs it.
  */
-export function secretsFor(contact) {
+export function secretsFor(contact, payments = null, booking = null) {
+  const contactSecrets = contactSecretsFor(contact);
+  const paymentSecrets = payments?.provider === "paypal" ? ["PAYPAL_CLIENT_ID", "PAYPAL_CLIENT_SECRET"] : ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"];
+  const names = payments ? [...contactSecrets, ...paymentSecrets] : contactSecrets;
+  return booking && !names.includes("GOOGLE_SERVICE_ACCOUNT_KEY") ? [...names, "GOOGLE_SERVICE_ACCOUNT_KEY"] : names;
+}
+
+function contactSecretsFor(contact) {
   const destination = contact.destination ?? "sheet";
   if (!DESTINATIONS.includes(destination)) {
     throw new Error(`site.config.ts contact.destination must be "sheet" or "pipeline", not ${JSON.stringify(destination)}`);
@@ -108,6 +120,85 @@ const UPLOAD_TYPES = ["jpeg", "png", "webp", "heic", "pdf"];
 const MAX_PHOTO_BYTES = 20_000_000; // the Images binding's input limit
 const MAX_PDF_BYTES = 10_000_000; // the scope check's PDF cap (scripts/change-scope-rules.mjs)
 const BUCKET_NAME = /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/;
+
+const ASK_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"];
+const ASK_KEYS = ["enabled", "model", "monthlyCredits", "dailyCredits"];
+
+/** Whole numbers of asks from 1 to 1,000. */
+const askCredits = (value) => Number.isInteger(value) && value >= 1 && value <= 1000;
+
+/** The ask box (`editor.editMode.ai`): the AI that turns the owner's words into edits. Nothing is checked while it is missing. */
+function askProblems(c, mode) {
+  const ai = mode.ai;
+  if (ai === undefined) return [];
+  const where = "site.config.ts  editor.editMode.ai";
+  if (typeof ai !== "object" || ai === null || Array.isArray(ai)) return [`${where} must be { enabled, model, monthlyCredits, dailyCredits }`];
+  const problems = [];
+  for (const key of Object.keys(ai)) {
+    if (!ASK_KEYS.includes(key)) problems.push(`${where}.${key} is not an ask box setting. The settings are: ${ASK_KEYS.join(", ")}`);
+  }
+  if (typeof ai.enabled !== "boolean") problems.push(`${where}.enabled must be true or false`);
+  else if (ai.enabled && mode.enabled !== true) problems.push(`${where}.enabled is true, but editor.editMode.enabled is not. The ask box lives in Edit mode, so turn Edit mode on first`);
+  if (!ASK_MODELS.includes(ai.model)) problems.push(`${where}.model must be one of ${ASK_MODELS.map((m) => `"${m}"`).join(", ")}, not ${JSON.stringify(ai.model)}`);
+  for (const key of ["monthlyCredits", "dailyCredits"]) {
+    if (!askCredits(ai[key])) problems.push(`${where}.${key} must be a whole number from 1 to 1000, not ${JSON.stringify(ai[key])}`);
+  }
+  if (askCredits(ai.monthlyCredits) && askCredits(ai.dailyCredits) && ai.dailyCredits > ai.monthlyCredits) {
+    problems.push(`${where}.dailyCredits (${ai.dailyCredits}) is more than monthlyCredits (${ai.monthlyCredits}), so the daily cap could never be reached`);
+  }
+  return problems;
+}
+
+const TRY_IT_KEYS = ["enabled", "previews", "ai"];
+const TRY_IT_AI_KEYS = ["enabled", "model", "dailyAsks", "visitorAsks"];
+const TRY_IT_MAX_VISITOR_ASKS = 20; // TRY_IT_LIMITS.maxVisitorAsks in worker/editor/edit-mode/try-it/contract.ts
+
+/**
+ * Try-it mode (`editor.editMode.tryIt`): a visitor tries the editor with nothing saved. It needs neither the editor nor Edit
+ * mode, so it is checked whether or not they are on. The demo ask box (`ai`) runs on the live site only, so it needs `enabled`.
+ */
+function tryItProblems(c) {
+  const t = c.editor?.editMode?.tryIt;
+  if (t === undefined) return [];
+  const where = "site.config.ts  editor.editMode.tryIt";
+  if (typeof t !== "object" || t === null || Array.isArray(t)) return [`${where} must be { enabled, previews, ai }`];
+  const problems = [];
+  for (const key of Object.keys(t)) {
+    if (!TRY_IT_KEYS.includes(key)) problems.push(`${where}.${key} is not a try-it setting. The settings are: ${TRY_IT_KEYS.join(", ")}`);
+  }
+  for (const key of ["enabled", "previews"]) {
+    if (typeof t[key] !== "boolean") problems.push(`${where}.${key} must be true or false`);
+  }
+  const ai = t.ai;
+  if (ai === undefined) return problems;
+  if (typeof ai !== "object" || ai === null || Array.isArray(ai)) return [...problems, `${where}.ai must be { enabled, model, dailyAsks, visitorAsks }`];
+  for (const key of Object.keys(ai)) {
+    if (!TRY_IT_AI_KEYS.includes(key)) problems.push(`${where}.ai.${key} is not a demo ask box setting. The settings are: ${TRY_IT_AI_KEYS.join(", ")}`);
+  }
+  if (typeof ai.enabled !== "boolean") problems.push(`${where}.ai.enabled must be true or false`);
+  else if (ai.enabled && t.enabled === false) problems.push(`${where}.ai.enabled is true, but tryIt.enabled is not. The demo ask box runs on the live site only, so turn tryIt.enabled on first`);
+  if (!ASK_MODELS.includes(ai.model)) problems.push(`${where}.ai.model must be one of ${ASK_MODELS.map((m) => `"${m}"`).join(", ")}, not ${JSON.stringify(ai.model)}`);
+  if (!askCredits(ai.dailyAsks)) problems.push(`${where}.ai.dailyAsks must be a whole number from 1 to 1000, not ${JSON.stringify(ai.dailyAsks)}`);
+  const visitorOk = Number.isInteger(ai.visitorAsks) && ai.visitorAsks >= 1 && ai.visitorAsks <= TRY_IT_MAX_VISITOR_ASKS;
+  if (!visitorOk) problems.push(`${where}.ai.visitorAsks must be a whole number from 1 to ${TRY_IT_MAX_VISITOR_ASKS}, not ${JSON.stringify(ai.visitorAsks)}`);
+  else if (askCredits(ai.dailyAsks) && ai.visitorAsks > ai.dailyAsks) {
+    problems.push(`${where}.ai.visitorAsks (${ai.visitorAsks}) is more than dailyAsks (${ai.dailyAsks}), so one visitor could use the whole day`);
+  }
+  return problems;
+}
+
+/** Edit mode (`editor.editMode`) is a front door on the owner's editor, so it needs the editor on. Nothing is checked while it is off. */
+function editModeProblems(c) {
+  const mode = c.editor?.editMode;
+  if (mode === undefined) return [];
+  if (typeof mode !== "object" || mode === null || typeof mode.enabled !== "boolean") {
+    return ["site.config.ts  editor.editMode must be { enabled: true } or { enabled: false }"];
+  }
+  if (mode.enabled && c.editor?.enabled !== true) {
+    return ["site.config.ts  editor.editMode.enabled is true, but editor.enabled is not. Edit mode is part of the owner's editor, so turn the editor on first"];
+  }
+  return askProblems(c, mode);
+}
 
 /**
  * Problems with `editor.uploads` (the owner's photo and PDF inbox). Nothing is checked while the block is missing. The
@@ -206,7 +297,18 @@ export function wranglerText(c) {
   const ids = c.contact.rateLimitIds;
   const editor = c.editor?.enabled === true ? c.editor : null;
   const uploads = editor && editor.uploads?.enabled === true ? editor.uploads : null;
-  const secrets = [...secretsFor(c.contact), ...(editor ? ["GITHUB_APP_PRIVATE_KEY"] : [])];
+  const payments = c.payments ? c.payments : null;
+  const booking = c.booking ? c.booking : null;
+  const askOn = editor !== null && editor.editMode?.enabled === true && editor.editMode.ai?.enabled === true;
+  // The demo ask box (try-it mode) needs neither the editor nor Edit mode, and runs on the live site only.
+  const tryIt = c.editor?.editMode?.tryIt;
+  const tryItAskOn = tryIt?.enabled === true && tryIt.ai?.enabled === true;
+  const secrets = [
+    ...secretsFor(c.contact, payments, booking),
+    ...(editor ? ["GITHUB_APP_PRIVATE_KEY"] : []),
+    ...(askOn ? ["ANTHROPIC_API_KEY"] : []),
+    ...(tryItAskOn ? ["TRY_IT_ANTHROPIC_API_KEY"] : []),
+  ];
   const rate = (name, id, lim, period) => `{ "name": "${name}", "namespace_id": "${id}", "simple": { "limit": ${lim}, "period": ${period} } }`;
   const contactRate = (id) => rate("CONTACT_RATE_LIMIT", id, limit, periodSeconds);
   const paths = ["/api/*", ...(editor ? EDITOR_PATHS : [])].map((p) => `"${p}"`).join(", ");
@@ -230,6 +332,44 @@ export function wranglerText(c) {
   "images": { "binding": "IMAGES" },
 `
     : "";
+  // Uploads already add the Images binding; payments need it only to turn the logo into a PNG for the certificate.
+  const paymentsImages =
+    payments && !uploads
+      ? `  // Turns the uploaded logo into a PNG for the gift card certificate (docs/PAYMENTS.md).
+  "images": { "binding": "IMAGES" },
+`
+      : "";
+  // Durable Objects: the booking lock and the demo ask box's meter. A class that has shipped cannot be dropped without a
+  // "deleted_classes" migration (which erases its data), so each migration is kept even if its feature is later turned off.
+  // The list only ever grows at the end, booking's first, so a site that adds the other feature keeps the same list (try-it design T10).
+  const durableBindings = [
+    ...(booking ? ['{ "name": "BOOKING_LOCK", "class_name": "BookingLock" }'] : []),
+    ...(tryItAskOn ? ['{ "name": "TRY_IT_METER", "class_name": "TryItMeter" }'] : []),
+  ];
+  const durableMigrations = [
+    ...(booking ? ['{ "tag": "booking-lock-v1", "new_sqlite_classes": ["BookingLock"] }'] : []),
+    ...(tryItAskOn ? ['{ "tag": "try-it-meter-v1", "new_sqlite_classes": ["TryItMeter"] }'] : []),
+  ];
+  const durableObjects =
+    durableBindings.length === 0
+      ? ""
+      : `${booking ? "  // Serialises booking checkouts per calendar so two visitors cannot take one time (docs/BOOKING.md).\n" : ""}${tryItAskOn ? "  // Counts the try-it demo ask box's asks per visitor and per day, atomically (docs/EDITING.md, \"Try-it mode\").\n" : ""}  "durable_objects": { "bindings": [${durableBindings.join(", ")}] },
+  // Once deployed, ${durableBindings.length > 1 ? "a class" : "this class"} cannot be removed without a delete migration, which erases its data.
+  "migrations": [${durableMigrations.join(", ")}],
+`;
+  const bookingBindings = booking
+    ? `${durableObjects}  // Every 15 minutes: releases the holds of checkouts that were never paid and finishes bookings whose webhook was missed.
+  "triggers": { "crons": ["*/15 * * * *"] },
+`
+    : durableObjects;
+  // A PayPal site uses no webhook, so without booking's timer it needs its own (docs/PAYMENTS.md, "PayPal").
+  const paypalTimer =
+    payments?.provider === "paypal" && !booking
+      ? `  // Every 15 minutes: finishes a paid sale whose steps stopped halfway.
+  "triggers": { "crons": ["*/15 * * * *"] },
+`
+      : "";
+  const previewBooking = booking ? `,\n    "durable_objects": { "bindings": [{ "name": "BOOKING_LOCK", "class_name": "BookingLock" }] }` : "";
   const ratelimits = editor
     ? `[
     ${contactRate(ids.production)},
@@ -253,7 +393,7 @@ export function wranglerText(c) {
   "secrets": {
     "required": [${secrets.map((name) => `"${name}"`).join(", ")}]
   },
-${kv}${uploadBindings}  // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
+${kv}${uploadBindings}${paymentsImages}${bookingBindings}${paypalTimer}  // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
   "ratelimits": ${ratelimits},
   // Invocation logs would store request metadata; the Worker's own log lines hold no personal data.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
@@ -261,14 +401,138 @@ ${kv}${uploadBindings}  // namespace_id is shared by every Worker in the account
   // Preview secrets are separate: \`wrangler preview base-config secret put\`. The editor never runs on a preview.
   "previews": {
     "vars": { "SITE_ENV": "preview" },
-    "ratelimits": [${contactRate(ids.preview)}]
+    "ratelimits": [${contactRate(ids.preview)}]${previewBooking}
   }
 }
 `;
 }
 
+/** Problems with the `payments` setting. null or missing means payments are off. */
+function paymentsProblems(c) {
+  const p = c.payments;
+  if (p === undefined || p === null) return [];
+  const need = (path, message) => `site.config.ts  payments${path} ${message}`;
+  if (typeof p !== "object" || Array.isArray(p)) return [need("", `must be null or { provider: "stripe" or "paypal", currency }, not ${JSON.stringify(p)}`)];
+  const problems = [];
+  if (!PAYMENT_PROVIDERS.includes(p.provider)) problems.push(need(".provider", `must be ${PAYMENT_PROVIDERS.map((name) => `"${name}"`).join(" or ")}, not ${JSON.stringify(p.provider)}`));
+  if (p.provider === "paypal") {
+    // PayPal keeps no record of a sale's details, so the client's Sheet is its database, through the Apps Script (PayPal design P1, P2).
+    if ((c.contact?.destination ?? "sheet") !== "sheet" || c.contact?.sheetWriter !== "apps-script") {
+      problems.push(need(".provider", 'is "paypal", which needs contact.destination "sheet" and contact.sheetWriter "apps-script": the Google Sheet is its database'));
+    }
+    const tabs = Object.values(c.contact?.paypalTabs ?? {});
+    const every = [...tabs, ...Object.values(c.contact?.sheetTabs ?? {})];
+    if (tabs.some((tab) => typeof tab !== "string" || tab === "" || every.filter((other) => other === tab).length > 1)) problems.push("site.config.ts  contact.paypalTabs must be four tab names, each different from every other tab");
+  }
+  if (!PAYMENT_CURRENCIES.includes(p.currency)) {
+    problems.push(need(".currency", `must be one of ${PAYMENT_CURRENCIES.join(", ")} (lowercase, two-decimal currencies only), not ${JSON.stringify(p.currency)}`));
+  }
+  for (const key of Object.keys(p)) if (key !== "provider" && key !== "currency") problems.push(need(`.${key}`, "is not a payments setting. The settings are: provider, currency"));
+  return problems;
+}
+
+const BOOKING_KEYS = ["calendarId", "busyCalendarIds", "previewCalendarId"];
+const MAX_BUSY_CALENDARS = 10;
+const CALENDAR_ID_MAX = 254;
+
+/** A Google Calendar id: text, no spaces, at most 254 characters. Returns the reason it is not one, or null. */
+function calendarIdProblem(value) {
+  if (typeof value !== "string" || value === "") return "must be a calendar id (text)";
+  if (/\s/.test(value)) return "must not contain spaces";
+  if (value.length > CALENDAR_ID_MAX) return `must be at most ${CALENDAR_ID_MAX} characters`;
+  return null;
+}
+
+/** A real zone name the runtime knows, and not "UTC" (a default nobody chose). */
+function zoneIsUsable(zone) {
+  if (typeof zone !== "string" || zone === "" || zone.toUpperCase() === "UTC") return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Problems with the `booking` setting (the calendar). null or missing means booking is off. */
+function bookingProblems(c) {
+  const b = c.booking;
+  if (b === undefined || b === null) return [];
+  const need = (path, message) => `site.config.ts  booking${path} ${message}`;
+  if (typeof b !== "object" || Array.isArray(b)) return [need("", `must be null or { calendarId, busyCalendarIds, previewCalendarId }, not ${JSON.stringify(b)}`)];
+  const problems = [];
+  const idProblem = calendarIdProblem(b.calendarId);
+  if (idProblem) problems.push(need(".calendarId", `${idProblem}, not ${JSON.stringify(b.calendarId)}`));
+  if (!Array.isArray(b.busyCalendarIds)) problems.push(need(".busyCalendarIds", `must be a list of calendar ids (it can be empty), not ${JSON.stringify(b.busyCalendarIds)}`));
+  else {
+    if (b.busyCalendarIds.length > MAX_BUSY_CALENDARS) problems.push(need(".busyCalendarIds", `lists ${b.busyCalendarIds.length} calendars; at most ${MAX_BUSY_CALENDARS}`));
+    b.busyCalendarIds.forEach((id, index) => {
+      const bad = calendarIdProblem(id);
+      if (bad) problems.push(need(`.busyCalendarIds[${index}]`, `${bad}, not ${JSON.stringify(id)}`));
+      else if (id === b.calendarId) problems.push(need(`.busyCalendarIds[${index}]`, "is the booking calendar itself; list only other calendars to read busy time from"));
+    });
+  }
+  const preview = b.previewCalendarId;
+  if (preview === undefined) problems.push(need(".previewCalendarId", "is missing; set a test calendar's id, or null so a preview shows times but refuses to book"));
+  else if (preview !== null) {
+    const bad = calendarIdProblem(preview);
+    if (bad) problems.push(need(".previewCalendarId", `${bad} (or null), not ${JSON.stringify(preview)}`));
+    else if (preview === b.calendarId) problems.push(need(".previewCalendarId", "is the same as calendarId. A preview must write to a test calendar, never the real one"));
+  }
+  for (const key of Object.keys(b)) if (!BOOKING_KEYS.includes(key)) problems.push(need(`.${key}`, `is not a booking setting. The settings are: ${BOOKING_KEYS.join(", ")}`));
+  if (!zoneIsUsable(c.business?.timeZone)) problems.push(`site.config.ts  business.timeZone is ${JSON.stringify(c.business?.timeZone)}. Booking needs the business's own time zone, like "America/Chicago": every opening time, booking and email uses it.`);
+  return problems;
+}
+
+/** Problems with the `giftCardRedemption` setting. Missing or false is off; true needs payments (the certificates) and booking (where they are spent). */
+function redemptionProblems(c) {
+  const r = c.giftCardRedemption;
+  if (r === undefined || r === false) return [];
+  if (r !== true) return [`site.config.ts  giftCardRedemption must be true or false, not ${JSON.stringify(r)}`];
+  const problems = [];
+  if (!c.payments) problems.push("site.config.ts  giftCardRedemption is true, but payments is not set. Gift certificates are sold through payments, so turn payments on first (docs/PAYMENTS.md)");
+  if (!c.booking) problems.push("site.config.ts  giftCardRedemption is true, but booking is not set. A certificate is spent on a booking, so turn booking on first (docs/BOOKING.md)");
+  return problems;
+}
+
+/** Problems with the `fixedBrand` setting. Missing or false is off (the palette and fonts come from brand.json). */
+function fixedBrandProblems(c) {
+  const f = c.fixedBrand;
+  if (f === undefined || f === true || f === false) return [];
+  return [`site.config.ts  fixedBrand must be true or false, not ${JSON.stringify(f)}`];
+}
+
+/**
+ * Problems with the contact page's address (`contact.pagePath`, default "/contact") and the booking fallback that points at
+ * it. One segment: lowercase words joined by single hyphens; never "/" or an address the site already owns (the same list
+ * the content check uses, `RESERVED_PATHS`).
+ */
+/** Routes that own every address under them (the blog, and the booking and gift card thank-you pages), so `<pagePath>/thanks` could not be built there. */
+const FOLDER_OWNED_PATHS = ["/blog", "/booking", "/gift-cards"];
+
+function contactPathProblems(c) {
+  const contact = c.contact ?? {};
+  const pagePath = contact.pagePath ?? "/contact";
+  const problems = [];
+  const bad = (why) => problems.push(`site.config.ts  contact.pagePath must be one address like "/contact" or "/contact-us" (lowercase words joined by hyphens), ${why}, not ${JSON.stringify(pagePath)}`);
+  if (typeof pagePath !== "string" || !/^\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pagePath)) bad("with one segment and no trailing slash");
+  else if (RESERVED_PATHS.includes(pagePath)) bad("and not an address the site already uses");
+  else if (FOLDER_OWNED_PATHS.includes(pagePath) || EDITOR_PATHS.some((p) => p.split("/")[1] === pagePath.slice(1))) bad("and not an address another part of the site owns");
+  else {
+    const fallback = contact.bookingFallbackPath;
+    if (fallback !== undefined && (typeof fallback !== "string" || !fallback.startsWith(`${pagePath}#`))) {
+      problems.push(`site.config.ts  contact.bookingFallbackPath must start with "${pagePath}#" (the contact page's section), not ${JSON.stringify(fallback)}`);
+    }
+  }
+  return problems;
+}
+
 /** One plain line per problem; an empty array means the config passes. */
 export function configProblems(c) {
+  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...fixedBrandProblems(c), ...tryItProblems(c), ...trackingProblems(c.tracking)];
+}
+
+function siteProblems(c) {
   const problems = [];
   const { contact, domain } = c;
 
@@ -285,10 +549,20 @@ export function configProblems(c) {
     );
   }
 
+  // A preview must never write into the production tab: each production tab and its preview tab need different names.
+  const tabs = contact.sheetTabs;
+  if (tabs && typeof tabs === "object") {
+    for (const [live, preview] of [["production", "preview"], ["forms", "formsPreview"], ["giftCards", "giftCardsPreview"], ["bookings", "bookingsPreview"]]) {
+      if (typeof tabs[live] === "string" && tabs[live] !== "" && tabs[live] === tabs[preview]) {
+        problems.push(`site.config.ts  contact.sheetTabs.${live} and .${preview} are both ${JSON.stringify(tabs[live])}. Give them different names, or a preview would write into the production tab`);
+      }
+    }
+  }
+
   const ids = contact.rateLimitIds;
   if (!ids || typeof ids !== "object") {
     problems.push("site.config.ts  contact.rateLimitIds is missing. Set { production, preview } to two whole numbers from docs/HOSTING.md");
-    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c)];
+    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c)];
   }
   let numeric = true;
   for (const key of ["production", "preview"]) {
@@ -313,7 +587,7 @@ export function configProblems(c) {
       }
     }
   }
-  return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c)];
+  return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c)];
 }
 
 /**
@@ -324,6 +598,50 @@ export function configProblems(c) {
  */
 export function brandFiles(brand, options = {}) {
   return { [PALETTE_PATH]: paletteCss(brand.colors), [FONTS_PATH]: fontsModule(brand.fonts, options) };
+}
+
+/**
+ * The generated brand files for a site: the two from brand.json, or none when `fixedBrand` is true (the site's own code
+ * then holds the palette and the fonts, and brand.json generates nothing).
+ */
+export function brandGenerated(c, brand) {
+  return c.fixedBrand === true ? {} : brandFiles(brand, { preloadAccent: c.preloadAccentFont === true });
+}
+
+/**
+ * The `--hl-*` colors a hand-written palette (fixedBrand) leaves out, as variable names. A name counts only when it is
+ * declared (`--hl-rust:`) outside a comment, so every library block keeps its colors.
+ */
+export function paletteProblems(cssText) {
+  const code = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
+  return PALETTE_VARIABLES.filter((name) => !new RegExp(`(^|[\\s;{])${name}\\s*:`).test(code));
+}
+
+/**
+ * What `check:config` says about a fixed brand's two hand-written files: each must exist, and the palette must define every
+ * `--hl-*` color. `read(path)` returns the text, or null when the file is missing.
+ */
+export function fixedBrandFileProblems(read) {
+  const problems = [];
+  const palette = read(PALETTE_PATH);
+  if (palette === null) problems.push(`  - ${PALETTE_PATH} is missing. With fixedBrand true the site's own code holds it (docs/TEMPLATE.md, "A fixed brand")`);
+  else {
+    const missing = paletteProblems(palette);
+    if (missing.length > 0) problems.push(`  - ${PALETTE_PATH} leaves out ${missing.join(", ")}. Every library block uses these colors, so define each one (you may add your own)`);
+  }
+  if (read(FONTS_PATH) === null) problems.push(`  - ${FONTS_PATH} is missing. With fixedBrand true the site's own code holds it and it must export fontVariables`);
+  return problems;
+}
+
+/** The generated module that holds the contact page's address, so client code never imports the whole site.config.ts. */
+export const CONTACT_PATH_FILE = "src/blocks/contact-path.generated.ts";
+
+/** Its text for a site.config.ts `contact.pagePath` (missing means "/contact"). */
+export function contactPathSource(pagePath = "/contact") {
+  return `// Generated from site.config.ts contact.pagePath by npm run sync:config; do not edit.
+export const CONTACT_PATH: string = ${JSON.stringify(pagePath)};
+export const THANKS_PATH: string = \`\${CONTACT_PATH}/thanks\`;
+`;
 }
 
 /** First differing lines of two texts, for a drift report. */

@@ -1,6 +1,46 @@
 import type { ReactNode } from "react";
+import type { BookingSettings } from "../booking/schema.ts";
+import type { CatalogSettings, PricingTable } from "../catalog/schema.ts";
 import type { LoadedItem } from "../collections/schema.ts";
+import type { PublicForm } from "../forms/schema.ts";
+import type { GiftCardSettings } from "../gift-cards/schema.ts";
+import type { PaymentCurrency } from "../payments/config.ts";
 import type { BusinessData } from "../settings/business.ts";
+
+/**
+ * What the two catalog blocks need besides their items: the filters and the item word, the pricing table, the page the
+ * items hang under (the item pages are `<pagePath>/<slug>`), and the quote form when it is live. The renderer builds it
+ * from the site's files; the showcase builds it from the example catalog.
+ */
+export type CatalogView = {
+  settings: CatalogSettings;
+  pricing: PricingTable;
+  items: readonly LoadedItem[];
+  /** The path item pages sit under. `null` only for a site with no catalog page (items then have no address). */
+  pagePath: string | null;
+  quote: { id: string; form: PublicForm } | null;
+};
+
+/** What the gift card block needs: the owner's settings and the currency the build charges in. The showcase passes the example settings. */
+export type GiftCardView = { settings: GiftCardSettings; currency: PaymentCurrency; /** The payment company, as the note under the button names it. */ payName: string };
+
+/**
+ * What the booking block needs: the owner's settings (live services only), the currency (null while payments are off), the
+ * business's time zone, the details form, the gift card line (only while gift cards are on sale and payments are on) and the
+ * ways to reach the owner. The renderer builds it from the site's files; the showcase passes the example.
+ */
+export type BookingView = {
+  settings: BookingSettings;
+  currency: PaymentCurrency | null;
+  /** The payment company, as the note under the button names it. */
+  payName: string;
+  timeZone: string;
+  form: PublicForm;
+  giftCardLine: string | null;
+  /** Whether the booking step takes a gift certificate code (design G1): the setting is on and the build has payments and booking. */
+  giftCodes: boolean;
+  contact: { href: string; email: string | null; phone: string | null };
+};
 
 /** What the renderer hands every block component. `content` is already checked against the block's fields. */
 export type BlockProps<C> = {
@@ -17,6 +57,12 @@ export type BlockProps<C> = {
   items: readonly LoadedItem[];
   /** Business details to show instead of business.json: the /blocks showcase passes example ones. */
   business?: BusinessData;
+  /** The catalog the two catalog blocks read. Passed only to blocks whose collection is the catalog. */
+  catalog?: CatalogView;
+  /** The gift card settings the gift card block reads. Passed only to that block. */
+  giftCards?: GiftCardView;
+  /** The booking settings the booking block reads. Passed only to that block. */
+  booking?: BookingView;
   /** The page of a paged list this view shows (1 and up), for the post index on /blog/page/<n>. */
   page?: number;
 };

@@ -16,3 +16,50 @@ To add one:
 
 It then appears in the block catalog and on the `/blocks` showcase. `npm run check:content` and `npm run check:design`
 must pass for it like any library block.
+
+## Photos in your own sections
+
+Two ways to show a photo, and which to use:
+
+- **`Photo`** (`src/components/hl/Photo.tsx`) for a photo cropped into a slot of a fixed shape (3:2, 4:5, ...). It takes any
+  photo, the site's own or an owner's upload, and needs no size.
+- **`photoFile(src)`** (`src/lib/photo-files.ts`) for a photo drawn at its own size (not cropped). It returns the photo's
+  `width` and `height`, read at build time from its file under `public/` (JPEG, PNG or WebP; an owner's upload is always
+  WebP), so it works for any photo a page or an item names: `const { width, height } = photoFile(image.src)`. Call it
+  in a Server Component only (it reads files). A file that is missing or is not a readable picture stops the build and
+  names the file. `imageSize(bytes)` in `src/lib/image-size.ts` is the import-free reader behind it.
+
+For smaller copies (a phone-sized file, say), list them in `src/site-blocks/photos.ts` (site-owned, ships empty): key the
+photo's address, give each copy its `src`, `width` and `height`, and `photoFile` returns them as `small` and `phone`. A
+photo with no entry has none, so use the photo itself.
+
+Every photo drawn with `photoFile` still needs real alt text. It comes from the page file or item (the block's image field
+holds it), never from text written inline in JSX; use `alt=""` only when the photo is purely decorative.
+
+A block's image field takes an upload like any image field: `/images/uploads/<id>.webp` passes the content check.
+
+## Edit mode: marking your fields
+
+Edit mode lets the signed-in owner tap text or a photo on the live page and change it. The editor finds what is editable
+only from attributes the build adds, so a block marks each field it shows with `field(pointer)` from
+`@/edit-mode/markers`, spread on the element that holds exactly that field's text and nothing else:
+
+```tsx
+import { field } from "@/edit-mode/markers";
+
+<h2 id={headingId} {...field("/heading")}>
+  <Text>{content.heading}</Text>
+</h2>;
+```
+
+- A pointer is relative to the block's `content` and written as RFC 6901: `"/heading"`, `"/action/label"`, `"/image"`.
+  A list item's pointer includes its index: `` field(`/items/${index}/title`) ``.
+- `Button` and `TextLink` take `mark` for a button's label (`mark={field("/action/label")}`), `Photo` takes `mark` for an
+  image field, and `HeroContent` takes `marks={{ eyebrow, title, intro }}`. To mark text that shares its element with
+  other things, wrap it in `Marked` (`@/edit-mode/Marked`), which adds a `span` only when a mark is present.
+- Marks add nothing to a production build with Edit mode off: `field()` returns an empty object, so the HTML is
+  unchanged. They are attributes only and never change how the page looks.
+- Mark every text field, every button label and every image field the block shows, including those inside lists and
+  objects. A field the owner can edit but no element carries is a gap: the `/blocks` showcase is checked against the
+  field list by the accessibility test. List blocks that show collection items (posts, team, testimonials) mark only their
+  own content fields, never the items.

@@ -8,7 +8,9 @@ judge the **files** a branch changed, not what anyone says they did. They are pl
 - **Strip images** (`npm run strip:images`): removes hidden camera and location data from the images a branch adds or
   changes, so the image rules can pass.
 - **Change report** (`npm run report:changes`): before and after screenshots of the pages a change touches, at phone and
-  desktop width, with the scope result on top (which lists each image with its alt text).
+  desktop width, with the scope result on top (which lists each image with its alt text). The report renders in software
+  so two shots of one build are identical, and `npm run report:changes -- --all` photographs every page, which is the
+  pixel-identical gate for a template change.
 
 The rules live in one file: [`scripts/change-scope-rules.mjs`](../scripts/change-scope-rules.mjs). Editing it is itself tier 3.
 
@@ -36,7 +38,7 @@ other statement make it tier 3. A NUL byte does too.
 
 A new page is a new JSON file, so there is no page code to judge. The plain-data parser still checks the `.ts` content modules.
 
-A page file (`src/content/pages/<name>.json`) is tier 1 when it passes the content check at the head commit, whether it is new or edited. Deleting or renaming a page file is tier 3: pages are archived, not deleted (set `"status": "archived"`).
+A page file (`src/content/pages/<name>.json`, or `<a>--<b>.json` for a page at `/<a>/<b>`; `services--a--b.json` is not a page file) is tier 1 when it passes the content check at the head commit, whether it is new or edited. Deleting or renaming a page file is tier 3: pages are archived, not deleted (set `"status": "archived"`).
 
 **Collection items and settings.** An item file (`src/content/collections/<kind>/<slug>.json`) is tier 1 when its kind is a known
 collection, its slug is lowercase words and digits joined by hyphens, and the whole site (pages, items and the three settings
@@ -69,7 +71,7 @@ missing or archived page) are content-check failures instead, so they block on a
 The content check reads every page file and the image list from git at the commit being judged, so its verdict matches
 what will be built. It checks:
 
-- the page keys, the path (one level deep, `/name`), that the file name matches the path, unique paths, title and
+- the page keys, the path (`/name`, or two levels like `/services/residential` in `services--residential.json`; never deeper), that the file name matches the path, unique paths, title and
   description lengths, the status (`live` or `archived`), and the menu (labels, places, at most six header items);
 - every block type is known, and the variant is one that block has;
 - anchors are unique and well formed; content keys are known; required keys are present; types and limits hold (for
@@ -197,6 +199,23 @@ The change report maps these files to the pages they can change:
   list, testimonials or team). Examples do not change, so `/blocks` is not photographed for items;
 - `business.json`, `notice.json`, `brand.json`, `src/app/palette.css` and `src/lib/fonts.ts` map to every page. The report
   flags a brand change as "touches every page".
+
+## Catalog (pieces, filters, prices and the quote form)
+
+- **Piece files** (`src/content/collections/catalog/<slug>.json`) are tier 1 when the whole site passes the content check at
+  the head commit, as for other item files. Deleting one is tier 3: archive it instead.
+- **`src/content/catalog.json`** (the item word and the filters) and **`src/content/pricing.json`** (the pricing table) are
+  tier 1 on the same terms.
+- **`src/content/forms/quote.json`** is the quote form. It is a form file, so it follows the forms rules above: tier 1 when
+  the site passes the content check. It cannot be archived while a catalog page is live (a content problem).
+- **Card files** (`<name>-card.webp`, the grid copy of a cover, in `public/images/uploads/` or `public/images/catalog/`)
+  follow the photo rules. A card counts as used when its source photo is used with real alt text beside it, so the card
+  itself needs no alt text.
+
+In the change report, a piece maps to the catalog page (its gallery) and to its own page. `catalog.json` and `pricing.json`
+map to the catalog page and to the first three live pieces in gallery order (`CATALOG_SAMPLE` in
+`scripts/change-report.mjs`). `quote.json` maps to the catalog page and to the first piece. Only pages that hold a catalog
+block are photographed.
 
 ## Running it
 

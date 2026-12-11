@@ -1,6 +1,6 @@
 import type { ContactSubmission } from "../src/lib/contact-validation.ts";
 import { log, retryable, TIMEOUT_MS } from "./env.ts";
-import { needLabel } from "./messages.ts";
+import { needLabel } from "./site-messages.ts";
 
 /**
  * Sends one submission to Grant's Pipeline app (`POST /intake`, the Pipeline README's "Connect a website form"). It is

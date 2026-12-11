@@ -35,3 +35,25 @@ export const autoReply = {
     'Changed your mind? Reply "no thanks" and I won\'t write again.',
   ],
 };
+
+/**
+ * The slice of site.config.ts the template's Worker (worker/config.ts) passes. A structural type, so tests can pass a
+ * fixture. This site's reply above is fixed, approved words, so only the inline colors are read from it.
+ */
+export interface AutoReplyConfig {
+  business: { name: string; tagline: string };
+  owner: { name: string; role: string };
+  domain: { url: string };
+  contact: { siteEmail: string | null; emailColors: { green: string; ink: string; ink2: string; rust: string; line: string } };
+}
+
+/**
+ * The template's builder, for the template's Worker (worker/messages.ts). On this site it returns the words above, so a
+ * reply sent through that Worker would read the same as the one worker/site-messages.ts sends.
+ */
+export function buildAutoReply(config: AutoReplyConfig) {
+  const c = config.contact.emailColors;
+  return { ...autoReply, colors: { ink: c.ink, link: c.green } };
+}
+
+export type AutoReply = ReturnType<typeof buildAutoReply>;

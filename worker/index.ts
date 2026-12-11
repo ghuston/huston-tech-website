@@ -6,7 +6,7 @@ import { siteConfig } from "../site.config.ts";
 import { handleApi } from "./api.ts";
 import { workerConfig } from "./config.ts";
 import { log, type EditorEnv } from "./env.ts";
-import { buildEditor } from "./editor/factory.ts";
+import { buildAsk, buildEditor } from "./editor/factory.ts";
 import { editorActive, isEditorPath, missingBindings } from "./editor/gate.ts";
 import { plainText } from "./http.ts";
 import { handleMcp } from "./editor/mcp.ts";
@@ -55,11 +55,14 @@ function createProvider(origin: string): OAuthProvider<ProviderEnv> {
         if (pathname !== "/owner" && !pathname.startsWith("/owner/")) return notFound();
         const oauth = env.OAUTH_PROVIDER;
         if (!oauth) throw new Error("workers-oauth-provider did not supply its helpers.");
+        const editor = buildEditor(workerConfig, env);
+        const ask = buildAsk(workerConfig, env, editor);
         return handleOwner(request, {
-          editor: buildEditor(workerConfig, env),
+          editor,
           config,
           oauth,
           theme: siteConfig.editor.pageColors,
+          ...(ask ? { ask } : {}),
           ...(env.EDITOR_RATE_LIMIT ? { rateLimit: env.EDITOR_RATE_LIMIT } : {}),
         });
       },
@@ -99,10 +102,16 @@ async function handleEditor(request: Request, env: ProviderEnv, ctx: ExecutionCo
   return createProvider(url.origin).fetch(request, { ...env }, ctx);
 }
 
+// The booking lock is a Durable Object; the runtime finds the class through the entry's exports (wrangler.jsonc). This
+// site's Worker serves no booking route yet (worker/api.ts), so wrangler.jsonc never binds it; it is exported as the template does.
+export { BookingLock } from "./booking/lock-object.ts";
+// The try-it demo ask box's meter is a Durable Object too, always exported; wrangler.jsonc binds it only while the demo ask is on.
+export { TryItMeter } from "./try-it/meter-object.ts";
+
 export default {
   async fetch(request: Request, env: ProviderEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) return handleApi(request, env);
+    if (url.pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     if (!editorActive(workerConfig, env, url) || !isEditorPath(url.pathname)) return notFound();
     return handleEditor(request, env, ctx, url);
   },

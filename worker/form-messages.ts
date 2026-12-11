@@ -4,8 +4,8 @@ import type { FormDefinition, FormDownload } from "../src/forms/schema.ts";
 import type { SubmissionValue } from "../src/forms/submission.ts";
 import type { WorkerConfig } from "./config.ts";
 import type { Mode } from "./env.ts";
-import { type Saved, savedLines } from "./messages.ts";
-import { safeCell } from "./sheets.ts";
+import { type Saved, savedLines } from "./site-messages.ts";
+import { safeCell } from "./site-sheets.ts";
 
 /** What the other forms (POST /api/forms/<id>) save and send. The contact form's own words are in worker/messages.ts. */
 

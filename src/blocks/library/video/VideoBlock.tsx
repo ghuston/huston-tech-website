@@ -1,9 +1,10 @@
 import { Container } from "@/components/hl/Container";
 import { parseVideoUrl } from "@/blocks/embeds";
+import { clientMarks, field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { videoDefinition } from "./definition";
-import { VideoFacade } from "./VideoFacade";
+import { VideoFacade } from "@/components/hl/on-demand";
 
 /** One video behind a play button. The address was checked at build time; it is parsed again only to rebuild the links. */
 export function VideoBlock({ content, variant, anchor }: BlockProps<ContentOf<typeof videoDefinition.fields>>) {
@@ -13,7 +14,7 @@ export function VideoBlock({ content, variant, anchor }: BlockProps<ContentOf<ty
     <div id={anchor} className="scroll-mt-24">
       <Container>
         <div className={variant === "inset" ? "mx-auto max-w-faq" : undefined}>
-          <VideoFacade video={video} title={content.title} caption={content.caption} poster={content.poster} large={variant !== "inset"} />
+          <VideoFacade video={video} title={content.title} caption={content.caption} poster={content.poster} large={variant !== "inset"} {...clientMarks({ title: field("/title"), caption: field("/caption"), poster: content.poster ? field("/poster") : {} })} />
         </div>
       </Container>
     </div>

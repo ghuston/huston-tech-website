@@ -3,15 +3,22 @@
 // component's props and the content check can never disagree.
 import type { CollectionKind } from "../collections/schema.ts";
 import type { siteRhythms } from "../site-blocks/design.ts";
+import { CONTACT_PATH, THANKS_PATH } from "./contact-path.generated.ts";
 
 export const MENU_PLACES = ["header", "footer", "legal"] as const;
 export type MenuPlace = (typeof MENU_PLACES)[number];
 
+/**
+ * The contact page's address and its thank-you page (always `<contact page>/thanks`). Both come from `contact.pagePath` in
+ * site.config.ts through a generated file (npm run sync:config), so no client code carries the whole site config.
+ */
+export { CONTACT_PATH, THANKS_PATH };
+
 /** Paths a page may not take: routes the site already owns. */
-export const RESERVED_PATHS = ["/blocks", "/api", "/contact/thanks", "/og.png", "/icon.svg", "/sitemap.xml", "/robots.txt", "/404", "/index", "/_not-found", "/_next"] as const;
-/** Pages that must exist and be live: the booking fallback and the form live on /contact. */
-export const REQUIRED_LIVE = ["/", "/contact"] as const;
-/** The site's booking link (the scheduler, else /contact#book). */
+export const RESERVED_PATHS: readonly string[] = ["/blocks", "/api", THANKS_PATH, "/gift-cards/thanks", "/booking/thanks", "/og.png", "/icon.svg", "/sitemap.xml", "/robots.txt", "/404", "/index", "/_not-found", "/_next", "/mcp", "/owner", "/oauth"];
+/** Pages that must exist and be live: the booking fallback and the form live on the contact page. */
+export const REQUIRED_LIVE: readonly string[] = ["/", CONTACT_PATH];
+/** The site's booking link (the scheduler, else the contact page's #book). */
 export const BOOKING_LINK = "@booking";
 
 /** Alt text that says nothing. Same entries as `genericAltText` in scripts/change-scope-rules.mjs (a test keeps them equal). */
@@ -29,6 +36,25 @@ export const GENERIC_ALT_WORDS = [
   "tbd",
   "untitled",
   "placeholder",
+];
+
+/** Link text that does not say where the link goes (compared lowercase, without trailing punctuation, arrows and »). */
+export const VAGUE_LINK_TEXT = [
+  "click here",
+  "click",
+  "here",
+  "read more",
+  "learn more",
+  "more",
+  "find out more",
+  "see more",
+  "view more",
+  "more info",
+  "more information",
+  "link",
+  "this link",
+  "this",
+  "go",
 ];
 
 /** The shapes an image slot can have (width:height). Each image field names one; the picture is cropped to it. */
@@ -70,6 +96,14 @@ export type FormRefField = FieldBase & Optionality & { kind: "form" };
 export type AudioField = FieldBase & Optionality & { kind: "audio" };
 /** A post body: a list of parts (see BodyPart). */
 export type BodyField = FieldBase & Optionality & { kind: "body"; maxParts: 200; maxChars: 40000 };
+/** A catalog price: `{ low, high }` in whole currency units, or the string "ask". */
+export type PriceField = FieldBase & Optionality & { kind: "price" };
+/** A catalog item's filter values: filter id to a list of value ids, judged against the catalog settings. */
+export type FilterValuesField = FieldBase & Optionality & { kind: "filter-values" };
+/** A catalog item's option groups: a list of group ids from the pricing table. */
+export type OptionGroupsField = FieldBase & Optionality & { kind: "option-groups" };
+/** The slug of a visible catalog item. */
+export type CatalogItemField = FieldBase & Optionality & { kind: "catalog-item" };
 
 export type Field =
   | TextField
@@ -85,6 +119,10 @@ export type Field =
   | NumberField
   | AudioField
   | BodyField
+  | PriceField
+  | FilterValuesField
+  | OptionGroupsField
+  | CatalogItemField
   | FormRefField;
 export type Fields = { readonly [name: string]: Field };
 
@@ -107,9 +145,15 @@ type Simplify<T> = { [K in keyof T]: T[K] } & {};
 type RequiredKeys<F> = { [K in keyof F]: F[K] extends { required: false } ? never : K }[keyof F];
 type OptionalKeys<F> = { [K in keyof F]: F[K] extends { required: false } ? K : never }[keyof F];
 
-type ValueOf<T> = T extends { kind: "text" | "link" | "video" | "date" | "audio" | "form" }
+type ValueOf<T> = T extends { kind: "text" | "link" | "video" | "date" | "audio" | "form" | "catalog-item" }
   ? string
-  : T extends { kind: "number" }
+  : T extends { kind: "price" }
+    ? { low: number; high: number } | "ask"
+    : T extends { kind: "filter-values" }
+      ? Record<string, string[]>
+      : T extends { kind: "option-groups" }
+        ? string[]
+        : T extends { kind: "number" }
     ? number
     : T extends { kind: "body" }
       ? BodyPart[]
@@ -212,13 +256,33 @@ export type PageData = {
   blocks: BlockInstance[];
 };
 
-/** The path a page file holds: `home.json` is `/`, `about.json` is `/about`. */
+/**
+ * A page address: `/`, one segment (`/about`) or two (`/services/residential`). A segment is lowercase letters and digits
+ * with single hyphens. Never deeper: a catalog piece or a post lives one level under its own page, so it is never three deep.
+ */
+export const PAGE_PATH_RE = /^(?:\/|\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/;
+
+/** A page file in the repo: `src/content/pages/<name>.json`, where a two-level page is `<a>--<b>.json`. Capture group 1 is the name. The one copy the change scope and the editor share. */
+export const PAGE_FILE_RE = /^src\/content\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json$/;
+
+/**
+ * First segments whose addresses belong to code or to served files, so no two-level page may start with one (`/blog` and
+ * the catalog page are checked in validate). `files`, `images` and `brand` are folders of `public/` with their own headers
+ * in `public/_headers` (`/files/*` always downloads), which a page under them would get.
+ */
+export const RESERVED_FIRST_SEGMENTS: readonly string[] = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand"];
+
+/**
+ * The path a page file holds: `home.json` is `/`, `about.json` is `/about`, `services--residential.json` is
+ * `/services/residential` (a `/` in the path is `--` in the name; a segment never holds `--`, so this is exact both ways).
+ * A name that is not a page file gives a path that fails PAGE_PATH_RE.
+ */
 export function pathForFile(file: string): string {
   const name = file.replace(/^.*\//, "").replace(/\.json$/, "");
-  return name === "home" ? "/" : `/${name}`;
+  return name === "home" ? "/" : `/${name.split("--").join("/")}`;
 }
 
-/** The file name for a path: `/` is `home.json`, `/about` is `about.json`. */
+/** The file name for a path: `/` is `home.json`, `/about` is `about.json`, `/services/residential` is `services--residential.json`. */
 export function fileForPath(path: string): string {
-  return path === "/" ? "home.json" : `${path.slice(1)}.json`;
+  return path === "/" ? "home.json" : `${path.slice(1).split("/").join("--")}.json`;
 }

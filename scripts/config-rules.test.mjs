@@ -2,7 +2,7 @@
 // secret names each form destination needs. Fixture configs only; nothing reads the real site.config.ts.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { configProblems, extraHeaderText, secretsFor, wranglerText, EDITOR_PATHS } from "./config-rules.mjs";
+import { CONTACT_PATH_FILE, configProblems, contactPathSource, driftedFiles, extraHeaderText, secretsFor, wranglerText, EDITOR_PATHS } from "./config-rules.mjs";
 
 /** A configured site: a real Worker name, its own ids, the default Sheet destination. */
 function config(contact = {}, domain = {}) {
@@ -39,6 +39,134 @@ describe("secretsFor", () => {
   test("an unknown destination or writer throws instead of guessing", () => {
     assert.throws(() => secretsFor({ destination: "airtable", sheetWriter: "apps-script" }), /destination/);
     assert.throws(() => secretsFor({ destination: "sheet", sheetWriter: "csv" }), /sheetWriter/);
+  });
+});
+
+describe("secretsFor: payments", () => {
+  const stripe = { provider: "stripe", currency: "usd" };
+  test("payments set appends the two Stripe secrets after the contact ones", () => {
+    assert.deepEqual(secretsFor({ destination: "pipeline", sheetWriter: "apps-script" }, stripe), ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "INTAKE_SECRET", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]);
+    assert.deepEqual(secretsFor({ destination: "sheet", sheetWriter: "apps-script" }, stripe).slice(-2), ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]);
+  });
+  test("payments null or missing lists no Stripe secret", () => {
+    for (const payments of [null, undefined]) assert.ok(!secretsFor({ destination: "sheet", sheetWriter: "apps-script" }, payments).some((name) => name.startsWith("STRIPE")));
+  });
+});
+
+describe("configProblems: contact.pagePath", () => {
+  test("a missing pagePath is /contact; the default and a one-word hyphenated address pass", () => {
+    assert.deepEqual(configProblems(config()), []);
+    assert.deepEqual(configProblems(config({ pagePath: "/contact", bookingFallbackPath: "/contact#book" })), []);
+    assert.deepEqual(configProblems(config({ pagePath: "/contact-us", bookingFallbackPath: "/contact-us#book" })), []);
+    assert.deepEqual(configProblems(config({ pagePath: "/contact-us", bookingFallbackPath: "/contact-us#talk" })), []);
+  });
+  test("a bad address gives one problem naming contact.pagePath", () => {
+    for (const pagePath of ["/", "contact", "/Contact", "/a/b", "/blocks", "/api", "/blog", "/booking", "/gift-cards", "/mcp", "/owner", "/oauth", "/contact-", "/-contact", "/con--tact", "/contact/", 5]) {
+      const problems = configProblems(config({ pagePath }));
+      assert.equal(problems.length, 1, `${JSON.stringify(pagePath)}: ${problems.join(" | ")}`);
+      assert.match(problems[0], /contact\.pagePath/);
+    }
+  });
+  test("bookingFallbackPath must start with <pagePath>#", () => {
+    const problems = configProblems(config({ pagePath: "/contact-us", bookingFallbackPath: "/contact#book" }));
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /contact\.bookingFallbackPath/);
+    assert.equal(configProblems(config({ bookingFallbackPath: "/contact-us#book" })).length, 1);
+    assert.equal(configProblems(config({ bookingFallbackPath: "/contact" })).length, 1);
+    assert.equal(configProblems(config({ pagePath: "/contact-us", bookingFallbackPath: "/contact-us" })).length, 1);
+  });
+});
+
+describe("the generated contact path module", () => {
+  test("is the committed file for the real site.config.ts, and a changed pagePath is reported as drift", async () => {
+    const { readFileSync } = await import("node:fs");
+    const committed = readFileSync(new URL(`../${CONTACT_PATH_FILE}`, import.meta.url), "utf8");
+    const { siteConfig } = await import("../site.config.ts");
+    assert.equal(contactPathSource(siteConfig.contact.pagePath), committed);
+    assert.equal(driftedFiles({ [CONTACT_PATH_FILE]: contactPathSource("/contact") }, () => committed).length, 0);
+    const drifted = driftedFiles({ [CONTACT_PATH_FILE]: contactPathSource("/contact-us") }, () => committed);
+    assert.equal(drifted.length, 1);
+    assert.match(drifted[0], /contact-path\.generated\.ts/);
+  });
+  test("holds only the two constants, nothing from site.config.ts", () => {
+    const text = contactPathSource("/contact-us");
+    assert.match(text, /CONTACT_PATH: string = "\/contact-us"/);
+    assert.ok(!/import/.test(text));
+  });
+});
+
+describe("configProblems: sheet tabs", () => {
+  const tabs = { production: "Submissions", preview: "Preview", forms: "Forms", formsPreview: "Forms preview", giftCards: "Gift cards", giftCardsPreview: "Gift cards preview" };
+  test("three different pairs pass", () => assert.deepEqual(configProblems(config({ sheetTabs: tabs })), []));
+  test("a production tab and its preview tab with the same name are refused, each pair on its own", () => {
+    assert.match(configProblems(config({ sheetTabs: { ...tabs, preview: "Submissions" } }))[0], /sheetTabs\.production and \.preview are both "Submissions"/);
+    assert.match(configProblems(config({ sheetTabs: { ...tabs, formsPreview: "Forms" } }))[0], /sheetTabs\.forms and \.formsPreview/);
+    assert.match(configProblems(config({ sheetTabs: { ...tabs, giftCardsPreview: "Gift cards" } }))[0], /sheetTabs\.giftCards and \.giftCardsPreview/);
+  });
+});
+
+describe("configProblems: payments", () => {
+  const withPayments = (payments) => ({ ...config(), payments });
+  test("null, missing and good values have no problems", () => {
+    assert.deepEqual(configProblems(withPayments(null)), []);
+    assert.deepEqual(configProblems(config()), []);
+    for (const currency of ["usd", "cad", "gbp", "eur", "aud", "nzd"]) assert.deepEqual(configProblems(withPayments({ provider: "stripe", currency })), [], currency);
+  });
+  test("another provider, a zero-decimal or unknown currency, a missing key and extra keys are problems", () => {
+    assert.match(configProblems(withPayments({ provider: "square", currency: "usd" }))[0], /payments\.provider must be "stripe"/);
+    assert.match(configProblems(withPayments({ provider: "stripe", currency: "jpy" }))[0], /payments\.currency must be one of usd, cad, gbp, eur, aud, nzd/);
+    assert.match(configProblems(withPayments({ provider: "stripe", currency: "USD" }))[0], /payments\.currency/);
+    assert.match(configProblems(withPayments({ provider: "stripe" }))[0], /payments\.currency/);
+    assert.match(configProblems(withPayments({ provider: "stripe", currency: "usd", mode: "live" }))[0], /payments\.mode is not a payments setting/);
+    assert.match(configProblems(withPayments("stripe"))[0], /payments must be null or/);
+  });
+});
+
+describe("wranglerText: payments", () => {
+  const stripe = { provider: "stripe", currency: "usd" };
+  test("payments set lists the Stripe secrets and adds the Images binding, with a comment", () => {
+    const text = wranglerText({ ...config(), payments: stripe });
+    assert.match(text, /"STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"/);
+    assert.match(text, /"images": \{ "binding": "IMAGES" \}/);
+    const parsed = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
+    assert.deepEqual(parsed.images, { binding: "IMAGES" });
+    const before = text.slice(0, text.indexOf('"images"'));
+    assert.match(before.trimEnd().split("\n").at(-1), /^\s*\/\/ /);
+  });
+  test("payments with uploads on has one Images binding, not two", () => {
+    const text = wranglerText({ ...withUploads(), payments: stripe });
+    assert.equal(text.match(/"images"/g).length, 1);
+    assert.match(text, /UPLOADS/);
+  });
+  test("payments null generates the same text as no payments setting", () => {
+    assert.equal(wranglerText({ ...config(), payments: null }), wranglerText(config()));
+    assert.doesNotMatch(wranglerText({ ...config(), payments: null }), /STRIPE|IMAGES/);
+  });
+});
+
+describe("PayPal", () => {
+  const paypal = { provider: "paypal", currency: "usd" };
+  const sheet = { destination: "sheet", sheetWriter: "apps-script" };
+  const site = (contact = {}) => ({ ...config({ ...sheet, ...contact }), payments: paypal });
+  test("it needs the Google Sheet through the Apps Script, which is its database", () => {
+    assert.deepEqual(configProblems(site()), []);
+    assert.match(configProblems(site({ sheetWriter: "service-account" })).join(" "), /"paypal", which needs contact\.destination "sheet"/);
+    assert.match(configProblems(site({ destination: "pipeline", pipelineUrl: "https://pipeline.example.test" })).join(" "), /"paypal", which needs/);
+  });
+  test("its four tabs must differ from each other and from every other tab", () => {
+    const paypalTabs = { orders: "PayPal orders", ordersPreview: "PayPal orders preview", uses: "Gift card uses", usesPreview: "Gift card uses preview" };
+    assert.deepEqual(configProblems(site({ paypalTabs })), []);
+    assert.match(configProblems(site({ paypalTabs: { ...paypalTabs, usesPreview: "Gift card uses" } })).join(" "), /paypalTabs must be four tab names/);
+    assert.match(configProblems(site({ paypalTabs: { ...paypalTabs, orders: "Submissions" }, sheetTabs: { production: "Submissions", preview: "Preview" } })).join(" "), /paypalTabs/);
+  });
+  test("wrangler.jsonc lists its two secrets, no Stripe one, and the timer once, with or without booking", () => {
+    const text = wranglerText(site());
+    assert.match(text, /"PAYPAL_CLIENT_ID", "PAYPAL_CLIENT_SECRET"/);
+    assert.doesNotMatch(text, /STRIPE/);
+    assert.equal(JSON.parse(text.replace(/^\s*\/\/.*$/gm, "")).triggers.crons[0], "*/15 * * * *");
+    const booking = { calendarId: "a@calendar.example.test", busyCalendarIds: [], previewCalendarId: null };
+    assert.equal(wranglerText({ ...site(), booking }).match(/"crons"/g).length, 1);
+    assert.doesNotMatch(wranglerText({ ...config(), payments: { provider: "stripe", currency: "usd" } }), /crons|PAYPAL/);
   });
 });
 
@@ -394,5 +522,29 @@ describe("wranglerText: notes for the site that still saves to the Sheet", () =>
 
   test("the rate limit comment is always there", () => {
     assert.match(wranglerText(config()), /namespace_id is shared by every Worker in the account/);
+  });
+});
+
+describe("configProblems: tracking", () => {
+  const none = { ga4MeasurementId: null, googleAds: { id: null, leadLabel: null, purchaseLabel: null }, metaPixelId: null };
+
+  test("a site with no tracking group, or all IDs null, has no tracking problems", () => {
+    assert.deepEqual(configProblems(config()), []);
+    assert.deepEqual(configProblems({ ...config(), tracking: none }), []);
+  });
+
+  test("a bad ID fails the check, even when another part of the config is also wrong", () => {
+    const tracking = { ...none, ga4MeasurementId: "UA-1", metaPixelId: "[[PIXEL]]" };
+    const problems = configProblems({ ...config(), tracking });
+    assert.equal(problems.length, 2);
+    assert.match(problems[0], /tracking\.ga4MeasurementId must be null or a GA4 measurement ID/);
+    assert.match(problems[1], /tracking\.metaPixelId must be null or a Meta Pixel ID/);
+    const broken = { ...config(), contact: { ...config().contact, rateLimitIds: undefined }, tracking };
+    assert.equal(configProblems(broken).length, 3);
+  });
+
+  test("a conversion label without the Ads id fails the check", () => {
+    const tracking = { ...none, googleAds: { id: null, leadLabel: "LeadLabel1", purchaseLabel: null } };
+    assert.match(configProblems({ ...config(), tracking }).join("\n"), /tracking\.googleAds\.id must be set when a conversion label is set/);
   });
 });

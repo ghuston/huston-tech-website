@@ -14,6 +14,10 @@ waiting for your yes, your recent changes (with Withdraw or Undo), and how to co
 
 ## How a change works
 
+There are three ways: by chat, by tapping the page, or by asking in the ask box.
+
+### By chat
+
 1. Ask your AI app for the change in plain words.
 2. Read the list it shows. It lists exactly what will change, with the old and new words.
 3. Say yes. The change goes live in a few minutes (about 5, after the same checks as every other change). Until your
@@ -22,6 +26,26 @@ waiting for your yes, your recent changes (with Withdraw or Undo), and how to co
 5. Ask "undo that" to take a change back (a change still being checked is withdrawn instead). The undo shows a list
    too, and you say yes to it.
 6. Anything outside these lanes is passed to Huston Logic.
+
+### By tapping the page (Edit mode)
+
+1. Open your owner page and choose **Edit this site**.
+2. Tap words or a photo and change them.
+3. You see them on the page, marked as not yet live.
+4. Press **Review and publish**, read the list, then press **Publish**.
+5. The bar says when it is live. **Undo last change** takes it back.
+
+Edit mode is on only once Huston Logic has turned it on for your site.
+
+### By asking (the ask box in Edit mode)
+
+1. Tap the part you mean first, or tap nothing to ask about the whole page.
+2. Press **Ask** and type or say what you want.
+3. The changes show on the page, not yet live. Or the box asks one question. Or it says Huston Logic is needed, and offers **Send to Huston Logic**.
+4. **Drop last ask** takes those changes back.
+5. Press **Review and publish**, read the list, then press **Publish** as usual.
+
+The ask box is on only once Huston Logic has turned it on for your site. Each ask uses one of your monthly asks; the bar shows how many are left.
 
 ## Lane 1: Do it yourself by chatting
 
@@ -34,7 +58,8 @@ Ask for any of these in plain words.
 - **Offer a PDF to download**, such as a price sheet. Works today. Upload the PDF on your owner page, then ask your AI
   app for a button or a link to it.
 - **Add, remove or reorder sections** on a page, using the sections listed below. Works today.
-- **Add a new page** made from those sections. Works today.
+- **Add a new page** made from those sections. Works today. A page can also sit under another, such as "a page under
+  Services" at `/services/residential`. It goes no deeper, and it cannot go under your blog or your catalog page.
 - **Add a page to the menu.** The menu has a header, a footer and a legal line. Works today.
 - **Archive a page.** An archived page leaves the site and the menu. Nothing is deleted, and you can ask for the page
   back at any time. Works today.
@@ -63,6 +88,20 @@ Ask for any of these in plain words.
   Take it down whenever you like. Works today.
 - **New forms.** Ask for a form, such as a quote request or a sign-up, with the fields you need, and place it on a page. Works today.
 - **File-download forms.** A visitor leaves their email address to get a PDF you uploaded. Works today.
+- **Catalog pieces.** Add, change, archive and restore pieces, with photos you uploaded, and hide a piece's price. Works
+  once Huston Logic has set up the catalog on your site. See the Catalog section in [EDITING.md](EDITING.md).
+- **Catalog filters.** Add a filter or a value, and rename a label. Works once the catalog is set up.
+- **Pricing table.** Change the option groups and their choices, the per-person fee, the note and the rounding, or raise
+  or lower one choice by a percent. The prices are estimates, and a price change lists every piece it changes before
+  you say yes. Works once the catalog is set up.
+- **Gift cards.** Change the amounts a buyer can pick (for example, "Add a $500 gift card"), let people pick any amount in a
+  range, change the redeem wording and the terms line, and stop or start selling. The certificate shows your business name
+  and logo. Works once Huston Logic has set up payments on your site. Turning sales on is refused until then. See the
+  Gift cards section in [EDITING.md](EDITING.md).
+- **Bookings.** Turn taking bookings on or off, add, change or archive services (with their sessions, price and payment),
+  change your hours, start times, notice, how far ahead people can book and closed dates, and change the policy and the
+  booking form's questions. Works once Huston Logic has connected the calendar on your site. Turning bookings on is refused
+  until then. A paid service is refused until payments are set up. See the Booking section in [EDITING.md](EDITING.md).
 
 ### The check on every change
 
@@ -101,6 +140,10 @@ Each section below is one block you can place on a page. The list says what each
 - **Podcast episodes**: The newest episodes from your Podcast episodes collection, each with its date and summary. Add episodes in the collection; this block shows them. (You can choose a look: **list**, one row per episode with its player beside the text on wide screens, below it on phones; **compact**, one row per episode with its date and a link that opens the episode on Spotify or Apple Podcasts. No player.)
 - **Testimonials**: Quotes from named clients, taken from your Testimonials collection in the order you set there. Every quote shows who said it. (You can choose a look: **grid**, the quotes sit in cards, two across on tablets and three across on wide screens, one column on phones; **feature**, the first quote is large, in the accent serif. Any others sit in a row beneath it.)
 - **Team**: The people from your Team collection, in the order you set there, with a photo, name, role and short bio. (You can choose a look: **grid**, a card per person with a tall photo, a tinted panel with their initials when there is no photo, name, role and bio; **list**, names and roles in two columns, no photos.)
+- **Catalog**: Every piece in your catalog as a card with its photo, name and price estimate, with filters, a count and a Show more button. A card with two or more photos shows its second photo when a mouse rests on it or the keyboard reaches it; that photo loads only then, and on a touch screen the card stays as it is. Each card opens the piece's own page, where the visitor swipes or steps through the photos, opens them larger, chooses options and asks for a quote. Without JavaScript every piece is listed. It is left out of the page while no piece is visible. (You can choose a look: **grid**, four cards across on wide screens and two on phones: a tall photo, the name and a price estimate; **showcase**, three larger cards across on wide screens and one on phones, with the name set larger and a quiet line of facts under it.)
+- **Quote builder**: A panel where the visitor picks a piece, chooses its options, sees the price estimate change and asks for a quote. Name a piece to preselect it; otherwise the visitor chooses from every visible piece. It is left out of the page while no piece is visible. (You can choose a look: **panel**, one centred panel with the heading and introduction above the builder; **beside**, the heading and introduction on the left, the builder panel on the right, stacked on phones.)
+- **Gift cards**: Sells gift cards: the visitor chooses one of the amounts you list (or an amount of their own, if you allow one), says who it is for and pays on the payment company's own page. The amounts, the redeem wording and the terms come from the gift card settings, not from this block. While selling is off it shows a plain note that gift cards are not on sale. It can only be on a live page once the site's payments are set up. (You can choose a look: **panel**, one centred column: the heading and introduction above the form panel, the redeem wording and terms below it; **beside**, the heading, introduction, redeem wording and terms on the left, the form panel on the right, stacked on phones.)
+- **Booking**: Lets a visitor book a time: they choose one of your services, say how many people are coming, pick a day and a time for each session, leave their details and, where you ask for it, pay a deposit or the whole price on the payment company's own page. The services, hours, prices and wording come from the booking settings, not from this block, and every booking goes on your calendar. You can name a service to start with selected. It can only be on a live page once booking is connected for the site, and a page can hold one.
 - **Page hero**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
 - **Home hero**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
@@ -141,7 +184,11 @@ These need Huston Logic. Ask, and Huston Logic will tell you what it takes.
 
 - **A section design that does not exist yet.** Huston Logic designs it for your site. Once it is built, it joins your
   list in Lane 1. Huston Logic builds it.
-- **Payments.** Huston Logic builds it.
+- **Payments setup.** Huston Logic sets up your payment account (your own Stripe account, in your name), the keys and the
+  webhook, and makes any refund in Stripe. Booking payments use the same setup and are also Huston Logic's. See
+  [PAYMENTS.md](PAYMENTS.md).
+- **Booking calendar setup.** Huston Logic connects your Google Calendar (the one bookings go to, and any others that should
+  block times) and sets up a test calendar for previews. See [BOOKING.md](BOOKING.md).
 - **Logins and members areas.** Huston Logic builds it.
 - **A store.** Huston Logic builds it.
 - **Domain and email setup.** Huston Logic builds it.
@@ -152,4 +199,15 @@ These need Huston Logic. Ask, and Huston Logic will tell you what it takes.
 - **Background and text colors.** The design sets these. Huston Logic changes them.
 - **Spacing, shape and motion.** The design sets these. Huston Logic changes them.
 - **A font that is not on the list.** Huston Logic checks the font and adds it. Fonts on the list are in Lane 1.
+- **Brand colors, fonts and logo on a fixed-brand site.** Some sites have a brand that does not fit the settings above
+  (their own colors, font and drawn logo, set in code). On those sites the brand colors, the fonts and the logo are Lane 3:
+  the AI app says they are set by Huston Logic and changes nothing. Everything else in Lane 1 works as usual.
 - **Changes to how the contact form sends notes.** Huston Logic builds it.
+- **Catalog setup and the first load.** Huston Logic fills in the catalog's filters and pricing table, imports the first
+  set of pieces and their photos from a spreadsheet, and adds the catalog page. After that the owner changes the catalog
+  by chat (Lane 1).
+- **Where quote requests and estimates are sent.** The quote form's destination, its email recipients and its wiring
+  are settings, not page text. Huston Logic changes them. The quote form's questions, button and thank-you are changed
+  by chat, as for any form (see [EDITING.md](EDITING.md), Forms).
+- **Ad and analytics tracking IDs** (`tracking` in `site.config.ts`: Google Analytics, Google Ads and the Meta Pixel).
+  Huston Logic sets them. Your AI app cannot set or change them. See [docs/TRACKING.md](TRACKING.md).

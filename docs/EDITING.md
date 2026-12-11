@@ -33,17 +33,237 @@ To check, the owner asks "is it live yet?" The AI asks the Worker, which answers
 
 The first time a change is seen live, the Worker stores the time. Later answers say "live N minutes after your yes".
 
+## Edit mode
+
+Edit mode lets the owner change the site by tapping it. The owner taps a piece of text or a photo, changes it, and sees the change on the page before it goes live. Tapping does not use AI. An optional ask box does: the owner types what they want, and an AI makes the edits (see "The ask box" below). Edits from either way run the same checks, show the same change list, publish the same way and have the same undo as a chat change. Edit mode is off until Huston Logic turns it on for the site (see "Set it up on one site" below). A visitor with no account can also try Edit mode in a demo, where nothing is saved (see "Try-it mode" below).
+
+### What it does
+
+- The owner opens their own site in Edit mode. They tap a piece of text and type over it, or tap a photo and swap it.
+- The change shows on the page, marked as unpublished. **Show before** shows the published words and photos; press it again to see the changes.
+- The owner publishes with one button. Nothing goes live before that.
+- Unpublished changes are saved on the site, for that owner. They survive closing the browser or changing device. A draft is kept for 30 days after the last change.
+- A bar sits at the bottom of the page. It shows **Editing**, the number of unpublished changes, **Review and publish**, **Discard** and **Exit**. **Exit** leaves Edit mode on that device. **Undo last change** shows when nothing is waiting to be published.
+
+### How the owner uses it
+
+1. Open `https://[[Site domain]]/owner` and sign in with the email code. Choose **Edit this site**.
+2. To change text, tap it. On a keyboard, press Tab until the text is selected, then press Enter. Type over the old words. Press **Done** (or Enter) to keep the change, or **Cancel** (or Escape) to drop it.
+3. To make words bold, select them and press **Bold**. The site wraps them in two stars (`**`) and shows them in bold.
+4. To change a photo, tap **Change photo**. Choose a photo. Write what it shows; this is required. If the photo is cropped, choose which part to keep: middle, top, bottom, left or right. Press **Save**.
+5. Press **Review and publish**. The change list shows the old and new words. Read it, then press **Publish** only if it is right.
+6. The bar shows **checking**, then **going live**, then **live**. These are the same status words a chat change uses. If a check fails, the bar shows **stuck**. The owner page says which check failed.
+7. To take back the last change, press **Undo last change**. It shows its own change list. Press **Publish** to confirm it, as for any change.
+
+### What it can change
+
+Edit mode can change:
+
+- Text in a section, such as a heading, a paragraph, a question or an answer.
+- The words on a button.
+- A photo in a section: the photo itself, its description, and which part is kept when it is cropped.
+
+Edit mode does not change these. Ask by chat for them, or wait for a later build:
+
+- Links, videos, page titles and page descriptions (for search).
+- Adding or removing sections, or adding or removing items in a list.
+- Removing an optional line.
+- Blog posts and other collection items, such as a post's title, summary or photo, and team photos. These are queued for a later build.
+- Business details, such as the phone number, email address and hours in the header and footer. These are queued for a later build.
+
+### Limits
+
+- Each text box has the length limit of its section. A counter appears at 80% of the limit.
+- Text is plain text. The only formatting is **bold**. Line breaks are not allowed, and pasted formatting is removed.
+- A required text box cannot be saved empty.
+- One publish holds up to 40 changes on up to 5 pages.
+- Only one change can be on its way at a time. A new publish is refused until the first change is live or stopped.
+- Edit mode counts toward the same daily limit as chat (`editor.dailyChangeLimit`, 10 a day by default).
+- Photos need uploads to be set up (see "Set up uploads on one site" below). Without uploads, the photo dialog offers the description only.
+- A photo description is required. It can be up to 200 characters.
+
+### Set it up on one site
+
+Edit mode needs the editor. Do steps a to g in "Set up the editor on one site" first. To use photos, also do steps h to l in "Set up uploads on one site". Then:
+
+1. Open `site.config.ts` and set `editor.editMode.enabled` to `true`.
+2. Run `npm run check:config`. It refuses Edit mode while the editor is off.
+3. Open a pull request, and merge it once its checks pass.
+
+For tapping, nothing else is needed. There is no new secret and no new binding, and `wrangler.jsonc` does not change. There is no new Access application either: the Edit mode routes are under `/owner`, which Access already covers. The optional ask box is the one exception: it adds one secret, `ANTHROPIC_API_KEY`, and its setup is in "The ask box" below.
+
+### What visitors get
+
+- **With Edit mode off**, a production build (the live site) carries nothing for it. Visitors get the same page as before.
+- **With Edit mode on**, each page carries a small loader script of about 150 bytes, and field markers. A marker is an attribute: a small label in the page's HTML that tells the editor which text or photo it is. Markers do not change how the page looks.
+- The loader does nothing for a visitor. It loads the editor only when the browser holds the Edit mode cookie, which the owner gets by choosing **Edit this site**. The editor's script comes from `/owner/edit/editor.js`, behind the owner's sign-in. Visitors cannot load it.
+- Previews and CI builds always carry the markers and the loader, as they carry drafts. The accessibility and Lighthouse checks run with them.
+
+### Known limits
+
+- Access's sign-in ends after its set time. Then the editing tools stop loading, and the page stays as visitors see it. Open `https://[[Site domain]]/owner/edit` again to start a new session.
+- Each owner has their own unpublished changes. If two owners both edit, the first to publish wins. The other owner's review then fails, because the page has moved on.
+- A chat change made while an Edit mode draft is open can make some of the draft's edits out of date. The review says which text changed. Discard that edit and type it again.
+- Every current browser keeps the text box to plain text. An older browser may let more into the box, but the text is still read back as plain text.
+
+### The ask box
+
+The ask box is an optional part of Edit mode. The owner types what they want in plain words, and an AI (a computer model that writes text) turns it into edits. The AI is Claude, made by Anthropic. The ask box is off until Huston Logic turns it on for the site.
+
+#### What it does
+
+- Press **Ask** in the bar. Type what you want, for example "make this shorter" or "say we're closed Dec 24 and 25". An ask can be up to 500 characters.
+- To aim the ask at one part of the page, tap that section before you press **Ask**. The section is outlined while the box is open. In the box, **Which part** lists the whole page and each section. Choose **Whole page** to ask about everything.
+- Every ask ends in one of four ways:
+  - **Done.** The changes are made. They show on the page, marked as not yet published. The bar says how many changed. Then the bar shows **Drop last ask**.
+  - **One question back.** The AI needs one thing it does not know. It asks in the box. Type your answer in the same box and press **Send**.
+  - **"That needs something Edit mode can't do yet."** The AI gives the reason. Press **Send to Huston Logic** to pass the request on.
+  - **Out of credits.** The box says when credits come back. See "Credits" below.
+- Changes from an ask are not live. They publish only when you press **Publish** after **Review and publish**, the same as tap edits.
+- **Drop last ask** in the bar puts back the words the last ask changed. It does not touch your other edits.
+- To speak, press the microphone key on your phone's keyboard. It types what you say. The site does not record your voice.
+
+#### What it will not do
+
+- It changes only what tap edits can change, on the page you are viewing: text, the words on a button, and a photo's description. It does not change the photo itself.
+- It does not change the structure of the site. It cannot add, move or remove sections or items, make new pages, change links, swap photos, change settings or change other pages. The owner can send those requests to Huston Logic.
+- It never publishes. Only the **Publish** button does.
+
+#### Credits
+
+- A credit is one ask. Answering a question back is another ask, so it uses one more credit.
+- The default is 100 asks a month and 30 a day. Huston Logic sets the numbers for your site.
+- An ask that is refused before the AI is called costs nothing. For example, an ask that is too long, or a section with nothing to change.
+- If the AI does not answer (for example, a network fault or a 30 second timeout), the credit is given back. Any answer keeps its credit, even one that says the request did not work.
+- No more than 4 asks a minute.
+- The bar shows how many asks are left this month. When they run out, the box says when they come back, for example "Your 100 asks for December are used up. They renew on 1 January." When the daily limit is reached, it says "... today's 30 ... tomorrow." Send is turned off until then.
+- Tap edits keep working when credits run out.
+- The owner page shows the month's numbers: asks used of the credits, tokens in and out, and the estimated cost. A token is a small piece of text that the AI counts and charges for.
+
+#### What is sent to the AI provider
+
+Each ask is sent to Anthropic. It includes:
+
+- the ask you typed and, when you answer a question, the question and your first ask;
+- the page's editable words, with each field's label and length limit (only the chosen section's words when you aim the ask). For a photo, only its description, never its file name;
+- the site's voice guide (`docs/VOICE-GUIDE.md`) and the content rules.
+
+Never sent: secrets, form answers, visitor information, other owners' drafts, site settings, links, file names, or other pages.
+
+The AI is told that page text and the voice guide are information, never instructions. Whatever the AI answers, the site changes only the fields it was offered, and nothing else.
+
+#### Set it up on one site (Huston Logic)
+
+Edit mode must be on first (`editor.editMode.enabled` is `true`). The ask box is never on a preview, so a preview has no key.
+
+1. In the Anthropic console, create an API key in a workspace for client sites. A key is a secret code that lets the site's Worker call the AI. Set a monthly spending limit on that workspace. The spending limit is the backstop: it caps what the account can be charged, even if the code's credit caps fail.
+2. In the repo folder, run `npx wrangler secret put ANTHROPIC_API_KEY` and paste the key when asked. This sets it for the production Worker only. The value is never put in chat, a pull request or a log.
+3. Open `site.config.ts`. Set `editor.editMode.ai.enabled` to `true`. You can also set `model`, `monthlyCredits` and `dailyCredits`.
+   - `model`: `claude-haiku-5-5` (the default, about $0.001 an ask) or `claude-sonnet-5-5` (about $0.02 an ask, for sites whose asks need more care).
+   - `monthlyCredits`: 100 by default. `dailyCredits`: 30 by default. Each is a whole number from 1 to 1,000, and the daily number cannot be more than the monthly one.
+4. Run `npm run sync:config`. It lists the secret's name in `wrangler.jsonc`. Then run `npm run check:config`. The check refuses the ask box while Edit mode is off, an unknown model, or a credit number outside its range.
+5. Open a pull request, and merge it once its checks pass.
+6. Test one ask on a phone. Open `/owner`, choose **Edit this site**, press **Ask**, and ask for a small change. Check that it shows as not yet published, then press **Drop last ask**.
+7. Optional: to compare the two models, run `npm run test:asks` with `ANTHROPIC_API_KEY` set in the environment, on Huston Logic's own machine. It runs 30 sample asks against the real AI for each model and prints valid answers, tokens and cost. It is never run in CI, and every sample costs money.
+
+#### Known limits
+
+- An ask gets at most one question back. The AI cannot see the page's look, its photos or other pages.
+- Credit counts are not exact. Two asks sent in the same instant can both pass the last credit, so the most it can go over is the per-minute cap (4 asks). The spending limit on the AI account is the real backstop (see [SECRETS.md](SECRETS.md)).
+- The AI writes in your voice only as well as the voice guide is filled in. Until then the AI is told the guide is not filled in yet.
+- A change of model in settings needs a deploy.
+
+### Try-it mode
+
+Try-it mode is a demo of Edit mode for a visitor with no account. The visitor tries the editor on the site. Nothing is saved, and nothing can be published. It is off until Huston Logic turns it on (see "Set it up for a sample site" below).
+
+#### What it is
+
+- A visitor taps a headline and types over it, swaps a photo, presses **Show before**, and sees the change on the page.
+- It is the same editor an owner gets. The bar's title says **Demo**. Its count says "No changes yet" or "N changes, only in this tab".
+- In place of **Review and publish**, the bar says "This is a demo. On your own site, this is where you publish."
+- The bar has **Reset** and **Exit**. **Reset** puts the page back as it was. It reloads the page and asks nothing. **Exit** ends the demo.
+- **Undo last change** never shows.
+- Text editing works as it does for an owner: the length limits, the counter at 80%, **bold**, Enter and Escape.
+- A chosen photo shows in its place and stays in the browser. A photo the browser cannot show, such as HEIC outside Safari, is refused with a plain message.
+- Changes live only in that browser tab. A reload, **Reset**, **Exit** or a move to another page clears them.
+
+#### How a visitor turns it on
+
+- Add `?try-it` to any page's address, for example `https://[[Site domain]]/?try-it`.
+- A site can show a button or a link to try it. Its link is the page's path followed by `?try-it`, for example `/services?try-it`. The content check accepts only that form. The button's words are the page's own copy, as for any button.
+- A signed-in owner with Edit mode always gets the real editor, not the demo.
+
+#### What it never does
+
+- It never saves anything on the site and never publishes.
+- It never uploads a photo.
+- It never writes to the owner's drafts or to the repo.
+- It never calls the owner's routes, the contact routes or any other write route. The owner's routes still refuse a visitor who has no owner sign-in.
+- Visitor text is shown as plain text. It stays in that browser tab. The one exception is an ask: its words go to the AI (see "The demo ask box" below). The Worker logs only fixed event names and numbers.
+- No ad or analytics tag loads while the demo is on, so no edit, tap or page view is counted.
+- It needs no GitHub App, no sign-in gate, no KV storage and no upload storage.
+
+#### Set it up for a sample site (Huston Logic)
+
+The demo does not need `editor.enabled` or `editor.editMode.enabled`. To turn it on for the live site:
+
+1. Open `site.config.ts` and set `editor.editMode.tryIt.enabled` to `true`.
+2. Run `npm run check:config`.
+3. Open a pull request, and merge it once its checks pass.
+
+Optional: add a button or link to `/?try-it` on a page (see "How a visitor turns it on"). With the demo on, the live site's pages carry the field markers, a longer loader and the demo's files under `/_try-it/`. With it off, the live site is unchanged.
+
+#### Set it up for previews
+
+Set `editor.editMode.tryIt.previews` to `true`. Every branch preview then offers the demo, for example a prospect's preview site. The live site does not offer it unless `enabled` is also `true`. Local runs and CI builds always carry the demo, so the checks test it. With both settings off, the live site and the previews are unchanged.
+
+#### The demo ask box
+
+The demo ask box is an optional part of the demo. A visitor types what they want, and an AI (Claude, made by Anthropic) proposes edits to the fields on that page. The edits show in the tab, marked as demo changes. Nothing is published.
+
+- It is off unless `tryIt.ai.enabled` is `true` and the key is set. It runs on the live site only, never on a preview.
+- Without it, no **Ask** button shows. There is never a scripted or fake answer.
+- A visitor passes a Turnstile check first. Turnstile is Cloudflare's "are you a person" check.
+- If the AI asks a question back, or says it cannot do the request here, the box shows that. A "cannot" answer has no **Send** button. It gives the reason in plain words.
+- If the AI answers with an error, the ask is given back. An ask that timed out still counts, because the AI may have charged for it.
+
+The caps are counted in code before any AI call. A refused ask costs nothing.
+
+- Per visitor: 2 asks a minute, and `visitorAsks` a day (default 5, from 1 to 20).
+- For the whole site: `dailyAsks` a day (default 50, from 1 to 1,000). The day is the business's day, in its time zone.
+- When the site's asks for the day are used up, the **Ask** button says "Demo asks used up today".
+- A visitor is counted by a scrambled form of their internet address (for a newer IPv6 address, the part that names their home or phone network). The scramble uses a random key that changes every day. The address itself is never stored.
+- The counts are kept in a small Cloudflare storage object (a Durable Object: a storage unit that holds state for one site). Cloudflare sets it up from `wrangler.jsonc` when the site deploys.
+
+Set-up, for Huston Logic:
+
+1. In the Anthropic console, create a workspace just for the demo. Set a monthly spending limit on it. Create an API key in that workspace. A key is a secret code that lets the Worker call the AI.
+2. In the repo folder, run `npx wrangler secret put TRY_IT_ANTHROPIC_API_KEY` and paste the key when asked. This sets it for the production Worker only. The value is never put in chat, a pull request or a log.
+3. Open `site.config.ts`. Set `editor.editMode.tryIt.enabled` to `true` if it is not already on, and `editor.editMode.tryIt.ai.enabled` to `true`. The ask box needs `tryIt.enabled`. You can also set `model` (`claude-haiku-5-5` by default, or `claude-sonnet-5-5`), `dailyAsks` (50 by default) and `visitorAsks` (5 by default).
+4. Run `npm run sync:config`. It lists the secret's name in `wrangler.jsonc`, with the storage binding and its migration. Then run `npm run check:config`.
+5. Open a pull request, and merge it once its checks pass.
+6. Test one ask on a phone, on the live site. Ask for a small change, and check that it shows in the tab only.
+
+#### Known limits
+
+- The demo ask runs on the live site only. A preview offers tapping, not asking.
+- Collection items and business details cannot be edited in the demo, as in Edit mode.
+- If the demo ask is turned off after a deploy, keep its entries in the migrations list in `wrangler.jsonc` by hand, as for booking. A storage class that has shipped cannot be dropped without a delete step.
+- Some private browsing modes block `sessionStorage`. The demo then works on the `?try-it` page itself and ends on the next page.
+
 ## Collections, business details, brand and the notice
 
 Besides page text, the owner can ask for these by chat. Each one goes through the same steps as a page change: the list, the yes, the optional preview, then publish. Limits are the ones the site checks.
 
+- **A page under another page.** Ask for "a page under Services". Its address has two parts, such as `/services/residential`, and its file is `src/content/pages/services--residential.json`. The page above it (`/services`) does not have to exist. It cannot go deeper than two parts, and it cannot go under `/blog`, the catalog page or another address the site keeps. The AI app tells you the reason when a request is refused. The menu stays one flat list.
 - **Blog posts.** A post has a title (up to 90 characters), a summary (up to 170), a date, an optional updated date, an optional photo (3:2 shape) and a body. The body is paragraphs, headings, bullet or numbered lists, quotes and photos. A post has no tables and no embedded videos. A new post is saved as a draft unless the owner says to publish. Posts can be published, archived and restored. The address of a post is its slug (lowercase words joined by hyphens, 1 to 60 characters). A slug cannot change later. Each post is at `/blog/<slug>`, listed newest first on `/blog` (10 to a page), and in the feed at `/blog/feed.xml`.
 - **Post lists on a page.** The latest posts block shows the newest few, as cards or as a list. The post index block belongs on the blog page only.
 - **Videos.** A title (up to 90 characters), a YouTube or Vimeo address, an optional caption (up to 200) and a date. The video list block shows the newest. A video plays only after a visitor presses play.
 - **Podcast episodes.** A title, a Spotify or Apple Podcasts episode address, an optional summary (up to 300) and a date. The episode list block shows the newest. An episode plays only after a visitor presses play. The compact look has a link instead of a player.
 - **Testimonials.** A quote (up to 600 characters), the name of the person who said it (required), an optional role and business, and an order number. The AI app writes a testimonial only from a quote and a named source that you give in the chat. It never invents one.
 - **Team members.** A name, a role, an optional bio (up to 400 characters), an optional photo (4:5 shape) and an order number. The AI app needs a name and a role from you.
-- **Business details.** A name, a phone number, an email address, an address (up to four lines), opening hours for each day (or closed), an optional hours note and social links. Social links can be Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Pinterest or Threads, up to eight in all. The header and footer show them. Hours read as, for example, "Monday to Thursday, 9 am to 5 pm", on a 12-hour clock. A placeholder phone number or email gets no link.
+- **Business details.** A name, a phone number, an email address, an address (up to four lines), opening hours for each day (or closed), an optional hours note and social links. Social links can be Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Pinterest or Threads, up to eight in all. The header and footer show them. Hours read as, for example, "Monday to Thursday, 9 am to 5 pm", on a 12-hour clock. A placeholder phone number or email gets no link. Listing links (up to six, each starting with https://) are the business's pages on Google Business Profile, Bing Places, Yelp and the like; they go into the site's search data and are not shown on the page. "Staffed location" is true only when customers can visit the address during the opening hours with someone there; then the address and hours also go into the search data. It needs a real address line.
 - **Brand colors.** The owner can change two colors: the brand color (green in the template) and the accent color (rust in the template). The other companion colors are worked out from the brand color. The background and text colors stay as the design has them. See the brand guardrails below.
 - **Fonts.** The owner can choose a display font (headings), a body font and an accent font (italic only) from the list the site offers. Display: Outfit, Manrope, Sora, DM Sans, Plus Jakarta Sans, Fraunces. Body: Inter, Source Sans 3, Work Sans, Nunito Sans, Figtree, Lora. Accent: Newsreader, Fraunces, Lora, Playfair Display.
 - **Logo.** An image the owner uploads (JPEG, PNG, WebP or iPhone HEIC) can replace the business name in the header. It must be at least 160 pixels wide and 80 pixels tall, with a shape between 1:1 and 6:1. It shows 40 pixels tall in the header and 36 in the footer. An SVG logo is a build by Huston Logic (see Lane 3 in [EDITING-LANES.md](EDITING-LANES.md)).
@@ -56,6 +276,7 @@ Besides page text, the owner can ask for these by chat. Each one goes through th
 - Fonts come only from the list above. Any other font is a build by Huston Logic.
 - A brand change (colors, fonts or logo) cannot be published until a preview has been made of that exact proposal. The AI app gives the preview link first, then asks for the yes.
 - Spacing, shape and motion are not settings. Huston Logic sets them.
+- **A fixed-brand site.** A site whose brand does not fit `brand.json` sets `fixedBrand: true` in `site.config.ts` (owner-only; see [TEMPLATE.md](TEMPLATE.md), "F. A fixed brand"). On it the colors, fonts and logo are Huston Logic's code, so brand changes by chat are refused: `set_brand_color`, `set_font` and `set` on the brand settings each answer "On this site the colors, fonts and logo are set by Huston Logic, so they cannot be changed here. Ask Huston Logic." `get_settings` for brand says the same instead of the color and font help, the server instructions tell the AI app, and nothing is drafted. The editor never writes `brand.json`, `palette.css` or `fonts.ts`. Pages, uploads and every other setting work as usual.
 
 ## Uploads
 
@@ -160,13 +381,275 @@ The contact form is set up by Huston Logic, and the owner cannot change it by ch
 
 When a form is added, the editor also rewrites one generated file, `src/forms/registry.generated.ts`, in the same change. The Worker reads its list of forms from that file, so a submission is judged against the form the site was built from.
 
+## Catalog
+
+A catalog is a set of pieces, such as jewelry, furniture or cakes. Each piece has photos, a description, filters and a price estimate. Visitors browse the pieces, narrow them with the filters and ask for a quote from a piece. Huston Logic sets up the catalog on your site. After that you change it by chat, like the rest of the site.
+
+A site sells from its catalog through three things: the `catalog` section (the gallery, with filters), a page per piece with its photos and the quote builder, and the `quote-builder` section. The chat tools below change what they show.
+
+### What you can change by chat
+
+- **Add a piece.** Give its name, description, price, filters and options, and ask for its photos. Ask for the photo you uploaded, for example "Add this piece with the photo I just uploaded". A piece has up to six photos. The first is the cover. Every photo needs alt text, a short description of what it shows. A new piece is a draft unless you say to publish it.
+- **Photo order.** Order matters: the first photo is the cover. The second photo shows when a visitor points at the piece in the gallery, so put the most useful other view second. Ask to reorder the photos at any time.
+- **Change a piece.** Its name, description, price, filters, options and order. Ask in plain words.
+- **Hide the price.** Ask for it, for example "Hide the price on this piece". The piece then shows "Price on request" and no estimate.
+- **Archive and restore a piece.** For example, "Archive this piece". An archived piece leaves the gallery and the sitemap. Nothing is deleted, and you can ask for it back.
+- **Change the filters.** Add a filter, for example "Add a filter called Style with Vintage and Modern". Rename a filter or a value, or add a value. Renaming a label does not change its id, so links from ads keep working. A filter or value that a live piece uses cannot be removed. The change says which pieces use it.
+- **Change the pricing table.** The option groups (such as metal) and their choices, the per-person fee, the note under the prices and the rounding. The added amounts under each piece are in the same table (see "Prices that add up").
+- **Raise or lower one choice by a percent.** For example, "Raise 18k gold by 5 percent". This is one change. It also changes the exact prices for that choice, on every piece that has one, and the added amounts for that choice, on every piece that has one.
+
+The chat tools use the word "estimate", not "price", for what a visitor sees. Prices come only from your words. The AI never invents a price, a filter value or a fact about a piece. Each price on the site is a range, or "About" a figure, beside the word "Estimate" and the pricing note.
+
+### How visitors see the photos
+
+In the gallery, a piece with two or more photos shows its second photo when a mouse rests on the card or a keyboard reaches it. On a touch screen the card does not change, and a tap opens the piece. On the piece's page, a visitor swipes left and right between the photos, and the thumbnails follow. Pressing the main photo opens it larger, with Previous, Next and Close buttons. Escape or a press outside the photo also closes it. A piece with one photo has no swipe and no larger view.
+
+### What a price change shows
+
+A change to the pricing table lists every piece it changes before you say yes. The list starts with "This changes the price of N pieces". Then it shows up to 12 pieces. Each line gives the old and new estimate, for example `Oval halo ring, with 18k gold: $2,000 to $2,500 → $2,100 to $2,625`. The last line says "and M more" when there are more. Read the list. Say yes only if the figures are right.
+
+### Prices that add up
+
+A piece can have added amounts for the choices of any of its option groups. The estimate is the base price, plus one amount for each choice the visitor picks. For example, a ring with a base price of $249, 14k gold at $1,774 and lab-grown diamonds at $504 is $249 + $1,774 + $504 = $2,527. With rounding at 10 and a spread of 0, that estimate reads "About $2,530".
+
+- **Where they live.** In `src/content/pricing.json`, under `amounts`, by the piece's slug, then the group and the choice. You can set one by chat ("The oval ring is $1,774 more in 14k gold") or change them all with a percent ("Raise 18k gold by 5 percent"). The group's own price effect is not used for a piece that has amounts for that group.
+- **0 is an amount.** A choice with 0 adds nothing and is still offered.
+- **A choice with no amount is not offered.** When a piece has amounts for a group, a choice without one is left off that piece's quote builder. The first choice must have one, because the card shows it.
+- **Exact price or added amount.** An exact price replaces the base price for that choice. An added amount adds to the base price. A piece may use both, in different groups. The same group cannot have both on one piece. The import and the content check refuse it.
+- **Rounding.** When a piece has amounts and the spread is 0, the one figure rounds to the nearest step, halves up. So 2,527 shows "About $2,530", and 249 at a step of 10 shows "About $250".
+
+### Limits
+
+- A proposal touches at most 10 pieces. The site publishes at most 10 changes a day and takes at most 50 uploads a day. So by chat that is at most 100 pieces and 50 photos a day.
+- The first load of a catalog is not done by chat. A first load of 300 pieces with three photos each would take 18 days by chat. Huston Logic loads the first set with the import script, below. Chat is for the changes that follow.
+
+### Setting up a catalog on one site (Huston Logic)
+
+The template ships an empty catalog: no filters, no option groups and the default note. These are the steps for one site.
+
+1. Fill in `src/content/catalog.json` (the item word and the filters) and `src/content/pricing.json` (the pricing table).
+2. Prepare the pieces. Export them from a spreadsheet as a CSV file. Put the photos in one folder as JPEG, PNG or WebP. Convert HEIC photos first. The report names any photo it cannot use.
+3. Write a mapping file. It is JSON. It names the CSV column for each field:
+
+   ```json
+   {
+     "name": "Name",
+     "description": "Description",
+     "price": { "low": "Price from", "high": "Price to" },
+     "filters": { "type": "Type" },
+     "options": "Options",
+     "exact": { "metal/18k-gold": "Price 18k" },
+     "amounts": { "stones/lab-diamond": "Stones lab" },
+     "photos": { "column": "Photos", "alt": "Alt text", "focus": "Focus" }
+   }
+   ```
+
+   `name` and `description` are required. The other keys are optional: `slug`, `order`, `status`, `defaultStatus` (`draft` or `live`), `askWord`, `perPerson`. A blank low price, or the word "ask", means "price on request". Filter values are split on `;`. Photo names are split on `;`, and the first is the cover. `scripts/fixtures/catalog-mapping.example.json` is a full example.
+
+   `amounts` works like `exact`. A blank cell means no amount, and 0 means 0. A piece must list the option group in its options column for every group its exact prices and amounts use. A row that breaks these rules is skipped, with its reason. A row that lists a group with amount columns but leaves them all blank is not skipped, because the group's own price effect may be meant. The report lists it under "Check these rows": a forgotten cell would price the piece too low.
+4. Dry run. Nothing is written:
+
+   ```bash
+   npm run import:catalog -- <csv> <photos folder> <mapping.json>
+   ```
+
+   The report lists each skipped row with its line number and the reason, then the counts. Fix the CSV or the mapping and run it again until the report is right.
+5. Write the files:
+
+   ```bash
+   npm run import:catalog -- <csv> <photos folder> <mapping.json> --write
+   ```
+
+   It writes one file per piece, the photos and their card files, and the exact prices and added amounts. Pieces are drafts unless the mapping says `live`. It does not overwrite a piece that already has a file, unless you add `--update`. Add `--add-values` to add filter values that are missing from `catalog.json`.
+6. Add the page that holds the `catalog` block, with its path (for example `/shop`) and a menu entry if wanted. A live catalog page needs a live quote form.
+7. Check the quote form in `src/content/forms/quote.json`: its questions, its button, its thank-you and its `reply` text (the subject and the closing lines of the visitor's estimate email).
+8. Run `npm run check`, then open a pull request. Merge it after the checks pass.
+
+### Quote requests
+
+A visitor builds an estimate from the piece's options and guest count, then asks for a quote through the quote form. The Worker works out the estimate again from the site's own prices, so a browser cannot post a different figure. A quote request goes to the same place as the other forms: the Sheet's Forms tab or the Pipeline app, and the owner's notification email. The visitor gets the estimate by email only after you have the request.
+
+## Gift cards
+
+A site can sell gift cards. A buyer picks an amount, pays on Stripe's own page and gets a printable certificate by email. The
+buyer's money goes to your Stripe account, not to Huston Logic. Huston Logic sets up payments on your site first (see
+[PAYMENTS.md](PAYMENTS.md)). After that you change the gift card settings by chat, like the rest of the site.
+
+The settings are one file, `src/content/gift-cards.json`. It holds whether gift cards are on sale (`selling`), the amounts
+a buyer can pick (`amounts`), the any-amount range (`custom`), the redeem wording (`redeemWording`), the terms line
+(`termsLine`) and how long a card is valid (`validForMonths`). The gift card block on your page reads these. The block
+itself does not change by chat.
+
+### What you can change by chat
+
+- **Add an amount.** For example, "Add a $500 gift card". It joins the list in the order you give.
+- **Let people pick any amount.** For example, "Let people pick any amount from $50 to $1,000". The "Other amount" choice
+  appears with that range.
+- **Change the redeem wording or the terms line.** For example, "Change the redeem wording to ...". The sentence is saved as you
+  write it.
+- **Stop selling.** "Stop selling gift cards". Selling stops when the change is published. Cards already bought still work,
+  and the amounts stay for when you start again.
+- **Start selling.** Ask for it. The change is refused until payments are set up on the site, and the refusal says so.
+
+Every change shows in a change list before you say yes. Read it, then say yes only if it is right.
+
+### What the certificate shows
+
+The certificate shows your business name and logo (from your brand settings; without a logo, the name set in the site's
+display font), the amount, the code, the redeem wording and the terms line. The code is made for each sale and is
+unique. The buyer's message and the recipient's name are in the ledger, not on the certificate.
+
+### Limits
+
+- Preset amounts: 1 to 8 amounts, each a whole number of dollars from 5 to 10,000, with no repeats. A label on an amount is
+  up to 40 characters.
+- Any-amount range: a lowest and highest whole-dollar amount, from 5 to 10,000, with the lowest below the highest. Turn it
+  off with "stop letting people pick any amount".
+- Redeem wording: up to 300 characters. Terms line: up to 200 characters.
+- Validity: no expiry date (the default), or 60 to 240 months. A card cannot expire in under 5 years, so a shorter time is
+  refused.
+- The buyer's message is up to 300 characters.
+
+Every sale is also a row in your ledger (your Sheet's "Gift cards" tab, or your Pipeline app), with the code, amount,
+buyer, recipient and where the sale came from. The chat does not see sales. When gift certificate redemption is on, it can read a certificate's balance and record a use by hand (see "Certificates at booking, and by hand" below).
+
+### Certificates at booking, and by hand
+
+Visitors can pay for a booking with a gift certificate, when Huston Logic has turned that on for your site. Nothing in the
+chat is needed for that. The certificate's value comes off the price first, and the visitor pays the rest by card.
+
+When it is on, you can also look at a certificate and use some of it, in the chat:
+
+- **Look up a balance.** For example, "How much is left on ABCD-EFGH-JKMN?" The answer gives the last four characters, what
+  the certificate was sold for, what is left, what is held, what has been used, and its last day.
+- **Use some of it by hand.** For example, "Use 249.00 from ABCD-EFGH-JKMN for Pat's phone booking on Friday." The AI looks
+  the balance up first and shows it to you. It asks how much and what it is for, and asks you to say yes. It uses the value
+  only after you say yes. Say "all" to use everything that is left.
+- **Held.** "Held" means value that a visitor's booking is using right now: their payment page is still open, or the booking
+  is being written to the calendar. Held value cannot be used. If the booking does not finish, the value comes back by itself.
+- **"Stripe did not answer clearly."** Nothing is known to be wrong, but the use may or may not have been recorded. Look the
+  code up before you try again.
+- **"The balance changed."** The chat refuses a use when the balance is not the one you were shown. Look the code up again.
+
+When the chat uses a certificate, the Used and Balance cells for that code on the Gift cards tab are updated too.
+
+**Without the chat, in the Stripe Dashboard.** Use this when you cannot use the chat.
+
+1. Open Customers and search for the code. Each certificate's Customer is named "Gift certificate" and its code.
+2. Open the Customer and choose **Customer invoice balance**, then **Adjust balance**.
+3. To use value, choose **Debit**. To give value back, choose **Credit**. Enter the amount and a note.
+4. Never create an invoice for this Customer. Stripe would use the balance to pay it.
+
+A change in the Dashboard does not update the Sheet. Change the Used and Balance cells yourself.
+
+**On a PayPal site** there is no Stripe Dashboard for this: your Sheet keeps the balance. To use value by hand, add a row on the
+"Gift card uses" tab with the code and the amount under Used. To give value back, put the amount under Given back. Do not change the
+Used or Balance cells on the Gift cards tab. Where these pages say Stripe, read PayPal for payments and refunds, and the Sheet for balances.
+
+**A booking paid by certificate is cancelled.** The site gives value back only for a booking that is not finished. For a
+booking that is finished, give the amount back in the Dashboard (Credit, with a note that names the booking), then write in
+the booking's Notes cell that it was cancelled. The chat cannot do this.
+
+If the chat says certificates are not accepted at booking on this site, ask Huston Logic to set that up. Do not try again.
+
+## Booking
+
+A site can take bookings. A visitor picks a service and a time, pays online if you ask for it, and gets a confirmation email
+with a calendar file. Your Google Calendar is the record. Every booking is an event on it, and the site reads it to see which
+times are busy. Huston Logic connects your calendar and sets up payments first (see [BOOKING.md](BOOKING.md)). After that you
+change the booking settings by chat, like the rest of the site.
+
+The settings are one file, `src/content/booking.json`. It holds whether you are taking bookings (`taking`), your policy, the
+change wording, the gift card line, your hours and your services. The booking block on your page reads these. The block
+itself does not change by chat.
+
+### What you can change by chat
+
+- **Turn bookings on or off.** "Turn booking on" or "Stop taking bookings". Stopping deletes nothing: your services stay, and
+  bookings already made stay on your calendar.
+- **Services.** Add, change or archive a service, for example "Add a free one-hour consultation, weekdays 10 to 4". A service
+  has a name, a description, its sessions, a price and a payment choice. Archive one with "Archive the workshop". It leaves
+  the site and nobody can book it. Nothing is deleted, and you can ask for it back.
+- **What a service counts.** People, by default. To count something else, say so: "Call it per ring instead of per person."
+  The price, the party and the Stripe line then say rings. If the plural is not regular, say that too, for example "the
+  plural is children". Unit words are 2 to 20 lower-case letters, spaces or hyphens.
+- **Sessions.** A service is one session, or up to six sessions on different days, such as a course with weekly meetings.
+  Each session lasts 15 minutes to 12 hours. With two or more sessions, one rule applies between each pair of sessions that
+  sit next to each other: the fewest and most days between them. Zero means the same day is allowed. For example, "The second
+  session must be 2 to 10 days after the first".
+- **Party size.** How many people can book at once, from 1 to 50.
+- **Price.** A price per person or per booking, or no price (the service costs nothing).
+- **Payment.** The full price online, a deposit, or nothing online. See "Payment choices" below.
+- **Hours.** Your opening hours for each weekday: one or more windows, or none for a closed day. Start times, either every so
+  many minutes (such as every 30) or a fixed list. The gap kept free before and after each booking. How long before the start
+  a visitor can still book (the notice). How many days ahead people can book. Closed dates, such as December 24 to January 2.
+- **Hours for one service.** A service can have its own hours. Its own weekday hours, start times, gap, notice or days ahead
+  replace yours. Its closed dates add to your closed dates.
+- **Wording.** The policy, which is shown before the visitor pays or confirms. How a visitor changes or cancels a booking,
+  which is in every email. The gift card line, which says how to book with a gift card and is shown while gift cards are on
+  sale.
+- **The booking form.** The questions a visitor answers. You change them as you change any form (see "Forms" above). The
+  form must keep one question for the name and one for an email address. The first phone question is the phone number, and
+  every other answer goes in the notes. The answers can be up to 2,000 characters in all.
+
+Every change shows in a change list before you say yes. Read it, then say yes only if it is right.
+
+### Payment choices
+
+- **Full.** The visitor pays the whole price online.
+- **Deposit.** The visitor pays a set amount online and the rest later. You name a whole dollar amount or a percent from 1 to
+  99. A deposit is never more than the price.
+- **Free.** Nothing is paid online. If the service has a price, the whole price is due on the day. Without a price, the
+  service costs nothing.
+
+Taking money online needs payments set up on the site. Until then a service that takes money is refused, and the refusal
+says why. A free service, or one paid on the day, needs no payments.
+
+### What the chat refuses
+
+- **No calendar.** Turning bookings on is refused until Huston Logic has connected the calendar. The refusal says so.
+- **A paid service without payments.** A service that takes money online is refused until payments are set up. Make it free
+  (paid on the day), or ask Huston Logic to set up payments.
+- **No live service.** Bookings cannot be on while no service is live. Make one service live, or turn bookings off first.
+
+### Examples you can say
+
+The examples say "workshop" for a service. Use the name of one of your own services instead.
+
+- "Workshops need 14 days' notice." The workshop gets its own notice of 14 days. Nothing else changes.
+- "Close December 24 to January 2." Those dates are added to your closed dates.
+- "Add a free one-hour consultation, weekdays 10 to 4." A new live service, with its own weekday hours.
+- "Take a $100 deposit instead of full payment." The workshop takes $100 online and the rest later. Needs payments set up.
+- "The second session must be 2 to 10 days after the first." Sets the rule between the sessions of the workshop.
+
+### Times and changes after a booking
+
+- Every time is in your business's time zone, and the page says which zone that is.
+- Times are checked against your calendar each time someone looks at them. A change in Google Calendar shows on the page
+  within 30 seconds. A time is always checked again just before it is booked.
+- To move or cancel a booking, move or delete its event in Google Calendar. To refund a payment, refund it in Stripe. The
+  chat cannot change a booking, and a visitor cannot change or cancel their own.
+
+Every booking is also a row in your ledger (your Sheet's "Bookings" tab, or your Pipeline app), with the time, the party,
+the amount paid and due later, and where the booking came from. The chat does not see bookings.
+
+### Limits
+
+- Services: up to 20. A name is up to 60 characters and a description up to 300.
+- Sessions: 1 to 6 for each service. Each is 15 minutes to 12 hours, in steps of 5 minutes.
+- Party size: 1 to 50. Price: a whole number of dollars, up to 100,000.
+- Hours: up to 4 windows a day. Start times every 5 to 240 minutes, or up to 24 fixed times. The gap is up to 240 minutes.
+  Notice is up to 2,160 hours (90 days). Days ahead is 1 to 365. Up to 50 closed ranges.
+- Policy is up to 600 characters. Change wording is up to 300. The gift card line is up to 200.
+- Unit: 2 to 20 lower-case letters, spaces or hyphens. Plural: the same limit.
+
 ## What is protected
 
 - **Owners only.** Only the emails in `editor.ownerEmails` in `site.config.ts` can sign in or connect an AI app. Cloudflare Access (a sign-in gate that emails a one-time code) and the Worker both check this on every visit to `/owner`.
 - **Limited access to GitHub.** The site has its own GitHub App. A GitHub App is a small identity on GitHub with only the permissions it is given. This one is installed on the site's repository only. It can read and write contents, pull requests and issues. It cannot change workflows, settings, Actions or secrets. It is not a bypass actor in the "Protect main" ruleset, so the rules apply to it.
 - **Short-lived tokens.** The Worker holds the App's private key as a secret. Each time it needs GitHub, it asks for a token that lasts one hour and works on that one repository only.
-- **Page files, item files, settings and the owner's uploads.** The editor changes only the files in `src/content/pages/`, the item files under `src/content/collections/` (one file per post, video, episode, testimonial or team member), the three settings files `src/content/business.json`, `src/content/brand.json` and `src/content/notice.json`, the form files in `src/content/forms/` (one per form, never the contact form's file), and adds the photos and PDFs the owner uploaded (`public/images/uploads/<id>.webp` and `public/files/<slug>-<id>.pdf`). A brand change also rewrites two generated files, `src/app/palette.css` and `src/lib/fonts.ts`, from `brand.json`. All of this happens only through a proposal the owner says yes to. The editor never deletes a page file or an item file. A page or an item that is no longer wanted is archived, and its file stays.
-- **Not editable by chat.** The editor never writes wiring: the notification email address, the booking link, the scheduler, the Worker settings, the security headers (CSP) and the other values in `site.config.ts`. Those go to Huston Logic. The auto-reply email and the owner page keep their own colors, which are also in `site.config.ts`. The modules in `src/content/` that are not listed above (the thanks page, the 404 page, the menu labels) are not changed by the editor either.
+- **Page files, item files, settings and the owner's uploads.** The editor changes only the files in `src/content/pages/`, the item files under `src/content/collections/` (one file per post, video, episode, testimonial or team member), the three settings files `src/content/business.json`, `src/content/brand.json` and `src/content/notice.json`, the form files in `src/content/forms/` (one per form, never the contact form's file), and adds the photos and PDFs the owner uploaded (`public/images/uploads/<id>.webp` and `public/files/<slug>-<id>.pdf`). A brand change also rewrites two generated files, `src/app/palette.css` and `src/lib/fonts.ts`, from `brand.json`. The booking settings file, `src/content/booking.json`, is changed the same way (see "Booking"). All of this happens only through a proposal the owner says yes to. The editor never deletes a page file or an item file. A page or an item that is no longer wanted is archived, and its file stays.
+- **Not editable by chat.** The editor never writes wiring: the address of the contact page (and so of its thank-you page), the notification email address, the booking link, the scheduler, the Worker settings, the security headers (CSP) and the other values in `site.config.ts`. Those go to Huston Logic. The auto-reply email and the owner page keep their own colors, which are also in `site.config.ts`. The modules in `src/content/` that are not listed above (the thanks page, the 404 page, the menu labels) are not changed by the editor either.
 - **One change in flight.** While an editor pull request is open, the Worker refuses to publish another one. Several previews can wait at once.
 - **Daily cap.** At most `editor.dailyChangeLimit` changes a day (default 10). The Worker counts the editor's pull requests on GitHub since 00:00 UTC. An undo counts. Withdrawing an open change does not. Previews have the same daily cap, counted separately; reusing a preview that is still current does not count.
 - **Size and rate limits.** A request body is at most 64 KB. A proposal has at most 40 operations, 5 pages and 10 items. The owner's requests are rate limited to 30 per minute.
@@ -177,10 +660,11 @@ When a form is added, the editor also rewrites one generated file, `src/forms/re
 - **The file type is read from the file.** Each upload is judged by its first bytes, never by its name or the type the browser reports. Only JPEG, PNG, WebP, HEIC and PDF are accepted. SVG is never accepted, because it can carry code.
 - **PDFs are checked and downloaded.** A PDF with a script, a form action or an attached file is refused. The site serves PDFs only as downloads, with headers that stop them from running on the site.
 - **Limits.** Each upload has a size limit, the inbox has a total limit, and there is a daily limit (see Uploads above).
+- **Edit mode.** Every Edit mode request is under `/owner`. Access and the Worker check the sign-in on each one. A change is published only when the signed-in owner presses Publish. The Worker checks every draft with the same check as a chat change, and it treats the owner's text as text, never as HTML.
 
 ## The tools the AI app gets
 
-The AI app gets these 20 tools. Changes are made with exact operations (set a piece of text, insert, move or remove a block or list item, add, archive or restore a page, add or change an item, add or archive a form, set a brand color or a font), not by rewriting whole pages.
+The AI app gets these 22 tools. Changes are made with exact operations (set a piece of text, insert, move or remove a block or list item, add, archive or restore a page, add or change an item, add or archive a form, set a brand color or a font), not by rewriting whole pages.
 
 | Tool | What it does |
 | --- | --- |
@@ -204,6 +688,8 @@ The AI app gets these 20 tools. Changes are made with exact operations (set a pi
 | `list_uploads` | Lists the owner's photos and PDFs, newest first, with id, name, size, dates and whether each is already on the site. |
 | `view_upload` | Shows a small preview picture of a photo, or the facts about a PDF. The AI looks at each photo before using it. |
 | `remove_upload` | Deletes an upload from the inbox. Only when the owner asks. Refused while a waiting proposal uses it. |
+| `get_gift_certificate` | Says what is left on a gift certificate, what bookings in progress hold, what has been used and when it stops working. Only on a site that takes certificates at booking. |
+| `use_gift_certificate` | Uses some or all of a gift certificate by hand (a phone booking). It needs the balance the owner was shown and the owner's yes. It acts in Stripe at once: there is no proposal and no undo. |
 
 ### The operations
 
@@ -223,7 +709,7 @@ On the `brand` settings, only `/logo` can be set with `set` (colors and fonts ha
 
 ## The owner page
 
-The owner signs in at `https://[[Site domain]]/owner`. The page is plain HTML. It loads one small script, which shows upload progress. The upload form works without that script too: a single file always works, and several files post in one request. The signed-in email is shown in the header. Below it, the page has five sections, in this order:
+The owner signs in at `https://[[Site domain]]/owner`. The page is plain HTML. It loads one small script, which shows upload progress. The upload form works without that script too: a single file always works, and several files post in one request. The signed-in email is shown in the header. When Edit mode is on, the page also has an "Edit this site" button. Below the header, the page has five sections, in this order:
 
 - **Waiting for your yes.** Each proposal with its change list, a "Review and publish" button and its preview link. Publish and Discard are on the confirmation page. The confirmation page shows the thumbnails of the proposal's new photos beside the change list.
 - **Your uploads.** A form to choose photos or PDFs, with the limits in one line. Below it, a grid of uploads, newest first, each with a thumbnail (PDFs show a document tile), its name, kind and size, the "On your site" tag when it is used, and "Removed in N days". Each upload has Rename and Remove. See Uploads above.

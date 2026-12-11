@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { finishBuild } from "./finish-build.mjs";
+import { siteConfig } from "../site.config.ts";
+import { copyCertificateFonts, finishBuild } from "./finish-build.mjs";
+import { headersText } from "./headers-text.mjs";
+import { FIXTURE_TRACKING } from "../src/tracking/config.ts";
 
 function fakeOut() {
   const outDir = mkdtempSync(join(tmpdir(), "finish-build-"));
@@ -67,7 +70,7 @@ test("nothing is removed when neither variable is set, or when productionBranch 
 test("a CI build (GITHUB_SHA, no Workers Builds branch) keeps the showcase", () => {
   const outDir = fakeOut();
   const result = finishBuild({ outDir, env: { GITHUB_SHA: "ccc" }, productionBranch: "main" });
-  assert.deepEqual(result, { commit: "ccc", showcaseRemoved: false, drafts: true });
+  assert.deepEqual(result, { commit: "ccc", showcaseRemoved: false, drafts: true, giftCardsRemoved: true, bookingRemoved: true, tryItWritten: false });
   assert.equal(existsSync(join(outDir, "blocks", "index.txt")), true);
 });
 
@@ -87,4 +90,213 @@ test("the stamp says whether drafts were built: yes off production, no on a prod
   const unnamed = fakeOut();
   assert.equal(finishBuild({ outDir: unnamed, env: { WORKERS_CI: "1" }, productionBranch: "main" }).drafts, false);
   assert.equal(stamp(unnamed).drafts, false);
+});
+
+test("TRACKING_FIXTURE=1 rewrites out/_headers with the CSP the fixture IDs need", () => {
+  const outDir = fakeOut();
+  writeFileSync(join(outDir, "_headers"), "committed headers");
+  finishBuild({ outDir, env: { TRACKING_FIXTURE: "1" }, productionBranch: "main", siteConfig });
+  const written = readFileSync(join(outDir, "_headers"), "utf8");
+  assert.equal(written, headersText({ ...siteConfig, tracking: FIXTURE_TRACKING }));
+  assert.match(written, /script-src [^;]*https:\/\/www\.googletagmanager\.com/);
+  assert.match(written, /connect-src [^;]*https:\/\/connect\.facebook\.net/);
+});
+
+test("without TRACKING_FIXTURE=1 out/_headers is left alone", () => {
+  for (const env of [{}, { TRACKING_FIXTURE: "0" }, { TRACKING_FIXTURE: "true" }, { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }]) {
+    const outDir = fakeOut();
+    writeFileSync(join(outDir, "_headers"), "committed headers");
+    finishBuild({ outDir, env, productionBranch: "main", siteConfig });
+    assert.equal(readFileSync(join(outDir, "_headers"), "utf8"), "committed headers", JSON.stringify(env));
+  }
+});
+
+test("TRACKING_FIXTURE=1 on a production build throws and leaves _headers alone", () => {
+  const outDir = fakeOut();
+  writeFileSync(join(outDir, "_headers"), "committed headers");
+  assert.throws(() => finishBuild({ outDir, env: { TRACKING_FIXTURE: "1", WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }, productionBranch: "main", siteConfig }), /local test builds only/);
+  assert.equal(readFileSync(join(outDir, "_headers"), "utf8"), "committed headers");
+});
+
+function withGiftCards(outDir) {
+  mkdirSync(join(outDir, "gift-cards"));
+  writeFileSync(join(outDir, "gift-cards", "thanks.html"), "thanks");
+  writeFileSync(join(outDir, "gift-cards.html"), "keep: not the thank-you folder");
+  return outDir;
+}
+
+test("with payments off (the template), out/gift-cards is removed and nothing else is", () => {
+  const outDir = withGiftCards(fakeOut());
+  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig });
+  assert.equal(result.giftCardsRemoved, true);
+  assert.equal(existsSync(join(outDir, "gift-cards")), false);
+  assert.equal(existsSync(join(outDir, "gift-cards.html")), true);
+  assert.equal(existsSync(join(outDir, "index.html")), true);
+  assert.equal(existsSync(join(outDir, "blocks.html")), true);
+});
+
+test("with payments off only the thank-you page's files go: a site page under /gift-cards/ stays, and the folder with it", () => {
+  const outDir = withGiftCards(fakeOut());
+  writeFileSync(join(outDir, "gift-cards", "thanks.txt"), "rsc");
+  mkdirSync(join(outDir, "gift-cards", "thanks"));
+  writeFileSync(join(outDir, "gift-cards", "thanks", "__next.txt"), "segment");
+  writeFileSync(join(outDir, "gift-cards", "faq.html"), "a site page");
+  finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig });
+  assert.deepEqual(readdirSync(join(outDir, "gift-cards")), ["faq.html"]);
+});
+
+test("a build without a gift-cards folder and without siteConfig still succeeds with payments off", () => {
+  assert.equal(finishBuild({ outDir: fakeOut(), env: {}, productionBranch: "main" }).giftCardsRemoved, true);
+});
+
+test("with payments set, or PAYMENTS_FIXTURE=1 on a local build, out/gift-cards stays", () => {
+  const set = withGiftCards(fakeOut());
+  const fonts = { display: "outfit", body: "inter", accent: "newsreader" };
+  const result = finishBuild({ outDir: set, env: {}, productionBranch: "main", siteConfig: { ...siteConfig, payments: { provider: "stripe", currency: "usd" } }, brandFonts: fonts });
+  assert.equal(result.giftCardsRemoved, false);
+  assert.equal(readFileSync(join(set, "gift-cards", "thanks.html"), "utf8"), "thanks");
+
+  const fixture = withGiftCards(fakeOut());
+  assert.equal(finishBuild({ outDir: fixture, env: { PAYMENTS_FIXTURE: "1" }, productionBranch: "main", siteConfig, brandFonts: fonts }).giftCardsRemoved, false);
+  assert.equal(existsSync(join(fixture, "gift-cards", "thanks.html")), true);
+});
+
+test("PAYMENTS_FIXTURE=1 on a production build throws", () => {
+  const outDir = withGiftCards(fakeOut());
+  assert.throws(() => finishBuild({ outDir, env: { PAYMENTS_FIXTURE: "1", WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }, productionBranch: "main", siteConfig }), /PAYMENTS_FIXTURE/);
+});
+
+test("a production build with payments set keeps the page and copies the certificate fonts", () => {
+  const outDir = withGiftCards(fakeOut());
+  const result = finishBuild({ outDir, env: { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }, productionBranch: "main", siteConfig: { ...siteConfig, payments: { provider: "stripe", currency: "usd" } }, brandFonts: { display: "outfit", body: "inter", accent: "newsreader" } });
+  assert.equal(result.giftCardsRemoved, false);
+  assert.equal(existsSync(join(outDir, "gift-cards")), true);
+  assert.equal(existsSync(join(outDir, "_certificate", "accent.ttf")), true);
+});
+
+test("with payments on, the brand's certificate fonts are copied under fixed names, and the thank-you page stays", () => {
+  const outDir = fakeOut();
+  mkdirSync(join(outDir, "gift-cards"));
+  writeFileSync(join(outDir, "gift-cards", "thanks.html"), "thanks");
+  const siteConfig = { payments: { provider: "stripe", currency: "usd" } };
+  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig, brandFonts: { display: "sora", body: "inter", accent: "lora" } });
+  assert.equal(result.giftCardsRemoved, false);
+  assert.equal(existsSync(join(outDir, "gift-cards", "thanks.html")), true);
+  const real = (name) => readFileSync(new URL(`../src/brand/certificate-fonts/${name}`, import.meta.url));
+  assert.deepEqual(readFileSync(join(outDir, "_certificate", "display.ttf")), real("display-sora-400.ttf"));
+  assert.deepEqual(readFileSync(join(outDir, "_certificate", "display-bold.ttf")), real("display-sora-600.ttf"));
+  assert.deepEqual(readFileSync(join(outDir, "_certificate", "accent.ttf")), real("accent-lora-italic.ttf"));
+});
+
+test("with payments off, no certificate fonts are copied", () => {
+  const outDir = fakeOut();
+  finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig: { payments: null }, brandFonts: { display: "outfit", accent: "newsreader" } });
+  assert.equal(existsSync(join(outDir, "_certificate")), false);
+});
+
+test("a missing certificate font stops the build", () => {
+  assert.throws(() => copyCertificateFonts(fakeOut(), { display: "nope", accent: "newsreader" }), /Missing certificate font display-nope-400\.ttf/);
+});
+
+function withBooking(outDir) {
+  mkdirSync(join(outDir, "booking"));
+  writeFileSync(join(outDir, "booking", "thanks.html"), "thanks");
+  writeFileSync(join(outDir, "booking.html"), "keep: not the thank-you folder");
+  return outDir;
+}
+
+const calendar = { calendarId: "bookings@calendar.example.test", busyCalendarIds: [], previewCalendarId: null };
+
+test("with booking off (the template), out/booking is removed and nothing else is", () => {
+  const outDir = withBooking(fakeOut());
+  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig });
+  assert.equal(result.bookingRemoved, true);
+  assert.equal(existsSync(join(outDir, "booking")), false);
+  assert.equal(existsSync(join(outDir, "booking.html")), true);
+  assert.equal(existsSync(join(outDir, "index.html")), true);
+});
+
+test("with booking off only the thank-you page's files go: a site page under /booking/ stays, and the folder with it", () => {
+  const outDir = withBooking(fakeOut());
+  writeFileSync(join(outDir, "booking", "thanks.txt"), "rsc");
+  mkdirSync(join(outDir, "booking", "thanks"));
+  writeFileSync(join(outDir, "booking", "thanks", "__next.txt"), "segment");
+  writeFileSync(join(outDir, "booking", "services.html"), "a site page");
+  finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig });
+  assert.deepEqual(readdirSync(join(outDir, "booking")), ["services.html"]);
+});
+
+test("a build without a booking folder and without siteConfig still succeeds with booking off", () => {
+  assert.equal(finishBuild({ outDir: fakeOut(), env: {}, productionBranch: "main" }).bookingRemoved, true);
+});
+
+test("with booking set, or BOOKING_FIXTURE=1 on a local build, out/booking stays", () => {
+  const set = withBooking(fakeOut());
+  const result = finishBuild({ outDir: set, env: {}, productionBranch: "main", siteConfig: { ...siteConfig, booking: calendar } });
+  assert.equal(result.bookingRemoved, false);
+  assert.equal(readFileSync(join(set, "booking", "thanks.html"), "utf8"), "thanks");
+
+  const fixture = withBooking(fakeOut());
+  assert.equal(finishBuild({ outDir: fixture, env: { BOOKING_FIXTURE: "1" }, productionBranch: "main", siteConfig }).bookingRemoved, false);
+  assert.equal(existsSync(join(fixture, "booking", "thanks.html")), true);
+});
+
+test("BOOKING_FIXTURE=1 on a production build throws", () => {
+  const outDir = withBooking(fakeOut());
+  assert.throws(() => finishBuild({ outDir, env: { BOOKING_FIXTURE: "1", WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }, productionBranch: "main", siteConfig }), /BOOKING_FIXTURE/);
+});
+
+test("a production build with booking set keeps the page", () => {
+  const outDir = withBooking(fakeOut());
+  const result = finishBuild({ outDir, env: { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }, productionBranch: "main", siteConfig: { ...siteConfig, booking: calendar } });
+  assert.equal(result.bookingRemoved, false);
+  assert.equal(existsSync(join(outDir, "booking", "thanks.html")), true);
+});
+
+const withTryIt = (tryIt) => ({ ...siteConfig, editor: { ...siteConfig.editor, editMode: { ...siteConfig.editor.editMode, tryIt: { ...siteConfig.editor.editMode.tryIt, ...tryIt } } } });
+const PROD = { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" };
+const PREVIEW = { WORKERS_CI: "1", WORKERS_CI_BRANCH: "feat/x" };
+const tryItFiles = (outDir) => join(outDir, "_try-it");
+
+test("a local build writes try-it's script and one page file per live page", () => {
+  const outDir = fakeOut();
+  const pagesDir = mkdtempSync(join(tmpdir(), "try-it-pages-"));
+  const hero = { type: "hero", content: { title: "A headline", intro: "An intro", eyebrow: "An eyebrow", action: { label: "Go", href: "/contact" } } };
+  writeFileSync(join(pagesDir, "home.json"), JSON.stringify({ path: "/", status: "live", blocks: [hero] }));
+  writeFileSync(join(pagesDir, "old--page.json"), JSON.stringify({ path: "/old/page", status: "archived", blocks: [hero] }));
+  writeFileSync(join(pagesDir, "services--big.json"), JSON.stringify({ path: "/services/big", status: "live", blocks: [hero] }));
+  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig, pagesDir });
+  assert.equal(result.tryItWritten, true);
+  const script = readFileSync(join(tryItFiles(outDir), "editor.js"), "utf8");
+  assert.match(script, /^var HL_EDIT_BOOT = /);
+  assert.match(script, /try-it mode/);
+  assert.deepEqual(readdirSync(join(tryItFiles(outDir), "pages")).sort(), ["home.json", "services--big.json"]);
+  const home = JSON.parse(readFileSync(join(tryItFiles(outDir), "pages", "home.json"), "utf8"));
+  assert.equal(home.path, "/");
+  assert.equal(home.blocks[0].fields.find((f) => f.pointer === "/title").value, "A headline");
+});
+
+test("a production build without tryIt.enabled writes no try-it files", () => {
+  const outDir = fakeOut();
+  assert.equal(finishBuild({ outDir, env: PROD, productionBranch: "main", siteConfig: withTryIt({ enabled: false, previews: true }) }).tryItWritten, false);
+  assert.equal(existsSync(tryItFiles(outDir)), false);
+});
+
+test("a production build with tryIt.enabled writes them, and the demo ask only with tryIt.ai.enabled", () => {
+  const plain = fakeOut();
+  assert.equal(finishBuild({ outDir: plain, env: PROD, productionBranch: "main", siteConfig: withTryIt({ enabled: true }) }).tryItWritten, true);
+  assert.doesNotMatch(readFileSync(join(tryItFiles(plain), "editor.js"), "utf8"), /askBuildUi/);
+  const asking = fakeOut();
+  finishBuild({ outDir: asking, env: PROD, productionBranch: "main", siteConfig: withTryIt({ enabled: true, ai: { ...siteConfig.editor.editMode.tryIt.ai, enabled: true } }) });
+  assert.match(readFileSync(join(tryItFiles(asking), "editor.js"), "utf8"), /askBuildUi/);
+});
+
+test("a preview build writes try-it files only with tryIt.previews, and never the demo ask", () => {
+  const off = fakeOut();
+  assert.equal(finishBuild({ outDir: off, env: PREVIEW, productionBranch: "main", siteConfig: withTryIt({ enabled: true, previews: false }) }).tryItWritten, false);
+  assert.equal(existsSync(tryItFiles(off)), false);
+  const on = fakeOut();
+  const ai = { ...siteConfig.editor.editMode.tryIt.ai, enabled: true };
+  assert.equal(finishBuild({ outDir: on, env: PREVIEW, productionBranch: "main", siteConfig: withTryIt({ enabled: true, previews: true, ai }) }).tryItWritten, true);
+  assert.doesNotMatch(readFileSync(join(tryItFiles(on), "editor.js"), "utf8"), /askBuildUi/);
 });

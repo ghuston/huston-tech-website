@@ -50,6 +50,14 @@ export const siteConfig = {
     // CLIENT: replace. null means not chosen yet: check:placeholders fails, the contact page shows a placeholder, and the
     // contact Worker refuses to send (502) because the automatic reply needs a booking link.
     schedulerUrl: "https://calendar.app.google/ZEcZAf9NdPn59i579" as string | null,
+    /**
+     * The address of the contact page: one segment, lowercase words joined by hyphens. Owner-only (the site editor never
+     * changes this file). The thanks page is always `<pagePath>/thanks`, the page file is `src/content/pages/<name>.json`,
+     * and `bookingFallbackPath` must start with `<pagePath>#`. On a live site, changing it needs a `public/_redirects`
+     * line from the old address. After a change run `npm run sync:config`: it writes `src/blocks/contact-path.generated.ts`,
+     * the small module code reads the address from (so the browser never loads this whole file).
+     */
+    pagePath: "/contact",
     bookingFallbackPath: "/contact#book",
     /**
      * Colors the automatic reply email uses inline (an email cannot read the site's CSS). Wiring, not brand: they keep
@@ -64,8 +72,19 @@ export const siteConfig = {
      * which names wrangler.jsonc lists under secrets.required (see docs/SECRETS.md).
      */
     sheetWriter: "service-account" as "apps-script" | "service-account",
-    /** The tab names in the Sheet: the contact form's two, then the two every other form shares. Generic names; the Apps Script reads the same names from its Script Properties. */
-    sheetTabs: { production: "Submissions", preview: "Preview", forms: "Forms", formsPreview: "Forms preview" },
+    /** The tab names in the Sheet: the contact form's two, the two every other form shares, the gift card ledger's two, then the booking ledger's two. Generic names; the Apps Script reads the same names from its Script Properties. */
+    sheetTabs: {
+      production: "Submissions",
+      preview: "Preview",
+      forms: "Forms",
+      formsPreview: "Forms preview",
+      giftCards: "Gift cards",
+      giftCardsPreview: "Gift cards preview",
+      bookings: "Bookings",
+      bookingsPreview: "Bookings preview",
+    },
+    /** PayPal sites only: the tab of PayPal orders and the tab of gift card uses, each with its preview (docs/PAYMENTS.md, "PayPal"). */
+    paypalTabs: { orders: "PayPal orders", ordersPreview: "PayPal orders preview", uses: "Gift card uses", usesPreview: "Gift card uses preview" },
     /**
      * Where each submission is saved. "sheet" (the default) is the Google Sheet above, the fallback. "pipeline" posts it
      * server to server to the client's Pipeline app copy (`pipelineUrl` + "/intake", secret INTAKE_SECRET). The notification
@@ -128,6 +147,42 @@ export const siteConfig = {
     },
     /** A whole number written as a string, unique in the Cloudflare account (docs/HOSTING.md). 1003 is the template's own. */
     rateLimitId: "2103",
+    /**
+     * Edit mode (docs/superpowers/specs/2026-12-10-edit-mode-build-1-design.md): the signed-in owner taps text or a photo on
+     * their own site and publishes with one button, through the same checks as a chat change. Off by default; it needs
+     * `enabled` above, and photos need `uploads` below. With it off, a production build carries nothing for it.
+     */
+    editMode: {
+      enabled: false as boolean,
+      /**
+       * The ask box (docs/superpowers/specs/2026-12-10-edit-mode-build-2-design.md): the owner types what they want and an AI
+       * called by the Worker turns it into edits of the same fields. Off by default; it needs Edit mode and the Worker secret
+       * ANTHROPIC_API_KEY. `model` is "claude-haiku-5-5" or "claude-sonnet-5-5"; credits are asks (1 to 1,000), daily at most monthly.
+       */
+      ai: {
+        enabled: false as boolean,
+        model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
+        monthlyCredits: 100,
+        dailyCredits: 30,
+      },
+      /**
+       * Try-it mode (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md): a visitor with no account opens any
+       * page with `?try-it` and tries the editor; nothing is saved and nothing can publish. It needs neither the editor nor
+       * Edit mode above. `enabled` is the live site, `previews` the branch previews. The demo ask box (`ai`) runs on the
+       * live site only, needs the Worker secret TRY_IT_ANTHROPIC_API_KEY, and is capped per day for the site (1 to 1,000)
+       * and per visitor (1 to 20).
+       */
+      tryIt: {
+        enabled: false as boolean,
+        previews: false as boolean,
+        ai: {
+          enabled: false as boolean,
+          model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
+          dailyAsks: 50,
+          visitorAsks: 5,
+        },
+      },
+    },
     /** KV namespace ids (32 hex characters): OAuth tokens, and drafts with change times. */
     kv: { oauth: null as string | null, editor: null as string | null },
     /** Pull request checks that never count when judging whether a change is stuck. */
@@ -147,6 +202,39 @@ export const siteConfig = {
       types: ["jpeg", "png", "webp", "heic", "pdf"] as ("jpeg" | "png" | "webp" | "heic" | "pdf")[],
     },
   },
+  /**
+   * Taking payments (docs/PAYMENTS.md; design: docs/superpowers/specs/2026-11-27-payments-and-gift-cards-design.md, R1 and R2).
+   * null means nothing ships: no payments route answers, no Stripe secret is listed, the gift card thank-you page is not
+   * built and a live gift-card block fails the content check. "paypal" (docs/superpowers/specs/2026-11-30-paypal-provider-design.md) also
+   * needs contact.destination "sheet" and contact.sheetWriter "apps-script". Owner-only file: no chat tool can turn payments on. Two-decimal
+   * currencies only (src/payments/config.ts keeps the same list). After a change run `npm run sync:config`.
+   */
+  payments: null as null | { provider: "stripe" | "paypal"; currency: "usd" | "cad" | "gbp" | "eur" | "aud" | "nzd" },
+  /**
+   * Booking (docs/BOOKING.md; design: docs/superpowers/specs/2026-11-27-booking-design.md, R1 and R2). null means nothing
+   * ships: no booking route answers, wrangler.jsonc has no lock binding or cron, the booking thank-you page is not built and
+   * a live booking block fails the content check. Otherwise the Google Calendar bookings are written to, shared with the
+   * site's service account ("Make changes to events"), and any extra calendars read for busy time only ("See only
+   * free/busy"). `previewCalendarId` is a test calendar for branch previews (null: previews show times but cannot book).
+   * Owner-only file: no chat tool can connect a calendar. After a change run `npm run sync:config`.
+   */
+  booking: null as null | { calendarId: string; busyCalendarIds: string[]; previewCalendarId: string | null },
+  /**
+   * Gift certificates spent at booking checkout (docs/PAYMENTS.md; design: docs/superpowers/specs/2026-11-30-gift-certificate-redemption-design.md,
+   * G1). false means nothing ships: no code field on the booking step, the lookup route answers 404, a sale opens no
+   * account and Bookings rows keep their 18 cells. true needs `payments` and `booking` (`npm run check:config`). Owner-only
+   * file: no chat tool can turn it on. It changes nothing in wrangler.jsonc.
+   */
+  giftCardRedemption: false as boolean,
+  /**
+   * A site whose brand does not fit src/content/brand.json (its colors are not the template's 13 roles, its font is not
+   * curated, its logo is a drawn mark; docs/TEMPLATE.md, "A fixed brand"). false (the default) means the palette
+   * (src/app/palette.css) and the fonts (src/lib/fonts.ts) are generated from brand.json. true means they are the site's own
+   * hand-written code: `npm run sync:config` stops writing and comparing them (it still requires both, and every --hl-* color
+   * in the palette), the site editor refuses every brand change (colors, fonts, logo) and the change scope makes brand.json,
+   * palette.css and fonts.ts owner files. Owner-only file: no chat tool can turn it on.
+   */
+  fixedBrand: false as boolean,
   /** Published price text. Empty means none is published (not a launch blocker). */
   prices: { website: "" },
   /** Extra origins appended to the CSP in public/_headers. */
@@ -173,4 +261,18 @@ export const siteConfig = {
   ] as { comment: string; path: string; headers: Record<string, string> }[],
   /** Fonts: the accent font is preloaded when the first screen uses it above the fold (the Home hero's second line). Outfit and Inter always preload. */
   preloadAccentFont: true,
+  /**
+   * Ad and analytics tags (docs/TRACKING.md; design: docs/superpowers/specs/2026-11-27-ad-tracking-design.md). All null
+   * means no tag loads and the CSP is unchanged. Tags load only on the production build, on the site's own host, after
+   * the page has loaded, and never when the browser sends Global Privacy Control. Owner-only file: no chat tool can set
+   * or change an ID. After a change run `npm run sync:config` (it adds only the CSP origins the set IDs need).
+   */
+  tracking: {
+    /** GA4 measurement ID, like "G-ABC123DEF4". */
+    ga4MeasurementId: null as string | null,
+    /** Google Ads: the account's tag ID ("AW-" and digits) and the conversion labels for a lead and a purchase. */
+    googleAds: { id: null as string | null, leadLabel: null as string | null, purchaseLabel: null as string | null },
+    /** Meta Pixel ID (15 to 17 digits). */
+    metaPixelId: null as string | null,
+  },
 } as const;
