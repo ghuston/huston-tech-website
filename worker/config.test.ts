@@ -54,7 +54,7 @@ describe("buildWorkerConfig: try-it mode", () => {
   const editorOff = { enabled: false, ownerEmails: [], access: { teamDomain: null, aud: null }, github: { owner: null, repo: null, appId: null, installationId: null, botLogin: null }, workersSubdomain: null, dailyChangeLimit: 10, ignoredChecks: [] };
   const withTryIt = (tryIt: unknown) => buildWorkerConfig({ ...siteConfig, editor: { ...siteConfig.editor, ...editorOff, editMode: { enabled: false, tryIt } } } as never).tryIt;
 
-  // hustonlogic.com has try-it mode on (live site and previews) and its demo ask box off.
+  // hustonlogic.com has try-it mode on (live site and previews, with the new editor) and its demo ask box off.
   test("the real site config has it on, with the demo ask off", () => {
     assert.deepEqual(workerConfig.tryIt, { production: true, previews: true, ai: { enabled: false, model: "claude-haiku-5-5", dailyAsks: 50, visitorAsks: 5 } });
   });
