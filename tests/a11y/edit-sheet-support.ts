@@ -30,12 +30,23 @@ const SUPPORT_PATH = "../../worker/editor/test-support";
 export const rigs = (): Promise<Rigs> => import(RIG_PATH) as Promise<Rigs>;
 export const support = (): Promise<{ blogFiles(): Record<string, string> }> => import(SUPPORT_PATH) as Promise<{ blogFiles(): Record<string, string> }>;
 
-export const pageFiles = (): Record<string, string> =>
+/** This site's pictures under public/images (the pages name them as image fields), as the rig's repo files. Their bytes do not matter to the checks. */
+const siteImages = (): Record<string, string> =>
   Object.fromEntries(
+    (readdirSync("public/images", { recursive: true }) as string[])
+      .filter((name) => /\.(jpe?g|png|webp|avif)$/i.test(name))
+      .map((name) => [`public/images/${name.split("\\").join("/")}`, "image-bytes"]),
+  );
+
+/** The site's page files, plus the pictures they name, for the owner rig's repo. */
+export const pageFiles = (): Record<string, string> => ({
+  ...siteImages(),
+  ...Object.fromEntries(
     readdirSync("src/content/pages")
       .filter((name) => name.endsWith(".json") && name !== "blog.json")
       .map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")]),
-  );
+  ),
+});
 
 /** The Worker's ASSETS binding for the one file the section route reads. */
 export const assets = {
