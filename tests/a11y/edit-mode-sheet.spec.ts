@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
+import { HOME_HEADING_LABEL, HOME_HEADING_SECTION } from "./site-home";
 import { JPEG, assets, axeClean, chooseFile, headline, pageFiles, press, rigs, routeOwner, sheet, webkitHeaders, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode build 5 in a real browser (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md): one tap opens one sheet from
@@ -9,7 +10,6 @@ import { JPEG, assets, axeClean, chooseFile, headline, pageFiles, press, rigs, r
 // close paths all work from the sheet. Every /owner/** request is answered by the real Worker route code over the editor's fakes,
 // as in edit-mode.spec.ts. The phone project runs at 390 by 844 with touch; the desktop project uses the mouse. The same file runs
 // in WebKit at 390 wide (`npm run test:sheet`).
-const WORDS = "Fresh bread baked every morning in town";
 
 const setCookie = (context: { addCookies(cookies: { name: string; value: string; url: string }[]): Promise<void> }): Promise<void> => context.addCookies([{ name: "hl_edit", value: "1", url: "http://localhost:4822" }]);
 
@@ -18,7 +18,7 @@ async function changeWords(page: Page, thing: Locator, touch: boolean, text: str
   await press(thing, touch);
   await press(sheet(page, "This headline").getByRole("button", { name: "Change the words", exact: true }), touch);
   if (touch) {
-    const box = page.getByRole("dialog", { name: "Headline" }).getByRole("textbox");
+    const box = page.getByRole("dialog", { name: HOME_HEADING_LABEL }).getByRole("textbox");
     await box.fill(text);
     await box.press("Enter");
   } else {
@@ -35,11 +35,9 @@ test.describe("the tap sheet on the home page", () => {
   let rig: OwnerRig;
   test.beforeEach(async ({ page, context, browserName }, testInfo) => {
     if (testInfo.project.name !== "desktop") await page.setViewportSize({ width: 390, height: 844 });
-    // The template's page files hold [[placeholders]], which a suggestion never offers; the Worker's copy of the home page has real
-    // words for the headline, so the fake AI has something to shorten (the page's HTML still shows the placeholder until it is changed).
-    const files = pageFiles();
-    files["src/content/pages/home.json"] = files["src/content/pages/home.json"]!.replace("[[Hero headline]]", WORDS);
-    rig = await (await rigs()).makeOwnerRig(files, { assets, ai: {} });
+    // This site's Home headline already has real words (the template's held a [[placeholder]], which a suggestion never offers),
+    // so the fake AI has something to shorten.
+    rig = await (await rigs()).makeOwnerRig(pageFiles(), { assets, ai: {} });
     await setCookie(context);
     await webkitHeaders(page, browserName);
     await routeOwner(page, rig);
@@ -71,9 +69,9 @@ test.describe("the tap sheet on the home page", () => {
     await press(dlg.getByRole("button", { name: "Change the words" }), mobile);
     await expect(dlg).toBeHidden();
     if (mobile) {
-      const card = sheet(page, "Headline");
+      const card = sheet(page, HOME_HEADING_LABEL);
       await expect(card).toBeVisible();
-      const ta = card.getByRole("textbox", { name: "Headline" });
+      const ta = card.getByRole("textbox", { name: HOME_HEADING_LABEL });
       await expect(ta).toBeFocused();
       await axeClean(page);
       await ta.fill("Fresh words for the top");
@@ -86,7 +84,7 @@ test.describe("the tap sheet on the home page", () => {
       await card.getByRole("button", { name: "Done" }).tap();
       await expect(card).toBeHidden();
     } else {
-      await expect(page.locator('[contenteditable][aria-label="Headline"]')).toBeFocused();
+      await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADING_LABEL}"]`)).toBeFocused();
       await page.keyboard.press("Control+A");
       await page.keyboard.type("Fresh words for the top");
       await page.keyboard.press("Enter");
@@ -314,7 +312,7 @@ test.describe("the tap sheet on the home page", () => {
     const dlg = sheet(page, "This headline");
     await press(dlg.getByRole("button", { name: "Something else" }), mobile);
     const ask = page.getByRole("dialog", { name: "Something else" });
-    await expect(ask.getByText("About: This headline, in Hero")).toBeVisible();
+    await expect(ask.getByText(`About: This headline, in ${HOME_HEADING_SECTION}`)).toBeVisible();
     await expect(ask.getByRole("textbox")).toBeFocused();
     await axeClean(page);
     await ask.getByRole("textbox").fill("which days");
@@ -374,7 +372,7 @@ test.describe("the tap sheet on the home page", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const node = headline(page);
-    const first = WORDS.split(/\s+/).slice(0, 3).join(" ");
+    const first = (await node.innerText()).split(/\s+/).slice(0, 3).join(" ");
     const left = await creditsLeft(page);
 
     await press(node, mobile);

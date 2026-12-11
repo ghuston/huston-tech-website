@@ -4,6 +4,7 @@ import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
+import { HOME_HEADING_LABEL } from "./site-home";
 import { assets, chooseFile, headline, JPEG, ownerSession, pageFiles, rigs, routeOwner, sheet, webkitHeaders, type OwnerRig } from "./edit-sheet-support";
 
 // The pictures for the pull request: the tap sheet at 390 by 844, at twice the pixels, one PNG per state, saved to
@@ -11,7 +12,6 @@ import { assets, chooseFile, headline, JPEG, ownerSession, pageFiles, rigs, rout
 //   SHEET_SCREENS=1 npx playwright test tests/a11y/sheet-screens.spec.ts --project mobile
 // (the mobile project's width is overridden here). Each shot is the viewport only.
 const DIR = "docs/proposals/edit-mode-sheet-screens";
-const WORDS = "Fresh bread baked every morning in town";
 
 test.skip(!process.env.SHEET_SCREENS, "pictures for the pull request: set SHEET_SCREENS=1");
 test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, reducedMotion: "no-preference" });
@@ -43,9 +43,7 @@ test.beforeEach(({ browserName }, testInfo) => {
 
 test("the owner's sheet, state by state", async ({ page, context, browserName }) => {
   test.setTimeout(120_000);
-  const files = pageFiles();
-  files["src/content/pages/home.json"] = files["src/content/pages/home.json"]!.replace("[[Hero headline]]", WORDS);
-  const rig: OwnerRig = await ownerSession(page, context, browserName, files, { ai: {}, assets });
+  const rig: OwnerRig = await ownerSession(page, context, browserName, pageFiles(), { ai: {}, assets });
   await page.goto("/");
   const bar = page.getByRole("region", { name: "Edit mode" });
   await expect(bar.getByText("No unpublished changes")).toBeVisible();
@@ -60,7 +58,7 @@ test("the owner's sheet, state by state", async ({ page, context, browserName })
 
   // The top card while typing.
   await sheet(page, "This headline").getByRole("button", { name: "Change the words", exact: true }).tap();
-  const box = page.getByRole("dialog", { name: "Headline" }).getByRole("textbox");
+  const box = page.getByRole("dialog", { name: HOME_HEADING_LABEL }).getByRole("textbox");
   await expect(box).toBeFocused();
   await box.fill("Warm bread, every morning");
   await shot(page, "04-top-card-typing.png");
@@ -87,18 +85,18 @@ test("the owner's sheet, state by state", async ({ page, context, browserName })
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog.sheet")).toBeHidden();
 
-  // The sheet on something in a dark section. The template has no dark section, so the closing section is made dark here, in the
-  // test, with the site's own ink and silver, to see the editor's marks and sheet over a dark page.
+  // The sheet on something in a dark section. This site's closing section is light, so it is made dark here, in the test, with
+  // the site's own ink and silver, to see the editor's marks and sheet over a dark page.
   await page.evaluate(() => {
-    const wrap = document.querySelector('[data-block="closing-cta"]')!;
+    const wrap = document.querySelector('[data-block="closing-call"]')!;
     (wrap as HTMLElement).style.background = "var(--hl-ink)";
     (wrap as HTMLElement).style.color = "var(--hl-silver)";
     wrap.querySelectorAll("h1,h2,h3,p").forEach((n) => ((n as HTMLElement).style.color = "var(--hl-silver)"));
   });
-  const dark = page.locator('[data-block="closing-cta"] [data-hl-f="/heading"]').first();
+  const dark = page.locator('[data-block="closing-call"] [data-hl-f="/line1"]').first();
   await dark.scrollIntoViewIfNeeded();
   await dark.tap();
-  await expect(sheet(page, "This headline")).toBeVisible();
+  await expect(sheet(page, "These words")).toBeVisible();
   await shot(page, "03-sheet-dark.png");
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog.sheet")).toBeHidden();

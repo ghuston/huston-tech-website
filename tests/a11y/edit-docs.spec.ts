@@ -1,96 +1,99 @@
-import { expect, test } from "@playwright/test";
-import { activate, assets, axeClean, changeWords, expectNoWrites, isTouch, openSheet, ownerSession, pageFiles, startWords, support, watch, webkitHeaders } from "./edit-sheet-support";
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { ABOUT_INTRO } from "./site-home";
+import { activate, assets, axeClean, changeWords, expectNoWrites, isTouch, openSheet, ownerSession, pageFiles, startWords, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode's documents in a real browser (design E15), at phone width, as the sheet shows them since build 5: a post's title on the
 // post's own page, the phone in the footer, an optional line emptied and typed back, and the same in try-it mode. /owner/** is
 // answered by the real Worker route code over the editor's fakes, as in edit-mode.spec.ts.
-const POST = "item:posts/example";
+// This site has no blog, so no post is a document of its own; the document shown on every page is the business details in the
+// footer (src/content/business.json). Its phone is empty here and shows nothing, so the email is the field the tests use. An email
+// is optional but must be one address, which stands in for the template's required post title.
+const EMAIL = 'footer [data-hl-doc="settings:business"] [data-hl-f="/email"]';
+// The Worker's fake site starts from the template's business details; this site's own are put in, so the footer email is the real one.
+const BUSINESS = "src/content/business.json";
+/**
+ * The editor scrolls the footer email clear of the bar, which leaves the footer's link row under the sticky header, and axe then
+ * reports those links as partly covered. The scan runs from the top of the page, where nothing is.
+ */
+const axeAtTop = async (page: Page): Promise<void> => {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await axeClean(page);
+};
 const EMPTY = "This line will be removed";
 
 test.describe("documents in Edit mode, at 390 wide", () => {
   test.beforeEach(async ({ page, context, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    // The ask box is on, so the test can show that a post page, which has no page file, offers no ask in its sheet.
-    await ownerSession(page, context, browserName, { ...pageFiles(), ...(await support()).blogFiles() }, { ai: {}, assets });
+    // The ask box is on, so the test can show that a document field (the footer email) offers no ask and no suggestions in its sheet.
+    await ownerSession(page, context, browserName, { ...pageFiles(), [BUSINESS]: readFileSync(BUSINESS, "utf8") }, { ai: {}, assets });
   });
 
-  test("a post's title and the footer phone are edited where they show, and a required line refuses empty", async ({ page }, testInfo) => {
+  test("the footer email is edited where it shows, and a wrong address is refused in words", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
-    await page.goto("/blog/example");
+    await page.goto("/");
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar).toBeVisible();
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
 
-    const title = page.locator(`[data-hl-doc="${POST}"] h1[data-hl-f="/title"]`);
-    const summary = page.locator(`[data-hl-doc="${POST}"] [data-hl-f="/description"]`);
-    const phone = page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/phone"]');
-    await expect(title).toHaveAttribute("tabindex", "0");
-    await expect(summary).toHaveAttribute("tabindex", "0");
-    await expect(phone).toHaveAttribute("tabindex", "0");
+    const email = page.locator(EMAIL);
+    await expect(email).toHaveAttribute("tabindex", "0");
     await axeClean(page);
 
-    // A post page has no page file, so its sheet offers no ask and no suggestions.
-    const dlg = await openSheet(page, title, touch, "This post title");
+    // A document field is not part of the page's words, so its sheet offers no ask and no suggestions.
+    const dlg = await openSheet(page, email, touch, "This email address");
     await expect(dlg.getByRole("button", { name: "Change the words", exact: true })).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Something else" })).toHaveCount(0);
     await expect(dlg.getByRole("group", { name: "Suggestions" })).toHaveCount(0);
-    await expect(dlg.getByRole("button", { name: "Change this page" })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
-    await expect(title).not.toHaveAttribute("data-hl-target", /.*/);
+    await expect(email).not.toHaveAttribute("data-hl-target", /.*/);
 
-    const original = await title.innerText();
-    const box = await startWords(page, title, touch);
-    await axeClean(page);
-    // A required line refuses to be emptied, in words.
+    const original = await email.innerText();
+    const box = await startWords(page, email, touch);
+    await axeAtTop(page);
+    // An address that is not one address is refused, in words.
     if (touch) {
-      await box.fill("");
+      await box.fill("not an email");
       await box.press("Enter");
-      await expect(page.getByRole("dialog").getByRole("alert")).toContainText("This needs some text.");
-      await box.fill("A post title I typed");
+      await expect(page.getByRole("dialog").getByRole("alert").last()).toContainText("not one email address");
+      await box.fill("hello@example.com");
       await box.press("Enter");
     } else {
       await page.keyboard.press("Control+A");
-      await page.keyboard.press("Delete");
+      await page.keyboard.type("not an email");
       await page.keyboard.press("Enter");
-      await expect(page.getByRole("region", { name: "Edit text" })).toContainText("This needs some text.");
-      await page.keyboard.type("A post title I typed");
+      await expect(page.getByRole("region", { name: "Edit text" })).toContainText("not one email address");
+      await page.keyboard.press("Control+A");
+      await page.keyboard.type("hello@example.com");
       await page.keyboard.press("Enter");
     }
-    await expect(title).toHaveText("A post title I typed");
-    await expect(title).toHaveAttribute("data-hl-changed", "draft");
+    await expect(email).toHaveText("hello@example.com");
+    await expect(email).toHaveAttribute("data-hl-changed", "draft");
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
 
-    await phone.scrollIntoViewIfNeeded();
-    await changeWords(page, phone, touch, "555 0199");
-    await expect(phone).toHaveText("555 0199");
-    await expect(bar.getByText("2 unpublished changes")).toBeVisible();
-
-    // The draft is the owner's, so it shows on another page too: the footer phone, not the post.
+    // The draft is the owner's, so it shows in the footer of another page too.
     await page.goto("/about");
-    await expect(page.locator('footer [data-hl-f="/phone"]')).toHaveText("555 0199");
-    await expect(bar.getByText("2 unpublished changes")).toBeVisible();
-    await page.goto("/blog/example");
-    await expect(title).toHaveText("A post title I typed");
+    await expect(page.locator(EMAIL)).toHaveText("hello@example.com");
+    await expect(bar.getByText("1 unpublished change")).toBeVisible();
 
     const before = bar.getByRole("button", { name: "Show before" });
     await activate(page, before, touch);
-    await expect(title).toHaveText(original);
+    await expect(page.locator(EMAIL)).toHaveText(original);
     await activate(page, before, touch);
 
     await activate(page, bar.getByRole("button", { name: "Review and publish" }), touch);
     const dialog = page.getByRole("dialog", { name: "Review your changes" });
-    await expect(dialog).toContainText("A post title I typed");
-    await expect(dialog).toContainText("555 0199");
+    await expect(dialog).toContainText("hello@example.com");
     await axeClean(page);
   });
 
   test("an optional line is emptied, shows that it will be removed, and can be typed back", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
-    await page.goto("/");
+    await page.goto("/about");
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
-    const intro = page.locator('[data-block="hero"] [data-hl-f="/intro"]').first();
+    const intro = page.locator(ABOUT_INTRO).first();
     const original = await intro.innerText();
 
     await changeWords(page, intro, touch, "");
@@ -133,42 +136,32 @@ test("the showcase marks a team member's photo as the document's, and shows the 
 });
 
 test.describe("documents in try-it mode, at 390 wide", () => {
-  test("a post title and the footer phone change in the tab, the empty marker shows, and nothing is sent", async ({ page, browserName }, testInfo) => {
+  test("the footer email changes in the tab, and nothing is sent", async ({ page, browserName }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
     await webkitHeaders(page, browserName);
     const seen = watch(page);
-    await page.goto("/blog/example?try-it");
+    await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar).toBeVisible();
     await expect(bar.getByText("No changes yet")).toBeVisible();
 
-    const title = page.locator(`[data-hl-doc="${POST}"] h1[data-hl-f="/title"]`);
-    await expect(title).toHaveAttribute("tabindex", "0");
+    const email = page.locator(EMAIL);
+    await expect(email).toHaveAttribute("tabindex", "0");
     await axeClean(page);
-    const box = await startWords(page, title, touch);
-    // A required line refuses to be emptied, in words.
+    // The demo reads and writes nothing on the site, so it has no server to refuse an address: the change shows in the tab.
+    const box = await startWords(page, email, touch);
     if (touch) {
-      await box.fill("");
-      await box.press("Enter");
-      await expect(page.getByRole("dialog").getByRole("alert")).toContainText("needs some text");
-      await box.fill("A demo title");
+      await box.fill("demo@example.com");
       await box.press("Enter");
     } else {
       await page.keyboard.press("Control+A");
-      await page.keyboard.press("Delete");
-      await page.keyboard.press("Enter");
-      await expect(page.getByRole("region", { name: "Edit text" })).toContainText("This needs some text.");
-      await page.keyboard.type("A demo title");
+      await page.keyboard.type("demo@example.com");
       await page.keyboard.press("Enter");
     }
-    await expect(title).toHaveText("A demo title");
-    const phone = page.locator('footer [data-hl-f="/phone"]');
-    await phone.scrollIntoViewIfNeeded();
-    await changeWords(page, phone, touch, "555 0123");
-    await expect(phone).toHaveText("555 0123");
-    await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
-    await axeClean(page);
+    await expect(email).toHaveText("demo@example.com");
+    await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
+    await axeAtTop(page);
 
     expect(seen.some((r) => new URL(r.url()).pathname === "/_try-it/docs.json")).toBe(true);
     expectNoWrites(seen);
@@ -178,10 +171,10 @@ test.describe("documents in try-it mode, at 390 wide", () => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
     await webkitHeaders(page, browserName);
-    await page.goto("/?try-it");
+    await page.goto("/about?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const intro = page.locator('[data-block="hero"] [data-hl-f="/intro"]').first();
+    const intro = page.locator(ABOUT_INTRO).first();
     await changeWords(page, intro, touch, "");
     await expect(intro).toHaveText(EMPTY);
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();

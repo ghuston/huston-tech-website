@@ -4,6 +4,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
+import { HOME_HEADING_LABEL, HOME_HEADING_POINTER } from "./site-home";
 import { PNG, activate, axeClean, changeWords, chooseFile, expectNoWrites, headline as heroHeadline, isTouch, openSheet, order, press, sheet, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode with the tap sheet (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md, P10): the walk a visitor makes with
@@ -77,7 +78,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await press(top.getByRole("button", { name: "Change the words", exact: true }), touch);
     if (touch) {
       // The top card.
-      const card = page.getByRole("dialog", { name: "Headline" });
+      const card = page.getByRole("dialog", { name: HOME_HEADING_LABEL });
       await expect(card).toBeVisible();
       await axeClean(page);
       const box = card.getByRole("textbox");
@@ -86,7 +87,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
       await card.getByRole("button", { name: "Done" }).tap();
     } else {
       // In place.
-      await expect(page.locator('[contenteditable][aria-label="Headline"]')).toBeFocused();
+      await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADING_LABEL}"]`)).toBeFocused();
       await page.keyboard.press("Control+A");
       await page.keyboard.type("Words I changed in the demo");
       await page.keyboard.press("Enter");
@@ -285,7 +286,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
 
     expect(sent).toHaveLength(2);
-    expect(sent[1]).toMatchObject({ page: "/", suggest: { pointer: "/blocks/0/content/title", style: "shorter" }, token: "test-token-2" });
+    expect(sent[1]).toMatchObject({ page: "/", suggest: { pointer: HOME_HEADING_POINTER, style: "shorter" }, token: "test-token-2" });
     expect(sent[1]).not.toHaveProperty("ask");
     // The only write is the demo's own route; the owner's routes are never touched.
     expect(seen.filter((r) => new URL(r.url()).pathname.startsWith("/owner/")).map((r) => r.url())).toEqual([]);
