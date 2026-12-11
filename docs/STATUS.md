@@ -6,35 +6,42 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-07 (read from GitHub and the live site; nothing built).
+Updated 2026-12-11 (read from GitHub; cloud session).
 
-- **Merged and live:** Revision 8, the website process port (#69), the hosting wording (#70), the form-to-app hand-off
-  (#71), the catch-up to the site template (#73) and the owner batch (#74), the last two on 2026-11-26. Merging into
-  `main` deploys through Cloudflare Workers Builds.
-- **Since the catch-up:** the site follows the site template as it was at 8c49fcd: pages are data files built from blocks,
-  testimonials, business details and brand are data files, and the site editor, uploads, collections and forms are in
-  the code, all switched off. Every page was pixel-identical to the old main at 390 and 1440 wide.
-- **Process:** `docs/PROCESS.md` follows the template at 8c49fcd (rules 1 to 17); the template now has rules 18 and 19. The
-  owner batch is installed: the pre-commit hook runs `check:fast` and a pre-push hook runs the full check.
-- **Open:** Dependabot #75 and #76. The last CI run on `main` (the #74 merge, 2026-11-26) is red: `lighthouse` stopped on
-  `NO_NAVSTART`, a trace-recording error, not a score. Workers Builds deployed that commit.
-- **Stop queue:** empty.
-  **Flagged dependency:** `@cloudflare/workers-oauth-provider` 1.2.4 (exact; published 2026-10-22; no dependencies of
-  its own), used only by `worker/index.ts` for the editor's sign-in.
+- **Live:** hustonlogic.com, deployed from `main` by Cloudflare Workers Builds. The last CI run on `main` before this run
+  (#85) was green on every check, Workers Builds included.
+- **Merged since the last update:** Dependabot and dependency PRs #75, #79, #80, #82, #83, #84, #85 (#76, #78 and #81 were
+  closed, replaced by #80, #79 and #82).
+- **This run:** __PR1__ brings the site up to the site template's `main` (1296279, 2026-12-11) with every new feature off,
+  pixel-identical to the old `main`. __PR2__ turns try-it mode on and adds a "Try editing this site" link on Home; it
+  waits for Grant (not queued for auto-merge).
+- **What is in the code and off:** the editor, uploads, collections and forms (since #73), and now Edit mode (tap to edit,
+  the ask box, try-it mode), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
+- **How the Worker is laid out:** this site's own contact form and forms route (`worker/site-contact.ts`, `site-forms.ts`)
+  answer `/api/contact` and `/api/forms/<id>` as before; the template's Worker (`worker/contact.ts`) answers every other
+  `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
+- **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19). Cloud runs: `docs/CLOUD-RUNS.md`.
+- **Stop queue:** empty. No dependency added or upgraded in this run.
 
 ## Needs Grant
 
 In order:
 
-0. **Re-run the failed `lighthouse` job on `main`** (Actions, the 2026-11-26 run of the #74 merge, "Re-run failed jobs"). If it
-   fails again, find the cause; never lower a threshold.
-1. **Done 2026-11-26:** the catch-up PR merged (#73).
-2. **Done 2026-11-26:** the owner batch merged (#74).
-3. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
+1. **Look at __PR2__ on your phone** (the preview link is in the PR and in the run summary): open Home, tap "Try editing
+   this site", change a headline, Reset, Exit. Pick the button wording (two alternatives are in the PR). Then say merge.
+2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
+   and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
+   wording, then a small PR (the root layout and `worker/api.ts`).
+3. **Decide: `sameAs` in the homepage JSON-LD.** The template's search basics publish the social links (your LinkedIn)
+   as the Organization's `sameAs`; AGENTS.md says no social profiles until confirmed, so the site's JSON-LD is unchanged.
+4. **Launch gate:** `npm run check:placeholders` now lists 11 items, all in the template's `src/content/booking.json` and
+   `gift-cards.json` (features off). Five are a false positive (`[["09:00", "17:00"]]` is a JSON array; a template fix).
+   Production builds use `npm run build`, so nothing is blocked; it matters only if you switch to `build:launch`.
+5. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
    hustonlogic.com/contact (the email should say "Saved to: the Pipeline app"), then ask me to make it required.
-4. **Turn the site editor on** (template `docs/EDITING.md`, steps a to g; values go in `site.config.ts` `editor`, never
+6. **Turn the site editor on** (template `docs/EDITING.md`, steps a to g; values go in `site.config.ts` `editor`, never
    in chat or a PR description):
    - a. GitHub App on the `ghuston` account (the repo is `ghuston/huston-tech-website`, not the `huston-logic` org):
      name `Huston Logic editor`, homepage `https://hustonlogic.com`, webhook off, permissions exactly as EDITING.md
@@ -53,31 +60,28 @@ In order:
    - g. Test: sign in at `https://hustonlogic.com/owner`, add the Claude connector `https://hustonlogic.com/mcp`, make
      one small change, ask "is it live yet?", check `https://hustonlogic.com/site-version.json` names the merge, try a
      preview and an undo, and check `https://hustonlogic.com/blocks` is a 404. Note the yes-to-live time.
-5. **Turn uploads on** (after step 4; EDITING.md steps h to l):
-   - h. `npx wrangler r2 bucket create huston-site-uploads` (private, no public access, no custom domain).
-   - i. `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`.
-   - j. Check Cloudflare Images is available on the account (Free plan is enough).
-   - k. `site.config.ts` `editor.uploads`: `bucket` `"huston-site-uploads"`, then `enabled: true`; `npm run sync:config`,
-     commit, PR, merge.
-   - l. From a phone at `https://hustonlogic.com/owner`: an iPhone photo shows upright, a PDF downloads, a video is
-     refused, a gallery from the uploads publishes upright.
-6. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
+7. **Turn uploads on** (after step 6; EDITING.md steps h to l): `npx wrangler r2 bucket create huston-site-uploads`
+   (private); `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; check Cloudflare
+   Images is available; `site.config.ts` `editor.uploads`: `bucket` `"huston-site-uploads"`, then `enabled: true`,
+   `npm run sync:config`, PR, merge; then from a phone at `/owner`: an iPhone photo shows upright, a PDF downloads, a
+   video is refused.
+8. **Edit mode for you** (after 6 and 7): `editor.editMode.enabled: true`, `check:config`, PR, merge, walk it on a phone
+   (template `docs/EDITING.md`, "Edit mode"). The ask box later needs an Anthropic key with a spend limit
+   (`ANTHROPIC_API_KEY`); the try-it demo ask its own (`TRY_IT_ANTHROPIC_API_KEY`) and privacy wording.
+9. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
    each with the header row `Received (UTC) | Form | Name | Email | Answers | Mode`. No new secret.
-7. **Decide** (none blocks the merge):
-   - Audit `/blocks` in Lighthouse the template's way (no SEO category)? With gzip it scored 1.0 performance and 1.0
-     accessibility locally. It changes `lighthouserc.cjs` (no threshold change), so I left it.
-   - Health words in owner-built forms only warn (template rule); AGENTS.md says never ask for health records. Make them
-     a refusal on this site?
-   - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget per visitor?
-   - Off-brand in the `/blocks` showcase only: the template's example photos (blue and rust vases) clash with this
-     site's green. Replace them for this site, or leave them (production builds remove `/blocks`)?
+10. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
+11. **Decide** (none blocks a merge):
+   - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
+     uses them (today they are 404s; their code and tests are in place).
+   - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
+   - Health words in owner-built forms only warn (template rule); AGENTS.md says never ask for health records. Refuse?
+   - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
+   - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
    - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
-   - The template divergences listed in the PR (site-owned hooks): port them to the template, or change this site?
-8. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
-   "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
-   wording ("the Huston Tech site").
-9. **Port from the site template, when you say:** the four improvements of 2026-12-07 (template STATUS, Needs Grant 0), PROCESS
-   rules 18 and 19 and, once they merge there, the search checks and the contact form fix.
+12. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
+    "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
+    wording ("the Huston Tech site").
 
 ## For the master
 
@@ -90,18 +94,25 @@ In order:
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
+- hustonlogic.com now matches the site template: Edit mode, tracking, catalog, payments and booking are in, all off.
+- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is ready and waits for Grant's look on a phone.
+- hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
-## Last run: status brought up to date (2026-12-07)
+## Last run: catch-up to the site template, and try-it mode (2026-12-11)
 
-Docs only, from a cloud session (Claude Fable) during Grant's check of all five repos. This file still said the catch-up PR
-was open and the owner batch was waiting; both merged on 2026-11-26.
-- Current state and Needs Grant now match GitHub and `main` (read 2026-12-07).
-- The catch-up run's section moved to `docs/history/STATUS-history.md`, unchanged.
-- Not changed: any code, setting or page. The site's rate-limit ids are 2101 to 2103 (`site.config.ts`).
+Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). __PR1__ ports
+template 8c49fcd..1296279 with everything off; __PR2__ turns try-it on and waits for Grant.
+- Port: per-file three-way merge; this site's contact form and forms route kept, renamed `site-*.ts`, beside the
+  template's Worker; lead-source capture and the homepage `sameAs` left out; the quote form refused by the forms route.
+- Found in the port: this site's 28 blocks had no Edit mode marks, so Edit mode and try-it had nothing to edit here.
+  They are marked now (`editInPlace: false` for text that is not words on the page).
+- Proof: production `out/` of `main` and __PR1__, 22 of 22 screens and the 404 identical at 390 and 1440; no Edit mode
+  file, marker or loader in production; `npm run check` green; the a11y suite run here with Chrome.
+- Reviews: review-code, review-a11y, review-security: nothing blocking; two code notes left (listed in __PR1__).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 10 minutes |
-| Commits | 1 |
-| Time in checks | under 1 minute (`check:process`) |
-| Time waiting on CI | not waited |
+| Wall-clock time | __TIME__ |
+| Commits | __COMMITS__ |
+| Time in checks | __CHECKS__ |
+| Time waiting on CI | __CI__ |

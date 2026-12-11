@@ -4,6 +4,23 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+## Moved from STATUS.md on 2026-12-11 (unchanged)
+
+### Last run: status brought up to date (2026-12-07)
+
+Docs only, from a cloud session (Claude Fable) during Grant's check of all five repos. This file still said the catch-up PR
+was open and the owner batch was waiting; both merged on 2026-11-26.
+- Current state and Needs Grant now match GitHub and `main` (read 2026-12-07).
+- The catch-up run's section moved to `docs/history/STATUS-history.md`, unchanged.
+- Not changed: any code, setting or page. The site's rate-limit ids are 2101 to 2103 (`site.config.ts`).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 10 minutes |
+| Commits | 1 |
+| Time in checks | under 1 minute (`check:process`) |
+| Time waiting on CI | not waited |
+
 ## Changelog
 
 - 2026-11-21: this file restructured into Current state, Changelog, Needs Grant and For the master; the earlier task
