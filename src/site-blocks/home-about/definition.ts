@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeAboutDefinition = defineBlock({
   type: "home-about",
-  title: "About teaser",
+  title: "About me, in short",
   description: "The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.",
   source: "site",
   fields: {

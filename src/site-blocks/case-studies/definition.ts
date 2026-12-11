@@ -84,6 +84,7 @@ export const caseStudiesDefinition = defineBlock({
   },
   innerAnchors: ["hideout-fitness", "irvine-family-counseling", "orange-county-therapy"],
   variants: [{ name: "default", description: "A fading line, the heading, each case study with a fading line between, then the short project and the score chips." }],
+  notInPicker: "Its case studies and client quotes are set up for the Past work page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the phase strip and the score chips play once in view." },
   example: {

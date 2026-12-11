@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeProofDefinition = defineBlock({
   type: "home-proof",
-  title: "Proof",
+  title: "Client proof",
   description: "A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.",
   source: "site",
   fields: {
@@ -52,6 +52,7 @@ export const homeProofDefinition = defineBlock({
     teaserLinkLabel: { kind: "text", label: "Link text on every teaser", max: 40 },
   },
   variants: [{ name: "default", description: "Heading and tag, three quotes, score chips, then two teaser cards side by side." }],
+  notInPicker: "Its client quotes are the ones chosen for the Home page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "proof" },
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the score chips pop in once in view." },
   example: {

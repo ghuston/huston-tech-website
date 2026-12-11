@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const sectionNavDefinition = defineBlock({
   type: "section-nav",
-  title: "In-page section links",
+  title: "Links to this page's sections",
   description: "A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.",
   source: "site",
   fields: {
@@ -24,6 +24,7 @@ export const sectionNavDefinition = defineBlock({
     },
   },
   variants: [{ name: "default", description: "A single row of links; it scrolls sideways on a phone." }],
+  notInPicker: "It links to the other sections of its own page, so it is set up with that page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", contents: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); native scrolling is never touched." },
   interactive: "It marks the section in view with an IntersectionObserver.",

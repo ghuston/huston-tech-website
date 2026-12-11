@@ -1250,6 +1250,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   var WORDS_TAGS = "p,h1,h2,h3,h4,h5,h6,li,span,figcaption,blockquote,dt,dd,label";
   var FIXED_WORDS = "These words are part of the section's design, so they can't be changed here.";
   var FIXED_PHOTO = "This photo is part of the section's design, so it can't be changed here.";
+  var FIXED_ART = "This picture is part of the section's design, so it can't be changed here.";
   var EVERY_PAGE = "This is part of every page. Huston Logic can change it for you.";
 
   /* Names a tapped element and what the sheet will say about it; null means the tap is left alone (a summary that is not a field). */
@@ -1289,6 +1290,16 @@ export const EDIT_SCRIPT = String.raw`"use strict";
         ctx.mark = t;
         ctx.heading = "This photo";
         ctx.note = FIXED_PHOTO;
+        ctx.sub = "In: " + ctx.sectionName;
+        return ctx;
+      }
+      /* A drawing or decoration (an SVG, a picture drawn in HTML with role="img", or anything hidden from screen readers) is part of the design too. */
+      var art = t.closest("svg,[role=img],[aria-hidden=true]");
+      if (art && wrap.contains(art)) {
+        ctx.kind = "fixed";
+        ctx.mark = art;
+        ctx.heading = "This picture";
+        ctx.note = FIXED_ART;
         ctx.sub = "In: " + ctx.sectionName;
         return ctx;
       }

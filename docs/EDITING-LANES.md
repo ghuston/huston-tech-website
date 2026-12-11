@@ -151,18 +151,18 @@ Each section below is one block you can place on a page. The list says what each
 - **Quote builder**: A panel where the visitor picks a piece, chooses its options, sees the price estimate change and asks for a quote. Name a piece to preselect it; otherwise the visitor chooses from every visible piece. It is left out of the page while no piece is visible. (You can choose a look: **panel**, one centred panel with the heading and introduction above the builder; **beside**, the heading and introduction on the left, the builder panel on the right, stacked on phones.)
 - **Gift cards**: Sells gift cards: the visitor chooses one of the amounts you list (or an amount of their own, if you allow one), says who it is for and pays on the payment company's own page. The amounts, the redeem wording and the terms come from the gift card settings, not from this block. While selling is off it shows a plain note that gift cards are not on sale. It can only be on a live page once the site's payments are set up. (You can choose a look: **panel**, one centred column: the heading and introduction above the form panel, the redeem wording and terms below it; **beside**, the heading, introduction, redeem wording and terms on the left, the form panel on the right, stacked on phones.)
 - **Booking**: Lets a visitor book a time: they choose one of your services, say how many people are coming, pick a day and a time for each session, leave their details and, where you ask for it, pay a deposit or the whole price on the payment company's own page. The services, hours, prices and wording come from the booking settings, not from this block, and every booking goes on your calendar. You can name a service to start with selected. It can only be on a live page once booking is connected for the site, and a page can hold one.
-- **Page hero**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
+- **The top of the page**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
-- **Home hero**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each, taken from the site's two offers. "Say hello" in the menu lands here.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
-- **Proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
-- **About teaser**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
-- **Contact panel**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
+- **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
+- **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
+- **The contact form and booking**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 - **What happens next**: A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.
-- **Privacy text**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
-- **Insights index**: The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
+- **The privacy statement**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
+- **The article list**: The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
 - **Text section**: A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.
 - **Text section, several paragraphs**: A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.
 - **Dotted list section**: A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.
@@ -171,7 +171,7 @@ Each section below is one block you can place on a page. The list says what each
 - **The three steps in full**: The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 - **Numbered list section**: A heading and a numbered list, each item starting with a bold lead-in.
 - **What the system does**: A heading and a paragraph, the things an owner says with what the system does, and the app's phone screens.
-- **In-page section links**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
+- **Links to this page's sections**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
 - **How to read this page**: A white panel under the page hero with a title and a short list of what each kind of work on the page means.
 - **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.
 - **Service list**: A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.

@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeHeroDefinition = defineBlock({
   type: "home-hero",
-  title: "Home hero",
+  title: "The top of Home",
   description: "The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.",
   source: "site",
   fields: {

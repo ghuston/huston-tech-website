@@ -1232,7 +1232,7 @@ Lets a visitor book a time: they choose one of your services, say how many peopl
 }
 ```
 
-## Page hero (`page-hero`)
+## The top of the page (`page-hero`)
 
 The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 
@@ -1303,7 +1303,7 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 }
 ```
 
-## Home hero (`home-hero`)
+## The top of Home (`home-hero`)
 
 The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
 
@@ -1552,7 +1552,7 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 }
 ```
 
-## Proof (`home-proof`)
+## Client proof (`home-proof`)
 
 A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
 
@@ -1617,7 +1617,7 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 }
 ```
 
-## About teaser (`home-about`)
+## About me, in short (`home-about`)
 
 The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
 
@@ -1652,7 +1652,7 @@ The owner's headshot inside the logo ring, a heading, one paragraph and a link t
 }
 ```
 
-## Contact panel (`contact-panel`)
+## The contact form and booking (`contact-panel`)
 
 The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 
@@ -1723,7 +1723,7 @@ A heading and a numbered list of what happens after a note is sent, then a line 
 }
 ```
 
-## Privacy text (`privacy-text`)
+## The privacy statement (`privacy-text`)
 
 The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
 
@@ -1751,7 +1751,7 @@ The privacy statement: one paragraph that ends with the site's email address, th
 }
 ```
 
-## Insights index (`insights-index`)
+## The article list (`insights-index`)
 
 The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
 
@@ -2125,7 +2125,7 @@ A heading and a paragraph, the things an owner says with what the system does, a
 }
 ```
 
-## In-page section links (`section-nav`)
+## Links to this page's sections (`section-nav`)
 
 A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
 

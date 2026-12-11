@@ -24,6 +24,7 @@ export const contactNextDefinition = defineBlock({
     emailLabel: { kind: "text", label: "Words before the email address", max: 40 },
   },
   variants: [{ name: "default", description: "A numbered list with green numerals, then the email line." }],
+  notInPicker: "It says what happens after someone sends a note, so it belongs beside the contact form.",
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none." },
   example: {
