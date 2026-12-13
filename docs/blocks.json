@@ -2425,7 +2425,7 @@
         {
           "name": "heading",
           "kind": "text",
-          "label": "Heading",
+          "label": "Headline",
           "required": true,
           "max": 100
         },

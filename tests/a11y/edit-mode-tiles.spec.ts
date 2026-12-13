@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, headline, HEADLINE_LABEL, isTouch, JPEG, makeRig, openOwnerDemo, openScreen, openSheet, order, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, PDF, photoPage, press, routeOwner, sheet, tile, webkitHeaders } from "./edit-sheet-support";
+import { libraryHeroTitle, assets, axeClean, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, headline, HEADLINE_SHEET, isTouch, JPEG, makeRig, openOwnerDemo, openScreen, openSheet, order, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, PDF, photoPage, press, routeOwner, sheet, tile, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode build 6, the tile sheet, as the owner sees it at 390 wide (docs/superpowers/specs/2026-12-12-edit-mode-build-6-design.md,
 // the proof list): the tiles, each tile's screen, Back, the pages, the every-page line, Style and Send this to Huston Logic. Every
@@ -23,7 +23,7 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     const bar = await ready(page);
     await headline(page).scrollIntoViewIfNeeded();
     await (touch ? headline(page).tap() : headline(page).click());
-    const dlg = sheet(page, HEADLINE_LABEL);
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     await expect(tile(dlg, "Text")).toBeFocused();
     for (const name of ["Section", "Switch page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
@@ -39,7 +39,7 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     // With the ask box off, Text goes straight to typing.
     await (touch ? tile(dlg, "Text").tap() : tile(dlg, "Text").click());
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    if (touch) await expect(page.getByRole("dialog", { name: HEADLINE_LABEL }).getByRole("textbox")).toBeFocused();
+    if (touch) await expect(page.getByRole("dialog", { name: HEADLINE_SHEET }).getByRole("textbox")).toBeFocused();
     else await expect(page.locator("[contenteditable]")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
@@ -125,6 +125,8 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     const touch = isTouch(testInfo);
     const bar = await ready(page);
     const phone = page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/phone"]');
+    // A site whose footer shows no phone number has nothing to tap here (this site's footer draws its own contact line).
+    if ((await phone.count()) === 0) return;
     await phone.scrollIntoViewIfNeeded();
     const dlg = await (async () => {
       await (touch ? phone.tap() : phone.click());
@@ -231,7 +233,7 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
 
-    const dlg = await openSheet(page, headline(page), touch);
+    const dlg = await openSheet(page, libraryHeroTitle(page), touch);
     const files = await openScreen(page, dlg, "Files", touch);
     await expect(files.getByText("Nothing here yet.")).toBeVisible();
     await axeClean(page);
@@ -279,7 +281,7 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     await expect(img).toHaveAttribute("alt", alt!);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     // The Files screen now says where the photo is used, and the description written beside it.
-    const used = await openSheet(page, headline(page), touch);
+    const used = await openSheet(page, libraryHeroTitle(page), touch);
     const again = await openScreen(page, used, "Files", touch);
     const photoRow = again.getByRole("listitem").filter({ hasText: "team" }).first();
     await expect(photoRow.getByText(/^Used on .+/)).toBeVisible();

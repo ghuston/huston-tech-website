@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, HEADLINE_LABEL, HEADLINE_RAW, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, HEADLINE_SHEET, HEADLINE_RAW, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode build 10, add-on C: the editor on a computer, at 1280 wide with a mouse and a keyboard (no touch). The sheet is a side
 // panel on the right (24rem, full height), the page keeps its width minus the panel, a hover outlines what a click would pick, and
@@ -39,7 +39,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const bar = await ready(page);
     const hero = headline(page);
     await hero.click();
-    const dlg = sheet(page, HEADLINE_LABEL);
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     await expect(tile(dlg, "Text")).toBeFocused();
     await expectPanel(page, hero);
@@ -79,7 +79,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await headline(page).scrollIntoViewIfNeeded();
     await hero.hover();
     await hero.click();
-    await expect(sheet(page, HEADLINE_LABEL)).toBeVisible();
+    await expect(sheet(page, HEADLINE_SHEET)).toBeVisible();
     await expect(page.locator("[data-hl-hover]")).toHaveCount(0);
   });
 
@@ -87,7 +87,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await ready(page);
     const hero = headline(page);
     await hero.click();
-    await expect(sheet(page, HEADLINE_LABEL)).toBeVisible();
+    await expect(sheet(page, HEADLINE_SHEET)).toBeVisible();
     const second = page.locator(SECOND_TEXT.selector).first();
     await second.scrollIntoViewIfNeeded();
     const where = (await second.boundingBox())!;
@@ -107,7 +107,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const hero = headline(page);
     await hero.focus();
     await page.keyboard.press("Enter");
-    const dlg = sheet(page, HEADLINE_LABEL);
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     await expect(tile(dlg, "Text")).toBeFocused();
     // Tab walks the panel's tiles in reading order and stays inside it.
@@ -126,7 +126,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await expect(hero).toBeFocused();
     // Enter on it again and type with no mouse at all.
     await page.keyboard.press("Enter");
-    await expect(tile(sheet(page, HEADLINE_LABEL), "Text")).toBeFocused();
+    await expect(tile(sheet(page, HEADLINE_SHEET), "Text")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("[contenteditable]")).toBeFocused();
     await page.keyboard.press("Control+A");
@@ -173,7 +173,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const original = await green(page);
     await headline(page).click();
     const style = await (async () => {
-      await tile(sheet(page, HEADLINE_LABEL), "Style").click();
+      await tile(sheet(page, HEADLINE_SHEET), "Style").click();
       return sheet(page, "Style");
     })();
     await expectPanel(page, headline(page));
@@ -188,14 +188,14 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await page.keyboard.press("Escape");
 
     await headline(page).click();
-    await tile(sheet(page, HEADLINE_LABEL), "Switch page").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Switch page").click();
     await sheet(page, "Switch page").getByRole("button", { name: OTHER_PAGE.name, exact: true }).click();
     await expect(page).toHaveURL(otherPageUrl());
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
 
     await headline(page).click();
-    await tile(sheet(page, HEADLINE_LABEL), "Style").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await expect.poll(() => green(page)).toBe(original);
@@ -205,7 +205,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const hero = headline(page);
     const was = await hero.innerText();
     await hero.click();
-    await tile(sheet(page, HEADLINE_LABEL), "Text").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await page.keyboard.press("Control+A");
     await page.keyboard.type("Redo me");
     await page.keyboard.press("Enter");
@@ -224,7 +224,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const bar = await ready(page);
     const hero = headline(page);
     await hero.click();
-    await tile(sheet(page, HEADLINE_LABEL), "Text").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await sheet(page, "Text").getByRole("button", { name: "Rewrite it for me", exact: true }).click();
     const view = sheet(page, "Something else");
     await expect(view).toBeVisible();
@@ -277,7 +277,7 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     await hero.click();
     await expectPanel(page, hero);
     await axeClean(page);
-    await tile(sheet(page, HEADLINE_LABEL), "Text").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     // The demo's Text screen offers "Change the words" (type in place) and "Rewrite it for me" (the samples).
     await sheet(page, "Text").getByRole("button", { name: "Change the words", exact: true }).click();
     await expect(page.locator("[contenteditable]")).toBeFocused();
@@ -294,7 +294,7 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     // A look, then Switch page keeps it, then Take it back.
     const original = await green(page);
     await hero.click();
-    await tile(sheet(page, HEADLINE_LABEL), "Style").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Style").click();
     if (await brandFixedRefusal(sheet(page, "Style"))) return;
     const offer = sheet(page, "Style").getByRole("group", { name: "Looks" }).getByRole("button", { name: /^Try the look / }).first();
     const brand = hex(await offer.locator(".lk-eye").evaluate((n) => getComputedStyle(n).color));
@@ -302,20 +302,20 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     await expect.poll(() => green(page)).toBe(brand);
     await page.keyboard.press("Escape");
     await hero.click();
-    await tile(sheet(page, HEADLINE_LABEL), "Switch page").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Switch page").click();
     await sheet(page, "Switch page").getByRole("button", { name: "About", exact: true }).click();
     await expect(page).toHaveURL(/\/about/);
     await expect(bar.getByText(/change.*only in this tab/)).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
     await headline(page).click();
-    await tile(sheet(page, HEADLINE_LABEL), "Style").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect.poll(() => green(page)).toBe(original);
     await page.keyboard.press("Escape");
 
     // A sample ask.
     await headline(page).click();
-    await tile(sheet(page, HEADLINE_LABEL), "Text").click();
+    await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await sheet(page, "Text").getByRole("button", { name: "Rewrite it for me", exact: true }).click();
     const ask = sheet(page, /Change this page|Something else/);
     await ask.getByRole("button", { name: /^Make this headline shorter/ }).click();

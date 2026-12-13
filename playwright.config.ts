@@ -16,14 +16,12 @@ export default defineConfig({
   testDir: "tests/a11y",
   forbidOnly: !!process.env.CI,
   retries: 0,
-  // Two workers on CI (Grant, 2026-12-13): with Edit mode's tile sheet the suite is about 380 tests, and on one worker it
-  // passed the 10 minute cap below on slower runners (#92: 271 to 318 tests in 10 minutes, none failing). The runner has 4
-  // CPUs; every test still runs, with the same assertions and its own page.
-  workers: process.env.CI ? 2 : undefined,
-  // A cap for a run that hangs, not a speed target: each test still has its own 30 second limit. On one worker 278 tests
-  // took about 4.3 minutes on the runner and 320 about 7.7; 10 minutes leaves room for growth inside the a11y job's 15
-  // minute limit in ci.yml.
-  globalTimeout: 10 * 60 * 1000,
+  // Three workers on CI (the public runner has 4 cores; Grant, 2026-12-13): with Edit mode build 10 the suite outgrew 10 minutes on two.
+  // Each test opens its own page and owner rig, so files run side by side safely.
+  workers: process.env.CI ? 3 : undefined,
+  // A cap for a run that hangs, not a speed target: each test still has its own 30 second limit. The cap is 13 minutes (Grant,
+  // 2026-12-13: fix it): install, build and Chromium take about one minute, so the a11y job's 15 minute limit in ci.yml still stops a hang.
+  globalTimeout: 13 * 60 * 1000,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
   use: {
     baseURL,

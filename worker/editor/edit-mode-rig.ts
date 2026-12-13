@@ -88,8 +88,10 @@ function offeredFields(body: unknown): { id: string; label: string }[] {
 /** The headline's id when one is offered, else the first field's; and the field after it. */
 function headlineAndNext(body: unknown): [string, string] {
   const fields = offeredFields(body);
-  // "Headline" on the library hero; this site's home hero labels its first line "Headline, line 1 (first voice)".
-  const at = Math.max(0, fields.findIndex((field) => field.label === "Headline" || field.label.startsWith("Headline,")));
+  // "Headline" on the library hero, and on the heading of this site's second Home section (the field the specs call the headline: a heading
+  // element, so the editor names it by kind); this site's home hero labels its first line "Headline, line 1 (first voice)", which is only the fallback.
+  const exact = fields.findIndex((field) => field.label === "Headline");
+  const at = Math.max(0, exact >= 0 ? exact : fields.findIndex((field) => field.label.startsWith("Headline,")));
   return [fields[at]?.id ?? "f1", fields[at + 1]?.id ?? "f2"];
 }
 
@@ -152,7 +154,10 @@ function planReply(body: unknown): Response {
     const last = fields[fields.length - 1];
     return toolReply("make_plan", { steps: [step("change_text", { field: fields[1]?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
   }
-  const steps = [step("change_text", { field: fields[0]?.id, text: "A fresh headline" }), step("change_text", { field: fields[1]?.id, text: "A fresh second line" })];
+  // The template's hero lists a line, then its headline; here the headline (the field labelled exactly "Headline") takes the second change, whichever field comes first.
+  const hAt = fields.findIndex((field) => field.label === "Headline");
+  const [one, two] = hAt >= 1 ? [fields[hAt - 1], fields[hAt]] : [fields[0], fields[1]];
+  const steps = [step("change_text", { field: one?.id, text: "A fresh headline" }), step("change_text", { field: two?.id, text: "A fresh second line" })];
   const partial = askTextOf(body).toLowerCase().includes("partial");
   return toolReply("make_plan", { steps: partial ? [...steps, step("set_theme", {})] : steps, left_out: partial ? ["a link to Instagram"] : [] });
 }

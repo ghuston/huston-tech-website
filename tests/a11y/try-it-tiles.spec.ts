@@ -1,5 +1,5 @@
 import { expect, test, type Route } from "@playwright/test";
-import { axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, expectNoWrites, headline, HEADLINE_LABEL, isTouch, openScreen, openSheet, openTryDemo, order, OTHER_PAGE, otherPageUrl, PDF, photoPage, PNG, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { libraryHeroTitle, axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, expectNoWrites, headline, HEADLINE_SHEET, isTouch, openScreen, openSheet, openTryDemo, order, OTHER_PAGE, otherPageUrl, PDF, photoPage, PNG, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
 import { registry } from "../../src/blocks/definitions";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
 
@@ -21,7 +21,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     await expect(bar.getByText("No changes yet")).toBeVisible();
     await headline(page).scrollIntoViewIfNeeded();
     await press(headline(page), touch);
-    const dlg = sheet(page, HEADLINE_LABEL);
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(tile(dlg, "Text")).toBeFocused();
     for (const name of ["Section", "Switch page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
     await expect(tile(dlg, "Files")).toBeVisible();
@@ -101,7 +101,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     await expect(fonts.getByText("New fonts show on the page once published.")).toHaveCount(0);
     await axeClean(page);
     await fonts.getByRole("button", { name: "Back", exact: true }).click();
-    await expect(tile(sheet(page, HEADLINE_LABEL), "Style")).toBeFocused();
+    await expect(tile(sheet(page, HEADLINE_SHEET), "Style")).toBeFocused();
     expectNoWrites(seen);
   });
 
@@ -160,7 +160,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
 
-    const dlg = await openSheet(page, headline(page), touch);
+    const dlg = await openSheet(page, libraryHeroTitle(page), touch);
     const files = await openScreen(page, dlg, "Files", touch);
     await expect(files.getByText("Nothing here yet.")).toBeVisible();
     await axeClean(page);
@@ -200,7 +200,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     expect(kept).toContain("team.png");
     expect(kept).toContain("menu.pdf");
     // The Files screen now says where the photo is used and the description written beside it; the file nothing shows is not used yet.
-    const used = await openSheet(page, headline(page), touch);
+    const used = await openSheet(page, libraryHeroTitle(page), touch);
     const again = await openScreen(page, used, "Files", touch);
     const photoRow = again.getByRole("listitem").filter({ hasText: "team.png" });
     await expect(photoRow.getByText(/^Used on .+/)).toBeVisible();

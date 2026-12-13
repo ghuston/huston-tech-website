@@ -7,7 +7,7 @@ export const homeInstallingDefinition = defineBlock({
   source: "site",
   fields: {
     eyebrow: { kind: "text", label: "Small line above the heading", max: 60 },
-    heading: { kind: "text", label: "Heading", max: 100 },
+    heading: { kind: "text", label: "Headline", max: 100 },
     pairs: {
       kind: "list",
       label: "What is said, and what happens",

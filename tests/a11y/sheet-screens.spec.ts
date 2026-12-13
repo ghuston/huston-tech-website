@@ -4,7 +4,7 @@ import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
-import { assets, brandFixedRefusal, chooseFile, headline, HEADLINE, HEADLINE_LABEL, JPEG, makeRig, openScreen, openSheet, ownerSession, pageFiles, PNG, routeOwner, sheet, tile, type OwnerRig, webkitHeaders } from "./edit-sheet-support";
+import { assets, brandFixedRefusal, chooseFile, headline, HEADLINE, HEADLINE_SHEET, JPEG, makeRig, openScreen, openSheet, ownerSession, pageFiles, PNG, routeOwner, sheet, tile, type OwnerRig, webkitHeaders } from "./edit-sheet-support";
 
 // The pictures for the pull request: the tile sheet at 390 by 844, at twice the pixels, one PNG per screen, on a light and on a dark
 // section, for the owner and for the demo, saved to docs/proposals/edit-mode-tile-screens/ (or SHEET_SCREENS_DIR). Only with SHEET_SCREENS=1, in Chromium, so CI never runs it:
@@ -265,9 +265,9 @@ test("the owner's hint, the top card and the live celebration", async ({ page, c
   await shot(page, "00-hint.png");
   const hero = headline(page);
   await hero.tap();
-  await sheet(page, HEADLINE_LABEL).getByRole("button", { name: "Text", exact: true }).tap();
+  await sheet(page, HEADLINE_SHEET).getByRole("button", { name: "Text", exact: true }).tap();
   await sheet(page, "Text").getByRole("button", { name: "Change the words", exact: true }).tap();
-  const box = page.getByRole("dialog", { name: HEADLINE_LABEL }).getByRole("textbox");
+  const box = page.getByRole("dialog", { name: HEADLINE_SHEET }).getByRole("textbox");
   await expect(box).toBeFocused();
   await box.fill("Warm bread, every morning");
   await shot(page, "18-top-card-typing.png");

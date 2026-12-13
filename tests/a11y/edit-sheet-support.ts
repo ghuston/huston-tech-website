@@ -39,12 +39,23 @@ const SUPPORT_PATH = "../../worker/editor/test-support";
 export const rigs = (): Promise<Rigs> => import(RIG_PATH) as Promise<Rigs>;
 export const support = (): Promise<{ blogFiles(): Record<string, string> }> => import(SUPPORT_PATH) as Promise<{ blogFiles(): Record<string, string> }>;
 
-export const pageFiles = (): Record<string, string> =>
+/** This site's pictures under public/images (the pages name them as image fields), as the rig's repo files. Their bytes do not matter to the checks. */
+const siteImages = (): Record<string, string> =>
   Object.fromEntries(
+    (readdirSync("public/images", { recursive: true }) as string[])
+      .filter((name) => /\.(jpe?g|png|webp|avif)$/i.test(name))
+      .map((name) => [`public/images/${name.split("\\").join("/")}`, "image-bytes"]),
+  );
+
+/** The site's page files, plus the pictures they name, for the owner rig's repo. */
+export const pageFiles = (): Record<string, string> => ({
+  ...siteImages(),
+  ...Object.fromEntries(
     readdirSync("src/content/pages")
       .filter((name) => name.endsWith(".json") && name !== "blog.json")
       .map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")]),
-  );
+  ),
+});
 
 /** The Worker's ASSETS binding for the one file the section route reads. */
 export const assets = {
@@ -126,7 +137,25 @@ export async function ownerSession(page: Page, context: BrowserContext, browserN
   return rig;
 }
 
+/**
+ * Scrolls to a place on the page at once and waits until the page rests there. The site sets `scroll-behavior: smooth`, so a plain
+ * `scrollTo` animates and axe can run mid-scroll, reading boxes that are still moving.
+ */
+export async function scrollInstantly(page: Page, to: "top" | "bottom"): Promise<void> {
+  await page.evaluate(async (where) => {
+    const target = () => (where === "top" ? 0 : Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+    window.scrollTo({ top: target(), behavior: "instant" });
+    const start = performance.now();
+    while (Math.abs(window.scrollY - target()) > 1 && performance.now() - start < 3000) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    }
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  }, to);
+}
+
 export async function axeClean(page: Page): Promise<void> {
+  // The sticky header can lie over a link the editor scrolled to (axe calls it partly covered), so the scan runs from the top of the page, where nothing is.
+  await scrollInstantly(page, "top");
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
@@ -185,7 +214,7 @@ export function firstTextOf(block: string, optional = false): TappableText {
   return tappable(block, `/${found[0]}`, found[1].label);
 }
 
-const homeFile: { blocks?: { type?: unknown; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+const homeFile: { menu?: { label?: string }; title?: string; blocks?: { type?: unknown; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const homeFirst = homeFile.blocks?.[0]?.type;
 if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json has no first block.");
 /**
@@ -205,7 +234,14 @@ const headlineBlock = homeFile.blocks?.[headlineAt]?.type;
 if (typeof headlineBlock !== "string") throw new Error("src/content/pages/home.json has no section with a headline.");
 const headlineField = textFieldsOf(headlineBlock).find(([name, f]) => HEADING_NAME.test(name) && f.required !== false);
 export const HEADLINE: TappableText = headlineField ? tappable(headlineBlock, `/${headlineField[0]}`, headlineField[1].label) : firstTextOf(headlineBlock);
+/**
+ * The headline's field label. The editor names a tapped heading by its kind ("Headline": the sheet's title, "This headline", "Undo:
+ * headline on Home") and its typing box by the field's label, so a heading field is labelled "Headline" (a block's own label for it).
+ */
+/** What the editor calls the Home page in its messages ("Undo: headline on ..."): its menu name, else its title. */
+export const HOME_NAME: string = ((homeFile as { menu?: { label?: string }; title?: string }).menu?.label ?? (homeFile as { title?: string }).title ?? "Home") as string;
 export const HEADLINE_LABEL = HEADLINE.label;
+export const HEADLINE_SHEET = HEADLINE_LABEL;
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
 export const HEADLINE_RAW: string = String(homeFile.blocks?.[headlineAt]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
 /** The headline's words in the Home page file, without placeholder brackets. */
@@ -384,12 +420,19 @@ export async function changeWords(page: Page, thing: Locator, touch: boolean, te
   if (touch) {
     await box.fill(text);
     await box.press("Enter");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    // Words that stand on other pages too ask "Just this one, or everywhere" first (build 10): these helpers change this one place.
+    const justThis = page.getByRole("button", { name: "Just this one", exact: true });
+    await expect(async () => {
+      if (await justThis.isVisible()) await justThis.click();
+      expect(await page.getByRole("dialog").count()).toBe(0);
+    }).toPass();
   } else {
     await page.keyboard.press("Control+A");
     if (text === "") await page.keyboard.press("Delete");
     else await page.keyboard.type(text);
     await page.keyboard.press("Enter");
+    const justThis = page.getByRole("button", { name: "Just this one", exact: true });
+    await justThis.waitFor({ state: "visible", timeout: 700 }).then(() => justThis.click(), () => undefined);
   }
 }
 
@@ -433,6 +476,9 @@ export function photoPage(path: string, title: string): { file: { path: string; 
   const cta = contents.find((entry) => entry.type === "closing-cta")!;
   return { file: { path, title, description: "A page made to try Edit mode, with a photo and a button.", status: "live", blocks: [contents[0], photo, cta] }, src: (photo.content.image as { src: string }).src };
 }
+/** The title of the library hero that drawPhotoPage puts on its page (the /blocks showcase's own hero, whatever this site's Home starts with). */
+export const libraryHeroTitle = (page: Page): Locator => page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+
 export async function drawPhotoPage(page: Page, path: string): Promise<void> {
   await page.goto("/blocks");
   await page.waitForLoadState("networkidle");

@@ -1512,7 +1512,7 @@ A heading with the things an owner says and what the system does, the app's phon
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the heading | yes | up to 60 characters |
-| `heading` | Heading | yes | up to 100 characters |
+| `heading` | Headline | yes | up to 100 characters |
 | `pairs` | What is said, and what happens | yes | 1 to 5 items |
 | `pairs[].said` | What the owner says | yes | up to 140 characters |
 | `pairs[].result` | What the system does | yes | up to 140 characters |

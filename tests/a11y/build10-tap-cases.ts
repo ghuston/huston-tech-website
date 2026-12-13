@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
-import { axeClean, CARD_PARTS, HEADLINE, HEADLINE_LABEL, isTouch, openSheet, ownerSession, press, sheet, startWords, tile } from "./edit-sheet-support";
+import { axeClean, CARD_PARTS, HEADLINE, HEADLINE_SHEET, isTouch, openSheet, ownerSession, press, sheet, startWords, tile } from "./edit-sheet-support";
 
 // Edit mode build 10, PR A (T1 to T4, T6): tapping what was meant, "Something else here?", a button's look, and Format in the typing
 // card, by tapping at 390 wide. Owner and demo run the same checks. Nothing is published; the demo writes nothing anywhere.
@@ -58,7 +58,7 @@ export function registerCases(mode: Mode): void {
       await page.goto(mode.url);
       await expect(bar(page).getByText(mode.ready, { exact: true })).toBeVisible({ timeout: 15_000 });
       if (CARD_PARTS) return true;
-      const dlg = await openSheet(page, page.locator(HEADLINE.selector).first(), isTouch(testInfo), HEADLINE_LABEL);
+      const dlg = await openSheet(page, page.locator(HEADLINE.selector).first(), isTouch(testInfo), HEADLINE_SHEET);
       await expect(dlg.getByText("Something else here?")).toHaveCount(0);
       return false;
     };
@@ -114,7 +114,7 @@ export function registerCases(mode: Mode): void {
     test("a headline inside a link is its own Text, and the card's link is listed as This card's link", async ({ page, context, browserName }, testInfo) => {
       if (!(await start(page, context, browserName, true, testInfo))) return;
       const touch = isTouch(testInfo);
-      const dlg = await openSheet(page, hero(page, "/title"), touch, HEADLINE_LABEL);
+      const dlg = await openSheet(page, hero(page, "/title"), touch, HEADLINE_SHEET);
       await expect(tile(dlg, "Text")).toBeVisible();
       const more = dlg.getByRole("group", { name: "Something else here?" });
       await expect(more.getByRole("button")).toHaveText([/^This card's link$/, /^This section$/]);
@@ -127,7 +127,7 @@ export function registerCases(mode: Mode): void {
     test("a plain tap with one thing under it shows no Something else row", async ({ page, context, browserName }, testInfo) => {
       if (!(await start(page, context, browserName, false, testInfo))) return;
       const touch = isTouch(testInfo);
-      const dlg = await openSheet(page, hero(page, "/title"), touch, HEADLINE_LABEL);
+      const dlg = await openSheet(page, hero(page, "/title"), touch, HEADLINE_SHEET);
       await expect(dlg.getByText("Something else here?")).toHaveCount(0);
     });
 
@@ -169,7 +169,7 @@ export function registerCases(mode: Mode): void {
       const touch = isTouch(testInfo);
       const editor = await startWords(page, hero(page, "/title"), touch);
       if (touch) {
-        const card = page.getByRole("dialog", { name: HEADLINE_LABEL });
+        const card = page.getByRole("dialog", { name: HEADLINE_SHEET });
         await expect(editor).toBeFocused();
         await expect(card.getByRole("button", { name: "Bold", exact: true })).toBeHidden();
         const format = card.getByRole("button", { name: "Format", exact: true });
