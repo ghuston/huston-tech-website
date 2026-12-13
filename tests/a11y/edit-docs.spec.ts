@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { ABOUT_INTRO } from "./site-home";
-import { activate, assets, axeClean, changeWords, expectNoWrites, isTouch, openSheet, ownerSession, pageFiles, startWords, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, assets, axeClean, changeWords, expectNoWrites, isTouch, openSheet, ownerSession, pageFiles, scrollInstantly, startWords, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode's documents in a real browser (design E15), at phone width, as the sheet shows them since build 5: a post's title on the
 // post's own page, the phone in the footer, an optional line emptied and typed back, and the same in try-it mode. /owner/** is
@@ -17,7 +17,7 @@ const BUSINESS = "src/content/business.json";
  * reports those links as partly covered. The scan runs from the top of the page, where nothing is.
  */
 const axeAtTop = async (page: Page): Promise<void> => {
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await scrollInstantly(page, "top");
   await axeClean(page);
 };
 const EMPTY = "This line will be removed";

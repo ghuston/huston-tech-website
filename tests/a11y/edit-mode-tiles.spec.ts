@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_HEADING_LABEL } from "./site-home";
-import { JPEG, PDF, assets, axeClean, changeWords, chooseFile, drawPhotoPage, headline, isTouch, openScreen, openSheet, order, ownerSession, pageFiles, photoPage, press, rigs, routeOwner, sheet, tile, webkitHeaders } from "./edit-sheet-support";
+import { JPEG, PDF, assets, axeClean, changeWords, chooseFile, drawPhotoPage, headline, isTouch, openScreen, openSheet, order, ownerSession, pageFiles, photoPage, press, rigs, routeOwner, scrollInstantly, sheet, tile, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode build 6, the tile sheet, as the owner sees it at 390 wide (docs/superpowers/specs/2026-12-12-edit-mode-build-6-design.md,
 // the proof list): the tiles, each tile's screen, Back, the pages, the every-page line, Style and Send this to Huston Logic. Every
@@ -140,14 +140,14 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     await expect(dlg.getByText(EVERY)).toBeVisible();
     // The editor scrolls the footer email clear of the bar, leaving the footer's link row under the sticky header (axe calls it
     // partly covered); the scans run from the top of the page, as in edit-docs.spec.ts.
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await scrollInstantly(page, "top");
     await axeClean(page);
     await page.keyboard.press("Escape");
     await changeWords(page, phone, touch, "studio@example.com");
     await bar.getByRole("button", { name: "Review and publish" }).click();
     const review = page.getByRole("dialog", { name: "Review your changes" });
     await expect(review).toContainText("Shows on every page:");
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await scrollInstantly(page, "top");
     await axeClean(page);
   });
 

@@ -133,6 +133,22 @@ export async function axeClean(page: Page): Promise<void> {
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
 
+/**
+ * Scrolls to a place on the page at once and waits until the page rests there. The site sets `scroll-behavior: smooth`, so a plain
+ * `scrollTo` animates and axe can run mid-scroll, reading boxes that are still moving.
+ */
+export async function scrollInstantly(page: Page, to: "top" | "bottom"): Promise<void> {
+  await page.evaluate(async (where) => {
+    const target = () => (where === "top" ? 0 : Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+    window.scrollTo({ top: target(), behavior: "instant" });
+    const start = performance.now();
+    while (Math.abs(window.scrollY - target()) > 1 && performance.now() - start < 3000) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    }
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  }, to);
+}
+
 /** A phone project (or WebKit) uses touch; the desktop project uses the mouse and keyboard. */
 export const isTouch = (testInfo: TestInfo): boolean => testInfo.project.name !== "desktop";
 
