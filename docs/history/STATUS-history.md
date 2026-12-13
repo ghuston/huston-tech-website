@@ -4,6 +4,41 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+## Last run: launch gate fix, then the new editor (2026-12-11)
+
+Cloud live-site run. Opus planned, ported, merged and reviewed; two Sonnet implementers in worktrees (pictures as fields;
+the browser specs). #90 fixed the production deploy (merged, deploy green). #91 ports template
+1296279..185716d (#67 documents, #68 sections and new pages, #69 the tap sheet, suggestions, `report:fixed-images`).
+- Kept from #86: no lead-source cookie, no `sameAs`, this site's contact form code. Found in the port: the template's new
+  browser-file check caught `site.config.ts` in the contact form's chunk (through `fw()`); the framework steps moved to
+  the import-free `src/content/framework-steps.ts`.
+- Blocks: `notInPicker` on 8 page-bound sections; owner words for 8 section names; the tap sheet names an SVG,
+  `role="img"` or `aria-hidden` decoration "This picture" with its reason (the template knew only `<img>`).
+- Pictures (`npm run report:fixed-images`, all 16 now fields; tap any other drawing and the sheet says it is part of
+  the design):
+
+| Block (page) | Picture | Now |
+|---|---|---|
+| about-intro (/about), home-about (/) | headshot `/images/grant-huston.webp` | field `/photo` |
+| case-studies (/past-work) | screenshots `/images/work/systems-1` to `-4` | fields `/studies/N/screenshots/N` |
+| home-proof (/) | teaser screenshots `systems-1`, `systems-3` | fields `/teasers/N/image` |
+| home-installing (/), systems-demo (/systems) | app phone screens `/images/work/pipeline-*` | fields `/screens/N/image` |
+| home-hero (/) | the card stack (`role="img"`) | decoration: "This picture is part of the section's design" |
+| page-hero, about rings, art-section, services, contact | logo ring, line drawings, icons, glows | decoration, same reason |
+
+- Proof: production `out/` of `main` and the branch with try-it off: visible HTML of all 13 pages identical, 22 of 22
+  screens and the 404 identical at 390 and 1440. With try-it on: only Home differs, by the "Try editing this site" link.
+  `npm run build:launch` passes. a11y suite and the sheet specs at 390 (Chromium; WebKit is not installed here) pass.
+- Reviews: review-code, review-a11y, review-security; fixed: the decoration tap never names a control, a section's own
+  root is never "a picture", stable phone-screen keys, AVIF kept on every build. Template follow-ups listed in the PR.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 20 minutes (20:12 to about 22:30 UTC) |
+| Commits | #90: 3 (squashed); #91: 15, including 3 merges (`main`, the two implementers' branches) and this STATUS commit |
+| Time in checks | about 75 minutes (`check:fast` about 12 times, `check` 4 times, 14 builds, 5 screenshot gates, the a11y suite 4 full runs plus targeted reruns) |
+| Time waiting on CI | about 20 minutes (#90: 20:24 to 20:31; #91: 22:05 to about 22:20) |
+
 ## Last run: catch-up to the site template, and try-it mode (2026-12-11)
 
 Cloud live-site run (Opus planned, merged and reviewed; one Sonnet implementer marked the site's blocks). #86 ports
