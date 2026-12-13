@@ -28,8 +28,14 @@ async function scrollToBottom(page: Page) {
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
-        window.scrollTo(0, document.documentElement.scrollHeight);
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        const target = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: target(), behavior: "instant" });
+        const start = performance.now();
+        const settle = () => {
+          if (Math.abs(window.scrollY - target()) > 1 && performance.now() - start < 3000) requestAnimationFrame(settle);
+          else requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        };
+        settle();
       }),
   );
 }
