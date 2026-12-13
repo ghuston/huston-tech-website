@@ -132,6 +132,20 @@
       "type": "home-doors",
       "content": {
         "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "Accelerated Websites",
+            "line": "Custom-designed, AI-accelerated, owned by you. Want something changed? Say it in a sentence. It's checked before it goes live.",
+            "button": "Start a website →",
+            "href": "/contact?topic=website"
+          },
+          {
+            "name": "AI-Centric System Redesign",
+            "line": "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
+            "button": "See the system →",
+            "href": "/systems"
+          }
+        ],
         "tryLink": {
           "label": "Try editing this site →",
           "href": "/?try-it"

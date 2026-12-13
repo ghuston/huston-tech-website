@@ -20,11 +20,11 @@ export function ServiceGroupsBlock({ content, anchor, headingId }: BlockProps<Co
         </h2>
         <div className="mt-8 grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
           {content.groups.map((group, index) => (
-            <div key={group.label}>
+            <div key={index}>
               <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/groups/${index}/label`)}>
                 {fw(group.label)}
               </h3>
-              <DotList items={group.items} pointer={`/groups/${index}/items`} className="mt-5" />
+              <DotList items={group.items.map((item) => item.text)} pointer={`/groups/${index}/items`} itemField="/text" className="mt-5" />
             </div>
           ))}
         </div>

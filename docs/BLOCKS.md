@@ -1559,7 +1559,7 @@ A heading with the things an owner says and what the system does, the app's phon
 
 ## The two doors (`home-doors`)
 
-Two ways to start, one card each, taken from the site's two offers. "Say hello" in the menu lands here.
+Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -1574,6 +1574,11 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `label` | Name of the band, for screen readers. The band has no visible heading; each door's own title carries the structure. | yes | up to 60 characters |
+| `doors` | Doors. One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones). | yes | 1 to 4 items |
+| `doors[].name` | Offer name | yes | up to 60 characters |
+| `doors[].line` | Line under the name | yes | up to 260 characters |
+| `doors[].button` | Button label | yes | up to 40 characters |
+| `doors[].href` | Button address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
 | `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4).
@@ -1583,6 +1588,20 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 ```json
 {
   "label": "Two ways to start",
+  "doors": [
+    {
+      "name": "A first offer",
+      "line": "One line about the offer, in plain words.",
+      "button": "Start here →",
+      "href": "/contact"
+    },
+    {
+      "name": "A second offer",
+      "line": "One line about the other offer.",
+      "button": "See more →",
+      "href": "/about"
+    }
+  ],
   "tryLink": {
     "label": "Try editing this site →",
     "href": "/?try-it"
@@ -1922,7 +1941,8 @@ The article list on Insights: a row of categories once there are articles, and u
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items, each up to 40 characters |
+| `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items |
+| `categories[].text` | Category | yes | up to 40 characters |
 | `emptyText` | Line shown while there are no articles | yes | up to 160 characters |
 | `askLink` | Link after that line | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
@@ -1933,8 +1953,12 @@ The article list on Insights: a row of categories once there are articles, and u
 ```json
 {
   "categories": [
-    "All",
-    "Websites"
+    {
+      "text": "All"
+    },
+    {
+      "text": "Websites"
+    }
   ],
   "emptyText": "Nothing here yet. Got a question you'd like answered?",
   "askLink": {
@@ -2379,11 +2403,13 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `paragraphs` | Paragraphs beside the drawing | yes | 1 to 3 items, each up to 500 characters |
+| `paragraphs` | Paragraphs beside the drawing | yes | 1 to 3 items |
+| `paragraphs[].text` | Paragraph | yes | up to 500 characters |
 | `includesHeading` | Heading above the list | yes | up to 60 characters |
 | `includes` | What is included | yes | 1 to 8 items |
 | `includes[].text` | Words | yes | up to 200 characters |
-| `details` | Details under the list | yes | 1 to 4 items, each up to 600 characters |
+| `details` | Details under the list | yes | 1 to 4 items |
+| `details[].text` | Paragraph | yes | up to 600 characters |
 | `cta` | Button | yes | a group of fields |
 | `cta.label` | Button label | yes | up to 40 characters |
 | `cta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
@@ -2396,7 +2422,9 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 {
   "heading": "Accelerated Websites",
   "paragraphs": [
-    "What the offer is, in one paragraph."
+    {
+      "text": "What the offer is, in one paragraph."
+    }
   ],
   "includesHeading": "What's included",
   "includes": [
@@ -2405,7 +2433,9 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
     }
   ],
   "details": [
-    "**Price:** fixed, and agreed in writing before I start."
+    {
+      "text": "**Price:** fixed, and agreed in writing before I start."
+    }
   ],
   "cta": {
     "label": "Start a website →",
@@ -2470,7 +2500,8 @@ A heading and three columns, one per step of the framework, each with a dotted l
 | `divider` | Fading line above the heading | no | yes or no |
 | `groups` | Columns | yes | 1 to 3 items |
 | `groups[].label` | Column heading. Framework words ({scope}, {shape}, {ship}) are filled in from the site settings. | yes | up to 40 characters |
-| `groups[].items` | Items | yes | 1 to 4 items, each up to 200 characters |
+| `groups[].items` | Items | yes | 1 to 4 items |
+| `groups[].items[].text` | Item | yes | up to 200 characters |
 | `quote` | Client quote under the columns. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -2484,7 +2515,9 @@ A heading and three columns, one per step of the framework, each with a dotted l
     {
       "label": "{scope}",
       "items": [
-        "A written plan"
+        {
+          "text": "A written plan"
+        }
       ]
     }
   ]
@@ -2547,19 +2580,23 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `studies[].id` | Which project (its address on the page and the Home links) | yes | one of "hideout-fitness", "irvine-family-counseling" |
 | `studies[].heading` | Title | yes | up to 120 characters |
 | `studies[].client` | Client name | yes | up to 60 characters |
-| `studies[].meta` | Tags under the client name | yes | 1 to 5 items, each up to 60 characters |
+| `studies[].meta` | Tags under the client name | yes | 1 to 5 items |
+| `studies[].meta[].text` | Tag | yes | up to 60 characters |
 | `studies[].testimonialId` | The client's quote (its file name in the testimonials collection) | yes | up to 40 characters |
 | `studies[].quoteHeading` | Heading above the quote | yes | up to 40 characters |
-| `studies[].screenshots` | Screenshots | yes | 1 to 2 items, each a picture under /images/ with real alt text, shape 16:9 |
+| `studies[].screenshots` | Screenshots | yes | 1 to 2 items |
+| `studies[].screenshots[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
 | `studies[].phases` | What happened in each phase | yes | a group of fields |
 | `studies[].phases.scope` | Scoped | yes | up to 400 characters |
 | `studies[].phases.shape` | Shaped | yes | up to 400 characters |
 | `studies[].phases.ship` | Shipped | yes | up to 400 characters |
 | `studies[].challenge` | The challenge | yes | up to 700 characters |
 | `studies[].builtHeading` | Heading above what was built | yes | up to 40 characters |
-| `studies[].built` | What I built | yes | 1 to 8 items, each up to 500 characters |
+| `studies[].built` | What I built | yes | 1 to 8 items |
+| `studies[].built[].text` | Item | yes | up to 500 characters |
 | `studies[].resultsLabel` | Heading above the results | yes | up to 80 characters |
-| `studies[].results` | Results | yes | 1 to 6 items, each up to 300 characters |
+| `studies[].results` | Results | yes | 1 to 6 items |
+| `studies[].results[].text` | Result | yes | up to 300 characters |
 | `small` | The short project under the case studies | yes | a group of fields |
 | `small.id` | Its address on the page | yes | up to 40 characters |
 | `small.heading` | Title | yes | up to 80 characters |
@@ -2584,14 +2621,18 @@ A heading and the systems case studies in full (screenshots, what happened in ea
       "heading": "A short title for the project",
       "client": "A client",
       "meta": [
-        "Personal training"
+        {
+          "text": "Personal training"
+        }
       ],
       "testimonialId": "t1-hideout",
       "quoteHeading": "In his words",
       "screenshots": [
         {
-          "src": "/images/examples/vase-and-pears.jpg",
-          "alt": "Abstract still life: a pale vase and two pears in soft window light"
+          "image": {
+            "src": "/images/examples/vase-and-pears.jpg",
+            "alt": "Abstract still life: a pale vase and two pears in soft window light"
+          }
         }
       ],
       "phases": {
@@ -2602,11 +2643,15 @@ A heading and the systems case studies in full (screenshots, what happened in ea
       "challenge": "The problem, in a few sentences.",
       "builtHeading": "What I built",
       "built": [
-        "One thing I built."
+        {
+          "text": "One thing I built."
+        }
       ],
       "resultsLabel": "Results (client-reported)",
       "results": [
-        "One result."
+        {
+          "text": "One result."
+        }
       ]
     }
   ],

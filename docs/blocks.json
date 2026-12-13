@@ -2551,7 +2551,7 @@
     {
       "type": "home-doors",
       "title": "The two doors",
-      "description": "Two ways to start, one card each, taken from the site's two offers. \"Say hello\" in the menu lands here.",
+      "description": "Two ways to start, one card each: the offer's name, a line and a button. \"Say hello\" in the menu lands here.",
       "source": "site",
       "variants": [
         {
@@ -2583,6 +2583,53 @@
           "max": 60
         },
         {
+          "name": "doors",
+          "kind": "list",
+          "label": "Doors",
+          "help": "One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones).",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Door",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Offer name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "line",
+                "kind": "text",
+                "label": "Line under the name",
+                "required": true,
+                "max": 260
+              },
+              {
+                "name": "button",
+                "kind": "text",
+                "label": "Button label",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "href",
+                "kind": "text",
+                "label": "Button address",
+                "help": "Written as /contact?topic=website; the contact form reads the topic.",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        },
+        {
           "name": "tryLink",
           "kind": "action",
           "label": "Link under the doors",
@@ -2593,6 +2640,20 @@
       ],
       "example": {
         "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "A first offer",
+            "line": "One line about the offer, in plain words.",
+            "button": "Start here →",
+            "href": "/contact"
+          },
+          {
+            "name": "A second offer",
+            "line": "One line about the other offer.",
+            "button": "See more →",
+            "href": "/about"
+          }
+        ],
         "tryLink": {
           "label": "Try editing this site →",
           "href": "/?try-it"
@@ -3367,10 +3428,18 @@
             "max": 10
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Category",
             "required": true,
-            "max": 40
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Category",
+                "required": true,
+                "max": 40
+              }
+            ]
           }
         },
         {
@@ -3390,8 +3459,12 @@
       ],
       "example": {
         "categories": [
-          "All",
-          "Websites"
+          {
+            "text": "All"
+          },
+          {
+            "text": "Websites"
+          }
         ],
         "emptyText": "Nothing here yet. Got a question you'd like answered?",
         "askLink": {
@@ -4404,10 +4477,18 @@
             "max": 3
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 500
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 500
+              }
+            ]
           }
         },
         {
@@ -4451,10 +4532,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 600
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 600
+              }
+            ]
           }
         },
         {
@@ -4484,7 +4573,9 @@
       "example": {
         "heading": "Accelerated Websites",
         "paragraphs": [
-          "What the offer is, in one paragraph."
+          {
+            "text": "What the offer is, in one paragraph."
+          }
         ],
         "includesHeading": "What's included",
         "includes": [
@@ -4493,7 +4584,9 @@
           }
         ],
         "details": [
-          "**Price:** fixed, and agreed in writing before I start."
+          {
+            "text": "**Price:** fixed, and agreed in writing before I start."
+          }
         ],
         "cta": {
           "label": "Start a website →",
@@ -4661,10 +4754,18 @@
                   "max": 4
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Item",
                   "required": true,
-                  "max": 200
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Item",
+                      "required": true,
+                      "max": 200
+                    }
+                  ]
                 }
               }
             ]
@@ -4690,7 +4791,9 @@
           {
             "label": "{scope}",
             "items": [
-              "A written plan"
+              {
+                "text": "A written plan"
+              }
             ]
           }
         ]
@@ -4865,10 +4968,18 @@
                   "max": 5
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Tag",
                   "required": true,
-                  "max": 60
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Tag",
+                      "required": true,
+                      "max": 60
+                    }
+                  ]
                 }
               },
               {
@@ -4895,11 +5006,19 @@
                   "max": 2
                 },
                 "of": {
-                  "kind": "image",
+                  "kind": "object",
                   "label": "Screenshot",
-                  "help": "Shown at its own shape, never cropped.",
                   "required": true,
-                  "shape": "16:9"
+                  "fields": [
+                    {
+                      "name": "image",
+                      "kind": "image",
+                      "label": "Screenshot",
+                      "help": "Shown at its own shape, never cropped.",
+                      "required": true,
+                      "shape": "16:9"
+                    }
+                  ]
                 }
               },
               {
@@ -4955,10 +5074,18 @@
                   "max": 8
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Item",
                   "required": true,
-                  "max": 500
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Item",
+                      "required": true,
+                      "max": 500
+                    }
+                  ]
                 }
               },
               {
@@ -4978,10 +5105,18 @@
                   "max": 6
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Result",
                   "required": true,
-                  "max": 300
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Result",
+                      "required": true,
+                      "max": 300
+                    }
+                  ]
                 }
               }
             ]
@@ -5071,14 +5206,18 @@
             "heading": "A short title for the project",
             "client": "A client",
             "meta": [
-              "Personal training"
+              {
+                "text": "Personal training"
+              }
             ],
             "testimonialId": "t1-hideout",
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/images/examples/vase-and-pears.jpg",
-                "alt": "Abstract still life: a pale vase and two pears in soft window light"
+                "image": {
+                  "src": "/images/examples/vase-and-pears.jpg",
+                  "alt": "Abstract still life: a pale vase and two pears in soft window light"
+                }
               }
             ],
             "phases": {
@@ -5089,11 +5228,15 @@
             "challenge": "The problem, in a few sentences.",
             "builtHeading": "What I built",
             "built": [
-              "One thing I built."
+              {
+                "text": "One thing I built."
+              }
             ],
             "resultsLabel": "Results (client-reported)",
             "results": [
-              "One result."
+              {
+                "text": "One result."
+              }
             ]
           }
         ],

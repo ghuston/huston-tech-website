@@ -53,7 +53,9 @@
       "content": {
         "heading": "Accelerated Websites",
         "paragraphs": [
-          "Every site I build is designed from scratch for one business. AI does the slow parts of the build, so the price doesn't have to cover them. I design every page and check it myself before you see it."
+          {
+            "text": "Every site I build is designed from scratch for one business. AI does the slow parts of the build, so the price doesn't have to cover them. I design every page and check it myself before you see it."
+          }
         ],
         "includesHeading": "What's included",
         "includes": [
@@ -74,8 +76,12 @@
           }
         ],
         "details": [
-          "**After launch:** for six weeks, small changes are included, and I fix anything that doesn't work as agreed. Want something changed? Say it in a sentence. I make the change, it passes the same checks, and it goes live. Bigger changes get a quote first.",
-          "**Price:** fixed, and agreed in writing before I start. I'll quote it after the call. Payment is 50% to start and 50% at launch. Hosting is a flat fee, paid monthly or yearly, and it's in the quote."
+          {
+            "text": "**After launch:** for six weeks, small changes are included, and I fix anything that doesn't work as agreed. Want something changed? Say it in a sentence. I make the change, it passes the same checks, and it goes live. Bigger changes get a quote first."
+          },
+          {
+            "text": "**Price:** fixed, and agreed in writing before I start. I'll quote it after the call. Payment is 50% to start and 50% at launch. Hosting is a flat fee, paid monthly or yearly, and it's in the quote."
+          }
         ],
         "cta": {
           "label": "Start a website →",
@@ -112,20 +118,28 @@
           {
             "label": "{scope}",
             "items": [
-              "A written plan or scope, so you know what \"done\" means before I start"
+              {
+                "text": "A written plan or scope, so you know what \"done\" means before I start"
+              }
             ]
           },
           {
             "label": "{shape}",
             "items": [
-              "Testing before anything touches your live site or system"
+              {
+                "text": "Testing before anything touches your live site or system"
+              }
             ]
           },
           {
             "label": "{ship}",
             "items": [
-              "A handoff guide, and training for the people who'll use it",
-              "Your domain, email and data in your name, and a full handover whenever you ask"
+              {
+                "text": "A handoff guide, and training for the people who'll use it"
+              },
+              {
+                "text": "Your domain, email and data in your name, and a full handover whenever you ask"
+              }
             ]
           }
         ],
