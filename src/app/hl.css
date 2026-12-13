@@ -549,7 +549,7 @@
 
   .hl-card {
     position: absolute;
-    background: #fff;
+    background: var(--hl-white);
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -692,7 +692,7 @@
     padding: 10px 14px;
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: 12px;
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: var(--shadow-chip);
     color: var(--hl-ink-2);
     font: 400 12px/1.3 var(--font-text);
@@ -734,7 +734,7 @@
     padding: 28px;
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: var(--radius-card);
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: var(--shadow-card);
     will-change: transform;
   }
@@ -783,7 +783,7 @@
     bottom: 38px;
     width: 16px;
     border-radius: 8px;
-    background: #fff;
+    background: var(--hl-white);
   }
 
   .hl-stop {
@@ -814,7 +814,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: 0 0 0 1px rgba(41, 51, 45, 0.08);
   }
 
@@ -1434,7 +1434,7 @@
     display: block;
     height: 16px;
     margin: 22px -18px 0 0;
-    background: #fff;
+    background: var(--hl-white);
   }
 
   .hl-stop:first-child .hl-stop-bar {
