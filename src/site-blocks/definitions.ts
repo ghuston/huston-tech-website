@@ -6,6 +6,7 @@ import { closingCallDefinition } from "./closing-call/definition.ts";
 import { homeHeroDefinition } from "./home-hero/definition.ts";
 import { homeInstallingDefinition } from "./home-installing/definition.ts";
 import { homeDoorsDefinition } from "./home-doors/definition.ts";
+import { tryShowcaseDefinition } from "./try-showcase/definition.ts";
 import { homeWhyDefinition } from "./home-why/definition.ts";
 import { homeProofDefinition } from "./home-proof/definition.ts";
 import { homeAboutDefinition } from "./home-about/definition.ts";
@@ -36,6 +37,7 @@ export const siteBlocks: AnyBlockDefinition[] = [
   homeHeroDefinition,
   homeInstallingDefinition,
   homeDoorsDefinition,
+  tryShowcaseDefinition,
   homeWhyDefinition,
   homeProofDefinition,
   homeAboutDefinition,

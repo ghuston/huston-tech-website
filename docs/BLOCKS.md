@@ -1505,6 +1505,70 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 }
 ```
 
+## A film of the editing demo (`try-showcase`)
+
+A short silent film of the try-it demo on a phone, in a phone frame, with its steps as a numbered list under the heading. The film starts only when the visitor presses Play; with reduced motion it is four still pictures instead.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Words and steps on the left, the phone with the film on the right (stacked on phones).
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `line` | A line or two under the heading | yes | up to 220 characters |
+| `stepsLabel` | Name of the list of steps, for screen readers | yes | up to 60 characters |
+| `steps` | The four steps of the film | yes | 4 to 4 items |
+| `steps[].text` | What happens in this step | yes | up to 140 characters |
+| `steps[].alt` | What the still picture of this step shows (alt text) | yes | up to 160 characters |
+| `filmLabel` | Name of the film, for screen readers | yes | up to 80 characters |
+| `posterAlt` | What the picture before Play shows (alt text) | yes | up to 160 characters |
+| `playLabel` | Play button words | yes | up to 30 characters |
+| `pauseLabel` | Pause button words | yes | up to 30 characters |
+| `tryLink` | Link under the steps. Optional. Opens the page in try-it mode (an address ending in ?try-it). It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt). | no | button words up to 40 characters, and a link |
+
+**Motion:** No entrance motion. The film is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.
+
+**Example:**
+
+```json
+{
+  "heading": "A heading about the demo",
+  "line": "One or two plain sentences about what the film shows.",
+  "stepsLabel": "The steps in the film",
+  "steps": [
+    {
+      "text": "First thing that happens.",
+      "alt": "What the first still picture shows"
+    },
+    {
+      "text": "Second thing that happens.",
+      "alt": "What the second still picture shows"
+    },
+    {
+      "text": "Third thing that happens.",
+      "alt": "What the third still picture shows"
+    },
+    {
+      "text": "Fourth thing that happens.",
+      "alt": "What the fourth still picture shows"
+    }
+  ],
+  "filmLabel": "A film of the demo",
+  "posterAlt": "What the picture before Play shows",
+  "playLabel": "Play the film",
+  "pauseLabel": "Pause the film",
+  "tryLink": {
+    "label": "Try it yourself →",
+    "href": "/?try-it"
+  }
+}
+```
+
 ## Why hire me (`home-why`)
 
 A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.

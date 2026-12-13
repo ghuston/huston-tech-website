@@ -155,7 +155,7 @@ async function film({ args, baseUrl, tmp }) {
     const lead = Math.max(0, at() - 300);
     await shot("initial.png");
     const marks = [];
-    const headline = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+    const headline = page.locator('h1 [data-hl-f], [data-block="hero"] [data-hl-f="/title"]').first();
 
     // 1. Tap the headline, change the words (a touch screen types in the card at the top).
     marks.push({ startMs: at() - lead });
