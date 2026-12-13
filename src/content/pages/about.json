@@ -87,12 +87,24 @@
         "divider": true,
         "intro": "Every project runs the same three steps: **{stepsList}.** In practice:",
         "items": [
-          "**I listen first.** Before I suggest anything, I make sure I understand how your business actually works.",
-          "**I start with what you have.** New software isn't always the answer. Often the fix is a setting, a process or a connection between tools you already pay for.",
-          "**You see the price before I build.** The plan says what's included, what isn't, and what it costs.",
-          "**I try to break it before you see it.** Then I fix what broke.",
-          "**It's yours to take.** Your team is trained, the handoff is written down, and I hand everything over whenever you ask.",
-          "**I tell you the truth.** If you don't need a build, I'll say so."
+          {
+            "text": "**I listen first.** Before I suggest anything, I make sure I understand how your business actually works."
+          },
+          {
+            "text": "**I start with what you have.** New software isn't always the answer. Often the fix is a setting, a process or a connection between tools you already pay for."
+          },
+          {
+            "text": "**You see the price before I build.** The plan says what's included, what isn't, and what it costs."
+          },
+          {
+            "text": "**I try to break it before you see it.** Then I fix what broke."
+          },
+          {
+            "text": "**It's yours to take.** Your team is trained, the handoff is written down, and I hand everything over whenever you ask."
+          },
+          {
+            "text": "**I tell you the truth.** If you don't need a build, I'll say so."
+          }
         ],
         "quote": "about"
       }
@@ -104,13 +116,27 @@
         "heading": "What I bring",
         "divider": true,
         "items": [
-          "Website design and build, on fast hosting that I run for you",
-          "Zoho, deeply: CRM, Creator, Analytics, Books, Desk, Flow, Forms and the rest of the suite",
-          "Integrations and automations across many other tools",
-          "Dashboards and reporting people actually use",
-          "Requirements, process mapping, testing and training",
-          "Experience with healthcare and other sensitive data, where the agreements and access controls come first",
-          "Years of consulting experience across small businesses and large enterprises, and the boring certifications to go with it. I've seen how all kinds of small businesses, from therapists and interior design firms to wealth management and structural engineering, use technology to take the next step: automating the busywork so their people can get on with the real work."
+          {
+            "text": "Website design and build, on fast hosting that I run for you"
+          },
+          {
+            "text": "Zoho, deeply: CRM, Creator, Analytics, Books, Desk, Flow, Forms and the rest of the suite"
+          },
+          {
+            "text": "Integrations and automations across many other tools"
+          },
+          {
+            "text": "Dashboards and reporting people actually use"
+          },
+          {
+            "text": "Requirements, process mapping, testing and training"
+          },
+          {
+            "text": "Experience with healthcare and other sensitive data, where the agreements and access controls come first"
+          },
+          {
+            "text": "Years of consulting experience across small businesses and large enterprises, and the boring certifications to go with it. I've seen how all kinds of small businesses, from therapists and interior design firms to wealth management and structural engineering, use technology to take the next step: automating the busywork so their people can get on with the real work."
+          }
         ]
       }
     },
@@ -121,7 +147,10 @@
         "heading": "Off the clock",
         "width": "measure",
         "body": "I was born and raised in Southern California, and I'm recently married (September 2026). My wife and I like going on adventures, and my cat likes to supervise from a distance. I also play blues guitar and write songs, which turns out to be decent training for this work: listen first, keep time, and make the parts fit together. The rest of the time it's horror movies, video games, concerts, comedy shows and hunting down the best restaurants in town. I like building for people I'd want to work with anyway.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

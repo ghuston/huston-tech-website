@@ -14,8 +14,8 @@ export function ReadingGuideBlock({ content }: BlockProps<ContentOf<typeof readi
         </p>
         <ul className="mt-4 space-y-3 text-control leading-list">
           {content.items.map((item, index) => (
-            <li key={item} {...field(`/items/${index}`)}>
-              <Text>{item}</Text>
+            <li key={item.text} {...field(`/items/${index}/text`)}>
+              <Text>{item.text}</Text>
             </li>
           ))}
         </ul>

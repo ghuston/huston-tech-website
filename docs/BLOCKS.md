@@ -1256,7 +1256,7 @@ The top of an inner page: a small line above, the page headline and a short intr
 | `intro` | Introduction | no | up to 400 characters |
 | `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, and a link |
 | `introAfter` | After the link | no | up to 120 characters |
-| `cta` | Call button label. A button that opens the booking page. | no | up to 60 characters |
+| `cta` | Call button. A button; @booking is the site's booking link. | no | button words up to 60 characters, and a link |
 
 **Motion:** No entrance motion. The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25).
 
@@ -1288,7 +1288,7 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 | `line1` | Heading, line 1 (first voice) | no | up to 60 characters |
 | `line2` | Heading, line 2 (second voice) | no | up to 80 characters |
 | `body` | Sentence under the heading | no | up to 240 characters |
-| `cta` | Button label | yes | up to 60 characters |
+| `cta` | Button. @booking is the site's booking link. | yes | button words up to 60 characters, and a link |
 | `secondary` | Second link | no | button words up to 40 characters, and a link |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4); this section has none.
@@ -1300,7 +1300,10 @@ The last block of a page: a heading (one line, or two in the second voice), an o
   "line1": "A first line in the heading voice.",
   "line2": "A second line in the other voice.",
   "body": "One sentence that says what happens next.",
-  "cta": "A label that says what the button does",
+  "cta": {
+    "label": "A label that says what the button does",
+    "href": "@booking"
+  },
   "secondary": {
     "label": "Or send a quick note →",
     "href": "/contact"
@@ -1327,10 +1330,8 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
 | `subhead` | Pitch under the headline | yes | up to 320 characters |
 | `supportingLine` | One line of reassurance | yes | up to 60 characters |
-| `cta` | Call button label | yes | up to 60 characters |
-| `installLink` | Link beside the button | yes | a group of fields |
-| `installLink.label` | Link text | yes | up to 60 characters |
-| `installLink.href` | Section it jumps to, written #name | yes | up to 40 characters |
+| `cta` | Call button. @booking is the site's booking link. | yes | button words up to 60 characters, and a link |
+| `installLink` | Link beside the button. Usually jumps to a section of Home, written #name. | yes | button words up to 60 characters, and a link |
 | `stack` | The card stack. All names on the cards are invented stand-ins; no real person's data. | yes | a group of fields |
 | `stack.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
 | `stack.board` | The owner's board | yes | a group of fields |
@@ -1354,7 +1355,7 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | `stack.rule.undo` | The undo line | yes | up to 80 characters |
 | `stack.chip` | The chip | yes | a group of fields |
 | `stack.chip.figure` | Figure | yes | up to 30 characters |
-| `stack.chip.label` | Label | yes | up to 60 characters |
+| `stack.chip.text` | Words after the figure | yes | up to 60 characters |
 
 **Motion:** No entrance motion. Keeps this site's own headline rise and stack motion (STYLE-GUIDE §5, §9); the first block never waits on scroll.
 
@@ -1367,10 +1368,13 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
   "line2": "and a second in the other.",
   "subhead": "Two sentences that say what you build and how it works for the client.",
   "supportingLine": "One short line of reassurance.",
-  "cta": "Book a free 20-minute call →",
+  "cta": {
+    "label": "Book a free 20-minute call →",
+    "href": "@booking"
+  },
   "installLink": {
     "label": "See what I'm working on ↘",
-    "href": "#installing"
+    "href": "/#installing"
   },
   "stack": {
     "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
@@ -1402,7 +1406,7 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
     },
     "chip": {
       "figure": "Notes saved",
-      "label": "Follow-up set for Friday"
+      "text": "Follow-up set for Friday"
     }
   }
 }
@@ -1433,9 +1437,7 @@ A heading with the things an owner says and what the system does, the app's phon
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 | `line` | Closing sentence | yes | up to 320 characters |
-| `link` | Link under the sentence | yes | a group of fields |
-| `link.label` | Link text | yes | up to 60 characters |
-| `link.href` | Link | yes | a link (see Page rules) |
+| `link` | Link under the sentence | yes | button words up to 60 characters, and a link |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the talk pairs play once in view.
 
@@ -1582,9 +1584,8 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 | `teasers` | Case-study teasers | yes | 1 to 4 items |
 | `teasers[].name` | Project | yes | up to 60 characters |
 | `teasers[].body` | One sentence | yes | up to 200 characters |
-| `teasers[].href` | Page and section it links to | yes | a link (see Page rules) |
+| `teasers[].link` | Link. Usually a project on Past work, written /past-work#name. | yes | button words up to 40 characters, and a link |
 | `teasers[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
-| `teaserLinkLabel` | Link text on every teaser | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the score chips pop in once in view.
 
@@ -1606,14 +1607,16 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
     {
       "name": "Hideout Fitness",
       "body": "An owner dashboard for retention, revenue and profit by coach and client.",
-      "href": "/past-work#hideout-fitness",
+      "link": {
+        "label": "Read the project →",
+        "href": "/past-work#hideout-fitness"
+      },
       "image": {
         "src": "/images/examples/vase-and-pears.jpg",
         "alt": "Abstract still life: a pale vase and two pears in soft window light"
       }
     }
-  ],
-  "teaserLinkLabel": "Read the project →"
+  ]
 }
 ```
 
@@ -1772,9 +1775,7 @@ The article list on Insights: a row of categories once there are articles, and u
 | --- | --- | --- | --- |
 | `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items, each up to 40 characters |
 | `emptyText` | Line shown while there are no articles | yes | up to 160 characters |
-| `askLink` | Link after that line | yes | a group of fields |
-| `askLink.label` | Link text | yes | up to 40 characters |
-| `askLink.href` | Link | yes | a link (see Page rules) |
+| `askLink` | Link after that line | yes | button words up to 40 characters, and a link |
 
 **Motion:** No entrance motion. Plain list and text with no motion of its own (STYLE-GUIDE §9.4); it shows at once.
 
@@ -1815,7 +1816,7 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 | `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, and a link |
 | `afterLink` | After the link | no | up to 40 characters |
 | `more` | Link under the paragraph | no | button words up to 40 characters, and a link |
-| `cta` | Call button label. A button that opens the booking page, under the paragraph. | no | up to 60 characters |
+| `cta` | Call button. A button under the paragraph; @booking is the site's booking link. | no | button words up to 60 characters, and a link |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -1890,7 +1891,8 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `intro` | Sentence above the list. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 300 characters |
-| `items` | List items | yes | 1 to 12 items, each up to 700 characters |
+| `items` | List items | yes | 1 to 12 items |
+| `items[].text` | Words | yes | up to 700 characters |
 | `quote` | Client quote under the list. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -1902,7 +1904,9 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
   "heading": "What working with me is like",
   "intro": "Every project runs the same three steps. In practice:",
   "items": [
-    "**I listen first.** Before I suggest anything, I make sure I understand."
+    {
+      "text": "**I listen first.** Before I suggest anything, I make sure I understand."
+    }
   ]
 }
 ```
@@ -2193,7 +2197,8 @@ A white panel under the page hero with a title and a short list of what each kin
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Panel title | yes | up to 60 characters |
-| `items` | Items | yes | 1 to 5 items, each up to 300 characters |
+| `items` | Items | yes | 1 to 5 items |
+| `items[].text` | Words | yes | up to 300 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this panel has none.
 
@@ -2203,7 +2208,9 @@ A white panel under the page hero with a title and a short list of what each kin
 {
   "title": "How to read this page",
   "items": [
-    "**First kind of work:** what it means."
+    {
+      "text": "**First kind of work:** what it means."
+    }
   ]
 }
 ```
@@ -2225,7 +2232,8 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | `heading` | Heading | yes | up to 60 characters |
 | `paragraphs` | Paragraphs beside the drawing | yes | 1 to 3 items, each up to 500 characters |
 | `includesHeading` | Heading above the list | yes | up to 60 characters |
-| `includes` | What is included | yes | 1 to 8 items, each up to 200 characters |
+| `includes` | What is included | yes | 1 to 8 items |
+| `includes[].text` | Words | yes | up to 200 characters |
 | `details` | Details under the list | yes | 1 to 4 items, each up to 600 characters |
 | `cta` | Button | yes | a group of fields |
 | `cta.label` | Button label | yes | up to 40 characters |
@@ -2243,7 +2251,9 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
   ],
   "includesHeading": "What's included",
   "includes": [
-    "A custom design"
+    {
+      "text": "A custom design"
+    }
   ],
   "details": [
     "**Price:** fixed, and agreed in writing before I start."
@@ -2483,7 +2493,8 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 100 characters |
 | `intro` | Sentence under the heading | yes | up to 400 characters |
-| `snapshots` | Snapshots | yes | 1 to 12 items, each up to 500 characters |
+| `snapshots` | Snapshots | yes | 1 to 12 items |
+| `snapshots[].text` | Words | yes | up to 500 characters |
 | `footnote` | Small print | yes | up to 400 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -2495,7 +2506,9 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
   "heading": "Before Huston Logic",
   "intro": "A sentence about the earlier work. A few snapshots:",
   "snapshots": [
-    "**A client type:** what I did."
+    {
+      "text": "**A client type:** what I did."
+    }
   ],
   "footnote": "A line of small print."
 }

@@ -1890,11 +1890,11 @@
         },
         {
           "name": "cta",
-          "kind": "text",
-          "label": "Call button label",
-          "help": "A button that opens the booking page.",
+          "kind": "action",
+          "label": "Call button",
+          "help": "A button; @booking is the site's booking link.",
           "required": false,
-          "max": 60
+          "labelMax": 60
         }
       ],
       "example": {
@@ -1960,10 +1960,11 @@
         },
         {
           "name": "cta",
-          "kind": "text",
-          "label": "Button label",
+          "kind": "action",
+          "label": "Button",
+          "help": "@booking is the site's booking link.",
           "required": true,
-          "max": 60
+          "labelMax": 60
         },
         {
           "name": "secondary",
@@ -1977,7 +1978,10 @@
         "line1": "A first line in the heading voice.",
         "line2": "A second line in the other voice.",
         "body": "One sentence that says what happens next.",
-        "cta": "A label that says what the button does",
+        "cta": {
+          "label": "A label that says what the button does",
+          "href": "@booking"
+        },
         "secondary": {
           "label": "Or send a quick note →",
           "href": "/contact"
@@ -2047,32 +2051,19 @@
         },
         {
           "name": "cta",
-          "kind": "text",
-          "label": "Call button label",
+          "kind": "action",
+          "label": "Call button",
+          "help": "@booking is the site's booking link.",
           "required": true,
-          "max": 60
+          "labelMax": 60
         },
         {
           "name": "installLink",
-          "kind": "object",
+          "kind": "action",
           "label": "Link beside the button",
+          "help": "Usually jumps to a section of Home, written #name.",
           "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Link text",
-              "required": true,
-              "max": 60
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Section it jumps to, written #name",
-              "required": true,
-              "max": 40
-            }
-          ]
+          "labelMax": 60
         },
         {
           "name": "stack",
@@ -2248,9 +2239,9 @@
                   "max": 30
                 },
                 {
-                  "name": "label",
+                  "name": "text",
                   "kind": "text",
-                  "label": "Label",
+                  "label": "Words after the figure",
                   "required": true,
                   "max": 60
                 }
@@ -2265,10 +2256,13 @@
         "line2": "and a second in the other.",
         "subhead": "Two sentences that say what you build and how it works for the client.",
         "supportingLine": "One short line of reassurance.",
-        "cta": "Book a free 20-minute call →",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
         "installLink": {
           "label": "See what I'm working on ↘",
-          "href": "#installing"
+          "href": "/#installing"
         },
         "stack": {
           "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
@@ -2300,7 +2294,7 @@
           },
           "chip": {
             "figure": "Notes saved",
-            "label": "Follow-up set for Friday"
+            "text": "Follow-up set for Friday"
           }
         }
       }
@@ -2431,24 +2425,10 @@
         },
         {
           "name": "link",
-          "kind": "object",
+          "kind": "action",
           "label": "Link under the sentence",
           "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Link text",
-              "required": true,
-              "max": 60
-            },
-            {
-              "name": "href",
-              "kind": "link",
-              "label": "Link",
-              "required": true
-            }
-          ]
+          "labelMax": 60
         }
       ],
       "example": {
@@ -2791,10 +2771,12 @@
                 "max": 200
               },
               {
-                "name": "href",
-                "kind": "link",
-                "label": "Page and section it links to",
-                "required": true
+                "name": "link",
+                "kind": "action",
+                "label": "Link",
+                "help": "Usually a project on Past work, written /past-work#name.",
+                "required": true,
+                "labelMax": 40
               },
               {
                 "name": "image",
@@ -2806,13 +2788,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "teaserLinkLabel",
-          "kind": "text",
-          "label": "Link text on every teaser",
-          "required": true,
-          "max": 40
         }
       ],
       "example": {
@@ -2830,14 +2805,16 @@
           {
             "name": "Hideout Fitness",
             "body": "An owner dashboard for retention, revenue and profit by coach and client.",
-            "href": "/past-work#hideout-fitness",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#hideout-fitness"
+            },
             "image": {
               "src": "/images/examples/vase-and-pears.jpg",
               "alt": "Abstract still life: a pale vase and two pears in soft window light"
             }
           }
-        ],
-        "teaserLinkLabel": "Read the project →"
+        ]
       }
     },
     {
@@ -3168,24 +3145,10 @@
         },
         {
           "name": "askLink",
-          "kind": "object",
+          "kind": "action",
           "label": "Link after that line",
           "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Link text",
-              "required": true,
-              "max": 40
-            },
-            {
-              "name": "href",
-              "kind": "link",
-              "label": "Link",
-              "required": true
-            }
-          ]
+          "labelMax": 40
         }
       ],
       "example": {
@@ -3280,11 +3243,11 @@
         },
         {
           "name": "cta",
-          "kind": "text",
-          "label": "Call button label",
-          "help": "A button that opens the booking page, under the paragraph.",
+          "kind": "action",
+          "label": "Call button",
+          "help": "A button under the paragraph; @booking is the site's booking link.",
           "required": false,
-          "max": 60
+          "labelMax": 60
         }
       ],
       "example": {
@@ -3448,10 +3411,18 @@
             "max": 12
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Item",
             "required": true,
-            "max": 700
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 700
+              }
+            ]
           }
         },
         {
@@ -3472,7 +3443,9 @@
         "heading": "What working with me is like",
         "intro": "Every project runs the same three steps. In practice:",
         "items": [
-          "**I listen first.** Before I suggest anything, I make sure I understand."
+          {
+            "text": "**I listen first.** Before I suggest anything, I make sure I understand."
+          }
         ]
       }
     },
@@ -4127,17 +4100,27 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Item",
             "required": true,
-            "max": 300
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 300
+              }
+            ]
           }
         }
       ],
       "example": {
         "title": "How to read this page",
         "items": [
-          "**First kind of work:** what it means."
+          {
+            "text": "**First kind of work:** what it means."
+          }
         ]
       }
     },
@@ -4207,10 +4190,18 @@
             "max": 8
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Item",
             "required": true,
-            "max": 200
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 200
+              }
+            ]
           }
         },
         {
@@ -4260,7 +4251,9 @@
         ],
         "includesHeading": "What's included",
         "includes": [
-          "A custom design"
+          {
+            "text": "A custom design"
+          }
         ],
         "details": [
           "**Price:** fixed, and agreed in writing before I start."
@@ -4932,10 +4925,18 @@
             "max": 12
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Snapshot",
             "required": true,
-            "max": 500
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 500
+              }
+            ]
           }
         },
         {
@@ -4950,7 +4951,9 @@
         "heading": "Before Huston Logic",
         "intro": "A sentence about the earlier work. A few snapshots:",
         "snapshots": [
-          "**A client type:** what I did."
+          {
+            "text": "**A client type:** what I did."
+          }
         ],
         "footnote": "A line of small print."
       }

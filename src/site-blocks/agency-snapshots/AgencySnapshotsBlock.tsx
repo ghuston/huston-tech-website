@@ -20,10 +20,10 @@ export function AgencySnapshotsBlock({ content, anchor, headingId }: BlockProps<
         </p>
         <ul className="hl-leads mt-8 max-w-wide">
           {content.snapshots.map((snapshot, index) => (
-            <li key={snapshot}>
+            <li key={snapshot.text}>
               {index > 0 ? <FadingDivider className="my-6" /> : null}
-              <p className="text-control leading-list" {...field(`/snapshots/${index}`)}>
-                <Text>{snapshot}</Text>
+              <p className="text-control leading-list" {...field(`/snapshots/${index}/text`)}>
+                <Text>{snapshot.text}</Text>
               </p>
             </li>
           ))}

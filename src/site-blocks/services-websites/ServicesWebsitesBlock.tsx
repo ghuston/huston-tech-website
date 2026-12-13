@@ -26,7 +26,7 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
         <h3 className="font-ui text-head font-bold leading-tight tracking-head mt-10" {...field("/includesHeading")}>
           <Text>{content.includesHeading}</Text>
         </h3>
-        <DotList items={content.includes} pointer="/includes" className="mt-5 max-w-measure" />
+        <DotList items={content.includes.map((item) => item.text)} pointer="/includes" itemField="/text" className="mt-5 max-w-measure" />
         <div className="mt-8 max-w-measure space-y-4 text-control leading-list">
           {content.details.map((detail, index) => (
             <p key={detail} {...field(`/details/${index}`)}>

@@ -10,7 +10,7 @@ export const closingCallDefinition = defineBlock({
     line1: { kind: "text", label: "Heading, line 1 (first voice)", max: 60, required: false },
     line2: { kind: "text", label: "Heading, line 2 (second voice)", max: 80, required: false },
     body: { kind: "text", label: "Sentence under the heading", max: 240, required: false },
-    cta: { kind: "text", label: "Button label", max: 60 },
+    cta: { kind: "action", label: "Button", labelMax: 60, help: "@booking is the site's booking link." },
     secondary: { kind: "action", label: "Second link", labelMax: 40, required: false },
   },
   variants: [{ name: "default", description: "Left-aligned, with a soft seam glow along its top edge." }],
@@ -20,7 +20,7 @@ export const closingCallDefinition = defineBlock({
     line1: "A first line in the heading voice.",
     line2: "A second line in the other voice.",
     body: "One sentence that says what happens next.",
-    cta: "A label that says what the button does",
+    cta: { label: "A label that says what the button does", href: "@booking" },
     secondary: { label: "Or send a quick note →", href: "/contact" },
   },
 });

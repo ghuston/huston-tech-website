@@ -11,7 +11,7 @@ export const pageHeroDefinition = defineBlock({
     intro: { kind: "text", label: "Introduction", max: 400, required: false },
     introLink: { kind: "action", label: "Link inside the introduction", labelMax: 80, required: false, help: "Sits right after the introduction text; the words that follow it go in 'After the link'." },
     introAfter: { kind: "text", label: "After the link", max: 120, required: false },
-    cta: { kind: "text", label: "Call button label", max: 60, required: false, help: "A button that opens the booking page." },
+    cta: { kind: "action", label: "Call button", labelMax: 60, required: false, help: "A button; @booking is the site's booking link." },
   },
   variants: [{ name: "default", description: "Left-aligned, with the ring and a green glow in the top-right corner." }],
   placement: { position: "first", maxPerPage: 1, rhythm: "hero" },

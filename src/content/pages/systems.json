@@ -18,7 +18,10 @@
         "eyebrow": "Systems",
         "title": "A system you run by talking.",
         "intro": "Big companies are rebuilding how they work around AI. I do the same for a business your size. It starts with the part most owners carry in their heads: sales follow-up.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     },
     {
@@ -168,7 +171,10 @@
       "content": {
         "heading": "Start with the free call.",
         "body": "I'll show it to you on my phone. The demo takes 90 seconds.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

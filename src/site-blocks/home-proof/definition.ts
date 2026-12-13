@@ -35,12 +35,11 @@ export const homeProofDefinition = defineBlock({
         fields: {
           name: { kind: "text", label: "Project", max: 60 },
           body: { kind: "text", label: "One sentence", max: 200 },
-          href: { kind: "link", label: "Page and section it links to" },
+          link: { kind: "action", label: "Link", labelMax: 40, help: "Usually a project on Past work, written /past-work#name." },
           image: { kind: "image", shape: "16:9", label: "Screenshot", help: "Shown at its own shape, never cropped." },
         },
       },
     },
-    teaserLinkLabel: { kind: "text", label: "Link text on every teaser", max: 40 },
   },
   variants: [{ name: "default", description: "Heading and tag, three quotes, score chips, then two teaser cards side by side." }],
   notInPicker: "Its client quotes are the ones chosen for the Home page.",
@@ -56,10 +55,9 @@ export const homeProofDefinition = defineBlock({
       {
         name: "Hideout Fitness",
         body: "An owner dashboard for retention, revenue and profit by coach and client.",
-        href: "/past-work#hideout-fitness",
+        link: { label: "Read the project →", href: "/past-work#hideout-fitness" },
         image: { src: "/images/examples/vase-and-pears.jpg", alt: "Abstract still life: a pale vase and two pears in soft window light" },
       },
     ],
-    teaserLinkLabel: "Read the project →",
   },
 });

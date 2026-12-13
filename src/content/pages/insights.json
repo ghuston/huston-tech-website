@@ -35,7 +35,10 @@
       "type": "closing-call",
       "content": {
         "heading": "Rather talk it through?",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

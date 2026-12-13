@@ -21,10 +21,13 @@
         "line2": "you never signed up for.",
         "subhead": "I build the systems that handle them, starting with sales follow-up you run by talking to your phone. I host it for you, and it changes when you tell it to.",
         "supportingLine": "AI-accelerated, checked by hand.",
-        "cta": "Book a free 20-minute call →",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
         "installLink": {
           "label": "See what I'm installing now ↘",
-          "href": "#installing"
+          "href": "/#installing"
         },
         "stack": {
           "ariaLabel": "The owner's board in front, with a new follow-up for Dana. Around it: the spoken note that created it, a brief before the next call, and a rule added by asking.",
@@ -68,7 +71,7 @@
           },
           "chip": {
             "figure": "Notes saved",
-            "label": "Follow-up set for Friday"
+            "text": "Follow-up set for Friday"
           }
         }
       }
@@ -215,7 +218,10 @@
           {
             "name": "Hideout Fitness",
             "body": "An owner dashboard for retention, revenue and profit by coach and client.",
-            "href": "/past-work#hideout-fitness",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#hideout-fitness"
+            },
             "image": {
               "src": "/images/work/systems-1.webp",
               "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
@@ -224,14 +230,16 @@
           {
             "name": "Irvine Family Counseling",
             "body": "A staff app, payroll submissions and dashboards for a 10-practitioner practice.",
-            "href": "/past-work#irvine-family-counseling",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#irvine-family-counseling"
+            },
             "image": {
               "src": "/images/work/systems-3.webp",
               "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
             }
           }
-        ],
-        "teaserLinkLabel": "Read the project →"
+        ]
       }
     },
     {
@@ -256,7 +264,10 @@
         "line1": "Twenty minutes.",
         "line2": "Worst case, you get one good idea.",
         "body": "Tell me what keeps landing on your plate. If I'm not the right person, I'll tell you who is.",
-        "cta": "Book a free 20-minute call →",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
         "secondary": {
           "label": "Or send a quick note →",
           "href": "/contact"

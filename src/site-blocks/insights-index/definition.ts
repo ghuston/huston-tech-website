@@ -15,14 +15,7 @@ export const insightsIndexDefinition = defineBlock({
       of: { kind: "text", label: "Category", max: 40, editInPlace: false },
     },
     emptyText: { kind: "text", label: "Line shown while there are no articles", max: 160 },
-    askLink: {
-      kind: "object",
-      label: "Link after that line",
-      fields: {
-        label: { kind: "text", label: "Link text", max: 40 },
-        href: { kind: "link", label: "Link" },
-      },
-    },
+    askLink: { kind: "action", label: "Link after that line", labelMax: 40 },
   },
   variants: [{ name: "default", description: "The category row (when there are articles), then the line." }],
   notInPicker: "It lists your articles, which live on the Insights page.",

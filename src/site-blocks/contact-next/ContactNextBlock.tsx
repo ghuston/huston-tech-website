@@ -1,6 +1,7 @@
 import { Container } from "@/components/hl/Container";
 import { TextLink } from "@/components/hl/TextLink";
-import { field } from "@/edit-mode/markers";
+import { BUSINESS_KEY } from "@/edit-mode/doc-keys";
+import { docMark, field } from "@/edit-mode/markers";
 import { Marked } from "@/edit-mode/Marked";
 import { getBusiness } from "@/lib/settings";
 import type { BlockProps } from "@/blocks/types";
@@ -30,9 +31,11 @@ export function ContactNextBlock({ content, headingId }: BlockProps<ContentOf<ty
         <p className="mt-8 flex flex-wrap items-center gap-x-2 text-control">
           <Marked mark={field("/emailLabel")}>{content.emailLabel}</Marked>{" "}
           {email ? (
-            <TextLink inline href={`mailto:${email}`}>
-              {email}
-            </TextLink>
+            <span {...docMark(BUSINESS_KEY)}>
+              <TextLink inline href={`mailto:${email}`} mark={field("/email")}>
+                {email}
+              </TextLink>
+            </span>
           ) : null}
         </p>
       </Container>

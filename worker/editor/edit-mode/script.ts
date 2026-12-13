@@ -699,6 +699,10 @@ export const EDIT_SCRIPT = String.raw`"use strict";
 
   function makeEditable(slot) {
     var node = slot.node;
+    /* Words drawn inside a picture (role="img", whose children screen readers skip) can be changed: while editing, the picture
+       becomes a labelled group so a screen reader reaches them; data-hl-art keeps the rest of it a picture of the design. */
+    var pic = node.closest("[role=img]");
+    if (pic) { pic.setAttribute("role", "group"); pic.setAttribute("data-hl-art", ""); }
     node.setAttribute("data-hl-editable", "");
     node.setAttribute("tabindex", "0");
     node.setAttribute("aria-describedby", "hl-edit-hint");
@@ -1426,7 +1430,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       }
       /* A drawing or decoration (an SVG, a picture drawn in HTML with role="img", or anything hidden from screen readers) is part of the design too.
          Never a control inside one (a button, a form field), and never the whole section. */
-      var art = t.closest("svg,[role=img],[aria-hidden=true]");
+      var art = t.closest("svg,[role=img],[aria-hidden=true],[data-hl-art]");
       var control = t.closest("button,input,select,textarea,summary,[tabindex]");
       if (art && control && art.contains(control)) art = null;
       if (art && art !== wrap && wrap.contains(art)) {
@@ -1678,8 +1682,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     addAct(host, "Change its description", function () { altView(ps); }, "", "alt");
     showView({ id: "image", title: "Image", sub: ps.field.label, nodes: screenNodes(host, ctx) });
   }
+  /* Only a button field (an "action": its label ends ": button text") takes a new link; the draft route refuses any other. */
   function linkable(slot) {
-    return /\/label$/.test(String(slot.ptr)) && slot.target === pagePath && slot.hrefOrig !== null;
+    return /\/label$/.test(String(slot.ptr)) && / button text$/.test(String(slot.field.label || "")) && slot.target === pagePath && slot.hrefOrig !== null;
   }
   function buttonView(ctx) {
     var slot = ctx.slot;
