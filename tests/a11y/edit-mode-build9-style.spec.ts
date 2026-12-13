@@ -5,6 +5,9 @@ import { assets, axeClean, brandColors, brandFixedRefusal, chooseFile, headline,
 // the sheet out of the way: a short peek (heading, the picked row, Show the sheet) for four seconds or until tapped, and the changed
 // part of the page above the sheet. Owner and demo run the same checks, at 390 wide. With reduced motion there is no peek: the sheet stays
 // and the page scrolls the change above it.
+/** The page's look: its brand color and its heading font. A look may change either (a site whose approved palette is one color keeps it, and changes the fonts). */
+const lookOf = (page: Page): Promise<string> =>
+  page.evaluate(() => `${getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim()} ${getComputedStyle(document.querySelector("h1, h2") ?? document.body).fontFamily}`);
 const green = (page: Page): Promise<string> => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim());
 const rust = (page: Page): Promise<string> => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-rust").trim());
 const rgb = (hex: string): string => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
@@ -75,7 +78,7 @@ for (const mode of MODES) {
         const style = await toStyle(page, touch);
         if (await brandFixedRefusal(style)) return;
         const before = await green(page);
-        const target = style.getByRole("button", { name: brandColors("owner").otherName });
+        const target = style.getByRole("button", { name: brandColors(mode.name === "owner" ? "owner" : "site").otherName });
         await press(target, touch);
         await expect(peeking(page)).toBeVisible();
         const sheetNow = peeking(page);
@@ -96,7 +99,7 @@ for (const mode of MODES) {
         await expect(peeking(page)).toHaveCount(0, { timeout: 7000 });
         await expect(sheet(page, "Style").getByRole("group", { name: "Your style now" })).toBeVisible();
         await expect(sheet(page, "Style").locator(":focus")).toHaveCount(1);
-        await expect(sheet(page, "Style").getByRole("button", { name: brandColors("owner").otherName })).toBeFocused();
+        await expect(sheet(page, "Style").getByRole("button", { name: brandColors(mode.name === "owner" ? "owner" : "site").otherName })).toBeFocused();
         expect(await green(page)).toBe(after);
       });
 
@@ -149,19 +152,19 @@ for (const mode of MODES) {
         const touch = isTouch(testInfo);
         const style = await toStyle(page, touch);
         if (await brandFixedRefusal(style)) return;
-        const original = await green(page);
+        const original = await lookOf(page);
         const group = style.getByRole("group", { name: "Looks" });
         await press(group.getByRole("button", { name: /^Try the look / }).first(), touch);
         await expect(peeking(page)).toBeVisible();
         await expect(peeking(page).locator(".peektext").filter({ hasText: /^Look: / })).toBeVisible();
-        await expect.poll(() => green(page)).not.toBe(original);
+        await expect.poll(() => lookOf(page)).not.toBe(original);
         await expectShownAboveSheet(page);
         await press(peeking(page).getByRole("button", { name: "Show the sheet" }), touch);
         const back = sheet(page, "Style").getByRole("button", { name: "Take it back" });
         await press(back, touch);
         await expect(peeking(page)).toBeVisible();
         await expect(peeking(page).locator(".peektext")).toBeVisible();
-        await expect.poll(() => green(page)).toBe(original);
+        await expect.poll(() => lookOf(page)).toBe(original);
         await expectShownAboveSheet(page);
       });
 
@@ -190,7 +193,7 @@ for (const mode of MODES) {
         const touch = isTouch(testInfo);
         const style = await toStyle(page, touch);
         if (await brandFixedRefusal(style)) return;
-        await press(style.getByRole("button", { name: brandColors("owner").otherName }), touch);
+        await press(style.getByRole("button", { name: brandColors(mode.name === "owner" ? "owner" : "site").otherName }), touch);
         const sheetNow = peeking(page);
         await expect(sheetNow).toBeVisible();
         const boxes = await sheetNow.locator("button:visible").evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect()));
@@ -210,7 +213,7 @@ for (const mode of MODES) {
         const style = await toStyle(page, touch);
         if (await brandFixedRefusal(style)) return;
         const before = await green(page);
-        await press(style.getByRole("button", { name: brandColors("owner").otherName }), touch);
+        await press(style.getByRole("button", { name: brandColors(mode.name === "owner" ? "owner" : "site").otherName }), touch);
         await expect.poll(() => green(page)).not.toBe(before);
         await expect(peeking(page)).toHaveCount(0);
         await expect(sheet(page, "Style")).toBeVisible();

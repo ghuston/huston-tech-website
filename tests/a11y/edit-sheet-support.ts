@@ -333,7 +333,7 @@ export function brandColors(from: "site" | "owner" = "site"): { current: string;
   const approvedOther = approved.find((c) => c !== current);
   // A brand with one approved color has nothing else approved to pick: the Style screen then offers its other swatches (readable ones,
   // after the approved set), and picking one works but warns that it is outside the approved colors.
-  const other = approvedOther ?? BRAND_SWATCHES.map((c) => c.toLowerCase()).find((c) => c !== current && c !== "#f5e663");
+  const other = approvedOther ?? BRAND_SWATCHES.map((c) => c.toLowerCase()).find((c) => c !== current && c === "#334155");
   if (!other) throw new Error("The Style screen offers no other brand color for the specs to pick.");
   const named = (hex: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${approvedOther ? ", approved" : "$"}$`);
   const currentNamed = new RegExp(`^Brand color: .*\\(${current}\\), approved$`);
