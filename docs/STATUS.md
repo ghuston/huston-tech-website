@@ -12,7 +12,8 @@ Updated 2026-12-13 (read from GitHub; cloud session).
   the live site (previews have it) until the new editor PR merges.
 - **Open:** #92, the new editor: the site template's Edit mode builds 4, 5 and 6 (the tile sheet, files, list items, words
   in pictures), this site's own buttons, lists and card stack words made tappable, and try-it on. It holds all of #91,
-  which is closed. Not queued for auto-merge: Grant looks at its preview on his iPhone first.
+  which is closed. Not queued for auto-merge: Grant looks at its preview on his iPhone first. Its `a11y` check ran into
+  the suite's 10 minute cap on one CI worker (no test failed); CI now runs the suite on 2 workers (Grant, 2026-12-13).
 - **What visitors get when #92 merges:** a "Try editing this site →" link on Home (under the two doors) and the demo at
   `?try-it` on any page. Everything else is pixel-identical to `main` (22 of 22 screens and the 404, at 390 and 1440).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
@@ -24,7 +25,7 @@ Updated 2026-12-13 (read from GitHub; cloud session).
   `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 7 to 9). No dependency added or upgraded.
+- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). No dependency added or upgraded.
 
 ## Needs Grant
 
@@ -35,21 +36,18 @@ In order:
    the 12-step list in the run summary, then `docs/EDITING.md`, "Check it on a real phone" if you want the full 21.
    Then say merge: its merge makes try-it public on hustonlogic.com. WebKit could not be installed in the cloud, so
    `npm run test:sheet` on the Mac is the Safari-engine check (after `npx playwright install webkit`).
-2. **Decide: the a11y suite's 10 minute cap** (`globalTimeout` in `playwright.config.ts`, CI behavior). The suite is
-   about 370 tests on one CI worker: #91 ran 320 in 7.7 minutes, #92's first run stopped at the cap after 318 (a slower
-   runner). Raising the cap to 14 minutes stays inside the job's 15 minute limit in `ci.yml`; say if you want it.
-3. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
+2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
-4. **Decide: `sameAs` in the homepage JSON-LD.** The template's search basics publish the social links (your LinkedIn)
+3. **Decide: `sameAs` in the homepage JSON-LD.** The template's search basics publish the social links (your LinkedIn)
    as the Organization's `sameAs`; AGENTS.md says no social profiles until confirmed, so the site's JSON-LD is unchanged.
-5. **Launch gate:** production builds run `npm run build:launch`. The 6 placeholders in `src/content/booking.json` and
+4. **Launch gate:** production builds run `npm run build:launch`. The 6 placeholders in `src/content/booking.json` and
    `gift-cards.json` are skipped while booking and payments are off; turning either on needs them written first.
-6. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
+5. **If not done yet:** make one random value (`openssl rand -base64 32`) and set it as `INTAKE_SECRET` in this repo
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
    hustonlogic.com/contact (the email should say "Saved to: the Pipeline app"), then ask me to make it required.
-7. **Turn the site editor on** (template `docs/EDITING.md`, steps a to g; values go in `site.config.ts` `editor`, never
+6. **Turn the site editor on** (template `docs/EDITING.md`, steps a to g; values go in `site.config.ts` `editor`, never
    in chat or a PR description):
    - a. GitHub App on the `ghuston` account (the repo is `ghuston/huston-tech-website`, not the `huston-logic` org):
      name `Huston Logic editor`, homepage `https://hustonlogic.com`, webhook off, permissions exactly as EDITING.md
@@ -68,18 +66,18 @@ In order:
    - g. Test: sign in at `https://hustonlogic.com/owner`, add the Claude connector `https://hustonlogic.com/mcp`, make
      one small change, ask "is it live yet?", check `https://hustonlogic.com/site-version.json` names the merge, try a
      preview and an undo, and check `https://hustonlogic.com/blocks` is a 404. Note the yes-to-live time.
-8. **Turn uploads on** (after step 7; EDITING.md steps h to l): `npx wrangler r2 bucket create huston-site-uploads`
+7. **Turn uploads on** (after step 6; EDITING.md steps h to l): `npx wrangler r2 bucket create huston-site-uploads`
    (private); `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; check Cloudflare
    Images is available; `site.config.ts` `editor.uploads`: `bucket` `"huston-site-uploads"`, then `enabled: true`,
    `npm run sync:config`, PR, merge; then from a phone at `/owner`: an iPhone photo shows upright, a PDF downloads, a
    video is refused.
-9. **Edit mode for you** (after 7 and 8): `editor.editMode.enabled: true`, `check:config`, PR, merge, walk it on a phone
+8. **Edit mode for you** (after 6 and 7): `editor.editMode.enabled: true`, `check:config`, PR, merge, walk it on a phone
    (template `docs/EDITING.md`, "Edit mode"). The ask box later needs an Anthropic key with a spend limit
    (`ANTHROPIC_API_KEY`); the try-it demo ask its own (`TRY_IT_ANTHROPIC_API_KEY`) and privacy wording.
-10. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
+9. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
    each with the header row `Received (UTC) | Form | Name | Email | Answers | Mode`. No new secret.
-11. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
-12. **Decide** (none blocks a merge):
+10. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
+11. **Decide** (none blocks a merge):
    - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
      uses them (today they are 404s; their code and tests are in place).
    - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
@@ -87,7 +85,7 @@ In order:
    - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
    - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
    - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
-13. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
+12. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
     "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
     wording ("the Huston Tech site").
 
@@ -129,4 +127,10 @@ block changes touched the same files); three review agents. #92 holds #91 and po
 | Wall-clock time | about 1 hour 15 minutes to the PR (03:41 to 04:40 UTC), plus CI |
 | Commits | 5 on #92 after #91's 15 (port, blocks, specs, review fixes, this STATUS) |
 | Time in checks | about 40 minutes (`check:fast` 6 times, `check` once, 9 builds incl. 3 production, the a11y suite 3 full runs plus 6 targeted, two screenshot gates) |
-| Time waiting on CI | about 25 minutes (#92: 04:39 to 04:51 UTC, `a11y` stopped at its 10 minute cap; then the STATUS push) |
+| Time waiting on CI | about 40 minutes over three `a11y` runs that stopped at the 10 minute cap (04:39 to 05:18 UTC) |
+
+Follow-up (05:57 UTC on): the `a11y` failures were the suite's 10 minute `globalTimeout` on one CI worker, not a test:
+three runs stopped at 318, 276 and 271 passed with none failing. Unchanged specs ran 17 to 34% slower per test than on
+#91's run, and build 6 adds about 60 tests. Grant chose 2 CI workers (`playwright.config.ts`); the cap and every test
+and assertion are unchanged. The suite as CI runs it (`CI=1`, 2 workers) passed here: 368 passed, 56 skipped, 5.3 minutes.
+`npm run build:launch` passed again.
