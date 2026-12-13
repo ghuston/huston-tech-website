@@ -166,6 +166,8 @@ export const isTouch = (testInfo: TestInfo): boolean => testInfo.project.name !=
 
 /** A tap on a touch screen, a click with the mouse. */
 export async function press(target: Locator, touch: boolean): Promise<void> {
+  // Centered at once, so the sticky header and the bar never lie over the thing (the site scrolls smoothly, and a minimal scroll can stop under them).
+  await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" })).catch(() => undefined);
   if (touch) await target.tap();
   else await target.click();
 }

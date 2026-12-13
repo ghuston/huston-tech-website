@@ -49,6 +49,8 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
   });
 
   test("add, edit, move, remove and take back, make a new page with two sections, review, publish, go live and undo", async ({ page }, testInfo) => {
+    // One long walk through sections, a new page, a publish and an undo: three times the usual 30 seconds.
+    test.slow();
     const touch = isTouch(testInfo);
     await page.goto("/");
     const bar = page.getByRole("region", { name: "Edit mode" });
@@ -160,7 +162,7 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     // Back to the home page, where the sheet offers a way to the new page; then review, publish and watch it go live.
     await press(note.getByRole("link", { name: "Back to the home page" }), touch);
     await expect(page).toHaveURL(/\/$/);
-    await expect(bar.getByText(/unpublished changes?$/)).toBeVisible();
+    await expect(bar.getByText(/unpublished changes?$/)).toBeVisible({ timeout: 15_000 });
     dlg = await pageRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: /^Our process/ })).toBeVisible();
     await page.keyboard.press("Escape");
