@@ -2250,6 +2250,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       return ctx;
     }
     var link = t.closest("a[href]");
+    /* A card whose link is stretched over it (data-hl-card; hl.css lets the taps through): the link is the card's, even where the finger is on the card's own words. */
+    var cardEl = link ? null : t.closest("[data-hl-card]");
+    if (cardEl) link = cardEl.querySelector("a[href]");
     var sameLink = link && sameSite(link) ? link : null;
     if (slot) ctx = slotCtx(slot);
     else if (t.closest("summary")) return null;
@@ -2290,9 +2293,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       /* Everything changeable under the finger: each marked field it is inside, a link around it that is not the button's own, then the section. The row shows only when there is more than one thing besides the section. */
       var things = chain.map(function (s) { return { kind: "slot", slot: s, ctx: null }; });
       if (sameLink && !chain.some(function (s) { return /\/label$/.test(String(s.ptr)) && s.node.closest("a[href]") === sameLink; })) {
-        things.push({ kind: "link", link: sameLink, card: !!sameLink.querySelector(BLOCK_WORDS), ctx: null });
+        things.push({ kind: "link", link: sameLink, card: !!cardEl || !!sameLink.querySelector(BLOCK_WORDS), ctx: null });
       }
-      if (sameLink && ctx.kind === "link" && !things.some(function (a) { return a.kind === "link"; })) things.push({ kind: "link", link: sameLink, card: !!sameLink.querySelector(BLOCK_WORDS), ctx: null });
+      if (sameLink && ctx.kind === "link" && !things.some(function (a) { return a.kind === "link"; })) things.push({ kind: "link", link: sameLink, card: !!cardEl || !!sameLink.querySelector(BLOCK_WORDS), ctx: null });
       if (ctx.kind === "fixed") things.push({ kind: "fixed", ctx: ctx });
       if (things.length > 1) {
         things.push({ kind: "section", ctx: null });

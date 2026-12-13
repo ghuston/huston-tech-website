@@ -58,3 +58,13 @@ export type LookMark = { "data-hl-look"?: string; "data-hl-look-set"?: string };
 export function lookMark(look: string, explicit = false): LookMark {
   return EDIT_MARKERS ? { "data-hl-look": look, ...(explicit ? { "data-hl-look-set": "" } : {}) } : {};
 }
+
+/**
+ * A card whose one link is stretched over the whole card (`a::before` at inset 0, as the Home doors draw it). In a build that carries
+ * Edit mode marks the link's stretch lets taps through (hl.css), so the words inside the card are tapped as their own fields; the
+ * editor then offers the card's link in "Something else here?", and a tap on the card's empty part is the link. Nothing in a
+ * production build.
+ */
+export function cardMark(): { "data-hl-card"?: string } {
+  return EDIT_MARKERS ? { "data-hl-card": "" } : {};
+}

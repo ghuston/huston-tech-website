@@ -348,6 +348,12 @@
     inset: 0;
   }
 
+  /* Edit mode (a build with marks only: the attribute is not in production): the stretch lets taps through, so a door's words are tapped
+     as their own fields; the link itself stays a link, and the editor offers it in "Something else here?". */
+  [data-hl-card] > a::before {
+    pointer-events: none;
+  }
+
   .hl-door:is(:hover, :focus-within) .hl-leaf {
     transform: rotateY(14deg);
   }

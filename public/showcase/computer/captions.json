@@ -1,0 +1,92 @@
+[
+  {
+    "step": 1,
+    "text": "Tap the headline.",
+    "start": 0,
+    "end": 2.9
+  },
+  {
+    "step": 2,
+    "text": "Pick Text.",
+    "start": 2.9,
+    "end": 6.7
+  },
+  {
+    "step": 3,
+    "text": "Type a new one.",
+    "start": 6.7,
+    "end": 11
+  },
+  {
+    "step": 4,
+    "text": "The page changes at once.",
+    "start": 11,
+    "end": 13.6
+  },
+  {
+    "step": 5,
+    "text": "Ask for something bigger.",
+    "start": 13.6,
+    "end": 21.4
+  },
+  {
+    "step": 6,
+    "text": "It says what it will do, and what it costs.",
+    "start": 21.4,
+    "end": 25
+  },
+  {
+    "step": 7,
+    "text": "Press Build.",
+    "start": 25,
+    "end": 26.7
+  },
+  {
+    "step": 8,
+    "text": "The whole page changes, and a note says what changed.",
+    "start": 26.7,
+    "end": 33.7
+  },
+  {
+    "step": 9,
+    "text": "Open Style.",
+    "start": 33.7,
+    "end": 38.6
+  },
+  {
+    "step": 10,
+    "text": "Try a look: the colors and fonts change together.",
+    "start": 38.6,
+    "end": 42.9
+  },
+  {
+    "step": 11,
+    "text": "Undo it, by its name.",
+    "start": 42.9,
+    "end": 47.1
+  },
+  {
+    "step": 12,
+    "text": "Ask for an events page tied to a calendar.",
+    "start": 47.1,
+    "end": 55
+  },
+  {
+    "step": 13,
+    "text": "It says what it can build now, and what needs a setup.",
+    "start": 55,
+    "end": 58.6
+  },
+  {
+    "step": 14,
+    "text": "Press Build.",
+    "start": 58.6,
+    "end": 60.3
+  },
+  {
+    "step": 15,
+    "text": "A new page appears with sample events, and three choices.",
+    "start": 60.3,
+    "end": 67.7
+  }
+]
