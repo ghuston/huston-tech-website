@@ -5,7 +5,7 @@ import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
 import { HOME_HEADING_LABEL, HOME_HEADING_POINTER } from "./site-home";
-import { PNG, activate, axeClean, changeWords, chooseFile, expectNoWrites, headline as heroHeadline, isTouch, openSheet, order, press, sheet, watch, webkitHeaders } from "./edit-sheet-support";
+import { PNG, activate, axeClean, changeWords, chooseFile, expectNoWrites, headline as heroHeadline, isTouch, openScreen, openSheet, order, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode with the tap sheet (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md, P10): the walk a visitor makes with
 // no sign-in (no hl_edit cookie; "/?try-it") at 390 wide: tap the words and change them (in the top card on a touch screen, in place with
@@ -73,9 +73,10 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     // Tap a headline, change the words.
     const hero = heroHeadline(page);
     const original = await hero.innerText();
-    const top = await openSheet(page, hero, touch, "This headline");
+    const top = await openSheet(page, hero, touch, "Headline");
     await axeClean(page);
-    await press(top.getByRole("button", { name: "Change the words", exact: true }), touch);
+    // The demo has no ask box here, so Text types at once.
+    await press(tile(top, "Text"), touch);
     if (touch) {
       // The top card.
       const card = page.getByRole("dialog", { name: HOME_HEADING_LABEL });
@@ -110,10 +111,11 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     const fixed = page.locator("#fixed-test-img");
     await fixed.scrollIntoViewIfNeeded();
     await press(fixed, touch);
-    const why = sheet(page, "This photo");
+    const why = sheet(page, "Photo");
     await expect(why).toBeVisible();
     await expect(why.getByText("This photo is part of the section's design, so it can't be changed here.")).toBeVisible();
-    await expect(why.getByRole("button", { name: "Swap photo" })).toHaveCount(0);
+    await expect(tile(why, "Image")).toHaveCount(0);
+    await expect(why.getByRole("button", { name: "Send this to Huston Logic" })).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(why).toBeHidden();
@@ -121,9 +123,9 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
 
     // This page: Add a section.
     const before = await order(page);
-    const rows = await openSheet(page, hero, touch, "This headline");
-    await press(rows.getByRole("button", { name: "This page", exact: true }), touch);
-    await press(rows.getByRole("button", { name: "Add a section", exact: true }), touch);
+    const rows = await openSheet(page, hero, touch, "Headline");
+    const newScreen = await openScreen(page, rows, "New", touch);
+    await press(newScreen.getByRole("button", { name: "Section", exact: true }), touch);
     const picker = sheet(page, "Add a section");
     await expect(picker).toBeVisible();
     await axeClean(page);
@@ -142,12 +144,12 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await expect(bar.getByText("3 changes, only in this tab")).toBeVisible();
     await axeClean(page);
 
-    // This section: Move (the new section is second to last, so it moves up one).
+    // Section: Move (the new section went in right after the top one, so it moves down one).
     const before2 = await order(page);
     const mv = await openSheet(page, fresh, touch);
-    await press(mv.getByRole("button", { name: /^This section:/ }), touch);
-    await press(mv.getByRole("button", { name: "Move up", exact: true }), touch);
-    await expect(bar.getByText(/^Moved Questions and answers up, now section \d+ of \d+$/)).toBeAttached();
+    const secScreen = await openScreen(page, mv, "Section", touch);
+    await press(secScreen.getByRole("button", { name: "Move down", exact: true }), touch);
+    await expect(bar.getByText(/^Moved Questions and answers down, now section \d+ of \d+$/)).toBeAttached();
     expect(await order(page)).not.toEqual(before2);
     await axeClean(page);
     await page.keyboard.press("Escape");
@@ -198,11 +200,12 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     const holder = page.locator('[data-block="photo-text"] [data-hl-f="/image"]');
     const img = holder.locator("img");
     const originalSrc = await img.getAttribute("src");
-    await openSheet(page, holder, touch, "This photo");
+    await openSheet(page, holder, touch, "Photo");
     const dlg = sheet(page);
     await axeClean(page);
+    await openScreen(page, dlg, "Image", touch);
     const chooser = page.waitForEvent("filechooser");
-    await press(dlg.getByRole("button", { name: "Swap photo" }), touch);
+    await press(dlg.getByRole("button", { name: "Take or choose a photo" }), touch);
     await chooseFile(page, await chooser, { name: "team.png", mimeType: "image/png", buffer: PNG });
     await expect(dlg.getByText("Photo added. It stays in this browser.")).toBeVisible();
     await axeClean(page);
@@ -255,16 +258,18 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     const hero = heroHeadline(page);
     // The chips show once the demo's status has come back.
     await expect.poll(async () => {
-      const dlg = await openSheet(page, hero, touch, "This headline");
-      const there = await dlg.getByRole("group", { name: "Suggestions" }).count();
+      const dlg = await openSheet(page, hero, touch, "Headline");
+      // Once the demo's status has come back, Text opens a screen with the suggestions; until then it types at once.
+      await activate(page, tile(dlg, "Text"), touch);
+      const there = await sheet(page, "Text").getByRole("group", { name: "Suggestions" }).count();
       if (there === 0) {
         await page.keyboard.press("Escape");
-        await expect(dlg).toBeHidden();
+        await expect(page.locator("dialog.sheet")).toBeHidden();
         await expect(hero).not.toHaveAttribute("data-hl-target", /.*/);
       }
       return there;
     }).toBe(1);
-    const dlg = sheet(page, "This headline");
+    const dlg = sheet(page, "Text");
     await axeClean(page);
 
     // A refusal is said in words, with a way back.
@@ -275,7 +280,8 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await press(refused.getByRole("button", { name: "Back" }), touch);
 
     // Options are picked from; the pick is a change in this tab.
-    await press(sheet(page, "This headline").getByRole("button", { name: "Shorter" }), touch);
+    await openScreen(page, sheet(page, "Headline"), "Text", touch);
+    await press(sheet(page, "Text").getByRole("button", { name: "Shorter" }), touch);
     const view = sheet(page, "Shorter");
     await expect(view.getByText("Pick one")).toBeVisible();
     await expect(view.locator("button.opt2")).toHaveCount(3);

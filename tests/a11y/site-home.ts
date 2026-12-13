@@ -14,12 +14,12 @@ export const HOME_HEADLINE_LABEL: string = homeHeroDefinition.fields.line1.label
 export const ABOUT_HEADLINE = `[data-block="${pageHeroDefinition.type}"] [data-hl-f="/title"]`;
 
 // Edit mode's sheet names a tapped field by its kind: a heading (an h1 to h3, or a field called title, heading or headline) is
-// "This headline" and offers Punchier, Shorter, Friendlier and Fix typos; the Home headline's first line is a span, so it is
-// "These words" and offers three. The tests that need a headline-kind field on Home use the second section's heading.
+// "Headline" and offers Punchier, Shorter, Friendlier and Fix typos; the Home headline's first line is a span, so it is
+// "Words" and offers three. The tests that need a headline-kind field on Home use the second section's heading.
 import { homeInstallingDefinition } from "../../src/site-blocks/home-installing/definition";
 
-/** The Home headline's tap sheet name (a span inside the h1, so not "This headline"). */
-export const HOME_HEADLINE_SHEET = "These words";
+/** The Home headline's tap sheet name (a span inside the h1, so not "Headline"). */
+export const HOME_HEADLINE_SHEET = "Words";
 /** A headline-kind field on Home: the heading of the second section (home-installing, block 1 of home.json). */
 export const HOME_HEADING = `[data-block="${homeInstallingDefinition.type}"] [data-hl-f="/heading"]`;
 export const HOME_HEADING_POINTER = "/blocks/1/content/heading";

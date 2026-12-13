@@ -161,7 +161,7 @@ export async function makeOwnerRig(pages: Record<string, string>, options: RigOp
   const ask = { ...DEFAULT_ASK_SETTINGS, enabled: ai !== undefined, ...(ai?.monthlyCredits !== undefined ? { monthlyCredits: ai.monthlyCredits } : {}), ...(ai?.dailyCredits !== undefined ? { dailyCredits: ai.dailyCredits } : {}) };
   const t = makeUploadsEditor({
     github: new FakeGitHub({ ...files, ...pages }),
-    config: { access: { teamDomain: TEAM, aud: AUD }, uploads: { ...DEFAULT_UPLOADS, enabled: true }, editMode: true, ask },
+    config: { access: { teamDomain: TEAM, aud: AUD }, uploads: { ...DEFAULT_UPLOADS, enabled: true }, editMode: true, ask, workersSubdomain: "rig-account" },
   });
   const requests: unknown[] = [];
   const queue: Replier[] = [];
@@ -177,6 +177,7 @@ export async function makeOwnerRig(pages: Record<string, string>, options: RigOp
   const ctx: OwnerContext = {
     editor: t.editor,
     config: t.config,
+    kv: t.kv.asNamespace(),
     oauth: {} as OAuthHelpersLike,
     theme: THEME,
     ...(options.assets ? { assets: options.assets } : {}),

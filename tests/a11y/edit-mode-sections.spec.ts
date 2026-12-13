@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HOME_HEADLINE, HOME_HEADING_SECTION } from "./site-home";
-import { activate, assets, axeClean, changeWords, isTouch, order, ownerSession, press, sheet, type OwnerRig } from "./edit-sheet-support";
+import { activate, assets, axeClean, changeWords, isTouch, openScreen, order, ownerSession, press, sheet, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
 // phone width, as the sheet shows them since build 5: a tap on a section's words opens the sheet, whose "This section" and "This page"
@@ -11,30 +11,34 @@ const FAQ = "Questions and answers";
 
 const headingOf = (page: Page, block: string): Locator => page.locator(`[data-block="${block}"] [data-hl-f="/heading"]`).first();
 
-/** Opens the sheet on a thing and the "This section" rows (a disclosure, closed when a headline is tapped). */
+/** Opens the sheet on a thing and its Section screen (Move up, Move down, Remove). */
 async function sectionRows(page: Page, thing: Locator, touch: boolean): Promise<Locator> {
   await thing.scrollIntoViewIfNeeded();
   await activate(page, thing, touch);
   const dlg = sheet(page);
   await expect(dlg).toBeVisible();
   await expect(dlg.locator(":focus")).toHaveCount(1);
-  const disclosure = dlg.getByRole("button", { name: /^This section:/ });
-  if ((await disclosure.getAttribute("aria-expanded")) !== "true") await disclosure.click();
-  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
-  return dlg;
+  return openScreen(page, dlg, "Section", touch);
 }
 
-/** Opens the sheet on a thing and the "This page" rows. */
+/** Opens the sheet on a thing and its New screen (Section, Page). */
+async function newRows(page: Page, thing: Locator, touch: boolean): Promise<Locator> {
+  await thing.scrollIntoViewIfNeeded();
+  await activate(page, thing, touch);
+  const dlg = sheet(page);
+  await expect(dlg).toBeVisible();
+  await expect(dlg.locator(":focus")).toHaveCount(1);
+  return openScreen(page, dlg, "New", touch);
+}
+
+/** Opens the sheet on a thing and its Page screen (your pages, this page's details). */
 async function pageRows(page: Page, thing: Locator, touch: boolean): Promise<Locator> {
   await thing.scrollIntoViewIfNeeded();
   await activate(page, thing, touch);
   const dlg = sheet(page);
   await expect(dlg).toBeVisible();
   await expect(dlg.locator(":focus")).toHaveCount(1);
-  const disclosure = dlg.getByRole("button", { name: "This page", exact: true });
-  if ((await disclosure.getAttribute("aria-expanded")) !== "true") await disclosure.click();
-  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
-  return dlg;
+  return openScreen(page, dlg, "Page", touch);
 }
 
 test.describe("sections and new pages in Edit mode, at 390 wide", () => {
@@ -63,8 +67,8 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(dlg).toBeHidden();
 
     // Add a section from the picker, below the second section (what I'm installing now).
-    dlg = await sectionRows(page, headingOf(page, "home-installing"), touch);
-    await press(dlg.getByRole("button", { name: "Add a section below", exact: true }), touch);
+    dlg = await newRows(page, headingOf(page, "home-installing"), touch);
+    await press(dlg.getByRole("button", { name: "Section", exact: true }), touch);
     const picker = sheet(page, "Add a section");
     await expect(picker).toBeVisible();
     await expect(picker.getByRole("button", { name: new RegExp(`^${FAQ}`) })).toBeVisible();
@@ -115,8 +119,8 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(page.locator('[data-hl-sect="new"] [data-hl-f="/heading"]').first()).toHaveText("What people ask first");
 
     // A new page with two sections: This page, then New page.
-    dlg = await pageRows(page, heroHeading, touch);
-    await press(dlg.getByRole("button", { name: "New page", exact: true }), touch);
+    dlg = await newRows(page, heroHeading, touch);
+    await press(dlg.getByRole("button", { name: "Page", exact: true }), touch);
     const form = sheet(page, "New page");
     await form.getByLabel("Page name").fill("Our process");
     await expect(form.getByText("Its address will be /our-process")).toBeVisible();
@@ -139,12 +143,13 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await axeClean(page);
 
     for (const title of [FAQ, "Numbered steps"]) {
-      dlg = await pageRows(page, newHero, touch);
-      await press(dlg.getByRole("button", { name: "Add a section", exact: true }), touch);
+      dlg = await newRows(page, newHero, touch);
+      await press(dlg.getByRole("button", { name: "Section", exact: true }), touch);
       await press(sheet(page, "Add a section").getByRole("button", { name: new RegExp(`^${title}`) }), touch);
       await expect(page.getByRole("button", { name: new RegExp(`^Section \\d+ of \\d+: ${title}, new, not published$`) })).toBeAttached();
     }
-    expect(await order(page)).toEqual(["hero", "faq", "steps"]);
+    // Each section goes right after the one that was tapped (the top one), so the last added is second.
+    expect(await order(page)).toEqual(["hero", "steps", "faq"]);
     await axeClean(page);
 
     // Back to the home page, where the sheet offers a way to the new page; then review, publish and watch it go live.
@@ -152,7 +157,7 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(bar.getByText(/unpublished changes?$/)).toBeVisible();
     dlg = await pageRows(page, heroHeading, touch);
-    await expect(dlg.getByRole("button", { name: "Go to: Our process" })).toBeVisible();
+    await expect(dlg.getByRole("button", { name: /^Our process/ })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
 
