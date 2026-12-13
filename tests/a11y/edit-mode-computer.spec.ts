@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, HEADLINE_SHEET, HEADLINE_RAW, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { OTHER_RAW, assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, HEADLINE_SHEET, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode build 10, add-on C: the editor on a computer, at 1280 wide with a mouse and a keyboard (no touch). The sheet is a side
 // panel on the right (24rem, full height), the page keeps its width minus the panel, a hover outlines what a click would pick, and
@@ -68,7 +68,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await expect(hero).toHaveAttribute("data-hl-hover", "");
     expect(await hero.evaluate((n) => getComputedStyle(n).outlineStyle)).toBe("dashed");
     // A paragraph of words that are not a field outlines the words a click would name; a gap outlines the section.
-    const para = page.locator(`[data-block="${SECOND_TEXT.block}"] p:not([data-hl-f])`).first();
+    const para = page.locator(`[data-block="${SECOND_TEXT.block}"] p:not([data-hl-f]):visible`).first();
     if (await para.count()) {
       await para.scrollIntoViewIfNeeded();
       await para.hover();
@@ -155,6 +155,9 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await page.keyboard.press("Control+A");
     await page.keyboard.type("Call me now");
     await page.keyboard.press("Enter");
+    // Words that stand on other pages too ask "Just this one, or everywhere" first: this is the one place.
+    const justThis = page.getByRole("button", { name: "Just this one", exact: true });
+    await justThis.waitFor({ state: "visible", timeout: 1500 }).then(() => justThis.click(), () => undefined);
     await expect(label).toContainText("Call me now");
     await label.click();
     await tile(sheet(page, "Button"), "Button").click();
@@ -194,7 +197,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
 
-    await headline(page).click();
+    await page.locator(OTHER_PAGE.text.selector).first().click();
     await tile(sheet(page, HEADLINE_SHEET), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
@@ -202,7 +205,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await page.keyboard.press("Escape");
 
     // Undo and Redo of a text change, from the bar.
-    const hero = headline(page);
+    const hero = page.locator(OTHER_PAGE.text.selector).first();
     const was = await hero.innerText();
     await hero.click();
     await tile(sheet(page, HEADLINE_SHEET), "Text").click();
@@ -307,19 +310,19 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     await expect(page).toHaveURL(/\/about/);
     await expect(bar.getByText(/change.*only in this tab/)).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
-    await headline(page).click();
+    await page.locator(OTHER_PAGE.text.selector).first().click();
     await tile(sheet(page, HEADLINE_SHEET), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect.poll(() => green(page)).toBe(original);
     await page.keyboard.press("Escape");
 
     // A sample ask.
-    await headline(page).click();
+    await page.locator(OTHER_PAGE.text.selector).first().click();
     await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await sheet(page, "Text").getByRole("button", { name: "Rewrite it for me", exact: true }).click();
     const ask = sheet(page, /Change this page|Something else/);
     await ask.getByRole("button", { name: /^Make this headline shorter/ }).click();
-    await expectShortened(headline(page), HEADLINE_RAW);
+    await expectShortened(page.locator(OTHER_PAGE.text.selector).first(), OTHER_RAW);
     await axeClean(page);
 
     // Send this to Huston Logic.

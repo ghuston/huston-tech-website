@@ -136,12 +136,12 @@ function planReply(body: unknown): Response {
   const none = { field: null, text: null, upload: null, section: null, after: null, to: null, type: null, variant: null, list: null, item: null, name: null, title: null, description: null, menu: null, kind: null, start: null, place: null, role: null, url: null, body: null };
   const step = (action: string, extra: Record<string, unknown>) => ({ action, page: "/", ...none, ...extra });
   const asked = askTextOf(body).toLowerCase();
-  // Build 10: the events page (a new page, an events list on it and three events) and a tour whose second change is far down the page.
+  // Build 10: the events page (a new page, kept out of the menu: this site's header already lists as many pages as fit, an events list on it and three events) and a tour whose second change is far down the page.
   if (asked.includes("events page")) {
     const event = (name: string, start: string) => step("add_doc", { page: null, kind: "events", name, start, place: "At the shop", description: "Come and see what I have been making." });
     return toolReply("make_plan", {
       steps: [
-        step("new_page", { page: null, name: "Events", title: "Events at the shop", description: "Upcoming events at the shop: open evenings, workshops and the spring showcase, with the day, time and place of each.", menu: true }),
+        step("new_page", { page: null, name: "Events", title: "Events at the shop", description: "Upcoming events at the shop: open evenings, workshops and the spring showcase, with the day, time and place of each.", menu: false }),
         step("add_section", { page: "@new", after: 1, type: "event-list", variant: "list" }),
         event("Open evening", "2099-03-27T18:30"),
         event("Saturday workshop", "2099-04-10T10:00"),
@@ -151,8 +151,9 @@ function planReply(body: unknown): Response {
     });
   }
   if (asked.includes("tour")) {
-    const last = fields[fields.length - 1];
-    return toolReply("make_plan", { steps: [step("change_text", { field: fields[1]?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
+    // The last words that are not a button's label (a button's arrow clips them) and whose limit holds the new words.
+    const last = [...fields].reverse().find((field) => Number(field.max) >= 40 && !String(field.label).includes("button text")) ?? fields[fields.length - 1];
+    return toolReply("make_plan", { steps: [step("change_text", { field: (fields.find((field) => field.label === "Headline") ?? fields[1])?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
   }
   // The template's hero lists a line, then its headline; here the headline (the field labelled exactly "Headline") takes the second change, whichever field comes first.
   const hAt = fields.findIndex((field) => field.label === "Headline");

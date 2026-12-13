@@ -317,6 +317,8 @@ const liveFiles = readdirSync("src/content/pages")
 const otherFile = liveFiles.find((file) => file.path !== "/" && typeof file.blocks?.[0]?.type === "string" && textFieldsOf(file.blocks[0].type as string).some(([, f]) => f.required !== false));
 if (!otherFile) throw new Error("The specs need a second live page with a section that has words, besides Home.");
 export const OTHER_PAGE = { file: `src/content/pages/${otherFile.file}`, path: otherFile.path as string, name: otherFile.menu?.label ?? otherFile.title ?? (otherFile.path as string), text: firstTextOf(otherFile.blocks?.[0]?.type as string) };
+/** The other page's first text, as its page file holds it. */
+export const OTHER_RAW: string = String(((JSON.parse(readFileSync(OTHER_PAGE.file, "utf8")) as { blocks: { content: Record<string, unknown> }[] }).blocks[0]?.content ?? {})[OTHER_PAGE.text.pointer.slice(1)] ?? "");
 /** The address pattern of that page, as a RegExp that allows a trailing slash. */
 export const otherPageUrl = (suffix = ""): RegExp => new RegExp(`${OTHER_PAGE.path.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}/?${suffix}$`);
 
