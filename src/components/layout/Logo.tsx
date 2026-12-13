@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge, Wordmark } from "@/components/hl/Marks";
 import { chrome } from "@/content/chrome";
+import { logoMark } from "@/edit-mode/markers";
 import { logoImage } from "@/lib/chrome-view";
 import { getBrand, getBusiness } from "@/lib/settings";
 import { BadgeTurn } from "./BadgeTurn";
@@ -20,7 +21,7 @@ const sizes = {
 export function Logo({ size = "header" }: { size?: keyof typeof sizes }) {
   const image = logoImage(getBrand().logo, size);
   return (
-    <Link href="/" aria-label={chrome.logoHomeLabel(image ? image.alt : getBusiness().name)} className="inline-flex min-h-11 items-center gap-[10px] rounded-btn text-ink">
+    <Link href="/" aria-label={chrome.logoHomeLabel(image ? image.alt : getBusiness().name)} className="inline-flex min-h-11 items-center gap-[10px] rounded-btn text-ink" {...logoMark(chrome.logoHomeLabel("{name}"))}>
       {image ? (
         <Image src={image.src} alt="" width={image.width} height={image.height} unoptimized />
       ) : size === "header" ? (

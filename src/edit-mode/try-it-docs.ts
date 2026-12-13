@@ -3,34 +3,56 @@
 // visitor can already see on the site: a live item, and a text the site shows (an empty line is not shown). Import-free apart from
 // the field rules, so scripts/finish-build.mjs and the tests share it.
 import type { TryItDoc } from "../../worker/editor/edit-mode/try-it/contract.ts";
-import { BUSINESS_KEY, docEditableFields, itemKey } from "./doc-fields.ts";
+import { businessState } from "./business-state.ts";
+import { BUSINESS_KEY, VOICE_KEY, docEditableFields, itemKey } from "./doc-fields.ts";
 import { valueAt } from "./fields.ts";
+import { ITEM_LINK } from "./item-forms.ts";
 
 export type TryItItemFile = { kind: string; slug: string; data: unknown };
 
-/** What the live pages show: the block types on live pages. Posts have their own pages; team members show only in a team block; the footer shows the phone and email, and only a business details block shows the address and the hours note. */
+/** What the live pages show: the block types on live pages. Posts have their own pages; team members, testimonials, videos and episodes show only in their own block; the header and footer show the name, phone and email, and only a business details block shows the address and the hours note. */
 export type TryItShown = { blockTypes: ReadonlySet<string> };
 
-const FOOTER_FIELDS = ["/phone", "/email"];
+/** The entry that carries the business facts and voice for the Business screen. */
+export const FACTS_KEY = "facts:business";
+
+const FOOTER_FIELDS = ["/name", "/phone", "/email"];
+
+/** The block type that shows each kind of item; posts have pages of their own. */
+const SHOWN_BY: Record<string, string> = { team: "team", testimonials: "testimonials", videos: "video-list", episodes: "episode-list" };
 
 function docOf(key: string, doc: unknown, keep: (pointer: string) => boolean = () => true): TryItDoc | null {
   const fields = docEditableFields(key, doc)
     .filter((field) => keep(field.pointer))
     .filter((field) => field.kind !== "text" || (typeof valueAt(doc, field.pointer) === "string" && String(valueAt(doc, field.pointer)).trim() !== ""))
     .map((field) => ({ ...field, value: valueAt(doc, field.pointer) }));
-  return fields.length === 0 ? null : { key, fields };
+  const kind = /^item:([a-z]+)\//.exec(key)?.[1] ?? "";
+  const rule = ITEM_LINK[kind];
+  const url = isRecord(doc) && doc["status"] === "live" ? doc["url"] : undefined;
+  const link = rule && typeof url === "string" ? { pointer: "/url", label: rule.label, kind: rule.kind, value: url, max: rule.max } : undefined;
+  const order = isRecord(doc) && kind === "team" && typeof doc["order"] === "number" ? doc["order"] : undefined;
+  return fields.length === 0 && !link ? null : { key, fields, ...(link ? { link } : {}), ...(order !== undefined ? { order } : {}) };
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
 /** The live items (in the order given) and then the business details, each with its editable fields, only where a live page shows them (`shown`); documents with nothing to edit are left out. */
-export function tryItDocs(items: readonly TryItItemFile[], business: unknown, shown: TryItShown): TryItDoc[] {
+export function tryItDocs(items: readonly TryItItemFile[], business: unknown, shown: TryItShown, voice?: unknown): TryItDoc[] {
   const out: TryItDoc[] = [];
   for (const item of items) {
-    if (item.kind === "team" && !shown.blockTypes.has("team")) continue;
+    const block = SHOWN_BY[item.kind];
+    if (block !== undefined && !shown.blockTypes.has(block)) continue;
     const doc = docOf(itemKey(item.kind, item.slug), item.data);
     if (doc !== null) out.push(doc);
   }
   const detailsBlock = shown.blockTypes.has("business-details");
   const details = docOf(BUSINESS_KEY, business, (pointer) => detailsBlock || FOOTER_FIELDS.includes(pointer));
   if (details !== null) out.push(details);
+  // The Business screen reads the voice and the facts from here (build 8): the voice is a document of its own, the facts ride on one entry that has no fields.
+  if (voice !== undefined) {
+    const doc = docEditableFields(VOICE_KEY, voice);
+    out.push({ key: VOICE_KEY, fields: doc.map((field) => ({ ...field, value: valueAt(voice, field.pointer) ?? "" })) });
+    out.push({ key: FACTS_KEY, fields: [], business: businessState(business, voice) });
+  }
   return out;
 }

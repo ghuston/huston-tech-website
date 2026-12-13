@@ -43,6 +43,19 @@ interface StoredValue {
 export class FakeKv {
   readonly store = new Map<string, StoredValue>();
   readonly puts: { key: string; ttl: number | undefined }[] = [];
+  /** With `strict`, a second put or delete of one key before `resetRequest()` throws, as Workers KV can (one write per key per second). */
+  strict = false;
+  private readonly written = new Set<string>();
+
+  /** Starts a new request: the next write of any key is its first again. */
+  resetRequest(): void {
+    this.written.clear();
+  }
+
+  private mark(key: string): void {
+    if (this.strict && this.written.has(key)) throw new Error(`KV PUT failed: 429 Too Many Requests (a second write to ${key} in one request)`);
+    this.written.add(key);
+  }
 
   async get(key: string, type?: "json" | "text"): Promise<unknown> {
     const entry = this.store.get(key);
@@ -51,11 +64,13 @@ export class FakeKv {
   }
 
   async put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> {
+    this.mark(key);
     this.store.set(key, { value, ttl: options?.expirationTtl });
     this.puts.push({ key, ttl: options?.expirationTtl });
   }
 
   async delete(key: string): Promise<void> {
+    this.mark(key);
     this.store.delete(key);
   }
 
@@ -95,7 +110,7 @@ const repoFile = (path: string): string => readFileSync(new URL(path, REPO), "ut
 /** The template's own settings files and example items, so the seeded site tracks the real template. Posts are left out (see blogFiles). */
 function templateDocuments(): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
+  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking", "voice"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
   files["src/content/forms/contact.json"] = repoFile("src/content/forms/contact.json");
   files["src/content/forms/quote.json"] = template("src/content/forms/quote.json");
   files["src/content/forms/booking.json"] = template("src/content/forms/booking.json");

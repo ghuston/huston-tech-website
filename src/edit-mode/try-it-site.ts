@@ -3,8 +3,8 @@
 // views, so scripts/finish-build.mjs and the tests use them.
 import type { Palette } from "../brand/contrast-pairs.ts";
 import type { FontRole } from "../brand/fonts.ts";
-import { ACCENT_SWATCHES, BRAND_SWATCHES } from "./brand-swatches.ts";
-import { fontOptions, judgeSwatch, listPages, logoOf, type FontOptions, type PageEntry, type Swatch } from "./site-view.ts";
+import { looksFor, lookNow, type LookView } from "./looks.ts";
+import { FONT_VARS, DEFAULT_PHOTO_BYTES, approvedSwatches, fontOptions, listPages, logoOf, logoRulesState, otherSwatches, type FontOptions, type LogoRulesState, type PageEntry, type Swatch } from "./site-view.ts";
 
 export interface TrySiteFile {
   pages: PageEntry[];
@@ -16,14 +16,19 @@ export interface TryBrandFile {
   palette: Palette;
   fonts: Record<FontRole, string>;
   fontOptions: FontOptions;
+  fontVars: Record<FontRole, string>;
   logo: { src: string; alt: string } | null;
+  logoRules: LogoRulesState;
+  approved: { brand: Swatch[]; accent: Swatch[] };
   swatches: { brand: Swatch[]; accent: Swatch[] };
+  /** The looks offered against the published palette (build 8); none on a fixed brand. */
+  looks: LookView[];
 }
 
 export const tryItSite = (pages: Iterable<unknown>): TrySiteFile => ({ pages: listPages(pages) });
 
 /** The brand file for a brand.json, or null when that file does not hold a palette and fonts. */
-export function tryItBrand(brand: unknown, fixed: boolean): TryBrandFile | null {
+export function tryItBrand(brand: unknown, fixed: boolean, photoBytes: number = DEFAULT_PHOTO_BYTES): TryBrandFile | null {
   if (typeof brand !== "object" || brand === null) return null;
   const { colors, fonts } = brand as { colors?: Palette; fonts?: Record<FontRole, string> };
   if (!colors || !fonts) return null;
@@ -33,7 +38,11 @@ export function tryItBrand(brand: unknown, fixed: boolean): TryBrandFile | null 
     palette: colors,
     fonts: { display: fonts.display, body: fonts.body, accent: fonts.accent },
     fontOptions: fontOptions(),
+    fontVars: FONT_VARS,
     logo: logoOf(brand),
-    swatches: { brand: BRAND_SWATCHES.map((value) => judgeSwatch(colors, "brand", value)), accent: ACCENT_SWATCHES.map((value) => judgeSwatch(colors, "accent", value)) },
+    logoRules: logoRulesState(photoBytes),
+    approved: { brand: approvedSwatches(brand, colors, "brand"), accent: approvedSwatches(brand, colors, "accent") },
+    swatches: { brand: otherSwatches(brand, colors, "brand"), accent: otherSwatches(brand, colors, "accent") },
+    looks: fixed ? [] : looksFor(colors, brand, lookNow(colors, fonts), 5),
   };
 }
