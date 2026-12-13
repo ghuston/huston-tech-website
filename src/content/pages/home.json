@@ -155,35 +155,45 @@
     {
       "type": "try-showcase",
       "content": {
-        "heading": "See a page change from a phone.",
-        "line": "A 20-second film of the editing demo on this site's own Home page. The asks in it are samples, so nothing is sent or saved.",
-        "stepsLabel": "The four steps in the film",
-        "steps": [
+        "heading": "See the AI-accelerated editor in action!",
+        "films": [
           {
-            "text": "Tap the headline and type a new one.",
-            "alt": "The first line of the Home headline retyped as “Fresh bread, baked at dawn”, with the demo bar below it."
+            "which": "phone",
+            "label": "From your phone",
+            "note": "Edit your whole site from your phone. On your morning walk, if you like.",
+            "filmLabel": "Film: editing this site from a phone",
+            "posterAlt": "The Home page on a phone with the editor's bar at the bottom, before any change."
           },
           {
-            "text": "Pick a sample ask, “Make the whole page friendlier”. It says what it will do; press Build.",
-            "alt": "The Home page after the sample ask, with the main button now reading “Say hello”."
-          },
-          {
-            "text": "Try a new look: one tap changes the colors and fonts of the whole page.",
-            "alt": "The same page in a different look, with a serif headline and a new body font."
-          },
-          {
-            "text": "Press Undo. It names the step it takes back.",
-            "alt": "The page back in its first look, with the demo bar saying the look was undone."
+            "which": "computer",
+            "label": "From your computer",
+            "filmLabel": "Film: editing this site from a computer",
+            "posterAlt": "The Home page in a browser window with the editor's panel at the side, before any change."
           }
         ],
-        "filmLabel": "Film: editing this page on a phone",
-        "posterAlt": "The Home page on a phone with the demo bar at the bottom, before any change. A bubble says, Tap anything to change it.",
-        "playLabel": "Play the film",
-        "pauseLabel": "Pause the film",
-        "tryLink": {
-          "label": "Try editing this page →",
-          "href": "/?try-it"
-        }
+        "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
+        "tryHeading": "Try it yourself:",
+        "steps": [
+          {
+            "link": {
+              "label": "Tap a headline. Type.",
+              "href": "/?try-it=headline"
+            }
+          },
+          {
+            "link": {
+              "label": "Open Style. Pick a look.",
+              "href": "/?try-it=style"
+            }
+          },
+          {
+            "link": {
+              "label": "Run a sample ask.",
+              "href": "/?try-it=sample"
+            }
+          }
+        ],
+        "readLabel": "Read what happens"
       }
     },
     {

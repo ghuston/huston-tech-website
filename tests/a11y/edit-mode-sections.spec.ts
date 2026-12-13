@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, ADD, assets, axeClean, changeWords, HEADLINE, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, SECOND_TITLE, sheet, SITE, type OwnerRig } from "./edit-sheet-support";
+import { activate, ADD, assets, axeClean, changeWords, FIRST_BLOCK, firstTextOf, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, SECOND_TITLE, sheet, SITE, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
 // phone width, as the sheet shows them since build 5: a tap on a section's words opens the sheet, whose "This section" and "This page"
@@ -53,10 +53,10 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const before = await order(page);
-    expect(before[0]).toBe(HEADLINE.block);
+    expect(before[0]).toBe(FIRST_BLOCK);
 
     // The top section cannot move or go, and says why (in the sheet's rows, not on a bar over the section).
-    const heroHeading = page.locator(HEADLINE.selector).first();
+    const heroHeading = page.locator(firstTextOf(FIRST_BLOCK).selector).first();
     let dlg = await sectionRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: "Remove", exact: true })).toHaveAttribute("aria-disabled", "true");
     await expect(dlg.getByRole("button", { name: "Move up", exact: true })).toHaveAttribute("aria-disabled", "true");

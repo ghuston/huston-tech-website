@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { Marked } from "@/edit-mode/Marked";
-import { Button } from "./Button";
+import { ActionLink } from "./ActionLink";
 import { Container } from "./Container";
 import { Eyebrow } from "./Eyebrow";
 import { Glow } from "./Glow";
 import { fieldAt } from "./fieldAt";
 import { Pill } from "./Pill";
-import { TextLink } from "./TextLink";
 import { CircleTick } from "./Tick";
 
 type HeroProps = {
@@ -54,10 +53,8 @@ export function Hero({ content, stack, headingLevel = "h1", pointer }: HeroProps
             <Pill icon={<CircleTick className="size-4.5" />}><Marked mark={fieldAt(pointer, "/supportingLine")}>{content.supportingLine}</Marked></Pill>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1.5 md:mt-7.5 md:gap-y-2">
-            <Button href={content.cta.href} fullWidthOnMobile mark={fieldAt(pointer, "/cta/label")}>
-              {content.cta.label}
-            </Button>
-            <TextLink href={content.installLink.href} mark={fieldAt(pointer, "/installLink/label")}>{content.installLink.label}</TextLink>
+            <ActionLink action={content.cta} fallback="button" fullWidthOnMobile mark={fieldAt(pointer, "/cta/label")} />
+            <ActionLink action={content.installLink} fallback="link" mark={fieldAt(pointer, "/installLink/label")} />
           </div>
         </div>
         {stack}

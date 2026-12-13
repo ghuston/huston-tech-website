@@ -2,7 +2,7 @@ import { Container } from "@/components/hl/Container";
 import { Eyebrow } from "@/components/hl/Eyebrow";
 import { PhoneScreens } from "@/components/hl/PhoneScreens";
 import { TalkPairs } from "@/components/hl/TalkPairs";
-import { TextLink } from "@/components/hl/TextLink";
+import { ActionLink } from "@/components/hl/ActionLink";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -32,7 +32,7 @@ export function HomeInstallingBlock({ content, anchor, headingId }: BlockProps<C
             {content.line}
           </p>
           <div className="mt-1 md:mt-2">
-            <TextLink href={content.link.href} mark={field("/link/label")}>{content.link.label}</TextLink>
+            <ActionLink action={content.link} fallback="link" mark={field("/link/label")} />
           </div>
         </div>
       </Container>

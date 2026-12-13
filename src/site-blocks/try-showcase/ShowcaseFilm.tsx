@@ -1,90 +1,66 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import type { Caption } from "./films";
 
 type ShowcaseFilmProps = {
+  /** The film's accessible name. */
   label: string;
-  poster: { src: string; alt: string };
-  /** Video files, best first; each is `{ src, type }`. */
-  sources: readonly { src: string; type: string }[];
-  playLabel: string;
-  pauseLabel: string;
+  /** The folder holding film.mp4, film.webm, poster.jpg and captions.vtt (public/showcase/<name>). */
+  dir: string;
+  width: number;
+  height: number;
+  /** What the picture before Play shows: the video's description for screen readers. */
+  posterAlt: string;
+  /** The captions with their times, for the large line under the frame. */
+  cues: readonly Caption[];
 };
 
-const SIZE = { width: 390, height: 844 };
-
 /**
- * The film in a phone frame. Until it is near the screen only the picture is on the page; then a muted `<video>` with
- * `preload="none"` takes its place (no video bytes load until Play is pressed). It never starts by itself and never loops.
- * With reduced motion it is not mounted at all (the block shows still pictures instead).
+ * One film in its frame (the frame is part of the picture the recorder made). Nothing of the film loads until Play is pressed
+ * (`preload="none"`, the captions track is added by the first play), it never starts by itself and never loops. The caption line
+ * under the frame follows the film (aria-hidden: the same words are the film's captions track and the text version beside it).
  */
-export function ShowcaseFilm({ label, poster, sources, playLabel, pauseLabel }: ShowcaseFilmProps) {
-  const holder = useRef<HTMLDivElement>(null);
+export function ShowcaseFilm({ label, dir, width, height, posterAlt, cues }: ShowcaseFilmProps) {
   const video = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [now, setNow] = useState(0);
+  const describedBy = `${dir.replace(/[^a-z]/g, "")}-poster`;
 
-  useEffect(() => {
-    const node = holder.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setNear(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const toggle = () => {
-    const film = video.current;
-    if (!film) return;
-    if (film.paused || film.ended) film.play().catch(() => setPlaying(false));
-    else film.pause();
+  const follow = () => {
+    const time = video.current?.currentTime ?? 0;
+    const at = cues.findIndex((cue) => time >= cue.start && time < cue.end);
+    if (at >= 0) setNow(at);
+    else if (cues.length > 0 && time >= cues[cues.length - 1]!.end) setNow(cues.length - 1);
   };
 
   return (
-    <div ref={holder} className="motion-reduce:hidden">
-      <div className="mx-auto w-55 rounded-panel bg-ink p-1.5 md:w-60">
-        {near ? (
-          <video
-            ref={video}
-            aria-label={label}
-            className="block h-auto w-full rounded-card bg-tint"
-            width={SIZE.width}
-            height={SIZE.height}
-            poster={poster.src}
-            preload="none"
-            muted
-            playsInline
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-          >
-            {sources.map((source) => (
-              <source key={source.src} src={source.src} type={source.type} />
-            ))}
-          </video>
-        ) : (
-          <Image src={poster.src} alt={poster.alt} width={SIZE.width} height={SIZE.height} loading="lazy" unoptimized className="block h-auto w-full rounded-card bg-tint" />
-        )}
-      </div>
-      {near ? (
-        <div className="mt-4 flex justify-center">
-          <button
-            type="button"
-            onClick={toggle}
-            className="inline-flex min-h-11 min-w-11 items-center rounded-btn border border-ink/25 px-5 font-ui text-btn font-medium text-ink"
-          >
-            {playing ? pauseLabel : playLabel}
-          </button>
-        </div>
-      ) : null}
+    <div>
+      <video
+        ref={video}
+        aria-label={label}
+        aria-describedby={describedBy}
+        className="block h-auto w-full rounded-card bg-tint"
+        width={width}
+        height={height}
+        poster={`${dir}/poster.jpg`}
+        controls
+        playsInline
+        preload="none"
+        onPlay={() => setStarted(true)}
+        onTimeUpdate={follow}
+        onSeeked={follow}
+      >
+        <source src={`${dir}/film.webm`} type="video/webm" />
+        <source src={`${dir}/film.mp4`} type="video/mp4" />
+        {started ? <track kind="captions" srcLang="en" label="English" src={`${dir}/captions.vtt`} default onLoad={(event) => { event.currentTarget.track.mode = "hidden"; }} /> : null}
+      </video>
+      <span id={describedBy} className="sr-only">
+        {posterAlt}
+      </span>
+      <p aria-hidden="true" className="mt-4 min-h-16 font-ui text-lede font-medium leading-snug">
+        {cues[now]?.text ?? ""}
+      </p>
     </div>
   );
 }

@@ -172,7 +172,8 @@ export interface TappableText {
 const textFieldsOf = (block: string): [string, { label: string; required?: boolean }][] => {
   const def = registry.find((d) => d.type === block);
   if (!def) throw new Error(`The block "${block}" is not in this site's registry (src/blocks/definitions.ts).`);
-  return Object.entries(def.fields).flatMap(([name, field]) => (field.kind === "text" ? [[name, field as { label: string; required?: boolean }] as [string, { label: string; required?: boolean }]] : []));
+  // A field that is not words on the page (editInPlace false) is never tapped, so the specs never aim at it.
+  return Object.entries(def.fields).flatMap(([name, field]) => (field.kind === "text" && field.editInPlace !== false ? [[name, field as { label: string; required?: boolean }] as [string, { label: string; required?: boolean }]] : []));
 };
 
 const tappable = (block: string, pointer: string, label: string): TappableText => ({ block, pointer, label, selector: `[data-block="${block}"] [data-hl-f="${pointer}"]` });
@@ -187,17 +188,32 @@ export function firstTextOf(block: string, optional = false): TappableText {
 const homeFile: { blocks?: { type?: unknown; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const homeFirst = homeFile.blocks?.[0]?.type;
 if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json has no first block.");
-/** The words the owner taps first: the first required text field of the Home page's first section (the template's hero headline). */
-export const HEADLINE: TappableText = firstTextOf(homeFirst);
+/**
+ * The words the owner taps first, read the way the demo's "Make this headline shorter" sample reads them: the first required text
+ * field named title, heading or headline in a Home section (the template's hero title). A site whose first section writes its
+ * headline in other fields (two lines in an h1, say) has its first heading-named field a section down; one with none falls back to
+ * the first required text field of the first section.
+ */
+/** The type of Home's first section (the template's hero). */
+export const FIRST_BLOCK: string = homeFirst;
+const HEADING_NAME = /^(title|heading|headline)$/;
+const headlineAt = (() => {
+  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
+  return index >= 0 ? index : 0;
+})();
+const headlineBlock = homeFile.blocks?.[headlineAt]?.type;
+if (typeof headlineBlock !== "string") throw new Error("src/content/pages/home.json has no section with a headline.");
+const headlineField = textFieldsOf(headlineBlock).find(([name, f]) => HEADING_NAME.test(name) && f.required !== false);
+export const HEADLINE: TappableText = headlineField ? tappable(headlineBlock, `/${headlineField[0]}`, headlineField[1].label) : firstTextOf(headlineBlock);
 export const HEADLINE_LABEL = HEADLINE.label;
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
-export const HEADLINE_RAW: string = String(homeFile.blocks?.[0]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
+export const HEADLINE_RAW: string = String(homeFile.blocks?.[headlineAt]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
 /** The headline's words in the Home page file, without placeholder brackets. */
-export const HEADLINE_WORDS: string = String(homeFile.blocks?.[0]?.content?.[HEADLINE.pointer.slice(1)] ?? "").replace(/\[\[|\]\]/g, "");
+export const HEADLINE_WORDS: string = HEADLINE_RAW.replace(/\[\[|\]\]/g, "");
 /** Home's page file with its headline set to `words`: the Worker's copy of the page when a spec needs real words where the template has a [[placeholder]]. */
 export function withHeadline(files: Record<string, string>, words: string): Record<string, string> {
   const home = JSON.parse(files["src/content/pages/home.json"]!) as { blocks: { content: Record<string, unknown> }[] };
-  home.blocks[0]!.content[HEADLINE.pointer.slice(1)] = words;
+  home.blocks[headlineAt]!.content[HEADLINE.pointer.slice(1)] = words;
   return { ...files, "src/content/pages/home.json": `${JSON.stringify(home, null, 2)}\n` };
 }
 /**
@@ -210,7 +226,7 @@ export const CARD_PARTS: boolean = (() => {
   return !!def && def.fields.title?.kind === "text" && def.fields.intro?.kind === "text" && def.fields.action?.kind === "action";
 })();
 /** The section type's title, as the ask view names it ("This headline, in Hero"). */
-export const HEADLINE_BLOCK_TITLE: string = registry.find((d) => d.type === homeFirst)?.title ?? homeFirst;
+export const HEADLINE_BLOCK_TITLE: string = registry.find((d) => d.type === headlineBlock)?.title ?? headlineBlock;
 /** An optional line the Home page actually shows (the template's hero introduction): the first optional text field that has words in home.json; null when Home has none. */
 export const OPTIONAL_LINE: TappableText | null = (() => {
   for (const block of homeFile.blocks ?? []) {
@@ -223,7 +239,7 @@ export const OPTIONAL_LINE: TappableText | null = (() => {
 
 /** The next thing on Home with words of its own: the first later section's first required text field (the template's highlights heading). */
 const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string }[];
-const secondBlock = homeBlocks.slice(1).find((b) => textFieldsOf(b.type).some(([, f]) => f.required !== false));
+const secondBlock = homeBlocks.find((b, i) => i > 0 && i !== headlineAt && textFieldsOf(b.type).some(([, f]) => f.required !== false));
 if (!secondBlock) throw new Error("src/content/pages/home.json needs a second section with a required text field for the specs to tap.");
 export const SECOND_TEXT: TappableText = firstTextOf(secondBlock.type);
 export const SECOND_LABEL = SECOND_TEXT.label;
