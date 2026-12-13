@@ -14,7 +14,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   /* The editor's own look: one fixed palette, apart from the site's brand (build 5, P8). */
   var C = { ink: "#1f1b2d", muted: "#4b4560", white: "#ffffff", soft: "#f3f0ff", line: "#d9d3ea", edge: "#7c7396", acc: "#6d28d9", acc2: "#5b21b6", warn: "#b42318", good: "#067647" };
   /* The tiles' colors (build 6, D1): white bold text on each, all at least 5.5 to 1. */
-  var TILE = { text: "#6d28d9", image: "#0f766e", button: "#1d4ed8", section: "#4338ca", page: "#067647", "new": "#be123c", files: "#9a3412", style: "#86198f" };
+  var TILE = { text: "#6d28d9", image: "#0f766e", button: "#1d4ed8", section: "#4338ca", page: "#067647", "new": "#be123c", files: "#9a3412", style: "#86198f", business: "#155e75" };
   var SVGNS = "http://www.w3.org/2000/svg";
   var ICONS = {
     text: "M5 6h14M12 6v13M9 19h6",
@@ -25,8 +25,11 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     "new": "M12 5v14M5 12h14",
     files: "M3 7h7l2 2h9v10H3z",
     style: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",
+    business: "M4 8h16v12H4zM9 8V5h6v3M4 13h16",
     back: "M15 5l-7 7 7 7",
-    check: "M5 12l5 5 9-10"
+    check: "M5 12l5 5 9-10",
+    cross: "M6 6l12 12M18 6L6 18",
+    warn: "M12 4l9 16H3zM12 10v4M12 17h.01"
   };
   var EVERY_LINE = "This shows on every page. A change here changes them all.";
   /* Files (the upload inbox, build 6 PR 2). */
@@ -45,6 +48,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   var edits = {};
   var pubs = {};
   var brandEdits = {};
+  var brandPubs = {};
   var showBefore = false;
   var session = null;
   var watching = false;
@@ -59,7 +63,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   /* The ask box (ask-script.ts) plugs in here when it is spliced in; with it off nothing about it shows. */
   var ASKHOOK = null;
   /* Try-it mode's layer plugs in here: extra nodes for a view that waits on the server, and what to do when that view is left. */
-  var EXTRA = { nodes: function () { return []; }, leave: function () {}, fileOnly: false };
+  var EXTRA = { nodes: function () { return []; }, leave: function () {}, fileOnly: false, filesLine: "Your AI can see these files and their descriptions when you ask it to use them." };
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -119,7 +123,11 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     return fetch(url, init).then(function (response) {
       if ((response.headers.get("content-type") || "").indexOf("application/json") < 0) throw new Error("signin");
       return response.json();
-    });
+    }).then(function (res) { noteHistory(res); return res; });
+  }
+  /* Every answer that changed the draft says what Undo and Redo would do now (build 9, F1). */
+  function noteHistory(res) {
+    if (res && res.history && typeof res.history === "object" && st) { st.history = res.history; update(); }
   }
 
   /* ---------- text: ** runs are bold ---------- */
@@ -241,6 +249,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     slots.forEach(paintHref);
     paintLists();
     paintBrand();
+    paintHours();
     positionMarks();
   }
   /* A button's link, changed in the draft, shows on the page's own link (the change is a draft until it is published). */
@@ -262,23 +271,145 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     if (outside) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
     else if (!/^https?:\/\//i.test(slot.hrefOrig)) { a.removeAttribute("target"); a.removeAttribute("rel"); }
   }
+  /* The opening hours the business details section shows: redrawn from the state's rows while the draft changes them; Show before and Discard put the page's own nodes back. */
+  function hoursEdited() {
+    var all = ((st && st.draft && st.draft.edits) || []).concat((st && st.draft && st.draft.published && st.draft.published.edits) || []);
+    return all.some(function (e) { return e.page === "settings:business" && e.pointer === "/hours"; });
+  }
+  function paintHours() {
+    var rows = st && st.business ? st.business.hoursRows : null;
+    var want = !!rows && !showBefore && hoursEdited();
+    document.querySelectorAll('[data-hl-doc="settings:business"] [data-hl-f="/hours"]').forEach(function (dl) {
+      if (!dl.hlOrig) dl.hlOrig = { kids: Array.prototype.slice.call(dl.childNodes), cls: (dl.querySelector("dt") || {}).className || "", row: (dl.firstElementChild || {}).className || "" };
+      var o = dl.hlOrig;
+      /* No hours to show: the list and its heading (the hours part of the business details section) are hidden, and come back with the original. */
+      var head = dl.previousElementSibling && dl.previousElementSibling.tagName === "H3" ? dl.previousElementSibling : null;
+      var none = want && rows.length === 0;
+      dl.hidden = none;
+      if (head) head.hidden = none;
+      clear(dl);
+      if (!want) {
+        o.kids.forEach(function (k) { dl.appendChild(k); });
+        return;
+      }
+      rows.forEach(function (r) {
+        var row = el("div", o.row);
+        row.appendChild(el("dt", o.cls, r.days));
+        row.appendChild(el("dd", "", r.time));
+        dl.appendChild(row);
+      });
+    });
+  }
   function kebab(key) {
     return String(key).replace(/([a-z0-9])([A-Z0-9])/g, "$1-$2").toLowerCase();
   }
-  /* A color changed in the draft shows at once: the draft's palette is set on the page as the site's own --hl variables. Show before and Discard take them off. */
+  /* A color or font changed in the draft shows at once: the draft's palette is set on the page as the site's own --hl variables, and a picked font's file is loaded and named in the site's own font variable. Show before and Discard take them off. */
+  var FONT_FALLBACK = { display: "ui-sans-serif, system-ui, sans-serif", body: "ui-sans-serif, system-ui, sans-serif", accent: "Georgia, serif" };
+  var fontFaces = {};
+  function loadEditFont(role, opt) {
+    var key = role + "/" + opt.id;
+    if (fontFaces[key]) return;
+    var accent = role === "accent";
+    var face = new FontFace("HL Edit " + opt.name, "url(" + opt.file + ")", { style: accent ? "italic" : "normal", weight: accent ? "400" : "400 700", display: "swap" });
+    fontFaces[key] = face;
+    document.fonts.add(face);
+    face.load().catch(function () { /* the page keeps its own font */ });
+  }
   function paintBrand() {
     var root = document.documentElement;
     (ui.brandVars || []).forEach(function (n) { root.style.removeProperty(n); });
     ui.brandVars = [];
+    paintLogo();
     var b = st && st.brand;
+    if (!b || showBefore) return;
+    var vars = b.fontVars || {};
+    ["display", "body", "accent"].forEach(function (role) {
+      var e = brandEdits["/fonts/" + role] || brandPubs["/fonts/" + role];
+      var opts = b.fontOptions && b.fontOptions[role] ? b.fontOptions[role] : [];
+      if (!e || !vars[role] || typeof window.FontFace !== "function") return;
+      for (var i = 0; i < opts.length; i++) {
+        if (opts[i].id !== e.value || !opts[i].file) continue;
+        loadEditFont(role, opts[i]);
+        root.style.setProperty(vars[role], '"HL Edit ' + opts[i].name + '", ' + FONT_FALLBACK[role]);
+        ui.brandVars.push(vars[role]);
+      }
+    });
     var changed = Object.keys(brandEdits).some(function (k) { return /^\/colors\//.test(k); });
-    if (!b || !b.palette || showBefore || !changed) return;
+    if (!b.palette || !changed) return;
     Object.keys(b.palette).forEach(function (token) {
       var v = b.palette[token];
       if (typeof v !== "string" || !/^#[0-9a-fA-F]{6}$/.test(v)) return;
       var name = "--hl-" + kebab(token);
       root.style.setProperty(name, v);
       ui.brandVars.push(name);
+    });
+  }
+
+  /* The logo, as the draft leaves it, in the header's and footer's home link. The link's own words and label are kept and put back exactly. */
+  var LOGO_HEIGHTS = { header: 40, footer: 36 };
+  /* Only the link the site marks as its logo (data-hl-logo holds its label, with {name} for the description or the business name). */
+  function logoLinks() {
+    return ["header", "footer"].map(function (part) {
+      var a = document.querySelector(part + " a[data-hl-logo]");
+      return a ? { part: part, a: a } : null;
+    }).filter(Boolean);
+  }
+  function logoLabel(a, name) {
+    var pattern = a.getAttribute("data-hl-logo") || "{name}";
+    return pattern.indexOf("{name}") === -1 ? name : pattern.replace("{name}", name);
+  }
+  function logoKept() {
+    if (ui.logoKept) return ui.logoKept;
+    ui.logoKept = logoLinks().map(function (l) {
+      return { part: l.part, a: l.a, kids: Array.prototype.map.call(l.a.childNodes, function (n) { return n.cloneNode(true); }), label: l.a.getAttribute("aria-label"), shown: false };
+    });
+    return ui.logoKept;
+  }
+  /* The business name: the home link's words when it shows no logo, otherwise the page's own site name. */
+  function businessName() {
+    var kept = logoKept();
+    for (var i = 0; i < kept.length; i++) {
+      if (kept[i].kids.some(function (n) { return n.nodeType === 1 && n.tagName === "IMG"; })) continue;
+      var text = kept[i].kids.map(function (n) { return n.textContent; }).join("").trim();
+      if (text) return text;
+    }
+    var meta = document.querySelector('meta[property="og:site_name"]');
+    return meta && meta.getAttribute("content") ? meta.getAttribute("content") : "";
+  }
+  function paintLogo() {
+    var changed = !!brandEdits["/logo"] || !!brandPubs["/logo"];
+    var want = changed && !showBefore && st && st.brand;
+    if (!want && !ui.logoKept) return;
+    var logo = want ? (brandEdits["/logo"] || brandPubs["/logo"]).value : undefined;
+    logoKept().forEach(function (k) {
+      if (!k.a.isConnected) return;
+      if (!want) {
+        if (!k.shown) return;
+        clear(k.a);
+        k.kids.forEach(function (n) { k.a.appendChild(n.cloneNode(true)); });
+        if (k.label === null) k.a.removeAttribute("aria-label");
+        else k.a.setAttribute("aria-label", k.label);
+        k.shown = false;
+        /* A name edited in the draft is drawn again by its own mark. */
+        slots.forEach(function (s) { if (s.node === k.a) { s.painted = true; paint(s); } });
+        return;
+      }
+      clear(k.a);
+      if (logo && typeof logo === "object") {
+        var img = el("img", "");
+        img.setAttribute("alt", "");
+        img.setAttribute("src", previewUrl(String(logo.src)));
+        img.setAttribute("height", String(LOGO_HEIGHTS[k.part]));
+        img.style.height = LOGO_HEIGHTS[k.part] + "px";
+        img.style.width = "auto";
+        k.a.appendChild(img);
+        k.a.setAttribute("aria-label", logoLabel(k.a, String(logo.alt)));
+      } else {
+        var name = businessName();
+        k.a.appendChild(document.createTextNode(name));
+        k.a.setAttribute("aria-label", logoLabel(k.a, name));
+      }
+      k.shown = true;
     });
   }
   /* A saved change glows once, so the owner sees where it landed. */
@@ -367,11 +498,13 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     return known[e.page] ? e.page + e.pointer : null;
   }
   function ingest(res) {
-    if (st) ["docs", "layout", "newPage", "newPages", "pages", "meta", "brand", "lists", "uploads"].forEach(function (k) { if (res[k] === undefined) res[k] = st[k]; });
+    if (st) ["docs", "layout", "newPage", "newPages", "pages", "meta", "brand", "lists", "collections", "uploads", "business"].forEach(function (k) { if (res[k] === undefined) res[k] = st[k]; });
+    if (st && st.draft && res.draft && res.draft.changes === undefined) res.draft.changes = st.draft.changes;
     st = res;
     edits = {};
     pubs = {};
     brandEdits = {};
+    brandPubs = {};
     var known = {};
     (res.docs || []).forEach(function (d) { known[d.key] = true; });
     res.draft.edits.forEach(function (e) {
@@ -379,7 +512,11 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       if (k !== null) edits[k] = e;
       if (e.page === "settings:brand") brandEdits[e.pointer] = e;
     });
-    if (res.draft.published) res.draft.published.edits.forEach(function (e) { var k = editKey(e, known); if (k !== null) pubs[k] = e; });
+    if (res.draft.published) res.draft.published.edits.forEach(function (e) {
+      var k = editKey(e, known);
+      if (k !== null) pubs[k] = e;
+      if (e.page === "settings:brand") brandPubs[e.pointer] = e;
+    });
   }
 
   /* ---------- the bar and the shadow root ---------- */
@@ -402,11 +539,13 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       ".bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:50vh;overflow:auto;background:" + C.white + ";color:" + C.ink + ";border-top:2px solid " + A + ";padding:8px 12px calc(8px + env(safe-area-inset-bottom));font:16px/1.4 system-ui,sans-serif}",
       ".title:focus{outline:none}",
       ".row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}",
+      ".hbtn{max-width:min(24rem,100%);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".grow{flex:1 1 12rem;min-width:0}",
       ".title{font-weight:700}",
       ".note{color:" + C.muted + "}",
       ".err{color:" + C.warn + ";font-weight:600;margin:6px 0 0}",
       ".err.note{color:" + C.ink + "}",
+      ".err a{display:inline-flex;align-items:center;min-height:44px;color:inherit}",
       ".slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}",
       ".hintpill{position:fixed;left:50%;transform:translateX(-50%);z-index:2147482999;max-width:calc(100vw - 24px);padding:8px 16px;border-radius:999px;background:" + C.ink + ";color:" + C.white + ";font:600 16px/1.3 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 10px rgba(31,27,45,.3)}",
       ".burst{position:fixed;z-index:2147483001;width:0;height:0;pointer-events:none}",
@@ -425,6 +564,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       "h2{font-size:1.25rem;line-height:1.3;margin:0 0 12px}",
       "pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;background:" + C.soft + ";border:1px solid " + C.line + ";padding:12px;border-radius:12px;font:14px/1.5 ui-monospace,monospace}",
       "textarea{width:100%;min-height:5rem;font:inherit;padding:8px;border:1px solid " + C.edge + ";border-radius:12px;color:" + C.ink + ";background:" + C.white + "}",
+      /* A box you cannot type in looks it: grey, with the words still dark enough to read (the demo's greyed ask box, a say-back waiting). */
+      "textarea:disabled,textarea[readonly]{background:" + C.line + ";border-style:dashed;color:" + C.muted + ";cursor:not-allowed}",
       "fieldset{border:1px solid " + C.line + ";border-radius:12px;margin:12px 0;padding:8px 12px}",
       "label.opt{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:12px}",
       "input[type=radio]{width:20px;height:20px}",
@@ -433,7 +574,14 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}",
       "a{color:" + A + ";display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600}",
       "label.fld{display:block;font-weight:600;margin:12px 0 4px}",
-      "input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid " + C.edge + ";border-radius:12px;color:" + C.ink + ";background:" + C.white + "}",
+      "legend.fld{font-weight:600;padding:0 4px}",
+      "h3.part{font-size:1.0625rem;line-height:1.3;margin:14px 0 4px}",
+      /* A day is one row: its name and Open on top, then opens and closes side by side, so the two times line up day after day. */
+      ".hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4px 10px;border-top:1px solid " + C.line + ";padding:6px 0}",
+      ".hrow .dn{font-weight:600}",
+      ".hrow label.tm{display:flex;flex-direction:column;font-size:.875rem;color:" + C.muted + "}",
+      "input[type=time]{min-height:44px;font:inherit;padding:8px;border:1px solid " + C.edge + ";border-radius:12px;color:" + C.ink + ";background:" + C.white + "}",
+      "input[type=tel],input[type=email],input[type=url],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid " + C.edge + ";border-radius:12px;color:" + C.ink + ";background:" + C.white + "}",
       "input[type=checkbox]{width:20px;height:20px}",
       ".sbar{background:" + C.soft + ";color:" + C.ink + ";border:2px solid " + C.line + ";border-radius:16px;margin:8px 12px;padding:8px 12px;font:16px/1.4 system-ui,sans-serif}",
       ".sbar.fresh{border-style:dashed;border-color:" + A + "}",
@@ -450,6 +598,10 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       /* The sheet: one dialog from the bottom of the screen, at most about half of it (build 6). */
       "dialog.sheet{position:fixed;inset:auto 0 0 0;margin:auto auto 0;width:min(36rem,100vw);max-width:100vw;max-height:52vh;max-height:min(52dvh,640px);padding:0 0 env(safe-area-inset-bottom);border:0;border-radius:20px 20px 0 0;background:" + C.white + ";color:" + C.ink + ";font:16px/1.45 system-ui,sans-serif;box-shadow:0 -6px 30px rgba(31,27,45,.28);overflow:hidden;transform:translateY(100%);transition:transform 320ms cubic-bezier(.22,1.25,.36,1)}",
       "dialog.sheet[open]{display:flex;flex-direction:column}",
+      ".peekbar{display:none}",
+      "dialog.sheet.peek .stitle,dialog.sheet.peek .sbody{display:none}",
+      "dialog.sheet.peek .peekbar{display:flex;align-items:center;gap:12px;padding:6px 16px 12px}",
+      ".peektext{flex:1;min-width:0;margin:0;font-weight:600;overflow-wrap:anywhere}",
       "dialog.sheet.in{transform:none}",
       "dialog.sheet::backdrop{background:rgba(31,27,45,.12)}",
       ".shead{position:relative;flex:none;display:flex;align-items:center;gap:4px;min-height:52px;padding:8px 4px 0 16px;touch-action:none;cursor:grab}",
@@ -473,7 +625,28 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       "button.tile.hero{flex-direction:row;gap:12px;min-height:72px;margin:0 0 8px;font-size:1.25rem}",
       "button.tile svg{flex:none}",
       ".tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}",
+      ".looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 8px}",
+      "button.look{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;min-height:44px;margin:0;padding:6px;border:2px solid " + C.edge + ";border-radius:12px;background:" + C.white + ";color:" + C.ink + ";text-align:left;font:400 .875rem/1.3 system-ui,sans-serif}",
+      "button.look[aria-pressed=true]{border-color:" + C.ink + ";box-shadow:0 0 0 2px " + C.ink + "}",
+      ".lookpic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:88px;padding:8px;overflow:hidden;border-radius:8px;box-sizing:border-box}",
+      ".lookpic .lk-eye{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}",
+      ".lookpic .lk-head{font-size:15px;font-weight:700;line-height:1.15}",
+      ".lookpic .lk-head em{font-style:italic;font-weight:400}",
+      ".lookpic .lk-para{font-size:10px;line-height:1.2}",
+      ".lookpic .lk-go{margin:auto 0 2px 2px;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;outline-offset:2px}",
+      ".look .lk-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
+      ".look .lk-name{font-weight:700}",
+      ".look .lk-fonts{color:" + C.muted + ";font-size:.8125rem}",
+      ".look .lk-check{position:absolute;top:10px;right:10px;width:20px;height:20px;padding:2px;border-radius:50%;background:" + C.white + ";color:" + C.ink + "}",
       ".swatches{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}",
+      ".sub{font-weight:600;margin:10px 0 2px}",
+      "button.swatch.hard{border-style:dashed}",
+      "button.swatch svg{pointer-events:none}",
+      "ul.tips{margin:4px 0 12px;padding-left:1.25rem}",
+      "ul.tips li{margin:0 0 6px}",
+      ".warnbox{display:flex;gap:8px;align-items:flex-start;margin:4px 0 12px;padding:8px 12px;border:2px solid " + C.warn + ";border-radius:12px;color:" + C.ink + ";background:" + C.white + "}",
+      ".warnbox svg{flex:none;margin-top:2px;color:" + C.warn + "}",
+      "img.logoprev{display:block;max-width:100%;max-height:5rem;margin:4px 0 12px;padding:8px;border:1px solid " + C.edge + ";border-radius:12px;background:" + C.white + "}",
       "button.swatch{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;border:2px solid " + C.edge + ";display:inline-flex;align-items:center;justify-content:center}",
       "button.swatch[aria-pressed=true]{border-color:" + C.ink + ";box-shadow:0 0 0 3px " + C.white + ",0 0 0 5px " + C.ink + "}",
       "input[type=color]{width:56px;height:44px;padding:2px;border:1px solid " + C.edge + ";border-radius:12px;background:" + C.white + "}",
@@ -481,6 +654,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       ".grp{margin:0 0 8px}",
       ".chipgroup{margin:2px 0 8px}",
       ".cl{margin:0 0 4px;color:" + C.muted + ";font-size:.9375rem}",
+      ".rl{margin:18px 0 2px;color:" + C.ink + ";font-size:1.0625rem;font-weight:700}",
       /* An even grid, never a wrapping row: the labels fit whatever font system-ui turns out to be on the owner's device. */
       ".chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
       ".chips.four{grid-template-columns:repeat(2,minmax(0,1fr))}",
@@ -491,13 +665,34 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       ".askstatus p{margin:0 0 6px}",
       ".askstatus ul{margin:0 0 6px;padding-left:1.25rem}",
       ".sendus{margin:4px 0 8px}",
+      ".sayback{margin:12px 0 0}",
+      ".sayback p{margin:0 0 6px}",
+      ".sayback ul{margin:0 0 6px;padding-left:1.25rem}",
+      ".sayhead{font-weight:600}",
+      ".sayhead:focus{outline:3px solid " + A + ";outline-offset:2px}",
+      "button.linkbtn{min-height:44px;border:0;background:transparent;color:" + A + ";text-decoration:underline;padding:8px 6px;font-weight:600;border-radius:8px}",
+      ".crows{list-style:none;margin:4px 0 8px;padding:0}",
+      ".crow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;border-bottom:1px solid " + C.line + "}",
+      ".crow .ctext{flex:1 1 12rem;min-width:0;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}",
+      ".crow .cmain{font-weight:600;padding:4px 0}",
+      ".crow a{padding:0 6px 0 0;min-height:44px;text-align:left}",
+      ".crow .cwhere{color:" + C.muted + ";font-size:.9375rem}",
       ".thumbs{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
       ".thumbs li{margin:0;min-width:0}",
       "button.thumb,.tfig{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;overflow:hidden;border-radius:12px;border:1px solid " + C.edge + ";background:" + C.soft + "}",
       ".thumb img,.tfig img{display:block;width:100%;height:100%;object-fit:cover}",
       ".ontag{position:absolute;left:4px;bottom:4px;right:4px;padding:2px 6px;border-radius:8px;background:" + C.ink + ";color:" + C.white + ";font:600 .8125rem/1.3 system-ui,sans-serif;text-align:center}",
-      ".pdfs{list-style:none;margin:0 0 12px;padding:0}",
-      ".pdfs li{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;border-bottom:1px solid " + C.line + ";overflow-wrap:anywhere}",
+      ".nowlist{list-style:none;margin:0 0 8px;padding:0}",
+      ".nowlist li{margin:0;padding:4px 0;font-size:.9375rem}",
+      ".frows{list-style:none;margin:0 0 12px;padding:0}",
+      ".frow{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid " + C.line + "}",
+      ".fthumb,.fmark{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;overflow:hidden;border-radius:10px;border:1px solid " + C.edge + ";background:" + C.soft + "}",
+      ".fthumb img{display:block;width:100%;height:100%;object-fit:cover}",
+      ".fmark{font:700 .875rem/1 system-ui,sans-serif;color:" + C.ink + "}",
+      ".ftext{min-width:0;flex:1;overflow-wrap:anywhere}",
+      ".ftext p{margin:0}",
+      ".fname{font-weight:600}",
+      ".fdesc,.fused{font-size:.9375rem;color:" + C.ink + "}",
       /* The touch card: fixed to the top of the screen while typing. */
       "dialog.card{position:fixed;inset:auto;top:calc(8px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;width:min(36rem,calc(100vw - 16px));max-height:none;padding:12px;border:2px solid " + A + ";border-radius:16px;background:" + C.white + ";color:" + C.ink + ";font:16px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(31,27,45,.3)}",
       "dialog.card::backdrop{background:transparent}",
@@ -528,12 +723,17 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       "[data-hl-f][data-hl-editing]:empty{display:block;min-height:1.5em;min-width:3em}" +
       "[data-hl-target]{outline:3px solid " + C.acc + "!important;outline-offset:3px!important;box-shadow:0 0 0 6px " + C.white + "!important}" +
       "[data-hl-target][data-hl-b]{outline-offset:-3px!important;box-shadow:inset 0 0 0 6px " + C.white + "!important}" +
+      "[data-hl-found]{outline:4px solid " + C.acc + "!important;outline-offset:4px!important;box-shadow:0 0 0 8px " + C.white + "!important}" +
+      "[data-hl-found][data-hl-b]{outline-offset:-4px!important;box-shadow:inset 0 0 0 8px " + C.white + "!important}" +
       "[data-hl-pop]{animation:hl-pop 700ms ease-out}" +
       "@keyframes hl-pop{0%{box-shadow:0 0 0 0 rgba(109,40,217,.6)}100%{box-shadow:0 0 0 16px rgba(109,40,217,0)}}" +
       "[data-hl-sect=removed]{display:none!important}" +
       "[data-hl-item=removed]:not([data-hl-off]){display:none!important}" +
       "[data-hl-item=new][data-hl-off]{display:none!important}" +
       "[data-hl-item=new]:not([data-hl-off]){outline:3px dashed " + C.acc + ";outline-offset:3px}" +
+      "[data-hl-docout]:not([data-hl-off]){outline:2px dashed " + C.warn + ";outline-offset:3px}" +
+      "[data-hl-docout]:not([data-hl-off])>*{filter:grayscale(1)}" +
+      "[data-hl-docout]:not([data-hl-off])::before{content:'Taken out, not published';display:block;padding:4px 10px;font:600 14px/1.3 system-ui,sans-serif;color:" + C.warn + ";background:" + C.white + "}" +
       "[data-hl-sect=new]::after,[data-hl-sect=moved]::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border:3px dashed " + C.acc + ";box-shadow:inset 0 0 0 1px " + C.white + "}" +
       "[data-hl-sect=moved]::after{border-style:dotted}" +
       "@media (prefers-reduced-motion: reduce){[data-hl-pop]{animation:none}}";
@@ -569,6 +769,12 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     row.appendChild(ui.heading);
     ui.count = el("span", "note");
     ui.count.setAttribute("aria-live", "polite");
+    ui.countText = el("span", "");
+    ui.changesBtn = button("", "linkbtn", openChanges);
+    ui.changesBtn.setAttribute("aria-haspopup", "dialog");
+    ui.changesBtn.setAttribute("title", "Show the list of unpublished changes");
+    ui.count.appendChild(ui.countText);
+    ui.count.appendChild(ui.changesBtn);
     row.appendChild(ui.count);
     ui.status = el("span", "note");
     ui.status.setAttribute("aria-live", "polite");
@@ -580,8 +786,12 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     ui.review = button("Review and publish", "primary", reviewDraft);
     ui.discard = button("Discard", "", askDiscard);
     ui.undo = button("Undo last change", "", undoLast);
+    ui.hundo = button("Undo", "hbtn", function () { stepHistory("undo"); });
+    ui.hredo = button("Redo", "hbtn", function () { stepHistory("redo"); });
+    ui.hundo.hidden = true;
+    ui.hredo.hidden = true;
     ui.exit = button("Exit", "", exitEdit);
-    [ui.toggle, ui.undo, ui.discard, ui.review, ui.exit].forEach(function (b) { row.appendChild(b); });
+    [ui.toggle, ui.hundo, ui.hredo, ui.undo, ui.discard, ui.review, ui.exit].forEach(function (b) { row.appendChild(b); });
     bar.appendChild(row);
     ui.alert = el("p", "err");
     ui.alert.setAttribute("role", "alert");
@@ -600,7 +810,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     ui.baseTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
     fitBody();
     if (window.ResizeObserver) new ResizeObserver(function () { fitBody(); positionMarks(); }).observe(document.body);
-    window.addEventListener("resize", function () { fitBody(); positionMarks(); placeToolbar(); });
+    window.addEventListener("resize", function () { update(); positionMarks(); placeToolbar(); });
     document.addEventListener("click", onTap, true);
     document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || ""; }, true);
     window.addEventListener("popstate", onPop);
@@ -623,8 +833,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   function signedOut() {
     clear(ui.alert);
     ui.good.textContent = "";
-    ui.alert.appendChild(document.createTextNode("Your sign-in may have ended. "));
-    var a = el("a", "", "Open /owner/edit again.");
+    ui.alert.appendChild(document.createTextNode("Your sign-in has run out. Changes you saved before this are kept. "));
+    var a = el("a", "", "Sign in again");
     a.setAttribute("href", "/owner/edit?to=" + encodeURIComponent(location.pathname));
     ui.alert.appendChild(a);
     fitBody();
@@ -637,7 +847,25 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   }
   function update() {
     var n = st ? st.draft.count : 0;
-    ui.count.textContent = n === 0 ? "No unpublished changes" : plural(n, "unpublished change");
+    var countWords = n === 0 ? "No unpublished changes" : plural(n, "unpublished change");
+    /* With changes the count is a button that opens the list; with none it is only words. */
+    ui.countText.textContent = n === 0 ? countWords : "";
+    ui.changesBtn.textContent = n === 0 ? "" : countWords;
+    ui.changesBtn.hidden = n === 0;
+    var hist = st && st.history ? st.history : { undo: null, redo: null };
+    var busy = !!session || lay.busy;
+    ui.hundo.hidden = !(hist.undo || hist.redo);
+    ui.hredo.hidden = ui.hundo.hidden;
+    ui.hundo.disabled = !hist.undo || busy;
+    ui.hredo.disabled = !hist.redo || busy;
+    /* Wide enough, the button says its whole step; on a narrow phone it says Undo or Redo and the step is in its name, which starts with what is shown. */
+    var wide = window.innerWidth > 480;
+    [["hundo", "Undo", hist.undo], ["hredo", "Redo", hist.redo]].forEach(function (p) {
+      var full = p[2] ? p[1] + ": " + p[2] : p[1];
+      ui[p[0]].textContent = wide ? full : p[1];
+      ui[p[0]].setAttribute("aria-label", full);
+      ui[p[0]].setAttribute("title", full);
+    });
     ui.review.disabled = n === 0 || !!session;
     ui.discard.hidden = n === 0;
     ui.toggle.hidden = Object.keys(edits).length + Object.keys(pubs).length + Object.keys(brandEdits).length === 0;
@@ -1142,7 +1370,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
 
   /* ---------- the sheet: one tap, one dialog from the bottom of the screen ---------- */
 
-  var sh = { dlg: null, head: null, back: null, title: null, sub: null, body: null, live: null, err: null, ctx: null, open: false, pushed: false, ignorePop: 0, leave: null, view: "", keepFocus: "", tile: "", drag: null, opener: null, file: null };
+  var sh = { dlg: null, head: null, back: null, title: null, sub: null, body: null, live: null, err: null, ctx: null, open: false, pushed: false, ignorePop: 0, leave: null, view: "", keepFocus: "", tile: "", drag: null, opener: null, file: null, peekText: null, peekBtn: null, peekTimer: 0, peekKey: "", shown: null };
 
   function icon(name) {
     var svg = document.createElementNS(SVGNS, "svg");
@@ -1180,13 +1408,18 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var close = button("Close", "sclose", function () { closeSheet({}); });
     close.setAttribute("aria-label", "Close");
     head.appendChild(close);
+    var peekbar = el("div", "peekbar");
+    sh.peekText = el("p", "peektext");
+    sh.peekBtn = button("Show the sheet", "primary", function () { endPeek(true); });
+    peekbar.appendChild(sh.peekText);
+    peekbar.appendChild(sh.peekBtn);
     var titles = el("div", "stitle");
     sh.sub = el("p", "ssub");
     titles.appendChild(sh.sub);
     sh.body = el("div", "sbody");
     sh.live = el("div", "sr");
     sh.live.setAttribute("aria-live", "polite");
-    [head, titles, sh.body, sh.live].forEach(function (n) { d.appendChild(n); });
+    [head, peekbar, titles, sh.body, sh.live].forEach(function (n) { d.appendChild(n); });
     sh.dlg = d;
     sh.head = head;
     d.addEventListener("close", function () { if (!d.open) teardown({}); });
@@ -1265,6 +1498,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   function teardown(opts) {
     if (!sh.open) return;
     sh.open = false;
+    endPeek(false);
+    clearShown();
     leaveView();
     clearTarget();
     sh.dlg.classList.remove("in");
@@ -1328,6 +1563,116 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     if (sh.open && sh.err) sh.err.textContent = text || "";
     else say(text);
   }
+  /* ---------- A change you can see: Style and Looks change the page at once, so the sheet gets out of the way (build 9, F4) ---------- */
+
+  function calmMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function clearShown() {
+    if (sh.shown) sh.shown.removeAttribute("data-hl-shown");
+    sh.shown = null;
+  }
+  function isShowable(n) {
+    if (!n || n.closest("[hidden]")) return false;
+    var r = n.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && n.getClientRects().length > 0;
+  }
+  function firstShowable(selector, scope) {
+    var list = (scope || document).querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) if (isShowable(list[i])) return list[i];
+    return null;
+  }
+  function rgbOf(hex) {
+    var probe = document.createElement("span");
+    probe.style.color = hex;
+    ui.root.appendChild(probe);
+    var v = window.getComputedStyle(probe).color;
+    probe.remove();
+    return v;
+  }
+  /* The first showable thing on the page that is drawn in this color: its text, fill, border or outline. */
+  function drawnIn(hex, scope) {
+    var rgb = rgbOf(hex);
+    var list = scope.querySelectorAll("*");
+    for (var i = 0; i < list.length && i < 1500; i++) {
+      var n = list[i];
+      if (!isShowable(n)) continue;
+      var cs = window.getComputedStyle(n);
+      var hit = cs.color === rgb || cs.backgroundColor === rgb || (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor === rgb) || (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0 && cs.outlineColor === rgb);
+      if (hit && n.tagName !== "SCRIPT" && n.tagName !== "STYLE") return n;
+    }
+    return null;
+  }
+  /* The part of the page a pick changes: where the color, the font or the logo shows first. */
+  function changedNode(kind, hex) {
+    var main = document.querySelector("main") || document.body;
+    if (hex && (kind === "brand" || kind === "accent")) {
+      var drawn = drawnIn(hex, main);
+      if (drawn) return drawn;
+    }
+    /* "outline-" and "rust" are split: Tailwind scans this file, and the whole word would add an unused rule to every visitor's CSS. */
+    var by = {
+      brand: 'a[href], [class*="text-green"], [class*="border-green"], [class*="bg-green"], [class*="bg-tint"]',
+      accent: '[class*="text-rust"], [class*="bg-rust"], [class*="border-rust"], [class*="outline-' + 'rust"], a[href]',
+      display: "h1, h2, h3",
+      body: "p, li",
+      accentFont: '[class*="font-voice"], blockquote, em, [class*="italic"]',
+      look: "h1, h2, h3"
+    };
+    if (kind === "logo") return firstShowable("header a[data-hl-logo], footer a[data-hl-logo]") || firstShowable("header");
+    return firstShowable(by[kind] || "h1, h2, h3", main) || (kind === "accentFont" ? firstShowable(by.accentFont) : null) || firstShowable("h1, h2, h3", main) || firstShowable("h1, h2, h3");
+  }
+  function fixedAbove(n) {
+    for (var a = n; a && a !== document.documentElement; a = a.parentElement) {
+      var pos = window.getComputedStyle(a).position;
+      if (pos === "fixed" || pos === "sticky") return true;
+    }
+    return false;
+  }
+  /* Scrolls so the node sits above the sheet, whatever the sheet's height right now. */
+  function bringIntoView(n) {
+    if (!n || !sh.open) return;
+    window.requestAnimationFrame(function () {
+      if (!sh.open || !n.isConnected || fixedAbove(n)) return;
+      var avail = window.innerHeight - sh.dlg.offsetHeight;
+      var r = n.getBoundingClientRect();
+      var dy = 0;
+      if (r.height > avail - 16) dy = r.top - 8;
+      else if (r.bottom > avail - 8) dy = r.bottom - (avail - 8);
+      else if (r.top < 8) dy = r.top - 8;
+      if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: "instant" });
+    });
+  }
+  /* After a pick: the changed part is marked and brought above the sheet. Unless motion is switched off, the sheet also lowers to a short peek (its heading, the picked row and Show the sheet) for four seconds or until tapped. */
+  function showChange(kind, text, key, hex) {
+    if (!sh.open) return;
+    clearShown();
+    var n = changedNode(kind, hex);
+    if (n) { n.setAttribute("data-hl-shown", ""); sh.shown = n; }
+    if (!calmMotion()) {
+      sh.peekKey = key || "";
+      sh.peekText.textContent = text;
+      sh.dlg.classList.add("peek");
+      if (sh.peekTimer) window.clearTimeout(sh.peekTimer);
+      sh.peekTimer = window.setTimeout(function () { endPeek("timer"); }, 4000);
+      sh.peekBtn.focus({ preventScroll: true });
+    }
+    bringIntoView(n);
+  }
+  /* The sheet comes back up: when restoring, focus returns to the control that was picked and the change is kept above the sheet. */
+  function endPeek(restore) {
+    if (sh.peekTimer) window.clearTimeout(sh.peekTimer);
+    sh.peekTimer = 0;
+    if (!sh.dlg || !sh.dlg.classList.contains("peek")) return;
+    var held = ui.root.activeElement === sh.peekBtn;
+    sh.dlg.classList.remove("peek");
+    if (!restore || !sh.open) return;
+    /* When the four seconds run out, focus moves only if it is still on Show the sheet; where the owner has gone, the sheet just comes back up. */
+    if (restore === "timer" && !held) { bringIntoView(sh.shown); return; }
+    var f = (sh.peekKey ? sh.body.querySelector('[data-act="' + sh.peekKey + '"]') : null) || sh.body.querySelector("button:not([aria-disabled=true]),input,textarea,select") || sh.back;
+    if (f && f.isConnected) f.focus({ preventScroll: true });
+    bringIntoView(sh.shown);
+  }
   /* Back from a screen: always to the tiles (two levels, never more), with focus on the tile that opened the screen. */
   function backToMain() {
     sh.keepFocus = sh.tile || "";
@@ -1335,6 +1680,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   }
   /* Shows one screen in the sheet in place of the tiles (never a second dialog); Back returns to the tiles. A screen shown again in place (after a move, say) does not slide in a second time. */
   function showView(spec) {
+    endPeek(false);
     leaveView();
     var again = sh.view === spec.id;
     sh.view = spec.id;
@@ -1412,7 +1758,18 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var wrap = pageEl ? t.closest("[data-hl-b]") : null;
     if (wrap && !pageEl.contains(wrap)) wrap = null;
     var key = wrap ? wrap.getAttribute("data-hl-b") : null;
-    var ctx = { node: t, mark: t, kind: "", slot: null, heading: "", note: "", sectionKey: key, sectionName: wrap ? sectionName(wrap, key) : "", href: "" };
+    var ctx = { node: t, mark: t, kind: "", slot: null, heading: "", note: "", sectionKey: key, sectionName: wrap ? sectionName(wrap, key) : "", href: "", outDoc: null };
+    var outNode = t.closest("[data-hl-docout]");
+    var outItem = outNode ? docItemOfNode(outNode) : null;
+    if (outItem) {
+      ctx.kind = "outdoc";
+      ctx.node = slot ? slot.node : t;
+      ctx.mark = outNode;
+      ctx.outDoc = outItem;
+      ctx.heading = "This " + outItem.word;
+      ctx.note = "This " + outItem.word + " is taken out and not published. It leaves the page when you publish. Take it back to change its words.";
+      return ctx;
+    }
     if (slot) {
       var fn = fieldName(slot);
       ctx.slot = slot;
@@ -1592,6 +1949,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   function renderMain() {
     var ctx = sh.ctx;
     if (!ctx) return;
+    endPeek(false);
     leaveView();
     sh.view = "main";
     sh.n = 0;
@@ -1615,14 +1973,17 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       addTile(body, "Image", "image", "hero", function () { imageView(ctx); }, true);
     } else if (ctx.kind === "link") {
       addAct(body, "Go to this page", function () { leaveTo(ctx.href); }, "", "go");
+    } else if (ctx.kind === "outdoc") {
+      addAct(body, "Take back this " + ctx.outDoc.word, function () { restoreDoc(ctx.outDoc); }, lay.frozen ? FROZEN : "", "doc-back");
     }
     var grid = el("div", "tiles");
     var entry = ctx.sectionKey !== null ? entryByKey(ctx.sectionKey) : null;
     if (entry && !entry.removed && st && st.layout) addTile(grid, "Section", "section", "section", function () { sectionView(ctx); });
-    addTile(grid, "Page", "page", "page", function () { pageView(ctx); });
+    addTile(grid, "Switch page", "page", "page", function () { pageView(ctx); });
     if (st && st.layout) addTile(grid, "New", "new", "new", function () { newView(ctx); });
     if (FILES_ON) addTile(grid, "Files", "files", "files", function () { filesView(ctx); });
     addTile(grid, "Style", "style", "style", function () { styleView(ctx); });
+    addTile(grid, "Business", "business", "business", function () { businessView(ctx); });
     body.appendChild(grid);
     if (unchangeable(ctx)) {
       var send = button("Send this to Huston Logic", "act askrow", function () { sh.lastAct = "send"; sendView(ctx); });
@@ -1794,12 +2155,22 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       var itemWhy = lay.frozen ? FROZEN : inItem.list.canRemove ? "" : "This section needs at least " + inItem.list.min + " " + (inItem.list.min === 1 ? inItem.list.itemLabel.toLowerCase() : inItem.list.label.toLowerCase()) + ", so this one can't be taken out.";
       addAct(host, "Take out this item", function () { removeItem(inItem.list, inItem.ref); }, itemWhy, "item-out");
     }
+    var docItem = docItemOf(ctx.slot) || ctx.outDoc;
+    if (docItem && docIsOut(docItem.key)) {
+      addAct(host, "Take back this " + docItem.word, function () { restoreDoc(docItem); }, lay.frozen ? FROZEN : "", "doc-back");
+    } else if (docItem) {
+      var docWhy = lay.frozen ? FROZEN : "";
+      addAct(host, "Take out this " + docItem.word, function () { takeOutDoc(docItem, ctx.sectionKey); }, docWhy, "doc-out");
+      var docLink = docLinkOf(docItem);
+      if (docLink) addAct(host, "Change the " + (docLink.kind === "video" ? "video" : "episode") + " address", function () { docLinkView(docItem, docLink); }, "", "doc-link");
+    }
     if (e && !e.removed && st.layout) {
       var why = lay.frozen ? FROZEN : "";
+      if (/^\d+$/.test(String(ctx.sectionKey))) addAct(host, "Design", function () { designView(ctx); }, why, "design");
       addAct(host, "Move up", function () { moveSection(e, "up"); }, why || e.up, "up");
       addAct(host, "Move down", function () { moveSection(e, "down"); }, why || e.down, "down");
       addAct(host, "Remove", function () { removeSection(e); }, why || e.keep, "remove");
-    } else if (!inItem) host.appendChild(el("p", "snote", "This section can't change here."));
+    } else if (!inItem && !docItem) host.appendChild(el("p", "snote", "This section can't change here."));
     var nodes = screenNodes(host, ctx, "Ask for a change to this section");
     showView({ id: "section", title: "Section", sub: ctx.sectionName, nodes: nodes, focus: focusKey ? host.querySelector('[data-act="' + focusKey + '"]') : null });
     sh.err = nodes[1];
@@ -1812,6 +2183,13 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     if (after) addAct(host, "Section", function () { openPickerView(after, !entry); }, why, "section");
     else addAct(host, "Section", null, "There is no place to add a section on this page.", "section");
     addAct(host, "Page", function () { newPageView(); }, why, "page");
+    collectionsOf(ctx.sectionKey).forEach(function (c) {
+      if (c.canAdd) addAct(host, "Add a " + c.word, function () { addDocView(c); }, why, "doc-add");
+      else {
+        addAct(host, "Add a " + c.word, null, c.why || "That can't be added here.", "doc-add");
+        if (c.kind === "testimonials") addAct(host, "Send this to Huston Logic", function () { sendView(ctx); }, "", "doc-send");
+      }
+    });
     var lists = listsOf(ctx.sectionKey);
     lists.forEach(function (l) {
       var label = lists.length === 1 ? "Item in this list" : "New " + l.itemLabel.toLowerCase() + " in " + l.label.toLowerCase();
@@ -1879,7 +2257,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       host.appendChild(meta);
     }
     var nodes = screenNodes(host, ctx, "Ask for a change to this page");
-    showView({ id: "page", title: "Page", nodes: nodes });
+    showView({ id: "page", title: "Switch page", nodes: nodes });
     sh.err = nodes[1];
   }
   /* One form for the page's name in the menu, its title and its description for search. Each changed field is saved through the draft route, one after another. */
@@ -1905,9 +2283,16 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       var count = el("p", "help");
       count.id = "hl-meta-n" + i;
       var describedBy = [count.id];
-      var n = function () { count.textContent = input.value.length + " of " + max + (min > 1 ? ", at least " + min : ""); };
+      var why = f.why ? el("p", "help", String(f.why)) : null;
+      var n = function () {
+        count.textContent = input.value.length + " of " + max + (min > 1 ? ", at least " + min : "");
+        if (!why) return;
+        var out = input.value.trim().length < min || input.value.trim().length > max;
+        why.hidden = !out;
+        input.setAttribute("aria-describedby", describedBy.concat(out ? [why.id] : []).join(" "));
+      };
+      if (why) { why.id = "hl-meta-w" + i; why.hidden = true; }
       input.addEventListener("input", n);
-      n();
       nodes.push(label);
       if (f.pointer === "/menu/label") {
         var every = el("p", "help", EVERY_LINE);
@@ -1918,6 +2303,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       input.setAttribute("aria-describedby", describedBy.join(" "));
       nodes.push(input);
       nodes.push(count);
+      if (why) nodes.push(why);
+      n();
       rows.push({ f: f, input: input, min: min, max: max });
     });
     var save = button("Save", "primary", function () {
@@ -1930,7 +2317,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
         var v = r.input.value.trim();
         if (v === String(r.f.value === null || r.f.value === undefined ? "" : r.f.value)) continue;
         if (v.length < r.min || v.length > r.max) {
-          err.textContent = r.f.label + " needs " + (r.min === r.max ? r.min : r.min + " to " + r.max) + " characters. It has " + v.length + ".";
+          err.textContent = r.f.label + " needs " + (r.min === r.max ? r.min : r.min + " to " + r.max) + " characters. It has " + v.length + "." + (r.f.why ? " " + r.f.why : "");
           r.input.setAttribute("aria-invalid", "true");
           r.input.focus({ preventScroll: true });
           return;
@@ -1971,6 +2358,345 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     showView({ id: "meta", title: "This page", sub: "Its name and what search shows", nodes: nodes.concat([err, acts]), focus: focus });
   }
 
+
+  /* ---------- the Business screen: the facts and the voice (build 8, V1 to V4) ---------- */
+
+  var DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  var FACT_MAX = { name: 80, phone: 20, email: 120, address: 80, serviceArea: 120, hoursNote: 120, social: 300 };
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function hasToken(node, id) { return (node.getAttribute("aria-describedby") || "").split(" ").indexOf(id) >= 0; }
+  function setToken(node, id, on) {
+    var list = (node.getAttribute("aria-describedby") || "").split(" ").filter(function (t) { return t && t !== id; });
+    if (on) list.push(id);
+    if (list.length) node.setAttribute("aria-describedby", list.join(" "));
+    else node.removeAttribute("aria-describedby");
+  }
+  /* A refusal is tied to its field: the field is invalid and the message describes it, until the next save clears it. */
+  function markInvalid(f, on, target) {
+    var nodes = [];
+    if (target) nodes.push(target);
+    if (f.group) nodes.push(f.group);
+    nodes.forEach(function (n) {
+      if (on) n.setAttribute("aria-invalid", "true");
+      else n.removeAttribute("aria-invalid");
+    });
+    if (target) setToken(target, f.err.id, on);
+    f.marked = on ? target : null;
+  }
+  function clearRefusal(f) {
+    f.err.textContent = "";
+    markInvalid(f, false, f.marked || f.input);
+  }
+  function showNear(node) {
+    if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest", behavior: "auto" });
+  }
+  function normHours(h) {
+    if (!h || typeof h !== "object") return null;
+    var out = {};
+    DAYS.forEach(function (d) {
+      var v = h[d];
+      out[d] = v && typeof v === "object" ? { opens: String(v.opens), closes: String(v.closes) } : "closed";
+    });
+    return out;
+  }
+  function businessView(ctx) {
+    var biz = st && st.business;
+    if (!biz) {
+      showView({ id: "business", title: "Business", nodes: [el("p", "snote", "Business details can't be changed here.")] });
+      return;
+    }
+    var n = 0;
+    var nodes = [];
+    var facts = [];
+    var voices = [];
+    var errNode = function (list) {
+      var e = el("p", "err");
+      e.setAttribute("role", "alert");
+      e.id = "hl-biz-e" + (++n);
+      list.push(e);
+      return e;
+    };
+    /* One labelled text control with its counter (shown from 80% of its limit, or always) and its own refusal line. */
+    var addText = function (host, list, key, label, value, max, kind, hint, always, noErr) {
+      var id = "hl-biz-" + (++n);
+      var long = kind === "area";
+      var input = el(long ? "textarea" : "input", "");
+      input.id = id;
+      if (long) input.setAttribute("rows", "3");
+      else input.setAttribute("type", kind);
+      input.setAttribute("maxlength", String(max));
+      input.value = value;
+      var lab = el("label", "fld", label);
+      lab.setAttribute("for", id);
+      host.appendChild(lab);
+      var ids = [];
+      if (hint) {
+        var h = el("p", "help", hint);
+        h.id = id + "-h";
+        ids.push(h.id);
+        host.appendChild(h);
+      }
+      host.appendChild(input);
+      var count = el("p", "help");
+      count.id = id + "-n";
+      var upd = function () {
+        count.hidden = !always && input.value.length < max * 0.8;
+        count.textContent = input.value.length + " of " + max;
+        setToken(input, count.id, !count.hidden);
+      };
+      input.addEventListener("input", upd);
+      upd();
+      host.appendChild(count);
+      var err = noErr ? null : errNode([]);
+      if (err) host.appendChild(err);
+      ids.forEach(function (id2) { setToken(input, id2, true); });
+      upd();
+      var f = { key: key, input: input, err: err, label: label };
+      list.push(f);
+      return f;
+    };
+    var part = function (id, title) {
+      var g = el("div", "");
+      g.setAttribute("role", "group");
+      var h = el("h3", "part", title);
+      h.id = "hl-biz-" + id;
+      g.setAttribute("aria-labelledby", h.id);
+      g.appendChild(h);
+      nodes.push(g);
+      return g;
+    };
+
+    /* Facts */
+    var F = biz.facts;
+    var gf = part("facts", "Facts");
+    var names = { name: "Name", phone: "phone", email: "email", social: "social links" };
+    var every = (biz.every || []).map(function (k) { return names[k] || k; });
+    if (every.length) {
+      var list = every.length > 1 ? every.slice(0, -1).join(", ") + " and " + every[every.length - 1] : every[0];
+      gf.appendChild(el("p", "snote", cap(list) + " show on every page. A change there changes them all."));
+    } else gf.appendChild(el("p", "snote", EVERY_LINE));
+    var txt = function (key, label, ptr, value, max, kind) {
+      var f = addText(gf, facts, key, label, value, max, kind, "", false);
+      f.pointer = ptr;
+      f.base = value;
+      f.read = function () { return f.input.value.trim(); };
+      return f;
+    };
+    txt("name", "Business name", "/name", F.name, FACT_MAX.name, "text");
+    txt("phone", "Phone", "/phone", F.phone, FACT_MAX.phone, "tel");
+    txt("email", "Email", "/email", F.email, FACT_MAX.email, "email");
+    var addrBox = el("div", "");
+    gf.appendChild(addrBox);
+    var addrRows = [];
+    for (var ai = 0; ai < 4; ai++) {
+      var af = addText(addrBox, addrRows, "address" + ai, "Address line " + (ai + 1), F.address[ai] || "", FACT_MAX.address, "text", "", false, true);
+      void af;
+    }
+    var addrErr = errNode([]);
+    addrBox.appendChild(addrErr);
+    var addr = { key: "address", pointer: "/address", err: addrErr, input: addrRows[0].input, label: "Address", base: JSON.stringify(F.address), read: function () {
+      return addrRows.map(function (r) { return r.input.value.trim(); }).filter(function (v) { return v !== ""; });
+    }, ser: JSON.stringify, target: function (msg) {
+      var m = /line (\d)/.exec(msg);
+      var at = m ? parseInt(m[1], 10) - 1 : 0;
+      return (addrRows[at] || addrRows[0]).input;
+    } };
+    facts.push(addr);
+    var area = txt("serviceArea", "Service area", "/serviceArea", F.serviceArea, FACT_MAX.serviceArea, "text");
+    void area;
+
+    /* Opening hours: seven rows, and a box to show none. */
+    var hoursBase = normHours(F.hours);
+    var hg = el("fieldset", "");
+    var lg = el("legend", "fld", "Opening hours");
+    hg.appendChild(lg);
+    var none = el("input", "");
+    none.setAttribute("type", "checkbox");
+    none.id = "hl-biz-nohours";
+    none.checked = hoursBase === null;
+    var noneLab = el("label", "opt");
+    noneLab.setAttribute("for", none.id);
+    noneLab.appendChild(none);
+    noneLab.appendChild(el("span", "", "Don't show opening hours"));
+    hg.appendChild(noneLab);
+    var hrows = {};
+    DAYS.forEach(function (d) {
+      var cur = hoursBase ? hoursBase[d] : "closed";
+      var open = cur !== "closed";
+      var row = el("div", "hrow");
+      var dn = el("span", "dn", cap(d));
+      var oid = "hl-biz-open-" + d;
+      var cb = el("input", "");
+      cb.setAttribute("type", "checkbox");
+      cb.id = oid;
+      cb.setAttribute("aria-label", cap(d) + " open");
+      cb.checked = open;
+      var ol = el("label", "opt");
+      ol.setAttribute("for", oid);
+      ol.appendChild(cb);
+      ol.appendChild(el("span", "", "Open"));
+      var ti = function (which, v) {
+        var tl = el("label", "tm", cap(d) + " " + which);
+        var inp = el("input", "");
+        inp.setAttribute("type", "time");
+        inp.id = "hl-biz-" + which + "-" + d;
+        tl.setAttribute("for", inp.id);
+        inp.value = v;
+        tl.appendChild(inp);
+        return { label: tl, input: inp };
+      };
+      var o = ti("opens", open ? cur.opens : "09:00");
+      var c = ti("closes", open ? cur.closes : "17:00");
+      var sync = function () {
+        o.input.disabled = !cb.checked || none.checked;
+        c.input.disabled = !cb.checked || none.checked;
+        cb.disabled = none.checked;
+      };
+      cb.addEventListener("change", sync);
+      none.addEventListener("change", sync);
+      row.appendChild(dn);
+      row.appendChild(ol);
+      row.appendChild(o.label);
+      row.appendChild(c.label);
+      hg.appendChild(row);
+      hrows[d] = { cb: cb, o: o.input, c: c.input, sync: sync };
+      sync();
+    });
+    gf.appendChild(hg);
+    var hoursErr = errNode([]);
+    hg.appendChild(hoursErr);
+    if (!document.querySelector('[data-hl-doc="settings:business"] [data-hl-f="/hours"]')) hg.appendChild(el("p", "help", "Opening hours show on the page once you publish."));
+    var hoursF = { key: "hours", pointer: "/hours", err: hoursErr, group: hg, input: none, label: "Opening hours", base: JSON.stringify(hoursBase), ser: JSON.stringify, read: function () {
+      if (none.checked) return null;
+      var out = {};
+      DAYS.forEach(function (d) {
+        var r = hrows[d];
+        out[d] = r.cb.checked ? { opens: r.o.value, closes: r.c.value } : "closed";
+      });
+      return out;
+    }, target: function (msg) {
+      var first = null;
+      for (var i = 0; i < DAYS.length; i++) {
+        var r = hrows[DAYS[i]];
+        if (!first && r.cb.checked) first = r.o;
+        if (msg.indexOf(cap(DAYS[i])) >= 0 && r.cb.checked) return /real times/.test(msg) ? r.o : r.c;
+      }
+      return first || hrows.monday.o;
+    } };
+    facts.push(hoursF);
+    txt("hoursNote", "Note about hours", "/hoursNote", F.hoursNote, FACT_MAX.hoursNote, "text");
+
+    /* Social links: one https:// field for each network. */
+    var sg = el("fieldset", "");
+    sg.appendChild(el("legend", "fld", "Social links"));
+    var socials = [];
+    var have = {};
+    F.social.forEach(function (s) { have[s.network] = s.url; });
+    (biz.networks || []).forEach(function (net) {
+      var sf = addText(sg, socials, net.id, net.label, have[net.id] || "", FACT_MAX.social, "url", "", false, true);
+      sf.input.setAttribute("placeholder", "https://");
+    });
+    var readSocial = function () {
+      var out = [];
+      socials.forEach(function (sf) {
+        var v = sf.input.value.trim();
+        if (v) out.push({ network: sf.key, url: v });
+      });
+      return out;
+    };
+    var socErr = errNode([]);
+    sg.appendChild(socErr);
+    sg.appendChild(el("p", "help", "Social links show in the footer once you publish."));
+    gf.appendChild(sg);
+    var socialBase = JSON.stringify(readSocial());
+    facts.push({ key: "social", pointer: "/social", err: socErr, input: socials.length ? socials[0].input : none, label: "Social links", base: socialBase, ser: JSON.stringify, read: readSocial, target: function (msg) {
+      var net = (biz.networks || []).filter(function (n) { return msg.indexOf(n.label) >= 0; })[0];
+      var hit = net ? socials.filter(function (sf) { return sf.key === net.id; })[0] : null;
+      var filled = socials.filter(function (sf) { return sf.input.value.trim() !== ""; })[0];
+      return (hit || filled || socials[0]).input;
+    } });
+    facts.forEach(function (f) { if (!f.ser) f.ser = function (v) { return v; }; });
+
+    var saveFacts = button("Save facts", "primary", function () {
+      if (saveFacts.getAttribute("aria-disabled") === "true") return;
+      var todo = facts.filter(function (f) { return f.ser(f.read()) !== f.base; });
+      facts.forEach(clearRefusal);
+      if (todo.length === 0) { announce("Nothing to save."); return; }
+      runSaves("settings:business", todo, saveFacts);
+    });
+    var actsF = el("div", "acts");
+    actsF.appendChild(saveFacts);
+    gf.appendChild(actsF);
+
+    /* Voice */
+    var gv = part("voice", "Voice");
+    gv.appendChild(el("p", "snote", "Suggestions will sound like this."));
+    (biz.voiceFields || []).forEach(function (vf) {
+      var f = addText(gv, voices, vf.key, vf.label, biz.voice[vf.key] || "", vf.max, vf.key === "speaks" || vf.key === "example" ? "area" : "text", vf.hint, true);
+      f.pointer = "/" + vf.key;
+      f.base = biz.voice[vf.key] || "";
+      f.ser = function (v) { return v; };
+      f.read = function () { return f.input.value.trim(); };
+    });
+    var saveVoice = button("Save voice", "primary", function () {
+      if (saveVoice.getAttribute("aria-disabled") === "true") return;
+      var todo = voices.filter(function (f) { return f.read() !== f.base; });
+      voices.forEach(clearRefusal);
+      if (todo.length === 0) { announce("Nothing to save."); return; }
+      runSaves("settings:voice", todo, saveVoice);
+    });
+    var actsV = el("div", "acts");
+    actsV.appendChild(saveVoice);
+    gv.appendChild(actsV);
+
+    /* One draft call for each changed field, in order; a refusal shows next to its field and the others still save. */
+    var runSaves = function (page, todo, btn) {
+      btn.setAttribute("aria-disabled", "true");
+      var failedOne = null;
+      var saved = 0;
+      var refused = 0;
+      var step = function () {
+        var f = todo.shift();
+        if (!f) {
+          return refresh().then(function () {
+            btn.removeAttribute("aria-disabled");
+            if (refused) {
+              announce((saved ? saved + " saved, not published. " : "") + refused + (refused === 1 ? " needs a fix." : " need a fix."));
+              failedOne.focusNode.focus({ preventScroll: true });
+              showNear(failedOne.focusNode);
+              return;
+            }
+            announce("Saved, not published.");
+            btn.focus({ preventScroll: true });
+            showNear(btn);
+          });
+        }
+        var value = f.read();
+        return api("POST", "/owner/edit/draft", { page: page, pointer: f.pointer, value: value }).then(function (res) {
+          if (!res.ok) {
+            var msg = words(res.problems, res.message || "That could not be saved.");
+            f.err.textContent = msg;
+            var target = f.target ? f.target(msg) : f.input;
+            markInvalid(f, true, target);
+            f.focusNode = target;
+            refused += 1;
+            if (!failedOne) failedOne = f;
+            return step();
+          }
+          if (st) st.draft.count = res.count;
+          saved += 1;
+          f.base = f.ser(value);
+          return step();
+        });
+      };
+      step().catch(function (e) {
+        btn.removeAttribute("aria-disabled");
+        if (isSignin(e)) { closeSheet({ noFocus: true }); signedOut(); } else { facts.concat(voices)[0].err.textContent = NETWORK; }
+      });
+    };
+    showView({ id: "business", title: "Business", sub: "Facts the site shows, and how it sounds", nodes: nodes });
+  }
+
   /* ---------- the Style screen: colors, fonts and the logo ---------- */
 
   function brandOf() {
@@ -1987,18 +2713,22 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     for (var i = 0; i < opts.length; i++) if (opts[i].id === id) return opts[i].name;
     return cur && typeof cur === "object" && cur.name ? cur.name : String(id || "");
   }
-  function saveBrand(pointer, value, err, control, after) {
+  /* A refused color answers with its reason and, when one exists, the nearest shade that is readable: refused(res) is told, otherwise the words show in err. */
+  function saveBrand(pointer, value, err, control, after, refused) {
+    /* A save can come back after the owner has moved to another screen: it then only says so, and never redraws or moves focus. */
+    var from = sh.view;
     err.textContent = "";
     if (control) control.setAttribute("aria-disabled", "true");
     api("POST", "/owner/edit/draft", { page: "settings:brand", pointer: pointer, value: value }).then(function (res) {
       if (control) control.removeAttribute("aria-disabled");
       if (!res.ok) {
+        if (refused && Object.prototype.hasOwnProperty.call(res, "nearest")) { refused(res); return null; }
         err.textContent = words(res.problems, res.message || "That could not be saved.");
         if (err.scrollIntoView) err.scrollIntoView({ block: "nearest" });
         return null;
       }
       if (st) st.draft.count = res.count;
-      return refresh().then(function () { after(); });
+      return refresh().then(function () { if (sh.open && sh.view === from) after(); else announce("Saved, not published."); });
     }).catch(function (e) {
       if (control) control.removeAttribute("aria-disabled");
       if (isSignin(e)) { closeSheet({ noFocus: true }); signedOut(); } else err.textContent = NETWORK;
@@ -2007,54 +2737,272 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   /* A swatch is named by a plain color word, so a screen reader (or anyone who can't tell the colors apart) knows which it is. */
   var COLOR_WORDS = { "#1e4fa3": "blue", "#1f6b3a": "forest green", "#0f766e": "teal", "#6d28d9": "violet", "#be123c": "crimson", "#334155": "slate", "#9a3412": "rust", "#f5e663": "pale yellow",
     "#b91c1c": "red", "#a21caf": "magenta", "#1d4ed8": "bright blue", "#166534": "green", "#7c2d12": "brown", "#fb923c": "light orange" };
+  /* A color with no name above is named by its hue, light or dark: "dark blue", never just numbers. */
+  function guessWord(hex) {
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+    var tone = l < 0.3 ? "dark " : l > 0.75 ? "light " : "";
+    if (d < 0.08) return l < 0.15 ? "black" : l > 0.9 ? "white" : tone + "gray";
+    var h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60;
+    var name = h < 15 || h >= 345 ? "red" : h < 40 ? "orange" : h < 70 ? "yellow" : h < 160 ? "green" : h < 195 ? "teal" : h < 255 ? "blue" : h < 290 ? "violet" : "pink";
+    return tone + name;
+  }
+  function colorName(hex) {
+    var h = String(hex).toLowerCase();
+    return /^#[0-9a-f]{6}$/.test(h) ? COLOR_WORDS[h] || guessWord(h) : h;
+  }
   function colorWord(hex) {
     var h = String(hex).toLowerCase();
-    return COLOR_WORDS[h] ? COLOR_WORDS[h] + " (" + h + ")" : h;
+    if (!/^#[0-9a-f]{6}$/.test(h)) return h;
+    return (COLOR_WORDS[h] || guessWord(h)) + " (" + h + ")";
+  }
+  var OUTSIDE = "This color isn't one of your brand's approved colors. It moves your site away from your brand, and it changes every page.";
+  var NO_NEAREST = "No shade of that color is readable here. Pick one of your approved colors.";
+  function isApproved(b, role) {
+    var cur = String(b.colors && b.colors[role] ? b.colors[role] : "").toLowerCase();
+    var list = b.approved && b.approved[role] ? b.approved[role] : [];
+    return list.some(function (s) { return swatchHex(s).toLowerCase() === cur; });
+  }
+  /* A color that is hard to read is not saved. Its reason is said, with one button for the nearest shade that is readable. */
+  function unreadable(box, role, title, reason, nearest, err, ctx) {
+    clear(box);
+    var said = reason || "That color is hard to read on this site.";
+    /* The button below names the readable shade, so the sentence does not repeat it. */
+    if (typeof nearest === "string") said = said.replace(/\s*Try #[0-9a-fA-F]{6}\.?$/, "");
+    var why = el("p", "err", said);
+    why.id = "hl-why-" + role;
+    why.setAttribute("role", "alert");
+    box.appendChild(why);
+    var go = null;
+    if (typeof nearest === "string" && /^#[0-9a-fA-F]{6}$/.test(nearest)) {
+      var hex = nearest.toLowerCase();
+      go = button("Use " + colorWord(hex) + " instead", "act", function () {
+        saveBrand("/colors/" + role, hex, err, go, function () { styleView(ctx, "sw-" + role + hex); showChange(role === "accent" ? "accent" : "brand", title + ": " + colorName(hex), "sw-" + role + hex, hex); announce(title + " changed, not published."); });
+      });
+      go.setAttribute("data-act", "near-" + role);
+      go.setAttribute("aria-describedby", why.id);
+      box.appendChild(go);
+      go.focus({ preventScroll: true });
+    } else box.appendChild(el("p", "help", NO_NEAREST));
+    if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
   }
   function colorGroup(host, role, title, err, ctx) {
     var b = brandOf();
     var group = el("div", "grp");
     group.setAttribute("role", "group");
     group.setAttribute("aria-labelledby", "hl-col-" + role);
-    var lab = el("p", "cl", title);
+    var lab = el("p", "cl rl", title);
     lab.id = "hl-col-" + role;
     group.appendChild(lab);
-    var row = el("div", "swatches");
     var current = String(b.colors && b.colors[role] ? b.colors[role] : "").toLowerCase();
-    var list = b.swatches && b.swatches[role] ? b.swatches[role] : [];
-    list.forEach(function (s) {
-      var hex = swatchHex(s);
-      if (!hex) return;
-      var sw = button("", "swatch", function () { saveBrand("/colors/" + role, hex.toLowerCase(), err, sw, function () { sh.lastAct = "sw-" + role + hex; styleView(ctx, "sw-" + role + hex.toLowerCase()); announce(title + " changed, not published."); }); });
-      if (/^#[0-9a-fA-F]{6}$/.test(hex)) sw.style.background = hex;
-      sw.setAttribute("aria-label", title + ": " + colorWord(hex));
-      sw.setAttribute("aria-pressed", String(hex.toLowerCase() === current));
-      sw.setAttribute("data-act", "sw-" + role + hex.toLowerCase());
-      if (hex.toLowerCase() === current) {
-        var mark = icon("check");
-        mark.style.color = "#ffffff";
-        mark.style.filter = "drop-shadow(0 0 1px #000)";
-        sw.appendChild(mark);
-      }
-      row.appendChild(sw);
-    });
-    group.appendChild(row);
-    if (!EXTRA.noOtherColor) {
-      var other = el("input", "");
-      other.id = "hl-other-" + role;
-      other.setAttribute("type", "color");
-      other.value = /^#[0-9a-fA-F]{6}$/.test(current) ? current : "#000000";
-      var ol = el("label", "fld", "Other " + title.toLowerCase());
-      ol.setAttribute("for", other.id);
-      var use = button("Use this color", "", function () { saveBrand("/colors/" + role, other.value.toLowerCase(), err, use, function () { styleView(ctx, "other-" + role); announce(title + " changed, not published."); }); });
-      use.setAttribute("data-act", "other-" + role);
-      use.setAttribute("aria-label", "Use this color for " + title.toLowerCase());
-      group.appendChild(ol);
-      var line = el("div", "row");
-      line.appendChild(other);
-      line.appendChild(use);
-      group.appendChild(line);
+    var box = el("div", "");
+    var chose = function (hex, control, key) {
+      saveBrand("/colors/" + role, hex, err, control, function () {
+        sh.lastAct = key;
+        styleView(ctx, key);
+        showChange(role === "accent" ? "accent" : "brand", title + ": " + colorName(hex), key, hex);
+        var b2 = brandOf();
+        announce(title + " changed, not published." + (b2 && !isApproved(b2, role) ? " " + OUTSIDE : ""));
+      }, function (res) { unreadable(box, role, title, words(res.problems, res.message), res.nearest, err, ctx); });
+    };
+    var swatchRow = function (list, approved) {
+      var row = el("div", "swatches");
+      var anyHard = false;
+      list.forEach(function (s) {
+        var hex = swatchHex(s).toLowerCase();
+        if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+        var ok = !(s && typeof s === "object" && s.ok === false);
+        var key = "sw-" + role + hex;
+        var sw = button("", "swatch" + (ok ? "" : " hard"), function () {
+          if (!ok) { unreadable(box, role, title, s.reason, s.nearest, err, ctx); return; }
+          chose(hex, sw, key);
+        });
+        sw.style.background = hex;
+        sw.setAttribute("aria-label", title + ": " + colorWord(hex) + (approved ? ", approved" : "") + (ok ? "" : ", hard to read"));
+        sw.setAttribute("aria-pressed", String(hex === current));
+        sw.setAttribute("data-act", key);
+        if (!ok) {
+          anyHard = true;
+          var x = icon("cross");
+          x.style.color = "#ffffff";
+          x.style.filter = "drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)";
+          sw.appendChild(x);
+        } else if (hex === current) {
+          var mark = icon("check");
+          mark.style.color = "#ffffff";
+          mark.style.filter = "drop-shadow(0 0 1px #000)";
+          sw.appendChild(mark);
+        }
+        row.appendChild(sw);
+      });
+      return { row: row, hard: anyHard };
+    };
+    var approvedList = b.approved && b.approved[role] ? b.approved[role] : [];
+    var otherList = b.swatches && b.swatches[role] ? b.swatches[role] : [];
+    var anyHard = false;
+    if (approvedList.length > 0) {
+      group.appendChild(el("p", "sub", "Approved colors"));
+      group.appendChild(el("p", "help", "From your brand's style guide"));
+      var a = swatchRow(approvedList, true);
+      anyHard = anyHard || a.hard;
+      group.appendChild(a.row);
     }
+    if (otherList.length > 0) {
+      group.appendChild(el("p", "sub", "Other colors"));
+      var o = swatchRow(otherList, false);
+      anyHard = anyHard || o.hard;
+      group.appendChild(o.row);
+    }
+    if (anyHard) group.appendChild(el("p", "help", "A crossed-out color is hard to read on your site. Tap it to see why."));
+    var other = el("input", "");
+    other.id = "hl-other-" + role;
+    other.setAttribute("type", "color");
+    other.value = /^#[0-9a-fA-F]{6}$/.test(current) ? current : "#000000";
+    var ol = el("label", "fld sub", "Any " + title.toLowerCase());
+    ol.setAttribute("for", other.id);
+    var use = button("Use this color", "", function () { chose(other.value.toLowerCase(), use, "other-" + role); });
+    use.setAttribute("data-act", "other-" + role);
+    use.setAttribute("aria-label", "Use this color for " + title.toLowerCase());
+    group.appendChild(ol);
+    var line = el("div", "row");
+    line.appendChild(other);
+    line.appendChild(use);
+    group.appendChild(line);
+    group.appendChild(box);
+    host.appendChild(group);
+  }
+  /* ---------- Looks: whole brand looks to try, drawn from real page parts in each look's own colors and fonts ---------- */
+
+  var HEX6 = /^#[0-9a-fA-F]{6}$/;
+  function lookFamily(b, role, id) {
+    var opts = b.fontOptions && b.fontOptions[role] ? b.fontOptions[role] : [];
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i].id !== id) continue;
+      if (opts[i].file && typeof window.FontFace === "function") loadEditFont(role, opts[i]);
+      return '"HL Edit ' + opts[i].name + '", ' + FONT_FALLBACK[role];
+    }
+    return FONT_FALLBACK[role];
+  }
+  function lookColor(look, token, fallback) {
+    var v = look.palette && look.palette[token];
+    return typeof v === "string" && HEX6.test(v) ? v : fallback;
+  }
+  /* The picture is decoration (aria-hidden); the button's name carries the look's name and fonts. */
+  function lookPicture(b, look) {
+    var fonts = look.fonts || {};
+    var pic = el("span", "lookpic");
+    pic.setAttribute("aria-hidden", "true");
+    /* The hero's soft glow in the look's brand colors sits behind the words, as it does at the top of the site's pages. */
+    pic.style.background = "radial-gradient(circle at 100% 0, " + lookColor(look, "glow", "#ffffff") + " 0, " + lookColor(look, "tint", "#ffffff") + " 38%, " + lookColor(look, "silver", "#ffffff") + " 72%)";
+    var eye = el("span", "lk-eye", "Welcome");
+    eye.style.color = lookColor(look, "green", C.ink);
+    eye.style.fontFamily = lookFamily(b, "body", fonts.body);
+    var head = el("span", "lk-head", "Plain words, ");
+    head.style.color = lookColor(look, "ink", C.ink);
+    head.style.fontFamily = lookFamily(b, "display", fonts.display);
+    var em = el("em", "", "done");
+    em.style.fontFamily = lookFamily(b, "accent", fonts.accent);
+    head.appendChild(em);
+    var para = el("span", "lk-para", "Clear and calm.");
+    para.style.color = lookColor(look, "ink2", C.ink);
+    para.style.fontFamily = lookFamily(b, "body", fonts.body);
+    var go = el("span", "lk-go", "Get in touch");
+    go.style.background = lookColor(look, "ink", C.ink);
+    go.style.color = lookColor(look, "silver", "#ffffff");
+    go.style.outline = "2px solid " + lookColor(look, "rust", C.ink);
+    go.style.fontFamily = lookFamily(b, "body", fonts.body);
+    [eye, head, para, go].forEach(function (n) { pic.appendChild(n); });
+    return pic;
+  }
+  function lookCard(b, look, now, ctx, err) {
+    var names = look.fontNames || {};
+    var fontsLine = (names.display || "") + " and " + (names.body || "");
+    var tried = b.look && b.look.id ? b.look.id : "now";
+    var pressed = look.id === tried || (now && !(b.looks.offers || []).some(function (o) { return o.id === tried; }));
+    var card = button("", "look", function () {
+      if (card.getAttribute("aria-disabled") === "true") return;
+      if (now) { announce("This is your look now."); return; }
+      saveBrand("/look", look.id, err, card, function () {
+        /* The tried look is the look now, so it leaves the offers: focus goes to Your look now, which is pressed. */
+        sh.lastAct = "look-now";
+        styleView(ctx, "look-now");
+        showChange("look", "Look: " + look.name, "look-now");
+        announce(look.name + " is on every page, not published.");
+      });
+    });
+    card.setAttribute("data-act", now ? "look-now" : "look-" + look.id);
+    card.setAttribute("aria-pressed", String(pressed));
+    card.appendChild(lookPicture(b, look));
+    if (!now) card.appendChild(el("span", "lk-vh", "Try the look "));
+    card.appendChild(el("span", "lk-name", look.name));
+    card.appendChild(el("span", "lk-fonts", fontsLine));
+    if (pressed) {
+      var mark = icon("check");
+      mark.setAttribute("aria-hidden", "true");
+      mark.setAttribute("class", "lk-check");
+      card.appendChild(mark);
+    }
+    return card;
+  }
+  function looksGroup(host, err, ctx) {
+    var b = brandOf();
+    var looks = b && b.looks && b.looks.now ? b.looks : null;
+    if (!looks) return;
+    var group = el("div", "grp");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "hl-looks-label");
+    var lab = el("p", "cl rl", "Looks");
+    lab.id = "hl-looks-label";
+    group.appendChild(lab);
+    var grid = el("div", "looks");
+    grid.appendChild(lookCard(b, looks.now, true, ctx, err));
+    (looks.offers || []).forEach(function (look) { grid.appendChild(lookCard(b, look, false, ctx, err)); });
+    /* While a look is tried, the line that says so and Take it back come first, where they are seen without scrolling. */
+    var status = el("div", "");
+    status.setAttribute("role", "status");
+    if (b.look && b.look.name) {
+      status.appendChild(el("p", "snote", b.look.name + " is on every page, not published."));
+      var back = button("", "act", function () {
+        if (back.getAttribute("aria-disabled") === "true") return;
+        back.setAttribute("aria-disabled", "true");
+        api("POST", "/owner/edit/revert", { page: "settings:brand", pointer: "/look" }).then(function (res) {
+          if (!res.ok) { back.removeAttribute("aria-disabled"); err.textContent = words(res.problems, res.message || "That could not be taken back."); return null; }
+          if (st) st.draft.count = res.count;
+          return refresh().then(function () { sh.lastAct = "look-now"; styleView(ctx, "look-now"); showChange("look", "Your look is back as it was", "look-now"); announce("Your look is back as it was."); });
+        }).catch(function (e) {
+          back.removeAttribute("aria-disabled");
+          if (isSignin(e)) { closeSheet({ noFocus: true }); signedOut(); } else err.textContent = NETWORK;
+        });
+      });
+      back.appendChild(el("span", "", "Take it back"));
+      back.appendChild(el("span", "lk-vh", ": " + b.look.name));
+      back.setAttribute("data-act", "look-back");
+      status.appendChild(back);
+    }
+    group.appendChild(status);
+    group.appendChild(grid);
+    addAct(group, "Ask for a new look", function () { sendView(ctx, undefined, "A new look: "); }, "", "look-ask");
+    host.appendChild(group);
+  }
+  /* Your style now: each brand color and each font in plain words, with where it shows. No design terms, at most twelve words a line. */
+  function yourStyle(host, b) {
+    var group = el("div", "grp");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "hl-now-label");
+    var lab = el("p", "cl rl", "Your style now");
+    lab.id = "hl-now-label";
+    group.appendChild(lab);
+    var list = el("ul", "nowlist");
+    var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+    [
+      "Brand color, " + colorName(b.colors && b.colors.brand) + ": links, small headings and soft backgrounds.",
+      "Second color, " + colorName(b.colors && b.colors.accent) + ": focus ring, link underlines and warnings.",
+      fontName("display") + " is for headings.",
+      fontName("body") + " is for body text.",
+      fontName("accent") + " is for quotes and accents."
+    ].forEach(function (line) { list.appendChild(el("li", "", cap(line))); });
+    group.appendChild(list);
     host.appendChild(group);
   }
   function styleView(ctx, focusKey) {
@@ -2065,31 +3013,42 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     if (!b) host.appendChild(el("p", "snote", "Colors and fonts can't be changed on this page."));
     else if (b.fixed) host.appendChild(el("p", "snote", "Your brand is set by Huston Logic."));
     else {
+      yourStyle(host, b);
       host.appendChild(el("p", "snote", EVERY_LINE));
+      if (!isApproved(b, "brand") || !isApproved(b, "accent")) {
+        var warn = el("div", "warnbox");
+        warn.setAttribute("role", "status");
+        warn.appendChild(icon("warn"));
+        warn.appendChild(el("p", "", OUTSIDE));
+        warn.firstChild.setAttribute("aria-hidden", "true");
+        host.appendChild(warn);
+      }
       /* A refusal shows up here, under the warning and above the swatches, where it is seen; a long screen scrolls to it. */
       host.appendChild(err);
+      looksGroup(host, err, ctx);
       colorGroup(host, "brand", "Brand color", err, ctx);
       colorGroup(host, "accent", "Accent color", err, ctx);
       var fonts = el("div", "grp");
       fonts.setAttribute("role", "group");
       fonts.setAttribute("aria-labelledby", "hl-fonts-label");
-      var fl = el("p", "cl", "Fonts");
+      var fl = el("p", "cl rl", "Fonts");
       fl.id = "hl-fonts-label";
       fonts.appendChild(fl);
       [["display", "Headings"], ["body", "Body"], ["accent", "Accent"]].forEach(function (pair) {
         addAct(fonts, pair[1] + ": " + fontName(pair[0]), function () { fontsView(ctx, pair[0], pair[1]); }, "", "font-" + pair[0]);
       });
-      fonts.appendChild(el("p", "help", "New fonts show on the page once published."));
       host.appendChild(fonts);
-      var logo = b.logo && b.logo.alt ? "Logo: " + b.logo.alt : "Logo: your business name as text";
-      host.appendChild(el("p", "snote", logo));
-      addAct(host, "Ask for a new logo", function () { sendView(ctx, "Logo"); }, "", "logo");
+      addAct(host, "Logo: " + (b.logo && b.logo.alt ? b.logo.alt : "your business name, as text"), function () { logoView(ctx); }, "", "logo");
     }
     var nodes = err.parentNode ? [host] : [host, err];
     var tail = el("div", "");
     askRow(tail, ctx);
     nodes.splice(1, 0, tail);
-    showView({ id: "style", title: "Style", nodes: nodes, focus: focusKey ? host.querySelector('[data-act="' + focusKey + '"]') : null });
+    /* A shade that is in no list (the nearest readable one) has no swatch to return to: focus goes to its role's color picker instead. */
+    var back = focusKey ? host.querySelector('[data-act="' + focusKey + '"]') : null;
+    var role = focusKey ? /^sw-(brand|accent)/.exec(focusKey) : null;
+    if (!back && role) back = host.querySelector('[data-act="other-' + role[1] + '"]');
+    showView({ id: "style", title: "Style", nodes: nodes, focus: back });
     sh.err = err;
   }
   function fontsView(ctx, role, title) {
@@ -2102,12 +3061,180 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var host = el("div", "");
     opts.forEach(function (o) {
       var btn = button(o.name, "act", function () {
-        saveBrand("/fonts/" + role, o.id, err, btn, function () { styleView(ctx, "font-" + role); announce(title + " font changed, not published. New fonts show on the page once published."); });
+        saveBrand("/fonts/" + role, o.id, err, btn, function () { styleView(ctx, "font-" + role); showChange(role === "display" ? "display" : role === "body" ? "body" : "accentFont", title + " font: " + o.name, "font-" + role); announce(title + " font changed, not published."); });
       });
       btn.setAttribute("aria-pressed", String(o.id === id));
       host.appendChild(btn);
     });
-    showView({ id: "fonts", title: title + " font", nodes: [el("p", "help", "New fonts show on the page once published."), host, err] });
+    showView({ id: "fonts", title: title + " font", nodes: [host, err] });
+  }
+
+  /* ---------- the Logo screen: choose a file, check it here, describe it, use it ---------- */
+
+  var HEIC_BRANDS = ["heic", "heix", "hevc", "hevx", "heim", "heis", "hevm", "hevs", "mif1", "msf1"];
+  function fillWords(text, w, h) {
+    return String(text).split("{w}").join(String(w)).split("{h}").join(String(h));
+  }
+  function readHead(file) {
+    return new Promise(function (resolve) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result instanceof ArrayBuffer ? new Uint8Array(reader.result) : new Uint8Array(0)); };
+      reader.onerror = function () { resolve(new Uint8Array(0)); };
+      reader.readAsArrayBuffer(file.slice(0, 512));
+    });
+  }
+  /* What the first bytes say the file is, never its name: "svg", "pdf", "jpeg", "png", "webp", "heic" or "" for anything else. */
+  function sniff(bytes, file) {
+    var at = function (i, text) { for (var k = 0; k < text.length; k++) if (bytes[i + k] !== text.charCodeAt(k)) return false; return true; };
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
+    if (bytes.length >= 4 && bytes[0] === 0x89 && at(1, "PNG")) return "png";
+    if (at(0, "RIFF") && at(8, "WEBP")) return "webp";
+    if (at(4, "ftyp") && HEIC_BRANDS.indexOf(String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11])) >= 0) return "heic";
+    if (at(0, "%PDF")) return "pdf";
+    var head = "";
+    for (var i = 0; i < bytes.length; i++) head += bytes[i] > 8 && bytes[i] < 127 ? String.fromCharCode(bytes[i]) : " ";
+    if (/<svg[\s>]/i.test(head) || /^\s*<\?xml/i.test(head)) return "svg";
+    if (/\.svg$/i.test(file.name || "") || /svg/i.test(file.type || "")) return "svg";
+    return "";
+  }
+  function pixelSize(file) {
+    var done = function (w, h) { return { w: w, h: h }; };
+    if (typeof createImageBitmap === "function") {
+      return createImageBitmap(file).then(function (bmp) { var out = done(bmp.width, bmp.height); if (bmp.close) bmp.close(); return out; }).catch(function () { return null; });
+    }
+    return Promise.resolve(null);
+  }
+  function sizeProblem(rules, w, h) {
+    var W = rules.words || {};
+    if (w < rules.minWidth || h < rules.minHeight) return fillWords(W.tooSmall, w, h);
+    if (h > w) return fillWords(W.tooTall, w, h);
+    if (w / h > rules.maxRatio) return fillWords(W.tooWide, w, h);
+    return "";
+  }
+  /* Resolves to the sentence for the first rule the file breaks, or "" when it can be a logo. */
+  function logoFileProblem(file, rules) {
+    var W = rules.words || {};
+    return readHead(file).then(function (bytes) {
+      var kind = sniff(bytes, file);
+      if (kind === "svg") return W.svg;
+      if (kind === "pdf") return W.notPhoto;
+      if (kind === "") return W.notImage;
+      if (file.size > rules.photoBytes) return "That file is " + megabytes(file.size) + ". The most is " + megabytes(rules.photoBytes) + ".";
+      if (kind === "heic") return "";
+      return pixelSize(file).then(function (size) { return size ? sizeProblem(rules, size.w, size.h) : ""; });
+    });
+  }
+  function logoView(ctx) {
+    var b = brandOf();
+    var rules = b && b.logoRules;
+    var W = rules && rules.words ? rules.words : {};
+    var host = el("div", "");
+    host.appendChild(el("p", "snote", EVERY_LINE));
+    if (!rules) { host.appendChild(el("p", "snote", "The logo can't be changed on this page.")); showView({ id: "logo", title: "Logo", nodes: [host] }); return; }
+    if (b.logo && b.logo.src) {
+      var cur = el("img", "logoprev");
+      cur.setAttribute("alt", b.logo.alt ? "Your logo: " + b.logo.alt : "Your logo");
+      cur.setAttribute("src", previewUrl(String(b.logo.src)));
+      host.appendChild(cur);
+    } else host.appendChild(el("p", "snote", "Your logo is your business name, as text."));
+    var tips = el("ul", "tips");
+    (rules.tips || []).forEach(function (t) { tips.appendChild(el("li", "", t)); });
+    host.appendChild(tips);
+    var note = el("p", "help");
+    note.setAttribute("role", "status");
+    var fileErr = el("p", "err");
+    fileErr.setAttribute("role", "alert");
+    var altErr = el("p", "err");
+    altErr.setAttribute("role", "alert");
+    var saveErr = el("p", "err");
+    saveErr.setAttribute("role", "alert");
+    var chosen = { id: null };
+    var busy = false;
+    var prev = el("img", "logoprev");
+    prev.setAttribute("alt", "The logo file you chose");
+    prev.hidden = true;
+    var pick = addAct(host, "Choose a logo file", function () {
+      if (busy) return;
+      chooseFile("image/png,image/jpeg,image/webp,image/heic,image/heif,.heic,.heif,.svg,image/svg+xml", function (input) {
+        var file = input.files[0];
+        fileErr.textContent = "";
+        chosen.id = null;
+        prev.hidden = true;
+        note.textContent = "Checking the file";
+        busy = true;
+        pick.setAttribute("aria-disabled", "true");
+        logoFileProblem(file, rules).then(function (problem) {
+          if (!sh.open || sh.view !== "logo") { busy = false; return; }
+          if (problem) { busy = false; pick.removeAttribute("aria-disabled"); note.textContent = ""; fileErr.textContent = problem; input.value = ""; return; }
+          var ctl = {
+            error: function (text) { fileErr.textContent = text || ""; },
+            busy: function (on) { busy = on; if (on) pick.setAttribute("aria-disabled", "true"); else pick.removeAttribute("aria-disabled"); },
+            close: function () { closeSheet({}); },
+            done: function (rec) {
+              var bad = rec && rec.width && rec.height ? sizeProblem(rules, rec.width, rec.height) : "";
+              if (bad) { chosen.id = null; note.textContent = ""; fileErr.textContent = bad; return; }
+              prev.hidden = false;
+              note.textContent = "Logo file added. Describe it, then choose Use this logo.";
+            }
+          };
+          upload(input, ctl, prev, note, chosen);
+        });
+      });
+    }, "", "choose");
+    host.appendChild(note);
+    host.appendChild(fileErr);
+    host.appendChild(prev);
+    var altLabel = el("label", "fld", "Describe your logo");
+    altLabel.setAttribute("for", "hl-logo-alt");
+    var alt = el("input", "");
+    alt.id = "hl-logo-alt";
+    alt.setAttribute("type", "text");
+    alt.value = b.logo && b.logo.alt ? b.logo.alt : businessName();
+    var help = el("p", "help", "Type your business name as the logo shows it. Screen readers read it out.");
+    help.id = "hl-logo-help";
+    var count = el("p", "help");
+    count.id = "hl-logo-count";
+    var n = function () { count.textContent = alt.value.length + " of " + rules.altMax; };
+    alt.addEventListener("input", function () {
+      n();
+      if (alt.getAttribute("aria-invalid") === "true") { alt.removeAttribute("aria-invalid"); altErr.textContent = ""; }
+    });
+    n();
+    altErr.id = "hl-logo-alt-err";
+    alt.setAttribute("aria-describedby", "hl-logo-help hl-logo-count hl-logo-alt-err");
+    host.appendChild(altLabel);
+    host.appendChild(alt);
+    host.appendChild(help);
+    host.appendChild(count);
+    host.appendChild(altErr);
+    var done = function () { styleView(ctx, "logo"); showChange("logo", "Logo changed", "logo"); announce("Logo changed, not published."); };
+    var use = button("Use this logo", "primary", function () {
+      if (use.getAttribute("aria-disabled") === "true") return;
+      altErr.textContent = "";
+      saveErr.textContent = "";
+      var text = alt.value.trim();
+      var src = chosen.id ? "upload:" + chosen.id : b.logo && /^(upload:|\/images\/uploads\/|data:image\/)/.test(String(b.logo.src)) ? String(b.logo.src) : "";
+      if (!src) { saveErr.textContent = busy ? "The file is still being added." : "Choose a logo file first."; return; }
+      if (text === "") { altErr.textContent = W.noAlt; alt.setAttribute("aria-invalid", "true"); alt.focus({ preventScroll: true }); return; }
+      if (text.length > rules.altMax) { altErr.textContent = W.altTooLong; alt.setAttribute("aria-invalid", "true"); alt.focus({ preventScroll: true }); return; }
+      alt.removeAttribute("aria-invalid");
+      saveBrand("/logo", { src: src, alt: text }, saveErr, use, done);
+    });
+    var acts = el("div", "acts");
+    acts.appendChild(use);
+    host.appendChild(acts);
+    if (b.logo) {
+      var none = button("Use my business name instead", "", function () {
+        if (none.getAttribute("aria-disabled") === "true") return;
+        saveBrand("/logo", null, saveErr, none, done);
+      });
+      host.appendChild(none);
+    }
+    host.appendChild(saveErr);
+    var tail = el("div", "");
+    askRow(tail, ctx);
+    showView({ id: "logo", title: "Logo", nodes: [host, tail], focus: pick });
+    sh.err = saveErr;
   }
   /* ---------- Files: the upload inbox, and the same list as a picker for a photo (build 6, PR 2) ---------- */
 
@@ -2144,13 +3271,43 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     li.appendChild(frame);
     return { li: li, button: pick ? frame : null };
   }
+  /* One upload as the Files screen lists it: its picture (or a file mark), its name, its description and where it is used. */
+  function fileRow(rec) {
+    var li = el("li", "frow");
+    var mark;
+    if (rec.kind === "pdf") {
+      mark = el("span", "fmark", "PDF");
+      mark.setAttribute("aria-hidden", "true");
+    } else {
+      mark = el("span", "fthumb");
+      var img = el("img", "");
+      img.setAttribute("alt", "");
+      img.setAttribute("src", previewUrl("upload:" + rec.id));
+      img.setAttribute("loading", "lazy");
+      mark.appendChild(img);
+    }
+    li.appendChild(mark);
+    var text = el("div", "ftext");
+    text.appendChild(el("p", "fname", rec.name));
+    if (rec.description) text.appendChild(el("p", "fdesc", rec.description));
+    var pages = Array.isArray(rec.usedOn) ? rec.usedOn : [];
+    text.appendChild(el("p", "fused", pages.length > 0 ? "Used on " + pages.join(", ") : "Not used yet"));
+    li.appendChild(text);
+    return li;
+  }
   function fillFiles(host, pickSlot, onPick) {
     clear(host);
     var all = filesOn() ? st.uploads : [];
     var photos = all.filter(function (u) { return u.kind !== "pdf"; });
-    var pdfs = pickSlot ? [] : all.filter(function (u) { return u.kind === "pdf"; });
-    if (photos.length === 0 && pdfs.length === 0) {
+    if (pickSlot ? photos.length === 0 : all.length === 0) {
       host.appendChild(el("p", "quiet", pickSlot ? "You have no photos yet. Add one from the Files tile, or choose a photo." : "Nothing here yet. Add a photo or file."));
+      return null;
+    }
+    if (!pickSlot) {
+      var rows = el("ul", "frows");
+      rows.setAttribute("aria-label", "Your files");
+      all.forEach(function (rec) { rows.appendChild(fileRow(rec)); });
+      host.appendChild(rows);
       return null;
     }
     var first = null;
@@ -2169,19 +3326,6 @@ export const EDIT_SCRIPT = String.raw`"use strict";
         ul.appendChild(t.li);
       });
       host.appendChild(ul);
-    }
-    if (pdfs.length > 0) {
-      var lab2 = el("p", "cl", "Files");
-      lab2.id = "hl-files-pdfs";
-      host.appendChild(lab2);
-      var list = el("ul", "pdfs");
-      list.setAttribute("aria-labelledby", lab2.id);
-      pdfs.forEach(function (rec) {
-        var li = el("li", "", rec.name);
-        if (rec.onSite) li.appendChild(el("span", "tag", "On the site"));
-        list.appendChild(li);
-      });
-      host.appendChild(list);
     }
     return first;
   }
@@ -2208,6 +3352,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     };
     var addBtn = null;
     if (!pickSlot) {
+      host.appendChild(el("p", "help", EXTRA.filesLine));
       addBtn = addAct(host, "Add a photo or file", function () {
         if (busy) return;
         chooseFile(FILE_TYPES, function (input) {
@@ -2228,6 +3373,14 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     host.appendChild(note);
     host.appendChild(listHost);
     var first = fillFiles(listHost, pickSlot || null, onPick);
+    /* Where each upload is used can have changed since the state was read (a photo just placed): read it again, and redraw the list in place. */
+    if (!pickSlot) {
+      api("GET", stateUrl(pagePath)).then(function (res) {
+        if (!res || !res.ok || !Array.isArray(res.uploads) || !sh.open || sh.view !== "files" || !listHost.isConnected) return;
+        st.uploads = res.uploads;
+        fillFiles(listHost, null, null);
+      }).catch(function () { /* the list stays as it was */ });
+    }
     askRow(host, ctx);
     creditNote(host);
     showView({ id: pickSlot ? "pick" : "files", title: title, sub: pickSlot ? pickSlot.field.label : "", nodes: [host, err], focus: pickSlot ? first : addBtn });
@@ -2259,13 +3412,14 @@ export const EDIT_SCRIPT = String.raw`"use strict";
   function sendRequest(text, what) {
     return api("POST", "/owner/edit/request", { words: text, page: pagePath, what: what });
   }
-  function sendView(ctx, whatOverride) {
+  function sendView(ctx, whatOverride, prefill) {
     var what = whatOverride || whatOf(ctx);
     var box = el("textarea", "");
     box.id = "hl-send-text";
     box.setAttribute("maxlength", String(SEND_MAX));
     box.setAttribute("rows", "4");
     box.setAttribute("aria-describedby", "hl-send-help hl-send-count");
+    if (prefill) box.value = prefill;
     var label = el("label", "fld", "What would you like Huston Logic to do?");
     label.setAttribute("for", box.id);
     var help = el("p", "help", SEND_HELP);
@@ -2308,6 +3462,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var acts = el("div", "acts");
     acts.appendChild(send);
     showView({ id: "send", title: "Send this to Huston Logic", sub: what, nodes: [label, box, help, count, status, err, acts], focus: box });
+    if (prefill) box.setSelectionRange(box.value.length, box.value.length);
   }
 
   /* ---------- words: the card on a touch screen, in place with a mouse and keyboard ---------- */
@@ -2444,7 +3599,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     return ctl;
   }
 
-  var BRAND_LABELS = { "/colors/brand": "Brand color", "/colors/accent": "Accent color", "/fonts/display": "Heading font", "/fonts/body": "Body font", "/fonts/accent": "Accent font" };
+  var BRAND_LABELS = { "/colors/brand": "Brand color", "/colors/accent": "Accent color", "/logo": "Logo", "/fonts/display": "Heading font", "/fonts/body": "Body font", "/fonts/accent": "Accent font" };
   /* D4: the changes that show on every page (the business details, the menu names and the brand), in one line above the change list. */
   function everyPageLine() {
     var all = [];
@@ -2456,7 +3611,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     all.forEach(function (e) {
       var every = e.page === "settings:business" || e.page === "settings:brand" || /\/menu\/label$/.test(String(e.pointer));
       if (!every) return;
-      var name = e.label || BRAND_LABELS[e.pointer] || (/\/menu\/label$/.test(String(e.pointer)) ? "Name in the menu" : "");
+      var inLook = e.page === "settings:brand" && /^\/(colors|fonts)\//.test(String(e.pointer)) && st && st.brand && st.brand.look;
+      var name = inLook ? "New look" : e.label || BRAND_LABELS[e.pointer] || (/\/menu\/label$/.test(String(e.pointer)) ? "Name in the menu" : "");
       if (name && labels.indexOf(name) < 0) labels.push(name);
     });
     return labels.length ? "Shows on every page: " + labels.join(", ") + "." : "";
@@ -2470,6 +3626,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var every = draftReview ? everyPageLine() : "";
     var parts = [el("p", "", intro)];
     if (every) parts.push(el("p", "", every));
+    /* The same list the bar's count opens, from the same builder, without Take back: Publish is the one thing to do here. */
+    var rowsList = draftReview && Array.isArray(res.changes) && res.changes.length > 0 ? renderChangeList(res.changes, { label: "What will change" }) : null;
     /* A brand change is published only after a preview exists: the review made it, and says where it is. */
     if (res.preview) {
       var note = el("p", "", "Brand changes show on a preview first.");
@@ -2484,11 +3642,172 @@ export const EDIT_SCRIPT = String.raw`"use strict";
         parts.push(holder);
       } else if (res.preview.text) parts.push(el("p", "", String(res.preview.text)));
     }
+    if (rowsList) {
+      parts.push(rowsList);
+      parts.push(el("p", "help", "The old and new words:"));
+    }
     parts.push(list);
     dialog("Review your changes", parts, [
       { label: "Publish", cls: "primary", run: function (ctl) { publish(res.proposal, ctl); } },
       { label: "Keep editing", cls: "", run: function (ctl) { ctl.close(); } }
     ]);
+  }
+  /* ---------- the change list and Undo and Redo (build 9, F1 and F2) ---------- */
+
+  /* One builder for the sheet's list and the Review dialog's: a list of rows. With opts.links a row on a page is a link to it; with opts.back each row has Take back. */
+  function renderChangeList(rows, opts) {
+    var list = el("ul", "crows");
+    list.setAttribute("aria-label", opts.label || "The changes");
+    rows.forEach(function (row) {
+      var li = el("li", "crow");
+      var main = el("div", "ctext");
+      if (opts.links && row.href) {
+        var a = el("a", "", row.text);
+        a.setAttribute("href", pageHref(row.href));
+        a.setAttribute("aria-label", row.text + ", on " + row.where);
+        a.addEventListener("click", function (e) { e.preventDefault(); showRow(row); });
+        main.appendChild(a);
+      } else main.appendChild(el("span", "cmain", row.text));
+      main.appendChild(el("span", "cwhere", row.where));
+      li.appendChild(main);
+      if (opts.back && row.back) {
+        var b = button("Take back", "", function () { opts.back(row, b); });
+        b.setAttribute("aria-label", "Take back: " + row.text);
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    });
+    return list;
+  }
+  function changeRows() {
+    return st && st.draft && Array.isArray(st.draft.changes) ? st.draft.changes : [];
+  }
+  function foundNode(target) {
+    if (!target) return null;
+    if (target.indexOf("section:") === 0) return wrapOf(target.slice(8));
+    for (var i = 0; i < slots.length; i++) if (slots[i].full === target && slots[i].node.isConnected) return slots[i].node;
+    return null;
+  }
+  function clearFound() {
+    if (ui.foundTimer) window.clearTimeout(ui.foundTimer);
+    ui.foundTimer = 0;
+    if (ui.found) ui.found.removeAttribute("data-hl-found");
+    ui.found = null;
+  }
+  /* The changed thing is scrolled into view and outlined until the next tap or key, or eight seconds. */
+  function showFound(target) {
+    var n = foundNode(target);
+    if (!n) return false;
+    clearFound();
+    n.setAttribute("data-hl-found", "");
+    ui.found = n;
+    n.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
+    ui.foundTimer = window.setTimeout(clearFound, 8000);
+    var off = function () {
+      document.removeEventListener("pointerdown", off, true);
+      document.removeEventListener("keydown", off, true);
+      clearFound();
+    };
+    document.addEventListener("pointerdown", off, true);
+    document.addEventListener("keydown", off, true);
+    return true;
+  }
+  /* A row opens its page with Edit mode on; on this page the sheet closes and the thing is outlined. */
+  function showRow(row) {
+    if (row.href === pagePath) {
+      closeSheet({ noFocus: true });
+      var shown = showFound(row.target);
+      var node = shown ? ui.found : null;
+      if (node) {
+        if (!node.matches("a[href],button,input,select,textarea,summary,[tabindex]")) node.setAttribute("tabindex", "-1");
+        node.focus({ preventScroll: true });
+      } else if (ui.changesBtn.hidden) ui.heading.focus({ preventScroll: true });
+      else ui.changesBtn.focus({ preventScroll: true });
+      return;
+    }
+    try { sessionStorage.setItem("hl-edit-show", JSON.stringify({ path: row.href, target: row.target })); } catch (e) { /* no storage */ }
+    leaveTo(pageHref(row.href));
+  }
+  function takeBackRow(row, btn) {
+    if (btn.getAttribute("aria-disabled") === "true") return;
+    btn.setAttribute("aria-disabled", "true");
+    var gone = row.back.route === "page/drop" && row.back.body.path === pagePath;
+    api("POST", "/owner/edit/" + row.back.route, row.back.body).then(function (res) {
+      if (!res.ok) { btn.removeAttribute("aria-disabled"); sheetSay(words(res.problems, res.message || "That could not be taken back.")); return null; }
+      if (gone) { try { sessionStorage.setItem("hl-edit-note", "Took back: " + row.text + "."); } catch (e) { /* no storage */ } if (lay.inPlace) location.reload(); else location.assign("/"); return null; }
+      var items = btn.closest ? btn.closest("ul") : null;
+      var buttons = items ? Array.prototype.slice.call(items.querySelectorAll("li button")) : [];
+      var at = buttons.indexOf(btn);
+      return refresh().then(function () {
+        if (sh.open && sh.view === "changes") {
+          changesView();
+          /* Focus goes to the row that took its place: the next Take back, else the one before, else the list's heading. */
+          var left = Array.prototype.slice.call(sh.body.querySelectorAll("li button"));
+          var next = left.length === 0 ? null : left[Math.min(Math.max(at, 0), left.length - 1)];
+          (next || sh.body.querySelector("a,button") || sh.back).focus({ preventScroll: true });
+        }
+        announce("Took back: " + row.text + ".");
+        sheetSay("");
+      });
+    }).catch(function (err) { btn.removeAttribute("aria-disabled"); if (isSignin(err)) { closeSheet({}); signedOut(); } else sheetSay(NETWORK); });
+  }
+  function changesView() {
+    var rows = changeRows();
+    var host = el("div", "");
+    if (rows.length === 0) host.appendChild(el("p", "snote", "No unpublished changes."));
+    else {
+      host.appendChild(el("p", "help", "Newest first. Tap a change to see it on its page."));
+      host.appendChild(renderChangeList(rows, { label: "Your unpublished changes", links: true, back: takeBackRow }));
+    }
+    var err = el("p", "err");
+    err.setAttribute("role", "alert");
+    showView({ id: "changes", title: "Your changes", sub: rows.length === 0 ? "" : plural(rows.length, "unpublished change"), nodes: [host, err], focus: host.querySelector("a,button") || sh.back });
+    sh.err = err;
+  }
+  /* The bar's count: the state is read again first, so the list is never older than the last change. */
+  function openChanges() {
+    if (!st || session || dead) return;
+    say("");
+    if (showBefore) toggleBefore();
+    refresh().then(function () {
+      if (sh.open) return;
+      openSheet({ node: ui.changesBtn, mark: null, kind: "page", slot: null, heading: "Your changes", note: "", sectionKey: null, sectionName: "", href: "" });
+      changesView();
+    }).catch(function (err) { failed(err); });
+  }
+  /* After Undo or Redo the pressed button may be disabled or gone: focus goes to the other history button, else the count button, else the bar's heading. */
+  function afterStep(pressed) {
+    var usable = function (b) { return b && b.isConnected && !b.hidden && !b.disabled; };
+    if (usable(pressed)) return;
+    var other = pressed === ui.hundo ? ui.hredo : ui.hundo;
+    var to = usable(other) ? other : usable(ui.changesBtn) ? ui.changesBtn : ui.heading;
+    to.focus({ preventScroll: true });
+  }
+  /* Undo or Redo the newest step of the unpublished changes. The step the button showed goes with the request, so another window's newer step is never taken by mistake. */
+  function stepHistory(action) {
+    if (session || lay.busy || ui.stepping) return;
+    ui.stepping = true;
+    say("");
+    if (showBefore) toggleBefore();
+    var pressed = action === "undo" ? ui.hundo : ui.hredo;
+    var hist = st && st.history ? st.history : {};
+    var expect = action === "undo" ? hist.undoAt : hist.redoAt;
+    var here = ((st && st.newPages) || []).some(function (p) { return p.path === pagePath; });
+    api("POST", "/owner/edit/history", expect ? { action: action, expect: expect } : { action: action }).then(function (res) {
+      if (!res.ok) { say(res.message || "That could not be changed."); return refresh().then(function () { afterStep(pressed); }); }
+      var text = (action === "undo" ? "Undid: " : "Redid: ") + res.label + ".";
+      return refresh().then(function () {
+        var still = ((st && st.newPages) || []).some(function (p) { return p.path === pagePath; });
+        if (here && !still) {
+          try { sessionStorage.setItem("hl-edit-note", text); } catch (e) { /* no storage */ }
+          if (lay.inPlace) location.reload(); else location.assign("/");
+          return;
+        }
+        /* One live region speaks: the bar's status line. */
+        say(text, true);
+        afterStep(pressed);
+      });
+    }).catch(function (err) { failed(err); }).then(function () { ui.stepping = false; });
   }
   function reviewDraft() {
     say("");
@@ -2517,7 +3836,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       if (moved) {
         Object.keys(edits).forEach(function (k) { pubs[k] = edits[k]; });
         edits = {};
-        st.draft = { edits: [], count: 0, review: null, published: { change: res.change, edits: Object.keys(pubs).map(function (k) { return pubs[k]; }) } };
+        st.draft = { edits: [], count: 0, review: null, changes: [], published: { change: res.change, edits: Object.keys(pubs).map(function (k) { return pubs[k]; }) } };
+        st.history = { undo: null, redo: null };
       }
       st.change = { change: res.change, state: "checking", title: "" };
       st.undoable = true;
@@ -3068,7 +4388,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     return "/owner/edit/state?path=" + encodeURIComponent(path);
   }
   function refresh() {
-    return api("GET", stateUrl(pagePath)).then(function (res) {
+    /* The documents the page shows are asked for again, or their edits would stop showing after any other change. */
+    var keys = docKeys();
+    return api("GET", stateUrl(pagePath) + (keys.length ? "&docs=" + encodeURIComponent(keys.join(",")) : "")).then(function (res) {
       if (!res.ok) { say(res.message); return; }
       ingest(res);
       applyLayout();
@@ -3283,10 +4605,11 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     Object.keys(lay.clones).forEach(function (key) {
       if (!wanted[key]) { lay.clones[key].remove(); delete lay.clones[key]; }
     });
+    paintDocOut();
   }
   /* Show before hides the added items and unfolds the taken-out ones. */
   function paintLists() {
-    document.querySelectorAll("[data-hl-item]").forEach(function (n) {
+    document.querySelectorAll("[data-hl-item],[data-hl-docout]").forEach(function (n) {
       if (showBefore) n.setAttribute("data-hl-off", "");
       else n.removeAttribute("data-hl-off");
     });
@@ -3335,6 +4658,222 @@ export const EDIT_SCRIPT = String.raw`"use strict";
       if (first) first.node.focus({ preventScroll: true });
       else focusMark(list.block);
     });
+  }
+
+  /* ---------- collection items: add and take out (build 9, T1), a section's design and a video's address (T2) ---------- */
+
+  var ITEM_KEY = /^item:([a-z]+)\/([a-z0-9-]+)$/;
+  function collectionsOf(sectionKey) {
+    if (sectionKey === null || sectionKey === undefined || !/^\d+$/.test(String(sectionKey)) || !st || !Array.isArray(st.collections)) return [];
+    var n = parseInt(sectionKey, 10);
+    return st.collections.filter(function (c) { return c.block === n; });
+  }
+  /* The collection item a tapped field belongs to, with the owner's word for it, or null. */
+  function docItemOfKey(target) {
+    var m = ITEM_KEY.exec(String(target));
+    if (!m || !st || !Array.isArray(st.collections)) return null;
+    var word = "";
+    st.collections.forEach(function (c) { if (c.kind === m[1]) word = c.word; });
+    return word ? { kind: m[1], key: m[1] + "/" + m[2], word: word } : null;
+  }
+  function docItemOf(slot) {
+    return slot ? docItemOfKey(slot.target) : null;
+  }
+  function docItemOfNode(node) {
+    return docItemOfKey(node.getAttribute("data-hl-doc"));
+  }
+  /* Whether the draft takes this item ("<kind>/<slug>") out. */
+  function docIsOut(key) {
+    var out = false;
+    ((st && st.collections) || []).forEach(function (c) { if (Array.isArray(c.out) && c.out.indexOf(key) >= 0) out = true; });
+    return out;
+  }
+  /* A taken-out item stays drawn, dimmed and labelled, until the owner publishes. */
+  function paintDocOut() {
+    document.querySelectorAll("[data-hl-doc]").forEach(function (n) {
+      var m = ITEM_KEY.exec(n.getAttribute("data-hl-doc") || "");
+      if (m && docIsOut(m[1] + "/" + m[2])) n.setAttribute("data-hl-docout", "");
+      else n.removeAttribute("data-hl-docout");
+    });
+  }
+  function docNode(item) {
+    return document.querySelector('[data-hl-doc="item:' + item.key + '"]');
+  }
+  function takeOutDoc(item, sectionKey) {
+    layoutCall({ action: "remove-doc", item: item.key }, function () {
+      closeSheet({ noFocus: true });
+      announce("Took out this " + item.word + ", not published. It leaves the page when you publish. Take back is on the " + item.word + ".");
+      focusMark(sectionKey);
+    }, sheetSay);
+  }
+  function restoreDoc(item) {
+    var sectionKey = sh.ctx ? sh.ctx.sectionKey : null;
+    layoutCall({ action: "restore-doc", item: item.key }, function () {
+      closeSheet({ noFocus: true });
+      announce("Took back this " + item.word + ", not published.");
+      var n = docNode(item);
+      var first = n ? firstSlotIn(n) : null;
+      if (first) first.node.focus({ preventScroll: true });
+      else focusMark(sectionKey);
+    }, sheetSay);
+  }
+  /* The short form of one kind: the first fields its collection needs, and nothing invented. */
+  function addDocView(c) {
+    var err = el("p", "err");
+    err.setAttribute("role", "alert");
+    err.id = "hl-doc-err";
+    var host = el("div", "");
+    var inputs = {};
+    var helps = {};
+    c.fields.forEach(function (f) {
+      var id = "hl-doc-" + f.name;
+      var inp = el("input", "");
+      inp.id = id;
+      inp.setAttribute("type", "text");
+      inp.setAttribute("maxlength", String(f.max));
+      inp.setAttribute("autocomplete", "off");
+      if (f.kind !== "text") { inp.setAttribute("inputmode", "url"); inp.setAttribute("autocapitalize", "off"); }
+      var lab = el("label", "fld", f.label);
+      lab.setAttribute("for", id);
+      host.appendChild(lab);
+      if (f.help) {
+        var h = el("p", "help", f.help);
+        h.id = id + "-h";
+        host.appendChild(h);
+        helps[f.name] = h.id;
+      }
+      host.appendChild(inp);
+      inputs[f.name] = inp;
+    });
+    var go = button("Add this " + c.word, "primary", function () {
+      var values = {};
+      c.fields.forEach(function (f) { values[f.name] = inputs[f.name].value.replace(/[\r\n\u2028\u2029]+/g, " "); });
+      err.textContent = "";
+      c.fields.forEach(function (f) {
+        inputs[f.name].removeAttribute("aria-invalid");
+        if (helps[f.name]) inputs[f.name].setAttribute("aria-describedby", helps[f.name]);
+        else inputs[f.name].removeAttribute("aria-describedby");
+      });
+      layoutCall({ action: "add-doc", kind: c.kind, values: values }, function (res) {
+        closeSheet({ noFocus: true });
+        announce("Added the new " + c.word + ", not published. It shows on the page when you publish.");
+        focusMark(c.block);
+      }, function (t) {
+        err.textContent = t;
+        if (!t) return;
+        /* The field at fault: the first one the message names, else the address. */
+        var at = null;
+        var atIndex = -1;
+        c.fields.forEach(function (f) {
+          var i = t.indexOf('"' + f.label + '"');
+          if (i >= 0 && (atIndex < 0 || i < atIndex)) { at = f; atIndex = i; }
+        });
+        if (!at) c.fields.forEach(function (f) { if (!at && f.kind !== "text") at = f; });
+        var bad = inputs[(at || c.fields[0]).name];
+        if (!bad) return;
+        bad.setAttribute("aria-invalid", "true");
+        bad.setAttribute("aria-describedby", (helps[(at || c.fields[0]).name] ? helps[(at || c.fields[0]).name] + " " : "") + err.id);
+        bad.focus({ preventScroll: true });
+      });
+    });
+    var acts = el("div", "acts");
+    acts.appendChild(go);
+    host.appendChild(acts);
+    showView({ id: "add-doc", title: "Add a " + c.word, nodes: [host, err], focus: inputs[c.fields[0].name] });
+    sh.err = err;
+  }
+  /* A section's design: every design its block lists, each drawn with the site's own look. The page shows the choice once it is published. */
+  function designView(ctx) {
+    var e = entryByKey(ctx.sectionKey);
+    if (!e || e.removed) return;
+    var n = parseInt(ctx.sectionKey, 10);
+    var ptr = "/blocks/" + n + "/variant";
+    loadPieces().then(function (pieces) {
+      if (!sh.open) return;
+      var offered = pieces.filter(function (p) { return p.type === e.type; });
+      if (offered.length < 2) { showView({ id: "design", title: "Design", sub: ctx.sectionName, nodes: [el("p", "snote", "This section has only one design here.")] }); return; }
+      var now = edits[ptr] ? edits[ptr].value : e.variant;
+      var intro = el("p", "help", "Choose how this section looks. The page shows the new design once you publish.");
+      var ul = el("ul", "picks");
+      var err = el("p", "err");
+      err.setAttribute("role", "alert");
+      var firstPick = null;
+      offered.forEach(function (p) {
+        var li = el("li", "");
+        var pick = button("", "pick", null);
+        var pic = el("span", "pic");
+        pic.setAttribute("aria-hidden", "true");
+        pic.setAttribute("inert", "");
+        pick.appendChild(pic);
+        pick.appendChild(el("span", "ptitle", p.variant.charAt(0).toUpperCase() + p.variant.slice(1).replace(/-/g, " ")));
+        var isNow = p.variant === now;
+        pick.setAttribute("aria-pressed", String(isNow));
+        if (isNow) pick.appendChild(el("span", "pdesc", "On the page now"));
+        pick.addEventListener("click", function () {
+          if (isNow) { announce("That design is already chosen."); return; }
+          err.textContent = "";
+          api("POST", "/owner/edit/draft", { page: pagePath, pointer: ptr, value: p.variant }).then(function (res) {
+            if (!res.ok) { err.textContent = words(res.problems, res.message || "That could not be saved."); return null; }
+            return refresh().then(function () {
+              closeSheet({ noFocus: true });
+              announce("Changed this section's design, not published. The page shows it once you publish.");
+            });
+          }).catch(function (x) { if (isSignin(x)) { closeSheet({ noFocus: true }); signedOut(); } else err.textContent = NETWORK; });
+        });
+        li.appendChild(pick);
+        ul.appendChild(li);
+        if (!firstPick) firstPick = pick;
+        fillPicture(pic, p);
+      });
+      showView({ id: "design", title: "Design", sub: ctx.sectionName, nodes: [intro, ul, err], focus: firstPick });
+      sh.err = err;
+    });
+  }
+  /* A video's or an episode's address: the server checks it against the sites it can play and says why in plain words when it is not one. */
+  function docLinkOf(item) {
+    var found = null;
+    ((st && st.docs) || []).forEach(function (d) { if (d.key === "item:" + item.key && d.link) found = d.link; });
+    return found;
+  }
+  function docLinkView(item, link) {
+    var key = "item:" + item.key;
+    var now = edits[key + link.pointer] ? edits[key + link.pointer].value : link.value;
+    var err = el("p", "err");
+    err.setAttribute("role", "alert");
+    var inp = el("input", "");
+    inp.id = "hl-doc-link";
+    inp.setAttribute("type", "url");
+    inp.setAttribute("maxlength", String(link.max || 300));
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("autocapitalize", "off");
+    inp.value = now;
+    var lab = el("label", "fld", link.label);
+    lab.setAttribute("for", inp.id);
+    var hint = el("p", "help", link.kind === "video" ? "A YouTube or Vimeo address." : "A Spotify or Apple Podcasts episode address.");
+    hint.id = "hl-doc-link-h";
+    err.id = "hl-doc-link-err";
+    inp.setAttribute("aria-describedby", hint.id);
+    var save = button("Use this address", "primary", function () {
+      err.textContent = "";
+      inp.removeAttribute("aria-invalid");
+      inp.setAttribute("aria-describedby", hint.id);
+      api("POST", "/owner/edit/draft", { page: key, pointer: link.pointer, value: inp.value }).then(function (res) {
+        if (!res.ok) { err.textContent = words(res.problems, res.message || "That could not be saved."); inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", hint.id + " " + err.id); inp.focus({ preventScroll: true }); return null; }
+        return refresh().then(function () {
+          closeSheet({ noFocus: true });
+          announce("Changed the address, not published. It plays from the new address once you publish.");
+        });
+      }).catch(function (x) { if (isSignin(x)) { closeSheet({ noFocus: true }); signedOut(); } else err.textContent = NETWORK; });
+    });
+    var acts = el("div", "acts");
+    acts.appendChild(save);
+    var host = el("div", "");
+    host.appendChild(lab);
+    host.appendChild(hint);
+    host.appendChild(inp);
+    host.appendChild(acts);
+    showView({ id: "doc-link", title: link.label, sub: "A " + (link.kind === "video" ? "YouTube or Vimeo" : "Spotify or Apple Podcasts") + " address", nodes: [host, err], focus: inp });
+    sh.err = err;
   }
 
   /* ---------- the picker (a sheet view) ---------- */
@@ -3610,7 +5149,8 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     say("");
     dead = true;
     [ui.toggle, ui.review, ui.discard, ui.undo].forEach(function (b) { b.hidden = true; });
-    ui.count.textContent = "This page can't be edited here.";
+    ui.countText.textContent = "This page can't be edited here.";
+    ui.changesBtn.hidden = true;
   }
   /* The page's own scripts hydrate it after load; changing its text or adding to the body before they finish makes React
      throw the page away. React marks each node it has hydrated with a __reactFiber key, so wait for that. */
@@ -3671,6 +5211,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     }
     if (res.draft.published) { watching = true; startPolling(); poll(); }
     showFirstHint();
+    var wanted = null;
+    try { wanted = JSON.parse(sessionStorage.getItem("hl-edit-show") || "null"); sessionStorage.removeItem("hl-edit-show"); } catch (e) { wanted = null; }
+    if (wanted && wanted.path === pagePath && typeof wanted.target === "string") window.setTimeout(function () { showFound(wanted.target); }, 50);
   }
   afterHydration(start, 0);
 })();

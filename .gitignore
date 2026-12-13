@@ -16,6 +16,7 @@
 /test-results/
 /.lighthouseci/
 /change-report/
+/out-showcase/
 
 # next.js
 /.next/

@@ -56,7 +56,7 @@ test.describe("the tap sheet on the home page", () => {
     await expect(node).toHaveAttribute("data-hl-target", "");
     // The first screen is tiles: Text first, then the grid, then the ask row.
     await expect(tile(dlg, "Text")).toBeFocused();
-    for (const name of ["Section", "Page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
+    for (const name of ["Section", "Switch page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
     await expect(tile(dlg, "Files")).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Ask for something else" })).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Close" })).toBeVisible();
@@ -129,8 +129,8 @@ test.describe("the tap sheet on the home page", () => {
     await expect(tile(dlg, "Section")).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Send this to Huston Logic" })).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Ask for something else" })).toBeVisible();
-    await press(tile(dlg, "Page"), mobile);
-    await expect(sheet(page, "Page")).toBeVisible();
+    await press(tile(dlg, "Switch page"), mobile);
+    await expect(sheet(page, "Switch page")).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
@@ -242,7 +242,8 @@ test.describe("the tap sheet on the home page", () => {
     test.skip(target === null, "no header control above the sheet at this size");
     await page.mouse.click(target!.x, target!.y);
     await expect(page.getByRole("dialog")).toHaveCount(1);
-    await expect(sheet(page, /^(Link|Edit)$/)).toBeVisible();
+    // The header's home link is the business name now (build 7, R1): it opens its own sheet.
+    await expect(sheet(page, /^(Link|Edit|Words)$/)).toBeVisible();
   });
 
   test("the keyboard reaches each section through its quiet mark", async ({ page }) => {
@@ -477,10 +478,10 @@ test.describe("the sheet with the ask box off", () => {
     await expect(tile(dlg, "Text")).toBeVisible();
     await expect(dlg.getByRole("group", { name: "Suggestions" })).toHaveCount(0);
     await expect(dlg.getByRole("button", { name: "Shorter" })).toHaveCount(0);
-    await openScreen(page, dlg, "Page", mobile);
-    await expect(sheet(page, "Page").getByRole("button", { name: "Ask for a change to this page" })).toHaveCount(0);
+    await openScreen(page, dlg, "Switch page", mobile);
+    await expect(sheet(page, "Switch page").getByRole("button", { name: "Ask for a change to this page" })).toHaveCount(0);
     await axeClean(page);
-    await press(sheet(page, "Page").getByRole("button", { name: "Back", exact: true }), mobile);
+    await press(sheet(page, "Switch page").getByRole("button", { name: "Back", exact: true }), mobile);
     await openScreen(page, dlg, "Ask for something else", mobile, "Send this to Huston Logic");
     await axeClean(page);
     await press(sheet(page, "Send this to Huston Logic").getByRole("button", { name: "Back", exact: true }), mobile);

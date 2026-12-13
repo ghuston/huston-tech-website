@@ -5,6 +5,7 @@ import { ClosingCallBlock } from "./closing-call/ClosingCallBlock";
 import { HomeHeroBlock } from "./home-hero/HomeHeroBlock";
 import { HomeInstallingBlock } from "./home-installing/HomeInstallingBlock";
 import { HomeDoorsBlock } from "./home-doors/HomeDoorsBlock";
+import { TryShowcaseBlock } from "./try-showcase/TryShowcaseBlock";
 import { HomeWhyBlock } from "./home-why/HomeWhyBlock";
 import { HomeProofBlock } from "./home-proof/HomeProofBlock";
 import { HomeAboutBlock } from "./home-about/HomeAboutBlock";
@@ -35,6 +36,7 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "home-hero": HomeHeroBlock,
   "home-installing": HomeInstallingBlock,
   "home-doors": HomeDoorsBlock,
+  "try-showcase": TryShowcaseBlock,
   "home-why": HomeWhyBlock,
   "home-proof": HomeProofBlock,
   "home-about": HomeAboutBlock,

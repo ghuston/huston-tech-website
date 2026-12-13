@@ -132,6 +132,12 @@ export const siteConfig = {
     /** The account's workers.dev subdomain, used to compute preview links. */
     workersSubdomain: null as string | null,
     dailyChangeLimit: 10,
+    /**
+     * A small footer link "Site owner? Sign in" to /owner (docs/superpowers/specs/2026-12-13-edit-mode-build-9-design.md, S1).
+     * Off by default. It shows only when `enabled` above is true and the build is the production build, so it is never a dead
+     * link; a production build with it off is unchanged.
+     */
+    signInLink: false as boolean,
     /** Colors of the owner page (/owner), which the Worker draws itself and so cannot read the site's CSS. Wiring, like contact.emailColors. */
     pageColors: {
       white: "#ffffff",
@@ -162,6 +168,8 @@ export const siteConfig = {
       ai: {
         enabled: false as boolean,
         model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
+        /** Writes a medium ask's plan after the owner says Build (build 9). */
+        planModel: "claude-sonnet-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
         monthlyCredits: 100,
         dailyCredits: 30,
       },

@@ -4,6 +4,28 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+
+## Last run: upkeep, a11y race and wrangler (2026-12-13)
+
+Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
+
+- **a11y race (old Needs Grant 0):** `scrollInstantly` in `tests/a11y/edit-sheet-support.ts` scrolls with
+  `behavior: "instant"` and waits until `scrollY` rests; `edit-docs.spec.ts` and `edit-mode-tiles.spec.ts` use it before
+  their scans, and the scrolled pass in `site.a11y.spec.ts` does the same at the bottom. No rule or threshold loosened.
+- **ws (old Needs Grant 1, first part):** `wrangler` 4.170.0 to 4.171.0 (2026-12-03, 10 days old), exact pin, lockfile
+  by npm 10.9.9. `ws` is now 8.23.1 everywhere (`npm ls ws`); `npm audit` no longer lists it (4 moderate `glob` left).
+  `worker/worker-configuration.d.ts` was not regenerated: `wrangler types` here rewrites it far beyond the bump.
+- Proof: `npm run check` passes; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` passes; all 13 production
+  `out/` HTML files are byte-identical to `main`'s after removing per-build ids; 22 of 22 screens identical at 390 and
+  1440. `edit-docs` and `edit-mode-tiles` specs, `--repeat-each=5`: 160 passed; `site.a11y.spec.ts`: 64 passed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 45 minutes to the commits, plus CI |
+| Commits | 3 (the test fix, wrangler, this STATUS) |
+| Time in checks | about 25 minutes (`check:fast` x2, `check`, 2 production builds, the screenshot gate, repeat runs) |
+| Time waiting on CI | in the run summary |
+
 ## Last run: Dependabot alerts (2026-12-13)
 
 Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from

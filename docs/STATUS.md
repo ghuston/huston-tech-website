@@ -6,13 +6,13 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-13 (cloud session, the upkeep run).
+Updated 2026-12-13 (cloud session; Edit mode builds 7 to 9 draft).
 
-- **Live:** hustonlogic.com serves `main` as of #92 (the new editor, merged 2026-12-13 08:45 UTC; the production deploy
-  passed). Visitors get the "Try editing this site →" link on Home and the try-it demo at `?try-it` on any page.
-- **Open:** the upkeep PR (see Last run): fixes the a11y scan race in a test and moves `wrangler` to 4.171.0 (`ws`
-  8.23.1); nothing a visitor sees changes.
-- **Dependabot alerts:** 1 left open (glob, moderate, Lighthouse test tool only), queued as Needs Grant 0.
+- **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
+  site →" link on Home and the try-it demo at `?try-it` on any page.
+- **Open (draft, not merged):** Edit mode builds 7 to 9 ported from the template (looks, business and voice, history,
+  Switch page, Files, easier sign-in), plus a film of the demo on Home (block `try-showcase`, files in `public/showcase/`).
+  The upkeep PR (#94, the a11y scan race and `wrangler` 4.171.0 for `ws`) is merged; 1 alert left (glob, Needs Grant 0).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
@@ -22,8 +22,7 @@ Updated 2026-12-13 (cloud session, the upkeep run).
   `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). Dependency changes: `wrangler` 4.170.0 to
-  4.171.0 (upkeep PR). Nothing added.
+- **Stop queue:** the real editor and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
 
@@ -48,37 +47,58 @@ In order:
    (`npx wrangler secret put INTAKE_SECRET`) and in your Pipeline copy
    (`npx wrangler secret put INTAKE_SECRET -c .copies/<your-copy>/wrangler.jsonc`), send one real test through
    hustonlogic.com/contact (the email should say "Saved to: the Pipeline app"), then ask me to make it required.
-6. **Turn the site editor on** (template `docs/EDITING.md`, steps a to g; values go in `site.config.ts` `editor`, never
-   in chat or a PR description):
-   - a. GitHub App on the `ghuston` account (the repo is `ghuston/huston-tech-website`, not the `huston-logic` org):
-     name `Huston Logic editor`, homepage `https://hustonlogic.com`, webhook off, permissions exactly as EDITING.md
-     step a, "Only on this account", installed only on `huston-tech-website`. Note the App ID, installation id and
-     bot login (`<app slug>[bot]`).
-   - b. `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/key.pem` (production only), then delete the file.
-   - c. `npx wrangler kv namespace create OAUTH_KV` and `npx wrangler kv namespace create EDITOR_KV`.
-   - d. Cloudflare Access, self-hosted app `Huston Logic owner`, domain `hustonlogic.com`, path `owner`, One-time PIN,
-     one Allow policy with your owner email(s) only. Note the AUD tag and the team name. Do not protect `/mcp`,
+6. **Turn on the real editor and the real AI: one checklist, in this order.** Values go into `site.config.ts` or a
+   `wrangler` prompt, never into chat, a PR or a log. Ask a run to do the `site.config.ts` edits once you give it the
+   non-secret values. Template steps: `docs/EDITING.md` a to l, "Set it up on one site", "The ask box", "The sign-in link".
+   - 6.1 **GitHub App.** github.com, your picture, Settings, Developer settings, GitHub Apps, New GitHub App (on `ghuston`).
+     Name `Huston Logic editor`, homepage `https://hustonlogic.com`, untick Webhook "Active". Repository permissions:
+     Contents, Pull requests, Issues = Read and write; Checks, Metadata = Read-only; nothing else. "Only on this account".
+     Create. Write down the **App ID** (top of the App page). Under Private keys press Generate: a `.pem` downloads.
+     Install App, "Only select repositories", `huston-tech-website` only. **Installation id** = the number at the end of
+     the installation settings URL. **Bot login** = `<slug>[bot]` (slug is in `github.com/apps/<slug>`).
+   - 6.2 `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/key.pem`, then delete the `.pem`. You see
+     "Success! Uploaded secret". Production only.
+   - 6.3 `npx wrangler kv namespace create OAUTH_KV` and `npx wrangler kv namespace create EDITOR_KV`. Each prints a
+     32-character id: write both down (not secrets).
+   - 6.4 **Cloudflare Access.** Dashboard, Zero Trust, Access, Applications, Add, Self-hosted. Name `Huston Logic owner`,
+     domain `hustonlogic.com`, path `owner`. Login method One-time PIN. One Allow policy, Include = your email(s) only.
+     Save, copy the **AUD tag**; the **team name** is the part before `.cloudflareaccess.com`. Do not protect `/mcp`,
      `/oauth` or `/.well-known`.
-   - e. In `site.config.ts` `editor`: `ownerEmails`, `access.teamDomain`, `access.aud`, `github.owner` `"ghuston"`,
-     `github.repo` `"huston-tech-website"`, `github.appId`, `github.installationId`, `github.botLogin`,
-     `workersSubdomain` `"granthuston7"`, `kv.oauth`, `kv.editor`; `rateLimitId` is already `"2103"` (in
-     `docs/HOSTING.md`). Then `enabled: true` last, `npm run sync:config`, commit, PR, merge.
-   - f. GitHub repo settings: turn on Allow auto-merge; create the label `owner-request`; Watch → All activity.
-   - g. Test: sign in at `https://hustonlogic.com/owner`, add the Claude connector `https://hustonlogic.com/mcp`, make
-     one small change, ask "is it live yet?", check `https://hustonlogic.com/site-version.json` names the merge, try a
-     preview and an undo, and check `https://hustonlogic.com/blocks` is a 404. Note the yes-to-live time.
-7. **Turn uploads on** (after step 6; EDITING.md steps h to l): `npx wrangler r2 bucket create huston-site-uploads`
-   (private); `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; check Cloudflare
-   Images is available; `site.config.ts` `editor.uploads`: `bucket` `"huston-site-uploads"`, then `enabled: true`,
-   `npm run sync:config`, PR, merge; then from a phone at `/owner`: an iPhone photo shows upright, a PDF downloads, a
-   video is refused.
-8. **Edit mode for you** (after 6 and 7): `editor.editMode.enabled: true`, `check:config`, PR, merge, walk it on a phone
-   (template `docs/EDITING.md`, "Edit mode"). The ask box later needs an Anthropic key with a spend limit
-   (`ANTHROPIC_API_KEY`); the try-it demo ask its own (`TRY_IT_ANTHROPIC_API_KEY`) and privacy wording.
-9. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
+   - 6.5 *Optional, easier sign-in (the build 9 design; its "two decisions" section is not in this repo's EDITING.md, so
+     check the screen names as you go).* In the same Access application set Session duration to 1 month (you then
+     sign in about once a month). For a passkey: Zero Trust, Settings, Authentication, Login methods, add Google, and
+     keep a passkey on that Google account; the owner list stays the gate. Skipping both costs only a code per visit.
+   - 6.6 **Repo.** GitHub `ghuston/huston-tech-website`: Settings, General, turn on Allow auto-merge; Issues, Labels, New
+     label `owner-request`; Watch, All activity.
+   - 6.7 **Turn the editor on (PR).** Fill `editor` in `site.config.ts`: `ownerEmails`, `access.teamDomain`, `access.aud`,
+     `github.owner` `ghuston`, `github.repo` `huston-tech-website`, `appId`, `installationId`, `botLogin`,
+     `workersSubdomain` `granthuston7`, `kv.oauth`, `kv.editor` (`rateLimitId` is already `2103`); `enabled: true` last;
+     `npm run sync:config`, `npm run check:config`, PR, merge. You see the production deploy go green.
+   - 6.8 **Footer sign-in link (small PR after 6.7; it needs `enabled` first).** `editor.signInLink: true`,
+     `npm run sync:config`, PR, merge. The footer then shows "Site owner? Sign in"; a preview never shows it.
+   - 6.9 **Check the editor.** Open `https://hustonlogic.com/owner`, sign in with the emailed code, add the Claude
+     connector `https://hustonlogic.com/mcp` (Settings, Connectors, Add custom connector), ask for one small text change
+     and say yes, ask "is it live yet?"; `https://hustonlogic.com/site-version.json` should name the merge; try a preview
+     and an undo; `https://hustonlogic.com/blocks` must be a 404.
+   - 6.10 **Photos.** `npx wrangler r2 bucket create huston-site-uploads` (private);
+     `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; Cloudflare dashboard,
+     Images: confirm it is available. `editor.uploads.bucket` `huston-site-uploads`, `enabled: true`, sync, check, PR,
+     merge. From the phone at `/owner`: an iPhone portrait photo shows upright, a PDF downloads, a video is refused.
+   - 6.11 **Edit mode (PR).** `editor.editMode.enabled: true`, `npm run check:config`, PR, merge.
+   - 6.12 **The real AI.** Anthropic console, API keys: make a key in a workspace with a **monthly spend limit**.
+     `npx wrangler secret put ANTHROPIC_API_KEY` and paste when asked (production only). `editor.editMode.ai.enabled:
+     true` (defaults: Haiku reads, Sonnet plans, 100 asks a month, 30 a day), sync, check, PR, merge. The try-it demo's
+     own AI (`TRY_IT_ANTHROPIC_API_KEY`) stays off until you decide on it and the privacy wording.
+   - 6.13 **Sign in and test.** On your phone open `https://hustonlogic.com/owner` (or the footer link once 6.8 is
+     live), then **Edit this site**; add it to your home screen from the tip shown. **Small ask:** tap the headline,
+     Text, Rewrite it for me, type "make this shorter", Send: it says Done, marked unpublished; press Drop last ask.
+     **Medium ask:** from the same screen type "Make the whole page friendlier": it shows "Here is what I think you
+     want", then **Build** (5 credits); check the changes, then Undo; Publish only if you want it live. Credits show on
+     `/owner`; the spend limit is the backstop.
+7. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
    each with the header row `Received (UTC) | Form | Name | Email | Answers | Mode`. No new secret.
-10. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
-11. **Decide** (none blocks a merge):
+8. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
+9. **Decide** (none blocks a merge):
    - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
      uses them (today they are 404s; their code and tests are in place).
    - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
@@ -86,7 +106,7 @@ In order:
    - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
    - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
    - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
-12. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
+10. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
     "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
     wording ("the Huston Tech site").
 
@@ -102,26 +122,25 @@ In order:
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public on hustonlogic.com.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
+- Home shows a short film of the editing demo; it plays only when the visitor presses Play.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
+## Last run: Edit mode builds 7 to 9 and the showcase film (2026-12-13)
 
-## Last run: upkeep, a11y race and wrangler (2026-12-13)
-
-Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
-
-- **a11y race (old Needs Grant 0):** `scrollInstantly` in `tests/a11y/edit-sheet-support.ts` scrolls with
-  `behavior: "instant"` and waits until `scrollY` rests; `edit-docs.spec.ts` and `edit-mode-tiles.spec.ts` use it before
-  their scans, and the scrolled pass in `site.a11y.spec.ts` does the same at the bottom. No rule or threshold loosened.
-- **ws (old Needs Grant 1, first part):** `wrangler` 4.170.0 to 4.171.0 (2026-12-03, 10 days old), exact pin, lockfile
-  by npm 10.9.9. `ws` is now 8.23.1 everywhere (`npm ls ws`); `npm audit` no longer lists it (4 moderate `glob` left).
-  `worker/worker-configuration.d.ts` was not regenerated: `wrangler types` here rewrites it far beyond the bump.
-- Proof: `npm run check` passes; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` passes; all 13 production
-  `out/` HTML files are byte-identical to `main`'s after removing per-build ids; 22 of 22 screens identical at 390 and
-  1440. `edit-docs` and `edit-mode-tiles` specs, `--repeat-each=5`: 160 passed; `site.a11y.spec.ts`: 64 passed.
+Cloud draft, never merged in the run. The port (builds 7, 8, 9) is in the commits below it; this part adds the film.
+- Ran `npm run showcase:record` on this site's try-it demo (20.0 s, mp4 335 KB, webm 546 KB, poster 57 KB, 939 KB
+  together). The recorder's headline selector now also finds this site's marked `h1` line.
+- New site block `try-showcase` (after the two doors on Home): the film in a token-drawn phone frame, the four steps as a
+  numbered list, a "Try editing this page →" link (only in builds that carry try-it). No autoplay and no loop (AGENTS.md
+  Motion rules): it starts only when Play is pressed; the `<video>` (`preload="none"`, muted) mounts only near the screen;
+  with reduced motion four still pictures show instead. Checks: `check:content`, `check:design`, `check:fast`, a11y on
+  every page with and without reduced motion, `build:launch` (production build) and local Lighthouse.
+- Judgment calls: step 2's words say "sample ask" (the demo AI is off); the film's pictures are fixed files, so Edit mode
+  cannot swap them (listed by `report:fixed-images`).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 45 minutes to the commits, plus CI |
-| Commits | 3 (the test fix, wrangler, this STATUS) |
-| Time in checks | about 25 minutes (`check:fast` x2, `check`, 2 production builds, the screenshot gate, repeat runs) |
-| Time waiting on CI | in the run summary |
+| Wall-clock time, commits | about 1 hour for this part; 2 commits (the film block, this STATUS) |
+| Time in checks, waiting on CI | a11y 3 runs about 3 minutes, `build:launch` 1, Lighthouse all 9 pages about 14 minutes (performance 95 to 100); CI not yet run |
+
+Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scrollInstantly`), `wrangler` 4.171.0 (`ws` 8.23.1); production pages byte-identical, 22 of 22 screens identical, `build:launch` passes.
