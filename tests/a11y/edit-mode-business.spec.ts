@@ -141,7 +141,7 @@ test("Save voice keeps the words, and the next ask carries the voice and the fac
   await ask.getByLabel("What would you like to change?").fill("make the headline shorter");
   await activate(page, ask.getByRole("button", { name: "Send", exact: true }), touch);
   // The ask is aimed at the tapped section, and the rig changes the first field it is offered: this site's section starts with an eyebrow.
-  await expect(page.locator('[data-block="home-installing"] [data-hl-f="/eyebrow"]').first()).toHaveText("A shorter headline");
+  await expect(headline(page)).toHaveText("A shorter headline");
   const body = JSON.stringify(requests[requests.length - 1]);
   expect(body).toContain("<owner_voice>");
   expect(body).toContain("calm, plain, warm");

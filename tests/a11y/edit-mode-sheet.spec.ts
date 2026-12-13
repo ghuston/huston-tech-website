@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
-import { HEADLINE, assets, axeClean, chooseFile, headline, HEADLINE_BLOCK_TITLE, HEADLINE_LABEL, HEADLINE_SHEET, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline } from "./edit-sheet-support";
+import { FIRST_BLOCK, firstTextOf, HEADLINE, assets, axeClean, chooseFile, headline, HEADLINE_BLOCK_TITLE, HEADLINE_LABEL, HEADLINE_SHEET, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline } from "./edit-sheet-support";
 
 // Edit mode build 5 in a real browser (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md), as the sheet shows it since
 // build 6 (big one-word tiles, a screen for each): one tap opens one sheet from the bottom; words are typed in a card at the top on a touch screen and in place with a mouse; photos, sections, the page and the
@@ -146,8 +146,9 @@ test.describe("the tap sheet on the home page", () => {
     const before = await order(page);
 
     // New, then Section: the picker is a screen of the same sheet.
-    await press(headline(page), mobile);
-    const top = sheet(page, HEADLINE_SHEET);
+    // From the top section's own words, so the new section lands right after the top one.
+    await press(page.locator(firstTextOf(FIRST_BLOCK).selector).first(), mobile);
+    const top = sheet(page);
     await openScreen(page, top, "New", mobile);
     await press(sheet(page, "New").getByRole("button", { name: "Section", exact: true }), mobile);
     await expect(page.getByRole("dialog")).toHaveCount(1);

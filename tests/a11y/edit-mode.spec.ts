@@ -46,6 +46,11 @@ test.describe("Edit mode on the home page", () => {
 
     // Tap (or Enter) opens the sheet; Change the words starts the edit: in the top card on a touch screen, in place with the keyboard.
     const box = await startWords(page, node, touch);
+    if (!touch) {
+      // The text being edited is never under the bar (checked before the scan, which scrolls to the top). The page scrolls to it smoothly, so the box settles a moment after the edit starts.
+      const barBox = await bar.boundingBox();
+      await expect.poll(async () => { const b = await node.boundingBox(); return b!.y + b!.height; }).toBeLessThanOrEqual(barBox!.y);
+    }
     await axeClean(page);
     if (touch) {
       await box.fill("scrap");
@@ -53,9 +58,6 @@ test.describe("Edit mode on the home page", () => {
       await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).tap();
     } else {
       // The text being edited is never under the bar.
-      const nodeBox = await node.boundingBox();
-      const barBox = await bar.boundingBox();
-      expect(nodeBox!.y + nodeBox!.height).toBeLessThanOrEqual(barBox!.y);
       await page.keyboard.type("scrap");
       await page.keyboard.press("Escape");
       await expect(node).not.toHaveAttribute("contenteditable", /.*/);
@@ -118,7 +120,7 @@ test.describe("Edit mode on the home page", () => {
     await activate(page, sheet(page).getByRole("button", { name: "Go to this page" }), touch);
     await expect(page).toHaveURL(otherPageUrl());
     await expect(page.getByRole("region", { name: "Edit mode" })).toBeVisible();
-    await expect(headline(page)).toHaveAttribute("tabindex", "0");
+    await expect(page.locator(OTHER_PAGE.text.selector).first()).toHaveAttribute("tabindex", "0");
   });
 });
 

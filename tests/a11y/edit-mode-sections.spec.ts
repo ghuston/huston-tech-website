@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, ADD, assets, axeClean, changeWords, FIRST_BLOCK, firstTextOf, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, SECOND_TITLE, sheet, SITE, type OwnerRig } from "./edit-sheet-support";
+import { MAX_HEADER_LINKS } from "../../src/blocks/validate";
+import { pageFiles, activate, ADD, assets, axeClean, changeWords, FIRST_BLOCK, firstTextOf, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, SECOND_TITLE, sheet, SITE, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
 // phone width, as the sheet shows them since build 5: a tap on a section's words opens the sheet, whose "This section" and "This page"
@@ -129,6 +130,14 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     if (SITE.fixedMenu) await expect(form.getByLabel("Show it in the menu")).toHaveCount(0);
     else await form.getByLabel("Show it in the menu").check();
     await axeClean(page);
+    // A header that already lists as many pages as fit (this site's: seven live pages ask for it, six fit) refuses one more, in words,
+    // and the page is made without a menu place.
+    const headerPages = Object.entries(pageFiles()).filter(([path]) => path.startsWith("src/content/pages/")).map(([, file]) => file).filter((file) => { const p = JSON.parse(file) as { status?: string; menu?: { places?: string[] } }; return p.status === "live" && (p.menu?.places ?? []).includes("header"); }).length;
+    if (!SITE.fixedMenu && headerPages >= MAX_HEADER_LINKS) {
+      await press(form.getByRole("button", { name: "Make the page" }), touch);
+      await expect(form.getByRole("alert").filter({ hasText: `at most ${MAX_HEADER_LINKS} fit` })).toBeVisible();
+      await form.getByLabel("Show it in the menu").uncheck();
+    }
     await press(form.getByRole("button", { name: "Make the page" }), touch);
     await expect(page).toHaveURL(/\/our-process$/);
     const note = page.getByRole("group", { name: "New page, not published" });
