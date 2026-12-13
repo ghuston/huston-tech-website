@@ -4,7 +4,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import AxeBuilder from "@axe-core/playwright";
-import { HOME_HEADING } from "./site-home";
+import { ABOUT_HEADLINE, HOME_HEADING } from "./site-home";
 import { expect, type BrowserContext, type FileChooser, type Locator, type Page, type Request as PwRequest, type TestInfo } from "@playwright/test";
 
 // Shared by the Edit mode browser specs (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md): the owner rig's routing,
@@ -154,8 +154,8 @@ export async function activate(page: Page, target: Locator, touch: boolean): Pro
 
 /** The sheet (and every view in it) is one dialog whose name follows its view. */
 export const sheet = (page: Page, name?: string | RegExp): Locator => (name === undefined ? page.getByRole("dialog") : page.getByRole("dialog", { name }));
-/** A headline-kind field on Home (see site-home.ts): the second section's heading. */
-export const headline = (page: Page): Locator => page.locator(HOME_HEADING).first();
+/** A headline-kind field on Home (see site-home.ts): the second section's heading; on /about, the page's title (specs that switch pages tap it there). */
+export const headline = (page: Page): Locator => page.locator(new URL(page.url(), "http://x").pathname.startsWith("/about") ? ABOUT_HEADLINE : HOME_HEADING).first();
 
 /** Taps (or presses Enter on) a thing on the page and waits for the sheet. */
 export async function openSheet(page: Page, thing: Locator, touch: boolean, name?: string | RegExp): Promise<Locator> {

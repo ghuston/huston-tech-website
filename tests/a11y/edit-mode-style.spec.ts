@@ -87,8 +87,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /\[\[Business name\]\], home/);
-    await expect(header).toHaveAttribute("data-hl-f", "/name");
+    await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(1);
     // The logo is a draft: the owner can go back to the business name.
@@ -99,8 +98,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await press(logo2.getByRole("button", { name: "Use my business name instead" }), touch);
     await expect(sheet(page, "Style")).toBeVisible();
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /\[\[Business name\]\], home/);
-    await expect(header).toHaveAttribute("data-hl-f", "/name");
+    await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
   });
 
   test("an SVG, a PNG that is too small, too tall or too wide, a PDF and an empty description are refused with their words", async ({ page }, testInfo) => {
@@ -269,7 +267,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await page.goto("/");
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText(/No unpublished changes|unpublished change/)).toBeVisible();
-    const name = page.locator('header [data-hl-f="/name"]').first();
+    const name = page.locator('footer [data-hl-f="/name"]').first();
     await changeWords(page, name, touch, "Acme Plumbing");
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect(name).toContainText("Acme Plumbing");
@@ -301,6 +299,8 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     const view = sheet(page, "This page");
     await expect(view).toBeVisible();
     const title = view.getByLabel("Title for search");
+    // This site\'s Home title is over 60 characters, so the first look starts with the warning showing; a short title clears it.
+    await title.fill("A fine title");
     await expect(view.locator("#hl-meta-w0")).toBeHidden();
     await title.fill("");
     await expect(view.locator("#hl-meta-w0")).toHaveText("Search results show about 60 characters of a title, so a longer one gets cut off.");

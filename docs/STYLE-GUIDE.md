@@ -62,7 +62,6 @@ Old-to-new token map, for the find-and-replace:
 
 Two families: **silver and white** are the surface people see; **green** is what's behind it (glows, the door edges, icons, labels). **Rust** is the one warm note: the second voice and the dot. Text is `ink` unless a rule below says otherwise.
 
-
 Approved colors for the owner's Style screen (Edit mode) are `approved` in `src/content/brand.json`: up to 8 brand and 8 accent colors, lower-case `#rrggbb`; only Huston Logic edits them. This guide names no alternatives to green and rust, so only those two are approved.
 
 | Token | Hex | Use |

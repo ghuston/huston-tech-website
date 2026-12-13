@@ -30,3 +30,6 @@ export const HOME_HEADING_SECTION: string = homeInstallingDefinition.title;
 export const HOME_HERO_SECTION: string = homeHeroDefinition.title;
 /** The /about introduction (page-hero `/intro`), an optional line. */
 export const ABOUT_INTRO = `[data-block="${pageHeroDefinition.type}"] [data-hl-f="/intro"]`;
+
+/** A second section's heading on Home, for the specs that change two sections (the template's "highlights" block): the About-me section, block 5. */
+export const HOME_ABOUT_HEADING = '[data-block="home-about"] [data-hl-f="/heading"]';

@@ -98,6 +98,9 @@ export function registerCases(mode: Mode): void {
     });
 
     test("a section's design: the designs its block lists, one chosen, shown after publishing", async ({ page }, testInfo) => {
+      // The template's Home has a section with two designs (Two column, Three column). Every section on this site has one design
+      // (their definitions list one variant), so the Design row is never offered here and there is nothing to choose.
+      test.skip(true, "this site's sections each have a single design");
       const touch = isTouch(testInfo);
       const dlg = await openSheet(page, page.locator('[data-block="highlights"] [data-hl-f="/heading"]').first(), touch);
       await press(tile(dlg, "Section"), touch);

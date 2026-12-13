@@ -41,11 +41,12 @@ test.describe("the demo's sample asks, at 390 wide", () => {
 
     await activate(page, ask.getByRole("button", { name: /^Make this headline shorter/ }), touch);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    await expect(hero).toHaveText("Short and clear");
+    // The sample cuts this site's own heading ("A sales follow-up system you run by talking.") to its first words; the prepared words ("Short and clear") are only for a placeholder.
+    await expect(hero).toHaveText("A sales follow-up system");
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     await expect(bar.getByRole("button", { name: /^Undo: your ask: Make this headline shorter/ })).toBeVisible();
     await activate(page, bar.getByRole("button", { name: /^Undo/ }), touch);
-    await expect(hero).not.toHaveText("Short and clear");
+    await expect(hero).not.toHaveText("A sales follow-up system");
     expectNoWrites(seen);
   });
 

@@ -201,7 +201,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     expect(kept).toContain("team.png");
     expect(kept).toContain("menu.pdf");
     // The Files screen now says where the photo is used and the description written beside it; the file nothing shows is not used yet.
-    const used = await openSheet(page, headline(page), touch);
+    const used = await openSheet(page, page.locator('[data-block="hero"] [data-hl-f="/title"]').first(), touch);
     const again = await openScreen(page, used, "Files", touch);
     const photoRow = again.getByRole("listitem").filter({ hasText: "team.png" });
     await expect(photoRow.getByText(/^Used on .+/)).toBeVisible();

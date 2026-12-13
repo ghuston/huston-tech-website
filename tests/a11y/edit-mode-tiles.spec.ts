@@ -286,7 +286,7 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     await expect(img).toHaveAttribute("alt", alt!);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     // The Files screen now says where the photo is used, and the description written beside it.
-    const used = await openSheet(page, headline(page), touch);
+    const used = await openSheet(page, page.locator('[data-block="hero"] [data-hl-f="/title"]').first(), touch);
     const again = await openScreen(page, used, "Files", touch);
     const photoRow = again.getByRole("listitem").filter({ hasText: "team" }).first();
     await expect(photoRow.getByText(/^Used on .+/)).toBeVisible();

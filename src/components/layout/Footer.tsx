@@ -8,6 +8,7 @@ import { Text } from "@/components/ui/Text";
 import { chrome } from "@/content/chrome";
 import { siteConfig } from "@/content/site";
 import { BUSINESS_KEY } from "@/edit-mode/doc-keys";
+import { Marked } from "@/edit-mode/Marked";
 import { docMark, field } from "@/edit-mode/markers";
 import { contactLines, socialLinks } from "@/lib/chrome-view";
 import { getMenu } from "@/lib/pages";
@@ -93,7 +94,10 @@ export function Footer() {
           ·{" "}
         </>
       ) : null}
-      &copy; {siteConfig.copyrightYear} <Text>{business.name}</Text>
+      &copy; {siteConfig.copyrightYear}{" "}
+        <Marked mark={{ ...docMark(BUSINESS_KEY), ...field("/name") }}>
+          <Text>{business.name}</Text>
+        </Marked>
     </p>
   );
   const signIn = signInLinkFor(config, process.env);

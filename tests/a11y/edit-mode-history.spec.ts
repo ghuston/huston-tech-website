@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { HOME_ABOUT_HEADING } from "./site-home";
 import { activate, assets, axeClean, changeWords, headline, isTouch, ownerSession, press, sheet } from "./edit-sheet-support";
 
 // Edit mode, build 9 (F1 and F2) in a real browser at 390 wide, signed in as the owner: Undo and Redo for unpublished changes, named
@@ -7,7 +8,8 @@ import { activate, assets, axeClean, changeWords, headline, isTouch, ownerSessio
 const NEW_HEADLINE = "Words I typed first";
 const SECOND = "Words I typed second";
 
-const highlights = (page: Page) => page.locator('[data-block="highlights"] [data-hl-f="/heading"]').first();
+// This site names Home by its menu label, "Say hello ↘", in Undo and the change list. A second section: this site's About-me section (the template uses its "highlights" block).
+const highlights = (page: Page) => page.locator(HOME_ABOUT_HEADING).first();
 
 test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
   test.beforeEach(async ({ page, context, browserName }) => {
@@ -31,7 +33,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
 
     // Undo names its step, by its accessible name too; Redo has nothing yet.
-    const undo = bar.getByRole("button", { name: "Undo: headline on Home" });
+    const undo = bar.getByRole("button", { name: "Undo: heading on Say hello ↘" });
     await expect(undo).toBeVisible();
     await expect(undo).toBeEnabled();
     await expect(bar.getByRole("button", { name: "Redo", exact: true })).toBeDisabled();
@@ -44,7 +46,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     const secondOriginal = await second.innerText();
     await changeWords(page, second, touch, SECOND);
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
-    await expect(bar.getByRole("button", { name: "Undo: heading on Home" })).toBeVisible();
+    await expect(bar.getByRole("button", { name: "Undo: heading on Say hello ↘" })).toBeVisible();
 
     await press(bar.getByRole("button", { name: "2 unpublished changes" }), touch);
     const list = sheet(page, "Your changes");
@@ -52,8 +54,8 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     const rows = list.getByRole("listitem");
     await expect(rows).toHaveCount(2);
     await expect(rows.nth(0)).toContainText(`Heading: ${SECOND}`);
-    await expect(rows.nth(0)).toContainText("Home");
-    await expect(rows.nth(1)).toContainText(`Headline: ${NEW_HEADLINE}`);
+    await expect(rows.nth(0)).toContainText("Say hello ↘");
+    await expect(rows.nth(1)).toContainText(`Heading: ${NEW_HEADLINE}`);
     // Small enough to leave the page in view: at most about half the screen.
     const sheetBox = await page.locator("dialog.sheet").boundingBox();
     expect(sheetBox!.height).toBeLessThanOrEqual(844 * 0.56);
@@ -64,7 +66,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     await axeClean(page);
 
     // A row is a link to its page: here it closes the sheet, scrolls the changed thing into view and outlines it.
-    await press(list.getByRole("link", { name: /^Headline: / }), touch);
+    await press(list.getByRole("link", { name: new RegExp(`^Heading: ${NEW_HEADLINE}`) }), touch);
     await expect(list).toBeHidden();
     await expect(hero).toHaveAttribute("data-hl-found", "");
     await axeClean(page);
@@ -72,7 +74,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     // Take back one row (the older one), from the list: only that change goes, and it is one step.
     await press(bar.getByRole("button", { name: "2 unpublished changes" }), touch);
     await expect(list).toBeVisible();
-    await press(list.getByRole("button", { name: `Take back: Headline: ${NEW_HEADLINE}` }), touch);
+    await press(list.getByRole("button", { name: `Take back: Heading: ${NEW_HEADLINE}` }), touch);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect(hero).toHaveText(original);
     await expect(second).toHaveText(SECOND);
@@ -81,11 +83,11 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     await expect(list).toBeHidden();
 
     // Undo brings the taken-back change back; Redo takes it away again.
-    const undoTakeBack = bar.getByRole("button", { name: /^Undo: took back headline on Home$/ });
+    const undoTakeBack = bar.getByRole("button", { name: /^Undo: took back heading on Home$/ });
     await activate(page, undoTakeBack, touch);
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
     await expect(hero).toHaveText(NEW_HEADLINE);
-    await activate(page, bar.getByRole("button", { name: "Redo: took back headline on Home" }), touch);
+    await activate(page, bar.getByRole("button", { name: "Redo: took back heading on Home" }), touch);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect(hero).toHaveText(original);
 
@@ -118,7 +120,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     const review = page.getByRole("dialog", { name: "Review your changes" });
     await expect(review).toBeVisible();
     await expect(review.getByRole("list", { name: "What will change" }).getByRole("listitem")).toHaveCount(1);
-    await expect(review.getByRole("list", { name: "What will change" })).toContainText(`Headline: ${NEW_HEADLINE}`);
+    await expect(review.getByRole("list", { name: "What will change" })).toContainText(`Heading: ${NEW_HEADLINE}`);
     // Review keeps the old and new words and Publish; the rows have no Take back there.
     await expect(review.getByRole("button", { name: "Publish" })).toBeVisible();
     await expect(review.getByRole("button", { name: /^Take back/ })).toHaveCount(0);
@@ -171,7 +173,7 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     await expect(section).toBeVisible();
     await press(section.getByRole("button", { name: "Remove", exact: true }), touch);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
-    await expect(bar.getByRole("button", { name: /^Undo: removed .* from Home$/ })).toBeVisible();
+    await expect(bar.getByRole("button", { name: /^Undo: removed .* from Say hello ↘$/ })).toBeVisible();
 
     await press(bar.getByRole("button", { name: "1 unpublished change" }), touch);
     const list = sheet(page, "Your changes");
@@ -190,13 +192,13 @@ test.describe("Undo, Redo and the change list, signed in, at 390 wide", () => {
     // The editor boots after load: wait for its bar before the first tap.
     await expect(bar.getByText(/unpublished change|No changes yet|changes? only in this tab/).first()).toBeVisible();
     await changeWords(page, headline(page), touch, NEW_HEADLINE);
-    const undo = bar.getByRole("button", { name: "Undo: headline on Home" });
-    await expect(undo).toHaveText("Undo: headline on Home");
+    const undo = bar.getByRole("button", { name: "Undo: heading on Say hello ↘" });
+    await expect(undo).toHaveText("Undo: heading on Say hello ↘");
     await activate(page, undo, touch);
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     // Nothing left to undo: focus moved to Redo, not lost.
-    await expect(bar.getByRole("button", { name: "Redo: headline on Home" })).toBeFocused();
+    await expect(bar.getByRole("button", { name: "Redo: heading on Say hello ↘" })).toBeFocused();
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(bar.getByRole("button", { name: "Redo: headline on Home" })).toHaveText("Redo");
+    await expect(bar.getByRole("button", { name: "Redo: heading on Say hello ↘" })).toHaveText("Redo");
   });
 });

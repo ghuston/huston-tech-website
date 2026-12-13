@@ -78,7 +78,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /\[\[Business name\]\], home/);
+    await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(1);
     await press(headline(page), touch);
@@ -87,7 +87,6 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await press(logo2.getByRole("button", { name: "Use my business name instead" }), touch);
     await expect(sheet(page, "Style")).toBeVisible();
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("data-hl-f", "/name");
     expectNoWrites(seen);
   });
 
@@ -139,13 +138,17 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await expect(style.getByText("Other colors")).toHaveCount(2);
     await expect(style.getByLabel("Any brand color")).toBeVisible();
     await expect(style.getByLabel("Any accent color")).toBeVisible();
-    await expect(style.getByRole("button", { name: "Brand color: blue (#1e4fa3), approved" })).toHaveAttribute("aria-pressed", "true");
+    // This site approves one brand color (its green); the template's other colors are offered with the warning.
+    await expect(style.getByRole("button", { name: "Brand color: dark teal (#2b6455), approved" })).toHaveAttribute("aria-pressed", "true");
     await snap(page, "demo-style-colors.png");
     await expectTargets(style);
     await axeClean(page);
-    await press(style.getByRole("button", { name: "Brand color: forest green (#1f6b3a), approved" }), touch);
+    await press(style.getByRole("button", { name: "Brand color: forest green (#1f6b3a)" }), touch);
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     await expect.poll(() => green(page)).toBe("#1f6b3a");
+    await expect(status).toBeVisible();
+    await press(style.getByRole("button", { name: "Brand color: dark teal (#2b6455), approved" }), touch);
+    await expect.poll(() => green(page)).toBe("#2b6455");
     await expect(status).toHaveCount(0);
     await press(style.getByRole("button", { name: "Brand color: violet (#6d28d9)" }), touch);
     await expect(status).toBeVisible();
@@ -201,7 +204,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
       await target.focus();
       await page.keyboard.press("Enter");
     };
-    await key(style.getByRole("button", { name: "Brand color: forest green (#1f6b3a), approved" }));
+    await key(style.getByRole("button", { name: "Brand color: forest green (#1f6b3a)" }));
     await expect.poll(() => green(page)).toBe("#1f6b3a");
     await key(style.getByRole("button", { name: "Brand color: pale yellow (#f5e663), hard to read" }));
     await expect(style.getByRole("button", { name: /^Use .* instead$/ })).toBeFocused();
@@ -231,7 +234,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const name = page.locator('header [data-hl-f="/name"]').first();
+    const name = page.locator('footer [data-hl-f="/name"]').first();
     await changeWords(page, name, touch, "Acme Plumbing");
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     await expect(name).toContainText("Acme Plumbing");
@@ -259,6 +262,8 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     const pages = await openScreen(page, sheet(page), "Switch page", touch);
     await press(pages.getByRole("button", { name: /^Title for search:/ }), touch);
     const view = sheet(page, "This page");
+    // This site's Home title is over 60 characters, so the warning shows at first; a short title clears it.
+    await view.getByLabel("Title for search").fill("A fine title");
     await expect(view.locator("#hl-meta-w0")).toBeHidden();
     await view.getByLabel("Title for search").fill("");
     await expect(view.locator("#hl-meta-w0")).toHaveText("Search results show about 60 characters of a title, so a longer one gets cut off.");
