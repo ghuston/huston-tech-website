@@ -178,16 +178,16 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await expect(style.getByText("Other colors")).toHaveCount(2);
     await expect(style.getByLabel("Any brand color")).toBeVisible();
     await expect(style.getByLabel("Any accent color")).toBeVisible();
-    await expect(style.getByRole("button", { name: brandColors().currentName })).toHaveAttribute("aria-pressed", "true");
+    await expect(style.getByRole("button", { name: brandColors("owner").currentName })).toHaveAttribute("aria-pressed", "true");
     await expect(style.getByRole("button", { name: "Brand color: pale yellow (#f5e663), hard to read" })).toBeVisible();
     await snap(page, "style-colors.png");
     await expectTargets(style);
     await axeClean(page);
     const var0 = await green(page);
-    await press(style.getByRole("button", { name: brandColors().otherName }), touch);
+    await press(style.getByRole("button", { name: brandColors("owner").otherName }), touch);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
-    await expect.poll(() => green(page)).toBe(brandColors().other);
-    await expect(style.getByRole("status").filter({ hasText: WARNING })).toHaveCount(0);
+    await expect.poll(() => green(page)).toBe(brandColors("owner").other);
+    await expect(style.getByRole("status").filter({ hasText: WARNING })).toHaveCount(brandColors("owner").otherApproved ? 0 : 1);
     // An other color works but warns, in words and not by color alone.
     await press(style.getByRole("button", { name: "Brand color: violet (#6d28d9)" }), touch);
         await expect(style.getByRole("status").filter({ hasText: WARNING })).toBeVisible();
@@ -242,13 +242,13 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
       await target.focus();
       await page.keyboard.press("Enter");
     };
-    await key(style.getByRole("button", { name: brandColors().otherName }));
-    await expect.poll(() => green(page)).toBe(brandColors().other);
+    await key(style.getByRole("button", { name: brandColors("owner").otherName }));
+    await expect.poll(() => green(page)).toBe(brandColors("owner").other);
     await key(style.getByRole("button", { name: "Brand color: pale yellow (#f5e663), hard to read" }));
     const near = style.getByRole("button", { name: /^Use .* instead$/ });
     await expect(near).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect.poll(() => green(page)).not.toBe(brandColors().other);
+    await expect.poll(() => green(page)).not.toBe(brandColors("owner").other);
     await key(style.getByRole("button", { name: /^Headings:/ }));
     const fonts = sheet(page, "Headings font");
     await expect(fonts).toBeVisible();

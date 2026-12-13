@@ -68,10 +68,12 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     const touch = isTouch(testInfo);
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
-    const phone = page.locator('footer [data-hl-f="/phone"]');
+    // The phone number, or on a site whose footer shows no phone (this one) the email address.
+    const hasPhone = (await page.locator('footer [data-hl-f="/phone"]').count()) > 0;
+    const phone = page.locator(`footer [data-hl-f="${hasPhone ? "/phone" : "/email"}"]`).first();
     await phone.scrollIntoViewIfNeeded();
     await press(phone, touch);
-    const dlg = sheet(page, "Phone number");
+    const dlg = sheet(page, hasPhone ? "Phone number" : "Email address");
     await expect(dlg.getByText(EVERY)).toBeVisible();
     await axeClean(page);
   });

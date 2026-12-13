@@ -4,6 +4,7 @@ import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { CONTACT_PATH } from "../../src/blocks/schema";
+import { BRAND_SWATCHES } from "../../src/edit-mode/brand-swatches";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
 import AxeBuilder from "@axe-core/playwright";
@@ -321,16 +322,22 @@ export const otherPageUrl = (suffix = ""): RegExp => new RegExp(`${OTHER_PAGE.pa
 export const BLOG_BUILT = existsSync("out/blog/example.html");
 
 /**
- * The site's own brand colors as the Style screen offers them: the live brand color and another of the approved ones to change to,
+ * The brand colors as the Style screen offers them: the demo reads this site's brand.json, the signed-in owner's editor (the test rig) the Worker's fixture brand. The
+ * original comment follows. The site's own brand colors as the Style screen offers them: the live brand color and another of the approved ones to change to,
  * read from src/content/brand.json (a fixed-brand site has none and never reaches a color pick: it shows the refusal instead).
  */
-export function brandColors(): { current: string; other: string; currentName: RegExp; otherName: RegExp } {
-  const brand = JSON.parse(readFileSync("src/content/brand.json", "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
+export function brandColors(from: "site" | "owner" = "site"): { current: string; other: string; currentName: RegExp; otherName: RegExp; otherApproved: boolean } {
+  const brand = JSON.parse(readFileSync(from === "owner" ? "worker/editor/fixtures/src/content/brand.json" : "src/content/brand.json", "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
   const current = brand.colors.green.toLowerCase();
-  const other = (brand.approved?.brand ?? []).map((c) => c.toLowerCase()).find((c) => c !== current);
-  if (!other) throw new Error("src/content/brand.json needs a second approved brand color for the specs to pick.");
-  const named = (hex: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\), approved$`);
-  return { current, other, currentName: named(current), otherName: named(other) };
+  const approved = (brand.approved?.brand ?? []).map((c) => c.toLowerCase());
+  const approvedOther = approved.find((c) => c !== current);
+  // A brand with one approved color has nothing else approved to pick: the Style screen then offers its other swatches (readable ones,
+  // after the approved set), and picking one works but warns that it is outside the approved colors.
+  const other = approvedOther ?? BRAND_SWATCHES.map((c) => c.toLowerCase()).find((c) => c !== current && c !== "#f5e663");
+  if (!other) throw new Error("The Style screen offers no other brand color for the specs to pick.");
+  const named = (hex: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${approvedOther ? ", approved" : "$"}$`);
+  const currentNamed = new RegExp(`^Brand color: .*\\(${current}\\), approved$`);
+  return { current, other, currentName: currentNamed, otherName: named(other), otherApproved: approvedOther !== undefined };
 }
 
 /** The first section of a page the editor makes (a block placed "first" in the registry) and its headline. */

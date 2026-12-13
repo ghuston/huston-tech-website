@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type FileChooser, type Locator, type Page } from "@playwright/test";
 import { LOGO_WORDS } from "../../src/edit-mode/logo-rules";
@@ -6,6 +6,7 @@ import { axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, expe
 
 // Edit mode build 7 in try-it mode (the demo), at 390 wide with no sign-in: the same Style and Logo screens, colors judged in the
 // browser (window.HLJudge), a logo that stays in the tab as a data: URL, fonts that show at once, and nothing sent to /owner/**.
+const BUSINESS_NAME: string = (JSON.parse(readFileSync("src/content/business.json", "utf8")) as { name: string }).name;
 const WARNING = "This color isn't one of your brand's approved colors. It moves your site away from your brand, and it changes every page.";
 const fill = (text: string, w: number, h: number): string => text.replaceAll("{w}", String(w)).replaceAll("{h}", String(h));
 const green = (page: Page): Promise<string> => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim());
@@ -79,7 +80,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /\[\[Business name\]\], home/);
+    await expect(header).toHaveAttribute("aria-label", new RegExp(`${BUSINESS_NAME}, home`));
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect(header.locator("img")).toHaveCount(1);
     await press(headline(page), touch);
@@ -151,7 +152,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     await press(style.getByRole("button", { name: brandColors().otherName }), touch);
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     await expect.poll(() => green(page)).toBe(brandColors().other);
-    await expect(status).toHaveCount(0);
+    await expect(status).toHaveCount(brandColors().otherApproved ? 0 : 1);
     await press(style.getByRole("button", { name: "Brand color: violet (#6d28d9)" }), touch);
     await expect(status).toBeVisible();
     await snap(page, "demo-style-warning.png");
@@ -238,6 +239,12 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
     const name = page.locator('header [data-hl-f="/name"]').first();
+    // This site's header draws its fixed logo mark and name (the header is not an Edit mode field): nothing there is a business-name field to tap.
+    if ((await name.count()) === 0) {
+      await expect(page.locator('header a[href="/"]').first()).toHaveAttribute("aria-label", new RegExp(`${BUSINESS_NAME}, home`));
+      await expect(page.locator("header [data-hl-f]")).toHaveCount(0);
+      return;
+    }
     await changeWords(page, name, touch, "Acme Plumbing");
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     await expect(name).toContainText("Acme Plumbing");
@@ -267,7 +274,10 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     const pages = await openScreen(page, sheet(page), "Switch page", touch);
     await press(pages.getByRole("button", { name: /^Title for search:/ }), touch);
     const view = sheet(page, "This page");
-    await expect(view.locator("#hl-meta-w0")).toBeHidden();
+    // The warning shows from the start when the page's own search title is already longer than search results show (this site's Home title is).
+    const homeTitle = (JSON.parse(readFileSync("src/content/pages/home.json", "utf8")) as { title: string }).title;
+    if (homeTitle.length > 60) await expect(view.locator("#hl-meta-w0")).toBeVisible();
+    else await expect(view.locator("#hl-meta-w0")).toBeHidden();
     await view.getByLabel("Title for search").fill("");
     await expect(view.locator("#hl-meta-w0")).toHaveText("Search results show about 60 characters of a title, so a longer one gets cut off.");
     await press(view.getByRole("button", { name: "Save" }), touch);

@@ -124,20 +124,21 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
   test("a footer phone says it shows on every page, and the review says so too", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const bar = await ready(page);
-    const phone = page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/phone"]');
-    // A site whose footer shows no phone number has nothing to tap here (this site's footer draws its own contact line).
-    if ((await phone.count()) === 0) return;
-    await phone.scrollIntoViewIfNeeded();
+    // A shared business detail in the footer: the phone number, or on a site whose footer shows no phone (this one) the email address.
+    const hasPhone = (await page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/phone"]').count()) > 0;
+    const phone = page.locator(`footer [data-hl-doc="settings:business"] [data-hl-f="${hasPhone ? "/phone" : "/email"}"]`);
+    await expect(phone.first()).toBeAttached();
+    await phone.first().scrollIntoViewIfNeeded();
     const dlg = await (async () => {
-      await (touch ? phone.tap() : phone.click());
-      const d = sheet(page, "Phone number");
+      await (touch ? phone.first().tap() : phone.first().click());
+      const d = sheet(page, hasPhone ? "Phone number" : "Email address");
       await expect(d).toBeVisible();
       return d;
     })();
     await expect(dlg.getByText(EVERY)).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
-    await changeWords(page, phone, touch, "555 0188");
+    await changeWords(page, phone.first(), touch, hasPhone ? "555 0188" : "desk@example.com");
     await bar.getByRole("button", { name: "Review and publish" }).click();
     const review = page.getByRole("dialog", { name: "Review your changes" });
     await expect(review).toContainText("Shows on every page:");
