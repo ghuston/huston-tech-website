@@ -2,8 +2,9 @@
 // Run with `npm run check:placeholders` (also used by `npm run build:launch`).
 //
 // A placeholder is a [[...]] inside a piece of copy: a JSON string value, a TypeScript string or JSX text, or a line of
-// Markdown. A JSON array such as [["09:00", "17:00"]] (opening hours) is data, not a placeholder. Content that belongs to a
-// feature switched off in site.config.ts (`featureFiles` below) is reported as skipped, with the reason, and does not fail.
+// Markdown, or a comment in a TypeScript file. A JSON array such as [["09:00", "17:00"]] (opening hours) is data, not a
+// placeholder. Content that belongs to a feature switched off in site.config.ts (`featureFiles` below) is reported as
+// skipped, with the reason, and does not fail. The values in site.config.ts are scanned too.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,19 +12,30 @@ import ts from "typescript";
 
 const PLACEHOLDER = /\[\[[^\]]+\]\]/g;
 
-/** Content files that belong to a feature in site.config.ts. While the feature is off, their placeholders are skipped. */
-export const featureFiles = [
+/**
+ * Content files that belong to a feature in site.config.ts. While the feature is off the files are not shipped or shown, so
+ * their placeholders are skipped. Skipped by exact path only: pages, other forms, collections and catalog files are always
+ * checked. (The template's list, huston-logic/site-template #71.)
+ */
+const featureGroups = [
   {
-    file: "src/content/booking.json",
+    files: ["src/content/booking.json", "src/content/booking.ts", "src/content/booking-emails.ts", "src/content/forms/booking.json"],
     isOn: (config) => config.booking !== null,
     reason: "booking is off (site.config.ts booking is null)",
   },
   {
-    file: "src/content/gift-cards.json",
+    files: ["src/content/gift-cards.json", "src/content/gift-cards.ts", "src/content/gift-card-emails.ts", "src/content/gift-certificate.ts"],
     isOn: (config) => config.payments !== null,
     reason: "gift cards are off: they need payments, and site.config.ts payments is null",
   },
+  {
+    files: ["src/content/stuck-payment-email.ts"],
+    isOn: (config) => config.payments !== null || config.booking !== null,
+    reason: "nothing takes payment: site.config.ts payments and booking are both null",
+  },
 ];
+
+export const featureFiles = featureGroups.flatMap(({ files, ...rest }) => files.map((file) => ({ file, ...rest })));
 
 /** Every [[...]] inside a string (a value or a key) of a JSON document, with its path. */
 export function placeholdersInJson(text) {
@@ -65,9 +77,26 @@ export function placeholdersInCode(text, fileName) {
         found.push({ line: line + 1, text: match[0] });
       }
     }
-    ts.forEachChild(node, visit);
+    // Comments are prose, and the line-by-line check this replaced counted them, so they stay counted. getChildren
+    // includes punctuation tokens, whose leading trivia holds comments forEachChild would miss (before `]`, in JSX braces).
+    addComments(ts.getLeadingCommentRanges(text, node.getFullStart()));
+    addComments(ts.getTrailingCommentRanges(text, node.getEnd()));
+    for (const child of node.getChildren(source)) visit(child);
+  };
+  const commentStarts = new Set();
+  const addComments = (ranges) => {
+    for (const range of ranges ?? []) {
+      if (commentStarts.has(range.pos)) continue;
+      commentStarts.add(range.pos);
+      for (const match of text.slice(range.pos, range.end).matchAll(PLACEHOLDER)) {
+        const { line } = source.getLineAndCharacterOfPosition(range.pos + match.index);
+        found.push({ line: line + 1, text: match[0] });
+      }
+    }
   };
   visit(source);
+  addComments(ts.getLeadingCommentRanges(text, source.endOfFileToken.getFullStart()));
+  found.sort((a, b) => a.line - b.line);
   return found;
 }
 
@@ -123,7 +152,19 @@ export function findPlaceholders({ root, config }) {
       problems.push(...lines);
     }
   }
+  scanConfig(config, "", problems);
   return { problems, skipped };
+}
+
+/** Every [[...]] left in a value of site.config.ts. */
+function scanConfig(value, path, problems) {
+  if (typeof value === "string") {
+    for (const match of value.matchAll(PLACEHOLDER)) problems.push(`site.config.ts  ${path} still has the placeholder ${match[0]}`);
+  } else if (Array.isArray(value)) {
+    value.forEach((v, i) => scanConfig(v, `${path}[${i}]`, problems));
+  } else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) scanConfig(v, path ? `${path}.${k}` : k, problems);
+  }
 }
 
 /** Provider settings and Grant's open decisions, read from this site's content files. */

@@ -5,5 +5,5 @@ import type { homeAboutDefinition } from "./definition";
 
 /** The about teaser. AboutTeaser draws its own section, whose heading id is `about-teaser-title` (anchor "about-teaser"). */
 export function HomeAboutBlock({ content }: BlockProps<ContentOf<typeof homeAboutDefinition.fields>>) {
-  return <AboutTeaser heading={content.heading} body={content.body} link={content.link} pointer="" />;
+  return <AboutTeaser heading={content.heading} body={content.body} link={content.link} photo={content.photo} pointer="" />;
 }

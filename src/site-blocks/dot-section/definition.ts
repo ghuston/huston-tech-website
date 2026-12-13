@@ -9,7 +9,7 @@ export const dotSectionDefinition = defineBlock({
     heading: { kind: "text", label: "Heading", max: 90 },
     divider: { kind: "boolean", label: "Fading line above the heading", required: false },
     intro: { kind: "text", label: "Sentence above the list", max: 300, required: false, help: "Framework words ({stepsList} and the like) are filled in from the site settings." },
-    items: { kind: "list", label: "List items", min: 1, max: 12, of: { kind: "text", label: "Item", max: 700 } },
+    items: { kind: "list", label: "List items", min: 1, max: 12, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Words", max: 700 } } } },
     quote: { kind: "choice", label: "Client quote under the list", options: ["home", "past-work", "services", "about"], required: false, help: "The first approved testimonial placed on that page." },
   },
   variants: [{ name: "default", description: "Heading, the sentence, the dotted list and the quote." }],
@@ -18,6 +18,6 @@ export const dotSectionDefinition = defineBlock({
   example: {
     heading: "What working with me is like",
     intro: "Every project runs the same three steps. In practice:",
-    items: ["**I listen first.** Before I suggest anything, I make sure I understand."],
+    items: [{ text: "**I listen first.** Before I suggest anything, I make sure I understand." }],
   },
 });

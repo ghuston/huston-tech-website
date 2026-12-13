@@ -49,7 +49,7 @@ test("a JSON array of opening hours is not a placeholder; a [[...]] inside a str
   ]);
 });
 
-test("in TypeScript only strings and JSX text count, not array literals or comments", () => {
+test("in TypeScript strings, JSX text and comments count, array literals do not", () => {
   const source = [
     'const hours = [["09:00", "17:00"]];',
     "// a comment that mentions [[not copy]]",
@@ -58,10 +58,48 @@ test("in TypeScript only strings and JSX text count, not array literals or comme
     "export const El = () => <p>[[JSX words]]</p>;",
   ].join("\n");
   assert.deepEqual(placeholdersInCode(source, "x.tsx"), [
+    { line: 2, text: "[[not copy]]" },
     { line: 3, text: "[[Client name]]" },
     { line: 4, text: "[[phone]]" },
     { line: 5, text: "[[JSX words]]" },
   ]);
+  // A comment before a closing bracket, in JSX braces and at the end of the file is read too (template #71).
+  const tricky = ["const a = [", "  1, // [[before bracket]]", "];", "export const El = () => <p>{/* [[in braces]] */}</p>;", "// [[at the end]]"].join("\n");
+  assert.deepEqual(
+    placeholdersInCode(tricky, "y.tsx").map((p) => p.text),
+    ["[[before bracket]]", "[[in braces]]", "[[at the end]]"],
+  );
+});
+
+test("every file of a feature that is off is skipped; the stuck-payment email only while nothing takes payment", () => {
+  withRepo(
+    {
+      "src/content/booking.ts": 'export const b = "[[Booking words]]";',
+      "src/content/forms/booking.json": '{ "title": "[[Form title]]" }',
+      "src/content/gift-certificate.ts": 'export const g = "[[Certificate]]";',
+      "src/content/stuck-payment-email.ts": 'export const s = "[[Stuck]]";',
+    },
+    (root) => {
+      assert.deepEqual(findPlaceholders({ root, config: off }).problems, []);
+      assert.equal(findPlaceholders({ root, config: off }).skipped.length, 4);
+      const bookingOnly = { booking: on.booking, payments: null };
+      assert.deepEqual(findPlaceholders({ root, config: bookingOnly }).problems, [
+        "src/content/booking.ts:1  [[Booking words]]",
+        "src/content/forms/booking.json  title  [[Form title]]",
+        "src/content/stuck-payment-email.ts:1  [[Stuck]]",
+      ]);
+    },
+  );
+});
+
+test("a placeholder left in a site.config.ts value fails", () => {
+  withRepo({}, (root) => {
+    const config = { ...off, business: { name: "[[Business name]]", tags: ["ok", "[[Tag]]"] } };
+    assert.deepEqual(findPlaceholders({ root, config }).problems, [
+      "site.config.ts  business.name still has the placeholder [[Business name]]",
+      "site.config.ts  business.tags[1] still has the placeholder [[Tag]]",
+    ]);
+  });
 });
 
 test("content of a feature that is off is skipped, with the reason, and does not fail", () => {

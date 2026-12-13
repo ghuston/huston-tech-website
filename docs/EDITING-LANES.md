@@ -30,19 +30,21 @@ There are three ways: by chat, by tapping the page, or by asking in the ask box.
 ### By tapping the page (Edit mode)
 
 1. Open your owner page and choose **Edit this site**.
-2. Tap words or a photo and change them.
-3. You see them on the page, marked as not yet live.
-4. Press **Review and publish**, read the list, then press **Publish**.
-5. The bar says when it is live. **Undo last change** takes it back.
+2. Tap anything on the page. One sheet slides up from the bottom with big tiles, one word each. The thing you tapped comes first, as **Text**, **Image** or **Button**. Then come **Section**, **Page**, **New**, **Files** and **Style**. Each tile opens its own screen, with **Back** to return.
+3. To change words, open **Text** and choose **Change the words**. On a phone, the words open in a card at the top of the screen, so the keyboard never covers them. With the ask box on, you can also pick one of the suggestions on the same screen.
+4. To move or remove a section, open **Section**. To add a section, or make a new page, open **New**. To add one more item to a list in a section (a question, a step), open **New** and choose **Item in this list**. To take an item out, tap it and open **Section**, then **Take out this item**. The photos and files you have added are in **Files**, and **Pick from your files** on an image puts one on the page. Posts, team members and the other collection items are still asked for by chat.
+5. To change a page's name in the menu, or its title and description for search, open **Page**. To change the brand colors or fonts, open **Style**. A color shows on the page at once. A font shows once it is published.
+6. You see each change on the page, marked as not yet live. Nothing is live until you press **Review and publish**, read the list, then press **Publish**.
+7. The bar says when it is live. **Undo last change** takes it back.
 
 Edit mode is on only once Huston Logic has turned it on for your site.
 
 ### By asking (the ask box in Edit mode)
 
-1. Tap the part you mean first, or tap nothing to ask about the whole page.
-2. Press **Ask** and type or say what you want.
-3. The changes show on the page, not yet live. Or the box asks one question. Or it says Huston Logic is needed, and offers **Send to Huston Logic**.
-4. **Drop last ask** takes those changes back.
+1. Tap the thing you mean first. On its first screen, **Ask for something else** asks about its section. On the **Text** screen, **Rewrite it for me** asks about the field's section. On the **Section** screen, **Ask for a change to this section** asks about that section.
+2. Type or say what you want.
+3. The changes show on the page, not yet live. Or the box asks one question. Or it says Huston Logic is needed, and offers **Send this to Huston Logic**.
+4. **Drop last ask** in the bar takes those changes back.
 5. Press **Review and publish**, read the list, then press **Publish** as usual.
 
 The ask box is on only once Huston Logic has turned it on for your site. Each ask uses one of your monthly asks; the bar shows how many are left.
@@ -60,6 +62,12 @@ Ask for any of these in plain words.
 - **Add, remove or reorder sections** on a page, using the sections listed below. Works today.
 - **Add a new page** made from those sections. Works today. A page can also sit under another, such as "a page under
   Services" at `/services/residential`. It goes no deeper, and it cannot go under your blog or your catalog page.
+- **Add, move and remove sections from Edit mode, and make a new page.** Tap a section, then open **Section** to move
+  or remove it. To add one, open **New**, then **Section**, pick one of your section designs and tap its words and
+  photos. To make a new page, open **New**, then **Page**. Some sections must stay (the top section, the contact form,
+  the catalog and the post list), and the sheet says why.
+  Works today, once Edit mode is on for your site. The changes show on the page and are published with **Publish**. See the Sections and new pages part of
+  the Edit mode section in [EDITING.md](EDITING.md).
 - **Add a page to the menu.** The menu has a header, a footer and a legal line. Works today.
 - **Archive a page.** An archived page leaves the site and the menu. Nothing is deleted, and you can ask for the page
   back at any time. Works today.
@@ -144,18 +152,18 @@ Each section below is one block you can place on a page. The list says what each
 - **Quote builder**: A panel where the visitor picks a piece, chooses its options, sees the price estimate change and asks for a quote. Name a piece to preselect it; otherwise the visitor chooses from every visible piece. It is left out of the page while no piece is visible. (You can choose a look: **panel**, one centred panel with the heading and introduction above the builder; **beside**, the heading and introduction on the left, the builder panel on the right, stacked on phones.)
 - **Gift cards**: Sells gift cards: the visitor chooses one of the amounts you list (or an amount of their own, if you allow one), says who it is for and pays on the payment company's own page. The amounts, the redeem wording and the terms come from the gift card settings, not from this block. While selling is off it shows a plain note that gift cards are not on sale. It can only be on a live page once the site's payments are set up. (You can choose a look: **panel**, one centred column: the heading and introduction above the form panel, the redeem wording and terms below it; **beside**, the heading, introduction, redeem wording and terms on the left, the form panel on the right, stacked on phones.)
 - **Booking**: Lets a visitor book a time: they choose one of your services, say how many people are coming, pick a day and a time for each session, leave their details and, where you ask for it, pay a deposit or the whole price on the payment company's own page. The services, hours, prices and wording come from the booking settings, not from this block, and every booking goes on your calendar. You can name a service to start with selected. It can only be on a live page once booking is connected for the site, and a page can hold one.
-- **Page hero**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
+- **The top of the page**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
-- **Home hero**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each, taken from the site's two offers. "Say hello" in the menu lands here.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
-- **Proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
-- **About teaser**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
-- **Contact panel**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
+- **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
+- **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
+- **The contact form and booking**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 - **What happens next**: A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.
-- **Privacy text**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
-- **Insights index**: The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
+- **The privacy statement**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
+- **The article list**: The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
 - **Text section**: A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.
 - **Text section, several paragraphs**: A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.
 - **Dotted list section**: A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.
@@ -164,7 +172,7 @@ Each section below is one block you can place on a page. The list says what each
 - **The three steps in full**: The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 - **Numbered list section**: A heading and a numbered list, each item starting with a bold lead-in.
 - **What the system does**: A heading and a paragraph, the things an owner says with what the system does, and the app's phone screens.
-- **In-page section links**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
+- **Links to this page's sections**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
 - **How to read this page**: A white panel under the page hero with a title and a short list of what each kind of work on the page means.
 - **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.
 - **Service list**: A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.

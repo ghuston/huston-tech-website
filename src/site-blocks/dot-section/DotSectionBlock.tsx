@@ -24,7 +24,7 @@ export function DotSectionBlock({ content, anchor, headingId }: BlockProps<Conte
             <Text>{fw(content.intro)}</Text>
           </p>
         ) : null}
-        <DotList items={content.items} pointer="/items" className="mt-5 max-w-measure" />
+        <DotList items={content.items.map((item) => item.text)} pointer="/items" itemField="/text" className="mt-5 max-w-measure" />
         {quote ? (
           <div className="mt-12">
             <TestimonialRow testimonials={[quote]} />

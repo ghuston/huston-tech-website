@@ -57,11 +57,21 @@
         ],
         "includesHeading": "What's included",
         "includes": [
-          "A custom design",
-          "A contact form that writes back, and feeds your system if you have one",
-          "Fast on phones, and checked for accessibility, security and search basics before launch",
-          "Hosting in my own accounts, on a domain that stays in your name",
-          "One round of revisions before launch"
+          {
+            "text": "A custom design"
+          },
+          {
+            "text": "A contact form that writes back, and feeds your system if you have one"
+          },
+          {
+            "text": "Fast on phones, and checked for accessibility, security and search basics before launch"
+          },
+          {
+            "text": "Hosting in my own accounts, on a domain that stays in your name"
+          },
+          {
+            "text": "One round of revisions before launch"
+          }
         ],
         "details": [
           "**After launch:** for six weeks, small changes are included, and I fix anything that doesn't work as agreed. Want something changed? Say it in a sentence. I make the change, it passes the same checks, and it goes live. Bigger changes get a quote first.",
@@ -182,7 +192,10 @@
       "content": {
         "heading": "Bring the problem. The label can wait.",
         "body": "Website, system or both: the free call sorts out which.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

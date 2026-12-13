@@ -16,6 +16,7 @@ export const homeDoorsDefinition = defineBlock({
     },
   },
   variants: [{ name: "default", description: "Two doors side by side (stacked on phones); each swings open on hover or focus." }],
+  notInPicker: "It shows your two offers, which are set for the whole site, and the menu's Say hello link leads to it on Home.",
   placement: { position: "any", maxPerPage: 1, rhythm: "doors" },
   motion: { entrance: "none", reason: "Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4)." },
   fixedAnchor: "hello",

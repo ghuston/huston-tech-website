@@ -35,6 +35,9 @@ export const ASK_LIMITS = {
 /** The three tools the AI may call (A3). Nothing else is ever offered. */
 export const ASK_TOOLS = { change: "change_text", question: "ask_owner", cannot: "cannot_do_here" } as const;
 
+/** The three more tools of Edit mode's build 4 (design S10): add, move or remove a section. Offered with the three above, never alone. */
+export const ASK_SECTION_TOOLS = { add: "add_section", move: "move_section", remove: "remove_section" } as const;
+
 /** Dollars per million tokens (A11). Cache writes cost 1.25 times the input price, cache reads 0.1 times. */
 export const ASK_PRICES: Record<AskModel, { input: number; output: number }> = {
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
@@ -85,6 +88,8 @@ export interface AskAnswer {
   /** done: the draft's new count and what changed. */
   count?: number;
   changed?: { pointer: string; label: string }[];
+  /** done, for a section tool: what was done (the section's key for an add, its new place for an add or a move). */
+  layout?: { action: "add" | "move" | "remove"; id?: string; position?: number; total?: number };
   /** question: the question back, as text. */
   question?: string;
   /** needs-us: the AI's reason, as text. */
@@ -127,4 +132,43 @@ export interface AskUsage {
   cacheWrite: number;
   /** Estimated cost in millionths of a US dollar. */
   costMicros: number;
+}
+
+/** The two tools a suggestion call may use (Edit mode, build 5, design P6). Nothing else is offered. */
+export const SUGGEST_TOOLS = { offer: "offer_options", cannot: "cannot_do_here" } as const;
+
+export const SUGGEST_STYLES = ["shorter", "friendlier", "punchier", "typos"] as const;
+export type SuggestStyle = (typeof SUGGEST_STYLES)[number];
+
+/** Most options one suggestion offers. */
+export const SUGGEST_MAX_OPTIONS = 3;
+
+/** POST /owner/edit/ask/suggest */
+export interface SuggestRequest {
+  /** A page path with a live page file (or a draft new page). */
+  page: string;
+  /** /blocks/<n or @id>/content<field>: a text field of a section on that page. */
+  pointer: string;
+  style: SuggestStyle;
+}
+
+export type SuggestOutcome = "options" | "cannot" | "unusable" | "refused" | "no-credits" | "too-fast" | "unavailable";
+
+/**
+ * The answer to POST /owner/edit/ask/suggest. HTTP 200 for options, cannot and unusable (the AI answered; a credit was used);
+ * 400 for a request refused before the AI (no credit used); 429 for no-credits and too-fast; 502 for unavailable (the credit
+ * was given back). Nothing is saved: picking an option is a normal POST /owner/edit/draft. `message` is always plain words.
+ */
+export interface SuggestAnswer {
+  ok: boolean;
+  outcome: SuggestOutcome;
+  message: string;
+  /** Absent only on a 400 for a malformed body. */
+  credits?: AskCredits;
+  /** options: one to three, each already checked against the field's limits. */
+  options?: string[];
+  /** cannot: the AI's reason, as text. */
+  reason?: string;
+  /** refused: why, in plain words. */
+  problems?: string[];
 }

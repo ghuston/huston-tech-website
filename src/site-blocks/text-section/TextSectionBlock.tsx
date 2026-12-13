@@ -4,7 +4,7 @@ import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TextLink } from "@/components/hl/TextLink";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
-import { bookCallHref } from "@/components/ui/BookCallButton";
+import { resolveHref } from "@/blocks/links";
 import { Text } from "@/components/ui/Text";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -42,7 +42,7 @@ export function TextSectionBlock({ content, anchor, headingId }: BlockProps<Cont
         ) : null}
         {content.cta ? (
           <div className="mt-8">
-            <Button href={bookCallHref()} mark={field("/cta")}>{content.cta}</Button>
+            <Button href={resolveHref(content.cta.href)} mark={field("/cta/label")}>{content.cta.label}</Button>
           </div>
         ) : null}
       </Container>

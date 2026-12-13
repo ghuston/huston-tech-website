@@ -16,11 +16,10 @@ type HeroProps = {
     line2: string;
     subhead: string;
     supportingLine: string;
-    cta: string;
+    /** The call button; its `href` is already resolved (`@booking` becomes the site's booking link). */
+    cta: { label: string; href: string };
     installLink: { label: string; href: string };
   };
-  /** Where the "Book a free 20-minute call →" button goes. */
-  callHref: string;
   /** The card stack on the right (HeroStack). */
   stack: ReactNode;
   /** H1 for the page's own hero; the block showcase shows further heroes as H2. */
@@ -34,7 +33,7 @@ type HeroProps = {
  * "installing now" link beside it, and the stack. Only the H1 lines animate in the text column (CSS only, so a script
  * error can never hide them). No images here: the H1 stays the largest paint.
  */
-export function Hero({ content, callHref, stack, headingLevel = "h1", pointer }: HeroProps) {
+export function Hero({ content, stack, headingLevel = "h1", pointer }: HeroProps) {
   const Heading = headingLevel;
   return (
     <section aria-labelledby="hero-title" className="relative">
@@ -55,8 +54,8 @@ export function Hero({ content, callHref, stack, headingLevel = "h1", pointer }:
             <Pill icon={<CircleTick className="size-4.5" />}><Marked mark={fieldAt(pointer, "/supportingLine")}>{content.supportingLine}</Marked></Pill>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1.5 md:mt-7.5 md:gap-y-2">
-            <Button href={callHref} fullWidthOnMobile mark={fieldAt(pointer, "/cta")}>
-              {content.cta}
+            <Button href={content.cta.href} fullWidthOnMobile mark={fieldAt(pointer, "/cta/label")}>
+              {content.cta.label}
             </Button>
             <TextLink href={content.installLink.href} mark={fieldAt(pointer, "/installLink/label")}>{content.installLink.label}</TextLink>
           </div>

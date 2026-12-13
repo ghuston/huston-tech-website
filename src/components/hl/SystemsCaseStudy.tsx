@@ -1,4 +1,6 @@
 import Image from "next/image";
+import type { FieldMark } from "@/edit-mode/markers";
+import { photoFile } from "@/lib/photo-files";
 import { Text } from "@/components/ui/Text";
 import { Marked } from "@/edit-mode/Marked";
 import { getTestimonialById } from "@/site-blocks/testimonials";
@@ -12,7 +14,7 @@ import { Tag } from "./Tag";
 import { TestimonialRow } from "./TestimonialRow";
 
 /** A blurred screenshot, or a placeholder string until Grant supplies one. Alt text describes the view, never numbers or names. */
-export type ScreenshotImage = { src: string; alt: string; width: number; height: number };
+export type ScreenshotImage = { src: string; alt: string };
 export type ScreenshotSlot = string | ScreenshotImage;
 
 export type CaseStudyContent = {
@@ -32,7 +34,7 @@ export type CaseStudyContent = {
 };
 
 /** A screenshot on a plain white frame (§7.30): radius 14, card shadow, no tilt. Holds the placeholder until Grant supplies a blurred image. */
-function ScreenshotFrame({ shot }: { shot: ScreenshotSlot }) {
+function ScreenshotFrame({ shot, mark }: { shot: ScreenshotSlot; mark?: FieldMark }) {
   if (typeof shot === "string") {
     return (
       <Card as="figure" className="grid aspect-shot max-w-figure place-items-center p-8 text-center">
@@ -42,13 +44,14 @@ function ScreenshotFrame({ shot }: { shot: ScreenshotSlot }) {
       </Card>
     );
   }
+  const { width, height } = photoFile(shot.src);
   return (
-    <Card as="figure" className="max-w-figure overflow-hidden p-0">
+    <Card as="figure" className="max-w-figure overflow-hidden p-0" mark={mark}>
       <Image
         src={shot.src}
         alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
+        width={width}
+        height={height}
         unoptimized
         loading="lazy"
         sizes="(min-width: 900px) 900px, 100vw"
@@ -91,7 +94,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
 
       {firstShot ? (
         <div className="mt-8">
-          <ScreenshotFrame shot={firstShot} />
+          <ScreenshotFrame shot={firstShot} mark={fieldAt(pointer, "/screenshots/0")} />
         </div>
       ) : null}
 
@@ -124,7 +127,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
 
       {secondShot ? (
         <div className="mt-10">
-          <ScreenshotFrame shot={secondShot} />
+          <ScreenshotFrame shot={secondShot} mark={fieldAt(pointer, "/screenshots/1")} />
         </div>
       ) : null}
 

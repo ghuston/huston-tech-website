@@ -143,7 +143,7 @@ npm run build:launch         # runs the gate, then builds
 
 The gate also fails while any flag in `decisionsConfirmed` (`src/content/site.ts`) is `false`: line-art style. Set each to `true` once Grant has confirmed the choice.
 
-A placeholder is a `[[...]]` inside copy: a JSON string value, a TypeScript string or JSX text, or a line of Markdown. A JSON array such as `[["09:00", "17:00"]]` (opening hours) is data and never counts. Content of a feature switched off in `site.config.ts` is listed as skipped, with the reason, and does not fail the gate: `src/content/booking.json` while `booking` is `null`, and `src/content/gift-cards.json` while `payments` is `null` (the list is `featureFiles` in `scripts/check-placeholders.mjs`). Once the feature is on, its placeholders fail the gate like any other.
+A placeholder is a `[[...]]` inside copy: a JSON string value, a TypeScript string or JSX text, or a line of Markdown. A JSON array such as `[["09:00", "17:00"]]` (opening hours) is data and never counts. A comment in a TypeScript copy file counts too, and so does a `[[...]]` left in a value of `site.config.ts`. Content of a feature switched off in `site.config.ts` is listed as skipped, with the reason, and does not fail the gate: the booking files (`src/content/booking.json`, `booking.ts`, `booking-emails.ts`, `forms/booking.json`) while `booking` is `null`, the gift card files while `payments` is `null`, and the stuck-payment email while both are (the list is `featureFiles` in `scripts/check-placeholders.mjs`). Once the feature is on, its placeholders fail the gate like any other.
 
 Normal builds (and CI) allow placeholders so the site can be previewed. **Use `npm run build:launch` as the Cloudflare build command for the real launch** (see below) so a build with unresolved placeholders cannot go live.
 
@@ -333,6 +333,7 @@ If a production build itself fails, nothing is deployed and the old version stay
 - [ ] Domain, DNS and business email working; `NEXT_PUBLIC_SITE_URL` set to the final domain
 - [ ] `email`, `schedulerUrl`, `linkedInUrl`, `turnstileSiteKey` set in `src/content/providers.ts`
 - [ ] `npm run check:placeholders` passes (photos, screenshots, titles, location, background wording, musician line, certifications, privacy date)
+- [ ] The build command Cloudflare really runs (Workers & Pages, the Worker, Settings, Builds, Build configuration; here `npm run build:launch`) has been read, and that exact command passes locally, before anyone says a deploy is safe
 - [ ] Contact form tested end to end on desktop and phone on the live domain: the email to grant@, the automatic reply (SPF, DKIM and DMARC all PASS in "Show original"), the Sheet row; then delete the test row
 - [ ] Scheduler wired and its CSP origin added
 - [ ] Privacy policy checked against the tools actually used

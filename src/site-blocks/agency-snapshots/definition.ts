@@ -8,7 +8,7 @@ export const agencySnapshotsDefinition = defineBlock({
   fields: {
     heading: { kind: "text", label: "Heading", max: 100 },
     intro: { kind: "text", label: "Sentence under the heading", max: 400 },
-    snapshots: { kind: "list", label: "Snapshots", min: 1, max: 12, of: { kind: "text", label: "Snapshot", max: 500 } },
+    snapshots: { kind: "list", label: "Snapshots", min: 1, max: 12, of: { kind: "object", label: "Snapshot", fields: { text: { kind: "text", label: "Words", max: 500 } } } },
     footnote: { kind: "text", label: "Small print", max: 400 },
   },
   variants: [{ name: "default", description: "A fading line, the heading, the snapshots one under the other, and the small print." }],
@@ -17,7 +17,7 @@ export const agencySnapshotsDefinition = defineBlock({
   example: {
     heading: "Before Huston Logic",
     intro: "A sentence about the earlier work. A few snapshots:",
-    snapshots: ["**A client type:** what I did."],
+    snapshots: [{ text: "**A client type:** what I did." }],
     footnote: "A line of small print.",
   },
 });

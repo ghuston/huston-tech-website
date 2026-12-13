@@ -37,44 +37,8 @@ export const offers = {
   },
 } as const satisfies Record<string, Offer>;
 
-export type FrameworkStepKey = "scope" | "shape" | "ship";
-
-export type FrameworkStep = {
-  key: FrameworkStepKey;
-  number: string;
-  /** The step name, used everywhere the framework is named. Changing it here updates every page. */
-  label: string;
-  /** Past tense, for the case-study strip. */
-  past: string;
-  oneLiner: string;
-};
-
-/** Single source of truth for the Scope it / Shape it / Ship it framework (Revision 7.1). Step zero (the free call) is not a step. */
-export const framework: { steps: FrameworkStep[] } = {
-  steps: [
-    {
-      key: "scope",
-      number: "01",
-      label: "Scope it",
-      past: "Scoped",
-      oneLiner: "Plan and price, before I build.",
-    },
-    {
-      key: "shape",
-      number: "02",
-      label: "Shape it",
-      past: "Shaped",
-      oneLiner: "Built, then I try to break it.",
-    },
-    {
-      key: "ship",
-      number: "03",
-      label: "Ship it",
-      past: "Shipped",
-      oneLiner: "Live, and handed over whenever you ask.",
-    },
-  ],
-};
+// The framework steps live in an import-free module so the browser can read them without site.config.ts.
+export { framework, type FrameworkStep, type FrameworkStepKey } from "./framework-steps.ts";
 
 /**
  * Launch gate for the open decisions in the spec (E9 #8-11). Flip a flag to `true` once Grant has confirmed the choice;

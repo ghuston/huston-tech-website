@@ -13,7 +13,7 @@ export const textSectionDefinition = defineBlock({
     inlineLink: { kind: "action", label: "Link inside the paragraph", labelMax: 60, required: false, help: "Sits right after the paragraph text; anything that follows it goes in 'After the link'." },
     afterLink: { kind: "text", label: "After the link", max: 40, required: false },
     more: { kind: "action", label: "Link under the paragraph", labelMax: 40, required: false },
-    cta: { kind: "text", label: "Call button label", max: 60, required: false, help: "A button that opens the booking page, under the paragraph." },
+    cta: { kind: "action", label: "Call button", labelMax: 60, required: false, help: "A button under the paragraph; @booking is the site's booking link." },
   },
   variants: [{ name: "default", description: "Heading, then the paragraph at a readable line length." }],
   placement: { position: "any", maxPerPage: 12, rhythm: "compact", plainWrapper: true },

@@ -3,7 +3,7 @@ import { ClosingCtaInner } from "@/components/hl/ClosingCta";
 import { TextLink } from "@/components/hl/TextLink";
 import { TwoVoice } from "@/components/hl/TwoVoice";
 import { field } from "@/edit-mode/markers";
-import { bookCallHref } from "@/components/ui/BookCallButton";
+import { resolveHref } from "@/blocks/links";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { closingCallDefinition } from "./definition";
@@ -17,8 +17,8 @@ export function ClosingCallBlock({ content }: BlockProps<ContentOf<typeof closin
   return (
     <section>
       <ClosingCtaInner heading={heading} body={content.body} bodyMark={field("/body")}>
-        <Button href={bookCallHref()} fullWidthOnMobile={twoVoice} mark={field("/cta")}>
-          {content.cta}
+        <Button href={resolveHref(content.cta.href)} fullWidthOnMobile={twoVoice} mark={field("/cta/label")}>
+          {content.cta.label}
         </Button>
         {content.secondary ? <TextLink href={content.secondary.href} mark={field("/secondary/label")}>{content.secondary.label}</TextLink> : null}
       </ClosingCtaInner>

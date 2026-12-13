@@ -18,7 +18,10 @@
         "eyebrow": "How I work",
         "title": "You see the price before I build anything.",
         "intro": "Every project, website or system, runs the same three steps. A free 20-minute call comes first. It isn't a step, because it costs nothing and commits you to nothing.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     },
     {
@@ -101,7 +104,10 @@
       "content": {
         "heading": "Start with the free call.",
         "body": "Twenty minutes is enough to know which column you're in.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

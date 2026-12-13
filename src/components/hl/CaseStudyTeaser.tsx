@@ -8,10 +8,10 @@ type CaseStudyTeaserProps = {
   body: string;
   href: string;
   linkLabel: string;
-  /** The project's screenshot (names blurred), as on Past work. `src` has no extension (see Picture). */
-  image?: { src: string; alt: string; width: number; height: number };
-  /** Edit mode marks for the name, the sentence and the link text. */
-  marks?: { name?: FieldMark; body?: FieldMark; link?: FieldMark };
+  /** The project's screenshot (names blurred), as on Past work. */
+  image?: { src: string; alt: string };
+  /** Edit mode marks for the name, the sentence, the link text and the screenshot. */
+  marks?: { name?: FieldMark; body?: FieldMark; link?: FieldMark; image?: FieldMark };
 };
 
 /**
@@ -38,10 +38,9 @@ export function CaseStudyTeaser({ name, body, href, linkLabel, image, marks }: C
     <TiltCard className="grid h-full content-start gap-5 p-4.5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:content-center xl:items-center">
       <Picture
         src={image.src}
-        width={image.width}
-        height={image.height}
         alt={image.alt}
         className="block h-auto w-full rounded-field border border-hairline"
+        mark={marks?.image}
       />
       {text}
     </TiltCard>

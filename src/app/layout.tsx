@@ -3,7 +3,7 @@ import { homeMeta } from "@/content/home";
 import { siteConfig } from "@/content/site";
 import { fontVariables } from "@/lib/fonts";
 import { OG_IMAGE_ALT, OG_IMAGE_PATH } from "@/lib/metadata";
-import { EDIT_MARKERS } from "@/edit-mode/build";
+import { EDIT_MARKERS } from "@/edit-mode/marker-flag";
 import { TRY_IT } from "@/edit-mode/try-it-build";
 import { EDIT_LOADER, TRY_IT_LOADER } from "@/edit-mode/loader";
 import { TagsSlot } from "@/tracking/tags-slot";

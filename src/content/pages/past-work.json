@@ -25,9 +25,15 @@
       "content": {
         "title": "How to read this page",
         "items": [
-          "**Websites (2026):** designed, built and launched by me. Each appears only after it's live and the owner says yes.",
-          "**Client systems projects (2024–2025):** scoped, built and supported by me.",
-          "**Agency experience (2026):** delivered while employed at a Zoho consulting partner, often leading a team of developers. Client names withheld."
+          {
+            "text": "**Websites (2026):** designed, built and launched by me. Each appears only after it's live and the owner says yes."
+          },
+          {
+            "text": "**Client systems projects (2024–2025):** scoped, built and supported by me."
+          },
+          {
+            "text": "**Agency experience (2026):** delivered while employed at a Zoho consulting partner, often leading a team of developers. Client names withheld."
+          }
         ]
       }
     },
@@ -80,16 +86,12 @@
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/work/systems-1.webp",
-                "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit",
-                "width": 1200,
-                "height": 656
+                "src": "/images/work/systems-1.webp",
+                "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
               },
               {
-                "src": "/work/systems-2.webp",
-                "alt": "A leads board with cards grouped into columns by status",
-                "width": 1400,
-                "height": 666
+                "src": "/images/work/systems-2.webp",
+                "alt": "A leads board with cards grouped into columns by status"
               }
             ],
             "phases": {
@@ -126,16 +128,12 @@
             "quoteHeading": "In her words",
             "screenshots": [
               {
-                "src": "/work/systems-3.webp",
-                "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row",
-                "width": 1200,
-                "height": 737
+                "src": "/images/work/systems-3.webp",
+                "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
               },
               {
-                "src": "/work/systems-4.webp",
-                "alt": "A referral dashboard with colored summary tiles, a pie chart of referrals by stage and two rate tiles",
-                "width": 1200,
-                "height": 597
+                "src": "/images/work/systems-4.webp",
+                "alt": "A referral dashboard with colored summary tiles, a pie chart of referrals by stage and two rate tiles"
               }
             ],
             "phases": {
@@ -190,14 +188,30 @@
         "heading": "Before Huston Logic: leading projects at a Zoho consulting partner",
         "intro": "In 2026 I worked at a Zoho consulting partner, first as a developer and then as a business systems consultant. I led delivery for **21 client accounts**, often directing a bench of developers. A few snapshots (client names withheld):",
         "snapshots": [
-          "**Disability services provider (healthcare):** led the team that built an automated pipeline from the provider's clinical system into reporting. It runs three times a day and feeds the monthly compliance reports.",
-          "**Newly formed equipment distributor:** took parts operations from plan to live. The operations lead was soon running orders through to invoice himself, and field-service dispatch was in use about three weeks after scoping began.",
-          "**Interior design firm:** designed a quote-to-cash flow connecting booking deposits, quotes, invoices and purchase orders, while keeping the firm's existing accounting software.",
-          "**B2B food wholesaler:** turned a CRM the team used as a contact list into a daily sales tool, with reorder alerts, lead temperature and revenue against target. The owner reported higher CRM use and said the project met his main objectives.",
-          "**Cleaning services company:** replaced hand-tracked vendor scoring with a system that captures bid response times and post-job survey scores automatically.",
-          "**Trade show organizer:** redesigned a CRM that needed reworking every year into one that rolls over cleanly each season.",
-          "**Benefits brokerage:** designed the CRM data model and the HIPAA groundwork, including coordinating the software vendor's Business Associate Agreement and marking protected fields. I also directed a help-desk build with 13 ticket layouts.",
-          "**Behavioral health program:** moved intake and case tracking from forms and spreadsheets into a CRM, with portal access so caseworkers could work in the system without paid seats."
+          {
+            "text": "**Disability services provider (healthcare):** led the team that built an automated pipeline from the provider's clinical system into reporting. It runs three times a day and feeds the monthly compliance reports."
+          },
+          {
+            "text": "**Newly formed equipment distributor:** took parts operations from plan to live. The operations lead was soon running orders through to invoice himself, and field-service dispatch was in use about three weeks after scoping began."
+          },
+          {
+            "text": "**Interior design firm:** designed a quote-to-cash flow connecting booking deposits, quotes, invoices and purchase orders, while keeping the firm's existing accounting software."
+          },
+          {
+            "text": "**B2B food wholesaler:** turned a CRM the team used as a contact list into a daily sales tool, with reorder alerts, lead temperature and revenue against target. The owner reported higher CRM use and said the project met his main objectives."
+          },
+          {
+            "text": "**Cleaning services company:** replaced hand-tracked vendor scoring with a system that captures bid response times and post-job survey scores automatically."
+          },
+          {
+            "text": "**Trade show organizer:** redesigned a CRM that needed reworking every year into one that rolls over cleanly each season."
+          },
+          {
+            "text": "**Benefits brokerage:** designed the CRM data model and the HIPAA groundwork, including coordinating the software vendor's Business Associate Agreement and marking protected fields. I also directed a help-desk build with 13 ticket layouts."
+          },
+          {
+            "text": "**Behavioral health program:** moved intake and case tracking from forms and spreadsheets into a CRM, with portal access so caseworkers could work in the system without paid seats."
+          }
         ],
         "footnote": "These projects were delivered as part of a team at a former employer; my role on each is described accurately above. Industries also included HR outsourcing, B2B marketing, real estate, municipal government and nonprofit housing."
       }
@@ -206,7 +220,10 @@
       "type": "closing-call",
       "content": {
         "heading": "This page has room for your project.",
-        "cta": "Book a free 20-minute call →"
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
       }
     }
   ]

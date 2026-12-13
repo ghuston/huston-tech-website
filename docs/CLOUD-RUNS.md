@@ -76,9 +76,12 @@ file is for the cloud only; CLAUDE.md still wins on rules.
 
 1. One review pass on the whole branch (review-code, review-a11y, review-security), then the design critique from
    screenshots at 1440 and 390 wide.
-2. `npm run check`, push, open the PR with `gh api` (body starts with "Needs your eyes").
-3. Watch the required checks (`check`, `a11y`, `lighthouse`, `dependency-review`) and CodeQL with
+2. Before saying a deploy is safe, run the build command the host really runs. On this site Workers Builds runs
+   `npm run build:launch` on `main` (README, "Deploy to Cloudflare Workers"); a green `npm run build` says nothing about
+   it (production deploys failed for that reason in December 2026). If the setting may have changed, ask Grant.
+3. `npm run check`, push, open the PR with `gh api` (body starts with "Needs your eyes").
+4. Watch the required checks (`check`, `a11y`, `lighthouse`, `dependency-review`) and CodeQL with
    `gh api repos/ghuston/huston-tech-website/commits/<sha>/check-runs` until every one is green (rule 18). Fix red
    checks at their cause; `lighthouse` failing with `NO_NAVSTART` is a trace hiccup: re-run the failed job
    (`gh api -X POST repos/ghuston/huston-tech-website/actions/runs/<run_id>/rerun-failed-jobs`).
-4. Update `docs/STATUS.md` (with the timing table) and push it on the same branch.
+5. Update `docs/STATUS.md` (with the timing table) and push it on the same branch.

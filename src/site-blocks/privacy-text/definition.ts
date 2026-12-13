@@ -2,7 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const privacyTextDefinition = defineBlock({
   type: "privacy-text",
-  title: "Privacy text",
+  title: "The privacy statement",
   description: "The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.",
   source: "site",
   fields: {
@@ -10,6 +10,7 @@ export const privacyTextDefinition = defineBlock({
     lastUpdated: { kind: "text", label: "Last-updated line", max: 60 },
   },
   variants: [{ name: "default", description: "One paragraph at reading width." }],
+  notInPicker: "It is your privacy statement, which has its own page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "section", joinsHero: true, plainWrapper: true },
   motion: { entrance: "none", reason: "Plain text with no motion of its own (STYLE-GUIDE §9.4); it shows at once." },
   example: {
