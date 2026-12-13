@@ -6,14 +6,13 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-13 (read from GitHub; cloud session, the dependency alerts run).
+Updated 2026-12-13 (cloud session, the upkeep run).
 
 - **Live:** hustonlogic.com serves `main` as of #92 (the new editor, merged 2026-12-13 08:45 UTC; the production deploy
   passed). Visitors get the "Try editing this site →" link on Home and the try-it demo at `?try-it` on any page.
-- **`main`'s own `a11y` run after #92 failed on one test** (367 passed): a timing race in the test, not a site fault. See
-  Needs Grant 0. The deploy does not wait on it.
-- **Open:** the dependency alerts PR (see Last run): clears 2 of the 3 Dependabot alerts; nothing a visitor sees changes.
-- **Dependabot alerts:** 1 left open (glob, moderate, Lighthouse test tool only), queued as Needs Grant 1.
+- **Open:** the upkeep PR (see Last run): fixes the a11y scan race in a test and moves `wrangler` to 4.171.0 (`ws`
+  8.23.1); nothing a visitor sees changes.
+- **Dependabot alerts:** 1 left open (glob, moderate, Lighthouse test tool only), queued as Needs Grant 0.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
@@ -23,19 +22,14 @@ Updated 2026-12-13 (read from GitHub; cloud session, the dependency alerts run).
   `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). Dependency changes: the lint-only
-  `minimatch` override moved from 11.0.1 to 11.0.10 (dependency alerts PR). Nothing added.
+- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). Dependency changes: `wrangler` 4.170.0 to
+  4.171.0 (upkeep PR). Nothing added.
 
 ## Needs Grant
 
 In order:
 
-0. **Nothing for you; next run: the `a11y` race on `main`.** `tests/a11y/edit-docs.spec.ts` "the footer email is edited
-   where it shows…" failed once on `main` after #92 (passed on #92's own run): `axeAtTop` calls `window.scrollTo(0, 0)`,
-   the page has `scroll-behavior: smooth` (`src/app/hl.css`), so axe can run mid-scroll and see a footer link under the
-   sticky header (`target-size`). Fix in its own PR: scroll with `behavior: "instant"` (or wait for `scrollY` 0) before
-   the scan. No check is loosened. Until then a red `a11y` from this test is re-run, not ignored.
-1. **Dependency follow-ups (a run can do both; tell me if you would rather decide):**
+0. **Dependency follow-up (a run can do it; tell me if you would rather decide):**
    - **glob alert (moderate):** `glob` 7.2.3 sits under `rimraf` 3 under `chrome-launcher` 0.13.4 under `@lhci/cli`
      0.16.1 (the Lighthouse test tool). The only fix is `@lhci/cli` 0.17.0 (published 2026-12-09): a 0.x minor jump,
      which npm treats as a major, and it also moves Lighthouse 13.6 to 13.8 and `chrome-launcher` 0.13 to 1.2, so the
@@ -43,10 +37,6 @@ In order:
      2026-12-16; then a PR with all checks, watching the Lighthouse scores. Risk meanwhile: none for visitors; it runs
      only in the CI `lighthouse` job, where `rimraf` deletes a temp Chrome folder by a plain path (no `ignore`, no
      braces), so the faulty code path is not reached.
-   - **ws (high, not a Dependabot alert yet; `npm audit` shows it):** `ws` 8.21.0 under `miniflare` under `wrangler`
-     4.170.0 (local Worker dev and the deploy tool). `wrangler` 4.171.0 (2026-12-03, minor) brings `ws` 8.23.1. A small
-     PR of its own, since it changes the tool Cloudflare deploys with. Not reachable by visitors: no WebSocket server
-     runs in production.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
@@ -115,29 +105,23 @@ In order:
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
 
-## Last run: Dependabot alerts (2026-12-13)
+## Last run: upkeep, a11y race and wrangler (2026-12-13)
 
-Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from
-Dependabot (3 open: #2, #5, #9) and checked with `npm audit`, which also shows `ws` under `wrangler` (high), not yet an
-alert (Needs Grant 1). #92 had already merged before this run started.
+Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
 
-| Alert | Package, here → fixed | How it gets in | Runs | Reachable? | Result |
-|---|---|---|---|---|---|
-| #2 high, GHSA-cf2h-pxjq-68xw | `minimatch` 11.0.1 → 11.0.7 | this repo's own `overrides` pin under `@typescript-eslint/typescript-estree` (ESLint) | lint only | No: only `allowDefaultProject` patterns from repo config, never visitor input | fixed: 11.0.10 |
-| #5 moderate, GHSA-c859-jr93-m5j4 | `minimatch` 11.0.1 → 11.0.8 | same pin | lint only | No: `escape()` is never called | fixed: 11.0.10 |
-| #9 moderate, GHSA-c6wh-w8c3-cv3g | `glob` 7.2.3 → 14.0.6 | `@lhci/cli` → `chrome-launcher` → `rimraf` 3 | CI `lighthouse` job | No: no `ignore` option, plain temp path | queued (Needs Grant 1) |
-
-- Why 11.0.10 and not 11.0.8: 11.0.8 is inside a low advisory (GHSA-3924-r96c-gp9w, 11.0.6 to 11.0.9). 11.0.10
-  (2026-11-30) is the smallest version past all three, and `@isaacs/nonrecursive-glob-match` moves to 1.1.0 (2026-11-05),
-  which it requires. The override stays: `typescript-estree` asks for `^10.2.2`, and 10.x is inside #5's range.
-- Lockfile written with npm 10.9.9; the `libc` fields of the last npm 12 write are kept, so the diff is only the fix.
-- Proof: `npm run check:fast` and `npm run check` pass; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` (the
-  Cloudflare production build) passes; every file in the production `out/` (170) and the CI build (541) is identical
-  to `main`'s after removing per-build ids; 22 of 22 screens and the 404 pixel-identical at 390 and 1440.
+- **a11y race (old Needs Grant 0):** `scrollInstantly` in `tests/a11y/edit-sheet-support.ts` scrolls with
+  `behavior: "instant"` and waits until `scrollY` rests; `edit-docs.spec.ts` and `edit-mode-tiles.spec.ts` use it before
+  their scans, and the scrolled pass in `site.a11y.spec.ts` does the same at the bottom. No rule or threshold loosened.
+- **ws (old Needs Grant 1, first part):** `wrangler` 4.170.0 to 4.171.0 (2026-12-03, 10 days old), exact pin, lockfile
+  by npm 10.9.9. `ws` is now 8.23.1 everywhere (`npm ls ws`); `npm audit` no longer lists it (4 moderate `glob` left).
+  `worker/worker-configuration.d.ts` was not regenerated: `wrangler types` here rewrites it far beyond the bump.
+- Proof: `npm run check` passes; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` passes; all 13 production
+  `out/` HTML files are byte-identical to `main`'s after removing per-build ids; 22 of 22 screens identical at 390 and
+  1440. `edit-docs` and `edit-mode-tiles` specs, `--repeat-each=5`: 160 passed; `site.a11y.spec.ts`: 64 passed.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 25 minutes to the PR (08:47 to about 09:10 UTC), plus CI |
-| Commits | 2 (the fix, this STATUS) |
-| Time in checks | about 12 minutes (`check:fast` twice, `check` once, 4 builds incl. 2 production, the screenshot gate) |
+| Wall-clock time | about 45 minutes to the commits, plus CI |
+| Commits | 3 (the test fix, wrangler, this STATUS) |
+| Time in checks | about 25 minutes (`check:fast` x2, `check`, 2 production builds, the screenshot gate, repeat runs) |
 | Time waiting on CI | in the run summary |
