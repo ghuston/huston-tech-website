@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { HOME_HEADLINE, HOME_HEADING_SECTION } from "./site-home";
+import { HOME_HEADLINE } from "./site-home";
+import { homeProofDefinition } from "../../src/site-blocks/home-proof/definition";
 import { activate, assets, axeClean, changeWords, isTouch, openScreen, order, ownerSession, press, sheet, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
@@ -9,6 +10,7 @@ import { activate, assets, axeClean, changeWords, isTouch, openScreen, order, ow
 // ASSETS binding does.
 const FAQ = "Questions and answers";
 
+const PROOF_SECTION: string = homeProofDefinition.title;
 const headingOf = (page: Page, block: string): Locator => page.locator(`[data-block="${block}"] [data-hl-f="/heading"]`).first();
 
 /** Opens the sheet on a thing and its Section screen (Move up, Move down, Remove). */
@@ -103,14 +105,16 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(dlg).toBeHidden();
 
     // Remove another section and take it back.
-    dlg = await sectionRows(page, headingOf(page, "home-installing"), touch);
+    // Client proof: What I'm installing now and Why hire me cannot go while links point to their anchors (#installing on Home,
+    // /#why on /systems); the build refuses a link to a section that is gone.
+    dlg = await sectionRows(page, headingOf(page, "home-proof"), touch);
     await press(dlg.getByRole("button", { name: "Remove", exact: true }), touch);
     await expect(dlg).toBeHidden();
-    const gone = page.getByRole("group", { name: `Section removed, not published: ${HOME_HEADING_SECTION}` });
-    await expect(gone.getByRole("button", { name: `Take back: ${HOME_HEADING_SECTION}` })).toBeFocused();
+    const gone = page.getByRole("group", { name: `Section removed, not published: ${PROOF_SECTION}` });
+    await expect(gone.getByRole("button", { name: `Take back: ${PROOF_SECTION}` })).toBeFocused();
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(1);
     await axeClean(page);
-    await press(gone.getByRole("button", { name: `Take back: ${HOME_HEADING_SECTION}` }), touch);
+    await press(gone.getByRole("button", { name: `Take back: ${PROOF_SECTION}` }), touch);
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(0);
 
     // The draft is the owner's: it is still there after a reload.

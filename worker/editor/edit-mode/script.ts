@@ -254,7 +254,13 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     if (!a || !hp) return;
     var e = edits[hp] || pubs[hp];
     var value = e ? (showBefore ? e.before : e.value) : slot.hrefOrig;
-    if (typeof value === "string" && value !== "") a.setAttribute("href", value);
+    if (typeof value !== "string" || value === "") return;
+    /* Only a page of the site or an https:// address is put on the page (the original link stays otherwise); an outside one opens apart. */
+    var outside = /^https:\/\//i.test(value);
+    if (value !== slot.hrefOrig && !outside && !/^\/(?!\/)/.test(value)) return;
+    a.setAttribute("href", value);
+    if (outside) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
+    else if (!/^https?:\/\//i.test(slot.hrefOrig)) { a.removeAttribute("target"); a.removeAttribute("rel"); }
   }
   function kebab(key) {
     return String(key).replace(/([a-z0-9])([A-Z0-9])/g, "$1-$2").toLowerCase();
@@ -701,10 +707,14 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     var node = slot.node;
     /* Words drawn inside a picture (role="img", whose children screen readers skip) can be changed: while editing, the picture
        becomes a labelled group so a screen reader reaches them; data-hl-art keeps the rest of it a picture of the design. */
-    var pic = node.closest("[role=img]");
-    if (pic) { pic.setAttribute("role", "group"); pic.setAttribute("data-hl-art", ""); }
-    for (var up = node.parentElement; up && up !== document.body; up = up.parentElement) {
-      if (up.getAttribute("aria-hidden") === "true") { up.removeAttribute("aria-hidden"); up.setAttribute("data-hl-art", ""); }
+    /* Only a labelled picture, and only the wrappers inside it; leaving Edit mode reloads the page, which puts them back. */
+    var pic = node.parentElement ? node.parentElement.closest("[role=img][aria-label]") : null;
+    if (pic) {
+      pic.setAttribute("role", "group");
+      pic.setAttribute("data-hl-art", "");
+      for (var up = node.parentElement; up && up !== pic; up = up.parentElement) {
+        if (up.getAttribute("aria-hidden") === "true") { up.removeAttribute("aria-hidden"); up.setAttribute("data-hl-art", ""); }
+      }
     }
     node.setAttribute("data-hl-editable", "");
     node.setAttribute("tabindex", "0");
@@ -777,7 +787,7 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     node.setAttribute("data-hl-editing", "");
     node.setAttribute("contenteditable", "plaintext-only");
     if (node.contentEditable !== "plaintext-only") node.setAttribute("contenteditable", "true");
-    if (/^(DIV|P|SPAN)$/.test(node.tagName)) node.setAttribute("role", "textbox");
+    if (/^(DIV|P|SPAN|B|STRONG)$/.test(node.tagName)) node.setAttribute("role", "textbox");
     node.setAttribute("aria-label", slot.field.label);
     node.removeAttribute("aria-describedby");
     node.scrollIntoView({ block: "center" });
