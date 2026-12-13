@@ -6,16 +6,14 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-13 (read from GitHub; cloud session).
+Updated 2026-12-13 (read from GitHub; cloud session, the dependency alerts run).
 
-- **Live:** hustonlogic.com serves `main` as of #90 (the launch gate fix); production deploys pass. Try-it mode is off on
-  the live site (previews have it) until the new editor PR merges.
-- **Open:** #92, the new editor: the site template's Edit mode builds 4, 5 and 6 (the tile sheet, files, list items, words
-  in pictures), this site's own buttons, lists and card stack words made tappable, and try-it on. It holds all of #91,
-  which is closed. Not queued for auto-merge: Grant looks at its preview on his iPhone first. Its `a11y` check ran into
-  the suite's 10 minute cap on one CI worker (no test failed); CI now runs the suite on 2 workers (Grant, 2026-12-13).
-- **What visitors get when #92 merges:** a "Try editing this site →" link on Home (under the two doors) and the demo at
-  `?try-it` on any page. Everything else is pixel-identical to `main` (22 of 22 screens and the 404, at 390 and 1440).
+- **Live:** hustonlogic.com serves `main` as of #92 (the new editor, merged 2026-12-13 08:45 UTC; the production deploy
+  passed). Visitors get the "Try editing this site →" link on Home and the try-it demo at `?try-it` on any page.
+- **`main`'s own `a11y` run after #92 failed on one test** (367 passed): a timing race in the test, not a site fault. See
+  Needs Grant 0. The deploy does not wait on it.
+- **Open:** the dependency alerts PR (see Last run): clears 2 of the 3 Dependabot alerts; nothing a visitor sees changes.
+- **Dependabot alerts:** 1 left open (glob, moderate, Lighthouse test tool only), queued as Needs Grant 1.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
@@ -25,17 +23,30 @@ Updated 2026-12-13 (read from GitHub; cloud session).
   `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). No dependency added or upgraded.
+- **Stop queue:** the real editor on this site (accounts, secrets: Needs Grant 6 to 8). Dependency changes: the lint-only
+  `minimatch` override moved from 11.0.1 to 11.0.10 (dependency alerts PR). Nothing added.
 
 ## Needs Grant
 
 In order:
 
-0. **Production deploy:** done (#90). Nothing to do.
-1. **Look at #92 (the new editor) on your iPhone**, on its preview with `?try-it` (link in the PR and the run summary):
-   the 12-step list in the run summary, then `docs/EDITING.md`, "Check it on a real phone" if you want the full 21.
-   Then say merge: its merge makes try-it public on hustonlogic.com. WebKit could not be installed in the cloud, so
-   `npm run test:sheet` on the Mac is the Safari-engine check (after `npx playwright install webkit`).
+0. **Nothing for you; next run: the `a11y` race on `main`.** `tests/a11y/edit-docs.spec.ts` "the footer email is edited
+   where it shows…" failed once on `main` after #92 (passed on #92's own run): `axeAtTop` calls `window.scrollTo(0, 0)`,
+   the page has `scroll-behavior: smooth` (`src/app/hl.css`), so axe can run mid-scroll and see a footer link under the
+   sticky header (`target-size`). Fix in its own PR: scroll with `behavior: "instant"` (or wait for `scrollY` 0) before
+   the scan. No check is loosened. Until then a red `a11y` from this test is re-run, not ignored.
+1. **Dependency follow-ups (a run can do both; tell me if you would rather decide):**
+   - **glob alert (moderate):** `glob` 7.2.3 sits under `rimraf` 3 under `chrome-launcher` 0.13.4 under `@lhci/cli`
+     0.16.1 (the Lighthouse test tool). The only fix is `@lhci/cli` 0.17.0 (published 2026-12-09): a 0.x minor jump,
+     which npm treats as a major, and it also moves Lighthouse 13.6 to 13.8 and `chrome-launcher` 0.13 to 1.2, so the
+     required `lighthouse` check measures with a newer Lighthouse. Not taken. Earliest under the 7-day rule:
+     2026-12-16; then a PR with all checks, watching the Lighthouse scores. Risk meanwhile: none for visitors; it runs
+     only in the CI `lighthouse` job, where `rimraf` deletes a temp Chrome folder by a plain path (no `ignore`, no
+     braces), so the faulty code path is not reached.
+   - **ws (high, not a Dependabot alert yet; `npm audit` shows it):** `ws` 8.21.0 under `miniflare` under `wrangler`
+     4.170.0 (local Worker dev and the deploy tool). `wrangler` 4.171.0 (2026-12-03, minor) brings `ws` 8.23.1. A small
+     PR of its own, since it changes the tool Cloudflare deploys with. Not reachable by visitors: no WebSocket server
+     runs in production.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
@@ -98,39 +109,35 @@ In order:
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
-- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) goes public with the new editor, after Grant's phone check.
+- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public on hustonlogic.com.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 
-## Last run: Edit mode build 6 (the tile sheet) on hustonlogic.com (2026-12-13)
 
-Cloud process run. Opus planned, ported, built and reviewed in one session (no implementer subagents: the port and the
-block changes touched the same files); three review agents. #92 holds #91 and ports template 185716d..1b28293 (#71, #72,
-#73); #91 is closed. Not queued for auto-merge (Grant's phone check first).
-- Port: per-file three-way merge. This site's launch gate (#90) kept, plus the template's stricter checks (comments, every
-  booking/gift card/stuck-payment file, `site.config.ts` values). Worker and build tests use this site's pictures, Home's
-  `line1` and its brand colors; the template's tile specs use this site's pages (footer email, the nine-question FAQ).
-- This site's blocks: call buttons are button fields with `@booking` (one booking setting, rendered the same); five more
-  links became button fields; four bullet lists hold items; the email in What happens next and the privacy statement is the
-  business email (every-page line); the Home card stack's 16 words are fields. Kept, with reasons in #92: Services' "Start
-  a website" (its address carries the form topic), "Pick a time", the section-nav targets, header and footer links.
-- `report:fixed-images`: no images; 36 testimonial lines (must stay verbatim) and the spam-trap label stay fixed.
-- Found and fixed: a list item in a `<ul>` could not be taken out (its strip's shadow root sat on an `<li>`); the sheet
-  offered a destination the Worker would refuse; review findings (unhide only inside a labelled picture, a textbox role for
-  bold words, a drawn link must be a site page or `https://`). Removing a section another page links to is refused now.
-- Proof: production `build:launch` passes; with try-it off 22/22 screens and the 404 identical to `main`, with it on only
-  Home's link; the a11y suite (368 passed) and `npm run check` here; Chromium at 390; WebKit could not be installed.
+## Last run: Dependabot alerts (2026-12-13)
+
+Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from
+Dependabot (3 open: #2, #5, #9) and checked with `npm audit`, which also shows `ws` under `wrangler` (high), not yet an
+alert (Needs Grant 1). #92 had already merged before this run started.
+
+| Alert | Package, here → fixed | How it gets in | Runs | Reachable? | Result |
+|---|---|---|---|---|---|
+| #2 high, GHSA-cf2h-pxjq-68xw | `minimatch` 11.0.1 → 11.0.7 | this repo's own `overrides` pin under `@typescript-eslint/typescript-estree` (ESLint) | lint only | No: only `allowDefaultProject` patterns from repo config, never visitor input | fixed: 11.0.10 |
+| #5 moderate, GHSA-c859-jr93-m5j4 | `minimatch` 11.0.1 → 11.0.8 | same pin | lint only | No: `escape()` is never called | fixed: 11.0.10 |
+| #9 moderate, GHSA-c6wh-w8c3-cv3g | `glob` 7.2.3 → 14.0.6 | `@lhci/cli` → `chrome-launcher` → `rimraf` 3 | CI `lighthouse` job | No: no `ignore` option, plain temp path | queued (Needs Grant 1) |
+
+- Why 11.0.10 and not 11.0.8: 11.0.8 is inside a low advisory (GHSA-3924-r96c-gp9w, 11.0.6 to 11.0.9). 11.0.10
+  (2026-11-30) is the smallest version past all three, and `@isaacs/nonrecursive-glob-match` moves to 1.1.0 (2026-11-05),
+  which it requires. The override stays: `typescript-estree` asks for `^10.2.2`, and 10.x is inside #5's range.
+- Lockfile written with npm 10.9.9; the `libc` fields of the last npm 12 write are kept, so the diff is only the fix.
+- Proof: `npm run check:fast` and `npm run check` pass; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` (the
+  Cloudflare production build) passes; every file in the production `out/` (170) and the CI build (541) is identical
+  to `main`'s after removing per-build ids; 22 of 22 screens and the 404 pixel-identical at 390 and 1440.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 1 hour 15 minutes to the PR (03:41 to 04:40 UTC), plus CI |
-| Commits | 5 on #92 after #91's 15 (port, blocks, specs, review fixes, this STATUS) |
-| Time in checks | about 40 minutes (`check:fast` 6 times, `check` once, 9 builds incl. 3 production, the a11y suite 3 full runs plus 6 targeted, two screenshot gates) |
-| Time waiting on CI | about 40 minutes over three `a11y` runs that stopped at the 10 minute cap (04:39 to 05:18 UTC) |
-
-Follow-up (05:57 UTC on): the `a11y` failures were the suite's 10 minute `globalTimeout` on one CI worker, not a test:
-three runs stopped at 318, 276 and 271 passed with none failing. Unchanged specs ran 17 to 34% slower per test than on
-#91's run, and build 6 adds about 60 tests. Grant chose 2 CI workers (`playwright.config.ts`); the cap and every test
-and assertion are unchanged. The suite as CI runs it (`CI=1`, 2 workers) passed here: 368 passed, 56 skipped, 5.3 minutes.
-`npm run build:launch` passed again.
+| Wall-clock time | about 25 minutes to the PR (08:47 to about 09:10 UTC), plus CI |
+| Commits | 2 (the fix, this STATUS) |
+| Time in checks | about 12 minutes (`check:fast` twice, `check` once, 4 builds incl. 2 production, the screenshot gate) |
+| Time waiting on CI | in the run summary |

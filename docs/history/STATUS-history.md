@@ -4,6 +4,38 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+## Last run: Edit mode build 6 (the tile sheet) on hustonlogic.com (2026-12-13)
+
+Cloud process run. Opus planned, ported, built and reviewed in one session (no implementer subagents: the port and the
+block changes touched the same files); three review agents. #92 holds #91 and ports template 185716d..1b28293 (#71, #72,
+#73); #91 is closed. Not queued for auto-merge (Grant's phone check first).
+- Port: per-file three-way merge. This site's launch gate (#90) kept, plus the template's stricter checks (comments, every
+  booking/gift card/stuck-payment file, `site.config.ts` values). Worker and build tests use this site's pictures, Home's
+  `line1` and its brand colors; the template's tile specs use this site's pages (footer email, the nine-question FAQ).
+- This site's blocks: call buttons are button fields with `@booking` (one booking setting, rendered the same); five more
+  links became button fields; four bullet lists hold items; the email in What happens next and the privacy statement is the
+  business email (every-page line); the Home card stack's 16 words are fields. Kept, with reasons in #92: Services' "Start
+  a website" (its address carries the form topic), "Pick a time", the section-nav targets, header and footer links.
+- `report:fixed-images`: no images; 36 testimonial lines (must stay verbatim) and the spam-trap label stay fixed.
+- Found and fixed: a list item in a `<ul>` could not be taken out (its strip's shadow root sat on an `<li>`); the sheet
+  offered a destination the Worker would refuse; review findings (unhide only inside a labelled picture, a textbox role for
+  bold words, a drawn link must be a site page or `https://`). Removing a section another page links to is refused now.
+- Proof: production `build:launch` passes; with try-it off 22/22 screens and the 404 identical to `main`, with it on only
+  Home's link; the a11y suite (368 passed) and `npm run check` here; Chromium at 390; WebKit could not be installed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 1 hour 15 minutes to the PR (03:41 to 04:40 UTC), plus CI |
+| Commits | 5 on #92 after #91's 15 (port, blocks, specs, review fixes, this STATUS) |
+| Time in checks | about 40 minutes (`check:fast` 6 times, `check` once, 9 builds incl. 3 production, the a11y suite 3 full runs plus 6 targeted, two screenshot gates) |
+| Time waiting on CI | about 40 minutes over three `a11y` runs that stopped at the 10 minute cap (04:39 to 05:18 UTC) |
+
+Follow-up (05:57 UTC on): the `a11y` failures were the suite's 10 minute `globalTimeout` on one CI worker, not a test:
+three runs stopped at 318, 276 and 271 passed with none failing. Unchanged specs ran 17 to 34% slower per test than on
+#91's run, and build 6 adds about 60 tests. Grant chose 2 CI workers (`playwright.config.ts`); the cap and every test
+and assertion are unchanged. The suite as CI runs it (`CI=1`, 2 workers) passed here: 368 passed, 56 skipped, 5.3 minutes.
+`npm run build:launch` passed again.
+
 ## Last run: launch gate fix, then the new editor (2026-12-11)
 
 Cloud live-site run. Opus planned, ported, merged and reviewed; two Sonnet implementers in worktrees (pictures as fields;
