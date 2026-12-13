@@ -4,6 +4,33 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+## Last run: Dependabot alerts (2026-12-13)
+
+Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from
+Dependabot (3 open: #2, #5, #9) and checked with `npm audit`, which also shows `ws` under `wrangler` (high), not yet an
+alert (Needs Grant 1). #92 had already merged before this run started.
+
+| Alert | Package, here → fixed | How it gets in | Runs | Reachable? | Result |
+|---|---|---|---|---|---|
+| #2 high, GHSA-cf2h-pxjq-68xw | `minimatch` 11.0.1 → 11.0.7 | this repo's own `overrides` pin under `@typescript-eslint/typescript-estree` (ESLint) | lint only | No: only `allowDefaultProject` patterns from repo config, never visitor input | fixed: 11.0.10 |
+| #5 moderate, GHSA-c859-jr93-m5j4 | `minimatch` 11.0.1 → 11.0.8 | same pin | lint only | No: `escape()` is never called | fixed: 11.0.10 |
+| #9 moderate, GHSA-c6wh-w8c3-cv3g | `glob` 7.2.3 → 14.0.6 | `@lhci/cli` → `chrome-launcher` → `rimraf` 3 | CI `lighthouse` job | No: no `ignore` option, plain temp path | queued (Needs Grant 1) |
+
+- Why 11.0.10 and not 11.0.8: 11.0.8 is inside a low advisory (GHSA-3924-r96c-gp9w, 11.0.6 to 11.0.9). 11.0.10
+  (2026-11-30) is the smallest version past all three, and `@isaacs/nonrecursive-glob-match` moves to 1.1.0 (2026-11-05),
+  which it requires. The override stays: `typescript-estree` asks for `^10.2.2`, and 10.x is inside #5's range.
+- Lockfile written with npm 10.9.9; the `libc` fields of the last npm 12 write are kept, so the diff is only the fix.
+- Proof: `npm run check:fast` and `npm run check` pass; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` (the
+  Cloudflare production build) passes; every file in the production `out/` (170) and the CI build (541) is identical
+  to `main`'s after removing per-build ids; 22 of 22 screens and the 404 pixel-identical at 390 and 1440.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 25 minutes to the PR (08:47 to about 09:10 UTC), plus CI |
+| Commits | 2 (the fix, this STATUS) |
+| Time in checks | about 12 minutes (`check:fast` twice, `check` once, 4 builds incl. 2 production, the screenshot gate) |
+| Time waiting on CI | in the run summary |
+
 ## Last run: Edit mode build 6 (the tile sheet) on hustonlogic.com (2026-12-13)
 
 Cloud process run. Opus planned, ported, built and reviewed in one session (no implementer subagents: the port and the

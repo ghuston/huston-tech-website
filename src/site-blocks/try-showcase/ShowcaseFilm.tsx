@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type ShowcaseFilmProps = {
@@ -70,7 +71,7 @@ export function ShowcaseFilm({ label, poster, sources, playLabel, pauseLabel }: 
             ))}
           </video>
         ) : (
-          <img src={poster.src} alt={poster.alt} width={SIZE.width} height={SIZE.height} loading="lazy" decoding="async" className="block h-auto w-full rounded-card bg-tint" />
+          <Image src={poster.src} alt={poster.alt} width={SIZE.width} height={SIZE.height} loading="lazy" unoptimized className="block h-auto w-full rounded-card bg-tint" />
         )}
       </div>
       {near ? (
