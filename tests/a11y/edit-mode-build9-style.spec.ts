@@ -193,6 +193,15 @@ for (const mode of MODES) {
           expect(r.height).toBeGreaterThanOrEqual(44);
           expect(r.width).toBeGreaterThanOrEqual(44);
         }
+        // With motion allowed, this site's section moments fade their words in once; axe scans the page as it rests.
+        await page.evaluate(() =>
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+              .map((a) => a.finished.catch(() => undefined)),
+          ),
+        );
         await axeClean(page);
       });
     });
