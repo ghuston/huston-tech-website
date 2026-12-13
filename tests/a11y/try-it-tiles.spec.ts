@@ -6,6 +6,9 @@ import { tryItPage } from "../../src/edit-mode/try-it-pages";
 // Edit mode build 6, the tile sheet, in try-it mode (docs/superpowers/specs/2026-12-12-edit-mode-build-6-design.md, D8), at 390 wide with
 // no sign-in: the tiles, Page (with the draft kept across pages), Style (swatches only, a refused one in words), Send (nothing sent), New.
 const EVERY = "This shows on every page. A change here changes them all.";
+// This site's adaptations: the footer has an email and no phone; the Services FAQ is `faq-list` with nine questions; the list
+// limits are shown on /how-i-work's three steps (exactly three); the photo page's own hero opens the Files screen.
+const QUESTIONS = '[data-block="faq-list"] [data-hl-f$="/question"]';
 
 test.describe("the tile sheet in try-it mode, at 390 wide", () => {
   test.beforeEach(async ({ page, browserName }) => {
@@ -64,14 +67,14 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     await expect(bar.getByText("No changes yet")).toBeVisible();
   });
 
-  test("a footer phone shows the every-page line on its tile screen", async ({ page }, testInfo) => {
+  test("a footer email shows the every-page line on its tile screen", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
-    const phone = page.locator('footer [data-hl-f="/phone"]');
-    await phone.scrollIntoViewIfNeeded();
-    await press(phone, touch);
-    const dlg = sheet(page, "Phone number");
+    const email = page.locator('footer [data-hl-f="/email"]');
+    await email.scrollIntoViewIfNeeded();
+    await press(email, touch);
+    const dlg = sheet(page, "Email address");
     await expect(dlg.getByText(EVERY)).toBeVisible();
     await axeClean(page);
   });
@@ -158,7 +161,7 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
 
-    const dlg = await openSheet(page, headline(page), touch);
+    const dlg = await openSheet(page, page.locator('[data-block="hero"] [data-hl-f="/title"]').first(), touch);
     const files = await openScreen(page, dlg, "Files", touch);
     await expect(files.getByText("Nothing here yet.")).toBeVisible();
     await axeClean(page);
@@ -204,21 +207,21 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     await page.goto("/services?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const questions = page.locator('[data-block="faq"] [data-hl-f$="/question"]');
-    await expect(questions).toHaveCount(2);
+    const questions = page.locator(QUESTIONS);
+    await expect(questions).toHaveCount(9);
 
-    await questions.nth(1).scrollIntoViewIfNeeded();
-    const dlg = await openSheet(page, questions.nth(1), touch, "Question");
+    await questions.nth(8).scrollIntoViewIfNeeded();
+    const dlg = await openSheet(page, questions.nth(8), touch, "Question");
     const add = await openScreen(page, dlg, "New", touch);
     await axeClean(page);
     await press(add.getByRole("button", { name: "Item in this list" }), touch);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    await expect(questions).toHaveCount(3);
+    await expect(questions).toHaveCount(10);
     await expect(page.locator('[data-hl-item="new"]')).toHaveCount(1);
-    await expect(questions.nth(2)).toBeFocused();
+    await expect(questions.nth(9)).toBeFocused();
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
-    await changeWords(page, questions.nth(2), touch, "Do you deliver?");
-    await expect(questions.nth(2)).toHaveText("Do you deliver?");
+    await changeWords(page, questions.nth(9), touch, "Do you deliver?");
+    await expect(questions.nth(9)).toHaveText("Do you deliver?");
     await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
     await axeClean(page);
 
@@ -242,23 +245,24 @@ test.describe("the tile sheet in try-it mode, at 390 wide", () => {
     await expect(page.getByRole("group", { name: /^Item taken out, not published/ })).toHaveCount(0);
     await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
 
-    // The list's own minimum holds: at one question left, Take out says why.
-    await questions.nth(2).scrollIntoViewIfNeeded();
-    const n = await openSheet(page, questions.nth(2), touch, "Question");
-    await press((await openScreen(page, n, "Section", touch)).getByRole("button", { name: "Take out this item" }), touch);
-    await questions.nth(0).scrollIntoViewIfNeeded();
-    const a = await openSheet(page, questions.nth(0), touch, "Question");
-    await (await openScreen(page, a, "Section", touch)).getByRole("button", { name: "Take out this item" }).click();
-    await questions.nth(1).scrollIntoViewIfNeeded();
-    const b = await openSheet(page, questions.nth(1), touch, "Question");
-    const s4 = await openScreen(page, b, "Section", touch);
+    // A list's own limits hold: How I work shows exactly three steps, so none can be taken out or added, and the screens say why.
+    await page.goto("/how-i-work?try-it");
+    await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
+    const step = page.locator('[data-block="process-steps"] [data-hl-f^="/steps/"]').first();
+    await step.scrollIntoViewIfNeeded();
+    const s4 = await openScreen(page, await openSheet(page, step, touch), "Section", touch);
     await expect(s4.getByRole("button", { name: "Take out this item" })).toHaveAttribute("aria-disabled", "true");
-    await expect(s4.getByText(/needs at least 1 question/)).toBeVisible();
+    await expect(s4.getByText(/needs at least 3 steps/)).toBeVisible();
+    await page.keyboard.press("Escape");
+    const s5 = await openScreen(page, await openSheet(page, step, touch), "New", touch);
+    await expect(s5.getByRole("button", { name: "Item in this list" })).toHaveAttribute("aria-disabled", "true");
+    await expect(s5.getByText(/at most 3 steps/)).toBeVisible();
     await page.keyboard.press("Escape");
     // Reset clears the kept draft.
     await Promise.all([page.waitForEvent("load"), bar.getByRole("button", { name: "Reset" }).click()]);
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    await expect(questions).toHaveCount(2);
+    await page.goto("/services?try-it");
+    await expect(questions).toHaveCount(9);
     expectNoWrites(seen);
   });
 });

@@ -703,6 +703,9 @@ export const EDIT_SCRIPT = String.raw`"use strict";
        becomes a labelled group so a screen reader reaches them; data-hl-art keeps the rest of it a picture of the design. */
     var pic = node.closest("[role=img]");
     if (pic) { pic.setAttribute("role", "group"); pic.setAttribute("data-hl-art", ""); }
+    for (var up = node.parentElement; up && up !== document.body; up = up.parentElement) {
+      if (up.getAttribute("aria-hidden") === "true") { up.removeAttribute("aria-hidden"); up.setAttribute("data-hl-art", ""); }
+    }
     node.setAttribute("data-hl-editable", "");
     node.setAttribute("tabindex", "0");
     node.setAttribute("aria-describedby", "hl-edit-hint");
@@ -3165,7 +3168,10 @@ export const EDIT_SCRIPT = String.raw`"use strict";
     host.setAttribute("data-hl-strip", "item:" + list.block + list.pointer + "/" + index);
     host.style.display = "block";
     host.style.listStyle = "none";
-    var root = host.attachShadow({ mode: "open" });
+    /* An <li> cannot hold a shadow root, so in a list the strip's root is a div inside it. */
+    var shadowHost = host;
+    if (tag === "li") { shadowHost = el("div", ""); host.appendChild(shadowHost); }
+    var root = shadowHost.attachShadow({ mode: "open" });
     addStyles(root);
     var name = itemName(list, index);
     var text = "Item taken out, not published";

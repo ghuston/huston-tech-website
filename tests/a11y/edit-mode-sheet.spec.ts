@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
-import { HOME_HEADING_LABEL, HOME_HEADING_SECTION } from "./site-home";
+import { HOME_HEADING_LABEL, HOME_HEADING_SECTION, HOME_HEADLINE, HOME_HEADLINE_SHEET } from "./site-home";
 import { JPEG, assets, axeClean, chooseFile, headline, openScreen, order, pageFiles, press, rigs, routeOwner, sheet, startWords, tile, webkitHeaders, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode build 5 in a real browser (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md), as the sheet shows it since
@@ -143,9 +143,10 @@ test.describe("the tap sheet on the home page", () => {
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const before = await order(page);
 
-    // New, then Section: the picker is a screen of the same sheet.
-    await press(headline(page), mobile);
-    const top = sheet(page, "Headline");
+    // New, then Section: the picker is a screen of the same sheet. On this site the top section's headline is tapped, so the new
+    // section goes right after the top one.
+    await press(page.locator(HOME_HEADLINE).first(), mobile);
+    const top = sheet(page, HOME_HEADLINE_SHEET);
     await openScreen(page, top, "New", mobile);
     await press(sheet(page, "New").getByRole("button", { name: "Section", exact: true }), mobile);
     await expect(page.getByRole("dialog")).toHaveCount(1);
@@ -486,7 +487,7 @@ test.describe("the sheet with the ask box off", () => {
     // Text, with the ask box off, goes straight to typing.
     await press(tile(dlg, "Text"), mobile);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    if (mobile) await expect(page.getByRole("dialog", { name: "Headline" }).getByRole("textbox")).toBeFocused();
+    if (mobile) await expect(page.getByRole("dialog", { name: HOME_HEADING_LABEL }).getByRole("textbox")).toBeFocused();
     else await expect(page.locator("[contenteditable]")).toBeFocused();
   });
 });

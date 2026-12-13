@@ -61,7 +61,8 @@ test("the ask view in the sheet is accessible, and the keyboard alone can open, 
   await page.keyboard.press("Enter");
   const view = sheet(page, "Something else");
   await expect(view).toBeVisible();
-  await expect(view.getByText(`About: ${HOME_HEADLINE_SHEET}, in ${HOME_HERO_SECTION}`)).toBeVisible();
+  // The aim names the field in full ("These words"); the sheet's small heading shortens it to one word.
+  await expect(view.getByText(`About: These words, in ${HOME_HERO_SECTION}`)).toBeVisible();
   await expect(view.getByLabel("What would you like to change?")).toBeFocused();
   await expect(view.getByText("You can type or use your phone's microphone key.")).toBeVisible();
   await expect(view.getByRole("status")).toBeAttached();
