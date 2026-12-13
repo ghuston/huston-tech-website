@@ -1,14 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { HOME_HEADLINE } from "./site-home";
-import { activate, assets, axeClean, headline, openScreen, openSheet, ownerSession, sheet } from "./edit-sheet-support";
+import { activate, assets, axeClean, headline, HEADLINE_LABEL, openScreen, openSheet, ownerSession, sheet } from "./edit-sheet-support";
 
 // Asks in three sizes (build 9, PR 2) in a real browser at 390 wide, signed in as the owner, with the rig's scripted fake AI: "make over"
 // is a medium ask (said back, then Build), "calculator" is big and "payments" needs Huston Logic, "partial" makes the plan hold a step
 // that is not allowed. The built site, every /owner/** request answered by the real Worker routes over the editor's fakes.
-// The rig's fake plan rewrites the first two text fields of Home; on this site that is the hero's small line and first headline line, so the
-// assertions read the hero's first line (the second change), while the sheet still opens from the second section's heading.
-const changed = (page: Page): Locator => page.locator(HOME_HEADLINE).first();
-
 type RigAi = { monthlyCredits?: number; dailyCredits?: number };
 
 async function start(page: Page, context: Parameters<typeof ownerSession>[1], browserName: string, ai: RigAi = {}): Promise<Locator> {
@@ -22,7 +17,7 @@ async function start(page: Page, context: Parameters<typeof ownerSession>[1], br
 
 /** The ask view of the sheet, opened from the headline: tap or Enter on it, then the "Something else" row. */
 async function openAskView(page: Page, touch: boolean): Promise<Locator> {
-  const dlg = await openSheet(page, headline(page), touch, "Headline");
+  const dlg = await openSheet(page, headline(page), touch, HEADLINE_LABEL);
   const text = await openScreen(page, dlg, "Text", touch);
   await activate(page, text.getByRole("button", { name: "Rewrite it for me", exact: true }), touch);
   const view = sheet(page, "Something else");
@@ -44,7 +39,7 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
   test("a medium ask is said back with its price, and Build lands the changes as one step", async ({ page, context, browserName }, testInfo) => {
     const touch = touchOf(testInfo);
     const bar = await start(page, context, browserName);
-    const original = await changed(page).innerText();
+    const original = await headline(page).innerText();
     const view = await send(page, "make over the home page", touch);
 
     await expect(view.getByText("Here is what I think you want:")).toBeVisible();
@@ -55,7 +50,7 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
     await expect(view.getByRole("button", { name: "Change my ask", exact: true })).toBeVisible();
     await expect(view.getByRole("button", { name: "Cancel", exact: true })).toBeVisible();
     // Nothing is spent or changed yet, and the first thing in the say-back has the focus.
-    await expect(changed(page)).toHaveText(original);
+    await expect(headline(page)).toHaveText(original);
     await expect(view.getByText("Here is what I think you want:")).toBeFocused();
     // The typed words are read-only while the say-back is up, and the hint that describes the box says what to do.
     await expect(view.getByLabel("What would you like to change?")).toHaveAttribute("readonly", "");
@@ -67,12 +62,12 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
 
     await activate(page, build, touch);
     await expect(view).toBeHidden();
-    await expect(changed(page)).toHaveText("A fresh second line");
+    await expect(headline(page)).toHaveText("A fresh second line");
     await expect(bar.getByText("Done: 2 changes, not yet published.")).toBeAttached();
     const undo = bar.getByRole("button", { name: /^Undo: your ask: make over the home page/ });
     await expect(undo).toBeVisible();
     await activate(page, undo, touch);
-    await expect(changed(page)).toHaveText(original);
+    await expect(headline(page)).toHaveText(original);
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await axeClean(page);
   });
@@ -83,6 +78,8 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
     const view = await send(page, "make over the home page", touch);
     await expect(view.getByText("Here is what I think you want:")).toBeVisible();
     if (!touch) {
+      await page.keyboard.press("Tab");
+      await expect(view.getByRole("button", { name: "Switch to the whole site", exact: true })).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(view.getByRole("button", { name: "Build", exact: true })).toBeFocused();
       await page.keyboard.press("Tab");
@@ -122,7 +119,7 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
     await expect(view.getByText("I couldn't do 2 parts:")).toBeVisible();
     await expect(view.getByRole("listitem").filter({ hasText: "a link to Instagram" })).toBeVisible();
     await expect(view.getByRole("listitem").filter({ hasText: "a step I did not understand" })).toBeVisible();
-    await expect(changed(page)).toHaveText("A fresh second line");
+    await expect(headline(page)).toHaveText("A fresh second line");
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
     await axeClean(page);
     await activate(page, view.getByRole("button", { name: "Done", exact: true }), touch);
@@ -140,6 +137,7 @@ test.describe("asks in three sizes, signed in, at 390 wide", () => {
     expect((await view.boundingBox())!.height).toBeLessThanOrEqual(844 * 0.6);
     await axeClean(page);
     await activate(page, view.getByRole("button", { name: "Send this to Huston Logic" }), touch);
+    await activate(page, view.getByRole("button", { name: "Skip", exact: true }), touch);
     await expect(view.getByText(/Recorded for Huston Logic as request 1/)).toBeVisible();
   });
 

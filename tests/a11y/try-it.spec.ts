@@ -1,11 +1,10 @@
-import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
+import { expect, test, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { HOME_HEADING_POINTER } from "./site-home";
-import { PNG, activate, axeClean, chooseFile, expectNoWrites, headline as heroHeadline, isTouch, openScreen, openSheet, press, sheet, startWords, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, chooseFile, expectNoWrites, headline as heroHeadline, HEADLINE_LABEL, isTouch, openScreen, openSheet, OTHER_PAGE, otherPageUrl, PNG, press, sheet, startWords, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T12): the built site, opened the
 // way a visitor opens it. Nothing here is signed in, and no request may go to the owner's routes or write anything.
@@ -25,9 +24,6 @@ interface EditorJs {
 }
 const EDITOR_JS_PATH = "../../worker/editor/edit-mode/try-it/editor-js";
 const editorJs = (): Promise<EditorJs> => import(EDITOR_JS_PATH) as Promise<EditorJs>;
-
-// The test page is made from the template's library blocks (this site keeps them for the /blocks showcase), so its headline is the library hero's.
-const demoHeadline = (page: Page): Locator => page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
 
 function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<string>): Record<string, unknown> {
   const content = def.example as Record<string, unknown>;
@@ -123,7 +119,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
 
   const bar = page.getByRole("region", { name: "Edit mode demo" });
   await expect(bar.getByText("No changes yet")).toBeVisible();
-  const headline = demoHeadline(page);
+  const headline = heroHeadline(page);
   const original = await headline.innerText();
   const holder = page.locator('[data-block="photo-text"] [data-hl-f="/image"]');
   const img = holder.locator("img");
@@ -191,7 +187,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
   await expect(img).toHaveAttribute("alt", "A tiny test picture");
 
   await Promise.all([page.waitForEvent("load"), activate(page, bar.getByRole("button", { name: "Reset" }), touch)]);
-  await expect(demoHeadline(page)).toHaveText(original);
+  await expect(heroHeadline(page)).toHaveText(original);
   await expect(page.locator('[data-block="photo-text"] [data-hl-f="/image"] img').first()).toHaveAttribute("src", originalSrc!);
   expectNoWrites(seen);
 });
@@ -211,7 +207,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: HOME_HEADING_POINTER, text: "Asked headline" }] }),
+        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: "/blocks/0/content/title", text: "Asked headline" }] }),
       });
       return;
     }
@@ -226,7 +222,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   const headline = heroHeadline(page);
   await expect.poll(async () => {
     // Once the demo's status has come back, the ask row opens the ask box; until then it opens the Send screen.
-    const dlg = await openSheet(page, headline, touch, "Headline");
+    const dlg = await openSheet(page, headline, touch, HEADLINE_LABEL);
     await activate(page, tile(dlg, "Ask for something else"), touch);
     const there = await sheet(page, "Something else").count();
     await page.keyboard.press("Escape");
@@ -236,7 +232,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   }).toBe(1);
   await axeClean(page);
 
-  const top = await openSheet(page, headline, touch, "Headline");
+  const top = await openSheet(page, headline, touch, HEADLINE_LABEL);
   await activate(page, tile(top, "Ask for something else"), touch);
   const dialog = sheet(page, "Something else");
   await expect(dialog).toBeVisible();
@@ -247,14 +243,14 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   await expect(dialog).toBeHidden();
 
   expect(sent).toHaveLength(1);
-  // Aimed at the section that was tapped (block 1 of Home, whose heading is the headline here), where the old bar's Ask aimed at the whole page.
-  expect(sent[0]).toMatchObject({ page: "/", block: 1, ask: "Make the headline different", edits: [], token: "test-token-1" });
+  // Aimed at the section that was tapped (block 0), where the old bar's Ask aimed at the whole page.
+  expect(sent[0]).toMatchObject({ page: "/", block: 0, ask: "Make the headline different", edits: [], token: "test-token-1" });
   await expect(headline).toHaveText("Asked headline");
   await expect(bar.getByText("1 change, only in this tab", { exact: true })).toBeVisible();
   await axeClean(page);
 
   // The demo's asks are used up for today: the sheet says when they are back and offers none.
-  const again = await openSheet(page, headline, touch, "Headline");
+  const again = await openSheet(page, headline, touch, HEADLINE_LABEL);
   await expect(again.getByText("Suggestions are back tomorrow.")).toBeVisible();
   await expect(again.getByRole("group", { name: "Suggestions" })).toHaveCount(0);
   await axeClean(page);
@@ -271,13 +267,13 @@ test("a same-site ?try-it link loads the next page whole, so the demo starts on 
   await webkitHeaders(page, browserName);
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Edit mode demo" })).toHaveCount(0);
-  await page.evaluate(() => {
+  await page.evaluate((path) => {
     const link = document.createElement("a");
-    link.href = "/about?try-it";
+    link.href = `${path}?try-it`;
     link.textContent = "Try the editor";
     document.body.prepend(link);
-  });
+  }, OTHER_PAGE.path);
   await activate(page, page.getByRole("link", { name: "Try the editor" }), touch);
-  await expect(page).toHaveURL(/\/about\?try-it$/);
+  await expect(page).toHaveURL(otherPageUrl("\\?try-it"));
   await expect(page.getByRole("region", { name: "Edit mode demo" })).toBeVisible();
 });

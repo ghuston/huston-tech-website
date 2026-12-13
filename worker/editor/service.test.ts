@@ -10,7 +10,7 @@ import { PREVIEW_SAFETY_CAP } from "./service.ts";
 // This site's own page-title limit (siteSeoLimits in src/site-blocks/design.ts), so the test follows the real rule.
 const { titleMax } = seoLimits();
 const OWNER = { email: "owner@example.test" };
-const friday = (value: string) => [{ op: "set", page: "/hours", pointer: "/blocks/1/content/paragraphs/1", value }];
+const friday = (value: string) => [{ op: "set", page: "/hours", pointer: "/blocks/1/content/paragraphs/1/text", value }];
 const idOf = (result: ToolResult) => (result.data as { proposal_id: string }).proposal_id;
 const changeOf = (result: ToolResult) => (result.data as { change: number }).change;
 
