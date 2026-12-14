@@ -53,8 +53,15 @@ export function formatDate(date: string): string {
 
 const hasPlaceholder = (text: string) => text.includes("[[");
 
-/** BlogPosting structured data: the post's real title, dates and address only. No author, publisher or invented fields. Null while the title is a placeholder. */
-export function postJsonLd(input: { url: string; title: string; date: string; updated?: string }): Record<string, unknown> | null {
+/** BlogPosting structured data: the post's real title, dates and address, and the author and publisher the caller takes from the site settings. No image, rating or other invented fields. Null while the title is a placeholder. */
+export function postJsonLd(input: {
+  url: string;
+  title: string;
+  date: string;
+  updated?: string;
+  author?: { name: string; url: string };
+  publisher?: { name: string; url: string };
+}): Record<string, unknown> | null {
   if (hasPlaceholder(input.title)) return null;
   return {
     "@context": "https://schema.org",
@@ -63,5 +70,8 @@ export function postJsonLd(input: { url: string; title: string; date: string; up
     datePublished: input.date,
     ...(input.updated !== undefined && input.updated !== "" ? { dateModified: input.updated } : {}),
     url: input.url,
+    mainEntityOfPage: input.url,
+    ...(input.author ? { author: { "@type": "Person", name: input.author.name, url: input.author.url } } : {}),
+    ...(input.publisher ? { publisher: { "@type": "Organization", name: input.publisher.name, url: input.publisher.url } } : {}),
   };
 }
