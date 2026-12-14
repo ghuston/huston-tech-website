@@ -492,7 +492,7 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   border: 3px solid var(--lh-orange);
   pointer-events: none;
 }
-html.js .lh-cls.lh-k-foundations::after {
+html.demo-arrive .lh-cls.lh-k-foundations::after {
   transition: opacity var(--lh-dur-260) var(--demo-arrive-ease), transform var(--lh-dur-260) var(--demo-arrive-ease);
   transition-delay: calc(var(--n, 0) * var(--lh-dur-60) + var(--lh-dur-240));
 }
@@ -514,7 +514,7 @@ html.js .lh-cls.lh-k-foundations::after {
 .lh-cls[data-n="15"] { --n: 15; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .lh-board:not([data-arrived]) .lh-cls.lh-k-foundations::after {
+  html.demo-arrive .lh-board:not([data-arrived]) .lh-cls.lh-k-foundations::after {
     opacity: 0;
     transform: scale(1.22);
   }

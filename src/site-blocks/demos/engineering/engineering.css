@@ -1170,19 +1170,19 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   fill: var(--fc-grid);
 }
 
-/* Motion. Start frames sit behind html.js and no-preference motion; the hero's draw is keyframes with backwards fill, so
+/* Motion. Start frames sit behind html.demo-arrive and no-preference motion; the hero's draw is keyframes with backwards fill, so
    it needs no script and the drawing is the static end state without it. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-arrive="ruler"] {
+  html.demo-arrive [data-arrive="ruler"] {
     transition: transform var(--fc-dur-ruler) var(--demo-arrive-ease);
   }
-  html.js [data-arrive="ruler"]:not([data-arrived]) {
+  html.demo-arrive [data-arrive="ruler"]:not([data-arrived]) {
     transform: scaleX(0);
   }
-  html.js [data-arrive="slide"] {
+  html.demo-arrive [data-arrive="slide"] {
     --fc-slide: 12px;
   }
-  html.js [data-arrive="slide"]:not([data-arrived]) {
+  html.demo-arrive [data-arrive="slide"]:not([data-arrived]) {
     transform: translateX(calc(var(--fc-slide) * -1));
   }
 
