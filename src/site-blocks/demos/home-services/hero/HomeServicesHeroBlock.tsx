@@ -27,6 +27,7 @@ export function HomeServicesHeroBlock({ content, anchor, headingId, primary }: B
             </span>
           </p>
         </div>
+        <div className="hs-hero-visual">
         <DemoPhoto
           slot="home-services/hero-kitchen"
           slotId="home-services/hero-kitchen"
@@ -37,6 +38,13 @@ export function HomeServicesHeroBlock({ content, anchor, headingId, primary }: B
         >
           <HeroKitchen />
         </DemoPhoto>
+        <div className="hs-swatches" aria-hidden="true">
+          <span className="hs-sw hs-sw-1" />
+          <span className="hs-sw hs-sw-2" />
+          <span className="hs-sw hs-sw-3" />
+          <span className="hs-sw hs-sw-4" />
+        </div>
+        </div>
       </div>
     </section>
   );
