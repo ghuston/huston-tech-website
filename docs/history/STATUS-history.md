@@ -327,3 +327,28 @@ mobile menu (same), plus `check:fast`. The contact Worker path is unchanged from
 | Commits | 24 on the branch, including this file's fix |
 | Time in checks | about 75 minutes, estimated: about 13 full gate runs (build, 24 screenshots, behaviour, `check:fast`) |
 | Time waiting on CI | none in the run: CI starts with the PR, which I did not wait on |
+
+## Record: moved from STATUS.md on 2026-12-14 (unchanged)
+
+## Last run: Edit mode builds 7 to 9 and the showcase film (2026-12-13)
+
+Cloud draft, never merged in the run. The port (builds 7, 8, 9) is in the commits below it; this part adds the film.
+- Ran `npm run showcase:record` on this site's try-it demo (20.0 s, mp4 335 KB, webm 546 KB, poster 57 KB, 939 KB
+  together). The recorder's headline selector now also finds this site's marked `h1` line.
+- New site block `try-showcase` (after the two doors on Home): the film in a token-drawn phone frame, the four steps as a
+  numbered list, a "Try editing this page →" link (only in builds that carry try-it). No autoplay and no loop (AGENTS.md
+  Motion rules): it starts only when Play is pressed; the `<video>` (`preload="none"`, muted) mounts only near the screen;
+  with reduced motion four still pictures show instead. Checks: `check:content`, `check:design`, `check:fast`, a11y on
+  every page with and without reduced motion, `build:launch` (production build) and local Lighthouse.
+- Judgment calls: step 2's words say "sample ask" (the demo AI is off); the film's pictures are fixed files, so Edit mode
+  cannot swap them (listed by `report:fixed-images`).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time, commits | about 1 hour for this part; 2 commits (the film block, this STATUS) |
+| Time in checks, waiting on CI | a11y 3 runs about 3 minutes, `build:launch` 1, Lighthouse all 9 pages about 14 minutes (performance 95 to 100); CI not yet run |
+
+Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scrollInstantly`), `wrangler` 4.171.0 (`ws` 8.23.1); production pages byte-identical, 22 of 22 screens identical, `build:launch` passes.
+- Home shows a short film of the editing demo; it plays only when the visitor presses Play.
+- This repo now follows the site template's docs/PROCESS.md.
+- hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.

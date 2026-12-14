@@ -6,13 +6,14 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-13 (cloud session; Edit mode builds 7 to 9 draft).
+Updated 2026-12-14 (cloud session; stage 2 of the run "Edit mode build 10": the draft brought to build 10 and the showcase redone).
 
 - **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
   site →" link on Home and the try-it demo at `?try-it` on any page.
-- **Open (draft, not merged):** Edit mode builds 7 to 9 ported from the template (looks, business and voice, history,
-  Switch page, Files, easier sign-in), plus a film of the demo on Home (block `try-showcase`, files in `public/showcase/`).
-  The upkeep PR (#94, the a11y scan race and `wrangler` 4.171.0 for `ws`) is merged; 1 alert left (glob, Needs Grant 0).
+- **Open (draft, not merged, #95):** the template's Edit mode builds 7 to 10 ported (looks, business and voice, history,
+  Switch page, Files, easier sign-in; build 10: tap what I meant, Format, reorder and hide, Everywhere, Events, What changed,
+  the computer panel, the note box), and the showcase redone with two films and three "Try it yourself" links. On CI every
+  test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
@@ -109,38 +110,42 @@ In order:
 10. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
     "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
     wording ("the Huston Tech site").
+11. **#95, the draft (yours to merge):** read its "New words" (the showcase words and the phone line's two alternatives, the film
+    captions, the template's build 10 words), walk the iPhone and computer checks in its description, then mark it ready and merge.
+12. **Before merging #95 (owner-only):** the suite (about 800 tests) needs 10 to 14 minutes on CI against a 13-minute cap, so its
+    `a11y` check stops short (every test that runs passes). Fix, three shards behind the same `a11y` check:
+    `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, `node .claude/hooks/selftest.mjs`, then a PR.
 
 ## For the master
 
-- This repo now follows the site template's docs/PROCESS.md.
 - The site has two offers: Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty).
 - No price, rate or dollar amount appears anywhere on the site; prices are discussed in person.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
-- hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public on hustonlogic.com.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
-- Home shows a short film of the editing demo; it plays only when the visitor presses Play.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
+- Home's showcase shows the editor in two films, from a phone and from a computer, and three links that open the demo where each step starts.
+- The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: Edit mode builds 7 to 9 and the showcase film (2026-12-13)
+## Last run: Edit mode build 10 and the showcase redone (2026-12-13 to 14)
 
-Cloud draft, never merged in the run. The port (builds 7, 8, 9) is in the commits below it; this part adds the film.
-- Ran `npm run showcase:record` on this site's try-it demo (20.0 s, mp4 335 KB, webm 546 KB, poster 57 KB, 939 KB
-  together). The recorder's headline selector now also finds this site's marked `h1` line.
-- New site block `try-showcase` (after the two doors on Home): the film in a token-drawn phone frame, the four steps as a
-  numbered list, a "Try editing this page →" link (only in builds that carry try-it). No autoplay and no loop (AGENTS.md
-  Motion rules): it starts only when Play is pressed; the `<video>` (`preload="none"`, muted) mounts only near the screen;
-  with reduced motion four still pictures show instead. Checks: `check:content`, `check:design`, `check:fast`, a11y on
-  every page with and without reduced motion, `build:launch` (production build) and local Lighthouse.
-- Judgment calls: step 2's words say "sample ask" (the demo AI is off); the film's pictures are fixed files, so Edit mode
-  cannot swap them (listed by `report:fixed-images`).
+Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opus lead; one Sonnet implementer.
+- **Port:** the template's #84 to #94 (big asks, thin and off; build 10; the a11y run's 13-minute cap and a test server that compresses
+  each file once; the booking specs' hydration wait). Repeated sets became lists of objects (insights categories, services paragraphs and
+  details, service groups, case studies' meta, built, results and screenshots); the Home doors' words became fields, tappable as Text.
+- **Showcase:** "See the AI-accelerated editor in action!", two films recorded here (phone 2.5 MB, computer 3.8 MB with posters, about
+  67 s each, WebVTT captions, a "Read what happens" text version, stills under reduced motion, nothing loaded before Play), the line under
+  both, and "Try it yourself:" with `?try-it=headline|style|sample` (new in the demo, to go back to the template).
+- **The sticky header:** text shows faintly through it on `main` too: it is 97% opaque by design (style guide 7.1). Not changed.
+- **Proof:** CI: check, lighthouse, dependency-review and CodeQL green; a11y passed every test it reached (702) before its cap; `build:launch` passes; `report:changes -- --all`: only Home and `/blocks` differ;
+  Lighthouse Home 96 to 99 performance, 100 accessibility, best practices and SEO.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time, commits | about 1 hour for this part; 2 commits (the film block, this STATUS) |
-| Time in checks, waiting on CI | a11y 3 runs about 3 minutes, `build:launch` 1, Lighthouse all 9 pages about 14 minutes (performance 95 to 100); CI not yet run |
-
-Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scrollInstantly`), `wrangler` 4.171.0 (`ws` 8.23.1); production pages byte-identical, 22 of 22 screens identical, `build:launch` passes.
+| Wall-clock time | about 3 hours 45 minutes (21:40 to 01:25 UTC), beside two other stages |
+| Commits | 11 plus this STATUS |
+| Time in checks | about 1 hour (full a11y suites on a shared machine, builds, Lighthouse, the films) |
+| Time waiting on CI | about 45 minutes (three CI runs) |
