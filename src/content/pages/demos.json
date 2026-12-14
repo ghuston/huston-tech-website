@@ -1,0 +1,66 @@
+{
+  "path": "/demos",
+  "title": "Sample Websites for Small Businesses | Huston Logic",
+  "description": "Sample websites for made-up businesses, each with its own look and words, and each one editable in the demo. Built by Huston Logic to show how I work.",
+  "status": "live",
+  "blocks": [
+    {
+      "type": "page-hero",
+      "content": {
+        "eyebrow": "Samples",
+        "title": "Sample sites for made-up businesses.",
+        "intro": "I built these to show my work. The businesses aren't real, so there's no one to call and nothing to buy. Each has its own look, its own words and its own layout, because that's how I build a site for anyone."
+      }
+    },
+    {
+      "type": "demos-index",
+      "anchor": "sites",
+      "content": {
+        "heading": "Pick one",
+        "items": [
+          {
+            "name": "Same Side Couples Therapy",
+            "trade": "Couples therapy in Costa Mesa",
+            "blurb": "A therapist's site that speaks to both people in a couple, including the one who was sent the link. One page, one action.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/therapy"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/therapy?try-it"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "text-section",
+      "content": {
+        "heading": "What \"Try editing it\" does",
+        "width": "intro",
+        "body": "It opens the sample ready to change. Tap any words or a photo, type something else, and watch the page update. Nothing you change is saved, and nothing is sent anywhere. Close the tab and it's back the way I left it."
+      }
+    },
+    {
+      "type": "text-section",
+      "content": {
+        "divider": true,
+        "heading": "Made up, on purpose",
+        "width": "intro",
+        "body": "Every business here is made up, along with its people, phone numbers and license numbers. The forms are demos too: they show you what a visitor would see, and they send nothing. If you'd like a site like one of these for your own business, that's the work I do."
+      }
+    },
+    {
+      "type": "closing-call",
+      "content": {
+        "heading": "Want one for your business?",
+        "body": "Twenty minutes is enough to tell me what you do and for me to tell you what I'd build.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
+      }
+    }
+  ]
+}

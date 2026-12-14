@@ -35,7 +35,7 @@ stays in the file with `hidden: true` and visitors do not get it. `npm run repor
 ## Page rules
 
 - **Page file.** One file per page in src/content/pages/. home.json is the home page (/); every other file is named after its path (services.json is /services; services--residential.json is /services/residential, a page under another). Paths are lowercase words joined by hyphens, one or two levels deep, and each is used once. A two-level path cannot start with /blog, the catalog page or another address the site keeps, and the catalog block stays on a one-level page.
-- **Page keys.** `path`: "/", a one-level path like "/services" or a two-level path like "/services/residential". Must match the file name. `title`: The page's search-result title, 1 to 80 characters. `description`: The page's search-result description, 1 to 200 characters. `status`: "live" or "archived". `menu` (optional): Where the page appears in the menu: { label, order, places }. `blocks`: The page's sections, in order: at most 20.
+- **Page keys.** `path`: "/", a one-level path like "/services" or a two-level path like "/services/residential". Must match the file name. `title`: The page's search-result title, 1 to 80 characters. `description`: The page's search-result description, 1 to 200 characters. `status`: "live" or "archived". `menu` (optional): Where the page appears in the menu: { label, order, places }. `demo` (optional): Makes the page a sample site (docs/demos.md): { id }, the path must be /demos/<id>. It renders without the site's header and footer, is not indexed, and takes only demo blocks. `blocks`: The page's sections, in order: at most 20.
 - **Menu.** `label`: The words in the menu, 1 to 24 characters. `order`: A number; lower numbers come first. `places`: Any of "header", "footer", "legal". A page appears in the menu only if it has a menu entry. At most 6 live pages may be in the header.
 - **Block keys.** `type`: The name of a block in this catalog. `variant` (optional): One of the block's variants; the first is used when it is left out. `anchor` (optional): A lowercase name (letters, digits, hyphens; starts with a letter; at most 40 characters) that links can point to as /page#name. Unique on the page. `hidden` (optional): true hides the section: it stays in the file but visitors do not get it. Leave it out to show the section. Set it with a set on /blocks/<index>/hidden (null shows it again). The editor never hides the page's first section or the contact form. `content`: The block's fields, as listed in its entry. Any entry of a list of objects may also have "hidden": true, which keeps it in the file but not on the page (a list still needs its minimum of entries that are not hidden).
 - **Status.** `live`: the page is built, listed in the menu places it asks for, and in the sitemap. `archived`: the page leaves the build, the menu and the sitemap. The file and its content stay, and setting it back to live restores it. A link to an archived page fails the check.
@@ -2716,5 +2716,523 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
     }
   ],
   "footnote": "A line of small print."
+}
+```
+
+## Sample sites (`demos-index`)
+
+A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Cards in a grid, two across on a wide screen.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Sample sites | yes | 1 to 8 items |
+| `items[].name` | Business name | yes | up to 60 characters |
+| `items[].trade` | What it is, in a few words | yes | up to 60 characters |
+| `items[].blurb` | One sentence | yes | up to 200 characters |
+| `items[].see` | See the site | yes | button words up to 30 characters, and a link |
+| `items[].edit` | Try editing it | yes | button words up to 30 characters, and a link |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "heading": "The sample sites",
+  "items": [
+    {
+      "name": "Example Business",
+      "trade": "A made-up trade",
+      "blurb": "One sentence about the sample.",
+      "see": {
+        "label": "See the site",
+        "href": "/demos/therapy"
+      },
+      "edit": {
+        "label": "Try editing it",
+        "href": "/demos/therapy?try-it"
+      }
+    }
+  ]
+}
+```
+
+## Sample-site ribbon (`demo-ribbon`)
+
+The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+
+**Where it can go:** first on the page, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): One line on a dark band, wrapping on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | The made-up business's name | yes | up to 60 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; the ribbon is a notice, not a section.
+
+**Example:**
+
+```json
+{
+  "name": "Example Business"
+}
+```
+
+## Sample form (`demo-form`)
+
+A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Needs JavaScript:** Checking the answers and showing the success state need JavaScript. Without it the form cannot be submitted, which is the same as a real form that sends nothing.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The heading and the form in one narrow column, in the sample site's own colors.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `intro` | Words under the heading | no | up to 240 characters |
+| `fields` | Form fields | yes | 1 to 8 items |
+| `fields[].label` | Label | yes | up to 60 characters |
+| `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
+| `fields[].required` | The visitor must answer | no | yes or no |
+| `fields[].help` | Help line under the label | no | up to 120 characters |
+| `submitLabel` | Button | yes | up to 40 characters |
+| `successTitle` | Success heading | yes | up to 90 characters |
+| `successBody` | Success words | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; the form answers a tap.
+
+**Example:**
+
+```json
+{
+  "heading": "Ask for a call back",
+  "intro": "This form is a demo.",
+  "fields": [
+    {
+      "label": "First name",
+      "type": "name",
+      "required": true
+    },
+    {
+      "label": "Phone or email",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submitLabel": "Send",
+  "successTitle": "Thank you. I'll be in touch.",
+  "successBody": "You'll hear back within one business day."
+}
+```
+
+## Couples therapy header (`therapy-header`)
+
+The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The name in a soft serif on the left, the call link on the right, a thin clay rule under both.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Practice name | yes | up to 60 characters |
+| `license` | Therapist and license line | yes | up to 120 characters |
+| `action` | Call link | yes | button words up to 40 characters, and a link |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Couples Therapy",
+  "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+  "action": {
+    "label": "Book a free 15-minute call",
+    "href": "/demos/therapy#call"
+  }
+}
+```
+
+## Couples therapy opening (`therapy-hero`)
+
+The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Headline across the page in a soft serif, the action in clay, a photo slot below.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `title` | Headline | yes | up to 90 characters |
+| `intro` | Sentence under the headline | yes | up to 160 characters |
+| `action` | The one action | yes | button words up to 40 characters, and a link |
+| `note` | Words under the action | yes | up to 120 characters |
+| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 16:9 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "title": "The same argument, for the fourth time this month.",
+  "intro": "Couples therapy for two people who are tired of going in circles.",
+  "action": {
+    "label": "Book a free 15-minute call",
+    "href": "/demos/therapy#call"
+  },
+  "note": "Either of you can book. You don't both need to be on the call."
+}
+```
+
+## Couples therapy moments (`therapy-moments`)
+
+A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Moments in italic serif between thin clay rules, in the reading column.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Moments | yes | 3 to 6 items, each up to 140 characters |
+| `closing` | Closing line | yes | up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Sound familiar?",
+  "items": [
+    "It starts with the dishwasher.",
+    "It ends with one of you leaving the room.",
+    "Nobody wins."
+  ],
+  "closing": "You have had this fight enough times to know all the lines."
+}
+```
+
+## Couples therapy letter (`therapy-letter`)
+
+A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): On a band of blush sand, in the reading column.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "If you're the one who got sent this link",
+  "paragraphs": [
+    "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+  ]
+}
+```
+
+## Couples therapy steps (`therapy-steps`)
+
+How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Steps stacked between thin rules; the length leads each one.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `steps` | Steps | yes | 2 to 4 items |
+| `steps[].length` | Length (such as 15 min) | yes | up to 16 characters |
+| `steps[].title` | Title | yes | up to 60 characters |
+| `steps[].text` | Words | yes | up to 360 characters |
+| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 16:9 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "How it works",
+  "steps": [
+    {
+      "length": "15 min",
+      "title": "A free call",
+      "text": "We talk on the phone and you ask what you want to ask."
+    },
+    {
+      "length": "75 min",
+      "title": "The first session",
+      "text": "Both of you come and we start with what each of you wants to change."
+    }
+  ]
+}
+```
+
+## Couples therapy about (`therapy-about`)
+
+A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The initials on a sand panel beside the words; they stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `initials` | Initials in the portrait block | yes | up to 3 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 460 characters |
+| `credential` | License line | yes | up to 120 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Hi, I'm a sample therapist.",
+  "initials": "ST",
+  "paragraphs": [
+    "I work with couples only."
+  ],
+  "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
+}
+```
+
+## Couples therapy fees (`therapy-fees`)
+
+What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Amounts in oversized serif beside their labels, between thin rules.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `rows` | Fees | yes | 1 to 4 items |
+| `rows[].amount` | Amount (such as $340) | yes | up to 12 characters |
+| `rows[].label` | What it is for | yes | up to 60 characters |
+| `rows[].detail` | Detail | yes | up to 80 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "What it costs",
+  "rows": [
+    {
+      "amount": "$100",
+      "label": "A sample session",
+      "detail": "50 minutes"
+    }
+  ],
+  "paragraphs": [
+    "These numbers are made up."
+  ]
+}
+```
+
+## Couples therapy questions (`therapy-questions`)
+
+A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Questions in serif between thin rules, each opening with a plus that turns to a minus.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Questions | yes | 1 to 8 items |
+| `items[].question` | Question | yes | up to 120 characters |
+| `items[].answer` | Answer | yes | up to 500 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.
+
+**Example:**
+
+```json
+{
+  "heading": "Questions",
+  "items": [
+    {
+      "question": "Do we both have to come?",
+      "answer": "For the sessions, yes."
+    }
+  ]
+}
+```
+
+## Couples therapy contact (`therapy-contact`)
+
+The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Fixed anchor:** `#call` (links can point to it; it cannot be changed).
+
+**Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone link works without it.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The call and the form on the left, what happens next on the right; they stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 160 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, and a link |
+| `formHeading` | Form heading | yes | up to 60 characters |
+| `fields` | Form fields | yes | 1 to 8 items |
+| `fields[].label` | Label | yes | up to 60 characters |
+| `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
+| `fields[].required` | The visitor must answer | no | yes or no |
+| `fields[].help` | Help line under the label | no | up to 120 characters |
+| `submitLabel` | Button | yes | up to 40 characters |
+| `successTitle` | Success heading | yes | up to 90 characters |
+| `successBody` | Success words | yes | up to 240 characters |
+| `nextHeading` | Heading for the next steps | yes | up to 40 characters |
+| `next` | What happens next | yes | 2 to 5 items, each up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Book a free 15-minute call",
+  "intro": "Either of you can book.",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "formHeading": "Or ask me to call you",
+  "fields": [
+    {
+      "label": "First name",
+      "type": "name",
+      "required": true
+    },
+    {
+      "label": "Phone or email",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submitLabel": "Ask for a call",
+  "successTitle": "Got it. I'll call you.",
+  "successBody": "Within one business day.",
+  "nextHeading": "What happens next",
+  "next": [
+    "I call you.",
+    "We talk for fifteen minutes."
+  ]
+}
+```
+
+## Couples therapy footer (`therapy-footer`)
+
+The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Espresso band with cream words; the emergency notice sits last and is as large as the body.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Practice name | yes | up to 60 characters |
+| `license` | Therapist and license line | yes | up to 120 characters |
+| `place` | City | yes | up to 60 characters |
+| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, and a link |
+| `emergency` | Emergency notice | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Couples Therapy",
+  "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+  "place": "Costa Mesa, California",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
 }
 ```

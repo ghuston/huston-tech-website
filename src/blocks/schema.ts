@@ -212,6 +212,12 @@ export type Placement = {
    * inside its parent box, and the wrapper would otherwise be that parent.
    */
   contents?: boolean;
+  /**
+   * Set only on a demo block (docs/demos.md): where it sits on a demo page (a page file with a `demo` key). `top` is the
+   * ribbon and the demo's own header (above `main#main`), `main` is the content, `bottom` is its footer. A demo block can be
+   * used on a demo page only, and a demo page takes only demo blocks, in that order.
+   */
+  demo?: "top" | "main" | "bottom";
 };
 
 export type Motion = ({ entrance: "default" } | { entrance: "none"; reason: string }) & {
@@ -278,6 +284,11 @@ export type PageData = {
   description: string;
   status: "live" | "archived";
   menu?: PageMenu;
+  /**
+   * Makes the page a sample site (docs/demos.md): it renders without this site's header, notice and footer (its own blocks
+   * draw them), is not indexed and is not in the sitemap. `id` is the demo's folder name and the path must be `/demos/<id>`.
+   */
+  demo?: { id: string };
   blocks: BlockInstance[];
 };
 

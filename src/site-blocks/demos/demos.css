@@ -1,0 +1,8 @@
+/*
+ * The sample sites' styles (docs/demos.md). Imported by DemoPage.tsx only, so the CSS reaches the /demos/<id> pages and no
+ * other page of the site. Each demo's file is scoped to its own `[data-demo="<id>"]` wrapper and defines its palette and
+ * type as --demo-* variables; shared.css (ribbon, form, photo slot) reads only those. A demo moves as one folder:
+ * delete its line here.
+ */
+@import "./shared/shared.css";
+@import "./therapy/therapy.css";

@@ -30,6 +30,11 @@
         "rule": "Where the page appears in the menu: { label, order, places }."
       },
       {
+        "key": "demo",
+        "required": false,
+        "rule": "Makes the page a sample site (docs/demos.md): { id }, the path must be /demos/<id>. It renders without the site's header and footer, is not indexed, and takes only demo blocks."
+      },
+      {
         "key": "blocks",
         "required": true,
         "rule": "The page's sections, in order: at most 20."
@@ -5367,6 +5372,1133 @@
           }
         ],
         "footnote": "A line of small print."
+      }
+    },
+    {
+      "type": "demos-index",
+      "title": "Sample sites",
+      "description": "A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Cards in a grid, two across on a wide screen.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Sample sites",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sample site",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Business name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "trade",
+                "kind": "text",
+                "label": "What it is, in a few words",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "blurb",
+                "kind": "text",
+                "label": "One sentence",
+                "required": true,
+                "max": 200
+              },
+              {
+                "name": "see",
+                "kind": "action",
+                "label": "See the site",
+                "required": true,
+                "labelMax": 30
+              },
+              {
+                "name": "edit",
+                "kind": "action",
+                "label": "Try editing it",
+                "required": true,
+                "labelMax": 30
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "The sample sites",
+        "items": [
+          {
+            "name": "Example Business",
+            "trade": "A made-up trade",
+            "blurb": "One sentence about the sample.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/therapy"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/therapy?try-it"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "demo-ribbon",
+      "title": "Sample-site ribbon",
+      "description": "The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One line on a dark band, wrapping on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "first",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; the ribbon is a notice, not a section.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "The made-up business's name",
+          "required": true,
+          "max": 60
+        }
+      ],
+      "example": {
+        "name": "Example Business"
+      }
+    },
+    {
+      "type": "demo-form",
+      "title": "Sample form",
+      "description": "A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The heading and the form in one narrow column, in the sample site's own colors.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; the form answers a tap.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": "Checking the answers and showing the success state need JavaScript. Without it the form cannot be submitted, which is the same as a real form that sends nothing.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Ask for a call back",
+        "intro": "This form is a demo.",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Send",
+        "successTitle": "Thank you. I'll be in touch.",
+        "successBody": "You'll hear back within one business day."
+      }
+    },
+    {
+      "type": "therapy-header",
+      "title": "Couples therapy header",
+      "description": "The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The name in a soft serif on the left, the call link on the right, a thin clay rule under both.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Practice name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "Therapist and license line",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Call link",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Couples Therapy",
+        "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+        "action": {
+          "label": "Book a free 15-minute call",
+          "href": "/demos/therapy#call"
+        }
+      }
+    },
+    {
+      "type": "therapy-hero",
+      "title": "Couples therapy opening",
+      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Headline across the page in a soft serif, the action in clay, a photo slot below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a chair by a window",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "title": "The same argument, for the fourth time this month.",
+        "intro": "Couples therapy for two people who are tired of going in circles.",
+        "action": {
+          "label": "Book a free 15-minute call",
+          "href": "/demos/therapy#call"
+        },
+        "note": "Either of you can book. You don't both need to be on the call."
+      }
+    },
+    {
+      "type": "therapy-moments",
+      "title": "Couples therapy moments",
+      "description": "A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Moments in italic serif between thin clay rules, in the reading column.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Moments",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 6
+          },
+          "of": {
+            "kind": "text",
+            "label": "Moment",
+            "required": true,
+            "max": 140
+          }
+        },
+        {
+          "name": "closing",
+          "kind": "text",
+          "label": "Closing line",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "heading": "Sound familiar?",
+        "items": [
+          "It starts with the dishwasher.",
+          "It ends with one of you leaving the room.",
+          "Nobody wins."
+        ],
+        "closing": "You have had this fight enough times to know all the lines."
+      }
+    },
+    {
+      "type": "therapy-letter",
+      "title": "Couples therapy letter",
+      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "On a band of blush sand, in the reading column.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 420
+          }
+        }
+      ],
+      "example": {
+        "heading": "If you're the one who got sent this link",
+        "paragraphs": [
+          "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+        ]
+      }
+    },
+    {
+      "type": "therapy-steps",
+      "title": "Couples therapy steps",
+      "description": "How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Steps stacked between thin rules; the length leads each one.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "length",
+                "kind": "text",
+                "label": "Length (such as 15 min)",
+                "required": true,
+                "max": 16
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 360
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: two cups",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "heading": "How it works",
+        "steps": [
+          {
+            "length": "15 min",
+            "title": "A free call",
+            "text": "We talk on the phone and you ask what you want to ask."
+          },
+          {
+            "length": "75 min",
+            "title": "The first session",
+            "text": "Both of you come and we start with what each of you wants to change."
+          }
+        ]
+      }
+    },
+    {
+      "type": "therapy-about",
+      "title": "Couples therapy about",
+      "description": "A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The initials on a sand panel beside the words; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "initials",
+          "kind": "text",
+          "label": "Initials in the portrait block",
+          "required": true,
+          "max": 3
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 460
+          }
+        },
+        {
+          "name": "credential",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 120
+        }
+      ],
+      "example": {
+        "heading": "Hi, I'm a sample therapist.",
+        "initials": "ST",
+        "paragraphs": [
+          "I work with couples only."
+        ],
+        "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
+      }
+    },
+    {
+      "type": "therapy-fees",
+      "title": "Couples therapy fees",
+      "description": "What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Amounts in oversized serif beside their labels, between thin rules.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Fees",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Fee",
+            "required": true,
+            "fields": [
+              {
+                "name": "amount",
+                "kind": "text",
+                "label": "Amount (such as $340)",
+                "required": true,
+                "max": 12
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it is for",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Detail",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 420
+          }
+        }
+      ],
+      "example": {
+        "heading": "What it costs",
+        "rows": [
+          {
+            "amount": "$100",
+            "label": "A sample session",
+            "detail": "50 minutes"
+          }
+        ],
+        "paragraphs": [
+          "These numbers are made up."
+        ]
+      }
+    },
+    {
+      "type": "therapy-questions",
+      "title": "Couples therapy questions",
+      "description": "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Questions in serif between thin rules, each opening with a plus that turns to a minus.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 500
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "Do we both have to come?",
+            "answer": "For the sessions, yes."
+          }
+        ]
+      }
+    },
+    {
+      "type": "therapy-contact",
+      "title": "Couples therapy contact",
+      "description": "The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The call and the form on the left, what happens next on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "call",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "formHeading",
+          "kind": "text",
+          "label": "Form heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for the next steps",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Step",
+            "required": true,
+            "max": 240
+          }
+        }
+      ],
+      "example": {
+        "heading": "Book a free 15-minute call",
+        "intro": "Either of you can book.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "formHeading": "Or ask me to call you",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Ask for a call",
+        "successTitle": "Got it. I'll call you.",
+        "successBody": "Within one business day.",
+        "nextHeading": "What happens next",
+        "next": [
+          "I call you.",
+          "We talk for fifteen minutes."
+        ]
+      }
+    },
+    {
+      "type": "therapy-footer",
+      "title": "Couples therapy footer",
+      "description": "The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Espresso band with cream words; the emergency notice sits last and is as large as the body.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Practice name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "Therapist and license line",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "emergency",
+          "kind": "text",
+          "label": "Emergency notice",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "name": "Example Couples Therapy",
+        "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+        "place": "Costa Mesa, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
     }
   ],

@@ -192,6 +192,19 @@ Each section below is one block you can place on a page. The list says what each
 - **Questions people ask**: A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.
 - **Custom systems case studies**: A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.
 - **Agency experience**: A heading and a sentence, a list of short snapshots of earlier work with a fading line between them, and small print.
+- **Sample sites**: A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+- **Sample-site ribbon**: The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+- **Sample form**: A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.
+- **Couples therapy header**: The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.
+- **Couples therapy opening**: The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).
+- **Couples therapy moments**: A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.
+- **Couples therapy letter**: A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.
+- **Couples therapy steps**: How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
+- **Couples therapy about**: A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
+- **Couples therapy fees**: What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+- **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+- **Couples therapy contact**: The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+- **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

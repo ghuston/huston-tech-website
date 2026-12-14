@@ -61,7 +61,7 @@ export type Context = {
 };
 export type PageFile = { file: string; data: unknown; error?: string };
 
-export const PAGE_KEYS = ["path", "title", "description", "status", "menu", "blocks"];
+export const PAGE_KEYS = ["path", "title", "description", "status", "menu", "demo", "blocks"];
 const MENU_KEYS = ["label", "order", "places"];
 /** Optional menu fields: `anchor` makes the link `path#anchor`. */
 const MENU_OPTIONAL_KEYS = ["anchor"];
@@ -725,7 +725,19 @@ function checkMenu(menu: unknown, file: string, out: string[]): void {
   }
 }
 
-function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<string, AnyBlockDefinition>, ctx: Context, out: string[]): void {
+/** A demo page's `demo` key: `{ id }`, the id a lowercase word, and the path `/demos/<id>`; a demo has no menu entry. */
+function checkDemo(demo: unknown, path: string, hasMenu: boolean, file: string, out: string[]): void {
+  if (!isRecord(demo) || Object.keys(demo).some((key) => key !== "id")) {
+    out.push(`${file}: "demo" must be an object with only "id".`);
+    return;
+  }
+  const id = demo["id"];
+  if (typeof id !== "string" || !KEBAB_RE.test(id)) out.push(`${file}: demo "id" must be lowercase letters, numbers and hyphens, starting with a letter (like therapy).`);
+  else if (path !== "" && path !== `/demos/${id}`) out.push(`${file}: a demo page's path must be /demos/${id}; this one is ${path}.`);
+  if (hasMenu) out.push(`${file}: a demo page has no menu entry; the demos index page links to it.`);
+}
+
+function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<string, AnyBlockDefinition>, ctx: Context, out: string[], demo = false): void {
   if (!Array.isArray(blocks)) {
     out.push(`${file}: "blocks" must be a list.`);
     return;
@@ -780,10 +792,19 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
   const total = blocks.length;
   const perType = new Map<string, number>();
   const focal: { index: number; type: string }[] = [];
+  const REGION_ORDER = { top: 0, main: 1, bottom: 2 } as const;
+  let regionSoFar = 0;
   for (const { index, def } of known) {
     const n = index + 1;
     const where = `${file}, block ${n} (${def.type})`;
     const { position, maxPerPage, onlyOn } = def.placement;
+    const region = def.placement.demo;
+    if (region !== undefined && !demo) out.push(`${where}: "${def.type}" is a demo block, so it can only be used on a demo page (a page file with a "demo" key).`);
+    if (demo && region === undefined) out.push(`${where}: a demo page is built only from demo blocks; "${def.type}" is not one.`);
+    if (demo && region !== undefined) {
+      if (REGION_ORDER[region] < regionSoFar) out.push(`${where}: on a demo page the blocks go top (ribbon, header), then main, then bottom (footer); "${def.type}" is a ${region} block and comes too late.`);
+      regionSoFar = Math.max(regionSoFar, REGION_ORDER[region]);
+    }
     if (onlyOn !== undefined && path !== onlyOn) out.push(`${where}: "${def.type}" can only be used on the page ${onlyOn}; this page is ${path === "" ? "missing its path" : path}.`);
     if (index === 0 && position !== "first") out.push(`${where}: a page must open with ${firstTypes.length === 1 ? `a "${firstTypes[0]}" block` : `one of: ${firstTypes.join(", ")}`}; this page opens with "${def.type}".`);
     if (index > 0 && position === "first") out.push(`${where}: "${def.type}" opens a page, so it can only be block 1; it is block ${n}.`);
@@ -793,6 +814,7 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
     if (seenOfType === maxPerPage + 1) out.push(`${where}: a page takes at most ${count(maxPerPage, "block", "blocks")} of type "${def.type}".`);
     if (def.motion.signature !== undefined) focal.push({ index, type: def.type });
   }
+  if (demo && !known.some(({ def }) => def.placement.demo === "main")) out.push(`${file}: a demo page needs at least one main block.`);
   if (focal.length > 1) {
     const second = focal[1] as { index: number; type: string };
     out.push(`${file}, block ${second.index + 1} (${second.type}): a page may have only one focal animation, and block ${(focal[0] as { index: number }).index + 1} already has it.`);
@@ -865,7 +887,7 @@ export function validatePages(
   let headerLinks = 0;
   for (const { file, data, path } of readable) {
     for (const key of Object.keys(data)) if (!PAGE_KEYS.includes(key)) out.push(`${file}: "${key}" is not a page field. A page has: ${PAGE_KEYS.join(", ")}.`);
-    for (const key of PAGE_KEYS) if (key !== "menu" && data[key] === undefined) out.push(`${file}: "${key}" is missing.`);
+    for (const key of PAGE_KEYS) if (key !== "menu" && key !== "demo" && data[key] === undefined) out.push(`${file}: "${key}" is missing.`);
 
     if (data["path"] !== undefined) {
       if (typeof data["path"] !== "string") out.push(`${file}: "path" must be text.`);
@@ -888,7 +910,8 @@ export function validatePages(
       const menu = data["menu"];
       if (status === "live" && isRecord(menu) && Array.isArray(menu["places"]) && menu["places"].includes("header")) headerLinks += 1;
     }
-    if (data["blocks"] !== undefined) checkBlocks(file, path, data["blocks"], defs, ctx, out);
+    if (data["demo"] !== undefined) checkDemo(data["demo"], path, data["menu"] !== undefined, file, out);
+    if (data["blocks"] !== undefined) checkBlocks(file, path, data["blocks"], defs, ctx, out, data["demo"] !== undefined);
   }
 
   out.push(...duplicateSeoProblems([], liveSeoEntries(files)));

@@ -1,0 +1,26 @@
+import { field } from "@/edit-mode/markers";
+import type { BlockProps } from "@/blocks/types";
+import type { ContentOf } from "@/blocks/schema";
+import type { therapyQuestionsDefinition } from "./definition";
+
+export function TherapyQuestionsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyQuestionsDefinition.fields>>) {
+  return (
+    <section id={anchor} aria-labelledby={headingId} className="ss-section">
+      <div className="ss-col">
+        <h2 id={headingId} className="ss-h2" {...field("/heading")}>
+          {content.heading}
+        </h2>
+        <div className="ss-faq">
+          {content.items.map((item, index) => (
+            <details key={index}>
+              <summary>
+                <span {...field(`/items/${index}/question`)}>{item.question}</span>
+              </summary>
+              <p {...field(`/items/${index}/answer`)}>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

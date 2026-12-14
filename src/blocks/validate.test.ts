@@ -270,3 +270,33 @@ describe("a hidden section", () => {
     assert.ok(validatePages([withHidden(false), contact], registry, repo).some((p) => p.includes('"hidden" must be true')));
   });
 });
+
+describe("demo pages (docs/demos.md)", () => {
+  const demoDef = (type: string, demo: "top" | "main" | "bottom", position: "first" | "any" = "any"): AnyBlockDefinition => ({ ...hero(), type, placement: { position, maxPerPage: 1, rhythm: "flush" as never, demo } });
+  const registry = [first, demoDef("d-ribbon", "top", "first"), demoDef("d-body", "main"), demoDef("d-foot", "bottom")];
+  const block = (type: string) => ({ type, content: { heading: "x" } });
+  const demoPage = (extra: Record<string, unknown>, blocks = ["d-ribbon", "d-body", "d-foot"]) => ({
+    file: "demos--sample.json",
+    data: { path: "/demos/sample", title: "t", description: "d", status: "live", demo: { id: "sample" }, blocks: blocks.map(block), ...extra },
+  });
+  const files = (demo: ReturnType<typeof demoPage>) => [page("/", "home.json", "first"), page("/contact", "contact.json", "first"), demo];
+  const problems = (demo: ReturnType<typeof demoPage>) => validatePages(files(demo), registry, repo);
+
+  it("takes a demo page of demo blocks in top, main, bottom order", () => {
+    assert.deepEqual(problems(demoPage({})), []);
+  });
+  it("needs the path /demos/<id> and no menu entry", () => {
+    has(problems({ ...demoPage({}), file: "demos--other.json", data: { ...demoPage({}).data, path: "/demos/other" } }), "path must be /demos/sample");
+    has(problems(demoPage({ menu: { label: "A", order: 1, places: ["header"] } })), "no menu entry");
+    has(problems(demoPage({ demo: { id: "Bad Id" } })), 'demo "id"');
+    has(problems(demoPage({ demo: { id: "sample", more: 1 } })), 'only "id"');
+  });
+  it("refuses ordinary blocks on a demo page, and demo blocks anywhere else", () => {
+    has(problems(demoPage({}, ["d-ribbon", "first", "d-body"])), "built only from demo blocks");
+    has(validatePages([page("/", "home.json", "first"), page("/contact", "contact.json", "first"), { file: "x.json", data: { path: "/x", title: "t", description: "d", status: "live", blocks: [block("d-ribbon")] } }], registry, repo), "only be used on a demo page");
+  });
+  it("keeps the order and needs a main block", () => {
+    has(problems(demoPage({}, ["d-ribbon", "d-foot", "d-body"])), "comes too late");
+    has(problems(demoPage({}, ["d-ribbon", "d-foot"])), "at least one main block");
+  });
+});
