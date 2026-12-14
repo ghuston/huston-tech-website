@@ -1,0 +1,35 @@
+import { field } from "@/edit-mode/markers";
+import type { BlockProps } from "@/blocks/types";
+import type { ContentOf } from "@/blocks/schema";
+import type { fitnessStepsDefinition } from "./definition";
+
+export function FitnessStepsBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof fitnessStepsDefinition.fields>>) {
+  const Heading = primary ? "h1" : "h2";
+  return (
+    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-steps">
+      <div className="lh-wide">
+        <Heading id={headingId} className="lh-h2" {...field("/heading")}>
+          {content.heading}
+        </Heading>
+        <p className="lh-p lh-steps-intro" {...field("/intro")}>
+          {content.intro}
+        </p>
+        <ol className="lh-step-list">
+          {content.steps.map((step, index) => (
+            <li key={index}>
+              <span className="lh-step-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="lh-h3" {...field(`/steps/${index}/title`)}>
+                  {step.title}
+                </h3>
+                <p {...field(`/steps/${index}/body`)}>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

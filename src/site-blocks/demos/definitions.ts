@@ -13,6 +13,16 @@ import { therapyLetterDefinition } from "./therapy/letter/definition.ts";
 import { therapyMomentsDefinition } from "./therapy/moments/definition.ts";
 import { therapyQuestionsDefinition } from "./therapy/questions/definition.ts";
 import { therapyStepsDefinition } from "./therapy/steps/definition.ts";
+import { fitnessHeaderDefinition } from "./fitness/header/definition.ts";
+import { fitnessHeroDefinition } from "./fitness/hero/definition.ts";
+import { fitnessRoomDefinition } from "./fitness/room/definition.ts";
+import { fitnessStepsDefinition } from "./fitness/steps/definition.ts";
+import { fitnessCoachesDefinition } from "./fitness/coaches/definition.ts";
+import { fitnessPricesDefinition } from "./fitness/prices/definition.ts";
+import { fitnessVisitDefinition } from "./fitness/visit/definition.ts";
+import { fitnessQuestionsDefinition } from "./fitness/questions/definition.ts";
+import { fitnessBookDefinition } from "./fitness/book/definition.ts";
+import { fitnessFooterDefinition } from "./fitness/footer/definition.ts";
 
 import { homeServicesHeaderDefinition } from "./home-services/header/definition.ts";
 import { homeServicesHeroDefinition } from "./home-services/hero/definition.ts";
@@ -55,4 +65,18 @@ const homeServices: AnyBlockDefinition[] = [
   homeServicesFooterDefinition,
 ];
 
-export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...homeServices];
+
+const fitness: AnyBlockDefinition[] = [
+  fitnessHeaderDefinition,
+  fitnessHeroDefinition,
+  fitnessRoomDefinition,
+  fitnessStepsDefinition,
+  fitnessCoachesDefinition,
+  fitnessPricesDefinition,
+  fitnessVisitDefinition,
+  fitnessQuestionsDefinition,
+  fitnessBookDefinition,
+  fitnessFooterDefinition,
+];
+
+export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices];

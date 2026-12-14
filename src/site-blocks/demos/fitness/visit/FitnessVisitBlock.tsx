@@ -1,0 +1,35 @@
+import { field } from "@/edit-mode/markers";
+import type { BlockProps } from "@/blocks/types";
+import type { ContentOf } from "@/blocks/schema";
+import type { fitnessVisitDefinition } from "./definition";
+
+export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessVisitDefinition.fields>>) {
+  return (
+    <section id={anchor} aria-labelledby={headingId} className="lh-section">
+      <div className="lh-wide lh-visit">
+        <div>
+          <h2 id={headingId} className="lh-h2" {...field("/bringHeading")}>
+            {content.bringHeading}
+          </h2>
+          <ul className="lh-checks">
+            {content.bring.map((item, index) => (
+              <li key={index} {...field(`/bring/${index}`)}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="lh-h2" {...field("/parkHeading")}>
+            {content.parkHeading}
+          </h2>
+          {content.parking.map((line, index) => (
+            <p key={index} className="lh-p" {...field(`/parking/${index}`)}>
+              {line}
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

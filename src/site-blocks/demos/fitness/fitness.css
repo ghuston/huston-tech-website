@@ -1,0 +1,606 @@
+/*
+ * Longhand Strength (a made-up strength studio; docs/demos.md). Palette: charcoal, off-white, one hot accent (signal orange).
+ * Contrast (WCAG 2.2): charcoal #1b1b1d on off-white #f4f1ea 15.9, on tint #e6e1d6 13.4; off-white on charcoal 15.9;
+ * soft ink #45454a on off-white 8.7, on tint 7.4; charcoal on orange #ff5a1f 6.2 (buttons); orange on charcoal 6.2
+ * (numerals and the phone number); off-white on the dark band's soft text #cfcac0 is 11.1. Orange is never text on off-white.
+ * Type: Outfit at 700 for every heading, numeral and the buttons (the design check allows 400 to 700, so no 800), Inter for
+ * the rest; the schedule's times are set in Outfit too.
+ */
+[data-demo="fitness"] {
+  --demo-bg: #f4f1ea;
+  --demo-ink: #1b1b1d;
+  --demo-ink-soft: #45454a;
+  --demo-accent: #ff5a1f;
+  --demo-accent-deep: #ff8250;
+  --demo-accent-ink: #1b1b1d;
+  --demo-tint: #e6e1d6;
+  --demo-field-bg: #fbf9f4;
+  --demo-photo-bg: #2a2a2d;
+  --demo-ribbon-bg: #ff5a1f;
+  --demo-ribbon-ink: #1b1b1d;
+  --demo-focus: #1b1b1d;
+  --demo-display: var(--hl-outfit), system-ui, sans-serif;
+  --demo-sans: var(--font-inter), system-ui, sans-serif;
+  --demo-radius: 0;
+}
+body:has([data-demo="fitness"]) {
+  background: #1b1b1d;
+}
+body:has([data-demo="fitness"]) > a[href="#main"] {
+  background: #ff5a1f;
+  color: #1b1b1d;
+}
+
+.lh-wide {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+.lh-narrow {
+  max-width: 48rem;
+}
+[data-demo="fitness"] :is(.lh-h1, .lh-h2, .lh-h3, .lh-name, .lh-fact-num, .lh-step-num, .lh-initials, .lh-amount, .lh-plan-name, .lh-button, .lh-header-link, .lh-phone, .lh-table th, .lh-faq summary) {
+  font-family: var(--demo-display);
+  font-weight: 700;
+}
+.lh-h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8.6vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lh-h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.lh-h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+.lh-p {
+  margin: 0 0 1rem;
+  max-width: 40rem;
+}
+.lh-section {
+  padding: clamp(3.25rem, 8vw, 6rem) 0;
+}
+.lh-tint {
+  background: var(--demo-tint);
+}
+.lh-dark,
+.lh-header,
+.lh-hero,
+.lh-footer {
+  background: #1b1b1d;
+  color: #f4f1ea;
+}
+.lh-dark :focus-visible,
+.lh-header :focus-visible,
+.lh-hero .lh-hero-top :focus-visible,
+.lh-footer :focus-visible {
+  outline-color: #ff5a1f;
+}
+.lh-dark a,
+.lh-footer a,
+.lh-hero-top a {
+  color: inherit;
+}
+
+/* Header */
+.lh-header {
+  border-top: 0.5rem solid #ff5a1f;
+}
+.lh-header-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+  padding: 1rem 0;
+}
+.lh-name {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.lh-place {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  color: #cfcac0;
+}
+.lh-header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 2px solid #f4f1ea;
+  color: #f4f1ea;
+  text-decoration: none;
+  transition: background-color var(--duration-feedback) var(--ease-site), color var(--duration-feedback) var(--ease-site);
+}
+.lh-header-link:hover {
+  background: #f4f1ea;
+  color: #1b1b1d;
+}
+
+/* Hero */
+.lh-hero {
+  padding: clamp(2.75rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem);
+}
+.lh-hero-top {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 62rem) {
+  .lh-hero-top {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.lh-lede {
+  margin: 1.5rem 0 1.75rem;
+  max-width: 36rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #e6e1d6;
+}
+.lh-action-row {
+  margin: 0;
+}
+.lh-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  background: var(--demo-accent);
+  color: var(--demo-accent-ink);
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: background-color var(--duration-feedback) var(--ease-site);
+}
+.lh-hero-top a.lh-button {
+  color: var(--demo-accent-ink);
+}
+.lh-button:hover {
+  background: var(--demo-accent-deep);
+}
+.lh-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.9375rem;
+  color: #cfcac0;
+}
+.lh-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 62rem) {
+  .lh-facts {
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+}
+.lh-facts li {
+  display: grid;
+  gap: 0.1rem;
+}
+.lh-fact-num {
+  font-size: clamp(3.5rem, 8vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #ff5a1f;
+}
+.lh-fact-label {
+  font-size: 0.9375rem;
+  color: #e6e1d6;
+}
+
+/* The schedule: an off-white panel; a real table that scrolls sideways in a labelled region on a phone. */
+.lh-schedule {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #f4f1ea;
+  color: #1b1b1d;
+}
+.lh-schedule .lh-schedule-h {
+  margin-bottom: 0.4rem;
+}
+.lh-hint {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--demo-ink-soft);
+}
+@media (min-width: 62rem) {
+  .lh-hint {
+    display: none;
+  }
+}
+.lh-scroll {
+  overflow-x: auto;
+  border-top: 4px solid #1b1b1d;
+}
+.lh-scroll:focus-visible {
+  outline: 3px solid #1b1b1d;
+  outline-offset: 2px;
+}
+.lh-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.lh-table caption {
+  padding: 0.75rem 0;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--demo-ink-soft);
+}
+.lh-table th,
+.lh-table td {
+  padding: 0.8rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #b9b3a6;
+}
+.lh-table thead th {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 3px solid #1b1b1d;
+}
+.lh-table tbody th {
+  font-size: 1.125rem;
+  white-space: nowrap;
+  background: #f4f1ea;
+}
+.lh-table thead th:first-child,
+.lh-table tbody th {
+  position: sticky;
+  left: 0;
+  background: #f4f1ea;
+}
+.lh-table tbody tr:nth-child(even) td {
+  background: #ebe7dc;
+}
+.lh-table-note {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--demo-ink-soft);
+}
+
+/* The room */
+.lh-room-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 44rem) {
+  .lh-room-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+.lh-room figure {
+  margin: 0;
+}
+.lh-photo {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 44rem) {
+  .lh-photo {
+    aspect-ratio: 4 / 5;
+  }
+}
+.lh-room figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--demo-ink-soft);
+}
+.lh-art .lh-f-wall {
+  fill: #2a2a2d;
+}
+.lh-art .lh-f-floor {
+  fill: #3b3a3d;
+}
+.lh-art .lh-f-steel {
+  fill: #8c8a86;
+}
+.lh-art .lh-f-bar {
+  fill: #cfcac0;
+}
+.lh-art .lh-f-plate {
+  fill: #111112;
+}
+.lh-art .lh-f-plate-2 {
+  fill: #4a4a4e;
+}
+.lh-art .lh-f-hot {
+  fill: #ff5a1f;
+}
+.lh-art .lh-f-bench {
+  fill: #4a4a4e;
+}
+.lh-art .lh-f-chalk {
+  fill: #f4f1ea;
+}
+.lh-art .lh-f-chalk-shadow {
+  fill: #151516;
+}
+.lh-art .lh-f-window {
+  fill: #f1dcc0;
+}
+.lh-art .lh-f-light {
+  fill: #5c564d;
+}
+
+/* Steps */
+.lh-steps-intro {
+  color: #e6e1d6;
+}
+.lh-step-list {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+.lh-step-list li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #5a5a5e;
+}
+@media (min-width: 44rem) {
+  .lh-step-list li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .lh-step-list li > div {
+    max-width: 40rem;
+  }
+}
+.lh-step-num {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: #ff5a1f;
+}
+.lh-step-list p {
+  margin: 0;
+  color: #e6e1d6;
+}
+
+/* Coaches */
+.lh-coaches {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 44rem) {
+  .lh-coaches {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+.lh-coaches p {
+  margin: 0;
+  max-width: 24rem;
+}
+.lh-initials {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-bottom: 1rem;
+  background: #1b1b1d;
+  color: #ff5a1f;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+.lh-coaches li:nth-child(2) .lh-initials {
+  background: #ff5a1f;
+  color: #1b1b1d;
+}
+
+/* Prices */
+.lh-plans {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 52rem) {
+  .lh-plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.lh-plans li {
+  padding: 1.5rem;
+  background: #f4f1ea;
+  border-top: 6px solid #1b1b1d;
+}
+.lh-plans li:first-child {
+  background: #1b1b1d;
+  color: #f4f1ea;
+  border-top-color: #ff5a1f;
+}
+.lh-plan-name {
+  margin: 0;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lh-plan-price {
+  margin: 0.75rem 0 0.5rem;
+}
+.lh-amount {
+  font-size: clamp(3.5rem, 7vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.lh-plans li:first-child .lh-amount {
+  color: #ff5a1f;
+}
+.lh-per {
+  font-size: 1rem;
+}
+.lh-plans li > p:last-child {
+  margin: 0;
+}
+.lh-plan-note {
+  margin: 1.5rem 0 0;
+  color: var(--demo-ink-soft);
+}
+
+/* What to bring and parking */
+.lh-visit {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 52rem) {
+  .lh-visit {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+.lh-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+.lh-checks li {
+  position: relative;
+  padding-left: 2rem;
+}
+.lh-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid #1b1b1d;
+  background: #ff5a1f;
+}
+
+/* Questions */
+.lh-faq details {
+  border-top: 2px solid #1b1b1d;
+}
+.lh-faq details:last-child {
+  border-bottom: 2px solid #1b1b1d;
+}
+.lh-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.lh-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lh-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.lh-faq details[open] summary::after {
+  content: "\2212";
+}
+.lh-faq details p {
+  margin: 0 0 1.25rem;
+  max-width: 38rem;
+}
+
+/* Booking */
+.lh-book-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 56rem) {
+  .lh-book-grid {
+    grid-template-columns: 1fr 26rem;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+.lh-book .lh-p {
+  color: #e6e1d6;
+}
+.lh-phone {
+  margin: 1.5rem 0 0.25rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.lh-phone a {
+  color: #ff5a1f;
+  text-decoration: none;
+}
+.lh-mail {
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+.lh-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #f4f1ea;
+  color: #1b1b1d;
+}
+.lh-card .lh-h3 {
+  font-size: 1.6rem;
+}
+.lh-card :focus-visible {
+  outline-color: #1b1b1d;
+}
+
+/* Footer */
+.lh-footer {
+  padding: 2.5rem 0 2rem;
+  border-top: 0.5rem solid #ff5a1f;
+}
+.lh-footer-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.lh-footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+.lh-footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.lh-health {
+  margin: 1.25rem auto 0;
+  font-size: 0.9375rem;
+  color: #cfcac0;
+}

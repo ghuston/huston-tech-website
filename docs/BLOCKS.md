@@ -3237,6 +3237,450 @@ The sample therapist's footer: the practice name, the license line, the city, th
 }
 ```
 
+## Strength studio header (`fitness-header`)
+
+The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Name in heavy type on charcoal with a hot orange bar, the booking link on the right.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Studio name | yes | up to 40 characters |
+| `place` | City line | yes | up to 60 characters |
+| `action` | Booking link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Strength",
+  "place": "Small-group strength, Costa Mesa",
+  "action": {
+    "label": "Book a free first session",
+    "href": "/demos/fitness#book"
+  }
+}
+```
+
+## Strength studio opening and schedule (`fitness-hero`)
+
+The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Charcoal band, heavy headline, orange action; the schedule sits in an off-white panel below.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `title` | Headline | yes | up to 100 characters |
+| `intro` | Sentence under the headline | yes | up to 200 characters |
+| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the action | yes | up to 120 characters |
+| `facts` | Big numbers | yes | 2 to 3 items |
+| `facts[].number` | Number | yes | up to 6 characters |
+| `facts[].label` | What it counts | yes | up to 40 characters |
+| `scheduleHeading` | Schedule heading | yes | up to 60 characters |
+| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
+| `hint` | Hint for small screens | yes | up to 60 characters |
+| `timeHeader` | Heading of the time column | yes | up to 20 characters |
+| `days` | Day columns | yes | 2 to 7 items, each up to 12 characters |
+| `rows` | Time rows | yes | 1 to 8 items |
+| `rows[].time` | Start time | yes | up to 12 characters |
+| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items, each up to 18 characters |
+| `scheduleNote` | Words under the table | yes | up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "title": "Strength training for people who haven't lifted since high school.",
+  "intro": "Small groups, a coach on every lift.",
+  "action": {
+    "label": "Book a free first session",
+    "href": "/demos/fitness#book"
+  },
+  "note": "No card needed.",
+  "facts": [
+    {
+      "number": "6",
+      "label": "people per class, at most"
+    },
+    {
+      "number": "50",
+      "label": "minutes"
+    }
+  ],
+  "scheduleHeading": "This week's classes",
+  "caption": "Class times, Monday to Saturday",
+  "hint": "Swipe sideways for the rest of the week",
+  "timeHeader": "Time",
+  "days": [
+    "Mon",
+    "Tue"
+  ],
+  "rows": [
+    {
+      "time": "6:00 am",
+      "cells": [
+        "Foundations",
+        "Squat"
+      ]
+    }
+  ],
+  "scheduleNote": "Sundays we are closed."
+}
+```
+
+## Strength studio room photos (`fitness-room`)
+
+Three photo slots of the room: the racks, the plates and chalk, and the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Three tall photos side by side on a wide screen, stacked on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `racksImage` | Photo: the racks | no | a picture under /images/ with real alt text, shape 4:5 |
+| `racksCaption` | Caption for the racks | yes | up to 80 characters |
+| `platesImage` | Photo: plates and chalk | no | a picture under /images/ with real alt text, shape 4:5 |
+| `platesCaption` | Caption for the plates | yes | up to 80 characters |
+| `floorImage` | Photo: the empty floor in morning light | no | a picture under /images/ with real alt text, shape 4:5 |
+| `floorCaption` | Caption for the floor | yes | up to 80 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "The room",
+  "racksCaption": "Four racks.",
+  "platesCaption": "Plates and chalk.",
+  "floorCaption": "The floor before class."
+}
+```
+
+## Strength studio first session (`fitness-steps`)
+
+What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Giant numerals in orange beside each step on a charcoal band.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `steps` | Steps | yes | 2 to 6 items |
+| `steps[].title` | Step name | yes | up to 50 characters |
+| `steps[].body` | What happens | yes | up to 260 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Your first session",
+  "intro": "About an hour.",
+  "steps": [
+    {
+      "title": "Arrive",
+      "body": "Come ten minutes early."
+    },
+    {
+      "title": "Move",
+      "body": "We start light."
+    }
+  ]
+}
+```
+
+## Strength studio coaches (`fitness-coaches`)
+
+The coaches as initials blocks (never faces), each with a name and one line in their own words.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Square initials blocks in orange and charcoal, with the line under each name.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `coaches` | Coaches | yes | 1 to 4 items |
+| `coaches[].initials` | Initials | yes | up to 3 characters |
+| `coaches[].name` | Name | yes | up to 40 characters |
+| `coaches[].line` | One line, in their words | yes | up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Coaches",
+  "coaches": [
+    {
+      "initials": "AB",
+      "name": "Sample Coach",
+      "line": "I like a clean rep."
+    }
+  ]
+}
+```
+
+## Strength studio prices (`fitness-prices`)
+
+What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Three columns of heavy numerals on cards; they stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `plans` | Plans | yes | 1 to 3 items |
+| `plans[].name` | Plan name | yes | up to 40 characters |
+| `plans[].amount` | Amount (such as $99) | yes | up to 8 characters |
+| `plans[].per` | Per what | yes | up to 24 characters |
+| `plans[].detail` | Detail | yes | up to 160 characters |
+| `note` | Words under the prices | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Prices",
+  "plans": [
+    {
+      "name": "A sample plan",
+      "amount": "$100",
+      "per": "a month",
+      "detail": "Made up."
+    }
+  ],
+  "note": "These numbers are made up."
+}
+```
+
+## Strength studio what to bring and parking (`fitness-visit`)
+
+Two plain columns: what to bring to a first session, and where to park and how to find the door.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A checklist with square ticks beside a plain list of directions.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `bringHeading` | Heading for what to bring | yes | up to 40 characters |
+| `bring` | What to bring | yes | 2 to 7 items, each up to 120 characters |
+| `parkHeading` | Heading for parking | yes | up to 40 characters |
+| `parking` | Parking and finding us | yes | 1 to 5 items, each up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "bringHeading": "Bring",
+  "bring": [
+    "Water",
+    "Flat shoes"
+  ],
+  "parkHeading": "Parking",
+  "parking": [
+    "Free lot behind the building."
+  ]
+}
+```
+
+## Strength studio questions (`fitness-questions`)
+
+Five questions a nervous first-timer asks, each opening to a short plain answer.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Heavy question lines between thin rules; each opens in place.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Questions | yes | 3 to 8 items |
+| `items[].question` | Question | yes | up to 100 characters |
+| `items[].answer` | Answer | yes | up to 420 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Questions",
+  "items": [
+    {
+      "question": "A sample question?",
+      "answer": "A sample answer."
+    },
+    {
+      "question": "Another sample question?",
+      "answer": "Another sample answer."
+    },
+    {
+      "question": "A third sample question?",
+      "answer": "A third sample answer."
+    }
+  ]
+}
+```
+
+## Strength studio booking (`fitness-book`)
+
+The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Fixed anchor:** `#book` (links can point to it; it cannot be changed).
+
+**Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone and email links work without it.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Heavy heading and the contact lines on the left, the form in an off-white card on the right; they stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `formHeading` | Form heading | yes | up to 60 characters |
+| `fields` | Form fields | yes | 1 to 8 items |
+| `fields[].label` | Label | yes | up to 60 characters |
+| `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
+| `fields[].required` | The visitor must answer | no | yes or no |
+| `fields[].help` | Help line under the label | no | up to 120 characters |
+| `submitLabel` | Button | yes | up to 40 characters |
+| `successTitle` | Success heading | yes | up to 90 characters |
+| `successBody` | Success words | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Book a free first session",
+  "intro": "Tell us when.",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "email": {
+    "label": "hello@example.example",
+    "href": "mailto:hello@example.example"
+  },
+  "formHeading": "Pick a time",
+  "fields": [
+    {
+      "label": "First name",
+      "type": "name",
+      "required": true
+    },
+    {
+      "label": "Phone or email",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submitLabel": "Ask for a spot",
+  "successTitle": "You're on the list.",
+  "successBody": "We'll confirm by text."
+}
+```
+
+## Strength studio footer (`fitness-footer`)
+
+The sample studio's footer: the name, the city, the phone number and one health line.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Charcoal band with the name in heavy type; the health line sits last.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Studio name | yes | up to 40 characters |
+| `place` | City | yes | up to 60 characters |
+| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `health` | Health line | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Strength",
+  "place": "Costa Mesa, California",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "health": "Check with your doctor before you start something new."
+}
+```
+
 ## Home services header (`home-services-header`)
 
 The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.

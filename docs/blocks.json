@@ -6502,6 +6502,1026 @@
       }
     },
     {
+      "type": "fitness-header",
+      "title": "Strength studio header",
+      "description": "The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Name in heavy type on charcoal with a hot orange bar, the booking link on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Booking link",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Strength",
+        "place": "Small-group strength, Costa Mesa",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#book"
+        }
+      }
+    },
+    {
+      "type": "fitness-hero",
+      "title": "Strength studio opening and schedule",
+      "description": "The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Charcoal band, heavy headline, orange action; the schedule sits in an off-white panel below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 100
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "facts",
+          "kind": "list",
+          "label": "Big numbers",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Number",
+            "required": true,
+            "fields": [
+              {
+                "name": "number",
+                "kind": "text",
+                "label": "Number",
+                "required": true,
+                "max": 6
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it counts",
+                "required": true,
+                "max": 40
+              }
+            ]
+          }
+        },
+        {
+          "name": "scheduleHeading",
+          "kind": "text",
+          "label": "Schedule heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "caption",
+          "kind": "text",
+          "label": "Table caption (read aloud, shown above the table)",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "hint",
+          "kind": "text",
+          "label": "Hint for small screens",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "timeHeader",
+          "kind": "text",
+          "label": "Heading of the time column",
+          "required": true,
+          "max": 20
+        },
+        {
+          "name": "days",
+          "kind": "list",
+          "label": "Day columns",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "text",
+            "label": "Day",
+            "required": true,
+            "max": 12
+          }
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Time rows",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Time row",
+            "required": true,
+            "fields": [
+              {
+                "name": "time",
+                "kind": "text",
+                "label": "Start time",
+                "required": true,
+                "max": 12
+              },
+              {
+                "name": "cells",
+                "kind": "list",
+                "label": "Class for each day, in the order of the day columns",
+                "required": true,
+                "items": {
+                  "min": 2,
+                  "max": 7
+                },
+                "of": {
+                  "kind": "text",
+                  "label": "Class",
+                  "required": true,
+                  "max": 18
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "scheduleNote",
+          "kind": "text",
+          "label": "Words under the table",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "title": "Strength training for people who haven't lifted since high school.",
+        "intro": "Small groups, a coach on every lift.",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#book"
+        },
+        "note": "No card needed.",
+        "facts": [
+          {
+            "number": "6",
+            "label": "people per class, at most"
+          },
+          {
+            "number": "50",
+            "label": "minutes"
+          }
+        ],
+        "scheduleHeading": "This week's classes",
+        "caption": "Class times, Monday to Saturday",
+        "hint": "Swipe sideways for the rest of the week",
+        "timeHeader": "Time",
+        "days": [
+          "Mon",
+          "Tue"
+        ],
+        "rows": [
+          {
+            "time": "6:00 am",
+            "cells": [
+              "Foundations",
+              "Squat"
+            ]
+          }
+        ],
+        "scheduleNote": "Sundays we are closed."
+      }
+    },
+    {
+      "type": "fitness-room",
+      "title": "Strength studio room photos",
+      "description": "Three photo slots of the room: the racks, the plates and chalk, and the empty floor in morning light (designed placeholders until photos are set), each with a short caption.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Three tall photos side by side on a wide screen, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "racksImage",
+          "kind": "image",
+          "label": "Photo: the racks",
+          "required": false,
+          "shape": "4:5"
+        },
+        {
+          "name": "racksCaption",
+          "kind": "text",
+          "label": "Caption for the racks",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "platesImage",
+          "kind": "image",
+          "label": "Photo: plates and chalk",
+          "required": false,
+          "shape": "4:5"
+        },
+        {
+          "name": "platesCaption",
+          "kind": "text",
+          "label": "Caption for the plates",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "floorImage",
+          "kind": "image",
+          "label": "Photo: the empty floor in morning light",
+          "required": false,
+          "shape": "4:5"
+        },
+        {
+          "name": "floorCaption",
+          "kind": "text",
+          "label": "Caption for the floor",
+          "required": true,
+          "max": 80
+        }
+      ],
+      "example": {
+        "heading": "The room",
+        "racksCaption": "Four racks.",
+        "platesCaption": "Plates and chalk.",
+        "floorCaption": "The floor before class."
+      }
+    },
+    {
+      "type": "fitness-steps",
+      "title": "Strength studio first session",
+      "description": "What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Giant numerals in orange beside each step on a charcoal band.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Step name",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "What happens",
+                "required": true,
+                "max": 260
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Your first session",
+        "intro": "About an hour.",
+        "steps": [
+          {
+            "title": "Arrive",
+            "body": "Come ten minutes early."
+          },
+          {
+            "title": "Move",
+            "body": "We start light."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-coaches",
+      "title": "Strength studio coaches",
+      "description": "The coaches as initials blocks (never faces), each with a name and one line in their own words.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Square initials blocks in orange and charcoal, with the line under each name.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "coaches",
+          "kind": "list",
+          "label": "Coaches",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Coach",
+            "required": true,
+            "fields": [
+              {
+                "name": "initials",
+                "kind": "text",
+                "label": "Initials",
+                "required": true,
+                "max": 3
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "line",
+                "kind": "text",
+                "label": "One line, in their words",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Coaches",
+        "coaches": [
+          {
+            "initials": "AB",
+            "name": "Sample Coach",
+            "line": "I like a clean rep."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-prices",
+      "title": "Strength studio prices",
+      "description": "What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Three columns of heavy numerals on cards; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "plans",
+          "kind": "list",
+          "label": "Plans",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Plan",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Plan name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "amount",
+                "kind": "text",
+                "label": "Amount (such as $99)",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "per",
+                "kind": "text",
+                "label": "Per what",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Detail",
+                "required": true,
+                "max": 160
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the prices",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Prices",
+        "plans": [
+          {
+            "name": "A sample plan",
+            "amount": "$100",
+            "per": "a month",
+            "detail": "Made up."
+          }
+        ],
+        "note": "These numbers are made up."
+      }
+    },
+    {
+      "type": "fitness-visit",
+      "title": "Strength studio what to bring and parking",
+      "description": "Two plain columns: what to bring to a first session, and where to park and how to find the door.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A checklist with square ticks beside a plain list of directions.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "bringHeading",
+          "kind": "text",
+          "label": "Heading for what to bring",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "bring",
+          "kind": "list",
+          "label": "What to bring",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "text",
+            "label": "Item",
+            "required": true,
+            "max": 120
+          }
+        },
+        {
+          "name": "parkHeading",
+          "kind": "text",
+          "label": "Heading for parking",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "parking",
+          "kind": "list",
+          "label": "Parking and finding us",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Line",
+            "required": true,
+            "max": 200
+          }
+        }
+      ],
+      "example": {
+        "bringHeading": "Bring",
+        "bring": [
+          "Water",
+          "Flat shoes"
+        ],
+        "parkHeading": "Parking",
+        "parking": [
+          "Free lot behind the building."
+        ]
+      }
+    },
+    {
+      "type": "fitness-questions",
+      "title": "Strength studio questions",
+      "description": "Five questions a nervous first-timer asks, each opening to a short plain answer.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heavy question lines between thin rules; each opens in place.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 100
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 420
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "A sample question?",
+            "answer": "A sample answer."
+          },
+          {
+            "question": "Another sample question?",
+            "answer": "Another sample answer."
+          },
+          {
+            "question": "A third sample question?",
+            "answer": "A third sample answer."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-book",
+      "title": "Strength studio booking",
+      "description": "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heavy heading and the contact lines on the left, the form in an off-white card on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "book",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone and email links work without it.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "formHeading",
+          "kind": "text",
+          "label": "Form heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Book a free first session",
+        "intro": "Tell us when.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "formHeading": "Pick a time",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Ask for a spot",
+        "successTitle": "You're on the list.",
+        "successBody": "We'll confirm by text."
+      }
+    },
+    {
+      "type": "fitness-footer",
+      "title": "Strength studio footer",
+      "description": "The sample studio's footer: the name, the city, the phone number and one health line.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Charcoal band with the name in heavy type; the health line sits last.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "health",
+          "kind": "text",
+          "label": "Health line",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "name": "Example Strength",
+        "place": "Costa Mesa, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "health": "Check with your doctor before you start something new."
+      }
+    },
+    {
       "type": "home-services-header",
       "title": "Home services header",
       "description": "The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.",

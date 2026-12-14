@@ -12,6 +12,16 @@ import { TherapyLetterBlock } from "./therapy/letter/TherapyLetterBlock";
 import { TherapyMomentsBlock } from "./therapy/moments/TherapyMomentsBlock";
 import { TherapyQuestionsBlock } from "./therapy/questions/TherapyQuestionsBlock";
 import { TherapyStepsBlock } from "./therapy/steps/TherapyStepsBlock";
+import { FitnessHeaderBlock } from "./fitness/header/FitnessHeaderBlock";
+import { FitnessHeroBlock } from "./fitness/hero/FitnessHeroBlock";
+import { FitnessRoomBlock } from "./fitness/room/FitnessRoomBlock";
+import { FitnessStepsBlock } from "./fitness/steps/FitnessStepsBlock";
+import { FitnessCoachesBlock } from "./fitness/coaches/FitnessCoachesBlock";
+import { FitnessPricesBlock } from "./fitness/prices/FitnessPricesBlock";
+import { FitnessVisitBlock } from "./fitness/visit/FitnessVisitBlock";
+import { FitnessQuestionsBlock } from "./fitness/questions/FitnessQuestionsBlock";
+import { FitnessBookBlock } from "./fitness/book/FitnessBookBlock";
+import { FitnessFooterBlock } from "./fitness/footer/FitnessFooterBlock";
 
 import { HomeServicesHeaderBlock } from "./home-services/header/HomeServicesHeaderBlock";
 import { HomeServicesHeroBlock } from "./home-services/hero/HomeServicesHeroBlock";
@@ -49,4 +59,14 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "home-services-faq": HomeServicesFaqBlock,
   "home-services-estimate": HomeServicesEstimateBlock,
   "home-services-footer": HomeServicesFooterBlock,
+  "fitness-header": FitnessHeaderBlock,
+  "fitness-hero": FitnessHeroBlock,
+  "fitness-room": FitnessRoomBlock,
+  "fitness-steps": FitnessStepsBlock,
+  "fitness-coaches": FitnessCoachesBlock,
+  "fitness-prices": FitnessPricesBlock,
+  "fitness-visit": FitnessVisitBlock,
+  "fitness-questions": FitnessQuestionsBlock,
+  "fitness-book": FitnessBookBlock,
+  "fitness-footer": FitnessFooterBlock,
 };
