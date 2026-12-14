@@ -2763,13 +2763,13 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 
 ## Sample sites (`demos-index`)
 
-A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Cards in a grid, two across on a wide screen.
+- `default` (default): One large framed screenshot per sample, alternating sides on a wide screen.
 
 **Fields** (inside `content`):
 

@@ -31,6 +31,15 @@ site is not: it has its own look, its own header and footer, a slim honesty ribb
   every demo (`out/_try-it/pages/demos--<id>.json` is written for every live page file). Success words are
   `editInPlace: false` (they only exist after a submit).
 
+## The index (/demos)
+
+Each sample shows in a large browser frame holding a full-page screenshot of its real page; the picture pans down through the page
+on hover and on keyboard focus of the frame's link (CSS transform only, `--duration-pan`, off under reduced motion). The pictures are
+`public/images/demos-index/<id>.webp` (1280 wide, top 3200 px) and `<id>-640.webp` (phones), with their sizes in
+`src/content/demos-previews.json`. **After any sample page changes, rebuild and rerun `npm run build` then `npm run demos:previews`**
+(`scripts/demos-previews.mjs`: serves `out/`, photographs each live `demos--<id>.json` page at 1280 x 800 with reduced motion), and commit
+the new files. A live iframe is not used: it would need loosening `frame-ancestors 'none'`.
+
 ## Folders
 
 ```

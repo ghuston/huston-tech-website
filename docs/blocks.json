@@ -5389,12 +5389,12 @@
     {
       "type": "demos-index",
       "title": "Sample sites",
-      "description": "A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
+      "description": "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Cards in a grid, two across on a wide screen.",
+          "description": "One large framed screenshot per sample, alternating sides on a wide screen.",
           "default": true
         }
       ],

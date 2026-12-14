@@ -3,7 +3,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 export const demosIndexDefinition = defineBlock({
   type: "demos-index",
   title: "Sample sites",
-  description: "A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
+  description: "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
@@ -25,7 +25,7 @@ export const demosIndexDefinition = defineBlock({
       },
     },
   },
-  variants: [{ name: "default", description: "Cards in a grid, two across on a wide screen." }],
+  variants: [{ name: "default", description: "One large framed screenshot per sample, alternating sides on a wide screen." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none." },
   example: {
