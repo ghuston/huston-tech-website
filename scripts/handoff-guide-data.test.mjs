@@ -88,3 +88,13 @@ test("a page is named by its menu name, else its SEO title without the business 
   assert.equal(pageName({ path: "/x", title: "Plain title", menu: { label: "Menu name" } }), "Menu name");
   assert.equal(pageName({ path: "/x", title: "" }), "/x");
 });
+
+test("the home page is named Home, and sample sites are not the owner's pages", async () => {
+  const { pageName } = await import("./handoff/guide-data.mjs");
+  assert.equal(pageName({ path: "/", title: "Anything | Business", menu: { label: "Say hello" } }), "Home");
+  const dir = fixture();
+  writeFileSync(join(dir, "src/content/pages/demos--sample.json"), JSON.stringify({ path: "/demos/sample", title: "A sample", status: "live", demo: { id: "sample" }, blocks: [] }));
+  const data = gatherGuideData({ root: dir, siteConfig: config });
+  assert.ok(!data.pages.some((page) => page.path.startsWith("/demos/")), "no sample site is listed");
+  assert.ok(data.pages.some((page) => page.path === "/about"));
+});

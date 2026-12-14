@@ -12,6 +12,7 @@ const MIME = { ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/web
 
 /** The page's name for an owner: its menu name, else the SEO title without its " | Business name" ending. */
 export function pageName(file) {
+  if (file.path === "/") return "Home";
   const title = clean(file.title).split(/\s+[|\u2013\u2014]\s+/)[0] ?? "";
   return clean(file.menu?.label) || title.trim() || file.path;
 }
@@ -60,7 +61,8 @@ export function gatherGuideData({ root, siteConfig, shots = [], target = "site" 
   const files = existsSync(pagesDir) ? readdirSync(pagesDir).filter((name) => name.endsWith(".json")).sort() : [];
   const pages = files
     .map((name) => readJson(join(pagesDir, name)))
-    .filter((file) => file && file.status === "live" && typeof file.path === "string")
+    // A sample site (a page file with a `demo` key, docs/demos.md) is not one of the owner's own pages.
+    .filter((file) => file && file.status === "live" && typeof file.path === "string" && file.demo === undefined)
     .map((file) => ({ path: file.path, name: pageName(file), title: clean(file.title) }))
     .sort((a, b) => (a.path === "/" ? -1 : b.path === "/" ? 1 : a.path.localeCompare(b.path)));
   const home = readJson(join(pagesDir, "home.json"));
