@@ -1,0 +1,26 @@
+{
+  "engineering": {
+    "src": "/images/demos-index/engineering.webp",
+    "width": 1280,
+    "height": 3200,
+    "srcSmall": "/images/demos-index/engineering-640.webp"
+  },
+  "fitness": {
+    "src": "/images/demos-index/fitness.webp",
+    "width": 1280,
+    "height": 3200,
+    "srcSmall": "/images/demos-index/fitness-640.webp"
+  },
+  "home-services": {
+    "src": "/images/demos-index/home-services.webp",
+    "width": 1280,
+    "height": 3200,
+    "srcSmall": "/images/demos-index/home-services-640.webp"
+  },
+  "therapy": {
+    "src": "/images/demos-index/therapy.webp",
+    "width": 1280,
+    "height": 3200,
+    "srcSmall": "/images/demos-index/therapy-640.webp"
+  }
+}
