@@ -186,7 +186,7 @@ Each section below is one block you can place on a page. The list says what each
 - **What the system does**: A heading and a paragraph, the things an owner says with what the system does, and the app's phone screens.
 - **Links to this page's sections**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
 - **How to read this page**: A white panel under the page hero with a title and a short list of what each kind of work on the page means.
-- **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.
+- **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.
 - **Service list**: A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.
 - **What every project includes**: A heading and three columns, one per step of the framework, each with a dotted list, and one client quote under them.
 - **Questions people ask**: A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.

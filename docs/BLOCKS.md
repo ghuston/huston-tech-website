@@ -2401,7 +2401,7 @@ A white panel under the page hero with a title and a short list of what each kin
 
 ## The website offer (`services-websites`)
 
-The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.
+The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -2424,6 +2424,7 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | `cta` | Button | yes | a group of fields |
 | `cta.label` | Button label | yes | up to 40 characters |
 | `cta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `samples` | Link under the button. Optional: a text link under the button, such as the sample sites. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the drawing is drawn once in view.
 
@@ -2451,6 +2452,10 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
   "cta": {
     "label": "Start a website →",
     "href": "/contact?topic=website"
+  },
+  "samples": {
+    "label": "See sample sites →",
+    "href": "/demos"
   }
 }
 ```

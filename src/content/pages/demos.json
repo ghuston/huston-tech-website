@@ -30,6 +30,45 @@
               "label": "Try editing it",
               "href": "/demos/therapy?try-it"
             }
+          },
+          {
+            "name": "Longhand Strength",
+            "trade": "A small-group strength studio in Costa Mesa",
+            "blurb": "A studio site for people who haven't lifted in years. This week's class times are the first thing you see, readable without an app.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/fitness"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/fitness?try-it"
+            }
+          },
+          {
+            "name": "Fieldnote Civil",
+            "trade": "Civil engineering in Santa Ana",
+            "blurb": "An engineer's site for architects who need a clear proposal. Deliverables, typical timelines and what to send, set out like a drawing sheet.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/engineering"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/engineering?try-it"
+            }
+          },
+          {
+            "name": "Harbor & Oak Floors and Remodeling",
+            "trade": "Floors, kitchens and baths in Orange",
+            "blurb": "A contractor's site that puts typical costs up front and walks a homeowner from the estimate to the final walkthrough.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/home-services"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/home-services?try-it"
+            }
           }
         ]
       }

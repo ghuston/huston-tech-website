@@ -3,7 +3,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 export const servicesWebsitesDefinition = defineBlock({
   type: "services-websites",
   title: "The website offer",
-  description: "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.",
+  description: "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
@@ -19,6 +19,7 @@ export const servicesWebsitesDefinition = defineBlock({
         href: { kind: "text", label: "Address", max: 80, editInPlace: false, help: "Written as /contact?topic=website; the contact form reads the topic." },
       },
     },
+    samples: { kind: "action", label: "Link under the button", labelMax: 40, required: false, help: "Optional: a text link under the button, such as the sample sites." },
   },
   variants: [{ name: "default", description: "Text beside a drawing of site frames, then the included list, details and button." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
@@ -30,5 +31,6 @@ export const servicesWebsitesDefinition = defineBlock({
     includes: [{ text: "A custom design" }],
     details: [{ text: "**Price:** fixed, and agreed in writing before I start." }],
     cta: { label: "Start a website →", href: "/contact?topic=website" },
+    samples: { label: "See sample sites →", href: "/demos" },
   },
 });

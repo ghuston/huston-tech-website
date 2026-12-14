@@ -4473,7 +4473,7 @@
     {
       "type": "services-websites",
       "title": "The website offer",
-      "description": "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.",
+      "description": "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.",
       "source": "site",
       "variants": [
         {
@@ -4604,6 +4604,14 @@
               "max": 80
             }
           ]
+        },
+        {
+          "name": "samples",
+          "kind": "action",
+          "label": "Link under the button",
+          "help": "Optional: a text link under the button, such as the sample sites.",
+          "required": false,
+          "labelMax": 40
         }
       ],
       "example": {
@@ -4627,6 +4635,10 @@
         "cta": {
           "label": "Start a website →",
           "href": "/contact?topic=website"
+        },
+        "samples": {
+          "label": "See sample sites →",
+          "href": "/demos"
         }
       }
     },

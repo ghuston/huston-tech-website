@@ -86,6 +86,10 @@
         "cta": {
           "label": "Start a website →",
           "href": "/contact?topic=website"
+        },
+        "samples": {
+          "label": "See sample sites I built →",
+          "href": "/demos"
         }
       }
     },
