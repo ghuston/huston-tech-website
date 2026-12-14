@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample sites worth showing", stages 1 and 2).
+Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample sites worth showing", stages 1 to 3).
 
 - **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
   site →" link on Home and the try-it demo at `?try-it` on any page.
@@ -16,7 +16,7 @@ Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample site
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
 - **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
   the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
-  slash; then #100 (PR B, the readable post), stacked on #99. Not merged; merge order under Needs Grant 13.
+  slash; then #100 (PR B, the readable post), stacked on #99; then PR C (the sample sites reworked), stacked on #100. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
@@ -105,6 +105,11 @@ In order:
     sample sites, the Websites link. Prices on sample sites: decided (prices may be shown anywhere now). Photos: see the run summary's list.
     After deploy: `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json` (`plan`, `fee`) is blank for you.
 
+14. **Photos (this run; this session could not reach unsplash.com):** open `docs/demo-photos.md`; for each row open the
+    photo page, check it says Unsplash License (not Unsplash+), no face, no logo, no real business; download it as the
+    exact file name into the folder given (`incoming/blog/` or `incoming/demos/<site>/`); then `npm run place:photos`,
+    `npm run photos:list`, `npm run demos:previews` (after `npm run build`), `npm run check`, look, commit, PR.
+
 ## For the master
 
 - The site has two offers: Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty).
@@ -122,22 +127,14 @@ In order:
 
 ## Last run: prices, a readable post, sample sites worth showing (2026-12-14)
 
-Cloud process run, started 05:59 UTC, on top of #98 (stacked; nothing merges before #95).
-
-- **Stage 1, #99 (PR A, stacked on #98):** prices on `/services`: the Websites section's Price line ("**Price:** a website is
-  $750 right now, plus hosting from $17 a month. It's agreed in writing before I start, and payment is 50% to start and
-  50% at launch.") and the FAQ "What does it cost?". The no-price rule and the sample-sites exception are gone from
-  AGENTS.md; no price goes into structured data. The post now says 22% of owners think Google leads to new customers.
-  `insights.json` archived, `/insights` and `/insights/` 301 to `/blog` (it was in no menu). Trailing slash: Cloudflare
-  already redirects `/x/` to `/x` (307); the a11y and Lighthouse server (`scripts/preview.mjs`) answered 404, so it now
-  redirects the same way and applies static `_redirects` rules. Proof: all 157 addresses (79 pages, both forms) and the two
-  Insights redirects pass against `wrangler dev` and the preview server; `check:fast`, `build:launch` pass.
-- **Stage 2, #100 (PR B, stacked on #99):** the post, restructured: a short opening, five sections with plain headings, short
-  paragraphs, four bulleted lists, the key figure bold once in each section with one; a figures block (73%, 72%, 71%), a
-  bar chart (32%, 30%, 29%; a real table, a summary, the source under it), three photo slots. New for every post: body
-  parts `figures` and `chart`, a photo `slot` that shows a designed placeholder until its file is placed,
-  `npm run place:photos` (crops, WebP under 450 KB, no camera data, logs to `docs/photo-log.md`) and `npm run photos:list`
-  (writes `docs/demo-photos.md` from `src/content/photo-slots.json`). unsplash.com is refused by this session's network,
-  so no photo was fetched. Proof: `check`, `build:launch`, the blog and `/blocks` a11y specs pass; Lighthouse 99/100/100/100
-  on the post, 100s on `/blog`. #99's a11y failed once on an Edit mode style test it does not touch (44 of 44 locally);
-  re-run.
+Cloud process run from 05:59 UTC, stacked on #98 (nothing merges before #95). Opus lead; Sonnet builders and reviewers.
+- **#99 (A):** a website $750 right now plus hosting from $17 a month on `/services` (Price line, FAQ); the no-price rule
+  gone from AGENTS.md (no price in structured data); BrightLocal's 22% said as the source says; `/insights` 301 to `/blog`;
+  `scripts/preview.mjs` redirects slash forms like Cloudflare does (157 addresses checked both ways).
+- **#100 (B):** the post in five sections with lists, bold figures, a figures block, a bar chart and three photo slots;
+  body parts `figures`, `chart`, photo `slot`; `npm run place:photos` and `photos:list`. CI green.
+- **PR C:** the four samples and `/demos` reworked (direction per site, four builders, two screenshot reviews by
+  reviewers who never saw the code); one display font each, arrive-on-scroll layer, designed form controls, 21 photo
+  slots, a signature moment each; `/demos` frames that pan (`npm run demos:previews`). Full a11y suite 772 passed, 0
+  failed; Lighthouse medians 100 on `/demos` and each sample. unsplash.com is refused here: photos are listed in
+  `docs/demo-photos.md`, placeholders until placed.
