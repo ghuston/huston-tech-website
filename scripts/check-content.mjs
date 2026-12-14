@@ -37,6 +37,9 @@ const slotUsers = [
 ];
 problems.push(...photoSlotProblems(slotsFile, slotUsers, (file) => existsSync(join(root, "public", file))));
 if (stale) problems.push(stale);
+const { expectedList, LIST_PATH } = await import("./photo-list.mjs");
+const listFile = join(root, LIST_PATH);
+if (!existsSync(listFile) || readFileSync(listFile, "utf8") !== expectedList(root)) problems.push(`${LIST_PATH} is out of date with src/content/photo-slots.json. Run: npm run photos:list`);
 
 // Warnings never fail the check (health words in a form, for example); the owner reads them in the change list.
 for (const warning of siteWarnings(site)) console.warn(`Warning: ${warning}`);
