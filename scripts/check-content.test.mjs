@@ -735,7 +735,7 @@ test("check:content judges the whole site and reports the page, block and item c
     cpSync(join(repoRoot, "site.config.ts"), join(dir, "site.config.ts"));
     cpSync(join(repoRoot, "public/images"), join(dir, "public/images"), { recursive: true });
     mkdirSync(join(dir, "docs"));
-    for (const name of ["blocks.json", "BLOCKS.md", "EDITING-LANES.md"]) cpSync(join(repoRoot, "docs", name), join(dir, "docs", name));
+    for (const name of ["blocks.json", "BLOCKS.md", "EDITING-LANES.md", "demo-photos.md"]) cpSync(join(repoRoot, "docs", name), join(dir, "docs", name));
     rmSync(join(dir, "src/content/pages"), { recursive: true, force: true });
     mkdirSync(join(dir, "src/content/pages"), { recursive: true });
     // Live posts need a live /blog page, which these fixture pages do not have, so the fixture holds none.

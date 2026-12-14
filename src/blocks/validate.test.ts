@@ -82,6 +82,53 @@ describe("body field", () => {
     );
   });
 
+  it("takes photo slots, figures and charts", () => {
+    const chart = { type: "chart", title: "Chart", bars: [{ label: "A", value: 32.5 }, { label: "B", value: 0 }], summary: "A is bigger.", source: { text: "Someone 2026", href: "https://example.com/x" } };
+    assert.deepEqual(
+      body([
+        { type: "photo", slot: "blog/late-night-search", caption: "A caption" },
+        { type: "figures", items: [{ value: "73%", label: "of people", source: "BrightLocal" }, { value: "1,200", label: "other" }] },
+        chart,
+        { ...chart, unit: "%", source: { text: "No link" } },
+      ]),
+      [],
+    );
+  });
+
+  it("counts the characters of each part type toward the body total", () => {
+    const small = { body: { kind: "body", label: "Body", maxParts: 10, maxChars: 30 } } as unknown as Fields;
+    const check = (parts: unknown) => run(small, { body: parts });
+    // figures: value + label + source = 3 + 20 + 10 = 33
+    has(check([{ type: "figures", items: [{ value: "73%", label: "x".repeat(20), source: "y".repeat(10) }] }]), "characters in all");
+    // chart: title + summary + label + source.text = 10 + 10 + 5 + 8 = 33
+    has(check([{ type: "chart", title: "t".repeat(10), bars: [{ label: "a".repeat(5), value: 1 }, { label: "", value: 2 }], summary: "s".repeat(10), source: { text: "u".repeat(8) } }]), "characters in all");
+    // a slot photo counts its caption only
+    assert.deepEqual(check([{ type: "photo", slot: "blog/one", caption: "c".repeat(30) }]), []);
+    has(check([{ type: "photo", slot: "blog/one", caption: "c".repeat(31) }]), "characters in all");
+  });
+
+  it("refuses bad photo slots, figures and charts", () => {
+    const chart = { type: "chart", title: "Chart", bars: [{ label: "A", value: 1 }, { label: "B", value: 2 }], summary: "S", source: { text: "T" } };
+    has(body([{ type: "photo", slot: "Blog/One" }]), "group/name");
+    has(body([{ type: "photo", slot: "blog/one", image: { src: "/images/examples/window-light.jpg", alt: "x" } }]), "one or the other");
+    has(body([{ type: "photo" }]), "image");
+    has(body([{ type: "figures", items: [] }]), "1 to 3");
+    has(body([{ type: "figures", items: Array.from({ length: 4 }, () => ({ value: "1", label: "l" })) }]), "1 to 3");
+    has(body([{ type: "figures", items: [{ value: "1234567890123", label: "l" }] }]), "at most 12");
+    has(body([{ type: "figures", items: [{ value: "1" }] }]), "label");
+    has(body([{ ...chart, bars: [{ label: "A", value: 1 }] }]), "2 to 8");
+    has(body([{ ...chart, bars: Array.from({ length: 9 }, () => ({ label: "A", value: 1 })) }]), "2 to 8");
+    has(body([{ ...chart, bars: [{ label: "A", value: -1 }, { label: "B", value: 2 }] }]), "0 to 1,000,000");
+    has(body([{ ...chart, bars: [{ label: "A", value: 1000001 }, { label: "B", value: 2 }] }]), "0 to 1,000,000");
+    has(body([{ ...chart, bars: [{ label: "A", value: "5" }, { label: "B", value: 2 }] }]), "value");
+    has(body([{ ...chart, bars: [{ label: "A", value: 0 }, { label: "B", value: 0 }] }]), "at least one value above 0");
+    has(body([{ ...chart, bars: [{ label: "A" }, { label: "B", value: 2 }] }]), '"value" is required');
+    has(body([{ ...chart, summary: undefined }]), "summary");
+    has(body([{ ...chart, source: { text: "T", href: "javascript:alert(1)" } }]), "javascript");
+    has(body([{ ...chart, source: {} }]), "text");
+    has(body([{ ...chart, extra: 1 }]), "extra");
+  });
+
   it("refuses a body that is not a list, is empty, or has too many parts", () => {
     has(body("text"), "must be a list");
     has(body([]), "at least one part");

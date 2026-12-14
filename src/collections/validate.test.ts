@@ -163,7 +163,7 @@ describe("definitions", () => {
 
   it("makes the example post body use every body part type", () => {
     const body = collectionFor("posts")?.example[0]?.data["body"] as { type: string; text?: unknown }[];
-    assert.deepEqual([...new Set(body.map((p) => p.type))].sort(), ["heading", "list", "paragraph", "photo", "quote"]);
+    assert.deepEqual([...new Set(body.map((p) => p.type))].sort(), ["chart", "figures", "heading", "list", "paragraph", "photo", "quote"]);
     const paragraph = body.find((p) => p.type === "paragraph");
     assert.ok(JSON.stringify(paragraph).includes('"href":"/contact"'));
   });

@@ -1,0 +1,43 @@
+{
+  "slots": {
+    "blog/late-night-search": {
+      "file": "/images/blog/late-night-search.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A hand holding a lit phone at night",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": {
+        "url": "https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw",
+        "photographer": "Andrew Guan"
+      },
+      "note": "Search said Unsplash License. Check no shop sign or face is readable; second choice: https://unsplash.com/photos/a-hand-silhouetted-holding-a-smartphone-4j2H4-J21yU"
+    },
+    "blog/comparing-on-a-laptop": {
+      "file": "/images/blog/comparing-on-a-laptop.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A person using a laptop on a white wooden table",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": {
+        "url": "https://unsplash.com/photos/person-using-laptop-on-white-wooden-table-iusJ25iYu1c",
+        "photographer": ""
+      },
+      "note": "Search said Unsplash License. Check no face and no logo on the laptop; second choice: https://unsplash.com/photos/a-man-sitting-at-a-table-working-on-a-laptop-ITkU8nYU7Fo"
+    },
+    "blog/phone-on-the-counter": {
+      "file": "/images/blog/phone-on-the-counter.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A cup of coffee and a phone on a table",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": {
+        "url": "https://unsplash.com/photos/a-cup-of-coffee-and-a-cell-phone-on-a-table-pPEOQPPg7f8",
+        "photographer": "Brigitte Tohm"
+      },
+      "note": "Search said free photo. Check no phone logo shows; second choice: https://unsplash.com/photos/a-cell-phone-sitting-on-top-of-a-wooden-table-Hqk5hcD0QF4"
+    }
+  }
+}

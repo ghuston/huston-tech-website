@@ -17,9 +17,34 @@
       "text": "I build websites for small businesses, and that moment is the one I build for. A small business website has one job then: to help a stranger with a problem decide, in a few minutes, that you're the one to call. Here is what that moment looks like now, in numbers, and what I do about each part of it."
     },
     {
+      "type": "photo",
+      "slot": "blog/late-night-search",
+      "caption": "The search that decides who gets the call often happens after hours, on a phone."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "value": "73%",
+          "label": "of people started their last search for a local business on a phone",
+          "source": "BrightLocal, Consumer Search Behavior 2026"
+        },
+        {
+          "value": "72%",
+          "label": "look at three or fewer businesses before they decide",
+          "source": "BrightLocal, Consumer Search Behavior 2026"
+        },
+        {
+          "value": "71%",
+          "label": "use Google at some point while looking for a local business",
+          "source": "BrightLocal, Small Business Marketing Report 2026"
+        }
+      ]
+    },
+    {
       "type": "heading",
       "level": 2,
-      "text": "It happens on a phone"
+      "text": "They're on a phone, and they won't wait"
     },
     {
       "type": "paragraph",
@@ -28,17 +53,8 @@
           "text": "BrightLocal's 2026 Consumer Search Behavior research",
           "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
         },
-        " found that 73% of people started their most recent search for a local business on a phone. Only 19% used a computer."
+        " found that **73%** of people started their most recent search for a local business on a phone. Only 19% used a computer."
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "So the version of your site that matters most is the one a thumb scrolls through, often on a weak signal. I design the phone version first and check every page at phone width before it goes live. Your phone number is one tap away, and the way to reach you is on the first screen, not at the bottom of a long page."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "Slow pages lose people"
     },
     {
       "type": "paragraph",
@@ -52,7 +68,17 @@
     },
     {
       "type": "paragraph",
-      "text": "Speed isn't a setting you turn on later. I keep pages light: photos sized for the screen they appear on, no heavy page builder, no pile of scripts. Every change to a site I build runs a speed check before it goes live, and a change that would slow the site down waits until it's fixed."
+      "text": "So the version of your site that matters most is the one a thumb scrolls through, often on a weak signal. Speed isn't a setting you turn on later. On every site I build:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "I design the phone version first and check every page at phone width before it goes live.",
+        "Your phone number is one tap away, and the way to reach you is on the first screen, not at the bottom of a long page.",
+        "Pages stay light: photos sized for the screen they appear on, no heavy page builder, no pile of scripts.",
+        "Every change runs a speed check before it goes live, and a change that would slow the site down waits until it's fixed."
+      ]
     },
     {
       "type": "heading",
@@ -61,15 +87,59 @@
     },
     {
       "type": "paragraph",
-      "text": "The same BrightLocal research found that 72% of people look at three or fewer businesses before they decide. You're not up against every company in town. You're up against the two that showed up next to you."
+      "text": "The same BrightLocal research found that **72%** of people look at three or fewer businesses before they decide. You're not up against every company in town. You're up against the two that showed up next to you."
     },
     {
       "type": "paragraph",
-      "text": "When people choose between them, the top three reasons BrightLocal found were clear, complete information (32%), reviews (30%) and clear pricing (29%)."
+      "text": "When people choose between them, the top three reasons BrightLocal found were clear, complete information, reviews and clear pricing."
+    },
+    {
+      "type": "chart",
+      "title": "The top three reasons people chose one local business over another",
+      "unit": "%",
+      "bars": [
+        {
+          "label": "Clear, complete information",
+          "value": 32
+        },
+        {
+          "label": "Reviews",
+          "value": 30
+        },
+        {
+          "label": "Clear pricing",
+          "value": 29
+        }
+      ],
+      "summary": "Clear, complete information was the top reason, at 32% of people, then reviews at 30% and clear pricing at 29%.",
+      "source": {
+        "text": "BrightLocal, Consumer Search Behavior 2026",
+        "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
+      }
     },
     {
       "type": "paragraph",
-      "text": "Most of that is in your hands. The pages I write answer what people actually ask: what you do, where you work, how it goes, how pricing works and what happens next. If you publish prices, they're on the page in plain numbers. If you'd rather talk price, the page says so and says when. Every page ends with one clear next step."
+      "text": "Most of that is in your hands. The pages I write answer what people actually ask:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "What you do",
+        "Where you work",
+        "How it goes",
+        "How pricing works",
+        "What happens next"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you publish prices, they're on the page in plain numbers. If you'd rather talk price, the page says so and says when. Every page ends with one clear next step."
+    },
+    {
+      "type": "photo",
+      "slot": "blog/comparing-on-a-laptop",
+      "caption": "Most people compare only a few businesses before they choose."
     },
     {
       "type": "heading",
@@ -83,17 +153,26 @@
           "text": "BrightLocal's 2026 Small Business Marketing Report",
           "href": "https://www.brightlocal.com/research/smb-marketing-report/"
         },
-        " found that 71% of people use Google at some point while looking for a local business. The same report found that owners rank Google fifth among their channels, and only 22% of owners think Google leads to new customers."
+        " found that 71% of people use Google at some point while looking for a local business. The same report found that owners rank Google fifth among their channels, and only **22%** of owners think Google leads to new customers."
       ]
     },
     {
       "type": "paragraph",
-      "text": "That gap is where business quietly goes missing. A site that search engines can read is housekeeping, not a trick: real page titles, clear headings, the places you serve said in plain words, a sitemap, and business details written so machines can read them. I do it on every site, and the same pages are what AI search tools read when they sum up a business."
+      "text": "That gap is where business quietly goes missing. A site that search engines can read is housekeeping, not a trick. I do it on every site:"
     },
     {
-      "type": "heading",
-      "level": 2,
-      "text": "Having a website isn't the edge anymore"
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Real page titles and clear headings",
+        "The places you serve, said in plain words",
+        "A sitemap",
+        "Business details written so machines can read them"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The same pages are what AI search tools read when they sum up a business."
     },
     {
       "type": "paragraph",
@@ -108,24 +187,33 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "A form that actually reaches you"
+      "text": "The message has to reach you, and the site has to keep up"
     },
     {
       "type": "paragraph",
-      "text": "All of this is wasted if the message gets lost. A form can fail quietly: a setting breaks, the email lands in spam, or the page says thanks whether or not anything was sent."
+      "text": "All of this is wasted if the message gets lost. A form can fail quietly:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "A setting breaks.",
+        "The email lands in spam.",
+        "The page says thanks whether or not anything was sent."
+      ]
     },
     {
       "type": "paragraph",
       "text": "On the sites I build, a visitor sees thanks only after the message has reached you. It lands in your inbox and is saved where you keep track of leads, and the visitor gets a short reply at once, so they know a person will get back to them."
     },
     {
-      "type": "heading",
-      "level": 2,
-      "text": "Changes the same day"
+      "type": "photo",
+      "slot": "blog/phone-on-the-counter",
+      "caption": "A message from your site should land where you already look."
     },
     {
       "type": "paragraph",
-      "text": "Your business changes. Hours shift, a service gets added, a photo gets old. If every small change means an email and a wait, the site falls behind, and visitors notice."
+      "text": "Your business changes, too. Hours shift, a service gets added, a photo gets old. If every small change means an email and a wait, the site falls behind, and visitors notice."
     },
     {
       "type": "paragraph",
@@ -138,7 +226,20 @@
     },
     {
       "type": "paragraph",
-      "text": "Open your own website on your phone. Pretend you're that person at 9:40 on a Tuesday night. Can you tell, within a few seconds, what you do, where you work and how to reach you? Would you call?"
+      "text": "Open your own website on your phone. Pretend you're that person at 9:40 on a Tuesday night. Within a few seconds, can you tell:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "What you do",
+        "Where you work",
+        "How to reach you"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Would you call?"
     },
     {
       "type": "paragraph",

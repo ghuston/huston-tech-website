@@ -76,6 +76,14 @@ function partTexts(part: Part): string[] {
   if (part.type === "list") return Array.isArray(part.items) ? part.items.map((item) => inlineText(item)) : [];
   if (part.type === "quote") return [String(part.text ?? ""), ...(typeof part.source === "string" ? [part.source] : [])];
   if (part.type === "photo") return typeof part.caption === "string" ? [part.caption] : [];
+  if (part.type === "figures") {
+    return (Array.isArray(part.items) ? part.items : []).flatMap((item) => (isObject(item) ? [item.value, item.label, item.source].filter((t): t is string => typeof t === "string") : []));
+  }
+  if (part.type === "chart") {
+    const bars = Array.isArray(part.bars) ? part.bars.flatMap((bar) => (isObject(bar) && typeof bar.label === "string" ? [bar.label] : [])) : [];
+    const source = isObject(part.source) && typeof part.source.text === "string" ? [part.source.text] : [];
+    return [part.title, ...bars, part.summary, ...source].filter((t): t is string => typeof t === "string");
+  }
   return [inlineText(part.text)];
 }
 
@@ -84,7 +92,7 @@ export function bodyLength(body: unknown): number {
   return parts(body).reduce((sum, part) => sum + partTexts(part).reduce((n, t) => n + t.replace(/\]\([^)]*\)/g, "").replace(/\[/g, "").length, 0), 0);
 }
 
-function partLines(part: Part, n: number, ctx: Ctx): string[] {
+export function partLines(part: Part, n: number, ctx: Ctx): string[] {
   if (part.type === "heading") return [`Part ${n} (heading, level ${String(part.level)}): ${quote(inlineText(part.text))}`];
   if (part.type === "paragraph") return [`Part ${n} (paragraph): ${quote(inlineText(part.text))}`];
   if (part.type === "list") {
@@ -92,6 +100,29 @@ function partLines(part: Part, n: number, ctx: Ctx): string[] {
     return [`Part ${n} (${part.style === "number" ? "numbered" : "bulleted"} list):`, ...items.map((item, i) => `  ${part.style === "number" ? `${i + 1}.` : "-"} ${quote(inlineText(item))}`)];
   }
   if (part.type === "quote") return [`Part ${n} (quote): ${quote(part.text)}${typeof part.source === "string" ? `, said by ${quote(part.source)}` : ""}`];
+  if (part.type === "figures") {
+    const items = Array.isArray(part.items) ? part.items : [];
+    return [
+      `Part ${n} (figures):`,
+      ...items.map((item) =>
+        isObject(item) ? `  Figure: ${String(item.value)} ${String(item.label)}${typeof item.source === "string" ? ` (${item.source})` : ""}` : `  Figure: ${quote(item)}`,
+      ),
+    ];
+  }
+  if (part.type === "chart") {
+    const unit = typeof part.unit === "string" ? part.unit : "";
+    const bars = Array.isArray(part.bars) ? part.bars : [];
+    const source = isObject(part.source) ? `${String(part.source.text)}${typeof part.source.href === "string" ? ` (${part.source.href})` : ""}` : "";
+    return [
+      `Part ${n} (chart): Chart: ${quote(part.title)}`,
+      ...bars.map((bar) => (isObject(bar) ? `  ${String(bar.label)}: ${String(bar.value)}${unit}` : `  ${quote(bar)}`)),
+      `  Summary: ${quote(part.summary)}`,
+      `  Source: ${source}`,
+    ];
+  }
+  if (part.type === "photo" && typeof part.slot === "string") {
+    return [`Part ${n} (photo): Photo slot ${part.slot}${typeof part.caption === "string" ? `, caption: ${quote(part.caption)}` : ""}`];
+  }
   if (part.type === "photo") {
     const image = isObject(part.image) && typeof part.image.src === "string" && typeof part.image.alt === "string" ? photoText({ src: part.image.src, alt: part.image.alt, focus: part.image.focus }, ctx) : "Photo";
     return [`Part ${n} (photo): ${image}${typeof part.caption === "string" ? `, caption: ${quote(part.caption)}` : ""}`];

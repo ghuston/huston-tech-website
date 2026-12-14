@@ -114,6 +114,43 @@ Blog posts. Each one is a page at /blog/<slug>, listed newest first on /blog.
       "source": "[[Who said it]]"
     },
     {
+      "type": "figures",
+      "items": [
+        {
+          "value": "[[00%]]",
+          "label": "[[What the first number measures]]",
+          "source": "[[Who measured it, and the year]]"
+        },
+        {
+          "value": "[[00%]]",
+          "label": "[[What the second number measures]]"
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "[[What the chart compares]]",
+      "unit": "%",
+      "bars": [
+        {
+          "label": "[[First group]]",
+          "value": 60
+        },
+        {
+          "label": "[[Second group]]",
+          "value": 30
+        },
+        {
+          "label": "[[Third group]]",
+          "value": 10
+        }
+      ],
+      "summary": "[[One or two sentences that say what the chart shows, for readers who cannot see it]]",
+      "source": {
+        "text": "[[Who measured it, and the year]]"
+      }
+    },
+    {
       "type": "photo",
       "image": {
         "src": "/images/examples/window-light.jpg",

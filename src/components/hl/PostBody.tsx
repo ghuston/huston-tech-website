@@ -3,6 +3,10 @@ import { resolveHref } from "@/blocks/links";
 import { Text } from "@/components/ui/Text";
 import { HlLink } from "./HlLink";
 import { Photo } from "./Photo";
+import { photoSlot, slotFileExists } from "@/lib/photo-slots";
+import { PhotoSlot } from "./PhotoSlot";
+import { PostChart } from "./PostChart";
+import { PostFigures } from "./PostFigures";
 
 function InlineText({ text }: { text: Inline }) {
   if (typeof text === "string") return <Text>{text}</Text>;
@@ -21,7 +25,7 @@ function InlineText({ text }: { text: Inline }) {
   );
 }
 
-/** A post's body parts as designed text: level 2 and 3 headings, paragraphs, lists, quotes and photos. Rendered as React text only. */
+/** A post's body parts as designed text: level 2 and 3 headings, paragraphs, lists, quotes, photos (or photo slots), pulled-out figures and bar charts. Rendered as React text only. */
 export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
   return (
     <div className="text-body">
@@ -70,10 +74,17 @@ export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
                 ) : null}
               </figure>
             );
-          case "photo":
+          case "photo": {
+            // A slot whose photo is not placed shows a decorative placeholder, so its caption (about a picture that is not there) is hidden too.
+            const slot = "slot" in part ? photoSlot(part.slot) : null;
+            const unplaced = slot !== null && !slotFileExists(slot);
             return (
-              <figure key={index} className="mt-10 first:mt-0">
-                <Photo image={part.image} shape="3:2" sizes="(min-width: 1024px) 700px, 100vw" />
+              <figure key={index} className="mt-10 first:mt-0" aria-hidden={unplaced ? true : undefined}>
+                {"slot" in part ? (
+                  <PhotoSlot slot={part.slot} sizes="(min-width: 1024px) 700px, 100vw" />
+                ) : (
+                  <Photo image={part.image} shape="3:2" sizes="(min-width: 1024px) 700px, 100vw" />
+                )}
                 {part.caption ? (
                   <figcaption className="mt-3 text-small text-ink-2">
                     <Text>{part.caption}</Text>
@@ -81,6 +92,11 @@ export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
                 ) : null}
               </figure>
             );
+          }
+          case "figures":
+            return <PostFigures key={index} items={part.items} />;
+          case "chart":
+            return <PostChart key={index} id={`chart-${index}`} title={part.title} unit={part.unit} bars={part.bars} summary={part.summary} source={part.source} />;
         }
       })}
     </div>
