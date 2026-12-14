@@ -5,6 +5,7 @@ import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import { Tab } from "../Tab";
 import type { engineeringProposalDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function EngineeringProposalBlock({
   content,
@@ -37,7 +38,7 @@ export function EngineeringProposalBlock({
           </div>
           <div className="fc-next">
             <p className="fc-phone">
-              <a href={content.phone.href}>
+              <a href={content.phone.href} {...linkProps(content.phone.href)}>
                 <Marked mark={field("/phone/label")}>
                   {content.phone.label}
                 </Marked>

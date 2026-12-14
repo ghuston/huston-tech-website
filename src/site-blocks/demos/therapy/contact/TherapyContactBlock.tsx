@@ -7,6 +7,7 @@ import { DemoForm } from "../../shared/on-demand";
 import { QuietPathArt } from "../art/Art";
 import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyContactDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyContactDefinition.fields>>) {
   return (
@@ -28,7 +29,7 @@ export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<C
               {content.intro}
             </p>
             <p className="ss-phone">
-              <a href={content.phone.href}>
+              <a href={content.phone.href} {...linkProps(content.phone.href)}>
                 <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
               </a>
             </p>

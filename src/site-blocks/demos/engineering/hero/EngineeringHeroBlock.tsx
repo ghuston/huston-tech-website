@@ -4,6 +4,7 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { SitePlanLayers } from "../art/Art";
 import type { engineeringHeroDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function EngineeringHeroBlock({
   content,
@@ -28,7 +29,7 @@ export function EngineeringHeroBlock({
               {content.intro}
             </p>
             <p className="fc-in">
-              <a className="fc-button demo-press" href={content.action.href}>
+              <a className="fc-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
                 <Marked mark={field("/action/label")}>
                   {content.action.label}
                 </Marked>

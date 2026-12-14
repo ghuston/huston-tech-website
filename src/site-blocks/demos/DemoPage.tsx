@@ -18,10 +18,11 @@ type Entry = { block: BlockInstance; fileIndex: number; index: number; def: AnyB
  * folder) cover the page edge to edge. The page validator keeps the blocks in that order.
  */
 export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }) {
-  const entries: Entry[] = page.blocks.flatMap((block, fileIndex) => {
+  const known = page.blocks.flatMap((block, fileIndex) => {
     const def = definitions.get(block.type);
-    return def === undefined ? [] : [{ block, fileIndex, index: fileIndex, def }];
+    return def === undefined ? [] : [{ block, fileIndex, def }];
   });
+  const entries: Entry[] = known.map((entry, index) => ({ ...entry, index }));
   const region = (name: "top" | "main" | "bottom") => entries.filter(({ def }) => def.placement.demo === name);
   const firstMain = region("main")[0];
   const view = ({ block, fileIndex, index }: Entry) => (

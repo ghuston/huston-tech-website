@@ -1,7 +1,9 @@
 // `npm run demos:previews`: after `npm run build`, photographs each live sample page (src/content/pages/demos--<id>.json) at 1280 wide
 // and writes the pictures the /demos index shows, public/images/demos-index/<id>.webp and <id>-640.webp, plus their sizes in
-// src/content/demos-previews.json. Rerun it after any sample page changes (docs/demos.md). It uses @playwright/test's chromium (or Google Chrome)
-// and sharp, which Next.js already installs; nothing is added to package.json.
+// src/content/demos-previews.json. Rerun it after any sample page changes (docs/demos.md). It uses @playwright/test's chromium (or Google Chrome;
+// set DEMOS_CHROME to its path, default /usr/bin/google-chrome) and `sharp`, the image library Next.js installs as an optional
+// dependency. sharp is deliberately NOT declared in package.json (no new dependency), so it exists only where Next installed it.
+// The clock is fixed to Monday 14 Dec 2026 so day-dependent marks (the fitness board's today column) do not change the pictures.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -72,6 +74,7 @@ async function main() {
     const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, reducedMotion: "reduce" });
     for (const id of ids) {
       const page = await context.newPage();
+      await page.clock.setFixedTime(new Date("2026-12-14T10:00:00"));
       await page.goto(`http://127.0.0.1:${server.port}/demos/${id}`, { waitUntil: "load" });
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < total; y += 600) {

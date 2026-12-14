@@ -5,6 +5,7 @@ import type { ContentOf } from "@/blocks/schema";
 import { DemoPhoto } from "../../shared/DemoPhoto";
 import { HeroBarbell } from "../art/Art";
 import type { fitnessHeroDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof fitnessHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
@@ -22,7 +23,7 @@ export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockP
           {content.intro}
         </p>
         <p className="lh-action-row lh-in" data-i="3">
-          <a className="lh-button demo-press" href={content.action.href}>
+          <a className="lh-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
             <Marked mark={field("/action/label")}>{content.action.label}</Marked>
           </a>
           <span className="lh-note" {...field("/note")}>

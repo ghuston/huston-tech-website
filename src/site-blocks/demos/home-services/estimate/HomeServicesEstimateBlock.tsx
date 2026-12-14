@@ -4,6 +4,7 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import type { homeServicesEstimateDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
   return (
@@ -18,7 +19,7 @@ export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockP
               {content.intro}
             </p>
             <p className="hs-bigphone">
-              <a href={content.phone.href}>
+              <a href={content.phone.href} {...linkProps(content.phone.href)}>
                 <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
               </a>
             </p>

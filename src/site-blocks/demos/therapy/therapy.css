@@ -11,6 +11,10 @@
  * hl.css, plus the no-preference gates below).
  */
 [data-demo="therapy"] {
+  --ss-dur-150: 150ms;
+  --ss-dur-300: 300ms;
+  --ss-dur-450: 450ms;
+  --ss-dur-600: 600ms;
   --demo-bg: #e8ecef;
   --demo-ink: #1f2a3a;
   --demo-ink-soft: #465366;
@@ -163,10 +167,10 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   .ss-in {
     animation: ss-rise var(--ss-hero-duration) var(--ss-ease) both;
   }
-  .ss-in-1 { animation-delay: 150ms; }
-  .ss-in-2 { animation-delay: 300ms; }
-  .ss-in-3 { animation-delay: 450ms; }
-  .ss-in-4 { animation-delay: 600ms; }
+  .ss-in-1 { animation-delay: var(--ss-dur-150); }
+  .ss-in-2 { animation-delay: var(--ss-dur-300); }
+  .ss-in-3 { animation-delay: var(--ss-dur-450); }
+  .ss-in-4 { animation-delay: var(--ss-dur-600); }
   .ss-mark-drift .ss-mark-a {
     animation: ss-drift-a var(--ss-mark-duration) var(--ss-ease) both;
   }

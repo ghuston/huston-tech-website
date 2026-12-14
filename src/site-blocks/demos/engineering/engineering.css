@@ -11,6 +11,14 @@
  * tracking on headings. The system monospace is for sheet numbers, dimensions, photo logs and the title block only.
  */
 [data-demo="engineering"] {
+  --fc-dur-0: 0ms;
+  --fc-dur-120: 120ms;
+  --fc-dur-240: 240ms;
+  --fc-dur-250: 250ms;
+  --fc-dur-360: 360ms;
+  --fc-dur-600: 600ms;
+  --fc-dur-700: 700ms;
+  --fc-dur-900: 900ms;
   --demo-bg: #f7f8f5;
   --demo-ink: #2b2f33;
   --demo-ink-soft: #4a5058;
@@ -1182,30 +1190,30 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
     animation: fc-rise var(--fc-dur-in) var(--demo-arrive-ease) backwards;
   }
   .fc-hero-copy > :nth-child(2) {
-    animation-delay: 120ms;
+    animation-delay: var(--fc-dur-120);
   }
   .fc-hero-copy > :nth-child(3) {
-    animation-delay: 240ms;
+    animation-delay: var(--fc-dur-240);
   }
   .fc-hero-copy > :nth-child(4) {
-    animation-delay: 360ms;
+    animation-delay: var(--fc-dur-360);
   }
 
   .fc-wipe-1,
   .fc-wipe-1 > .fc-layer {
-    animation-delay: 0ms;
+    animation-delay: var(--fc-dur-0);
   }
   .fc-wipe-2,
   .fc-wipe-2 > .fc-layer {
-    animation-delay: 250ms;
+    animation-delay: var(--fc-dur-250);
   }
   .fc-wipe-3,
   .fc-wipe-3 > .fc-layer {
-    animation-delay: 700ms;
+    animation-delay: var(--fc-dur-700);
   }
   .fc-wipe-4,
   .fc-wipe-4 > .fc-layer {
-    animation-delay: 900ms;
+    animation-delay: var(--fc-dur-900);
   }
   .fc-wipe {
     animation: fc-wipe-out var(--fc-dur-wipe) var(--fc-ease-draw) backwards;
@@ -1251,11 +1259,11 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
     animation-delay: calc(var(--fc-t-plan-end) + var(--fc-t-cell-step) * 6);
   }
   .fc-layer-cloud {
-    animation: fc-cloud 600ms var(--demo-arrive-ease) var(--fc-t-cloud)
+    animation: fc-cloud var(--fc-dur-600) var(--demo-arrive-ease) var(--fc-t-cloud)
       backwards;
   }
   .fc-plan-rev {
-    animation: fc-fade-rev 600ms ease-out var(--fc-t-cloud) backwards;
+    animation: fc-fade-rev var(--fc-dur-600) ease-out var(--fc-t-cloud) backwards;
   }
 }
 @keyframes fc-rise {

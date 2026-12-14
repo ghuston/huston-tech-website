@@ -11,6 +11,9 @@
  * transform only, released once by DemoMotion); today's column is marked by TodayMark after the page loads.
  */
 [data-demo="fitness"] {
+  --lh-dur-60: 60ms;
+  --lh-dur-240: 240ms;
+  --lh-dur-260: 260ms;
   --demo-bg: #f2f1ec;
   --demo-ink: #26282b;
   --demo-ink-soft: #5b6066;
@@ -260,7 +263,7 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 @media (prefers-reduced-motion: no-preference) {
   .lh-in {
     animation: lh-slide-up var(--demo-arrive-duration) var(--demo-arrive-ease) both;
-    animation-delay: calc(var(--i, 0) * 60ms);
+    animation-delay: calc(var(--i, 0) * var(--lh-dur-60));
   }
   .lh-in[data-i="1"] { --i: 1; }
   .lh-in[data-i="2"] { --i: 2; }
@@ -490,8 +493,8 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   pointer-events: none;
 }
 html.js .lh-cls.lh-k-foundations::after {
-  transition: opacity 260ms var(--demo-arrive-ease), transform 260ms var(--demo-arrive-ease);
-  transition-delay: calc(var(--n, 0) * 60ms + 240ms);
+  transition: opacity var(--lh-dur-260) var(--demo-arrive-ease), transform var(--lh-dur-260) var(--demo-arrive-ease);
+  transition-delay: calc(var(--n, 0) * var(--lh-dur-60) + var(--lh-dur-240));
 }
 .lh-cls[data-n="0"] { --n: 0; }
 .lh-cls[data-n="1"] { --n: 1; }

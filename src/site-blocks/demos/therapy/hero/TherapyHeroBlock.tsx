@@ -6,6 +6,7 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { HeroWindowArt } from "../art/Art";
 import { SameSideMark } from "../mark/SameSideMark";
 import type { therapyHeroDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function TherapyHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof therapyHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
@@ -21,7 +22,7 @@ export function TherapyHeroBlock({ content, anchor, headingId, primary }: BlockP
             {content.intro}
           </p>
           <p className="ss-in ss-in-3">
-            <a className="ss-button demo-press" href={content.action.href}>
+            <a className="ss-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
               <Marked mark={field("/action/label")}>{content.action.label}</Marked>
             </a>
           </p>

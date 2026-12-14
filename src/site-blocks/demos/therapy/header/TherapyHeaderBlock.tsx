@@ -4,6 +4,7 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { SameSideMark } from "../mark/SameSideMark";
 import type { therapyHeaderDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function TherapyHeaderBlock({ content }: BlockProps<ContentOf<typeof therapyHeaderDefinition.fields>>) {
   return (
@@ -20,7 +21,7 @@ export function TherapyHeaderBlock({ content }: BlockProps<ContentOf<typeof ther
             </p>
           </div>
         </div>
-        <a className="ss-header-call" href={content.action.href}>
+        <a className="ss-header-call" href={content.action.href} {...linkProps(content.action.href)}>
           <Marked mark={field("/action/label")}>{content.action.label}</Marked>
         </a>
       </div>

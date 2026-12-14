@@ -4,6 +4,7 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { SameSideMark } from "../mark/SameSideMark";
 import type { therapyFooterDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function TherapyFooterBlock({ content }: BlockProps<ContentOf<typeof therapyFooterDefinition.fields>>) {
   return (
@@ -22,7 +23,7 @@ export function TherapyFooterBlock({ content }: BlockProps<ContentOf<typeof ther
         </div>
         <p className="ss-footer-contact">
           <span {...field("/place")}>{content.place}</span>
-          <a href={content.phone.href}>
+          <a href={content.phone.href} {...linkProps(content.phone.href)}>
             <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
           </a>
         </p>

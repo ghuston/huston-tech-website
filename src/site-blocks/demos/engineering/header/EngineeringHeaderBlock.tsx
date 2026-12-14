@@ -3,6 +3,7 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { engineeringHeaderDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function EngineeringHeaderBlock({
   content,
@@ -49,7 +50,7 @@ export function EngineeringHeaderBlock({
         </p>
         <a
           className="fc-button demo-press fc-header-action"
-          href={content.action.href}
+          href={content.action.href} {...linkProps(content.action.href)}
         >
           <Marked mark={field("/action/label")}>{content.action.label}</Marked>
         </a>

@@ -10,6 +10,12 @@
  * Radii: photos and cards 20px, buttons and controls pills (999px), small tags 6px.
  */
 [data-demo="home-services"] {
+  --hs-dur-120: 120ms;
+  --hs-dur-240: 240ms;
+  --hs-dur-560: 560ms;
+  --hs-dur-700: 700ms;
+  --hs-dur-800: 800ms;
+  --hs-dur-900: 900ms;
   --demo-bg: #f4efe6;
   --demo-ink: #2a2a28;
   --demo-ink-soft: #58584f;
@@ -43,7 +49,8 @@
   --demo-arrive-stagger: 90ms;
   --demo-lift-shadow: 0 14px 28px -14px rgb(42 42 40 / 0.4);
   --hs-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
-  --hs-fade: 520ms;
+  --hs-dur-fade: 520ms;
+  --hs-dur-delay: 120ms;
   --hs-settle: 1500ms;
   --hs-gap: clamp(3rem, 7vw, 5rem);
   font-optical-sizing: auto;
@@ -293,12 +300,12 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
     animation: hs-settle var(--hs-settle) var(--hs-ease) both;
   }
   .hs-hero-copy > * {
-    animation: hs-rise 800ms var(--hs-ease) both;
+    animation: hs-rise var(--hs-dur-800) var(--hs-ease) both;
   }
-  .hs-hero-copy > :nth-child(2) { animation-delay: 120ms; }
-  .hs-hero-copy > :nth-child(3) { animation-delay: 240ms; }
+  .hs-hero-copy > :nth-child(2) { animation-delay: var(--hs-dur-120); }
+  .hs-hero-copy > :nth-child(3) { animation-delay: var(--hs-dur-240); }
   .hs-hero-photo {
-    animation: hs-fade-in 700ms ease-out both;
+    animation: hs-fade-in var(--hs-dur-700) ease-out both;
   }
 }
 @keyframes hs-settle {
@@ -364,7 +371,7 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   border-radius: 3px;
   background: linear-gradient(var(--demo-brass), var(--demo-brass)) center / 3.5rem 100% no-repeat;
   transform: translateX(calc(var(--hs-i, 0) * 100%));
-  transition: transform 560ms var(--hs-ease);
+  transition: transform var(--hs-dur-560) var(--hs-ease);
 }
 .hs-chooser:has(.hs-tab:nth-child(2) .hs-radio:checked) .hs-tabs {
   --hs-i: 1;
@@ -414,20 +421,30 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 .hs-panel {
-  grid-area: 1 / 1;
   display: grid;
   align-content: start;
   gap: 1.5rem;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--hs-fade) ease, visibility 0s linear var(--hs-fade);
 }
-.hs-chooser:has(.hs-tab:nth-child(1) .hs-radio:checked) .hs-panel:nth-child(1),
-.hs-chooser:has(.hs-tab:nth-child(2) .hs-radio:checked) .hs-panel:nth-child(2),
-.hs-chooser:has(.hs-tab:nth-child(3) .hs-radio:checked) .hs-panel:nth-child(3) {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--hs-fade) ease 120ms, visibility 0s linear 0s;
+.hs-panel + .hs-panel {
+  margin-top: 2.5rem;
+}
+@supports selector(:has(*)) {
+  .hs-panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--hs-dur-fade) ease, visibility 0s linear var(--hs-dur-fade);
+  }
+  .hs-panel + .hs-panel {
+    margin-top: 0;
+  }
+  .hs-chooser:has(.hs-tab:nth-child(1) .hs-radio:checked) .hs-panel:nth-child(1),
+  .hs-chooser:has(.hs-tab:nth-child(2) .hs-radio:checked) .hs-panel:nth-child(2),
+  .hs-chooser:has(.hs-tab:nth-child(3) .hs-radio:checked) .hs-panel:nth-child(3) {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--hs-dur-fade) ease var(--hs-dur-delay), visibility 0s linear 0s;
+  }
 }
 @media (min-width: 56rem) {
   .hs-panel {
@@ -441,7 +458,7 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
 }
 .hs-panel-photo :is(.demo-photo-art, .demo-photo-img) {
   transform: scale(1.05);
-  transition: transform 900ms var(--hs-ease);
+  transition: transform var(--hs-dur-900) var(--hs-ease);
 }
 .hs-chooser:has(.hs-tab:nth-child(1) .hs-radio:checked) .hs-panel:nth-child(1) .hs-panel-photo :is(.demo-photo-art, .demo-photo-img),
 .hs-chooser:has(.hs-tab:nth-child(2) .hs-radio:checked) .hs-panel:nth-child(2) .hs-panel-photo :is(.demo-photo-art, .demo-photo-img),
@@ -510,7 +527,7 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   aspect-ratio: 1;
 }
 .hs-mosaic-photo :is(.demo-photo-art, .demo-photo-img) {
-  transition: transform 900ms var(--hs-ease);
+  transition: transform var(--hs-dur-900) var(--hs-ease);
 }
 .hs-mosaic-item:hover .hs-mosaic-photo :is(.demo-photo-art, .demo-photo-img) {
   transform: scale(1.05);

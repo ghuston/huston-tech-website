@@ -54,7 +54,7 @@ export function FitnessBoardBlock({ content, anchor, headingId }: BlockProps<Con
                     {content.timeHeader}
                   </th>
                   {content.days.map((day, index) => (
-                    <th key={index} scope="col" {...field(`/days/${index}/text`)}>
+                    <th key={index} scope="col" data-day={(index + 1) % 7} {...field(`/days/${index}/text`)}>
                       {day.text}
                     </th>
                   ))}

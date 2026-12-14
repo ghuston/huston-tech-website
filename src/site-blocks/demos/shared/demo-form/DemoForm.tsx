@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { field } from "@/edit-mode/markers";
 
 export type DemoFormField = { label: string; type: "name" | "text" | "email" | "tel" | "long" | "yesno"; required?: boolean; help?: string };
@@ -27,6 +27,14 @@ export function DemoForm({ fields, submitLabel, successTitle, successBody, base 
   const id = useId();
   const [done, setDone] = useState(false);
   const doneRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const refocus = useRef(false);
+
+  useEffect(() => {
+    if (done || !refocus.current) return;
+    refocus.current = false;
+    formRef.current?.querySelector<HTMLElement>("input, textarea")?.focus();
+  }, [done]);
 
   if (done) {
     return (
@@ -36,7 +44,10 @@ export function DemoForm({ fields, submitLabel, successTitle, successBody, base 
         </p>
         <p>{successBody}</p>
         <p className="demo-done-note">Demo form. Nothing was sent.</p>
-        <button type="button" className="demo-linkbutton" onClick={() => setDone(false)}>
+        <button type="button" className="demo-linkbutton" onClick={() => {
+            refocus.current = true;
+            setDone(false);
+          }}>
           Fill it in again
         </button>
       </div>
@@ -46,6 +57,7 @@ export function DemoForm({ fields, submitLabel, successTitle, successBody, base 
   return (
     <form
       className="demo-form"
+      ref={formRef}
       onSubmit={(event) => {
         event.preventDefault();
         setDone(true);

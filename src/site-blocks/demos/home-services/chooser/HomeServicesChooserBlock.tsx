@@ -5,6 +5,7 @@ import type { ContentOf } from "@/blocks/schema";
 import { DemoPhoto } from "../../shared/DemoPhoto";
 import { BathsRoom, FloorsRoom, KitchensRoom } from "../art/Art";
 import type { homeServicesChooserDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 const ART = [FloorsRoom, KitchensRoom, BathsRoom] as const;
 const SLOTS = ["home-services/floors", "home-services/kitchens", "home-services/baths"] as const;
@@ -90,7 +91,7 @@ export function HomeServicesChooserBlock({ content, anchor, headingId }: BlockPr
                       {panel.footnote}
                     </p>
                     <p>
-                      <a className="hs-button hs-button-ghost demo-press" href={panel.action.href}>
+                      <a className="hs-button hs-button-ghost demo-press" href={panel.action.href} {...linkProps(panel.action.href)}>
                         <Marked mark={field(`/panels/${index}/action/label`)}>{panel.action.label}</Marked>
                       </a>
                     </p>
