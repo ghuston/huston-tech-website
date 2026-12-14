@@ -14,7 +14,7 @@ Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample site
   Switch page, Files, easier sign-in; build 10: tap what I meant, Format, reorder and hide, Everywhere, Events, What changed,
   the computer panel, the note box), and the showcase redone with two films and three "Try it yourself" links. On CI every
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
-- **Open, stacked on #98 (this run):** PR A, prices on `/services` ($750 a website right now, hosting from $17 a month),
+- **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
   the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
   slash. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
@@ -135,7 +135,7 @@ In order:
 
 Cloud process run, started 05:59 UTC, on top of #98 (stacked; nothing merges before #95).
 
-- **Stage 1, PR A (stacked on #98):** prices on `/services`: the Websites section's Price line ("**Price:** a website is
+- **Stage 1, #99 (PR A, stacked on #98):** prices on `/services`: the Websites section's Price line ("**Price:** a website is
   $750 right now, plus hosting from $17 a month. It's agreed in writing before I start, and payment is 50% to start and
   50% at launch.") and the FAQ "What does it cost?". The no-price rule and the sample-sites exception are gone from
   AGENTS.md; no price goes into structured data. The post now says 22% of owners think Google leads to new customers.
