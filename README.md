@@ -14,13 +14,15 @@ Permanent architecture, security and content rules are in [`AGENTS.md`](./AGENTS
 | `/systems` | Systems (personal software for a business) |
 | `/past-work` | Past Work and testimonials |
 | `/about` | About Grant |
-| `/insights` | Insights ("coming soon" until the first article) |
+| `/blog` | The blog and its posts (`/blog/<slug>`); `/insights` redirects here (301, `public/_redirects`) |
 | `/contact` | Scheduler placeholder and the contact form (`?topic=website` or `?topic=system` preselects the need; an old `?topic=workflow` link is treated as `system`) |
 | `/contact/thanks` | Form confirmation, reached only after a real send (noindex) |
 | `POST /api/contact` | The contact form Worker (`worker/site-contact.ts`), not a page |
 | `/privacy` | Privacy policy (draft, needs review) |
 | `/blocks` | The block showcase: every block with its example content (noindex; built for previews, CI and local builds, removed from the production build) |
 | `404` | Not found |
+
+Every address works with and without a trailing slash. The canonical form has none (`/about`, not `/about/`): the canonical tags and the sitemap use it, Cloudflare answers the slash form with a redirect to it (`html_handling` `auto-trailing-slash`, the default), and `npm run preview` does the same.
 
 Each page is one JSON file in `src/content/pages/` (`home.json` is `/`, `services.json` is `/services`, `services--residential.json` is `/services/residential`). It holds the title, description and blocks. To take a page down, set its `status` to `"archived"`; the file stays. See [docs/BLOCKS.md](docs/BLOCKS.md) for the blocks, [docs/EDITING-LANES.md](docs/EDITING-LANES.md) for what a client can change, and [docs/CONVERT-TO-BLOCKS.md](docs/CONVERT-TO-BLOCKS.md) for an older site.
 
@@ -342,7 +344,7 @@ If a production build itself fails, nothing is deployed and the old version stay
 - [ ] Submit `sitemap.xml` to Google Search Console
 - [ ] Decisions confirmed in `decisionsConfirmed`: the line-art style (`lineArtStyle`)
 - [ ] Framework wording matches everywhere: three steps (step zero is the call, not a fourth step), 20-minute call, reply within one business day, small changes and fixes for six weeks after a website launch, 30 days of tuning for a system, "5/5 handoff & training" and "3 of 3", 21 client accounts
-- [ ] Final claims check: no price anywhere on the site or in structured data, no Workflow Review, no "Uncarved Dream", no real client data in images, no "we/our team"
+- [ ] Final claims check: every price shown is Grant's current one (a website $750, hosting from $17 a month), none in structured data, no Workflow Review, no "Uncarved Dream", no real client data in images, no "we/our team"
 
 ## Project structure
 

@@ -5,6 +5,27 @@ after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs 
 PR numbers here are the numbers they had when written.
 
 
+## Last run: the blog, four sample sites, and the owner home (2026-12-14)
+
+Stage 3 of the run of 14 December. Grant moved the base mid-run: everything sits on #95's branch, stacked, and nothing merges
+before #95. Opus lead; Sonnet implementers (blog, groundwork and therapy, fitness, engineering, home services, owner-home port).
+- **#96** the blog (`/blog`, feed, footer link) and its first post, five sourced figures (checked through search: the source sites
+  are refused by this session's network). **#97** `/demos` and four sample sites with their own chrome (a `demo` page option, demo
+  blocks, a form that sends nothing), noindex, placeholders for every photo (Unsplash refused), and a link from Websites. **#98** the
+  template's owner home, handoff guide and monthly note (this site's contact and forms handlers keep one monthly count, inert while
+  the editor is off).
+- **Proof:** `check` and `build:launch` pass at each step of the stack; #96 green on CI (a11y included); each sample site axe-clean
+  at 390 and 1280 with `?try-it` working; Lighthouse 90 to 100 for performance on the samples; an editor-off production build of
+  #98 differs from #97's only in the try-it script (the Owner home button's code, off in the demo).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours (02:50 to about 04:50 UTC), beside stages 1 and 2's last PRs |
+| Commits | about 20 across the three PRs, plus this STATUS |
+| Time in checks | about 1 hour (full checks, launch builds, a11y suites, Lighthouse per sample site) |
+| Time waiting on CI | see the PRs |
+
+
 ## Last run: upkeep, a11y race and wrangler (2026-12-13)
 
 Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
