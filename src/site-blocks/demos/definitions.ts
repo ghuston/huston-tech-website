@@ -26,8 +26,8 @@ import { fitnessFooterDefinition } from "./fitness/footer/definition.ts";
 
 import { homeServicesHeaderDefinition } from "./home-services/header/definition.ts";
 import { homeServicesHeroDefinition } from "./home-services/hero/definition.ts";
-import { homeServicesLeadDefinition } from "./home-services/lead/definition.ts";
-import { homeServicesRoomDefinition } from "./home-services/room/definition.ts";
+import { homeServicesChooserDefinition } from "./home-services/chooser/definition.ts";
+import { homeServicesGalleryDefinition } from "./home-services/gallery/definition.ts";
 import { homeServicesStepsDefinition } from "./home-services/steps/definition.ts";
 import { homeServicesShowroomDefinition } from "./home-services/showroom/definition.ts";
 import { homeServicesTrustDefinition } from "./home-services/trust/definition.ts";
@@ -63,8 +63,8 @@ const therapy: AnyBlockDefinition[] = [
 const homeServices: AnyBlockDefinition[] = [
   homeServicesHeaderDefinition,
   homeServicesHeroDefinition,
-  homeServicesLeadDefinition,
-  homeServicesRoomDefinition,
+  homeServicesChooserDefinition,
+  homeServicesGalleryDefinition,
   homeServicesStepsDefinition,
   homeServicesShowroomDefinition,
   homeServicesTrustDefinition,

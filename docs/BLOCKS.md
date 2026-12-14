@@ -3786,15 +3786,15 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 }
 ```
 
-## Home services hero chooser (`home-services-hero`)
+## Home services hero (`home-services-hero`)
 
-The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.
+The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Headline and button on cream, then three big rounded photo cards that stack on a phone.
+- `default` (default): Words on the left and a large rounded photo on the right; stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -3804,15 +3804,9 @@ The top of the page: the headline, a short promise, the one button and a chooser
 | `intro` | Words under the headline | yes | up to 300 characters |
 | `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Small line by the button | yes | up to 120 characters |
-| `chooserHeading` | Words above the three cards | yes | up to 60 characters |
-| `choices` | Cards | yes | 3 to 3 items |
-| `choices[].label` | Name of the work | yes | up to 20 characters |
-| `choices[].text` | One line | yes | up to 110 characters |
-| `choices[].more` | Link words | yes | up to 40 characters |
-| `choices[].href` | Where it jumps to | yes | a link (see Page rules) |
-| `choices[].image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Kitchen photo | no | a picture under /images/ with real alt text, shape 3:2 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
 **Example:**
 
@@ -3824,40 +3818,19 @@ The top of the page: the headline, a short promise, the one button and a chooser
     "label": "Book a free in-home estimate",
     "href": "/demos/home-services#estimate"
   },
-  "note": "Free, at your home, no obligation.",
-  "chooserHeading": "What are you planning?",
-  "choices": [
-    {
-      "label": "Floors",
-      "text": "Wood, vinyl plank and tile.",
-      "more": "See floor costs",
-      "href": "/demos/home-services#floors"
-    },
-    {
-      "label": "Kitchens",
-      "text": "New cabinets, counters and layouts.",
-      "more": "See kitchen costs",
-      "href": "/demos/home-services#kitchens"
-    },
-    {
-      "label": "Baths",
-      "text": "Showers, tubs and vanities.",
-      "more": "See bath costs",
-      "href": "/demos/home-services#baths"
-    }
-  ]
+  "note": "Free, at your home, no obligation."
 }
 ```
 
-## Home services section heading (`home-services-lead`)
+## Home services cost chooser (`home-services-chooser`)
 
-A large heading with a short paragraph that opens a part of the page, such as what things cost.
+What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
 
-**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Label, heading and paragraph on cream, left aligned.
+- `default` (default): Three large choices with a sliding marker, then a photo beside the words and prices; stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -3865,73 +3838,145 @@ A large heading with a short paragraph that opens a part of the page, such as wh
 | --- | --- | --- | --- |
 | `eyebrow` | Small label | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
-| `text` | Words | yes | up to 420 characters |
+| `text` | Words under the heading | yes | up to 420 characters |
+| `legend` | Question above the choices | yes | up to 80 characters |
+| `panels` | Choices | yes | 3 to 3 items |
+| `panels[].label` | Name of the work | yes | up to 20 characters |
+| `panels[].blurb` | One line about the work | yes | up to 110 characters |
+| `panels[].text` | Words about how it is priced | yes | up to 300 characters |
+| `panels[].rowsHeading` | Table label | yes | up to 60 characters |
+| `panels[].rows` | Price ranges | yes | 2 to 6 items |
+| `panels[].rows[].item` | What it is | yes | up to 70 characters |
+| `panels[].rows[].range` | Typical range | yes | up to 40 characters |
+| `panels[].rows[].time` | Typical time | yes | up to 40 characters |
+| `panels[].footnote` | Line under the table | yes | up to 220 characters |
+| `panels[].action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `panels[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own CSS motion; the swap runs only when the visitor chooses.
 
 **Example:**
 
 ```json
 {
   "eyebrow": "What things cost",
-  "heading": "Ranges first, a price in writing second.",
-  "text": "These are typical ranges for our area."
+  "heading": "Typical ranges first.",
+  "text": "Your exact number comes in writing.",
+  "legend": "What are you planning?",
+  "panels": [
+    {
+      "label": "Floors",
+      "blurb": "Wood, vinyl plank and tile.",
+      "text": "Priced by the square foot, installed.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Vinyl plank",
+          "range": "$5 to $9 per sq ft",
+          "time": "2 to 3 days"
+        },
+        {
+          "item": "Hardwood",
+          "range": "$9 to $16 per sq ft",
+          "time": "3 to 5 days"
+        }
+      ],
+      "footnote": "Your written quote has your exact numbers.",
+      "action": {
+        "label": "Get a floor quote",
+        "href": "/demos/home-services#estimate"
+      }
+    },
+    {
+      "label": "Kitchens",
+      "blurb": "New cabinets and counters.",
+      "text": "Priced by the job.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Refresh",
+          "range": "$15,000 to $35,000",
+          "time": "2 to 4 weeks"
+        },
+        {
+          "item": "Full remodel",
+          "range": "$90,000 to $150,000",
+          "time": "10 to 16 weeks"
+        }
+      ],
+      "footnote": "Permits are on your quote.",
+      "action": {
+        "label": "Get a kitchen quote",
+        "href": "/demos/home-services#estimate"
+      }
+    },
+    {
+      "label": "Baths",
+      "blurb": "Showers, tubs and vanities.",
+      "text": "Priced by the job too.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Tub to shower",
+          "range": "$8,000 to $16,000",
+          "time": "1 to 2 weeks"
+        },
+        {
+          "item": "Primary bath",
+          "range": "$30,000 to $60,000",
+          "time": "4 to 8 weeks"
+        }
+      ],
+      "footnote": "We write up any hidden damage first.",
+      "action": {
+        "label": "Get a bath quote",
+        "href": "/demos/home-services#estimate"
+      }
+    }
+  ]
 }
 ```
 
-## Home services cost card (`home-services-room`)
+## Home services detail mosaic (`home-services-gallery`)
 
-One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.
+A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 
-**Where it can go:** anywhere, up to 3 times. This is one of this site's own blocks.
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `floors` (default): Oak planks in a sunny living room.
-- `kitchens`: A green island kitchen under pendant lights.
-- `baths`: A walk-in shower with a glass panel.
+- `default` (default): One tall photo, two small ones and a wide one in a grid; two by two on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `heading` | Heading | yes | up to 40 characters |
-| `text` | Words under the heading | yes | up to 300 characters |
-| `rowsHeading` | Table label | yes | up to 60 characters |
-| `rows` | Price ranges | yes | 2 to 6 items |
-| `rows[].item` | What it is | yes | up to 70 characters |
-| `rows[].range` | Typical range | yes | up to 40 characters |
-| `rows[].time` | Typical time | yes | up to 40 characters |
-| `footnote` | Line under the table | yes | up to 220 characters |
-| `action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `heading` | Heading | yes | up to 80 characters |
+| `items` | Details | yes | 4 to 4 items |
+| `items[].caption` | Caption | yes | up to 50 characters |
+| `items[].image` | Photo | no | a picture under /images/ with real alt text, shape 1:1 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own CSS motion.
 
 **Example:**
 
 ```json
 {
-  "heading": "Floors",
-  "text": "Priced by the square foot, installed.",
-  "rowsHeading": "Typical ranges",
-  "rows": [
+  "heading": "A closer look",
+  "items": [
     {
-      "item": "Vinyl plank",
-      "range": "$5 to $9 per sq ft",
-      "time": "2 to 3 days"
+      "caption": "Brass pulls"
     },
     {
-      "item": "Hardwood",
-      "range": "$9 to $16 per sq ft",
-      "time": "3 to 5 days"
+      "caption": "Herringbone tile"
+    },
+    {
+      "caption": "Sanded oak"
+    },
+    {
+      "caption": "A round mirror"
     }
-  ],
-  "footnote": "Your written quote has your exact numbers.",
-  "action": {
-    "label": "Get a floor quote",
-    "href": "/demos/home-services#estimate"
-  }
+  ]
 }
 ```
 

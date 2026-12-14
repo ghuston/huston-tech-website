@@ -7,7 +7,7 @@ export function HomeServicesWarrantyBlock({ content, anchor, headingId }: BlockP
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-warranty">
       <div className="hs-wide hs-warranty-grid">
-        <div>
+        <div data-arrive="rise">
           <p className="hs-eyebrow" {...field("/eyebrow")}>
             {content.eyebrow}
           </p>
@@ -22,7 +22,7 @@ export function HomeServicesWarrantyBlock({ content, anchor, headingId }: BlockP
         </div>
         <ul className="hs-facts">
           {content.facts.map((fact, index) => (
-            <li key={index}>
+            <li key={index} data-arrive="rise" data-arrive-step={String(index + 1)}>
               <p className="hs-fact-figure" {...field(`/facts/${index}/figure`)}>
                 {fact.figure}
               </p>

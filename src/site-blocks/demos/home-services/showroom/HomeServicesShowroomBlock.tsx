@@ -12,7 +12,7 @@ export function HomeServicesShowroomBlock({ content, anchor, headingId }: BlockP
         <DemoPhoto slot="home-services/showroom" image={content.image} mark={field("/image")} sizes="(max-width: 1200px) 100vw, 1150px" className="hs-showroom-photo">
           <SampleBoard />
         </DemoPhoto>
-        <div className="hs-showroom-grid">
+        <div className="hs-showroom-grid" data-arrive="rise">
           <div>
             <p className="hs-eyebrow" {...field("/eyebrow")}>
               {content.eyebrow}

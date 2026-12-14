@@ -25,8 +25,8 @@ import { FitnessFooterBlock } from "./fitness/footer/FitnessFooterBlock";
 
 import { HomeServicesHeaderBlock } from "./home-services/header/HomeServicesHeaderBlock";
 import { HomeServicesHeroBlock } from "./home-services/hero/HomeServicesHeroBlock";
-import { HomeServicesLeadBlock } from "./home-services/lead/HomeServicesLeadBlock";
-import { HomeServicesRoomBlock } from "./home-services/room/HomeServicesRoomBlock";
+import { HomeServicesChooserBlock } from "./home-services/chooser/HomeServicesChooserBlock";
+import { HomeServicesGalleryBlock } from "./home-services/gallery/HomeServicesGalleryBlock";
 import { HomeServicesStepsBlock } from "./home-services/steps/HomeServicesStepsBlock";
 import { HomeServicesShowroomBlock } from "./home-services/showroom/HomeServicesShowroomBlock";
 import { HomeServicesTrustBlock } from "./home-services/trust/HomeServicesTrustBlock";
@@ -59,8 +59,8 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "therapy-footer": TherapyFooterBlock,
   "home-services-header": HomeServicesHeaderBlock,
   "home-services-hero": HomeServicesHeroBlock,
-  "home-services-lead": HomeServicesLeadBlock,
-  "home-services-room": HomeServicesRoomBlock,
+  "home-services-chooser": HomeServicesChooserBlock,
+  "home-services-gallery": HomeServicesGalleryBlock,
   "home-services-steps": HomeServicesStepsBlock,
   "home-services-showroom": HomeServicesShowroomBlock,
   "home-services-trust": HomeServicesTrustBlock,

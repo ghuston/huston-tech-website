@@ -7661,13 +7661,13 @@
     },
     {
       "type": "home-services-hero",
-      "title": "Home services hero chooser",
-      "description": "The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.",
+      "title": "Home services hero",
+      "description": "The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headline and button on cream, then three big rounded photo cards that stack on a phone.",
+          "description": "Words on the left and a large rounded photo on the right; stacked on a phone.",
           "default": true
         }
       ],
@@ -7679,7 +7679,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own load animation in CSS.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7714,62 +7714,11 @@
           "max": 120
         },
         {
-          "name": "chooserHeading",
-          "kind": "text",
-          "label": "Words above the three cards",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "choices",
-          "kind": "list",
-          "label": "Cards",
-          "required": true,
-          "items": {
-            "min": 3,
-            "max": 3
-          },
-          "of": {
-            "kind": "object",
-            "label": "Card",
-            "required": true,
-            "fields": [
-              {
-                "name": "label",
-                "kind": "text",
-                "label": "Name of the work",
-                "required": true,
-                "max": 20
-              },
-              {
-                "name": "text",
-                "kind": "text",
-                "label": "One line",
-                "required": true,
-                "max": 110
-              },
-              {
-                "name": "more",
-                "kind": "text",
-                "label": "Link words",
-                "required": true,
-                "max": 40
-              },
-              {
-                "name": "href",
-                "kind": "link",
-                "label": "Where it jumps to",
-                "required": true
-              },
-              {
-                "name": "image",
-                "kind": "image",
-                "label": "Photo",
-                "required": false,
-                "shape": "3:2"
-              }
-            ]
-          }
+          "name": "image",
+          "kind": "image",
+          "label": "Kitchen photo",
+          "required": false,
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -7779,51 +7728,30 @@
           "label": "Book a free in-home estimate",
           "href": "/demos/home-services#estimate"
         },
-        "note": "Free, at your home, no obligation.",
-        "chooserHeading": "What are you planning?",
-        "choices": [
-          {
-            "label": "Floors",
-            "text": "Wood, vinyl plank and tile.",
-            "more": "See floor costs",
-            "href": "/demos/home-services#floors"
-          },
-          {
-            "label": "Kitchens",
-            "text": "New cabinets, counters and layouts.",
-            "more": "See kitchen costs",
-            "href": "/demos/home-services#kitchens"
-          },
-          {
-            "label": "Baths",
-            "text": "Showers, tubs and vanities.",
-            "more": "See bath costs",
-            "href": "/demos/home-services#baths"
-          }
-        ]
+        "note": "Free, at your home, no obligation."
       }
     },
     {
-      "type": "home-services-lead",
-      "title": "Home services section heading",
-      "description": "A large heading with a short paragraph that opens a part of the page, such as what things cost.",
+      "type": "home-services-chooser",
+      "title": "Home services cost chooser",
+      "description": "What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Label, heading and paragraph on cream, left aligned.",
+          "description": "Three large choices with a sliding marker, then a photo beside the words and prices; stacked on a phone.",
           "default": true
         }
       ],
       "placement": {
         "position": "any",
-        "maxPerPage": 2,
+        "maxPerPage": 1,
         "rhythm": "flush",
         "joinsHero": false
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own CSS motion; the swap runs only when the visitor chooses.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7846,48 +7774,221 @@
         {
           "name": "text",
           "kind": "text",
-          "label": "Words",
+          "label": "Words under the heading",
           "required": true,
           "max": 420
+        },
+        {
+          "name": "legend",
+          "kind": "text",
+          "label": "Question above the choices",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "panels",
+          "kind": "list",
+          "label": "Choices",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Choice",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Name of the work",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "blurb",
+                "kind": "text",
+                "label": "One line about the work",
+                "required": true,
+                "max": 110
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words about how it is priced",
+                "required": true,
+                "max": 300
+              },
+              {
+                "name": "rowsHeading",
+                "kind": "text",
+                "label": "Table label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "rows",
+                "kind": "list",
+                "label": "Price ranges",
+                "required": true,
+                "items": {
+                  "min": 2,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Range",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "item",
+                      "kind": "text",
+                      "label": "What it is",
+                      "required": true,
+                      "max": 70
+                    },
+                    {
+                      "name": "range",
+                      "kind": "text",
+                      "label": "Typical range",
+                      "required": true,
+                      "max": 40
+                    },
+                    {
+                      "name": "time",
+                      "kind": "text",
+                      "label": "Typical time",
+                      "required": true,
+                      "max": 40
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "footnote",
+                "kind": "text",
+                "label": "Line under the table",
+                "required": true,
+                "max": 220
+              },
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Estimate link",
+                "required": true,
+                "labelMax": 40
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:3"
+              }
+            ]
+          }
         }
       ],
       "example": {
         "eyebrow": "What things cost",
-        "heading": "Ranges first, a price in writing second.",
-        "text": "These are typical ranges for our area."
+        "heading": "Typical ranges first.",
+        "text": "Your exact number comes in writing.",
+        "legend": "What are you planning?",
+        "panels": [
+          {
+            "label": "Floors",
+            "blurb": "Wood, vinyl plank and tile.",
+            "text": "Priced by the square foot, installed.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Vinyl plank",
+                "range": "$5 to $9 per sq ft",
+                "time": "2 to 3 days"
+              },
+              {
+                "item": "Hardwood",
+                "range": "$9 to $16 per sq ft",
+                "time": "3 to 5 days"
+              }
+            ],
+            "footnote": "Your written quote has your exact numbers.",
+            "action": {
+              "label": "Get a floor quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Kitchens",
+            "blurb": "New cabinets and counters.",
+            "text": "Priced by the job.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Refresh",
+                "range": "$15,000 to $35,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "Full remodel",
+                "range": "$90,000 to $150,000",
+                "time": "10 to 16 weeks"
+              }
+            ],
+            "footnote": "Permits are on your quote.",
+            "action": {
+              "label": "Get a kitchen quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Baths",
+            "blurb": "Showers, tubs and vanities.",
+            "text": "Priced by the job too.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Tub to shower",
+                "range": "$8,000 to $16,000",
+                "time": "1 to 2 weeks"
+              },
+              {
+                "item": "Primary bath",
+                "range": "$30,000 to $60,000",
+                "time": "4 to 8 weeks"
+              }
+            ],
+            "footnote": "We write up any hidden damage first.",
+            "action": {
+              "label": "Get a bath quote",
+              "href": "/demos/home-services#estimate"
+            }
+          }
+        ]
       }
     },
     {
-      "type": "home-services-room",
-      "title": "Home services cost card",
-      "description": "One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.",
+      "type": "home-services-gallery",
+      "title": "Home services detail mosaic",
+      "description": "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
       "source": "site",
       "variants": [
         {
-          "name": "floors",
-          "description": "Oak planks in a sunny living room.",
+          "name": "default",
+          "description": "One tall photo, two small ones and a wide one in a grid; two by two on a phone.",
           "default": true
-        },
-        {
-          "name": "kitchens",
-          "description": "A green island kitchen under pendant lights.",
-          "default": false
-        },
-        {
-          "name": "baths",
-          "description": "A walk-in shower with a glass panel.",
-          "default": false
         }
       ],
       "placement": {
         "position": "any",
-        "maxPerPage": 3,
+        "maxPerPage": 1,
         "rhythm": "flush",
         "joinsHero": false
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own CSS motion.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7898,103 +7999,56 @@
           "kind": "text",
           "label": "Heading",
           "required": true,
-          "max": 40
+          "max": 80
         },
         {
-          "name": "text",
-          "kind": "text",
-          "label": "Words under the heading",
-          "required": true,
-          "max": 300
-        },
-        {
-          "name": "rowsHeading",
-          "kind": "text",
-          "label": "Table label",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "rows",
+          "name": "items",
           "kind": "list",
-          "label": "Price ranges",
+          "label": "Details",
           "required": true,
           "items": {
-            "min": 2,
-            "max": 6
+            "min": 4,
+            "max": 4
           },
           "of": {
             "kind": "object",
-            "label": "Range",
+            "label": "Detail",
             "required": true,
             "fields": [
               {
-                "name": "item",
+                "name": "caption",
                 "kind": "text",
-                "label": "What it is",
+                "label": "Caption",
                 "required": true,
-                "max": 70
+                "max": 50
               },
               {
-                "name": "range",
-                "kind": "text",
-                "label": "Typical range",
-                "required": true,
-                "max": 40
-              },
-              {
-                "name": "time",
-                "kind": "text",
-                "label": "Typical time",
-                "required": true,
-                "max": 40
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "1:1"
               }
             ]
           }
-        },
-        {
-          "name": "footnote",
-          "kind": "text",
-          "label": "Line under the table",
-          "required": true,
-          "max": 220
-        },
-        {
-          "name": "action",
-          "kind": "action",
-          "label": "Estimate link",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "image",
-          "kind": "image",
-          "label": "Photo",
-          "required": false,
-          "shape": "3:2"
         }
       ],
       "example": {
-        "heading": "Floors",
-        "text": "Priced by the square foot, installed.",
-        "rowsHeading": "Typical ranges",
-        "rows": [
+        "heading": "A closer look",
+        "items": [
           {
-            "item": "Vinyl plank",
-            "range": "$5 to $9 per sq ft",
-            "time": "2 to 3 days"
+            "caption": "Brass pulls"
           },
           {
-            "item": "Hardwood",
-            "range": "$9 to $16 per sq ft",
-            "time": "3 to 5 days"
+            "caption": "Herringbone tile"
+          },
+          {
+            "caption": "Sanded oak"
+          },
+          {
+            "caption": "A round mirror"
           }
-        ],
-        "footnote": "Your written quote has your exact numbers.",
-        "action": {
-          "label": "Get a floor quote",
-          "href": "/demos/home-services#estimate"
-        }
+        ]
       }
     },
     {
