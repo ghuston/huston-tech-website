@@ -1,0 +1,31 @@
+{
+  "slots": {
+    "blog/late-night-search": {
+      "file": "/images/blog/late-night-search.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": { "url": "", "photographer": "" }
+    },
+    "blog/comparing-on-a-laptop": {
+      "file": "/images/blog/comparing-on-a-laptop.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": { "url": "", "photographer": "" }
+    },
+    "blog/phone-on-the-counter": {
+      "file": "/images/blog/phone-on-the-counter.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "",
+      "page": "/blog/most-customers-choose-you-before-they-call",
+      "candidate": { "url": "", "photographer": "" }
+    }
+  }
+}

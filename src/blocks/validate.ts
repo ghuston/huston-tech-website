@@ -22,6 +22,9 @@ import type { RhythmRow, SeoLimits } from "../site-blocks/design.ts";
 import { audioProviders, parseAudioUrl, parseVideoUrl, videoProviders } from "./embeds.ts";
 import {
   ACTION_STYLES,
+  BODY_CHART_BARS,
+  BODY_CHART_VALUE_MAX,
+  BODY_FIGURES_MAX,
   BODY_HEADING_LEVELS,
   BODY_LIST_ITEMS_MAX,
   BODY_LIST_STYLES,
@@ -32,6 +35,7 @@ import {
   IMAGE_SHAPES,
   MENU_PLACES,
   PAGE_PATH_RE,
+  PHOTO_SLOT_RE,
   REQUIRED_LIVE,
   RESERVED_FIRST_SEGMENTS,
   RESERVED_PATHS,
@@ -422,8 +426,31 @@ const LINK_FIELDS: Fields = {
   text: { kind: "text", label: "Link text", max: 200 },
   href: { kind: "link", label: "Link" },
 };
-const PART_TYPES = ["heading", "paragraph", "list", "quote", "photo"] as const;
-const PART_FIELDS: Record<"heading" | "quote" | "photo", Fields> = {
+const PART_TYPES = ["heading", "paragraph", "list", "quote", "photo", "figures", "chart"] as const;
+const PART_FIELDS: Record<"heading" | "quote" | "photo" | "photoSlot" | "figure" | "chart" | "bar" | "chartSource", Fields> = {
+  photoSlot: {
+    type: { kind: "choice", label: "Type", options: ["photo"] },
+    slot: { kind: "text", label: "Photo slot", max: 80 },
+    caption: { kind: "text", label: "Caption", max: 200, required: false },
+  },
+  figure: {
+    value: { kind: "text", label: "Figure", max: 12 },
+    label: { kind: "text", label: "Figure label", max: 140 },
+    source: { kind: "text", label: "Figure source", max: 120, required: false },
+  },
+  chart: {
+    type: { kind: "choice", label: "Type", options: ["chart"] },
+    title: { kind: "text", label: "Chart title", max: 140 },
+    unit: { kind: "text", label: "Unit", max: 8, required: false },
+    summary: { kind: "text", label: "Chart summary", max: 300 },
+  },
+  bar: {
+    label: { kind: "text", label: "Bar label", max: 60 },
+  },
+  chartSource: {
+    text: { kind: "text", label: "Source text", max: 120 },
+    href: { kind: "link", label: "Source link", required: false },
+  },
   heading: {
     type: { kind: "choice", label: "Type", options: ["heading"] },
     level: { kind: "number", label: "Level", min: BODY_HEADING_LEVELS[0], max: BODY_HEADING_LEVELS[1] },
@@ -483,7 +510,36 @@ function partChars(part: Record<string, unknown>): number {
     typeof v === "string" ? v.length : Array.isArray(v) ? v.reduce<number>((sum, p) => sum + (isRecord(p) ? len(p["text"]) : len(p)), 0) : 0;
   const image = isRecord(part["image"]) ? len(part["image"]["alt"]) : 0;
   const items = Array.isArray(part["items"]) ? part["items"].reduce<number>((sum, item) => sum + inline(item), 0) : 0;
-  return inline(part["text"]) + len(part["source"]) + len(part["caption"]) + image + items;
+  const figures = Array.isArray(part["items"]) ? part["items"].reduce<number>((sum, item) => sum + (isRecord(item) ? len(item["label"]) + len(item["source"]) : 0), 0) : 0;
+  const bars = Array.isArray(part["bars"]) ? part["bars"].reduce<number>((sum, bar) => sum + (isRecord(bar) ? len(bar["label"]) : 0), 0) : 0;
+  const chart = len(part["title"]) + len(part["summary"]) + (isRecord(part["source"]) ? len(part["source"]["text"]) : 0) + bars;
+  return inline(part["text"]) + len(part["source"]) + len(part["caption"]) + image + items + figures + chart;
+}
+
+function checkFigures(part: Record<string, unknown>, here: string, where: string, ctx: Context, out: string[]): void {
+  for (const key of Object.keys(part)) if (key !== "type" && key !== "items") out.push(`${where}: ${here}, "${key}" is not a field this part accepts. It accepts: type, items.`);
+  const items = part["items"];
+  if (!Array.isArray(items)) return void out.push(`${where}: ${here}, "items" must be a list.`);
+  if (items.length < 1 || items.length > BODY_FIGURES_MAX) out.push(`${where}: ${here}, "items" has ${items.length} items; figures take 1 to ${BODY_FIGURES_MAX}.`);
+  items.forEach((item, i) => checkObject(item, PART_FIELDS["figure"], `${here}, figure ${i + 1}`, "a figure accepts", where, ctx, out));
+}
+
+function checkChart(part: Record<string, unknown>, here: string, where: string, ctx: Context, out: string[]): void {
+  const { bars, source, ...head } = part;
+  checkObject(head, PART_FIELDS["chart"], here, "this part accepts", where, ctx, out);
+  if (!Array.isArray(bars)) out.push(`${where}: ${here}, "bars" must be a list.`);
+  else {
+    if (bars.length < BODY_CHART_BARS.min || bars.length > BODY_CHART_BARS.max) out.push(`${where}: ${here}, "bars" has ${bars.length} bars; a chart takes ${BODY_CHART_BARS.min} to ${BODY_CHART_BARS.max}.`);
+    bars.forEach((bar, i) => {
+      const at = `${here}, bar ${i + 1}`;
+      const { value, ...rest } = isRecord(bar) ? bar : ({} as Record<string, unknown>);
+      checkObject(isRecord(bar) ? rest : bar, PART_FIELDS["bar"], at, "a bar accepts", where, ctx, out);
+      if (isRecord(bar) && (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > BODY_CHART_VALUE_MAX)) {
+        out.push(`${where}: ${at}, "value" must be a number from 0 to ${bigNumber(BODY_CHART_VALUE_MAX)}.`);
+      }
+    });
+  }
+  checkObject(source, PART_FIELDS["chartSource"], `${here}, "source"`, "a chart source accepts", where, ctx, out);
 }
 
 function checkBody(field: BodyField, value: unknown, label: string, where: string, ctx: Context, out: string[]): void {
@@ -502,10 +558,18 @@ function checkBody(field: BodyField, value: unknown, label: string, where: strin
     if (typeof type !== "string" || !(PART_TYPES as readonly string[]).includes(type)) {
       return void out.push(`${where}: ${here}: ${JSON.stringify(type)} is not a body part. Parts are: ${PART_TYPES.join(", ")}.`);
     }
+    if (type === "photo" && "slot" in part) {
+      if ("image" in part) out.push(`${where}: ${here} has both "image" and "slot"; a photo takes one or the other.`);
+      checkObject(part, PART_FIELDS["photoSlot"], here, "this part accepts", where, ctx, out);
+      if (typeof part["slot"] === "string" && !PHOTO_SLOT_RE.test(part["slot"])) out.push(`${where}: ${here}, "slot" must look like group/name, in lowercase letters, digits and hyphens.`);
+      return;
+    }
     if (type === "heading" || type === "quote" || type === "photo") {
       checkObject(part, PART_FIELDS[type], here, "this part accepts", where, ctx, out);
       return;
     }
+    if (type === "figures") return checkFigures(part, here, where, ctx, out);
+    if (type === "chart") return checkChart(part, here, where, ctx, out);
     const allowed = type === "paragraph" ? ["type", "text"] : ["type", "style", "items"];
     for (const key of Object.keys(part)) if (!allowed.includes(key)) out.push(`${where}: ${here}, "${key}" is not a field this part accepts. It accepts: ${allowed.join(", ")}.`);
     if (type === "paragraph") {

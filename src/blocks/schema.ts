@@ -155,7 +155,23 @@ export type BodyPart =
   | { type: "paragraph"; text: Inline }
   | { type: "list"; style: "bullet" | "number"; items: Inline[] }
   | { type: "quote"; text: string; source?: string }
-  | { type: "photo"; image: { src: string; alt: string; focus?: ImageFocus }; caption?: string };
+  | { type: "photo"; image: { src: string; alt: string; focus?: ImageFocus }; caption?: string }
+  | { type: "photo"; slot: string; caption?: string }
+  | { type: "figures"; items: { value: string; label: string; source?: string }[] }
+  | {
+      type: "chart";
+      title: string;
+      unit?: string;
+      bars: { label: string; value: number }[];
+      summary: string;
+      source: { text: string; href?: string };
+    };
+
+/** A photo slot id: `<group>/<name>`, both lowercase letters, digits and hyphens (src/content/photo-slots.json). */
+export const PHOTO_SLOT_RE = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+export const BODY_FIGURES_MAX = 3;
+export const BODY_CHART_BARS = { min: 2, max: 8 } as const;
+export const BODY_CHART_VALUE_MAX = 1_000_000;
 
 type Simplify<T> = { [K in keyof T]: T[K] } & {};
 type RequiredKeys<F> = { [K in keyof F]: F[K] extends { required: false } ? never : K }[keyof F];

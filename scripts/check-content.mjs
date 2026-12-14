@@ -2,7 +2,7 @@
 // items (src/content/collections/<kind>/<slug>.json) and the three settings files (business, brand, notice), with the one site
 // validator the build uses.
 // Prints "Content check passed (N pages, M blocks, K items)" or every problem, and exits 1 when there is one.
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -29,6 +29,13 @@ const site = { pages: files, items, forms, business: settings.business.data, bra
 const { catalogProblem } = await import("./blocks-catalog.mjs");
 const problems = [...validateRegistry(registry, repo), ...validateSite(site, registry, repo, { links: thanksPageLinks(thanks), formSettings: siteConfig.forms, paymentsOn: siteConfig.payments !== null, calendarOn: siteConfig.booking !== null, fixedBrand: siteConfig.fixedBrand === true, registryIds: formFiles.map((file) => file.id) })];
 const stale = catalogProblem(registry, root);
+const { photoSlotProblems } = await import("./photo-slot-rules.mjs");
+const slotsFile = JSON.parse(readFileSync(join(root, "src/content/photo-slots.json"), "utf8"));
+const slotUsers = [
+  ...files.map(({ file, data }) => ({ where: file, data })),
+  ...items.map(({ kind, slug, data }) => ({ where: `${kind}/${slug}.json`, data })),
+];
+problems.push(...photoSlotProblems(slotsFile, slotUsers, (file) => existsSync(join(root, "public", file))));
 if (stale) problems.push(stale);
 
 // Warnings never fail the check (health words in a form, for example); the owner reads them in the change list.

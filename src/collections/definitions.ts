@@ -82,6 +82,25 @@ const postBody = [
   { type: "list", style: "bullet", items: ["[[First point]]", "[[Second point]]"] },
   { type: "quote", text: "[[A short quote worth pulling out]]", source: "[[Who said it]]" },
   {
+    type: "figures",
+    items: [
+      { value: "[[00%]]", label: "[[What the first number measures]]", source: "[[Who measured it, and the year]]" },
+      { value: "[[00%]]", label: "[[What the second number measures]]" },
+    ],
+  },
+  {
+    type: "chart",
+    title: "[[What the chart compares]]",
+    unit: "%",
+    bars: [
+      { label: "[[First group]]", value: 60 },
+      { label: "[[Second group]]", value: 30 },
+      { label: "[[Third group]]", value: 10 },
+    ],
+    summary: "[[One or two sentences that say what the chart shows, for readers who cannot see it]]",
+    source: { text: "[[Who measured it, and the year]]" },
+  },
+  {
     type: "photo",
     image: { src: "/images/examples/window-light.jpg", alt: "Soft light falling through a window onto a wooden table" },
     caption: "[[A caption for the photo]]",
