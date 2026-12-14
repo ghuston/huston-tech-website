@@ -48,8 +48,9 @@ test.describe("Edit mode build 8: Looks in try-it mode, at 390 wide", () => {
     await expect.poll(() => headingFont(page)).toContain("HL Edit " + family);
     await page.keyboard.press("Escape");
 
-    await press(headline(page), touch);
-    const again = await openScreen(page, sheet(page, HEADLINE_SHEET), "Style", touch);
+    // Back on the other page the words to tap are its own (the first words of its first section).
+    await press(page.locator(OTHER_PAGE.text.selector).first(), touch);
+    const again = await openScreen(page, sheet(page), "Style", touch);
     if (await brandFixedRefusal(again)) return;
     await press(again.getByRole("button", { name: "Take it back" }), touch);
     await expect(bar.getByText("No changes yet")).toBeVisible();

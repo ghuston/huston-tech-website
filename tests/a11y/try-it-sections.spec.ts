@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { FIRST_BLOCK, activate, ADD, axeClean, HEADLINE, HOME_LAST, isTouch, NEW_PAGE_HEADLINE, openScreen, order, OTHER_PAGE, press, SECOND_INDEX, SECOND_TEXT, sheet, SITE, watch, webkitHeaders } from "./edit-sheet-support";
+import { firstTextOf, FIRST_BLOCK, activate, ADD, axeClean, HEADLINE, HOME_LAST, isTouch, NEW_PAGE_HEADLINE, openScreen, order, OTHER_PAGE, press, SECOND_INDEX, SECOND_TEXT, sheet, SITE, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Sections in try-it mode (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S11), at phone width, as the sheet shows
 // them since build 5: add a section from the picker, move it, remove one and take it back, make a new page and go back, and Reset
@@ -37,7 +37,7 @@ test.describe("sections in try-it mode, at 390 wide", () => {
     expect(before[before.length - 1]).toBe(HOME_LAST);
 
     // The top section cannot move or go, and says why.
-    const heroHeading = page.locator(HEADLINE.selector).first();
+    const heroHeading = page.locator(firstTextOf(FIRST_BLOCK).selector).first();
     let dlg = await sectionRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: "Remove", exact: true })).toHaveAttribute("aria-disabled", "true");
     await expect(dlg.getByText("This is the top of the page.", { exact: false }).first()).toBeVisible();
@@ -99,12 +99,12 @@ test.describe("sections in try-it mode, at 390 wide", () => {
     await expect(gone.getByRole("button", { name: `Take back: ${secondName}` })).toBeFocused();
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(1);
     await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
-    expect(await order(page)).not.toContain(before[1]);
+    expect(await order(page)).not.toContain(before[SECOND_INDEX]);
     await axeClean(page);
     await press(gone.getByRole("button", { name: `Take back: ${secondName}` }), touch);
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(0);
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
-    expect(await order(page)).toContain(before[1]);
+    expect(await order(page)).toContain(before[SECOND_INDEX]);
 
     // Reset reloads the page as it was.
     await Promise.all([page.waitForEvent("load"), activate(page, bar.getByRole("button", { name: "Reset" }), touch)]);

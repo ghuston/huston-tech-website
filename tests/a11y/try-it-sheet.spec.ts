@@ -4,7 +4,7 @@ import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { HEADLINE, activate, axeClean, changeWords, chooseFile, expectNoWrites, headline as heroHeadline, HEADLINE_SHEET, isTouch, openScreen, openSheet, order, PNG, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { HEADLINE_AT, HEADLINE, activate, axeClean, changeWords, chooseFile, expectNoWrites, headline as heroHeadline, HEADLINE_SHEET, isTouch, openScreen, openSheet, order, PNG, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode with the tap sheet (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md, P10): the walk a visitor makes with
 // no sign-in (no hl_edit cookie; "/?try-it") at 390 wide: tap the words and change them (in the top card on a touch screen, in place with
@@ -292,7 +292,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
 
     expect(sent).toHaveLength(2);
-    expect(sent[1]).toMatchObject({ page: "/", suggest: { pointer: "/blocks/0/content/title", style: "shorter" }, token: "test-token-2" });
+    expect(sent[1]).toMatchObject({ page: "/", suggest: { pointer: `/blocks/${HEADLINE_AT}/content${HEADLINE.pointer}`, style: "shorter" }, token: "test-token-2" });
     expect(sent[1]).not.toHaveProperty("ask");
     // The only write is the demo's own route; the owner's routes are never touched.
     expect(seen.filter((r) => new URL(r.url()).pathname.startsWith("/owner/")).map((r) => r.url())).toEqual([]);

@@ -229,11 +229,11 @@ if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json 
 /** The type of Home's first section (the template's hero). */
 export const FIRST_BLOCK: string = homeFirst;
 const HEADING_NAME = /^(title|heading|headline)$/;
-const headlineAt = (() => {
+export const HEADLINE_AT: number = (() => {
   const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
   return index >= 0 ? index : 0;
 })();
-const headlineBlock = homeFile.blocks?.[headlineAt]?.type;
+const headlineBlock = homeFile.blocks?.[HEADLINE_AT]?.type;
 if (typeof headlineBlock !== "string") throw new Error("src/content/pages/home.json has no section with a headline.");
 const headlineField = textFieldsOf(headlineBlock).find(([name, f]) => HEADING_NAME.test(name) && f.required !== false);
 export const HEADLINE: TappableText = headlineField ? tappable(headlineBlock, `/${headlineField[0]}`, headlineField[1].label) : firstTextOf(headlineBlock);
@@ -246,13 +246,13 @@ export const HOME_NAME: string = ((homeFile as { menu?: { label?: string }; titl
 export const HEADLINE_LABEL = HEADLINE.label;
 export const HEADLINE_SHEET = HEADLINE_LABEL;
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
-export const HEADLINE_RAW: string = String(homeFile.blocks?.[headlineAt]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
+export const HEADLINE_RAW: string = String(homeFile.blocks?.[HEADLINE_AT]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
 /** The headline's words in the Home page file, without placeholder brackets. */
 export const HEADLINE_WORDS: string = HEADLINE_RAW.replace(/\[\[|\]\]/g, "");
 /** Home's page file with its headline set to `words`: the Worker's copy of the page when a spec needs real words where the template has a [[placeholder]]. */
 export function withHeadline(files: Record<string, string>, words: string): Record<string, string> {
   const home = JSON.parse(files["src/content/pages/home.json"]!) as { blocks: { content: Record<string, unknown> }[] };
-  home.blocks[headlineAt]!.content[HEADLINE.pointer.slice(1)] = words;
+  home.blocks[HEADLINE_AT]!.content[HEADLINE.pointer.slice(1)] = words;
   return { ...files, "src/content/pages/home.json": `${JSON.stringify(home, null, 2)}\n` };
 }
 /**
@@ -278,7 +278,7 @@ export const OPTIONAL_LINE: TappableText | null = (() => {
 
 /** The next thing on Home with words of its own: the first later section's first required text field (the template's highlights heading). */
 const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string }[];
-const secondBlock = homeBlocks.find((b, i) => i > 0 && i !== headlineAt && textFieldsOf(b.type).some(([, f]) => f.required !== false));
+const secondBlock = homeBlocks.find((b, i) => i > 0 && i !== HEADLINE_AT && textFieldsOf(b.type).some(([, f]) => f.required !== false));
 if (!secondBlock) throw new Error("src/content/pages/home.json needs a second section with a required text field for the specs to tap.");
 export const SECOND_TEXT: TappableText = firstTextOf(secondBlock.type);
 export const SECOND_LABEL = SECOND_TEXT.label;

@@ -53,9 +53,9 @@ test.describe("the demo's Undo, Redo and change list, at 390 wide", () => {
     await page.keyboard.press("Escape");
 
     // Undo, Redo.
-    await activate(page, bar.getByRole("button", { name: `Undo: took back ${HEADLINE_LABEL.toLowerCase()} on Home` }), touch);
+    await activate(page, bar.getByRole("button", { name: `Undo: took back ${HEADLINE_LABEL.toLowerCase()} on ${HOME_NAME}` }), touch);
     await expect(hero).toHaveText("A demo headline");
-    await activate(page, bar.getByRole("button", { name: `Redo: took back ${HEADLINE_LABEL.toLowerCase()} on Home` }), touch);
+    await activate(page, bar.getByRole("button", { name: `Redo: took back ${HEADLINE_LABEL.toLowerCase()} on ${HOME_NAME}` }), touch);
     await expect(hero).toHaveText(original);
     await axeClean(page);
     expectNoWrites(seen);
