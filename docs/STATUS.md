@@ -112,9 +112,8 @@ In order:
     wording ("the Huston Tech site").
 11. **#95, the draft (yours to merge):** read its "New words" (the showcase words and the phone line's two alternatives, the film
     captions, the template's build 10 words), walk the iPhone and computer checks in its description, then mark it ready and merge.
-12. **Before merging #95 (owner-only):** the suite (about 800 tests) needs 10 to 14 minutes on CI against a 13-minute cap, so its
-    `a11y` check stops short (every test that runs passes). Fix, three shards behind the same `a11y` check:
-    `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, `node .claude/hooks/selftest.mjs`, then a PR.
+12. **Before merging #95 (owner-only):** the suite (about 800 tests) needs 10 to 14 minutes on CI, past its 13-minute cap. Fix: three
+    shards behind the same `a11y` check: `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, selftest, PR.
 
 ## For the master
 
