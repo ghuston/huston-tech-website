@@ -9,7 +9,7 @@ export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<Cont
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-book">
       <div className="lh-wide lh-book-grid">
-        <div>
+        <div className="lh-book-side">
           <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
             {content.heading}
           </h2>
@@ -26,6 +26,7 @@ export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<Cont
               <Marked mark={field("/email/label")}>{content.email.label}</Marked>
             </a>
           </p>
+          <div className="lh-stripe" aria-hidden="true" />
         </div>
         <div className="lh-card" data-arrive="rise" data-arrive-step="2">
           <h3 className="lh-h3" {...field("/formHeading")}>

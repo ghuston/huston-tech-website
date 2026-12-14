@@ -13,9 +13,11 @@ export function FitnessCoachesBlock({ content, anchor, headingId }: BlockProps<C
         <ul className="lh-coaches">
           {content.coaches.map((coach, index) => (
             <li key={index} className="demo-lift" data-arrive="rise" data-arrive-step={index + 1}>
-              <span className="lh-initials" aria-hidden="true" {...field(`/coaches/${index}/initials`)}>
-                {coach.initials}
-              </span>
+              <div className="lh-portrait" aria-hidden="true">
+                <span className="lh-initials" {...field(`/coaches/${index}/initials`)}>
+                  {coach.initials}
+                </span>
+              </div>
               <h3 className="lh-h3" {...field(`/coaches/${index}/name`)}>
                 {coach.name}
               </h3>

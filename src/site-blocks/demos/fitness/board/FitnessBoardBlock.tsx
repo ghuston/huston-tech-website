@@ -42,9 +42,12 @@ export function FitnessBoardBlock({ content, anchor, headingId }: BlockProps<Con
           <p className="lh-hint" {...field("/hint")}>
             {content.hint}
           </p>
-          <div className="lh-scroll" role="region" aria-label={content.caption} tabIndex={0}>
-            <table className="lh-table" id={tableId}>
-              <caption {...field("/caption")}>{content.caption}</caption>
+          <p className="lh-caption" id={`${tableId}-cap`} {...field("/caption")}>
+            {content.caption}
+          </p>
+          <div className="lh-scrollwrap">
+          <div className="lh-scroll" role="region" aria-labelledby={`${tableId}-cap`} tabIndex={0}>
+            <table className="lh-table" id={tableId} aria-labelledby={`${tableId}-cap`}>
               <thead>
                 <tr>
                   <th scope="col" {...field("/timeHeader")}>
@@ -79,6 +82,7 @@ export function FitnessBoardBlock({ content, anchor, headingId }: BlockProps<Con
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
           <div className="lh-tray" aria-hidden="true" />
         </div>

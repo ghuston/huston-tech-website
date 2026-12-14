@@ -955,3 +955,176 @@ html.js .lh-cls.lh-k-foundations::after {
   font-size: 0.9375rem;
   color: var(--lh-soft);
 }
+
+/* Review fixes */
+.lh-coaches li {
+  padding: 0;
+  overflow: hidden;
+}
+.lh-coaches li > :not(.lh-portrait) {
+  margin-inline: 1.25rem;
+}
+.lh-coaches li > p:last-child {
+  margin-bottom: 1.5rem;
+}
+.lh-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.25rem;
+  background: var(--lh-green);
+  color: #ffffff;
+}
+.lh-coaches li:nth-child(2) .lh-portrait {
+  background: var(--lh-blue);
+  color: var(--lh-chalk);
+}
+.lh-coaches li:nth-child(3) .lh-portrait {
+  background: var(--lh-red);
+  color: var(--lh-chalk);
+}
+.lh-portrait .lh-initials,
+.lh-coaches li:nth-child(n) .lh-initials {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font-size: clamp(5rem, 14vw, 8rem);
+  letter-spacing: -0.06em;
+}
+.lh-caption {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--demo-ink-soft);
+}
+.lh-scrollwrap {
+  position: relative;
+}
+.lh-scrollwrap::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0.25rem auto;
+  width: 2.5rem;
+  background: linear-gradient(90deg, rgb(251 251 248 / 0), #fbfbf8);
+  pointer-events: none;
+}
+@media (min-width: 62rem) {
+  .lh-scrollwrap::after {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .lh-board {
+    border-width: 6px;
+    padding: 0.75rem;
+    box-shadow: 5px 5px 0 var(--lh-iron);
+  }
+  .lh-table {
+    min-width: 40rem;
+  }
+  .lh-table tbody th {
+    padding-right: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  .lh-table thead th:first-child {
+    width: 4.5rem;
+  }
+}
+.lh-room-grid figure:nth-child(2) {
+  margin-top: 0;
+}
+.lh-dawn-line {
+  width: min(100% - 2.5rem, 40rem);
+  margin-left: max(1.25rem, calc(50% - 37rem));
+  margin-right: 0;
+}
+.lh-faqgrid {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: start;
+}
+@media (min-width: 62rem) {
+  .lh-faqgrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .lh-faqgrid .lh-h2 {
+    position: sticky;
+    top: 2rem;
+  }
+}
+.lh-faq summary::after {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 2rem;
+}
+.lh-book-side {
+  align-self: start;
+}
+@media (min-width: 56rem) {
+  .lh-book-side {
+    position: sticky;
+    top: 2rem;
+  }
+}
+.lh-stripe {
+  height: 0.75rem;
+  max-width: 24rem;
+  margin-top: 2rem;
+  background: linear-gradient(90deg, var(--lh-green) 0 25%, var(--lh-blue) 25% 50%, var(--lh-red) 50% 75%, var(--lh-yellow) 75% 100%);
+}
+.lh-card .demo-field input[type="text"],
+.lh-card .demo-field input[type="email"],
+.lh-card .demo-field input[type="tel"],
+.lh-card .demo-field textarea {
+  border-width: 2px;
+  border-color: var(--lh-charcoal);
+}
+.lh-card .demo-field input:focus-visible,
+.lh-card .demo-field textarea:focus-visible {
+  outline: 3px solid var(--lh-orange);
+  outline-offset: 2px;
+}
+@media (max-width: 40rem) {
+  .lh-card .demo-button {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+.lh-lede {
+  max-width: 32rem;
+  text-wrap: pretty;
+}
+@media (max-width: 30rem) {
+  .lh-facts {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .lh-facts li {
+    grid-template-columns: 5.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lh-fact-num {
+    font-size: 3.75rem;
+  }
+  .lh-fact-label {
+    font-size: 0.9375rem;
+  }
+}
+.lh-footer-in {
+  align-items: baseline;
+}
+.lh-footer-contact {
+  align-items: baseline;
+}
+.lh-footer-contact a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  min-height: 0;
+}
+.lh-visit {
+  gap: 2.5rem;
+}
