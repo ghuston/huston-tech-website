@@ -39,6 +39,7 @@ import { homeServicesEstimateDefinition } from "./home-services/estimate/definit
 import { homeServicesFooterDefinition } from "./home-services/footer/definition.ts";
 import { engineeringHeaderDefinition } from "./engineering/header/definition.ts";
 import { engineeringHeroDefinition } from "./engineering/hero/definition.ts";
+import { engineeringBandDefinition } from "./engineering/band/definition.ts";
 import { engineeringServicesDefinition } from "./engineering/services/definition.ts";
 import { engineeringProcessDefinition } from "./engineering/process/definition.ts";
 import { engineeringProjectsDefinition } from "./engineering/projects/definition.ts";
@@ -96,6 +97,7 @@ const fitness: AnyBlockDefinition[] = [
 const engineering: AnyBlockDefinition[] = [
   engineeringHeaderDefinition,
   engineeringHeroDefinition,
+  engineeringBandDefinition,
   engineeringServicesDefinition,
   engineeringProcessDefinition,
   engineeringProjectsDefinition,

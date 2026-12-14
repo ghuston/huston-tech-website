@@ -4,7 +4,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { engineeringFooterDefinition } from "./definition";
 
-export function EngineeringFooterBlock({ content }: BlockProps<ContentOf<typeof engineeringFooterDefinition.fields>>) {
+export function EngineeringFooterBlock({
+  content,
+}: BlockProps<ContentOf<typeof engineeringFooterDefinition.fields>>) {
   return (
     <footer className="fc-footer">
       <div className="fc-wrap fc-footer-grid">

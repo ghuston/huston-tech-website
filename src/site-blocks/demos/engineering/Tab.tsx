@@ -4,9 +4,6 @@ import { field } from "@/edit-mode/markers";
 export function Tab({ sheet }: { sheet: string }) {
   return (
     <p className="fc-tab">
-      <span className="fc-tab-label" aria-hidden="true">
-        Sheet
-      </span>
       <span className="fc-tab-code" {...field("/sheet")}>
         {sheet}
       </span>
