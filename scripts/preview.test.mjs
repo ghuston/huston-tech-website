@@ -137,6 +137,14 @@ test("every page answers with and without a trailing slash; the slash and .html 
       assert.equal((await fetchRaw(server.port, path)).status, 200, path);
     }
     assert.equal((await fetchRaw(server.port, "/nope/")).status, 404);
+    assert.equal((await fetchRaw(server.port, "/index.html")).headers.location, "/");
+    assert.equal((await fetchRaw(server.port, "/app.js/")).status, 404);
+    assert.equal((await fetchRaw(server.port, "/%E0%A4%A/")).status, 400, "a malformed escape is refused, not a crash");
+    const dots = await fetchRaw(server.port, "/%2e%2e/demos/fitness/");
+    assert.equal(dots.headers.location, "/demos/fitness", "dot segments collapse inside the folder, never out of it");
+    const odd = await fetchRaw(server.port, "/%E2%80%A6/");
+    assert.equal(odd.status, 404, "an unknown path with a non-Latin-1 character is a 404");
+    assert.equal((await fetchRaw(server.port, "/")).status, 200, "the server is still up");
   } finally {
     await server.close();
   }

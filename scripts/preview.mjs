@@ -1,9 +1,10 @@
-// Tiny static server for the exported site in ./out (mimics Cloudflare Pages clean URLs + 404.html).
+// Tiny static server for the exported site in ./out (mimics Cloudflare Workers static assets: clean URLs,
+// auto-trailing-slash redirects, static _redirects rules and 404.html).
 // Run directly (`npm run preview`) it serves ./out. scripts/change-report.mjs imports startPreviewServer to serve a
 // before and an after build side by side.
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 
@@ -57,10 +58,6 @@ function resolveFile(outDir, pathname) {
   return null;
 }
 
-/**
- * Starts the server. `port: 0` picks a free port. `host` defaults to every address; tests pass "127.0.0.1" so the port
- * they connect to cannot be one another process holds on 127.0.0.1 only. Resolves to { port, close() } once listening.
- */
 /** Gzipped bytes of a file, kept per path while its bytes stay the same. */
 const zipCache = new Map();
 function zippedOnce(path, body) {
@@ -95,10 +92,10 @@ function loadRedirects(outDir) {
  * when only `folder/index.html` exists. Null when the path is already canonical or names no page.
  */
 export function canonicalRedirect(outDir, pathname) {
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname.split("/").includes("..")) return null;
   const isFile = (rel) => {
     const full = join(outDir, rel);
-    return full.startsWith(outDir) && existsSync(full) && statSync(full).isFile();
+    return full.startsWith(outDir + sep) && existsSync(full) && statSync(full).isFile();
   };
   let base = null;
   if (pathname.endsWith("/index.html")) base = pathname.slice(0, -"index.html".length);
@@ -117,20 +114,31 @@ export function canonicalRedirect(outDir, pathname) {
   return null;
 }
 
+/**
+ * Starts the server. `port: 0` picks a free port. `host` defaults to every address; tests pass "127.0.0.1" so the port
+ * they connect to cannot be one another process holds on 127.0.0.1 only. Resolves to { port, close() } once listening.
+ */
 export function startPreviewServer({ outDir = defaultOutDir, port = defaultPort, host = undefined } = {}) {
   const headerBlocks = loadHeaderBlocks(outDir);
   const redirects = loadRedirects(outDir);
   const server = createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     const { pathname } = url;
+    let decoded;
+    try {
+      decoded = decodeURIComponent(pathname);
+    } catch {
+      res.writeHead(400, { "content-type": "text/plain; charset=utf-8" }).end("Bad address.");
+      return;
+    }
     const rule = redirects.get(pathname);
     if (rule) {
       res.writeHead(rule.status, { ...headerBlocks["/*"], location: rule.to }).end();
       return;
     }
-    const canonical = canonicalRedirect(outDir, decodeURIComponent(pathname));
+    const canonical = canonicalRedirect(resolve(outDir), decoded);
     if (canonical) {
-      res.writeHead(307, { ...headerBlocks["/*"], location: `${canonical}${url.search}` }).end();
+      res.writeHead(307, { ...headerBlocks["/*"], location: `${encodeURI(canonical)}${url.search}` }).end();
       return;
     }
     const file = resolveFile(outDir, pathname);

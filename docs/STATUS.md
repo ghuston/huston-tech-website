@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-14 (cloud session; stage 2 of the run "Edit mode build 10": the draft brought to build 10 and the showcase redone).
+Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample sites worth showing", stage 1).
 
 - **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
   site →" link on Home and the try-it demo at `?try-it` on any page.
@@ -14,6 +14,9 @@ Updated 2026-12-14 (cloud session; stage 2 of the run "Edit mode build 10": the 
   Switch page, Files, easier sign-in; build 10: tap what I meant, Format, reorder and hide, Everywhere, Events, What changed,
   the computer panel, the note box), and the showcase redone with two films and three "Try it yourself" links. On CI every
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
+- **Open, stacked on #98 (this run):** PR A, prices on `/services` ($750 a website right now, hosting from $17 a month),
+  the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
+  slash. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
@@ -109,14 +112,14 @@ In order:
     shards behind the same `a11y` check: `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, selftest, PR.
 
 13. **The stack on #95 (14 December):** merge in order, each after the one before: #95, #96 (blog), #97 (sample sites), #98 (owner
-    home). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
-    sample sites, the Websites link. Decide: prices on sample sites (AGENTS.md exception). Photos: see the run summary's list.
+    home), then this run's PRs in the order they were opened (Last run). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
+    sample sites, the Websites link. Prices on sample sites: decided (prices may be shown anywhere now). Photos: see the run summary's list.
     After deploy: `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json` (`plan`, `fee`) is blank for you.
 
 ## For the master
 
 - The site has two offers: Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty).
-- No price, rate or dollar amount appears anywhere on the site; prices are discussed in person.
+- hustonlogic.com shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
@@ -125,25 +128,18 @@ In order:
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two films, from a phone and from a computer, and three links that open the demo where each step starts.
-- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent, prices shown only there), all waiting on the new editor.
+- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent), all waiting on the new editor; Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: the blog, four sample sites, and the owner home (2026-12-14)
+## Last run: prices, a readable post, sample sites worth showing (2026-12-14)
 
-Stage 3 of the run of 14 December. Grant moved the base mid-run: everything sits on #95's branch, stacked, and nothing merges
-before #95. Opus lead; Sonnet implementers (blog, groundwork and therapy, fitness, engineering, home services, owner-home port).
-- **#96** the blog (`/blog`, feed, footer link) and its first post, five sourced figures (checked through search: the source sites
-  are refused by this session's network). **#97** `/demos` and four sample sites with their own chrome (a `demo` page option, demo
-  blocks, a form that sends nothing), noindex, placeholders for every photo (Unsplash refused), and a link from Websites. **#98** the
-  template's owner home, handoff guide and monthly note (this site's contact and forms handlers keep one monthly count, inert while
-  the editor is off).
-- **Proof:** `check` and `build:launch` pass at each step of the stack; #96 green on CI (a11y included); each sample site axe-clean
-  at 390 and 1280 with `?try-it` working; Lighthouse 90 to 100 for performance on the samples; an editor-off production build of
-  #98 differs from #97's only in the try-it script (the Owner home button's code, off in the demo).
+Cloud process run, started 05:59 UTC, on top of #98 (stacked; nothing merges before #95).
 
-| Measure | Value |
-|---|---|
-| Wall-clock time | about 2 hours (02:50 to about 04:50 UTC), beside stages 1 and 2's last PRs |
-| Commits | about 20 across the three PRs, plus this STATUS |
-| Time in checks | about 1 hour (full checks, launch builds, a11y suites, Lighthouse per sample site) |
-| Time waiting on CI | see the PRs |
+- **Stage 1, PR A (stacked on #98):** prices on `/services`: the Websites section's Price line ("**Price:** a website is
+  $750 right now, plus hosting from $17 a month. It's agreed in writing before I start, and payment is 50% to start and
+  50% at launch.") and the FAQ "What does it cost?". The no-price rule and the sample-sites exception are gone from
+  AGENTS.md; no price goes into structured data. The post now says 22% of owners think Google leads to new customers.
+  `insights.json` archived, `/insights` and `/insights/` 301 to `/blog` (it was in no menu). Trailing slash: Cloudflare
+  already redirects `/x/` to `/x` (307); the a11y and Lighthouse server (`scripts/preview.mjs`) answered 404, so it now
+  redirects the same way and applies static `_redirects` rules. Proof: all 157 addresses (79 pages, both forms) and the two
+  Insights redirects pass against `wrangler dev` and the preview server; `check:fast`, `build:launch` pass.
