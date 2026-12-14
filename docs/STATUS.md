@@ -99,14 +99,7 @@ In order:
 7. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
    each with the header row `Received (UTC) | Form | Name | Email | Answers | Mode`. No new secret.
 8. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
-9. **Decide** (none blocks a merge):
-   - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
-     uses them (today they are 404s; their code and tests are in place).
-   - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
-   - Health words in owner-built forms only warn (template rule); AGENTS.md says never ask for health records. Refuse?
-   - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
-   - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
-   - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
+9. **Decide:** the open choices that block no merge are in `docs/history/STATUS-history.md` (moved 2026-12-14); "turn the blog on" is done (#96).
 10. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
     "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
     wording ("the Huston Tech site").
@@ -114,6 +107,11 @@ In order:
     captions, the template's build 10 words), walk the iPhone and computer checks in its description, then mark it ready and merge.
 12. **Before merging #95 (owner-only):** the suite (about 800 tests) needs 10 to 14 minutes on CI, past its 13-minute cap. Fix: three
     shards behind the same `a11y` check: `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, selftest, PR.
+
+13. **The stack on #95 (14 December):** merge in order, each after the one before: #95, #96 (blog), #97 (sample sites), #98 (owner
+    home). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
+    sample sites, the Websites link. Decide: prices on sample sites (AGENTS.md exception). Photos: see the run summary's list.
+    After deploy: `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json` (`plan`, `fee`) is blank for you.
 
 ## For the master
 
@@ -127,24 +125,25 @@ In order:
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two films, from a phone and from a computer, and three links that open the demo where each step starts.
+- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent, prices shown only there), all waiting on the new editor.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: Edit mode build 10 and the showcase redone (2026-12-13 to 14)
+## Last run: the blog, four sample sites, and the owner home (2026-12-14)
 
-Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opus lead; one Sonnet implementer.
-- **Port:** the template's #84 to #94 (big asks, thin and off; build 10; the a11y run's 13-minute cap and a test server that compresses
-  each file once; the booking specs' hydration wait). Repeated sets became lists of objects (insights categories, services paragraphs and
-  details, service groups, case studies' meta, built, results and screenshots); the Home doors' words became fields, tappable as Text.
-- **Showcase:** "See the AI-accelerated editor in action!", two films recorded here (phone 2.5 MB, computer 3.8 MB with posters, about
-  67 s each, WebVTT captions, a "Read what happens" text version, stills under reduced motion, nothing loaded before Play), the line under
-  both, and "Try it yourself:" with `?try-it=headline|style|sample` (new in the demo, to go back to the template).
-- **The sticky header:** text shows faintly through it on `main` too (97% opaque by design, style guide 7.1). Not changed.
-- **Proof:** CI: check, lighthouse, dependency-review and CodeQL green; a11y passed every test it reached (702) before its cap; `build:launch` passes; `report:changes -- --all`: only Home and `/blocks` differ;
-  Lighthouse Home 96 to 99 performance, 100 accessibility, best practices and SEO.
+Stage 3 of the run of 14 December. Grant moved the base mid-run: everything sits on #95's branch, stacked, and nothing merges
+before #95. Opus lead; Sonnet implementers (blog, groundwork and therapy, fitness, engineering, home services, owner-home port).
+- **#96** the blog (`/blog`, feed, footer link) and its first post, five sourced figures (checked through search: the source sites
+  are refused by this session's network). **#97** `/demos` and four sample sites with their own chrome (a `demo` page option, demo
+  blocks, a form that sends nothing), noindex, placeholders for every photo (Unsplash refused), and a link from Websites. **#98** the
+  template's owner home, handoff guide and monthly note (this site's contact and forms handlers keep one monthly count, inert while
+  the editor is off).
+- **Proof:** `check` and `build:launch` pass at each step of the stack; #96 green on CI (a11y included); each sample site axe-clean
+  at 390 and 1280 with `?try-it` working; Lighthouse 90 to 100 for performance on the samples; an editor-off production build of
+  #98 differs from #97's only in the try-it script (the Owner home button's code, off in the demo).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 3 hours 45 minutes (21:40 to 01:25 UTC), beside two other stages |
-| Commits | 11 plus this STATUS |
-| Time in checks | about 1 hour (full a11y suites on a shared machine, builds, Lighthouse, the films) |
-| Time waiting on CI | about 45 minutes (three CI runs) |
+| Wall-clock time | about 2 hours (02:50 to about 04:50 UTC), beside stages 1 and 2's last PRs |
+| Commits | about 20 across the three PRs, plus this STATUS |
+| Time in checks | about 1 hour (full checks, launch builds, a11y suites, Lighthouse per sample site) |
+| Time waiting on CI | see the PRs |

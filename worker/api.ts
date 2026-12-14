@@ -30,8 +30,8 @@ export function apiRoute(pathname: string): ApiRoute {
  */
 export function handleApi(request: Request, env: ContactEnv, ctx?: ExecutionContext): Promise<Response> {
   const route = apiRoute(new URL(request.url).pathname);
-  if (route === "site-contact") return siteContactWorker.fetch(request, env);
-  if (route === "site-forms") return siteFormsWorker.fetch(request, env);
+  if (route === "site-contact") return siteContactWorker.fetch(request, env, ctx);
+  if (route === "site-forms") return siteFormsWorker.fetch(request, env, ctx);
   // The same answer and headers as the template's Worker gives a route that is off.
   if (route === "not-found") return Promise.resolve(jsonResponse(404, { error: "not_found" }, { "content-security-policy": "default-src 'none'; frame-ancestors 'none'" }));
   return templateWorker.fetch(request, env, ctx);

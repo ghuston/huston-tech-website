@@ -352,3 +352,36 @@ Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scroll
 - Home shows a short film of the editing demo; it plays only when the visitor presses Play.
 - This repo now follows the site template's docs/PROCESS.md.
 - hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
+
+## Record: moved from STATUS.md on 2026-12-14 (unchanged)
+
+### Last run: Edit mode build 10 and the showcase redone (2026-12-13 to 14)
+
+Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opus lead; one Sonnet implementer.
+- **Port:** the template's #84 to #94 (big asks, thin and off; build 10; the a11y run's 13-minute cap and a test server that compresses
+  each file once; the booking specs' hydration wait). Repeated sets became lists of objects (insights categories, services paragraphs and
+  details, service groups, case studies' meta, built, results and screenshots); the Home doors' words became fields, tappable as Text.
+- **Showcase:** "See the AI-accelerated editor in action!", two films recorded here (phone 2.5 MB, computer 3.8 MB with posters, about
+  67 s each, WebVTT captions, a "Read what happens" text version, stills under reduced motion, nothing loaded before Play), the line under
+  both, and "Try it yourself:" with `?try-it=headline|style|sample` (new in the demo, to go back to the template).
+- **The sticky header:** text shows faintly through it on `main` too (97% opaque by design, style guide 7.1). Not changed.
+- **Proof:** CI: check, lighthouse, dependency-review and CodeQL green; a11y passed every test it reached (702) before its cap; `build:launch` passes; `report:changes -- --all`: only Home and `/blocks` differ;
+  Lighthouse Home 96 to 99 performance, 100 accessibility, best practices and SEO.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 3 hours 45 minutes (21:40 to 01:25 UTC), beside two other stages |
+| Commits | 11 plus this STATUS |
+| Time in checks | about 1 hour (full a11y suites on a shared machine, builds, Lighthouse, the films) |
+| Time waiting on CI | about 45 minutes (three CI runs) |
+
+## Record: Needs Grant item 9 moved from STATUS.md on 2026-12-14 (unchanged)
+
+9. **Decide** (none blocks a merge):
+   - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
+     uses them (today they are 404s; their code and tests are in place).
+   - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
+   - Health words in owner-built forms only warn (template rule); AGENTS.md says never ask for health records. Refuse?
+   - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
+   - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
+   - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.

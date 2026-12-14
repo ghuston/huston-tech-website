@@ -1,6 +1,7 @@
 import { honeypot } from "../src/content/contact-fields.ts";
 import { providers } from "../src/content/providers.ts";
 import { contactKeys, validateContact, type ContactInput } from "../src/lib/contact-validation.ts";
+import { makeTally } from "./counts.ts";
 import { sendEmail } from "./email.ts";
 import { log, resolveMode, type ContactEnv } from "./env.ts";
 import { sendToPipeline } from "./intake.ts";
@@ -68,7 +69,7 @@ async function readBody(request: Request, limit: number): Promise<string | null>
   return new TextDecoder().decode(bytes);
 }
 
-async function handleContact(request: Request, env: ContactEnv, url: URL): Promise<Response> {
+async function handleContact(request: Request, env: ContactEnv, url: URL, ctx?: ExecutionContext): Promise<Response> {
   const mode = resolveMode(env.SITE_ENV, url.hostname);
   if (!mode) {
     log("config_invalid_mode");
@@ -177,6 +178,8 @@ async function handleContact(request: Request, env: ContactEnv, url: URL): Promi
     return json(502, { ok: false, error: "failed" });
   }
   if (!notified) log(app === "saved" ? "notify_failed_app_saved" : "notify_failed_sheet_saved");
+  // The monthly count (worker/counts.ts): scheduled, never awaited, never changes the answer. Inert while EDITOR_KV is unbound.
+  makeTally(env.EDITOR_KV, ctx, mode === "production")("contact");
 
   const reply = autoReplyEmail(submission, mode, providers.schedulerUrl ?? BOOKING_FALLBACK);
   const recipient = mode === "production" ? submission.email : SITE_EMAIL;
@@ -187,10 +190,10 @@ async function handleContact(request: Request, env: ContactEnv, url: URL): Promi
 }
 
 export default {
-  async fetch(request: Request, env: ContactEnv): Promise<Response> {
+  async fetch(request: Request, env: ContactEnv, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname !== "/api/contact") return json(404, { error: "not_found" });
     if (request.method !== "POST") return json(405, { error: "method_not_allowed" }, { allow: "POST" });
-    return handleContact(request, env, url);
+    return handleContact(request, env, url, ctx);
   },
 } satisfies ExportedHandler<ContactEnv>;

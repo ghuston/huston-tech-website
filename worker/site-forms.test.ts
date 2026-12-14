@@ -592,3 +592,53 @@ describe("the /api dispatch (worker/api.ts)", () => {
     assert.equal(calls.length, 0);
   });
 });
+
+describe("the monthly count", () => {
+  class CountKv {
+    data = new Map<string, string>();
+    fail = false;
+    async get(key: string): Promise<string | null> {
+      if (this.fail) throw new Error("kv down");
+      return this.data.get(key) ?? null;
+    }
+    async put(key: string, value: string): Promise<void> {
+      if (this.fail) throw new Error("kv down");
+      this.data.set(key, value);
+    }
+  }
+  const waiting = (): { ctx: ExecutionContext; done: () => Promise<unknown> } => {
+    const list: Promise<unknown>[] = [];
+    return { ctx: { waitUntil: (p: Promise<unknown>) => void list.push(p), passThroughOnException() {} } as unknown as ExecutionContext, done: () => Promise.all(list) };
+  };
+  const month = new Date().toISOString().slice(0, 7);
+
+  test("a saved form adds one to the month and the answer is the same as without a store", async () => {
+    const kv = new CountKv();
+    const { ctx, done } = waiting();
+    const counted = await makeWorker().fetch(post(quote), env({ EDITOR_KV: kv as unknown as KVNamespace }), ctx);
+    await done();
+    const plain = await makeWorker().fetch(post(quote), env());
+    assert.equal(counted.status, 200);
+    assert.deepEqual(await bodyOf(counted), await bodyOf(plain));
+    assert.deepEqual([...kv.data.entries()], [[`count:form:${month}`, "1"]]);
+  });
+
+  test("a failing store changes nothing the visitor gets", async () => {
+    const kv = new CountKv();
+    kv.fail = true;
+    const { ctx, done } = waiting();
+    const response = await makeWorker().fetch(post(quote), env({ EDITOR_KV: kv as unknown as KVNamespace }), ctx);
+    await done();
+    assert.equal(response.status, 200);
+    assert.equal((await bodyOf(response)).ok, true);
+  });
+
+  test("a refused form counts nothing", async () => {
+    const kv = new CountKv();
+    const { ctx, done } = waiting();
+    const response = await makeWorker().fetch(post({ ...quote, company_fax: "bot" }), env({ EDITOR_KV: kv as unknown as KVNamespace }), ctx);
+    await done();
+    assert.notEqual(response.status, 200);
+    assert.equal(kv.data.size, 0);
+  });
+});
