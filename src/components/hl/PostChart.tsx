@@ -30,7 +30,7 @@ export function PostChart({ title, unit = "", bars, summary, source }: ChartProp
               </th>
               <td className="block sm:table-cell sm:py-2 sm:align-middle">
                 <span className="flex items-center gap-3">
-                  <svg className="block h-3 min-w-0 flex-1" aria-hidden="true" focusable="false">
+                  <svg className="block h-3 w-0 flex-1" aria-hidden="true" focusable="false">
                     <rect width={`${max === 0 ? 0 : (bar.value / max) * 100}%`} height="100%" rx="4" className="fill-green" />
                   </svg>
                   <span className="w-16 shrink-0 text-right font-ui text-small font-bold tabular-nums">{format(bar.value, unit)}</span>
