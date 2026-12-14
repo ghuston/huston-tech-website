@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample sites worth showing", stage 1).
+Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample sites worth showing", stages 1 and 2).
 
 - **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
   site →" link on Home and the try-it demo at `?try-it` on any page.
@@ -16,14 +16,9 @@ Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample site
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
 - **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
   the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
-  slash. Not merged; merge order under Needs Grant 13.
+  slash; then PR B (the readable post), stacked on #99. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
-- **Brand:** this site is not fixed-brand (`fixedBrand: false`), so Edit mode's Style tile offers brand and accent colors
-  and the three fonts, with the every-page warning.
-- **How the Worker is laid out:** this site's own contact form and forms route (`worker/site-contact.ts`, `site-forms.ts`)
-  answer `/api/contact` and `/api/forms/<id>` as before; the template's Worker (`worker/contact.ts`) answers every other
-  `/api` path, where everything is off (404). See AGENTS.md, `worker/`.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Stop queue:** the real editor and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
@@ -32,14 +27,8 @@ Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample site
 
 In order:
 
-0. **Dependency follow-up (a run can do it; tell me if you would rather decide):**
-   - **glob alert (moderate):** `glob` 7.2.3 sits under `rimraf` 3 under `chrome-launcher` 0.13.4 under `@lhci/cli`
-     0.16.1 (the Lighthouse test tool). The only fix is `@lhci/cli` 0.17.0 (published 2026-12-09): a 0.x minor jump,
-     which npm treats as a major, and it also moves Lighthouse 13.6 to 13.8 and `chrome-launcher` 0.13 to 1.2, so the
-     required `lighthouse` check measures with a newer Lighthouse. Not taken. Earliest under the 7-day rule:
-     2026-12-16; then a PR with all checks, watching the Lighthouse scores. Risk meanwhile: none for visitors; it runs
-     only in the CI `lighthouse` job, where `rimraf` deletes a temp Chrome folder by a plain path (no `ignore`, no
-     braces), so the faulty code path is not reached.
+0. **glob alert (moderate, Lighthouse test tool only):** the fix is `@lhci/cli` 0.17.0 (2026-12-09; it also moves
+   Lighthouse 13.6 to 13.8), allowed from 2026-12-16 under the 7-day rule; then a PR with all checks. No visitor risk.
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
    wording, then a small PR (the root layout and `worker/api.ts`).
@@ -143,3 +132,12 @@ Cloud process run, started 05:59 UTC, on top of #98 (stacked; nothing merges bef
   already redirects `/x/` to `/x` (307); the a11y and Lighthouse server (`scripts/preview.mjs`) answered 404, so it now
   redirects the same way and applies static `_redirects` rules. Proof: all 157 addresses (79 pages, both forms) and the two
   Insights redirects pass against `wrangler dev` and the preview server; `check:fast`, `build:launch` pass.
+- **Stage 2, PR B (stacked on #99):** the post, restructured: a short opening, five sections with plain headings, short
+  paragraphs, four bulleted lists, the key figure bold once in each section with one; a figures block (73%, 72%, 71%), a
+  bar chart (32%, 30%, 29%; a real table, a summary, the source under it), three photo slots. New for every post: body
+  parts `figures` and `chart`, a photo `slot` that shows a designed placeholder until its file is placed,
+  `npm run place:photos` (crops, WebP under 450 KB, no camera data, logs to `docs/photo-log.md`) and `npm run photos:list`
+  (writes `docs/demo-photos.md` from `src/content/photo-slots.json`). unsplash.com is refused by this session's network,
+  so no photo was fetched. Proof: `check`, `build:launch`, the blog and `/blocks` a11y specs pass; Lighthouse 99/100/100/100
+  on the post, 100s on `/blog`. #99's a11y failed once on an Edit mode style test it does not touch (44 of 44 locally);
+  re-run.
