@@ -7,7 +7,7 @@ export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<Con
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section">
       <div className="lh-wide lh-visit">
-        <div>
+        <div data-arrive="rise">
           <h2 id={headingId} className="lh-h2" {...field("/bringHeading")}>
             {content.bringHeading}
           </h2>
@@ -19,7 +19,7 @@ export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<Con
             ))}
           </ul>
         </div>
-        <div>
+        <div data-arrive="rise" data-arrive-step="2">
           <h2 className="lh-h2" {...field("/parkHeading")}>
             {content.parkHeading}
           </h2>

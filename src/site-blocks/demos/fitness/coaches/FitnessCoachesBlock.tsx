@@ -7,12 +7,12 @@ export function FitnessCoachesBlock({ content, anchor, headingId }: BlockProps<C
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section">
       <div className="lh-wide">
-        <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+        <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
         <ul className="lh-coaches">
           {content.coaches.map((coach, index) => (
-            <li key={index}>
+            <li key={index} className="demo-lift" data-arrive="rise" data-arrive-step={index + 1}>
               <span className="lh-initials" aria-hidden="true" {...field(`/coaches/${index}/initials`)}>
                 {coach.initials}
               </span>

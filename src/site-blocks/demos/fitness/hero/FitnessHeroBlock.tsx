@@ -2,85 +2,46 @@ import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
+import { DemoPhoto } from "../../shared/DemoPhoto";
+import { HeroBarbell } from "../art/Art";
 import type { fitnessHeroDefinition } from "./definition";
 
 export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof fitnessHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
-  const tableId = `${headingId}-schedule`;
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-hero">
-      <div className="lh-wide lh-hero-top">
-        <div className="lh-hero-copy">
-          <Heading id={headingId} className="lh-h1" {...field("/title")}>
-            {content.title}
-          </Heading>
-          <p className="lh-lede" {...field("/intro")}>
-            {content.intro}
-          </p>
-          <p className="lh-action-row">
-            <a className="lh-button" href={content.action.href}>
-              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-            </a>
-          </p>
-          <p className="lh-note" {...field("/note")}>
+      <DemoPhoto slot="fitness/hero-barbell" slotId="fitness/hero-barbell" image={content.image} mark={field("/image")} sizes="100vw" className="lh-hero-photo">
+        <HeroBarbell />
+      </DemoPhoto>
+      <div className="lh-hero-shade" aria-hidden="true" />
+      <div className="lh-wide lh-hero-copy">
+        <Heading id={headingId} className="lh-h1 lh-in" data-i="0" {...field("/title")}>
+          {content.title}
+        </Heading>
+        <p className="lh-lede lh-in" data-i="2" {...field("/intro")}>
+          {content.intro}
+        </p>
+        <p className="lh-action-row lh-in" data-i="3">
+          <a className="lh-button demo-press" href={content.action.href}>
+            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+          </a>
+          <span className="lh-note" {...field("/note")}>
             {content.note}
-          </p>
-        </div>
-        <ul className="lh-facts">
-          {content.facts.map((fact, index) => (
-            <li key={index}>
-              <span className="lh-fact-num" {...field(`/facts/${index}/number`)}>
-                {fact.number}
-              </span>
-              <span className="lh-fact-label" {...field(`/facts/${index}/label`)}>
-                {fact.label}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="lh-wide lh-schedule">
-        <h2 id={tableId} className="lh-h2 lh-schedule-h" {...field("/scheduleHeading")}>
-          {content.scheduleHeading}
-        </h2>
-        <p className="lh-hint" {...field("/hint")}>
-          {content.hint}
-        </p>
-        <div className="lh-scroll" role="region" aria-labelledby={tableId} tabIndex={0}>
-          <table className="lh-table">
-            <caption {...field("/caption")}>{content.caption}</caption>
-            <thead>
-              <tr>
-                <th scope="col" {...field("/timeHeader")}>
-                  {content.timeHeader}
-                </th>
-                {content.days.map((day, index) => (
-                  <th key={index} scope="col" {...field(`/days/${index}/text`)}>
-                    {day.text}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {content.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  <th scope="row" {...field(`/rows/${rowIndex}/time`)}>
-                    {row.time}
-                  </th>
-                  {row.cells.map((cell, cellIndex) => (
-                    <td key={cellIndex} {...field(`/rows/${rowIndex}/cells/${cellIndex}/text`)}>
-                      {cell.text}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="lh-table-note" {...field("/scheduleNote")}>
-          {content.scheduleNote}
+          </span>
         </p>
       </div>
+      <ul className="lh-wide lh-facts lh-in" data-i="4">
+        {content.facts.map((fact, index) => (
+          <li key={index}>
+            <span className="lh-fact-num" {...field(`/facts/${index}/number`)}>
+              {fact.number}
+            </span>
+            <span className="lh-fact-label" {...field(`/facts/${index}/label`)}>
+              {fact.label}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

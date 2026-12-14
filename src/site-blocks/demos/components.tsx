@@ -14,6 +14,8 @@ import { TherapyQuestionsBlock } from "./therapy/questions/TherapyQuestionsBlock
 import { TherapyStepsBlock } from "./therapy/steps/TherapyStepsBlock";
 import { FitnessHeaderBlock } from "./fitness/header/FitnessHeaderBlock";
 import { FitnessHeroBlock } from "./fitness/hero/FitnessHeroBlock";
+import { FitnessBoardBlock } from "./fitness/board/FitnessBoardBlock";
+import { FitnessDawnBlock } from "./fitness/dawn/FitnessDawnBlock";
 import { FitnessRoomBlock } from "./fitness/room/FitnessRoomBlock";
 import { FitnessStepsBlock } from "./fitness/steps/FitnessStepsBlock";
 import { FitnessCoachesBlock } from "./fitness/coaches/FitnessCoachesBlock";
@@ -70,7 +72,9 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "home-services-footer": HomeServicesFooterBlock,
   "fitness-header": FitnessHeaderBlock,
   "fitness-hero": FitnessHeroBlock,
+  "fitness-board": FitnessBoardBlock,
   "fitness-room": FitnessRoomBlock,
+  "fitness-dawn": FitnessDawnBlock,
   "fitness-steps": FitnessStepsBlock,
   "fitness-coaches": FitnessCoachesBlock,
   "fitness-prices": FitnessPricesBlock,

@@ -10,13 +10,13 @@ export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<Cont
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-book">
       <div className="lh-wide lh-book-grid">
         <div>
-          <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+          <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
             {content.heading}
           </h2>
           <p className="lh-p" {...field("/intro")}>
             {content.intro}
           </p>
-          <p className="lh-phone">
+          <p className="lh-phone" data-arrive="rise" data-arrive-step="1">
             <a href={content.phone.href}>
               <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
             </a>
@@ -27,7 +27,7 @@ export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<Cont
             </a>
           </p>
         </div>
-        <div className="lh-card">
+        <div className="lh-card" data-arrive="rise" data-arrive-step="2">
           <h3 className="lh-h3" {...field("/formHeading")}>
             {content.formHeading}
           </h3>

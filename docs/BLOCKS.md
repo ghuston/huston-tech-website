@@ -3316,13 +3316,13 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 ## Strength studio opening and schedule (`fitness-hero`)
 
-The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.
+The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Charcoal band, heavy headline, orange action; the schedule sits in an off-white panel below.
+- `default` (default): Full-width photo, heavy headline set low over it, orange action, three big numbers in a ruled strip.
 
 **Fields** (inside `content`):
 
@@ -3332,22 +3332,12 @@ The sample studio's opening: a headline, one sentence, the one action, three big
 | `intro` | Sentence under the headline | yes | up to 200 characters |
 | `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 120 characters |
+| `image` | Photo behind the headline | no | a picture under /images/ with real alt text, shape 16:9 |
 | `facts` | Big numbers | yes | 2 to 3 items |
 | `facts[].number` | Number | yes | up to 6 characters |
 | `facts[].label` | What it counts | yes | up to 40 characters |
-| `scheduleHeading` | Schedule heading | yes | up to 60 characters |
-| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
-| `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 7 items |
-| `days[].text` | Day | yes | up to 12 characters |
-| `rows` | Time rows | yes | 1 to 8 items |
-| `rows[].time` | Start time | yes | up to 12 characters |
-| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
-| `rows[].cells[].text` | Class | yes | up to 18 characters |
-| `scheduleNote` | Words under the table | yes | up to 200 characters |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. The hero lines play their own entrance in the demo stylesheet.
 
 **Example:**
 
@@ -3369,8 +3359,61 @@ The sample studio's opening: a headline, one sentence, the one action, three big
       "number": "50",
       "label": "minutes"
     }
+  ]
+}
+```
+
+## Strength studio class board (`fitness-board`)
+
+The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A charcoal-framed whiteboard with a marker tray; plate-colored class tiles; the Foundations tiles are circled in orange.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `legendLabel` | Words above the key | yes | up to 80 characters |
+| `legend` | Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body | yes | 4 to 4 items |
+| `legend[].text` | Name in the key | yes | up to 24 characters |
+| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
+| `hint` | Hint for small screens | yes | up to 60 characters |
+| `timeHeader` | Heading of the time column | yes | up to 20 characters |
+| `days` | Day columns | yes | 2 to 7 items |
+| `days[].text` | Day | yes | up to 12 characters |
+| `rows` | Time rows | yes | 1 to 8 items |
+| `rows[].time` | Start time | yes | up to 12 characters |
+| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
+| `rows[].cells[].text` | Class | yes | up to 18 characters |
+| `note` | Words under the table | yes | up to 200 characters |
+
+**Motion:** No entrance motion. The board plays its own one-time moment in the demo stylesheet.
+
+**Example:**
+
+```json
+{
+  "heading": "This week's classes",
+  "legendLabel": "Each class type has its own color and shape.",
+  "legend": [
+    {
+      "text": "Foundations"
+    },
+    {
+      "text": "Squat"
+    },
+    {
+      "text": "Press, Hinge, Pull"
+    },
+    {
+      "text": "Full body"
+    }
   ],
-  "scheduleHeading": "This week's classes",
   "caption": "Class times, Monday to Saturday",
   "hint": "Swipe sideways for the rest of the week",
   "timeHeader": "Time",
@@ -3395,26 +3438,26 @@ The sample studio's opening: a headline, one sentence, the one action, three big
       ]
     }
   ],
-  "scheduleNote": "Sundays we are closed."
+  "note": "Sundays we are closed."
 }
 ```
 
 ## Strength studio room photos (`fitness-room`)
 
-Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+Photo slots of the room, in this order: the racks, the chalk, the stacked plates (designed placeholders until photos are set), each with a short caption.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Tall photos side by side on a wide screen, stacked on a phone.
+- `default` (default): Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `photos` | Photos | yes | 1 to 3 items |
+| `photos` | Photos | yes | 3 to 3 items |
 | `photos[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:5 |
 | `photos[].caption` | Caption | yes | up to 80 characters |
 
@@ -3430,12 +3473,39 @@ Photo slots of the room, in this order: the racks, the plates and chalk, the emp
       "caption": "Four racks."
     },
     {
-      "caption": "Plates and chalk."
+      "caption": "Chalk."
     },
     {
-      "caption": "The floor before class."
+      "caption": "Plates."
     }
   ]
+}
+```
+
+## Strength studio floor photo (`fitness-dawn`)
+
+A wide full-width photo of the empty training floor in early light, with one line set over it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Full-width, wide crop, the line low on the left.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 16:9 |
+| `line` | Line over the photo | yes | up to 120 characters |
+
+**Motion:** No entrance motion. The demo stylesheet gives the line its own one-time arrival.
+
+**Example:**
+
+```json
+{
+  "line": "The floor, early. This is where you'll stand first."
 }
 ```
 
