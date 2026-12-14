@@ -207,7 +207,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
 - **Strength studio header**: The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
 - **Strength studio opening and schedule**: The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.
-- **Strength studio room photos**: Three photo slots of the room: the racks, the plates and chalk, and the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+- **Strength studio room photos**: Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
 - **Strength studio first session**: What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
 - **Strength studio coaches**: The coaches as initials blocks (never faces), each with a name and one line in their own words.
 - **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.

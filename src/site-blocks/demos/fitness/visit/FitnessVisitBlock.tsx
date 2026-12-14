@@ -13,8 +13,8 @@ export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<Con
           </h2>
           <ul className="lh-checks">
             {content.bring.map((item, index) => (
-              <li key={index} {...field(`/bring/${index}`)}>
-                {item}
+              <li key={index} {...field(`/bring/${index}/text`)}>
+                {item.text}
               </li>
             ))}
           </ul>
@@ -24,8 +24,8 @@ export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<Con
             {content.parkHeading}
           </h2>
           {content.parking.map((line, index) => (
-            <p key={index} className="lh-p" {...field(`/parking/${index}`)}>
-              {line}
+            <p key={index} className="lh-p" {...field(`/parking/${index}/text`)}>
+              {line.text}
             </p>
           ))}
         </div>

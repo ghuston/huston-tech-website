@@ -6,7 +6,7 @@ export const fitnessBookDefinition = defineBlock({
   title: "Strength studio booking",
   description: "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
   source: "site",
-  fixedAnchor: "book",
+  fixedAnchor: "first-session",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Words under the heading", max: 200 },

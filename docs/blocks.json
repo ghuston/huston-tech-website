@@ -6554,7 +6554,7 @@
         "place": "Small-group strength, Costa Mesa",
         "action": {
           "label": "Book a free first session",
-          "href": "/demos/fitness#book"
+          "href": "/demos/fitness#first-session"
         }
       }
     },
@@ -6681,10 +6681,18 @@
             "max": 7
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Day",
             "required": true,
-            "max": 12
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Day",
+                "required": true,
+                "max": 12
+              }
+            ]
           }
         },
         {
@@ -6718,10 +6726,18 @@
                   "max": 7
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Class",
                   "required": true,
-                  "max": 18
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Class",
+                      "required": true,
+                      "max": 18
+                    }
+                  ]
                 }
               }
             ]
@@ -6740,7 +6756,7 @@
         "intro": "Small groups, a coach on every lift.",
         "action": {
           "label": "Book a free first session",
-          "href": "/demos/fitness#book"
+          "href": "/demos/fitness#first-session"
         },
         "note": "No card needed.",
         "facts": [
@@ -6758,15 +6774,23 @@
         "hint": "Swipe sideways for the rest of the week",
         "timeHeader": "Time",
         "days": [
-          "Mon",
-          "Tue"
+          {
+            "text": "Mon"
+          },
+          {
+            "text": "Tue"
+          }
         ],
         "rows": [
           {
             "time": "6:00 am",
             "cells": [
-              "Foundations",
-              "Squat"
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Squat"
+              }
             ]
           }
         ],
@@ -6776,12 +6800,12 @@
     {
       "type": "fitness-room",
       "title": "Strength studio room photos",
-      "description": "Three photo slots of the room: the racks, the plates and chalk, and the empty floor in morning light (designed placeholders until photos are set), each with a short caption.",
+      "description": "Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Three tall photos side by side on a wide screen, stacked on a phone.",
+          "description": "Tall photos side by side on a wide screen, stacked on a phone.",
           "default": true
         }
       ],
@@ -6807,53 +6831,50 @@
           "max": 60
         },
         {
-          "name": "racksImage",
-          "kind": "image",
-          "label": "Photo: the racks",
-          "required": false,
-          "shape": "4:5"
-        },
-        {
-          "name": "racksCaption",
-          "kind": "text",
-          "label": "Caption for the racks",
+          "name": "photos",
+          "kind": "list",
+          "label": "Photos",
           "required": true,
-          "max": 80
-        },
-        {
-          "name": "platesImage",
-          "kind": "image",
-          "label": "Photo: plates and chalk",
-          "required": false,
-          "shape": "4:5"
-        },
-        {
-          "name": "platesCaption",
-          "kind": "text",
-          "label": "Caption for the plates",
-          "required": true,
-          "max": 80
-        },
-        {
-          "name": "floorImage",
-          "kind": "image",
-          "label": "Photo: the empty floor in morning light",
-          "required": false,
-          "shape": "4:5"
-        },
-        {
-          "name": "floorCaption",
-          "kind": "text",
-          "label": "Caption for the floor",
-          "required": true,
-          "max": 80
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Photo",
+            "required": true,
+            "fields": [
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:5"
+              },
+              {
+                "name": "caption",
+                "kind": "text",
+                "label": "Caption",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
         }
       ],
       "example": {
         "heading": "The room",
-        "racksCaption": "Four racks.",
-        "platesCaption": "Plates and chalk.",
-        "floorCaption": "The floor before class."
+        "photos": [
+          {
+            "caption": "Four racks."
+          },
+          {
+            "caption": "Plates and chalk."
+          },
+          {
+            "caption": "The floor before class."
+          }
+        ]
       }
     },
     {
@@ -7168,10 +7189,18 @@
             "max": 7
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Item",
             "required": true,
-            "max": 120
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Item",
+                "required": true,
+                "max": 120
+              }
+            ]
           }
         },
         {
@@ -7191,22 +7220,36 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Line",
             "required": true,
-            "max": 200
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Line",
+                "required": true,
+                "max": 200
+              }
+            ]
           }
         }
       ],
       "example": {
         "bringHeading": "Bring",
         "bring": [
-          "Water",
-          "Flat shoes"
+          {
+            "text": "Water"
+          },
+          {
+            "text": "Flat shoes"
+          }
         ],
         "parkHeading": "Parking",
         "parking": [
-          "Free lot behind the building."
+          {
+            "text": "Free lot behind the building."
+          }
         ]
       }
     },
@@ -7316,7 +7359,7 @@
         "reason": "A sample site moves nothing unless the visitor asks.",
         "signature": null
       },
-      "fixedAnchor": "book",
+      "fixedAnchor": "first-session",
       "interactive": "The form checks answers and shows its success state with JavaScript. The phone and email links work without it.",
       "fields": [
         {

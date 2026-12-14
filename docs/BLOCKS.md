@@ -3265,7 +3265,7 @@ The sample studio's header: the name set in heavy type, the city and one link to
   "place": "Small-group strength, Costa Mesa",
   "action": {
     "label": "Book a free first session",
-    "href": "/demos/fitness#book"
+    "href": "/demos/fitness#first-session"
   }
 }
 ```
@@ -3295,10 +3295,12 @@ The sample studio's opening: a headline, one sentence, the one action, three big
 | `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
 | `hint` | Hint for small screens | yes | up to 60 characters |
 | `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 7 items, each up to 12 characters |
+| `days` | Day columns | yes | 2 to 7 items |
+| `days[].text` | Day | yes | up to 12 characters |
 | `rows` | Time rows | yes | 1 to 8 items |
 | `rows[].time` | Start time | yes | up to 12 characters |
-| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items, each up to 18 characters |
+| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
+| `rows[].cells[].text` | Class | yes | up to 18 characters |
 | `scheduleNote` | Words under the table | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3311,7 +3313,7 @@ The sample studio's opening: a headline, one sentence, the one action, three big
   "intro": "Small groups, a coach on every lift.",
   "action": {
     "label": "Book a free first session",
-    "href": "/demos/fitness#book"
+    "href": "/demos/fitness#first-session"
   },
   "note": "No card needed.",
   "facts": [
@@ -3329,15 +3331,23 @@ The sample studio's opening: a headline, one sentence, the one action, three big
   "hint": "Swipe sideways for the rest of the week",
   "timeHeader": "Time",
   "days": [
-    "Mon",
-    "Tue"
+    {
+      "text": "Mon"
+    },
+    {
+      "text": "Tue"
+    }
   ],
   "rows": [
     {
       "time": "6:00 am",
       "cells": [
-        "Foundations",
-        "Squat"
+        {
+          "text": "Foundations"
+        },
+        {
+          "text": "Squat"
+        }
       ]
     }
   ],
@@ -3347,25 +3357,22 @@ The sample studio's opening: a headline, one sentence, the one action, three big
 
 ## Strength studio room photos (`fitness-room`)
 
-Three photo slots of the room: the racks, the plates and chalk, and the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Three tall photos side by side on a wide screen, stacked on a phone.
+- `default` (default): Tall photos side by side on a wide screen, stacked on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `racksImage` | Photo: the racks | no | a picture under /images/ with real alt text, shape 4:5 |
-| `racksCaption` | Caption for the racks | yes | up to 80 characters |
-| `platesImage` | Photo: plates and chalk | no | a picture under /images/ with real alt text, shape 4:5 |
-| `platesCaption` | Caption for the plates | yes | up to 80 characters |
-| `floorImage` | Photo: the empty floor in morning light | no | a picture under /images/ with real alt text, shape 4:5 |
-| `floorCaption` | Caption for the floor | yes | up to 80 characters |
+| `photos` | Photos | yes | 1 to 3 items |
+| `photos[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:5 |
+| `photos[].caption` | Caption | yes | up to 80 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3374,9 +3381,17 @@ Three photo slots of the room: the racks, the plates and chalk, and the empty fl
 ```json
 {
   "heading": "The room",
-  "racksCaption": "Four racks.",
-  "platesCaption": "Plates and chalk.",
-  "floorCaption": "The floor before class."
+  "photos": [
+    {
+      "caption": "Four racks."
+    },
+    {
+      "caption": "Plates and chalk."
+    },
+    {
+      "caption": "The floor before class."
+    }
+  ]
 }
 ```
 
@@ -3514,9 +3529,11 @@ Two plain columns: what to bring to a first session, and where to park and how t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `bringHeading` | Heading for what to bring | yes | up to 40 characters |
-| `bring` | What to bring | yes | 2 to 7 items, each up to 120 characters |
+| `bring` | What to bring | yes | 2 to 7 items |
+| `bring[].text` | Item | yes | up to 120 characters |
 | `parkHeading` | Heading for parking | yes | up to 40 characters |
-| `parking` | Parking and finding us | yes | 1 to 5 items, each up to 200 characters |
+| `parking` | Parking and finding us | yes | 1 to 5 items |
+| `parking[].text` | Line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3526,12 +3543,18 @@ Two plain columns: what to bring to a first session, and where to park and how t
 {
   "bringHeading": "Bring",
   "bring": [
-    "Water",
-    "Flat shoes"
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Flat shoes"
+    }
   ],
   "parkHeading": "Parking",
   "parking": [
-    "Free lot behind the building."
+    {
+      "text": "Free lot behind the building."
+    }
   ]
 }
 ```
@@ -3585,7 +3608,7 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
-**Fixed anchor:** `#book` (links can point to it; it cannot be changed).
+**Fixed anchor:** `#first-session` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone and email links work without it.
 

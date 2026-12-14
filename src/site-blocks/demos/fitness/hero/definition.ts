@@ -28,7 +28,7 @@ export const fitnessHeroDefinition = defineBlock({
     caption: { kind: "text", label: "Table caption (read aloud, shown above the table)", max: 120 },
     hint: { kind: "text", label: "Hint for small screens", max: 60 },
     timeHeader: { kind: "text", label: "Heading of the time column", max: 20 },
-    days: { kind: "list", label: "Day columns", min: 2, max: 7, of: { kind: "text", label: "Day", max: 12 } },
+    days: { kind: "list", label: "Day columns", min: 2, max: 7, of: { kind: "object", label: "Day", fields: { text: { kind: "text", label: "Day", max: 12 } } } },
     rows: {
       kind: "list",
       label: "Time rows",
@@ -39,7 +39,7 @@ export const fitnessHeroDefinition = defineBlock({
         label: "Time row",
         fields: {
           time: { kind: "text", label: "Start time", max: 12 },
-          cells: { kind: "list", label: "Class for each day, in the order of the day columns", min: 2, max: 7, of: { kind: "text", label: "Class", max: 18 } },
+          cells: { kind: "list", label: "Class for each day, in the order of the day columns", min: 2, max: 7, of: { kind: "object", label: "Class", fields: { text: { kind: "text", label: "Class", max: 18 } } } },
         },
       },
     },
@@ -52,7 +52,7 @@ export const fitnessHeroDefinition = defineBlock({
   example: {
     title: "Strength training for people who haven't lifted since high school.",
     intro: "Small groups, a coach on every lift.",
-    action: { label: "Book a free first session", href: "/demos/fitness#book" },
+    action: { label: "Book a free first session", href: "/demos/fitness#first-session" },
     note: "No card needed.",
     facts: [
       { number: "6", label: "people per class, at most" },
@@ -62,8 +62,8 @@ export const fitnessHeroDefinition = defineBlock({
     caption: "Class times, Monday to Saturday",
     hint: "Swipe sideways for the rest of the week",
     timeHeader: "Time",
-    days: ["Mon", "Tue"],
-    rows: [{ time: "6:00 am", cells: ["Foundations", "Squat"] }],
+    days: [{ text: "Mon" }, { text: "Tue" }],
+    rows: [{ time: "6:00 am", cells: [{ text: "Foundations" }, { text: "Squat" }] }],
     scheduleNote: "Sundays we are closed.",
   },
 });

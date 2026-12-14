@@ -5,6 +5,12 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { Floor, Plates, Racks } from "../art/Art";
 import type { fitnessRoomDefinition } from "./definition";
 
+const SLOTS = [
+  { slot: "fitness/racks", Art: Racks },
+  { slot: "fitness/plates", Art: Plates },
+  { slot: "fitness/floor", Art: Floor },
+];
+
 export function FitnessRoomBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessRoomDefinition.fields>>) {
   const sizes = "(max-width: 700px) 100vw, 400px";
   return (
@@ -14,24 +20,17 @@ export function FitnessRoomBlock({ content, anchor, headingId }: BlockProps<Cont
           {content.heading}
         </h2>
         <div className="lh-room-grid">
-          <figure>
-            <DemoPhoto slot="fitness/racks" image={content.racksImage} mark={field("/racksImage")} sizes={sizes} className="lh-photo">
-              <Racks />
-            </DemoPhoto>
-            <figcaption {...field("/racksCaption")}>{content.racksCaption}</figcaption>
-          </figure>
-          <figure>
-            <DemoPhoto slot="fitness/plates" image={content.platesImage} mark={field("/platesImage")} sizes={sizes} className="lh-photo">
-              <Plates />
-            </DemoPhoto>
-            <figcaption {...field("/platesCaption")}>{content.platesCaption}</figcaption>
-          </figure>
-          <figure>
-            <DemoPhoto slot="fitness/floor" image={content.floorImage} mark={field("/floorImage")} sizes={sizes} className="lh-photo">
-              <Floor />
-            </DemoPhoto>
-            <figcaption {...field("/floorCaption")}>{content.floorCaption}</figcaption>
-          </figure>
+          {content.photos.map((photo, index) => {
+            const { slot, Art } = SLOTS[index] ?? SLOTS[0]!;
+            return (
+              <figure key={index}>
+                <DemoPhoto slot={slot} image={photo.image} mark={field(`/photos/${index}/image`)} sizes={sizes} className="lh-photo">
+                  <Art />
+                </DemoPhoto>
+                <figcaption {...field(`/photos/${index}/caption`)}>{photo.caption}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

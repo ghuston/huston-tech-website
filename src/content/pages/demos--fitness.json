@@ -20,7 +20,7 @@
         "place": "Small-group strength, Costa Mesa",
         "action": {
           "label": "Book a free first session",
-          "href": "/demos/fitness#book"
+          "href": "/demos/fitness#first-session"
         }
       }
     },
@@ -31,7 +31,7 @@
         "intro": "Small classes, a coach on every lift, and a plan for the whole hour. You don't need to know what a deadlift is yet.",
         "action": {
           "label": "Book a free first session",
-          "href": "/demos/fitness#book"
+          "href": "/demos/fitness#first-session"
         },
         "note": "The first session is free. No card, no contract.",
         "facts": [
@@ -53,78 +53,162 @@
         "hint": "Swipe sideways to see the rest of the week.",
         "timeHeader": "Time",
         "days": [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat"
+          {
+            "text": "Mon"
+          },
+          {
+            "text": "Tue"
+          },
+          {
+            "text": "Wed"
+          },
+          {
+            "text": "Thu"
+          },
+          {
+            "text": "Fri"
+          },
+          {
+            "text": "Sat"
+          }
         ],
         "rows": [
           {
             "time": "6:00 am",
             "cells": [
-              "Foundations",
-              "Squat",
-              "Foundations",
-              "Press",
-              "Full body",
-              "Closed"
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Press"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Closed"
+              }
             ]
           },
           {
             "time": "8:00 am",
             "cells": [
-              "Closed",
-              "Closed",
-              "Closed",
-              "Closed",
-              "Closed",
-              "Foundations"
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Foundations"
+              }
             ]
           },
           {
             "time": "9:30 am",
             "cells": [
-              "Full body",
-              "Hinge",
-              "Pull",
-              "Squat",
-              "Foundations",
-              "Full body"
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Pull"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Full body"
+              }
             ]
           },
           {
             "time": "12:15 pm",
             "cells": [
-              "Foundations",
-              "Closed",
-              "Foundations",
-              "Closed",
-              "Hinge",
-              "Closed"
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Closed"
+              }
             ]
           },
           {
             "time": "5:30 pm",
             "cells": [
-              "Squat",
-              "Foundations",
-              "Hinge",
-              "Full body",
-              "Closed",
-              "Closed"
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              }
             ]
           },
           {
             "time": "6:45 pm",
             "cells": [
-              "Press",
-              "Full body",
-              "Squat",
-              "Foundations",
-              "Closed",
-              "Closed"
+              {
+                "text": "Press"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              }
             ]
           }
         ],
@@ -135,9 +219,17 @@
       "type": "fitness-room",
       "content": {
         "heading": "The room",
-        "racksCaption": "Four racks, so nobody waits for a bar.",
-        "platesCaption": "Plates, chalk and a floor that doesn't mind.",
-        "floorCaption": "The floor, early. This is where you'll stand first."
+        "photos": [
+          {
+            "caption": "Four racks, so nobody waits for a bar."
+          },
+          {
+            "caption": "Plates, chalk and a floor that doesn't mind."
+          },
+          {
+            "caption": "The floor, early. This is where you'll stand first."
+          }
+        ]
       }
     },
     {
@@ -220,17 +312,33 @@
       "content": {
         "bringHeading": "What to bring",
         "bring": [
-          "Water. There's a fountain, but a bottle is easier.",
-          "Flat shoes with a firm sole. Running shoes with big cushions make squats wobbly.",
-          "Clothes you can bend in. Shorts or leggings, any shirt.",
-          "A towel, if you sweat.",
-          "A list of anything that hurts. We'll ask."
+          {
+            "text": "Water. There's a fountain, but a bottle is easier."
+          },
+          {
+            "text": "Flat shoes with a firm sole. Running shoes with big cushions make squats wobbly."
+          },
+          {
+            "text": "Clothes you can bend in. Shorts or leggings, any shirt."
+          },
+          {
+            "text": "A towel, if you sweat."
+          },
+          {
+            "text": "A list of anything that hurts. We'll ask."
+          }
         ],
         "parkHeading": "Where to park",
         "parking": [
-          "Free lot behind the building, off the alley. There are 20 spots and they're ours until 9 pm.",
-          "If the lot is full, the street is free after 6 pm and the first two hours before then.",
-          "The door has a green stripe and a buzzer. Press it; a coach will let you in."
+          {
+            "text": "Free lot behind the building, off the alley. There are 20 spots and they're ours until 9 pm."
+          },
+          {
+            "text": "If the lot is full, the street is free after 6 pm and the first two hours before then."
+          },
+          {
+            "text": "The door has a green stripe and a buzzer. Press it; a coach will let you in."
+          }
         ]
       }
     },

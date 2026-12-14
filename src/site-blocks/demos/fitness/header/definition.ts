@@ -17,6 +17,6 @@ export const fitnessHeaderDefinition = defineBlock({
   example: {
     name: "Example Strength",
     place: "Small-group strength, Costa Mesa",
-    action: { label: "Book a free first session", href: "/demos/fitness#book" },
+    action: { label: "Book a free first session", href: "/demos/fitness#first-session" },
   },
 });

@@ -55,8 +55,8 @@ export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockP
                   {content.timeHeader}
                 </th>
                 {content.days.map((day, index) => (
-                  <th key={index} scope="col" {...field(`/days/${index}`)}>
-                    {day}
+                  <th key={index} scope="col" {...field(`/days/${index}/text`)}>
+                    {day.text}
                   </th>
                 ))}
               </tr>
@@ -68,8 +68,8 @@ export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockP
                     {row.time}
                   </th>
                   {row.cells.map((cell, cellIndex) => (
-                    <td key={cellIndex} {...field(`/rows/${rowIndex}/cells/${cellIndex}`)}>
-                      {cell}
+                    <td key={cellIndex} {...field(`/rows/${rowIndex}/cells/${cellIndex}/text`)}>
+                      {cell.text}
                     </td>
                   ))}
                 </tr>
