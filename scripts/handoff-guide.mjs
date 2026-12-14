@@ -68,7 +68,8 @@ export async function captureShots({ outDir, browser, baseUrl }) {
   page.setDefaultTimeout(8000);
   const taken = [];
   const skipped = [];
-  const hero = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+  // The first block's headline: the template's hero marks /title; this site's own home hero marks its first line, /line1.
+  const hero = page.locator('[data-hl-b="0"] [data-hl-f="/title"], [data-hl-b="0"] [data-hl-f="/line1"]').first();
   const dialog = () => page.getByRole("dialog");
   const bar = page.getByRole("region", { name: /^Edit mode/ });
   const open = async () => {

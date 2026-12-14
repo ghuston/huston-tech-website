@@ -46,6 +46,7 @@ test("the three asks are written from the site", () => {
   assert.match(data.asks.big.say, /online booking/);
   assert.match(asksFor({ headline: "", pages: [], booking: {}, payments: null, aiOn: false }).big.say, /gift cards/);
   assert.equal(homeHeadline({ blocks: [] }), "");
+  assert.equal(homeHeadline({ blocks: [{ content: { line1: "For the parts of the job", line2: "you never signed up for." } }] }), "For the parts of the job you never signed up for.");
 });
 
 test("the logo is a site path in the site copy and a data address in the portable copy", () => {

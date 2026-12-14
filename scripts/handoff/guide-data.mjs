@@ -22,6 +22,9 @@ export function homeHeadline(home) {
   for (const block of blocks) {
     const title = clean(block?.content?.title);
     if (title !== "") return title;
+    // A site's own home hero may write its headline as two lines (line1, line2) instead of one title.
+    const lines = [block?.content?.line1, block?.content?.line2].map(clean).filter((line) => line !== "").join(" ");
+    if (lines !== "") return lines;
   }
   return "";
 }
