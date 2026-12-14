@@ -19,7 +19,7 @@ export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<C
       <section id={anchor} aria-labelledby={headingId} className="ss-section ss-band ss-contact">
         <div className="ss-wide ss-contact-grid" data-arrive="fade">
           <div>
-            <MarkedHeading>
+            <MarkedHeading mark>
               <h2 id={headingId} className="ss-h2" {...field("/heading")}>
                 {content.heading}
               </h2>

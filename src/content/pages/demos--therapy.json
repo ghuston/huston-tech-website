@@ -19,7 +19,7 @@
         "name": "Same Side Couples Therapy",
         "license": "Noor Halvorsen, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
         "action": {
-          "label": "Book a free 15-minute call",
+          "label": "Book a free 15‑minute call",
           "href": "/demos/therapy#call"
         }
       }
@@ -150,7 +150,7 @@
     {
       "type": "therapy-contact",
       "content": {
-        "heading": "Book a free 15-minute call",
+        "heading": "Book a free 15‑minute call",
         "intro": "Either of you can book. You don't both need to be on the call. There's no box for the whole story; we'll talk by phone.",
         "phone": {
           "label": "(714) 555-0142",

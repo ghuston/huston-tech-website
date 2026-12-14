@@ -29,6 +29,7 @@ export function HeroWindowArt() {
       <path d="M320 100 V520 M170 330 H470" className="ss-line-frame" fill="none" strokeWidth="7" />
       <polygon points="190,560 450,560 760,800 330,800" className="ss-wash-light" filter="url(#hw-soft)" />
       <polygon points="470,200 880,250 880,420 470,470" className="ss-wash-light-faint" filter="url(#hw-soft)" />
+      <polygon points="460,140 1200,20 1200,330 460,500" className="ss-beam" filter="url(#hw-soft)" />
       <path d="M760 560 q0 -120 90 -120 h120 q90 0 90 120 v40 h-300 z" className="ss-shape-deep" />
       <rect x="735" y="560" width="350" height="60" rx="30" className="ss-shape-mid" />
       <rect x="770" y="620" width="14" height="50" className="ss-shape-deep" />
@@ -91,6 +92,7 @@ export function PlantSillArt() {
       <path d="M400 90 V650 M120 370 H680" className="ss-line-frame" fill="none" strokeWidth="9" />
       <rect x="80" y="650" width="640" height="34" className="ss-shape-oat" />
       <polygon points="150,684 650,684 720,1000 60,1000" className="ss-wash-light" filter="url(#ps-soft)" />
+      <polygon points="680,150 800,60 800,500 680,600" className="ss-beam" filter="url(#ps-soft)" />
       <path d="M400 640 C400 540 380 470 330 410" fill="none" strokeWidth="9" strokeLinecap="round" className="ss-line-sage-deep" />
       <path d="M400 640 C400 520 430 450 500 390" fill="none" strokeWidth="9" strokeLinecap="round" className="ss-line-sage-deep" />
       <ellipse cx="320" cy="400" rx="64" ry="104" transform="rotate(-28 320 400)" className="ss-shape-sage" />

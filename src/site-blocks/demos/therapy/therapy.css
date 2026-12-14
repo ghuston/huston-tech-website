@@ -4,7 +4,7 @@
  * (the mark and the button only), sage #9bae9f (hairline rules, decoration only).
  * Contrast (WCAG 2.2): ink on wall 12.19, ink on oat 12.84; soft ink #465366 on wall 6.57, on oat 6.93; ink on marigold
  * 5.42 (button), on its hover #d6a645 6.48; oat on ink 12.84 (checked choice, footer); marigold on ink 5.42; control
- * border #6b7f72 on the field #fbfaf6 4.10, on wall 3.60. Marigold and sage are never text.
+ * border #52665a on the field #fbfaf6 5.9, on oat 5.5. Marigold and sage are never text.
  * Type: Newsreader (roman for headlines, italic for the human asides), Inter 17 px at 1.65 for everything else.
  * Motion: slow and gentle. The hero fades up once, each section fades in once, the mark drifts together once. Nothing
  * loops; hover changes color or underline; a press dims. Reduced motion shows everything at rest (the global rule in
@@ -29,7 +29,7 @@
   --demo-sans: var(--font-inter), system-ui, sans-serif;
   --demo-radius: 4px;
   --demo-control-radius: 12px;
-  --demo-control-border: #6b7f72;
+  --demo-control-border: #52665a;
   --demo-control-bg: #fbfaf6;
   --demo-control-focus: #1f2a3a;
   --demo-choice-radius: 999px;
@@ -94,7 +94,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 }
 .ss-h1 {
   margin: 0;
-  font-size: clamp(2.75rem, 1.6rem + 5.6vw, 5.5rem);
+  font-size: clamp(2.25rem, 1rem + 5.6vw, 5.5rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -144,15 +144,17 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   width: 2.5rem;
 }
 .ss-heading {
+  margin-bottom: 1.75rem;
+}
+.ss-heading-marked {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  margin-bottom: 1.75rem;
 }
-.ss-heading > .ss-mark {
+.ss-heading-marked > .ss-mark {
   margin-top: calc(var(--ss-h2-size) * 0.55 - 0.7rem);
 }
-.ss-heading > :not(.ss-mark) {
+.ss-heading-marked > :not(.ss-mark) {
   min-width: 0;
 }
 
@@ -237,6 +239,19 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   text-underline-offset: 0.3em;
   transition: text-decoration-color var(--duration-feedback) var(--ease-site);
 }
+@media (max-width: 40rem) {
+  .ss-header-call {
+    margin-top: 0.4rem;
+    padding: 0 1.1rem;
+    border: 1.5px solid var(--demo-sage);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .ss-header-call:hover {
+    background: var(--demo-oat);
+  }
+}
 .ss-header-call:hover {
   text-decoration-color: var(--demo-ink);
 }
@@ -298,7 +313,8 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
     aspect-ratio: 2 / 1;
   }
   .ss-photo-path {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: auto;
+    height: 21rem;
   }
 }
 .ss-break-after {
@@ -309,12 +325,12 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 }
 
 /* Placeholder art: soft tonal washes in the palette. */
-.ss-art .ss-stop-wall-1 { stop-color: #e4e9ee; }
-.ss-art .ss-stop-wall-2 { stop-color: #c6d1da; }
-.ss-art .ss-stop-light-1 { stop-color: #fbf6e8; }
-.ss-art .ss-stop-light-2 { stop-color: #ecdcb4; }
-.ss-art .ss-stop-floor-1 { stop-color: #d3dbe1; }
-.ss-art .ss-stop-floor-2 { stop-color: #b9c5cf; }
+.ss-art .ss-stop-wall-1 { stop-color: #f0ead9; }
+.ss-art .ss-stop-wall-2 { stop-color: #cdd3d2; }
+.ss-art .ss-stop-light-1 { stop-color: #fff4d8; }
+.ss-art .ss-stop-light-2 { stop-color: #f1d598; }
+.ss-art .ss-stop-floor-1 { stop-color: #ded6c4; }
+.ss-art .ss-stop-floor-2 { stop-color: #bdbab0; }
 .ss-art .ss-stop-sage-1 { stop-color: #b4c4b8; }
 .ss-art .ss-stop-sage-2 { stop-color: #8aa08f; }
 .ss-art .ss-shape-deep { fill: #5c6a7e; }
@@ -323,8 +339,9 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 .ss-art .ss-shape-sage { fill: #9bae9f; }
 .ss-art .ss-shape-sage-mid { fill: #86a08d; }
 .ss-art .ss-shape-sage-deep { fill: #6f8776; }
-.ss-art .ss-wash-light { fill: #fff6dc; fill-opacity: 0.55; }
-.ss-art .ss-wash-light-faint { fill: #fff6dc; fill-opacity: 0.3; }
+.ss-art .ss-wash-light { fill: #ffe8ae; fill-opacity: 0.68; }
+.ss-art .ss-wash-light-faint { fill: #ffe8ae; fill-opacity: 0.42; }
+.ss-art .ss-beam { fill: #fff0c4; fill-opacity: 0.34; }
 .ss-art .ss-shadow { fill: #1f2a3a; fill-opacity: 0.12; }
 .ss-art .ss-line-frame { stroke: #f5f1e8; }
 .ss-art .ss-line-oat { stroke: #f5f1e8; }
@@ -344,6 +361,41 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 .ss-band + .ss-section,
 .ss-break-before + .ss-band {
   margin-top: 0;
+}
+
+/* Split: on a computer the heading sits in a left rail and the letter column on the right, so the frame is used. */
+.ss-split > :not(.ss-heading):not(.ss-steps):not(div) {
+  max-width: 40rem;
+}
+.ss-split .ss-moments,
+.ss-split .ss-fees,
+.ss-split .ss-faq,
+.ss-split .ss-steps {
+  max-width: 40rem;
+}
+@media (min-width: 64rem) {
+  .ss-split {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 40rem);
+    column-gap: 4rem;
+    align-items: start;
+  }
+  .ss-split > .ss-heading,
+  .ss-split > div:first-child:not(.ss-heading) {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+  }
+  .ss-split > :not(.ss-heading):not(:first-child),
+  .ss-split > .ss-moments {
+    grid-column: 2;
+  }
+  .ss-split > .ss-heading,
+  .ss-split > div:first-child .ss-heading {
+    margin-bottom: 0;
+  }
+  [data-demo="therapy"] {
+    --ss-h2-size: 3.25rem;
+  }
 }
 
 /* Moments */
@@ -371,7 +423,10 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   gap: 3rem 4rem;
 }
 .ss-letter-photo {
-  width: min(100%, 20rem);
+  width: 100%;
+}
+.ss-letter-photo .ss-photo-portrait {
+  aspect-ratio: 4 / 3;
 }
 @media (min-width: 56rem) {
   .ss-letter {
@@ -382,6 +437,9 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
     justify-self: end;
     width: 100%;
     max-width: 19rem;
+  }
+  .ss-letter-photo .ss-photo-portrait {
+    aspect-ratio: 4 / 5;
   }
 }
 
@@ -423,15 +481,24 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   gap: 2.5rem 4rem;
 }
 .ss-initials {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 10rem;
+  width: min(100%, 15rem);
   aspect-ratio: 4 / 5;
   border-radius: 4px;
   background: var(--demo-oat);
   box-shadow: inset 0 0 0 1px var(--demo-sage);
-  font-size: 4rem;
+  font-size: 5.5rem;
+  letter-spacing: -0.02em;
   color: var(--demo-ink);
+}
+.ss-initials::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid var(--demo-sage);
+  border-radius: 2px;
 }
 .ss-about-copy {
   max-width: 40rem;
@@ -445,27 +512,35 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 }
 @media (min-width: 48rem) {
   .ss-about {
-    grid-template-columns: 14rem 1fr;
+    grid-template-columns: 18rem 1fr;
+    gap: 2.5rem 4rem;
     align-items: start;
   }
   .ss-initials {
     width: 100%;
-    font-size: 5rem;
+    font-size: 7rem;
   }
 }
 
 /* Fees */
 .ss-fees {
+  display: grid;
+  gap: 0 2rem;
   margin: 0 0 2rem;
   border-bottom: 1px solid var(--demo-sage);
 }
 .ss-fees > div {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0.4rem;
   padding: 1.5rem 0;
   border-top: 1px solid var(--demo-sage);
+}
+@media (min-width: 40rem) {
+  .ss-fees {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .ss-fees dt {
   display: grid;
@@ -479,7 +554,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 }
 .ss-fees dd {
   margin: 0;
-  font-size: clamp(2.75rem, 8vw, 4rem);
+  font-size: clamp(2.5rem, 7vw, 3rem);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -586,6 +661,12 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
     padding-left: 3.5rem;
     border-left: 1px solid var(--demo-sage);
   }
+}
+
+.demo-root .ss-contact :is(input, .demo-radio, .demo-button):focus-visible,
+.demo-root .ss-contact .demo-radio:has(input:focus-visible) {
+  outline: 3px solid var(--demo-ink);
+  outline-offset: 3px;
 }
 
 /* Form: soft fields, pill choices with a clear checked state. */
@@ -716,6 +797,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   min-height: 2.75rem;
 }
 .ss-emergency {
+  text-wrap: pretty;
   margin-top: 2rem;
   margin-bottom: 0;
   padding-top: 1.25rem;

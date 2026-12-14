@@ -16,11 +16,11 @@ export function SameSideMark({ drift = false, className = "" }: { drift?: boolea
   );
 }
 
-/** A section heading with the small mark beside it. The heading text carries its own Edit mode mark where it is used. */
-export function MarkedHeading({ children }: { children: React.ReactNode }) {
+/** A section heading; the small mark sits beside it only where `mark` is set (the booking section). The heading text carries its own Edit mode mark where it is used. */
+export function MarkedHeading({ children, mark = false }: { children: React.ReactNode; mark?: boolean }) {
   return (
-    <div className="ss-heading">
-      <SameSideMark className="ss-mark-small" />
+    <div className={mark ? "ss-heading ss-heading-marked" : "ss-heading"}>
+      {mark ? <SameSideMark className="ss-mark-small" /> : null}
       {children}
     </div>
   );
