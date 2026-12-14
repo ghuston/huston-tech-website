@@ -23,17 +23,40 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
   return (
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
-        <h2 id={headingId} {...field("/heading")} className="mt-32 font-ui text-h2 font-bold md:mt-0">
+        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <ul className="mt-20 flex md:mt-10 flex-col gap-16 md:gap-24">
+        <ul className="mt-10 flex flex-col gap-16 md:gap-24">
           {content.items.map((item, index) => {
             const id = demoId(item.see.href);
             const preview = PREVIEWS[id];
             return (
               <li key={item.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                {/* The words come first on a phone, so a sample's name and links lead and its screenshot follows. */}
+                <div className={preview ? `lg:col-span-5 ${index % 2 === 1 ? "lg:order-1" : "lg:order-2"}` : "lg:col-span-12"}>
+                  <h3 className="font-ui text-card-title font-bold" {...field(`/items/${index}/name`)}>
+                    {item.name}
+                  </h3>
+                  <p className="mt-1 text-small text-ink-2" {...field(`/items/${index}/trade`)}>
+                    {item.trade}
+                  </p>
+                  <p className="mt-4 text-control leading-list" {...field(`/items/${index}/blurb`)}>
+                    {item.blurb}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <Button href={item.see.href} mark={field(`/items/${index}/see/label`)}>
+                      {item.see.label}
+                    </Button>
+                    <HlLink
+                      href={item.edit.href}
+                      className="inline-flex min-h-13.5 items-center rounded-btn border border-ink/40 px-6 font-ui text-btn font-semibold text-ink"
+                    >
+                      <ArrowLabel mark={field(`/items/${index}/edit/label`)}>{item.edit.label}</ArrowLabel>
+                    </HlLink>
+                  </div>
+                </div>
                 {preview ? (
-                  <div className={`lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                  <div className={`lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : "lg:order-1"}`}>
                     <div className="demo-frame overflow-hidden rounded-card border border-ink/10 bg-white shadow-lift">
                       <div aria-hidden="true" className="flex items-center gap-3 border-b border-hairline bg-tint px-4 py-3">
                         <span className="flex gap-1.5">
@@ -64,28 +87,6 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
                     </div>
                   </div>
                 ) : null}
-                <div className={preview ? "lg:col-span-5" : "lg:col-span-12"}>
-                  <h3 className="font-ui text-card-title font-bold" {...field(`/items/${index}/name`)}>
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 text-small text-ink-2" {...field(`/items/${index}/trade`)}>
-                    {item.trade}
-                  </p>
-                  <p className="mt-4 text-control leading-list" {...field(`/items/${index}/blurb`)}>
-                    {item.blurb}
-                  </p>
-                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <Button href={item.see.href} mark={field(`/items/${index}/see/label`)}>
-                      {item.see.label}
-                    </Button>
-                    <HlLink
-                      href={item.edit.href}
-                      className="inline-flex min-h-13.5 items-center rounded-btn border border-ink/40 px-6 font-ui text-btn font-semibold text-ink"
-                    >
-                      <ArrowLabel mark={field(`/items/${index}/edit/label`)}>{item.edit.label}</ArrowLabel>
-                    </HlLink>
-                  </div>
-                </div>
               </li>
             );
           })}
