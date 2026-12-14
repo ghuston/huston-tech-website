@@ -71,10 +71,68 @@ function zippedOnce(path, body) {
   return zipped;
 }
 
+/**
+ * The static rules of `_redirects` ("from to [status]", no `*` or `:name`), as Cloudflare applies them: the first rule for a
+ * path wins, and the status defaults to 302. Dynamic rules are not used on this site and are ignored here.
+ */
+function loadRedirects(outDir) {
+  const file = join(outDir, "_redirects");
+  const rules = new Map();
+  if (!existsSync(file)) return rules;
+  for (const raw of readFileSync(file, "utf8").split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const [from, to, status] = line.split(/\s+/);
+    if (!from || !to || from.includes("*") || from.includes(":") || rules.has(from)) continue;
+    rules.set(from, { to, status: Number(status) || 302 });
+  }
+  return rules;
+}
+
+/**
+ * Where Cloudflare's default `html_handling` ("auto-trailing-slash") sends a path that is not the canonical form of a page:
+ * `/about/`, `/about.html` and `/about/index.html` go to `/about` when `about.html` exists, and `/folder` goes to `/folder/`
+ * when only `folder/index.html` exists. Null when the path is already canonical or names no page.
+ */
+export function canonicalRedirect(outDir, pathname) {
+  if (pathname === "/") return null;
+  const isFile = (rel) => {
+    const full = join(outDir, rel);
+    return full.startsWith(outDir) && existsSync(full) && statSync(full).isFile();
+  };
+  let base = null;
+  if (pathname.endsWith("/index.html")) base = pathname.slice(0, -"index.html".length);
+  else if (pathname.endsWith(".html")) base = pathname.slice(0, -".html".length);
+  else if (pathname.length > 1 && pathname.endsWith("/")) base = pathname;
+  if (base !== null) {
+    const bare = base.replace(/\/+$/, "");
+    if (bare && isFile(`${bare}.html`)) return bare;
+    if (isFile(join(base.endsWith("/") ? base : `${base}/`, "index.html"))) {
+      const folder = base.endsWith("/") ? base : `${base}/`;
+      return folder === pathname ? null : folder;
+    }
+    return null;
+  }
+  if (!isFile(pathname) && !isFile(`${pathname}.html`) && isFile(join(pathname, "index.html"))) return `${pathname}/`;
+  return null;
+}
+
 export function startPreviewServer({ outDir = defaultOutDir, port = defaultPort, host = undefined } = {}) {
   const headerBlocks = loadHeaderBlocks(outDir);
+  const redirects = loadRedirects(outDir);
   const server = createServer((req, res) => {
-    const { pathname } = new URL(req.url ?? "/", "http://localhost");
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const { pathname } = url;
+    const rule = redirects.get(pathname);
+    if (rule) {
+      res.writeHead(rule.status, { ...headerBlocks["/*"], location: rule.to }).end();
+      return;
+    }
+    const canonical = canonicalRedirect(outDir, decodeURIComponent(pathname));
+    if (canonical) {
+      res.writeHead(307, { ...headerBlocks["/*"], location: `${canonical}${url.search}` }).end();
+      return;
+    }
     const file = resolveFile(outDir, pathname);
     const status = file ? 200 : 404;
     const target = file ?? join(outDir, "404.html");

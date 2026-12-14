@@ -61,7 +61,7 @@ function lighthouseWorld({ unzipCode = 0, scores = [[0.9, 1], [1, 1], [0.95, 0.9
   const fs = {
     mkdtemp: () => dir,
     write: writeFileSync,
-    read: (p, enc) => (p.endsWith("manifest.json") ? "{}" : lhrByPath[p]),
+    read: (p) => (p.endsWith("manifest.json") ? "{}" : lhrByPath[p]),
     list: () => Object.keys(lhrByPath),
   };
   const lhrByPath = {};

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { get } from "node:http";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -101,6 +101,56 @@ test("a file that changes is compressed again: the cached copy is never stale", 
     writeFileSync(join(dir, "app.js"), "console.log('y');".repeat(60));
     const changed = await fetchRaw(server.port, "/app.js", { "accept-encoding": "gzip" });
     assert.equal(gunzipSync(changed.body).toString(), "console.log('y');".repeat(60));
+  } finally {
+    await server.close();
+  }
+});
+
+function siteWithPages() {
+  const dir = fixtureSite();
+  mkdirSync(join(dir, "demos"), { recursive: true });
+  mkdirSync(join(dir, "folder"), { recursive: true });
+  writeFileSync(join(dir, "demos.html"), "<!doctype html><p>index</p>");
+  writeFileSync(join(dir, "demos", "fitness.html"), "<!doctype html><p>fitness</p>");
+  writeFileSync(join(dir, "folder", "index.html"), "<!doctype html><p>folder</p>");
+  writeFileSync(join(dir, "_redirects"), "# a comment\n/insights /blog 301\n/insights/ /blog 301\n/old /new\n/blog/* /x/:splat 301\n");
+  return dir;
+}
+
+test("every page answers with and without a trailing slash; the slash and .html forms redirect to the canonical one", async () => {
+  const server = await startPreviewServer({ outDir: siteWithPages(), port: 0, host: "127.0.0.1" });
+  try {
+    for (const [path, location] of [
+      ["/demos/fitness/", "/demos/fitness"],
+      ["/demos/fitness/?try-it=style", "/demos/fitness?try-it=style"],
+      ["/demos/fitness.html", "/demos/fitness"],
+      ["/demos/fitness/index.html", "/demos/fitness"],
+      ["/demos/", "/demos"],
+      ["/folder", "/folder/"],
+    ]) {
+      const answer = await fetchRaw(server.port, path);
+      assert.equal(answer.status, 307, path);
+      assert.equal(answer.headers.location, location, path);
+      assert.equal(answer.headers["x-test"], "all", path);
+    }
+    for (const path of ["/", "/demos", "/demos/fitness", "/folder/"]) {
+      assert.equal((await fetchRaw(server.port, path)).status, 200, path);
+    }
+    assert.equal((await fetchRaw(server.port, "/nope/")).status, 404);
+  } finally {
+    await server.close();
+  }
+});
+
+test("static _redirects rules apply before pages, with their status (302 when none is given); dynamic ones are ignored", async () => {
+  const server = await startPreviewServer({ outDir: siteWithPages(), port: 0, host: "127.0.0.1" });
+  try {
+    const moved = await fetchRaw(server.port, "/insights");
+    assert.equal(moved.status, 301);
+    assert.equal(moved.headers.location, "/blog");
+    assert.equal((await fetchRaw(server.port, "/insights/")).headers.location, "/blog");
+    assert.equal((await fetchRaw(server.port, "/old")).status, 302);
+    assert.equal((await fetchRaw(server.port, "/blog/a")).status, 404);
   } finally {
     await server.close();
   }

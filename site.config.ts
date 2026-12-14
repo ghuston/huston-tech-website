@@ -258,7 +258,7 @@ export const siteConfig = {
    */
   fixedMenu: false as boolean,
   /** Published price text. Empty means none is published (not a launch blocker). */
-  prices: { website: "" },
+  prices: { website: "$750 right now, plus hosting from $17 a month" },
   /** Extra origins appended to the CSP in public/_headers. */
   csp: {
     extraScriptSrc: [] as string[],
