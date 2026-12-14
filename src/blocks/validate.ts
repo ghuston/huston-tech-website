@@ -508,12 +508,29 @@ function partChars(part: Record<string, unknown>): number {
   const len = (v: unknown): number => (typeof v === "string" ? v.length : 0);
   const inline = (v: unknown): number =>
     typeof v === "string" ? v.length : Array.isArray(v) ? v.reduce<number>((sum, p) => sum + (isRecord(p) ? len(p["text"]) : len(p)), 0) : 0;
-  const image = isRecord(part["image"]) ? len(part["image"]["alt"]) : 0;
-  const items = Array.isArray(part["items"]) ? part["items"].reduce<number>((sum, item) => sum + inline(item), 0) : 0;
-  const figures = Array.isArray(part["items"]) ? part["items"].reduce<number>((sum, item) => sum + (isRecord(item) ? len(item["label"]) + len(item["source"]) : 0), 0) : 0;
-  const bars = Array.isArray(part["bars"]) ? part["bars"].reduce<number>((sum, bar) => sum + (isRecord(bar) ? len(bar["label"]) : 0), 0) : 0;
-  const chart = len(part["title"]) + len(part["summary"]) + (isRecord(part["source"]) ? len(part["source"]["text"]) : 0) + bars;
-  return inline(part["text"]) + len(part["source"]) + len(part["caption"]) + image + items + figures + chart;
+  const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+  switch (part["type"]) {
+    case "heading":
+    case "paragraph":
+      return inline(part["text"]);
+    case "list":
+      return list(part["items"]).reduce<number>((sum, item) => sum + inline(item), 0);
+    case "quote":
+      return len(part["text"]) + len(part["source"]);
+    case "photo":
+      return "slot" in part ? len(part["caption"]) : (isRecord(part["image"]) ? len(part["image"]["alt"]) : 0) + len(part["caption"]);
+    case "figures":
+      return list(part["items"]).reduce<number>((sum, item) => sum + (isRecord(item) ? len(item["value"]) + len(item["label"]) + len(item["source"]) : 0), 0);
+    case "chart":
+      return (
+        len(part["title"]) +
+        len(part["summary"]) +
+        (isRecord(part["source"]) ? len(part["source"]["text"]) : 0) +
+        list(part["bars"]).reduce<number>((sum, bar) => sum + (isRecord(bar) ? len(bar["label"]) : 0), 0)
+      );
+    default:
+      return 0;
+  }
 }
 
 function checkFigures(part: Record<string, unknown>, here: string, where: string, ctx: Context, out: string[]): void {
@@ -534,10 +551,14 @@ function checkChart(part: Record<string, unknown>, here: string, where: string, 
       const at = `${here}, bar ${i + 1}`;
       const { value, ...rest } = isRecord(bar) ? bar : ({} as Record<string, unknown>);
       checkObject(isRecord(bar) ? rest : bar, PART_FIELDS["bar"], at, "a bar accepts", where, ctx, out);
-      if (isRecord(bar) && (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > BODY_CHART_VALUE_MAX)) {
+      if (!isRecord(bar)) return;
+      if (value === undefined) out.push(`${where}: ${at}, "value" is required.`);
+      else if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > BODY_CHART_VALUE_MAX) {
         out.push(`${where}: ${at}, "value" must be a number from 0 to ${bigNumber(BODY_CHART_VALUE_MAX)}.`);
       }
     });
+    const values = bars.map((bar) => (isRecord(bar) ? bar["value"] : undefined));
+    if (values.every((v) => typeof v === "number") && values.every((v) => v === 0)) out.push(`${where}: ${here}, "bars" needs at least one value above 0.`);
   }
   checkObject(source, PART_FIELDS["chartSource"], `${here}, "source"`, "a chart source accepts", where, ctx, out);
 }

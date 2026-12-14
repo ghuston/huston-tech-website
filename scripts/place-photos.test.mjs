@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, wri
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { findIncoming, parseLog, placePhotos } from "./place-photos.mjs";
+import { findIncoming, parseLog, placePhotos, slotProblem } from "./place-photos.mjs";
 
 const sharp = (await import("sharp")).default;
 const slotsFile = {
@@ -63,5 +63,28 @@ describe("place:photos", () => {
     assert.deepEqual(results.map((r) => r.status), ["would place", "would place"]);
     assert.ok(!existsSync(join(root, "public")));
     await assert.rejects(placePhotos({ root, sharp, only: "blog/nope" }), /no slot/);
+  });
+});
+
+describe("place:photos safety", () => {
+  const ok = { file: "/images/blog/a.webp" };
+  it("accepts a normal slot", () => assert.equal(slotProblem("/r", "blog/a", ok), null));
+  it("refuses a bad id, a path outside /images/, a .. path and a non-webp file", () => {
+    assert.match(slotProblem("/r", "Blog/a", ok), /group\/name/);
+    assert.match(slotProblem("/r", "blog/a", { file: "/files/a.webp" }), /\/images\//);
+    assert.match(slotProblem("/r", "blog/a", { file: "/images/../../x.webp" }), /\.\./);
+    assert.match(slotProblem("/r", "blog/a", { file: "/images/a.jpg" }), /\.webp/);
+    assert.match(slotProblem("/r", "blog/a", {}), /\.webp/);
+  });
+  it("writes nothing when any slot is refused", async () => {
+    const bad = mkdtempSync(join(tmpdir(), "place-bad-"));
+    mkdirSync(join(bad, "src/content"), { recursive: true });
+    mkdirSync(join(bad, "incoming/blog"), { recursive: true });
+    writeFileSync(join(bad, "src/content/photo-slots.json"), JSON.stringify({ slots: { "blog/one": slotsFile.slots["blog/one"], "blog/evil": { ...slotsFile.slots["blog/one"], file: "/images/../../evil.webp" } } }));
+    writeFileSync(join(bad, "incoming/blog/one.png"), await sharp({ create: { width: 50, height: 50, channels: 3, background: "#fff" } }).png().toBuffer());
+    await assert.rejects(placePhotos({ root: bad, sharp }), /Nothing was written/);
+    assert.ok(!existsSync(join(bad, "public")));
+    assert.ok(!existsSync(join(bad, "docs")));
+    rmSync(bad, { recursive: true, force: true });
   });
 });

@@ -14,6 +14,7 @@ export function PostFigures({ items }: { items: readonly Figure[] }) {
           <dd className="order-1 font-ui text-h2 font-bold text-green">{item.value}</dd>
           {item.source ? (
             <dd className="order-3 mt-2 text-small text-ink-2">
+              <span className="sr-only">Source: </span>
               <Text>{item.source}</Text>
             </dd>
           ) : null}

@@ -20,8 +20,8 @@ export function photoSlotProblems(slotsFile, uses, fileExists) {
   if (slots === null || typeof slots !== "object") return ["photo-slots.json: it needs a \"slots\" object."];
   for (const [id, slot] of Object.entries(slots)) {
     if (!SLOT_RE.test(id)) out.push(`photo-slots.json: the slot id "${id}" must look like group/name, in lowercase letters, digits and hyphens.`);
-    if (typeof slot.file !== "string" || !slot.file.startsWith("/images/") || slot.file.includes("..")) {
-      out.push(`photo-slots.json: slot "${id}" needs a "file" under /images/.`);
+    if (typeof slot.file !== "string" || !slot.file.startsWith("/images/") || slot.file.includes("..") || !slot.file.endsWith(".webp")) {
+      out.push(`photo-slots.json: slot "${id}" needs a "file" under /images/ that ends in .webp.`);
     } else if (fileExists(slot.file) && (typeof slot.alt !== "string" || slot.alt.trim() === "")) {
       out.push(`photo-slots.json: slot "${id}" has its photo placed (${slot.file}) but no alt text; write what the photo shows.`);
     }

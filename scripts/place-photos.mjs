@@ -7,12 +7,26 @@
 // location data, saved to public/<file>, and recorded in docs/photo-log.md. A missing file is only reported; the exit code stays 0.
 // The image work uses sharp, which Next.js installs as an optional dependency (not a dependency of this repo).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const MAX_BYTES = 450 * 1024;
 const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 const HEADER = ["Slot", "File", "Page", "Photo page", "Photographer", "License", "Placed (UTC date)"];
+
+const SLOT_RE = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+
+/** A plain-words problem with a slot id or its file path (or the place it would be written), or null. Checked before anything is read or written. */
+export function slotProblem(root, id, slot) {
+  if (!SLOT_RE.test(id)) return `The slot id "${id}" must look like group/name, in lowercase letters, digits and hyphens.`;
+  const file = slot?.file;
+  if (typeof file !== "string" || !file.startsWith("/images/") || file.includes("..") || !file.endsWith(".webp")) {
+    return `Slot "${id}": its file must start with /images/, have no "..", and end in .webp.`;
+  }
+  const images = resolve(root, "public", "images") + sep;
+  if (!resolve(root, "public", `.${file}`).startsWith(images)) return `Slot "${id}": its file would be written outside public/images/.`;
+  return null;
+}
 
 /** The folder under incoming/ that holds a slot's group. */
 export const groupDir = (group) => (group === "blog" ? join("incoming", "blog") : join("incoming", "demos", group));
@@ -73,8 +87,13 @@ export async function placePhotos({ root, sharp, only = null, dryRun = false, no
   const logPath = join(root, "docs/photo-log.md");
   const rows = existsSync(logPath) ? parseLog(readFileSync(logPath, "utf8")) : new Map();
   const results = [];
+  if (only !== null && !SLOT_RE.test(only)) throw new Error(`The slot id "${only}" must look like group/name, in lowercase letters, digits and hyphens.`);
   const ids = Object.keys(slots).filter((id) => only === null || id === only);
   if (only !== null && ids.length === 0) throw new Error(`There is no slot "${only}" in src/content/photo-slots.json.`);
+  for (const id of ids) {
+    const problem = slotProblem(root, id, slots[id]);
+    if (problem !== null) throw new Error(`${problem} Nothing was written.`);
+  }
   for (const id of ids) {
     const slot = slots[id];
     const [group, name] = id.split("/");

@@ -3,6 +3,7 @@ import { resolveHref } from "@/blocks/links";
 import { Text } from "@/components/ui/Text";
 import { HlLink } from "./HlLink";
 import { Photo } from "./Photo";
+import { photoSlot, slotFileExists } from "@/lib/photo-slots";
 import { PhotoSlot } from "./PhotoSlot";
 import { PostChart } from "./PostChart";
 import { PostFigures } from "./PostFigures";
@@ -73,9 +74,12 @@ export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
                 ) : null}
               </figure>
             );
-          case "photo":
+          case "photo": {
+            // A slot whose photo is not placed shows a decorative placeholder, so its caption (about a picture that is not there) is hidden too.
+            const slot = "slot" in part ? photoSlot(part.slot) : null;
+            const unplaced = slot !== null && !slotFileExists(slot);
             return (
-              <figure key={index} className="mt-10 first:mt-0">
+              <figure key={index} className="mt-10 first:mt-0" aria-hidden={unplaced ? true : undefined}>
                 {"slot" in part ? (
                   <PhotoSlot slot={part.slot} sizes="(min-width: 1024px) 700px, 100vw" />
                 ) : (
@@ -88,10 +92,11 @@ export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
                 ) : null}
               </figure>
             );
+          }
           case "figures":
             return <PostFigures key={index} items={part.items} />;
           case "chart":
-            return <PostChart key={index} title={part.title} unit={part.unit} bars={part.bars} summary={part.summary} source={part.source} />;
+            return <PostChart key={index} id={`chart-${index}`} title={part.title} unit={part.unit} bars={part.bars} summary={part.summary} source={part.source} />;
         }
       })}
     </div>
