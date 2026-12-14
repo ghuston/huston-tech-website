@@ -16,7 +16,7 @@ Updated 2026-12-14 (cloud session; the run "prices, a readable post, sample site
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
 - **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
   the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
-  slash; then PR B (the readable post), stacked on #99. Not merged; merge order under Needs Grant 13.
+  slash; then #100 (PR B, the readable post), stacked on #99. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
@@ -132,7 +132,7 @@ Cloud process run, started 05:59 UTC, on top of #98 (stacked; nothing merges bef
   already redirects `/x/` to `/x` (307); the a11y and Lighthouse server (`scripts/preview.mjs`) answered 404, so it now
   redirects the same way and applies static `_redirects` rules. Proof: all 157 addresses (79 pages, both forms) and the two
   Insights redirects pass against `wrangler dev` and the preview server; `check:fast`, `build:launch` pass.
-- **Stage 2, PR B (stacked on #99):** the post, restructured: a short opening, five sections with plain headings, short
+- **Stage 2, #100 (PR B, stacked on #99):** the post, restructured: a short opening, five sections with plain headings, short
   paragraphs, four bulleted lists, the key figure bold once in each section with one; a figures block (73%, 72%, 71%), a
   bar chart (32%, 30%, 29%; a real table, a summary, the source under it), three photo slots. New for every post: body
   parts `figures` and `chart`, a photo `slot` that shows a designed placeholder until its file is placed,
