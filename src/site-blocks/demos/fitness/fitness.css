@@ -1128,3 +1128,36 @@ html.js .lh-cls.lh-k-foundations::after {
 .lh-visit {
   gap: 2.5rem;
 }
+
+/* Round 2 */
+.lh-portrait {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 44rem) {
+  .lh-portrait {
+    aspect-ratio: auto;
+    height: 18.75rem;
+  }
+}
+.lh-portrait .lh-initials,
+.lh-coaches li:nth-child(n) .lh-initials {
+  font-size: 4.5rem;
+}
+@media (min-width: 56rem) {
+  .lh-book-grid {
+    align-items: center;
+  }
+  .lh-book-side {
+    position: static;
+    align-self: center;
+  }
+}
+.lh-lede {
+  max-width: 40rem;
+}
+@media (max-width: 30rem) {
+  .lh-facts li {
+    grid-template-columns: 6rem 1fr;
+    align-items: baseline;
+  }
+}
