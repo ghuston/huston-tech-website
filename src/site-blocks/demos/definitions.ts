@@ -35,6 +35,15 @@ import { homeServicesWarrantyDefinition } from "./home-services/warranty/definit
 import { homeServicesFaqDefinition } from "./home-services/faq/definition.ts";
 import { homeServicesEstimateDefinition } from "./home-services/estimate/definition.ts";
 import { homeServicesFooterDefinition } from "./home-services/footer/definition.ts";
+import { engineeringHeaderDefinition } from "./engineering/header/definition.ts";
+import { engineeringHeroDefinition } from "./engineering/hero/definition.ts";
+import { engineeringServicesDefinition } from "./engineering/services/definition.ts";
+import { engineeringProcessDefinition } from "./engineering/process/definition.ts";
+import { engineeringProjectsDefinition } from "./engineering/projects/definition.ts";
+import { engineeringEngineerDefinition } from "./engineering/engineer/definition.ts";
+import { engineeringChecklistDefinition } from "./engineering/checklist/definition.ts";
+import { engineeringProposalDefinition } from "./engineering/proposal/definition.ts";
+import { engineeringFooterDefinition } from "./engineering/footer/definition.ts";
 
 const shared: AnyBlockDefinition[] = [demoRibbonDefinition, demoFormDefinition];
 
@@ -79,4 +88,17 @@ const fitness: AnyBlockDefinition[] = [
   fitnessFooterDefinition,
 ];
 
-export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices];
+
+const engineering: AnyBlockDefinition[] = [
+  engineeringHeaderDefinition,
+  engineeringHeroDefinition,
+  engineeringServicesDefinition,
+  engineeringProcessDefinition,
+  engineeringProjectsDefinition,
+  engineeringEngineerDefinition,
+  engineeringChecklistDefinition,
+  engineeringProposalDefinition,
+  engineeringFooterDefinition,
+];
+
+export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices, ...engineering];

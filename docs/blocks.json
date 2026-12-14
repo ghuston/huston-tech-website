@@ -8739,6 +8739,995 @@
         "license": "Licensed and insured, CSLB 000000 (sample)",
         "note": "Written quotes. No surprises."
       }
+    },
+    {
+      "type": "engineering-header",
+      "title": "Civil engineering header",
+      "description": "The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Square cells divided by thin blue rules, details in a monospace, the action as a solid blue square button.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Firm name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line under the name",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet note",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 30
+        }
+      ],
+      "example": {
+        "name": "Example Civil",
+        "line": "Civil engineering for small sites",
+        "sheet": "SHEET C-0 / INDEX",
+        "action": {
+          "label": "Request a proposal",
+          "href": "/demos/engineering#proposal"
+        }
+      }
+    },
+    {
+      "type": "engineering-hero",
+      "title": "Civil engineering opening",
+      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Headline and action on the left, the site plan on the right, a ruled title block across the bottom.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 140
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a graded site",
+          "required": false,
+          "shape": "3:2"
+        },
+        {
+          "name": "titleBlock",
+          "kind": "list",
+          "label": "Title block cells",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Cell",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Small label",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "value",
+                "kind": "text",
+                "label": "Value",
+                "required": true,
+                "max": 48
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "title": "Civil engineering for small projects.",
+        "intro": "Stamped plans and a clear proposal.",
+        "action": {
+          "label": "Request a proposal",
+          "href": "/demos/engineering#proposal"
+        },
+        "note": "A proposal comes back in writing.",
+        "titleBlock": [
+          {
+            "label": "Prepared by",
+            "value": "Example Civil"
+          },
+          {
+            "label": "Stamped by",
+            "value": "PE, C 00000 (sample)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-services",
+      "title": "Civil engineering deliverables",
+      "description": "A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A ruled table on a pale sheet with a monospace header row and the timelines in the last column.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "caption",
+          "kind": "text",
+          "label": "Table caption (what the timelines mean)",
+          "required": true,
+          "max": 260
+        },
+        {
+          "name": "deliverableHead",
+          "kind": "text",
+          "label": "First column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "coversHead",
+          "kind": "text",
+          "label": "Second column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "timelineHead",
+          "kind": "text",
+          "label": "Third column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Deliverables",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Deliverable",
+            "required": true,
+            "fields": [
+              {
+                "name": "code",
+                "kind": "text",
+                "label": "Sheet code",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Deliverable",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "covers",
+                "kind": "text",
+                "label": "What it covers",
+                "required": true,
+                "max": 160
+              },
+              {
+                "name": "timeline",
+                "kind": "text",
+                "label": "Typical timeline",
+                "required": true,
+                "max": 28
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-1",
+        "heading": "What you get",
+        "caption": "Typical timelines, in weeks.",
+        "deliverableHead": "Deliverable",
+        "coversHead": "What it covers",
+        "timelineHead": "Typical timeline",
+        "rows": [
+          {
+            "code": "C-1",
+            "name": "Grading plan",
+            "covers": "Pad, slopes and drainage.",
+            "timeline": "2 to 3 weeks"
+          },
+          {
+            "code": "C-2",
+            "name": "Drainage report",
+            "covers": "Flow and sizing.",
+            "timeline": "1 to 2 weeks"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-process",
+      "title": "Civil engineering process",
+      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Sheets laid out in a grid of ruled cards, each with its number in a monospace corner tab.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Sheets",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sheet",
+            "required": true,
+            "fields": [
+              {
+                "name": "code",
+                "kind": "text",
+                "label": "Sheet number",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 260
+              },
+              {
+                "name": "timing",
+                "kind": "text",
+                "label": "Typical time",
+                "required": true,
+                "max": 40
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: survey stakes",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "sheet": "C-2",
+        "heading": "How a job runs",
+        "intro": "Five sheets, in order.",
+        "steps": [
+          {
+            "code": "C-1",
+            "title": "Send what you have",
+            "text": "Plans, address and a goal.",
+            "timing": "Typical: a day"
+          },
+          {
+            "code": "C-2",
+            "title": "Proposal",
+            "text": "Scope, fee and schedule in writing.",
+            "timing": "Typical: 2 to 3 business days"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-projects",
+      "title": "Civil engineering sample projects",
+      "description": "A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "projects",
+          "kind": "list",
+          "label": "Projects",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Project",
+            "required": true,
+            "fields": [
+              {
+                "name": "type",
+                "kind": "text",
+                "label": "Type of project",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "size",
+                "kind": "text",
+                "label": "Size",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "city",
+                "kind": "text",
+                "label": "City",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "scope",
+                "kind": "text",
+                "label": "What was drawn",
+                "required": true,
+                "max": 160
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-3",
+        "heading": "Sample projects",
+        "intro": "Made up.",
+        "projects": [
+          {
+            "type": "Small office pad",
+            "size": "0.8 acres",
+            "city": "Tustin",
+            "scope": "Grading and drainage."
+          },
+          {
+            "type": "Infill homes",
+            "size": "0.4 acres",
+            "city": "Orange",
+            "scope": "Grading and utilities."
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-engineer",
+      "title": "Civil engineering engineer",
+      "description": "About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A square initials block with a title-block caption beside two or three paragraphs.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "initials",
+          "kind": "text",
+          "label": "Initials in the block",
+          "required": true,
+          "max": 3
+        },
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Engineer's name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 360
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-4",
+        "heading": "Who stamps the plans",
+        "initials": "EC",
+        "name": "Sample Engineer",
+        "license": "PE, C 00000 (sample)",
+        "paragraphs": [
+          "One engineer, start to finish."
+        ]
+      }
+    },
+    {
+      "type": "engineering-checklist",
+      "title": "Civil engineering checklist",
+      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The checklist on the left with square boxes, the photo slot on the right, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Things to send",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 10
+          },
+          "of": {
+            "kind": "text",
+            "label": "Item",
+            "required": true,
+            "max": 140
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Closing note",
+          "required": true,
+          "max": 220
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: drawings on a table",
+          "required": false,
+          "shape": "4:3"
+        }
+      ],
+      "example": {
+        "sheet": "C-5",
+        "heading": "What to send",
+        "intro": "Whatever you have.",
+        "items": [
+          "The address",
+          "Any plans you have"
+        ],
+        "note": "Missing something? Send the rest later."
+      }
+    },
+    {
+      "type": "engineering-proposal",
+      "title": "Civil engineering proposal request",
+      "description": "The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The form in a ruled box on the left, the call and what happens next on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "proposal",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for what happens next",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "text",
+            "label": "Step",
+            "required": true,
+            "max": 200
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-6",
+        "heading": "Request a proposal",
+        "intro": "Tell me about the project.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "fields": [
+          {
+            "label": "Name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Email or phone",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Request a proposal",
+        "successTitle": "Request received.",
+        "successBody": "A written proposal follows.",
+        "nextHeading": "What happens next",
+        "next": [
+          "I read what you sent."
+        ]
+      }
+    },
+    {
+      "type": "engineering-footer",
+      "title": "Civil engineering footer",
+      "description": "The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A dark ink band with the details set in a monospace, ruled like the bottom edge of a sheet.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Firm name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 100
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Closing line",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "name": "Example Civil",
+        "license": "Sample Engineer, PE, C 00000 (sample)",
+        "place": "Santa Ana, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "note": "Sample site. No real firm."
+      }
     }
   ],
   "collections": [

@@ -4215,3 +4215,427 @@ The sample showroom's footer: the name, the place, the phone number, the license
   "note": "Written quotes. No surprises."
 }
 ```
+
+## Civil engineering header (`engineering-header`)
+
+The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Square cells divided by thin blue rules, details in a monospace, the action as a solid blue square button.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Firm name | yes | up to 40 characters |
+| `line` | Line under the name | yes | up to 80 characters |
+| `sheet` | Sheet note | yes | up to 40 characters |
+| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Civil",
+  "line": "Civil engineering for small sites",
+  "sheet": "SHEET C-0 / INDEX",
+  "action": {
+    "label": "Request a proposal",
+    "href": "/demos/engineering#proposal"
+  }
+}
+```
+
+## Civil engineering opening (`engineering-hero`)
+
+The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Headline and action on the left, the site plan on the right, a ruled title block across the bottom.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `title` | Headline | yes | up to 90 characters |
+| `intro` | Sentence under the headline | yes | up to 200 characters |
+| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the action | yes | up to 140 characters |
+| `image` | Photo: a graded site | no | a picture under /images/ with real alt text, shape 3:2 |
+| `titleBlock` | Title block cells | yes | 2 to 6 items |
+| `titleBlock[].label` | Small label | yes | up to 24 characters |
+| `titleBlock[].value` | Value | yes | up to 48 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "title": "Civil engineering for small projects.",
+  "intro": "Stamped plans and a clear proposal.",
+  "action": {
+    "label": "Request a proposal",
+    "href": "/demos/engineering#proposal"
+  },
+  "note": "A proposal comes back in writing.",
+  "titleBlock": [
+    {
+      "label": "Prepared by",
+      "value": "Example Civil"
+    },
+    {
+      "label": "Stamped by",
+      "value": "PE, C 00000 (sample)"
+    }
+  ]
+}
+```
+
+## Civil engineering deliverables (`engineering-services`)
+
+A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A ruled table on a pale sheet with a monospace header row and the timelines in the last column.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `caption` | Table caption (what the timelines mean) | yes | up to 260 characters |
+| `deliverableHead` | First column title | yes | up to 24 characters |
+| `coversHead` | Second column title | yes | up to 24 characters |
+| `timelineHead` | Third column title | yes | up to 24 characters |
+| `rows` | Deliverables | yes | 2 to 8 items |
+| `rows[].code` | Sheet code | yes | up to 8 characters |
+| `rows[].name` | Deliverable | yes | up to 60 characters |
+| `rows[].covers` | What it covers | yes | up to 160 characters |
+| `rows[].timeline` | Typical timeline | yes | up to 28 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-1",
+  "heading": "What you get",
+  "caption": "Typical timelines, in weeks.",
+  "deliverableHead": "Deliverable",
+  "coversHead": "What it covers",
+  "timelineHead": "Typical timeline",
+  "rows": [
+    {
+      "code": "C-1",
+      "name": "Grading plan",
+      "covers": "Pad, slopes and drainage.",
+      "timeline": "2 to 3 weeks"
+    },
+    {
+      "code": "C-2",
+      "name": "Drainage report",
+      "covers": "Flow and sizing.",
+      "timeline": "1 to 2 weeks"
+    }
+  ]
+}
+```
+
+## Civil engineering process (`engineering-process`)
+
+How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Sheets laid out in a grid of ruled cards, each with its number in a monospace corner tab.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `steps` | Sheets | yes | 2 to 6 items |
+| `steps[].code` | Sheet number | yes | up to 8 characters |
+| `steps[].title` | Title | yes | up to 50 characters |
+| `steps[].text` | Words | yes | up to 260 characters |
+| `steps[].timing` | Typical time | yes | up to 40 characters |
+| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 16:9 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-2",
+  "heading": "How a job runs",
+  "intro": "Five sheets, in order.",
+  "steps": [
+    {
+      "code": "C-1",
+      "title": "Send what you have",
+      "text": "Plans, address and a goal.",
+      "timing": "Typical: a day"
+    },
+    {
+      "code": "C-2",
+      "title": "Proposal",
+      "text": "Scope, fee and schedule in writing.",
+      "timing": "Typical: 2 to 3 business days"
+    }
+  ]
+}
+```
+
+## Civil engineering sample projects (`engineering-projects`)
+
+A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 160 characters |
+| `projects` | Projects | yes | 2 to 6 items |
+| `projects[].type` | Type of project | yes | up to 60 characters |
+| `projects[].size` | Size | yes | up to 24 characters |
+| `projects[].city` | City | yes | up to 40 characters |
+| `projects[].scope` | What was drawn | yes | up to 160 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-3",
+  "heading": "Sample projects",
+  "intro": "Made up.",
+  "projects": [
+    {
+      "type": "Small office pad",
+      "size": "0.8 acres",
+      "city": "Tustin",
+      "scope": "Grading and drainage."
+    },
+    {
+      "type": "Infill homes",
+      "size": "0.4 acres",
+      "city": "Orange",
+      "scope": "Grading and utilities."
+    }
+  ]
+}
+```
+
+## Civil engineering engineer (`engineering-engineer`)
+
+About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A square initials block with a title-block caption beside two or three paragraphs.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `initials` | Initials in the block | yes | up to 3 characters |
+| `name` | Engineer's name | yes | up to 60 characters |
+| `license` | License line | yes | up to 60 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 360 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-4",
+  "heading": "Who stamps the plans",
+  "initials": "EC",
+  "name": "Sample Engineer",
+  "license": "PE, C 00000 (sample)",
+  "paragraphs": [
+    "One engineer, start to finish."
+  ]
+}
+```
+
+## Civil engineering checklist (`engineering-checklist`)
+
+A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The checklist on the left with square boxes, the photo slot on the right, stacked on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `items` | Things to send | yes | 2 to 10 items, each up to 140 characters |
+| `note` | Closing note | yes | up to 220 characters |
+| `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-5",
+  "heading": "What to send",
+  "intro": "Whatever you have.",
+  "items": [
+    "The address",
+    "Any plans you have"
+  ],
+  "note": "Missing something? Send the rest later."
+}
+```
+
+## Civil engineering proposal request (`engineering-proposal`)
+
+The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Fixed anchor:** `#proposal` (links can point to it; it cannot be changed).
+
+**Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone link works without it.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The form in a ruled box on the left, the call and what happens next on the right; they stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `sheet` | Sheet code | yes | up to 8 characters |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `fields` | Form fields | yes | 1 to 8 items |
+| `fields[].label` | Label | yes | up to 60 characters |
+| `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
+| `fields[].required` | The visitor must answer | no | yes or no |
+| `fields[].help` | Help line under the label | no | up to 120 characters |
+| `submitLabel` | Button | yes | up to 40 characters |
+| `successTitle` | Success heading | yes | up to 90 characters |
+| `successBody` | Success words | yes | up to 240 characters |
+| `nextHeading` | Heading for what happens next | yes | up to 40 characters |
+| `next` | What happens next | yes | 1 to 4 items, each up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "sheet": "C-6",
+  "heading": "Request a proposal",
+  "intro": "Tell me about the project.",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "fields": [
+    {
+      "label": "Name",
+      "type": "name",
+      "required": true
+    },
+    {
+      "label": "Email or phone",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submitLabel": "Request a proposal",
+  "successTitle": "Request received.",
+  "successBody": "A written proposal follows.",
+  "nextHeading": "What happens next",
+  "next": [
+    "I read what you sent."
+  ]
+}
+```
+
+## Civil engineering footer (`engineering-footer`)
+
+The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A dark ink band with the details set in a monospace, ruled like the bottom edge of a sheet.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Firm name | yes | up to 40 characters |
+| `license` | License line | yes | up to 100 characters |
+| `place` | City | yes | up to 60 characters |
+| `phone` | Phone (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Closing line | yes | up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Civil",
+  "license": "Sample Engineer, PE, C 00000 (sample)",
+  "place": "Santa Ana, California",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "email": {
+    "label": "hello@example.example",
+    "href": "mailto:hello@example.example"
+  },
+  "note": "Sample site. No real firm."
+}
+```

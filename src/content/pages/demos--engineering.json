@@ -1,0 +1,151 @@
+{
+  "path": "/demos/engineering",
+  "title": "Fieldnote Civil, Santa Ana (sample site)",
+  "description": "A sample website for a made-up civil engineering firm in Santa Ana. Built by Huston Logic to show the work. Not a real firm.",
+  "status": "live",
+  "demo": { "id": "engineering" },
+  "blocks": [
+    { "type": "demo-ribbon", "content": { "name": "Fieldnote Civil" } },
+    {
+      "type": "engineering-header",
+      "content": {
+        "name": "Fieldnote Civil",
+        "line": "Civil engineering for small sites. Santa Ana, California.",
+        "sheet": "SHEET C-0 / INDEX",
+        "action": { "label": "Request a proposal", "href": "/demos/engineering#proposal" }
+      }
+    },
+    {
+      "type": "engineering-hero",
+      "content": {
+        "title": "Civil engineering for projects under five acres.",
+        "intro": "Grading, drainage and site plans, stamped by a licensed civil engineer. You send what you have. I send back a written proposal with a scope, a fee and a schedule.",
+        "action": { "label": "Request a proposal", "href": "/demos/engineering#proposal" },
+        "note": "Typical first reply: 2 to 3 business days.",
+        "titleBlock": [
+          { "label": "Prepared by", "value": "Fieldnote Civil" },
+          { "label": "Stamped by", "value": "PE, C 00000 (sample)" },
+          { "label": "Project size", "value": "Under 5 acres" },
+          { "label": "Typical plan set", "value": "3 to 8 weeks" }
+        ]
+      }
+    },
+    {
+      "type": "engineering-services",
+      "content": {
+        "sheet": "C-1",
+        "heading": "What you get, and when",
+        "caption": "Timelines are typical ranges in weeks, counted from a complete set of what you send. They are not promises: they move with the site and with the city's review. Your proposal gives a dated schedule for your project.",
+        "deliverableHead": "Deliverable",
+        "coversHead": "What it covers",
+        "timelineHead": "Typical timeline",
+        "rows": [
+          { "code": "C-1", "name": "Grading and drainage plan", "covers": "Pad and finished grades, slopes, drainage paths and earthwork quantities.", "timeline": "3 to 5 weeks" },
+          { "code": "C-2", "name": "Erosion and sediment control plan", "covers": "Measures that keep soil and runoff on the site while it is under construction.", "timeline": "1 to 2 weeks" },
+          { "code": "C-3", "name": "Utility and connection plan", "covers": "Water, sewer and storm drain connections, with profiles where they are needed.", "timeline": "2 to 4 weeks" },
+          { "code": "C-4", "name": "Drainage report", "covers": "How much runoff the site makes and how the plan handles it.", "timeline": "1 to 3 weeks" },
+          { "code": "C-5", "name": "Water quality plan", "covers": "The treatment features and the written plan a city asks for on many sites.", "timeline": "2 to 3 weeks" },
+          { "code": "C-6", "name": "Plan-check responses", "covers": "Answers to the city's comments, with the sheets revised and restamped.", "timeline": "1 to 2 weeks per round" }
+        ]
+      }
+    },
+    {
+      "type": "engineering-process",
+      "content": {
+        "sheet": "C-2",
+        "heading": "How a job runs",
+        "intro": "Five sheets, in order. Each one ends with something you can read and check.",
+        "steps": [
+          { "code": "C-1", "title": "You send what you have", "text": "A short form and whatever drawings, survey and photos exist. Nothing has to be complete.", "timing": "Typical: a day of your time" },
+          { "code": "C-2", "title": "A written proposal", "text": "The scope, the deliverables, a fixed fee and a dated schedule, in one page you can forward to your client.", "timing": "Typical: 2 to 3 business days" },
+          { "code": "C-3", "title": "Site and survey review", "text": "I walk the site if it helps, check the survey against the architect's drawings and list what is still missing.", "timing": "Typical: 1 week" },
+          { "code": "C-4", "title": "Draft plans for your review", "text": "You see the grading and drainage before anything is stamped, with room to change the layout.", "timing": "Typical: 2 to 4 weeks" },
+          { "code": "C-5", "title": "Stamped set and plan-check", "text": "The signed and stamped set goes to the city with your application. I answer the plan-check comments until they clear.", "timing": "Typical: 1 to 3 weeks, then the city's review" }
+        ]
+      }
+    },
+    {
+      "type": "engineering-projects",
+      "content": {
+        "sheet": "C-3",
+        "heading": "Sample projects",
+        "intro": "Made-up examples of the size and kind of work this firm takes.",
+        "projects": [
+          { "type": "Four-unit infill housing", "size": "0.4 acres", "city": "Orange", "scope": "Grading, drainage and utility connections for a lot behind an existing home." },
+          { "type": "Self-storage addition", "size": "1.8 acres", "city": "Garden Grove", "scope": "Grading and drainage for two new buildings and a paved yard beside an existing site." },
+          { "type": "Small office building", "size": "0.9 acres", "city": "Tustin", "scope": "Pad grading, parking lot drainage and a water quality plan for a single-story office." },
+          { "type": "Custom home on a slope", "size": "1.2 acres", "city": "Anaheim", "scope": "Terraced pad, retaining wall layout and drainage for a hillside lot." }
+        ]
+      }
+    },
+    {
+      "type": "engineering-engineer",
+      "content": {
+        "sheet": "C-4",
+        "heading": "Who stamps the plans",
+        "initials": "TR",
+        "name": "Teodoro Reyes",
+        "license": "PE, C 00000 (sample)",
+        "paragraphs": [
+          "I'm a licensed civil engineer, and I do the drawing myself. The person you talk to at the start is the person who signs and stamps the set.",
+          "I work on small sites for architects and developers who want plans they can read and a schedule they can plan around. If your project is bigger than five acres, I'll say so on the first call and point you to someone better suited."
+        ]
+      }
+    },
+    {
+      "type": "engineering-checklist",
+      "content": {
+        "sheet": "C-5",
+        "heading": "What to send for a proposal",
+        "intro": "Send whatever you have from this list. A proposal can start from less.",
+        "items": [
+          "The project address, or the parcel number",
+          "A site survey, if one exists",
+          "The architect's site plan or floor plan, in PDF",
+          "The planning approval or conditions, if you have them",
+          "A soils report, if one has been done",
+          "The agency you are applying to, and your target date",
+          "Who the owner is, and who I should send the proposal to"
+        ],
+        "note": "No survey yet? Say so in the form. I'll tell you what to order and from whom."
+      }
+    },
+    {
+      "type": "engineering-proposal",
+      "content": {
+        "sheet": "C-6",
+        "heading": "Request a proposal",
+        "intro": "Six short answers are enough to start. I'll ask for the rest.",
+        "phone": { "label": "(714) 555-0163", "href": "tel:+17145550163" },
+        "fields": [
+          { "label": "Your name", "type": "name", "required": true },
+          { "label": "Email or phone", "type": "text", "required": true },
+          { "label": "Project city", "type": "text", "required": true },
+          { "label": "Type of project", "type": "text", "required": true, "help": "For example: housing, office, storage, custom home." },
+          { "label": "Acres", "type": "text", "help": "A rough number is fine." },
+          { "label": "Timeline", "type": "text", "help": "When you want to submit to the city." }
+        ],
+        "submitLabel": "Request a proposal",
+        "successTitle": "Request received.",
+        "successBody": "A written proposal comes back within 2 to 3 business days, by email or by phone, whichever you gave. If you'd rather talk first, call (714) 555-0163.",
+        "nextHeading": "What happens next",
+        "next": [
+          "I read what you sent and call only if something is unclear.",
+          "You get a one-page proposal: scope, deliverables, a fixed fee and a dated schedule.",
+          "If you say yes, I send a short agreement and ask for the survey and drawings."
+        ]
+      }
+    },
+    {
+      "type": "engineering-footer",
+      "content": {
+        "name": "Fieldnote Civil",
+        "license": "Teodoro Reyes, PE, C 00000 (sample)",
+        "place": "Santa Ana, California",
+        "phone": { "label": "(714) 555-0163", "href": "tel:+17145550163" },
+        "email": { "label": "hello@fieldnotecivil.example", "href": "mailto:hello@fieldnotecivil.example" },
+        "note": "Plans are stamped by a licensed civil engineer. Sample site: there is no real firm and no real license."
+      }
+    }
+  ]
+}
