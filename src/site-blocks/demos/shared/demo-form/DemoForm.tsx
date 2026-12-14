@@ -102,7 +102,7 @@ export function DemoForm({ fields, submitLabel, successTitle, successBody, base 
           </div>
         );
       })}
-      <button type="submit" className="demo-button" {...field(`${wordsBase}/submitLabel`)}>
+      <button type="submit" className="demo-button demo-press" {...field(`${wordsBase}/submitLabel`)}>
         {submitLabel}
       </button>
       <p className="demo-form-note">Demo form. Nothing is sent or saved.</p>
