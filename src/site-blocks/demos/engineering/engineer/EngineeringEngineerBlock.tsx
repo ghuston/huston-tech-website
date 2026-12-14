@@ -4,16 +4,23 @@ import type { ContentOf } from "@/blocks/schema";
 import { Tab } from "../Tab";
 import type { engineeringEngineerDefinition } from "./definition";
 
-export function EngineeringEngineerBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof engineeringEngineerDefinition.fields>>) {
+export function EngineeringEngineerBlock({
+  content,
+  anchor,
+  headingId,
+}: BlockProps<ContentOf<typeof engineeringEngineerDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="fc-section">
       <div className="fc-wrap fc-section-grid">
+        <div className="fc-ruler" data-arrive="ruler" aria-hidden="true" />
         <Tab sheet={content.sheet} />
-        <div className="fc-section-body fc-engineer">
+        <div className="fc-section-body fc-engineer" data-arrive="slide">
           <figure className="fc-initials-card">
-            <p className="fc-initials" {...field("/initials")}>
-              {content.initials}
-            </p>
+            <div className="fc-initials">
+              <p className="fc-seal" {...field("/initials")}>
+                {content.initials}
+              </p>
+            </div>
             <figcaption>
               <span className="fc-engineer-name" {...field("/name")}>
                 {content.name}
@@ -28,7 +35,11 @@ export function EngineeringEngineerBlock({ content, anchor, headingId }: BlockPr
               {content.heading}
             </h2>
             {content.paragraphs.map((paragraph, index) => (
-              <p key={index} className="fc-p" {...field(`/paragraphs/${index}/text`)}>
+              <p
+                key={index}
+                className="fc-p"
+                {...field(`/paragraphs/${index}/text`)}
+              >
                 {paragraph.text}
               </p>
             ))}

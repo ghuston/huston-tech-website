@@ -36,6 +36,7 @@ import { HomeServicesEstimateBlock } from "./home-services/estimate/HomeServices
 import { HomeServicesFooterBlock } from "./home-services/footer/HomeServicesFooterBlock";
 import { EngineeringHeaderBlock } from "./engineering/header/EngineeringHeaderBlock";
 import { EngineeringHeroBlock } from "./engineering/hero/EngineeringHeroBlock";
+import { EngineeringBandBlock } from "./engineering/band/EngineeringBandBlock";
 import { EngineeringServicesBlock } from "./engineering/services/EngineeringServicesBlock";
 import { EngineeringProcessBlock } from "./engineering/process/EngineeringProcessBlock";
 import { EngineeringProjectsBlock } from "./engineering/projects/EngineeringProjectsBlock";
@@ -80,6 +81,7 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "fitness-footer": FitnessFooterBlock,
   "engineering-header": EngineeringHeaderBlock,
   "engineering-hero": EngineeringHeroBlock,
+  "engineering-band": EngineeringBandBlock,
   "engineering-services": EngineeringServicesBlock,
   "engineering-process": EngineeringProcessBlock,
   "engineering-projects": EngineeringProjectsBlock,

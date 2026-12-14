@@ -227,12 +227,13 @@ Each section below is one block you can place on a page. The list says what each
 - **Home services estimate form**: The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.
 - **Home services footer**: The sample showroom's footer: the name, the place, the phone number, the license line and a short note.
 - **Civil engineering header**: The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.
-- **Civil engineering opening**: The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.
+- **Civil engineering opening**: The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.
+- **Civil engineering photo band**: A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.
 - **Civil engineering deliverables**: A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.
-- **Civil engineering process**: How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.
-- **Civil engineering sample projects**: A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.
+- **Civil engineering process**: How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.
+- **Civil engineering sample projects**: A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 - **Civil engineering engineer**: About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
-- **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.
+- **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 - **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
 <!-- blocks:end -->

@@ -8820,12 +8820,12 @@
     {
       "type": "engineering-hero",
       "title": "Civil engineering opening",
-      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.",
+      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headline and action on the left, the site plan on the right, a ruled title block across the bottom.",
+          "description": "Headline and action on the left, the site plan on the right, the title block in the drawing's lower-right corner.",
           "default": true
         }
       ],
@@ -8872,11 +8872,32 @@
           "max": 140
         },
         {
-          "name": "image",
-          "kind": "image",
-          "label": "Photo: a graded site",
-          "required": false,
-          "shape": "3:2"
+          "name": "planTitle",
+          "kind": "text",
+          "label": "Drawing title (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planPad",
+          "kind": "text",
+          "label": "Pad note (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planLength",
+          "kind": "text",
+          "label": "Dimension (on the plan)",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "planRevision",
+          "kind": "text",
+          "label": "Revision note (the redline)",
+          "required": true,
+          "max": 16
         },
         {
           "name": "titleBlock",
@@ -8918,6 +8939,10 @@
           "href": "/demos/engineering#proposal"
         },
         "note": "A proposal comes back in writing.",
+        "planTitle": "C-1 / GRADING",
+        "planPad": "PAD EL 112.0",
+        "planLength": "182.40 ft",
+        "planRevision": "REV 1",
         "titleBlock": [
           {
             "label": "Prepared by",
@@ -8928,6 +8953,51 @@
             "value": "PE, C 00000 (sample)"
           }
         ]
+      }
+    },
+    {
+      "type": "engineering-band",
+      "title": "Civil engineering photo band",
+      "description": "A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One wide photo in the sheet's column, label below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: graded lots from above",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "photoLog": "PHOTO 01 / SITE"
       }
     },
     {
@@ -9070,7 +9140,7 @@
     {
       "type": "engineering-process",
       "title": "Civil engineering process",
-      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.",
+      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.",
       "source": "site",
       "variants": [
         {
@@ -9164,13 +9234,21 @@
           "kind": "image",
           "label": "Photo: survey stakes",
           "required": false,
-          "shape": "16:9"
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
         "sheet": "C-2",
         "heading": "How a job runs",
         "intro": "Five sheets, in order.",
+        "photoLog": "PHOTO 02 / STAKES",
         "steps": [
           {
             "code": "C-1",
@@ -9190,12 +9268,12 @@
     {
       "type": "engineering-projects",
       "title": "Civil engineering sample projects",
-      "description": "A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.",
+      "description": "A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.",
+          "description": "Photo on the left, the projects as ruled rows on the right, stacked on a phone.",
           "default": true
         }
       ],
@@ -9233,6 +9311,20 @@
           "label": "Words under the heading",
           "required": true,
           "max": 160
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a drainage channel",
+          "required": false,
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         },
         {
           "name": "projects",
@@ -9284,6 +9376,7 @@
         "sheet": "C-3",
         "heading": "Sample projects",
         "intro": "Made up.",
+        "photoLog": "PHOTO 04 / DRAINAGE",
         "projects": [
           {
             "type": "Small office pad",
@@ -9402,7 +9495,7 @@
     {
       "type": "engineering-checklist",
       "title": "Civil engineering checklist",
-      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.",
+      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.",
       "source": "site",
       "variants": [
         {
@@ -9483,6 +9576,13 @@
           "label": "Photo: drawings on a table",
           "required": false,
           "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
@@ -9497,7 +9597,8 @@
             "text": "Any plans you have"
           }
         ],
-        "note": "Missing something? Send the rest later."
+        "note": "Missing something? Send the rest later.",
+        "photoLog": "PHOTO 03 / DESK"
       }
     },
     {

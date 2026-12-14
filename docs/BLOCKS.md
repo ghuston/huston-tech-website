@@ -4295,13 +4295,13 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 ## Civil engineering opening (`engineering-hero`)
 
-The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.
+The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Headline and action on the left, the site plan on the right, a ruled title block across the bottom.
+- `default` (default): Headline and action on the left, the site plan on the right, the title block in the drawing's lower-right corner.
 
 **Fields** (inside `content`):
 
@@ -4311,7 +4311,10 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
 | `intro` | Sentence under the headline | yes | up to 200 characters |
 | `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 140 characters |
-| `image` | Photo: a graded site | no | a picture under /images/ with real alt text, shape 3:2 |
+| `planTitle` | Drawing title (on the plan) | yes | up to 24 characters |
+| `planPad` | Pad note (on the plan) | yes | up to 24 characters |
+| `planLength` | Dimension (on the plan) | yes | up to 16 characters |
+| `planRevision` | Revision note (the redline) | yes | up to 16 characters |
 | `titleBlock` | Title block cells | yes | 2 to 6 items |
 | `titleBlock[].label` | Small label | yes | up to 24 characters |
 | `titleBlock[].value` | Value | yes | up to 48 characters |
@@ -4329,6 +4332,10 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
     "href": "/demos/engineering#proposal"
   },
   "note": "A proposal comes back in writing.",
+  "planTitle": "C-1 / GRADING",
+  "planPad": "PAD EL 112.0",
+  "planLength": "182.40 ft",
+  "planRevision": "REV 1",
   "titleBlock": [
     {
       "label": "Prepared by",
@@ -4339,6 +4346,33 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
       "value": "PE, C 00000 (sample)"
     }
   ]
+}
+```
+
+## Civil engineering photo band (`engineering-band`)
+
+A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): One wide photo in the sheet's column, label below.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `image` | Photo: graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "photoLog": "PHOTO 01 / SITE"
 }
 ```
 
@@ -4399,7 +4433,7 @@ A real table of what the sample engineer delivers: each deliverable with a sheet
 
 ## Civil engineering process (`engineering-process`)
 
-How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.
+How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4419,7 +4453,8 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 | `steps[].title` | Title | yes | up to 50 characters |
 | `steps[].text` | Words | yes | up to 260 characters |
 | `steps[].timing` | Typical time | yes | up to 40 characters |
-| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4430,6 +4465,7 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
   "sheet": "C-2",
   "heading": "How a job runs",
   "intro": "Five sheets, in order.",
+  "photoLog": "PHOTO 02 / STAKES",
   "steps": [
     {
       "code": "C-1",
@@ -4449,13 +4485,13 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 
 ## Civil engineering sample projects (`engineering-projects`)
 
-A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.
+A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.
+- `default` (default): Photo on the left, the projects as ruled rows on the right, stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -4464,6 +4500,8 @@ A short list of made-up sample projects as plain cards: the type, the size, the 
 | `sheet` | Sheet code | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
+| `image` | Photo: a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 | `projects` | Projects | yes | 2 to 6 items |
 | `projects[].type` | Type of project | yes | up to 60 characters |
 | `projects[].size` | Size | yes | up to 24 characters |
@@ -4479,6 +4517,7 @@ A short list of made-up sample projects as plain cards: the type, the size, the 
   "sheet": "C-3",
   "heading": "Sample projects",
   "intro": "Made up.",
+  "photoLog": "PHOTO 04 / DRAINAGE",
   "projects": [
     {
       "type": "Small office pad",
@@ -4539,7 +4578,7 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 
 ## Civil engineering checklist (`engineering-checklist`)
 
-A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.
+A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4558,6 +4597,7 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 | `items[].text` | Item | yes | up to 140 characters |
 | `note` | Closing note | yes | up to 220 characters |
 | `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4576,7 +4616,8 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
       "text": "Any plans you have"
     }
   ],
-  "note": "Missing something? Send the rest later."
+  "note": "Missing something? Send the rest later.",
+  "photoLog": "PHOTO 03 / DESK"
 }
 ```
 
