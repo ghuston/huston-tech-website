@@ -9,7 +9,7 @@ export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockP
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-estimate-section">
       <div className="hs-wide">
-        <div className="hs-estimate">
+        <div className="hs-estimate" data-arrive="rise">
           <div className="hs-estimate-words">
             <h2 id={headingId} className="hs-h2" {...field("/heading")}>
               {content.heading}

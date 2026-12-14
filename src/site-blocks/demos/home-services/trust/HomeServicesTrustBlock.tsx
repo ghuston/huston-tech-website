@@ -7,7 +7,7 @@ export function HomeServicesTrustBlock({ content, anchor }: BlockProps<ContentOf
   return (
     <section id={anchor} aria-label="License and insurance" className="hs-section hs-trust-section">
       <div className="hs-wide">
-        <div className="hs-trust">
+        <div className="hs-trust" data-arrive="rise">
           <p className="hs-trust-line" {...field("/line")}>
             {content.line}
           </p>

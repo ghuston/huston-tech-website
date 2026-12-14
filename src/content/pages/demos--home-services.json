@@ -37,143 +37,133 @@
           "label": "Book a free in-home estimate",
           "href": "/demos/home-services#estimate"
         },
-        "note": "Free, at your house, no obligation.",
-        "chooserHeading": "What are you planning? Pick one and see what it costs.",
-        "choices": [
+        "note": "Free, at your house, no obligation."
+      }
+    },
+    {
+      "type": "home-services-chooser",
+      "anchor": "costs",
+      "content": {
+        "eyebrow": "What things cost",
+        "heading": "Typical ranges first. Your exact number in writing.",
+        "text": "Every house is different, so these are the ranges we usually see in Orange County, with the materials and the work included. After your estimate visit you get one written quote with every line in it, and the price doesn't change unless you change the job.",
+        "legend": "What are you planning? Pick one and see what it costs.",
+        "panels": [
           {
             "label": "Floors",
-            "text": "Hardwood, vinyl plank, tile and laminate, for one room or the whole house.",
-            "more": "See floor costs",
-            "href": "/demos/home-services#floors"
+            "blurb": "Hardwood, vinyl plank, tile and laminate, for one room or the whole house.",
+            "text": "Floors are priced by the square foot, installed. That covers the material, taking out the old floor, the prep and the new baseboard trim where it's needed.",
+            "rowsHeading": "Typical ranges, installed",
+            "rows": [
+              {
+                "item": "Luxury vinyl plank",
+                "range": "$5 to $9 per sq ft",
+                "time": "2 to 3 days for a few rooms"
+              },
+              {
+                "item": "Laminate",
+                "range": "$4 to $8 per sq ft",
+                "time": "2 to 3 days for a few rooms"
+              },
+              {
+                "item": "Engineered or solid hardwood",
+                "range": "$9 to $16 per sq ft",
+                "time": "3 to 5 days for a few rooms"
+              },
+              {
+                "item": "Porcelain tile",
+                "range": "$12 to $22 per sq ft",
+                "time": "4 to 7 days for a few rooms"
+              },
+              {
+                "item": "Sanding and refinishing hardwood you have",
+                "range": "$4 to $7 per sq ft",
+                "time": "2 to 4 days"
+              }
+            ],
+            "footnote": "Stairs, furniture moving and repairs to the subfloor are priced as their own lines in your quote.",
+            "action": {
+              "label": "Get a floor quote",
+              "href": "/demos/home-services#estimate"
+            }
           },
           {
             "label": "Kitchens",
-            "text": "New cabinets, counters and lighting, with or without moving a wall.",
-            "more": "See kitchen costs",
-            "href": "/demos/home-services#kitchens"
+            "blurb": "New cabinets, counters and lighting, with or without moving a wall.",
+            "text": "Kitchens are priced by the job. The big swing is whether the layout stays the same, because moving plumbing, gas or walls adds time and permits.",
+            "rowsHeading": "Typical ranges, complete",
+            "rows": [
+              {
+                "item": "Refresh: paint, counters, backsplash, hardware",
+                "range": "$15,000 to $35,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "New cabinets and counters, same layout",
+                "range": "$45,000 to $85,000",
+                "time": "6 to 10 weeks"
+              },
+              {
+                "item": "Full remodel with a changed layout",
+                "range": "$90,000 to $150,000",
+                "time": "10 to 16 weeks"
+              }
+            ],
+            "footnote": "Appliances are usually extra, and we'll show you the range for those too. Permits are on your quote.",
+            "action": {
+              "label": "Get a kitchen quote",
+              "href": "/demos/home-services#estimate"
+            }
           },
           {
             "label": "Baths",
-            "text": "Showers, tubs, vanities and tile, from a quick refresh to a full remodel.",
-            "more": "See bath costs",
-            "href": "/demos/home-services#baths"
+            "blurb": "Showers, tubs, vanities and tile, from a quick refresh to a full remodel.",
+            "text": "Baths are priced by the job too. A small bathroom still holds a lot of trades in a tiny space, so it costs more per square foot than most rooms.",
+            "rowsHeading": "Typical ranges, complete",
+            "rows": [
+              {
+                "item": "Tub to walk-in shower",
+                "range": "$8,000 to $16,000",
+                "time": "1 to 2 weeks"
+              },
+              {
+                "item": "Hall bath refresh: tile, vanity, fixtures",
+                "range": "$12,000 to $25,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "Primary bath remodel",
+                "range": "$30,000 to $60,000",
+                "time": "4 to 8 weeks"
+              }
+            ],
+            "footnote": "If we open a wall and find water damage, we stop, show you, and write up the fix before doing it.",
+            "action": {
+              "label": "Get a bath quote",
+              "href": "/demos/home-services#estimate"
+            }
           }
         ]
       }
     },
     {
-      "type": "home-services-lead",
-      "anchor": "costs",
+      "type": "home-services-gallery",
       "content": {
-        "eyebrow": "What things cost",
-        "heading": "Typical ranges first. Your exact number in writing.",
-        "text": "Every house is different, so these are the ranges we usually see in Orange County, with the materials and the work included. After your estimate visit you get one written quote with every line in it, and the price doesn't change unless you change the job."
-      }
-    },
-    {
-      "type": "home-services-room",
-      "variant": "floors",
-      "anchor": "floors",
-      "content": {
-        "heading": "Floors",
-        "text": "Floors are priced by the square foot, installed. That covers the material, taking out the old floor, the prep and the new baseboard trim where it's needed.",
-        "rowsHeading": "Typical ranges, installed",
-        "rows": [
+        "heading": "A closer look at the details",
+        "items": [
           {
-            "item": "Luxury vinyl plank",
-            "range": "$5 to $9 per sq ft",
-            "time": "2 to 3 days for a few rooms"
+            "caption": "Brass pulls on a painted door"
           },
           {
-            "item": "Laminate",
-            "range": "$4 to $8 per sq ft",
-            "time": "2 to 3 days for a few rooms"
+            "caption": "Herringbone tile"
           },
           {
-            "item": "Engineered or solid hardwood",
-            "range": "$9 to $16 per sq ft",
-            "time": "3 to 5 days for a few rooms"
+            "caption": "Freshly sanded oak"
           },
           {
-            "item": "Porcelain tile",
-            "range": "$12 to $22 per sq ft",
-            "time": "4 to 7 days for a few rooms"
-          },
-          {
-            "item": "Sanding and refinishing hardwood you have",
-            "range": "$4 to $7 per sq ft",
-            "time": "2 to 4 days"
+            "caption": "A vanity and a round mirror"
           }
-        ],
-        "footnote": "Stairs, furniture moving and repairs to the subfloor are priced as their own lines in your quote.",
-        "action": {
-          "label": "Get a floor quote",
-          "href": "/demos/home-services#estimate"
-        }
-      }
-    },
-    {
-      "type": "home-services-room",
-      "variant": "kitchens",
-      "anchor": "kitchens",
-      "content": {
-        "heading": "Kitchens",
-        "text": "Kitchens are priced by the job. The big swing is whether the layout stays the same, because moving plumbing, gas or walls adds time and permits.",
-        "rowsHeading": "Typical ranges, complete",
-        "rows": [
-          {
-            "item": "Refresh: paint, counters, backsplash, hardware",
-            "range": "$15,000 to $35,000",
-            "time": "2 to 4 weeks"
-          },
-          {
-            "item": "New cabinets and counters, same layout",
-            "range": "$45,000 to $85,000",
-            "time": "6 to 10 weeks"
-          },
-          {
-            "item": "Full remodel with a changed layout",
-            "range": "$90,000 to $150,000",
-            "time": "10 to 16 weeks"
-          }
-        ],
-        "footnote": "Appliances are usually extra, and we'll show you the range for those too. Permits are on your quote.",
-        "action": {
-          "label": "Get a kitchen quote",
-          "href": "/demos/home-services#estimate"
-        }
-      }
-    },
-    {
-      "type": "home-services-room",
-      "variant": "baths",
-      "anchor": "baths",
-      "content": {
-        "heading": "Baths",
-        "text": "Baths are priced by the job too. A small bathroom still holds a lot of trades in a tiny space, so it costs more per square foot than most rooms.",
-        "rowsHeading": "Typical ranges, complete",
-        "rows": [
-          {
-            "item": "Tub to walk-in shower",
-            "range": "$8,000 to $16,000",
-            "time": "1 to 2 weeks"
-          },
-          {
-            "item": "Hall bath refresh: tile, vanity, fixtures",
-            "range": "$12,000 to $25,000",
-            "time": "2 to 4 weeks"
-          },
-          {
-            "item": "Primary bath remodel",
-            "range": "$30,000 to $60,000",
-            "time": "4 to 8 weeks"
-          }
-        ],
-        "footnote": "If we open a wall and find water damage, we stop, show you, and write up the fix before doing it.",
-        "action": {
-          "label": "Get a bath quote",
-          "href": "/demos/home-services#estimate"
-        }
+        ]
       }
     },
     {
