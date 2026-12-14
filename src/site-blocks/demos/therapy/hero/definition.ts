@@ -3,14 +3,14 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 export const therapyHeroDefinition = defineBlock({
   type: "therapy-hero",
   title: "Couples therapy opening",
-  description: "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).",
+  description: "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).",
   source: "site",
   fields: {
     title: { kind: "text", label: "Headline", max: 90 },
     intro: { kind: "text", label: "Sentence under the headline", max: 160 },
     action: { kind: "action", label: "The one action", labelMax: 40 },
     note: { kind: "text", label: "Words under the action", max: 120 },
-    image: { kind: "image", label: "Photo: a chair by a window", shape: "16:9", required: false },
+    image: { kind: "image", label: "Photo: a chair by a window", shape: "3:2", required: false },
   },
   variants: [{ name: "default", description: "Headline across the page in a soft serif, the action in clay, a photo slot below." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

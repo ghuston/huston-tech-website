@@ -5722,7 +5722,7 @@
     {
       "type": "therapy-hero",
       "title": "Couples therapy opening",
-      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).",
+      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).",
       "source": "site",
       "variants": [
         {
@@ -5778,7 +5778,7 @@
           "kind": "image",
           "label": "Photo: a chair by a window",
           "required": false,
-          "shape": "16:9"
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -5861,12 +5861,12 @@
     {
       "type": "therapy-letter",
       "title": "Couples therapy letter",
-      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.",
+      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "On a band of blush sand, in the reading column.",
+          "description": "On an oat band: the letter in the reading column, the photo beside it (below it on a phone).",
           "default": true
         }
       ],
@@ -5906,6 +5906,13 @@
             "required": true,
             "max": 420
           }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a plant on a sunlit sill",
+          "required": false,
+          "shape": "4:5"
         }
       ],
       "example": {
@@ -5991,7 +5998,7 @@
           "kind": "image",
           "label": "Photo: two cups",
           "required": false,
-          "shape": "16:9"
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -6263,7 +6270,7 @@
     {
       "type": "therapy-contact",
       "title": "Couples therapy contact",
-      "description": "The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
       "source": "site",
       "variants": [
         {
@@ -6385,6 +6392,13 @@
           "label": "Success words",
           "required": true,
           "max": 240
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a quiet path through trees",
+          "required": false,
+          "shape": "16:9"
         },
         {
           "name": "nextHeading",

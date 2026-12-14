@@ -3,13 +3,14 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 export const therapyLetterDefinition = defineBlock({
   type: "therapy-letter",
   title: "Couples therapy letter",
-  description: "A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.",
+  description: "A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 80 },
     paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 5, of: { kind: "text", label: "Paragraph", max: 420 } },
+    image: { kind: "image", label: "Photo: a plant on a sunlit sill", shape: "4:5", required: false },
   },
-  variants: [{ name: "default", description: "On a band of blush sand, in the reading column." }],
+  variants: [{ name: "default", description: "On an oat band: the letter in the reading column, the photo beside it (below it on a phone)." }],
   placement: { position: "any", maxPerPage: 2, rhythm: "flush", demo: "main" },
   motion: { entrance: "none", reason: "A sample site moves nothing unless the visitor asks." },
   notInPicker: "It belongs only to the sample therapy site.",
