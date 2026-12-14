@@ -9359,10 +9359,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 360
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 360
+              }
+            ]
           }
         }
       ],
@@ -9373,7 +9381,9 @@
         "name": "Sample Engineer",
         "license": "PE, C 00000 (sample)",
         "paragraphs": [
-          "One engineer, start to finish."
+          {
+            "text": "One engineer, start to finish."
+          }
         ]
       }
     },
@@ -9434,10 +9444,18 @@
             "max": 10
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Item",
             "required": true,
-            "max": 140
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Item",
+                "required": true,
+                "max": 140
+              }
+            ]
           }
         },
         {
@@ -9460,8 +9478,12 @@
         "heading": "What to send",
         "intro": "Whatever you have.",
         "items": [
-          "The address",
-          "Any plans you have"
+          {
+            "text": "The address"
+          },
+          {
+            "text": "Any plans you have"
+          }
         ],
         "note": "Missing something? Send the rest later."
       }
@@ -9609,10 +9631,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Step",
             "required": true,
-            "max": 200
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 200
+              }
+            ]
           }
         }
       ],
@@ -9641,7 +9671,9 @@
         "successBody": "A written proposal follows.",
         "nextHeading": "What happens next",
         "next": [
-          "I read what you sent."
+          {
+            "text": "I read what you sent."
+          }
         ]
       }
     },

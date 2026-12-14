@@ -4473,7 +4473,8 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 | `initials` | Initials in the block | yes | up to 3 characters |
 | `name` | Engineer's name | yes | up to 60 characters |
 | `license` | License line | yes | up to 60 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 360 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items |
+| `paragraphs[].text` | Paragraph | yes | up to 360 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4487,7 +4488,9 @@ About the sample engineer: an initials block in place of a portrait (never a fac
   "name": "Sample Engineer",
   "license": "PE, C 00000 (sample)",
   "paragraphs": [
-    "One engineer, start to finish."
+    {
+      "text": "One engineer, start to finish."
+    }
   ]
 }
 ```
@@ -4509,7 +4512,8 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 | `sheet` | Sheet code | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `items` | Things to send | yes | 2 to 10 items, each up to 140 characters |
+| `items` | Things to send | yes | 2 to 10 items |
+| `items[].text` | Item | yes | up to 140 characters |
 | `note` | Closing note | yes | up to 220 characters |
 | `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
 
@@ -4523,8 +4527,12 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
   "heading": "What to send",
   "intro": "Whatever you have.",
   "items": [
-    "The address",
-    "Any plans you have"
+    {
+      "text": "The address"
+    },
+    {
+      "text": "Any plans you have"
+    }
   ],
   "note": "Missing something? Send the rest later."
 }
@@ -4561,7 +4569,8 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
 | `nextHeading` | Heading for what happens next | yes | up to 40 characters |
-| `next` | What happens next | yes | 1 to 4 items, each up to 200 characters |
+| `next` | What happens next | yes | 1 to 4 items |
+| `next[].text` | Step | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4593,7 +4602,9 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
   "successBody": "A written proposal follows.",
   "nextHeading": "What happens next",
   "next": [
-    "I read what you sent."
+    {
+      "text": "I read what you sent."
+    }
   ]
 }
 ```
