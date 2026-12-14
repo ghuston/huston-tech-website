@@ -7,7 +7,7 @@ export function FitnessQuestionsBlock({ content, anchor, headingId }: BlockProps
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-tint">
       <div className="lh-wide lh-narrow">
-        <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+        <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
         <div className="lh-faq">

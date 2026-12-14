@@ -15,6 +15,8 @@ import { therapyQuestionsDefinition } from "./therapy/questions/definition.ts";
 import { therapyStepsDefinition } from "./therapy/steps/definition.ts";
 import { fitnessHeaderDefinition } from "./fitness/header/definition.ts";
 import { fitnessHeroDefinition } from "./fitness/hero/definition.ts";
+import { fitnessBoardDefinition } from "./fitness/board/definition.ts";
+import { fitnessDawnDefinition } from "./fitness/dawn/definition.ts";
 import { fitnessRoomDefinition } from "./fitness/room/definition.ts";
 import { fitnessStepsDefinition } from "./fitness/steps/definition.ts";
 import { fitnessCoachesDefinition } from "./fitness/coaches/definition.ts";
@@ -78,7 +80,9 @@ const homeServices: AnyBlockDefinition[] = [
 const fitness: AnyBlockDefinition[] = [
   fitnessHeaderDefinition,
   fitnessHeroDefinition,
+  fitnessBoardDefinition,
   fitnessRoomDefinition,
+  fitnessDawnDefinition,
   fitnessStepsDefinition,
   fitnessCoachesDefinition,
   fitnessPricesDefinition,

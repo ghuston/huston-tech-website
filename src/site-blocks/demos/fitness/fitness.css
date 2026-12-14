@@ -1,71 +1,99 @@
 /*
- * Longhand Strength (a made-up strength studio; docs/demos.md). Palette: charcoal, off-white, one hot accent (signal orange).
- * Contrast (WCAG 2.2): charcoal #1b1b1d on off-white #f4f1ea 15.9, on tint #e6e1d6 13.4; off-white on charcoal 15.9;
- * soft ink #45454a on off-white 8.7, on tint 7.4; charcoal on orange #ff5a1f 6.2 (buttons); orange on charcoal 6.2
- * (numerals and the phone number); off-white on the dark band's soft text #cfcac0 is 11.1. Orange is never text on off-white.
- * Type: Outfit at 700 for every heading, numeral and the buttons (the design check allows 400 to 700, so no 800), Inter for
- * the rest; the schedule's times are set in Outfit too.
+ * Longhand Strength (a made-up strength studio; docs/demos.md). Chalk, iron and a whiteboard.
+ * Palette: chalk #f2f1ec, rubber-floor charcoal #26282b, iron #5b6066, UI orange #ff6a1a, and the four bumper-plate colors,
+ * used as a code on the class board and in "What a first session is" (never as decoration): green #2e7d4f, blue #2457a6,
+ * red #b23a32, yellow #e2b93b. The code is always paired with the class name and a shape, never color alone.
+ * Contrast (WCAG 2.2): charcoal on chalk 13.1; iron on chalk 5.6; iron on tint #e4e3dc 4.9; charcoal on orange 5.2 (buttons,
+ * the "Today" tag); orange on charcoal 5.2 (numerals, the phone number on dark); soft #c4c3bd on charcoal 8.4;
+ * white on green 5.1; chalk on blue 6.2; chalk on red 5.2; charcoal on yellow 7.9. Orange is never text on chalk (2.5).
+ * Type: Sora 800 for display with tight tracking and huge numerals, Inter for the rest.
+ * The board's one moment: the Foundations tiles get an orange ring in a 60 ms stagger when the board arrives (opacity and
+ * transform only, released once by DemoMotion); today's column is marked by TodayMark after the page loads.
  */
 [data-demo="fitness"] {
-  --demo-bg: #f4f1ea;
-  --demo-ink: #1b1b1d;
-  --demo-ink-soft: #45454a;
-  --demo-accent: #ff5a1f;
-  --demo-accent-deep: #ff8250;
-  --demo-accent-ink: #1b1b1d;
-  --demo-tint: #e6e1d6;
-  --demo-field-bg: #fbf9f4;
-  --demo-photo-bg: #2a2a2d;
-  --demo-ribbon-bg: #ff5a1f;
-  --demo-ribbon-ink: #1b1b1d;
-  --demo-focus: #1b1b1d;
-  --demo-display: var(--hl-outfit), system-ui, sans-serif;
+  --demo-bg: #f2f1ec;
+  --demo-ink: #26282b;
+  --demo-ink-soft: #5b6066;
+  --demo-accent: #ff6a1a;
+  --demo-accent-deep: #ff8444;
+  --demo-accent-ink: #26282b;
+  --demo-tint: #e4e3dc;
+  --demo-field-bg: #fbfbf8;
+  --demo-photo-bg: #26282b;
+  --demo-ribbon-bg: #ff6a1a;
+  --demo-ribbon-ink: #26282b;
+  --demo-focus: #26282b;
+  --demo-display: var(--demo-font-fitness), system-ui, sans-serif;
   --demo-sans: var(--font-inter), system-ui, sans-serif;
   --demo-radius: 0;
+  --demo-control-radius: 0;
+  --demo-choice-radius: 0;
+  --demo-control-border: #26282b;
+  --demo-choice-checked-bg: #26282b;
+  --demo-choice-checked-ink: #f2f1ec;
+  --demo-error: #b23a32;
+  --demo-arrive-duration: 520ms;
+  --demo-arrive-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --demo-arrive-stagger: 60ms;
+  --demo-arrive-distance: 24px;
+  --demo-lift-shadow: 6px 6px 0 #26282b;
+  --lh-chalk: #f2f1ec;
+  --lh-charcoal: #26282b;
+  --lh-iron: #5b6066;
+  --lh-soft: #c4c3bd;
+  --lh-orange: #ff6a1a;
+  --lh-green: #2e7d4f;
+  --lh-blue: #2457a6;
+  --lh-red: #b23a32;
+  --lh-yellow: #e2b93b;
 }
 body:has([data-demo="fitness"]) {
-  background: #1b1b1d;
+  background: #26282b;
 }
 body:has([data-demo="fitness"]) > a[href="#main"] {
-  background: #ff5a1f;
-  color: #1b1b1d;
+  background: #ff6a1a;
+  color: #26282b;
 }
 
 .lh-wide {
-  width: min(100% - 2.5rem, 72rem);
+  width: min(100% - 2.5rem, 74rem);
   margin-inline: auto;
 }
-.lh-narrow {
-  max-width: 48rem;
+.lh-wide.lh-narrow {
+  width: min(100% - 2.5rem, 50rem);
+  margin-left: max(1.25rem, calc(50% - 37rem));
 }
-[data-demo="fitness"] :is(.lh-h1, .lh-h2, .lh-h3, .lh-name, .lh-fact-num, .lh-step-num, .lh-initials, .lh-amount, .lh-plan-name, .lh-button, .lh-header-link, .lh-phone, .lh-table th, .lh-faq summary) {
+[data-demo="fitness"] :is(.lh-h1, .lh-h2, .lh-h3, .lh-name, .lh-fact-num, .lh-plate-num, .lh-initials, .lh-amount, .lh-plan-name, .lh-button, .lh-header-link, .lh-phone, .lh-table th, .lh-faq summary, .lh-dawn-line, .lh-legend, .lh-cls) {
   font-family: var(--demo-display);
-  font-weight: 700;
+  font-weight: 800;
 }
 .lh-h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 8.6vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .lh-h2 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2rem, 5.4vw, 3.4rem);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(2.1rem, 5.2vw, 3.75rem);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 .lh-h3 {
   margin: 0 0 0.4rem;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .lh-p {
   margin: 0 0 1rem;
   max-width: 40rem;
 }
 .lh-section {
-  padding: clamp(3.25rem, 8vw, 6rem) 0;
+  padding: clamp(4rem, 8vw, 6rem) 0;
 }
 .lh-tint {
   background: var(--demo-tint);
@@ -74,24 +102,32 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 .lh-header,
 .lh-hero,
 .lh-footer {
-  background: #1b1b1d;
-  color: #f4f1ea;
+  background: var(--lh-charcoal);
+  color: var(--lh-chalk);
 }
 .lh-dark :focus-visible,
 .lh-header :focus-visible,
-.lh-hero .lh-hero-top :focus-visible,
+.lh-hero :focus-visible,
 .lh-footer :focus-visible {
-  outline-color: #ff5a1f;
+  outline-color: var(--lh-orange);
 }
 .lh-dark a,
 .lh-footer a,
-.lh-hero-top a {
+.lh-hero a {
   color: inherit;
 }
 
-/* Header */
+/* Header: the name, and four plate-colored segments as the one rule above it. */
 .lh-header {
-  border-top: 0.5rem solid #ff5a1f;
+  position: relative;
+  padding-top: 0.5rem;
+}
+.lh-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.5rem;
+  background: linear-gradient(90deg, var(--lh-green) 0 25%, var(--lh-blue) 25% 50%, var(--lh-red) 50% 75%, var(--lh-yellow) 75% 100%);
 }
 .lh-header-in {
   display: flex;
@@ -99,60 +135,75 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  width: min(100% - 2.5rem, 72rem);
+  width: min(100% - 2.5rem, 74rem);
   margin-inline: auto;
-  padding: 1rem 0;
+  padding: 0.9rem 0;
 }
 .lh-name {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 .lh-place {
-  margin: 0.3rem 0 0;
+  margin: 0.35rem 0 0;
   font-size: 0.875rem;
-  color: #cfcac0;
+  color: var(--lh-soft);
 }
 .lh-header-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   padding: 0 1.1rem;
-  border: 2px solid #f4f1ea;
-  color: #f4f1ea;
+  border: 2px solid var(--lh-chalk);
+  color: var(--lh-chalk);
+  font-size: 0.9375rem;
   text-decoration: none;
   transition: background-color var(--duration-feedback) var(--ease-site), color var(--duration-feedback) var(--ease-site);
 }
 .lh-header-link:hover {
-  background: #f4f1ea;
-  color: #1b1b1d;
+  background: var(--lh-chalk);
+  color: var(--lh-charcoal);
 }
 
-/* Hero */
+/* Hero: full-bleed photo, the headline set low over it, the numbers in a ruled strip under it. */
 .lh-hero {
-  padding: clamp(2.75rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(34rem, 62vw, 50rem);
+  overflow: hidden;
 }
-.lh-hero-top {
-  display: grid;
-  gap: 2.5rem;
+.lh-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
 }
-@media (min-width: 62rem) {
-  .lh-hero-top {
-    grid-template-columns: minmax(0, 1fr) 15rem;
-    align-items: end;
-    gap: 4rem;
-  }
+.lh-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgb(38 40 43 / 0.96) 0%, rgb(38 40 43 / 0.82) 42%, rgb(38 40 43 / 0.35) 100%);
+}
+.lh-hero-copy {
+  padding-top: 4rem;
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
 }
 .lh-lede {
   margin: 1.5rem 0 1.75rem;
-  max-width: 36rem;
-  font-size: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: 1.5;
-  color: #e6e1d6;
+  color: var(--lh-chalk);
 }
 .lh-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
   margin: 0;
 }
 .lh-button {
@@ -162,62 +213,107 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   padding: 0 2rem;
   background: var(--demo-accent);
   color: var(--demo-accent-ink);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  transition: background-color var(--duration-feedback) var(--ease-site);
+  transition: background-color var(--duration-feedback) var(--ease-site), transform var(--duration-feedback) var(--ease-site);
 }
-.lh-hero-top a.lh-button {
+.lh-hero a.lh-button,
+.lh-dark a.lh-button {
   color: var(--demo-accent-ink);
 }
 .lh-button:hover {
   background: var(--demo-accent-deep);
 }
+.lh-button:active {
+  transform: translateY(2px);
+}
 .lh-note {
-  margin: 0.9rem 0 0;
   font-size: 0.9375rem;
-  color: #cfcac0;
+  color: var(--lh-soft);
 }
 .lh-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2.5rem;
-  margin: 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+  margin: 0 auto;
+  padding: 1.25rem 0 clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 2px solid var(--lh-iron);
   list-style: none;
-}
-@media (min-width: 62rem) {
-  .lh-facts {
-    flex-direction: column;
-    gap: 1.75rem;
-  }
 }
 .lh-facts li {
   display: grid;
-  gap: 0.1rem;
+  align-content: start;
+  gap: 0.25rem;
 }
 .lh-fact-num {
-  font-size: clamp(3.5rem, 8vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: #ff5a1f;
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--lh-orange);
 }
 .lh-fact-label {
-  font-size: 0.9375rem;
-  color: #e6e1d6;
+  max-width: 14rem;
+  font-size: clamp(0.8125rem, 1.4vw, 0.9375rem);
+  color: var(--lh-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lh-in {
+    animation: lh-slide-up var(--demo-arrive-duration) var(--demo-arrive-ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .lh-in[data-i="1"] { --i: 1; }
+  .lh-in[data-i="2"] { --i: 2; }
+  .lh-in[data-i="3"] { --i: 3; }
+  .lh-in[data-i="4"] { --i: 4;
+  }
+}
+@keyframes lh-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* The schedule: an off-white panel; a real table that scrolls sideways in a labelled region on a phone. */
-.lh-schedule {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  background: #f4f1ea;
-  color: #1b1b1d;
+/* The class board: a whiteboard in a charcoal frame. A real table; a phone scrolls it sideways in a labelled region. */
+.lh-boardsec {
+  background: var(--lh-chalk);
 }
-.lh-schedule .lh-schedule-h {
-  margin-bottom: 0.4rem;
+.lh-board {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: #fbfbf8;
+  border: 10px solid var(--lh-charcoal);
+  box-shadow: 8px 8px 0 var(--lh-iron);
+}
+.lh-legend-label {
+  margin: 0 0 0.75rem;
+  max-width: 40rem;
+  color: var(--demo-ink-soft);
+  font-size: 0.9375rem;
+}
+.lh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.lh-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
 }
 .lh-hint {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   font-size: 0.875rem;
   color: var(--demo-ink-soft);
 }
@@ -228,66 +324,215 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 }
 .lh-scroll {
   overflow-x: auto;
-  border-top: 4px solid #1b1b1d;
+  padding: 0 0 0.25rem;
 }
 .lh-scroll:focus-visible {
-  outline: 3px solid #1b1b1d;
-  outline-offset: 2px;
+  outline: 3px solid var(--lh-charcoal);
+  outline-offset: 3px;
 }
 .lh-table {
   width: 100%;
-  min-width: 36rem;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
+  min-width: 46rem;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 .lh-table caption {
-  padding: 0.75rem 0;
+  padding: 0 0 0.75rem;
   text-align: left;
   font-size: 0.875rem;
   color: var(--demo-ink-soft);
 }
 .lh-table th,
 .lh-table td {
-  padding: 0.8rem 0.6rem;
+  padding: 0;
   text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid #b9b3a6;
+  vertical-align: middle;
 }
 .lh-table thead th {
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-bottom: 3px solid #1b1b1d;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  border-bottom: 4px solid var(--lh-charcoal);
 }
-.lh-table tbody th {
-  font-size: 1.125rem;
-  white-space: nowrap;
-  background: #f4f1ea;
-}
-.lh-table thead th:first-child,
 .lh-table tbody th {
   position: sticky;
   left: 0;
-  background: #f4f1ea;
+  z-index: 1;
+  padding: 0 0.75rem 0 0;
+  background: #fbfbf8;
+  font-size: 1rem;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
 }
-.lh-table tbody tr:nth-child(even) td {
-  background: #ebe7dc;
+.lh-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: #fbfbf8;
+  z-index: 1;
+}
+.lh-table td {
+  padding: 6px;
+  border-bottom: 1px solid #cfcec7;
+}
+.lh-table tbody tr:last-child td,
+.lh-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.lh-table tbody th {
+  border-bottom: 1px solid #cfcec7;
+}
+.lh-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.lh-table [data-today] {
+  background: rgb(255 106 26 / 0.16);
+}
+.lh-table thead th[data-today] {
+  background: var(--lh-orange);
+  color: var(--lh-charcoal);
+}
+.lh-table thead th[data-today]::after {
+  content: " today";
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lh-tray {
+  height: 0.9rem;
+  margin: 1rem -0.5rem -0.5rem;
+  background: var(--lh-iron);
+  position: relative;
+}
+.lh-tray::after {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  top: -0.35rem;
+  width: 4.5rem;
+  height: 0.5rem;
+  background: var(--lh-orange);
 }
 .lh-table-note {
-  margin: 1rem 0 0;
-  font-size: 0.9375rem;
+  margin: 1.75rem 0 0;
+  max-width: 44rem;
   color: var(--demo-ink-soft);
 }
 
-/* The room */
+/* A class: its plate color, its shape and its name. Closed is plain text. */
+.lh-cls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.lh-k-foundations {
+  background: var(--lh-green);
+  color: #ffffff;
+}
+.lh-k-squat {
+  background: var(--lh-blue);
+  color: var(--lh-chalk);
+}
+.lh-k-red {
+  background: var(--lh-red);
+  color: var(--lh-chalk);
+}
+.lh-k-full {
+  background: var(--lh-yellow);
+  color: var(--lh-charcoal);
+}
+.lh-k-other {
+  background: var(--lh-iron);
+  color: var(--lh-chalk);
+}
+.lh-k-closed {
+  background: transparent;
+  color: var(--demo-ink-soft);
+  font-weight: 700;
+}
+.lh-k-closed .lh-glyph {
+  display: none;
+}
+.lh-legend .lh-k-closed {
+  display: none;
+}
+/* The shape that goes with each color: circle, square, triangle, diamond. */
+.lh-glyph {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: currentcolor;
+}
+.lh-k-foundations .lh-glyph {
+  border-radius: 50%;
+}
+.lh-k-red .lh-glyph {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.lh-k-full .lh-glyph {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.lh-k-other .lh-glyph {
+  height: 0.2rem;
+}
+/* Foundations is circled in orange, as a coach would on the board. */
+.lh-cls.lh-k-foundations::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--lh-orange);
+  pointer-events: none;
+}
+html.js .lh-cls.lh-k-foundations::after {
+  transition: opacity 260ms var(--demo-arrive-ease), transform 260ms var(--demo-arrive-ease);
+  transition-delay: calc(var(--n, 0) * 60ms + 240ms);
+}
+.lh-cls[data-n="0"] { --n: 0; }
+.lh-cls[data-n="1"] { --n: 1; }
+.lh-cls[data-n="2"] { --n: 2; }
+.lh-cls[data-n="3"] { --n: 3; }
+.lh-cls[data-n="4"] { --n: 4; }
+.lh-cls[data-n="5"] { --n: 5; }
+.lh-cls[data-n="6"] { --n: 6; }
+.lh-cls[data-n="7"] { --n: 7; }
+.lh-cls[data-n="8"] { --n: 8; }
+.lh-cls[data-n="9"] { --n: 9; }
+.lh-cls[data-n="10"] { --n: 10; }
+.lh-cls[data-n="11"] { --n: 11; }
+.lh-cls[data-n="12"] { --n: 12; }
+.lh-cls[data-n="13"] { --n: 13; }
+.lh-cls[data-n="14"] { --n: 14; }
+.lh-cls[data-n="15"] { --n: 15; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .lh-board:not([data-arrived]) .lh-cls.lh-k-foundations::after {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+/* The room: three tall photos, hard-edged. */
+.lh-room {
+  background: var(--lh-chalk);
+  padding-top: 0;
+}
 .lh-room-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 @media (min-width: 44rem) {
   .lh-room-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
+  }
+  .lh-room-grid figure:nth-child(2) {
+    margin-top: 2.5rem;
   }
 }
 .lh-room figure {
@@ -302,89 +547,166 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   }
 }
 .lh-room figcaption {
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
+  max-width: 20rem;
   font-size: 0.9375rem;
   color: var(--demo-ink-soft);
 }
 .lh-art .lh-f-wall {
-  fill: #2a2a2d;
+  fill: #2c3033;
 }
 .lh-art .lh-f-floor {
-  fill: #3b3a3d;
+  fill: #3a3f43;
 }
 .lh-art .lh-f-steel {
-  fill: #8c8a86;
+  fill: #8a9096;
+}
+.lh-art .lh-f-steel-2 {
+  fill: #5b6066;
 }
 .lh-art .lh-f-bar {
-  fill: #cfcac0;
+  fill: #cdd0d2;
 }
 .lh-art .lh-f-plate {
-  fill: #111112;
+  fill: #151617;
 }
 .lh-art .lh-f-plate-2 {
-  fill: #4a4a4e;
+  fill: #4b5156;
 }
 .lh-art .lh-f-hot {
-  fill: #ff5a1f;
+  fill: #ff6a1a;
 }
 .lh-art .lh-f-bench {
-  fill: #4a4a4e;
+  fill: #4b5156;
 }
 .lh-art .lh-f-chalk {
-  fill: #f4f1ea;
+  fill: #f2f1ec;
+}
+.lh-art .lh-f-dust {
+  fill: #d9d8d1;
+}
+.lh-art .lh-f-hand {
+  fill: #7d8389;
 }
 .lh-art .lh-f-chalk-shadow {
-  fill: #151516;
+  fill: #1c1e20;
 }
 .lh-art .lh-f-window {
-  fill: #f1dcc0;
+  fill: #cfd6dc;
 }
 .lh-art .lh-f-light {
-  fill: #5c564d;
+  fill: #4a5156;
+}
+.lh-art .lh-f-ring {
+  fill: rgb(0 0 0 / 0.18);
+}
+.lh-art .lh-f-p-green {
+  fill: #2e7d4f;
+}
+.lh-art .lh-f-p-red {
+  fill: #b23a32;
+}
+.lh-art .lh-f-p-blue {
+  fill: #2457a6;
+}
+.lh-art .lh-f-p-yellow {
+  fill: #e2b93b;
 }
 
-/* Steps */
+/* The dawn band between the room and the steps. */
+.lh-dawn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(16rem, 36vw, 28rem);
+  background: var(--lh-charcoal);
+  color: var(--lh-chalk);
+  overflow: hidden;
+}
+.lh-dawn-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.lh-dawn-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgb(38 40 43 / 0.92) 0%, rgb(38 40 43 / 0.2) 70%);
+}
+.lh-dawn-line {
+  margin-block: 0;
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 40rem;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* Steps: four bumper plates in the plate colors, each with its number. */
 .lh-steps-intro {
-  color: #e6e1d6;
+  color: var(--lh-soft);
 }
 .lh-step-list {
   margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0;
+  gap: 2rem;
+}
+@media (min-width: 44rem) {
+  .lh-step-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 66rem) {
+  .lh-step-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
 }
 .lh-step-list li {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-content: start;
   gap: 1rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid #5a5a5e;
 }
-@media (min-width: 44rem) {
-  .lh-step-list li {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .lh-step-list li > div {
-    max-width: 40rem;
-  }
+.lh-plate {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: var(--lh-green);
+  box-shadow: inset 0 0 0 0.45rem rgb(0 0 0 / 0.18);
+  color: #ffffff;
 }
-.lh-step-num {
-  font-size: clamp(3.5rem, 9vw, 6rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: #ff5a1f;
+.lh-step-list li:nth-child(2) .lh-plate {
+  background: var(--lh-blue);
+  color: var(--lh-chalk);
+}
+.lh-step-list li:nth-child(3) .lh-plate {
+  background: var(--lh-red);
+  color: var(--lh-chalk);
+}
+.lh-step-list li:nth-child(4) .lh-plate {
+  background: var(--lh-yellow);
+  color: var(--lh-charcoal);
+}
+.lh-plate-num {
+  font-size: 3.25rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 .lh-step-list p {
   margin: 0;
-  color: #e6e1d6;
+  color: var(--lh-soft);
 }
 
-/* Coaches */
+/* Coaches: initials in hard squares. */
 .lh-coaches {
   display: grid;
-  gap: 2rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -392,8 +714,13 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 @media (min-width: 44rem) {
   .lh-coaches {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
+}
+.lh-coaches li {
+  padding: 1.5rem;
+  background: #fbfbf8;
+  border: 2px solid var(--lh-charcoal);
 }
 .lh-coaches p {
   margin: 0;
@@ -402,20 +729,23 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 .lh-initials {
   display: grid;
   place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  margin-bottom: 1rem;
-  background: #1b1b1d;
-  color: #ff5a1f;
-  font-size: 2.25rem;
-  letter-spacing: -0.02em;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1.25rem;
+  background: var(--lh-charcoal);
+  color: var(--lh-chalk);
+  font-size: 2.5rem;
+  letter-spacing: -0.05em;
 }
 .lh-coaches li:nth-child(2) .lh-initials {
-  background: #ff5a1f;
-  color: #1b1b1d;
+  background: var(--lh-orange);
+  color: var(--lh-charcoal);
+}
+.lh-coaches li:nth-child(3) .lh-initials {
+  background: var(--lh-iron);
 }
 
-/* Prices */
+/* Prices: huge numerals. */
 .lh-plans {
   display: grid;
   gap: 1.25rem;
@@ -430,30 +760,30 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 }
 .lh-plans li {
   padding: 1.5rem;
-  background: #f4f1ea;
-  border-top: 6px solid #1b1b1d;
+  background: var(--lh-chalk);
+  border-top: 8px solid var(--lh-charcoal);
 }
 .lh-plans li:first-child {
-  background: #1b1b1d;
-  color: #f4f1ea;
-  border-top-color: #ff5a1f;
+  background: var(--lh-charcoal);
+  color: var(--lh-chalk);
+  border-top-color: var(--lh-orange);
 }
 .lh-plan-name {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
 }
 .lh-plan-price {
-  margin: 0.75rem 0 0.5rem;
+  margin: 0.75rem 0 0.75rem;
 }
 .lh-amount {
-  font-size: clamp(3.5rem, 7vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.75rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
 }
 .lh-plans li:first-child .lh-amount {
-  color: #ff5a1f;
+  color: var(--lh-orange);
 }
 .lh-per {
   font-size: 1rem;
@@ -462,19 +792,19 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   margin: 0;
 }
 .lh-plan-note {
-  margin: 1.5rem 0 0;
+  margin: 2rem 0 0;
   color: var(--demo-ink-soft);
 }
 
 /* What to bring and parking */
 .lh-visit {
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
 }
 @media (min-width: 52rem) {
   .lh-visit {
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: 5rem;
   }
 }
 .lh-checks {
@@ -482,11 +812,11 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 .lh-checks li {
   position: relative;
-  padding-left: 2rem;
+  padding-left: 2.25rem;
 }
 .lh-checks li::before {
   content: "";
@@ -495,28 +825,33 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   top: 0.35rem;
   width: 1rem;
   height: 1rem;
-  border: 3px solid #1b1b1d;
-  background: #ff5a1f;
+  border: 3px solid var(--lh-charcoal);
+  background: var(--lh-orange);
 }
 
 /* Questions */
 .lh-faq details {
-  border-top: 2px solid #1b1b1d;
+  border-top: 3px solid var(--lh-charcoal);
 }
 .lh-faq details:last-child {
-  border-bottom: 2px solid #1b1b1d;
+  border-bottom: 3px solid var(--lh-charcoal);
 }
 .lh-faq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 3.5rem;
+  min-height: 3.75rem;
   padding: 0.75rem 0;
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   line-height: 1.25;
+  letter-spacing: -0.02em;
   cursor: pointer;
   list-style: none;
+  transition: background-color var(--duration-feedback) var(--ease-site);
+}
+.lh-faq summary:hover {
+  background: rgb(38 40 43 / 0.06);
 }
 .lh-faq summary::-webkit-details-marker {
   display: none;
@@ -538,26 +873,26 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 /* Booking */
 .lh-book-grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
 }
 @media (min-width: 56rem) {
   .lh-book-grid {
-    grid-template-columns: 1fr 26rem;
+    grid-template-columns: 1fr 27rem;
     gap: 4rem;
     align-items: start;
   }
 }
 .lh-book .lh-p {
-  color: #e6e1d6;
+  color: var(--lh-soft);
 }
 .lh-phone {
   margin: 1.5rem 0 0.25rem;
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(2rem, 6vw, 3.25rem);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 .lh-phone a {
-  color: #ff5a1f;
+  color: var(--lh-orange);
   text-decoration: none;
 }
 .lh-mail {
@@ -566,20 +901,36 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 }
 .lh-card {
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: #f4f1ea;
-  color: #1b1b1d;
+  background: var(--lh-chalk);
+  color: var(--lh-charcoal);
+  border-top: 8px solid var(--lh-orange);
 }
 .lh-card .lh-h3 {
   font-size: 1.6rem;
 }
 .lh-card :focus-visible {
-  outline-color: #1b1b1d;
+  outline-color: var(--lh-charcoal);
+}
+.lh-card .demo-button {
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  font-family: var(--demo-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: var(--lh-orange);
+}
+.lh-card .demo-button:active {
+  transform: translateY(2px);
+}
+.lh-card .demo-radio:has(input:checked),
+.lh-card .demo-check:has(input:checked) {
+  border-color: var(--lh-charcoal);
 }
 
 /* Footer */
 .lh-footer {
   padding: 2.5rem 0 2rem;
-  border-top: 0.5rem solid #ff5a1f;
+  border-top: 0.5rem solid var(--lh-orange);
 }
 .lh-footer-in {
   display: flex;
@@ -602,5 +953,5 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 .lh-health {
   margin: 1.25rem auto 0;
   font-size: 0.9375rem;
-  color: #cfcac0;
+  color: var(--lh-soft);
 }

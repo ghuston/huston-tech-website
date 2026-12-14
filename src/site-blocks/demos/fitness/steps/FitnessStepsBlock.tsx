@@ -8,7 +8,7 @@ export function FitnessStepsBlock({ content, anchor, headingId, primary }: Block
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-steps">
       <div className="lh-wide">
-        <Heading id={headingId} className="lh-h2" {...field("/heading")}>
+        <Heading id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </Heading>
         <p className="lh-p lh-steps-intro" {...field("/intro")}>
@@ -16,9 +16,9 @@ export function FitnessStepsBlock({ content, anchor, headingId, primary }: Block
         </p>
         <ol className="lh-step-list">
           {content.steps.map((step, index) => (
-            <li key={index}>
-              <span className="lh-step-num" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
+            <li key={index} data-arrive="rise" data-arrive-step={index + 1}>
+              <span className="lh-plate" aria-hidden="true">
+                <span className="lh-plate-num">{index + 1}</span>
               </span>
               <div>
                 <h3 className="lh-h3" {...field(`/steps/${index}/title`)}>
