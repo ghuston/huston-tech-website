@@ -14,6 +14,8 @@ import { TherapyQuestionsBlock } from "./therapy/questions/TherapyQuestionsBlock
 import { TherapyStepsBlock } from "./therapy/steps/TherapyStepsBlock";
 import { FitnessHeaderBlock } from "./fitness/header/FitnessHeaderBlock";
 import { FitnessHeroBlock } from "./fitness/hero/FitnessHeroBlock";
+import { FitnessBoardBlock } from "./fitness/board/FitnessBoardBlock";
+import { FitnessDawnBlock } from "./fitness/dawn/FitnessDawnBlock";
 import { FitnessRoomBlock } from "./fitness/room/FitnessRoomBlock";
 import { FitnessStepsBlock } from "./fitness/steps/FitnessStepsBlock";
 import { FitnessCoachesBlock } from "./fitness/coaches/FitnessCoachesBlock";
@@ -25,8 +27,8 @@ import { FitnessFooterBlock } from "./fitness/footer/FitnessFooterBlock";
 
 import { HomeServicesHeaderBlock } from "./home-services/header/HomeServicesHeaderBlock";
 import { HomeServicesHeroBlock } from "./home-services/hero/HomeServicesHeroBlock";
-import { HomeServicesLeadBlock } from "./home-services/lead/HomeServicesLeadBlock";
-import { HomeServicesRoomBlock } from "./home-services/room/HomeServicesRoomBlock";
+import { HomeServicesChooserBlock } from "./home-services/chooser/HomeServicesChooserBlock";
+import { HomeServicesGalleryBlock } from "./home-services/gallery/HomeServicesGalleryBlock";
 import { HomeServicesStepsBlock } from "./home-services/steps/HomeServicesStepsBlock";
 import { HomeServicesShowroomBlock } from "./home-services/showroom/HomeServicesShowroomBlock";
 import { HomeServicesTrustBlock } from "./home-services/trust/HomeServicesTrustBlock";
@@ -36,6 +38,7 @@ import { HomeServicesEstimateBlock } from "./home-services/estimate/HomeServices
 import { HomeServicesFooterBlock } from "./home-services/footer/HomeServicesFooterBlock";
 import { EngineeringHeaderBlock } from "./engineering/header/EngineeringHeaderBlock";
 import { EngineeringHeroBlock } from "./engineering/hero/EngineeringHeroBlock";
+import { EngineeringBandBlock } from "./engineering/band/EngineeringBandBlock";
 import { EngineeringServicesBlock } from "./engineering/services/EngineeringServicesBlock";
 import { EngineeringProcessBlock } from "./engineering/process/EngineeringProcessBlock";
 import { EngineeringProjectsBlock } from "./engineering/projects/EngineeringProjectsBlock";
@@ -59,8 +62,8 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "therapy-footer": TherapyFooterBlock,
   "home-services-header": HomeServicesHeaderBlock,
   "home-services-hero": HomeServicesHeroBlock,
-  "home-services-lead": HomeServicesLeadBlock,
-  "home-services-room": HomeServicesRoomBlock,
+  "home-services-chooser": HomeServicesChooserBlock,
+  "home-services-gallery": HomeServicesGalleryBlock,
   "home-services-steps": HomeServicesStepsBlock,
   "home-services-showroom": HomeServicesShowroomBlock,
   "home-services-trust": HomeServicesTrustBlock,
@@ -70,7 +73,9 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "home-services-footer": HomeServicesFooterBlock,
   "fitness-header": FitnessHeaderBlock,
   "fitness-hero": FitnessHeroBlock,
+  "fitness-board": FitnessBoardBlock,
   "fitness-room": FitnessRoomBlock,
+  "fitness-dawn": FitnessDawnBlock,
   "fitness-steps": FitnessStepsBlock,
   "fitness-coaches": FitnessCoachesBlock,
   "fitness-prices": FitnessPricesBlock,
@@ -80,6 +85,7 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "fitness-footer": FitnessFooterBlock,
   "engineering-header": EngineeringHeaderBlock,
   "engineering-hero": EngineeringHeroBlock,
+  "engineering-band": EngineeringBandBlock,
   "engineering-services": EngineeringServicesBlock,
   "engineering-process": EngineeringProcessBlock,
   "engineering-projects": EngineeringProjectsBlock,

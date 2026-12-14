@@ -3,6 +3,8 @@ import { EnterObserver } from "@/blocks/EnterObserver";
 import { registry } from "@/blocks/definitions";
 import type { AnyBlockDefinition, BlockInstance, PageData } from "@/blocks/schema";
 import { pageMark } from "@/edit-mode/markers";
+import { DEMO_FONT_CLASSES } from "./fonts";
+import { DemoMotion } from "./shared/DemoMotion";
 import "./demos.css";
 
 const definitions = new Map<string, AnyBlockDefinition>(registry.map((def) => [def.type, def]));
@@ -16,10 +18,11 @@ type Entry = { block: BlockInstance; fileIndex: number; index: number; def: AnyB
  * folder) cover the page edge to edge. The page validator keeps the blocks in that order.
  */
 export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }) {
-  const entries: Entry[] = page.blocks.flatMap((block, fileIndex) => {
+  const known = page.blocks.flatMap((block, fileIndex) => {
     const def = definitions.get(block.type);
-    return def === undefined ? [] : [{ block, fileIndex, index: fileIndex, def }];
+    return def === undefined ? [] : [{ block, fileIndex, def }];
   });
+  const entries: Entry[] = known.map((entry, index) => ({ ...entry, index }));
   const region = (name: "top" | "main" | "bottom") => entries.filter(({ def }) => def.placement.demo === name);
   const firstMain = region("main")[0];
   const view = ({ block, fileIndex, index }: Entry) => (
@@ -34,12 +37,13 @@ export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }
     />
   );
   return (
-    <div data-demo={page.demo.id} className="demo-root" {...pageMark(page.path)}>
+    <div data-demo={page.demo.id} className={`demo-root ${DEMO_FONT_CLASSES[page.demo.id] ?? ""}`} {...pageMark(page.path)}>
       {region("top").map(view)}
       <main id="main" tabIndex={-1} className="demo-main">
         {region("main").map(view)}
       </main>
       {region("bottom").map(view)}
+      <DemoMotion />
       {entries.some(({ index, def }) => index > 0 && def.motion.entrance !== "none") ? <EnterObserver /> : null}
     </div>
   );

@@ -2,15 +2,18 @@ import { Text } from "@/components/ui/Text";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
+import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyFeesDefinition } from "./definition";
 
 export function TherapyFeesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyFeesDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="ss-section ss-band">
-      <div className="ss-col">
-        <h2 id={headingId} className="ss-h2" {...field("/heading")}>
-          {content.heading}
-        </h2>
+      <div className="ss-wide ss-split" data-arrive="fade">
+        <MarkedHeading>
+          <h2 id={headingId} className="ss-h2" {...field("/heading")}>
+            {content.heading}
+          </h2>
+        </MarkedHeading>
         <dl className="ss-fees">
           {content.rows.map((row, index) => (
             <div key={index}>

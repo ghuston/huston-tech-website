@@ -7,10 +7,10 @@ export function HomeServicesFaqBlock({ content, anchor, headingId }: BlockProps<
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-faq-section">
       <div className="hs-wide hs-faq-grid">
-        <h2 id={headingId} className="hs-h2" {...field("/heading")}>
+        <h2 id={headingId} className="hs-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
-        <div className="hs-faq">
+        <div className="hs-faq" data-arrive="rise" data-arrive-step="2">
           {content.items.map((item, index) => (
             <details key={index}>
               <summary>

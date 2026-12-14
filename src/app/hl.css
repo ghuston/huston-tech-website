@@ -1549,3 +1549,28 @@
     transform: none;
   }
 }
+
+/* ---- /demos showcase: the page screenshot pans down through its frame on hover or focus (the visitor's own action; nothing on load) ---- */
+.demo-pan {
+  container-type: size;
+}
+.demo-pan__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-pan__slide {
+    transition: transform var(--duration-pan) linear;
+    will-change: transform;
+  }
+  .demo-frame:is(:hover, :has(:focus-visible)) .demo-pan__slide {
+    transform: translateY(calc(100cqh - 100%));
+  }
+}
+
+/* On /demos the closing glow reaches up over the text sections above it and washes their lines out; keep those sections' text above it. */
+main:has([data-block="demos-index"]) [data-block="text-section"] {
+  position: relative;
+  z-index: 1;
+}

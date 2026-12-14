@@ -19,6 +19,7 @@ site is not: it has its own look, its own header and footer, a slim honesty ribb
 - **Not indexed.** `noindex` meta, out of `indexableRoutes` (the sitemap) and the shared Lighthouse audit, in
   `noindexRoutes` (so the accessibility scan covers them), and an `X-Robots-Tag: noindex` header for `/demos/*`
   (`extraHeaderBlocks` in `site.config.ts`; `/demos/*` does not match `/demos`, the index, which is indexed). No JSON-LD.
+- **Fonts and motion.** `fonts.ts` loads each demo's display font(s) as CSS variables (`--demo-font-therapy`, `-fitness`, `-engineering`, `-home-services`, `-home-services-body`); `DemoPage` puts only the current demo's on its wrapper. `shared/motion.css` and `DemoMotion` give `data-arrive="fade|rise|slide"` (with `data-arrive-step="1"` to `"8"` for a stagger), `.demo-press` and `.demo-lift`; start frames exist only under `html.demo-arrive` (set by DemoMotion in the same effect that releases what is already in view, so a failed script hides nothing) with no-preference motion; elements added later are watched too.
 - **Styles.** One CSS file per demo, `src/site-blocks/demos/<id>/<id>.css`, scoped to `[data-demo="<id>"]`, defining the
   palette and type as `--demo-*` variables; `shared/shared.css` (ribbon, form, photo slot) reads only those. They are
   listed in `demos.css`, which `DemoPage.tsx` imports, so the CSS loads on `/demos/<id>` pages only. The skip link and the
@@ -29,6 +30,15 @@ site is not: it has its own look, its own header and footer, a slim honesty ribb
 - **Edit mode.** Every text, button label and photo field is marked, so "Try editing this site" (`?try-it`) works on
   every demo (`out/_try-it/pages/demos--<id>.json` is written for every live page file). Success words are
   `editInPlace: false` (they only exist after a submit).
+
+## The index (/demos)
+
+Each sample shows in a large browser frame holding a full-page screenshot of its real page; the picture pans down through the page
+on hover and on keyboard focus of the frame's link (CSS transform only, `--duration-pan`, off under reduced motion). The pictures are
+`public/images/demos-index/<id>.webp` (1280 wide, top 3200 px) and `<id>-640.webp` (phones), with their sizes in
+`src/content/demos-previews.json`. **After any sample page changes, rebuild and rerun `npm run build` then `npm run demos:previews`**
+(`scripts/demos-previews.mjs`: serves `out/`, photographs each live `demos--<id>.json` page at 1280 x 800 with reduced motion), and commit
+the new files. A live iframe is not used: it would need loosening `frame-ancestors 'none'`.
 
 ## Folders
 
@@ -47,18 +57,19 @@ public/images/demos/<id>/                    the demo's photos
 
 ## Photo slots
 
-Real photos could not be downloaded (unsplash.com was blocked; `docs/stock-photos-approved.json` is empty). Each slot draws
-a designed, decorative placeholder (`DemoPhoto`, `<id>/art/Art.tsx`). To fill one: put the file in
-`public/images/demos/<id>/`, then set the block's `image` field in the page file to `{ "src": "...", "alt": "..." }`
-(alt text must describe the picture). The photo then replaces the placeholder and becomes tappable in Edit mode. Strip
-camera data first (`npm run strip:images`).
+Each demo photo is a named slot in `src/content/photo-slots.json` (id `<demo>/<name>`, file `/images/demos/<demo>/<name>.webp`, size,
+shape, alt text, a candidate photo page and a note). `docs/demo-photos.md` (`npm run photos:list`; `check:content` fails when it is
+stale) is the shopping list: for each slot, the name to save as, the folder, the size, the candidate and what it shows.
 
-| Demo | Page block | Slot (`data-slot`) | File it takes | Size | Shape |
-| --- | --- | --- | --- | --- | --- |
-| therapy | `therapy-hero` | `therapy/hero` | `public/images/demos/therapy/chair-window.jpg` | 1800 x 1013 | 16:9 (4:3 on a phone) |
-| therapy | `therapy-steps` | `therapy/cups` | `public/images/demos/therapy/two-cups.jpg` | 1800 x 686 | 21:8 (4:3 on a phone) |
+1. Save the downloaded photo as `incoming/demos/<demo>/<name>.jpg` (any of jpg, jpeg, png, webp).
+2. `npm run place:photos` crops it to the slot's size, writes a WebP under 450 KB with no camera data to
+   `public/images/demos/<demo>/<name>.webp` and records it in `docs/photo-log.md`.
+3. `npm run photos:list`, then build. Nothing in a page file changes.
 
-The therapy about block shows a designed initials block (never a face), so it has no slot.
+A block draws a slot with `DemoPhoto` and its `slotId`: the page's `image` field when it is set, else the placed file (with the slot's
+alt text), else the demo's own designed placeholder (`<id>/art/Art.tsx`, decorative). `data-slot` names the slot in the page. A 2:1 or
+20:9 slot is listed as 16:9 in the file (the nearest shape the list supports) and its note gives the size it is shown at; the demo's
+CSS sets the real box. The therapy about block shows a designed initials block (never a face), so it has no slot.
 
 ## Move a demo to its own repo
 

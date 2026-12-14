@@ -2763,13 +2763,13 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 
 ## Sample sites (`demos-index`)
 
-A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Cards in a grid, two across on a wide screen.
+- `default` (default): One large framed screenshot per sample, alternating sides on a wide screen.
 
 **Fields** (inside `content`):
 
@@ -2922,7 +2922,7 @@ The sample therapist's header: the practice name, the full license line and one 
 
 ## Couples therapy opening (`therapy-hero`)
 
-The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).
+The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -2938,7 +2938,7 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | `intro` | Sentence under the headline | yes | up to 160 characters |
 | `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 120 characters |
-| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -2992,13 +2992,13 @@ A heading and four or five short moments couples will recognize, set as lines be
 
 ## Couples therapy letter (`therapy-letter`)
 
-A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.
+A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): On a band of blush sand, in the reading column.
+- `default` (default): On an oat band: the letter in the reading column, the photo beside it (below it on a phone).
 
 **Fields** (inside `content`):
 
@@ -3006,6 +3006,7 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+| `image` | Photo: a plant on a sunlit sill | no | a picture under /images/ with real alt text, shape 4:5 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3039,7 +3040,7 @@ How it works as three steps in order, each with its length in oversized serif fi
 | `steps[].length` | Length (such as 15 min) | yes | up to 16 characters |
 | `steps[].title` | Title | yes | up to 60 characters |
 | `steps[].text` | Words | yes | up to 360 characters |
-| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3175,7 +3176,7 @@ A heading and a handful of questions that open to show their answers. Works with
 
 ## Couples therapy contact (`therapy-contact`)
 
-The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3203,6 +3204,7 @@ The one place to book: a heading, a tap-to-call number, a short form that sends 
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
+| `image` | Photo: a quiet path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
 | `nextHeading` | Heading for the next steps | yes | up to 40 characters |
 | `next` | What happens next | yes | 2 to 5 items, each up to 240 characters |
 
@@ -3314,13 +3316,13 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 ## Strength studio opening and schedule (`fitness-hero`)
 
-The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.
+The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Charcoal band, heavy headline, orange action; the schedule sits in an off-white panel below.
+- `default` (default): Full-width photo, heavy headline set low over it, orange action, three big numbers in a ruled strip.
 
 **Fields** (inside `content`):
 
@@ -3330,22 +3332,12 @@ The sample studio's opening: a headline, one sentence, the one action, three big
 | `intro` | Sentence under the headline | yes | up to 200 characters |
 | `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 120 characters |
+| `image` | Photo behind the headline | no | a picture under /images/ with real alt text, shape 16:9 |
 | `facts` | Big numbers | yes | 2 to 3 items |
 | `facts[].number` | Number | yes | up to 6 characters |
 | `facts[].label` | What it counts | yes | up to 40 characters |
-| `scheduleHeading` | Schedule heading | yes | up to 60 characters |
-| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
-| `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 7 items |
-| `days[].text` | Day | yes | up to 12 characters |
-| `rows` | Time rows | yes | 1 to 8 items |
-| `rows[].time` | Start time | yes | up to 12 characters |
-| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
-| `rows[].cells[].text` | Class | yes | up to 18 characters |
-| `scheduleNote` | Words under the table | yes | up to 200 characters |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. The hero lines play their own entrance in the demo stylesheet.
 
 **Example:**
 
@@ -3367,8 +3359,61 @@ The sample studio's opening: a headline, one sentence, the one action, three big
       "number": "50",
       "label": "minutes"
     }
+  ]
+}
+```
+
+## Strength studio class board (`fitness-board`)
+
+The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A charcoal-framed whiteboard with a marker tray; plate-colored class tiles; the Foundations tiles are circled in orange.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `legendLabel` | Words above the key | yes | up to 80 characters |
+| `legend` | Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body | yes | 4 to 4 items |
+| `legend[].text` | Name in the key | yes | up to 24 characters |
+| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
+| `hint` | Hint for small screens | yes | up to 60 characters |
+| `timeHeader` | Heading of the time column | yes | up to 20 characters |
+| `days` | Day columns | yes | 2 to 7 items |
+| `days[].text` | Day | yes | up to 12 characters |
+| `rows` | Time rows | yes | 1 to 8 items |
+| `rows[].time` | Start time | yes | up to 12 characters |
+| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
+| `rows[].cells[].text` | Class | yes | up to 18 characters |
+| `note` | Words under the table | yes | up to 200 characters |
+
+**Motion:** No entrance motion. The board plays its own one-time moment in the demo stylesheet.
+
+**Example:**
+
+```json
+{
+  "heading": "This week's classes",
+  "legendLabel": "Each class type has its own color and shape.",
+  "legend": [
+    {
+      "text": "Foundations"
+    },
+    {
+      "text": "Squat"
+    },
+    {
+      "text": "Press, Hinge, Pull"
+    },
+    {
+      "text": "Full body"
+    }
   ],
-  "scheduleHeading": "This week's classes",
   "caption": "Class times, Monday to Saturday",
   "hint": "Swipe sideways for the rest of the week",
   "timeHeader": "Time",
@@ -3393,26 +3438,26 @@ The sample studio's opening: a headline, one sentence, the one action, three big
       ]
     }
   ],
-  "scheduleNote": "Sundays we are closed."
+  "note": "Sundays we are closed."
 }
 ```
 
 ## Strength studio room photos (`fitness-room`)
 
-Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+Photo slots of the room, in this order: the racks, the chalk, the stacked plates (designed placeholders until photos are set), each with a short caption.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Tall photos side by side on a wide screen, stacked on a phone.
+- `default` (default): Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `photos` | Photos | yes | 1 to 3 items |
+| `photos` | Photos | yes | 3 to 3 items |
 | `photos[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:5 |
 | `photos[].caption` | Caption | yes | up to 80 characters |
 
@@ -3428,12 +3473,39 @@ Photo slots of the room, in this order: the racks, the plates and chalk, the emp
       "caption": "Four racks."
     },
     {
-      "caption": "Plates and chalk."
+      "caption": "Chalk."
     },
     {
-      "caption": "The floor before class."
+      "caption": "Plates."
     }
   ]
+}
+```
+
+## Strength studio floor photo (`fitness-dawn`)
+
+A wide full-width photo of the empty training floor in early light, with one line set over it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Full-width, wide crop, the line low on the left.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 16:9 |
+| `line` | Line over the photo | yes | up to 120 characters |
+
+**Motion:** No entrance motion. The demo stylesheet gives the line its own one-time arrival.
+
+**Example:**
+
+```json
+{
+  "line": "The floor, early. This is where you'll stand first."
 }
 ```
 
@@ -3786,15 +3858,15 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 }
 ```
 
-## Home services hero chooser (`home-services-hero`)
+## Home services hero (`home-services-hero`)
 
-The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.
+The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Headline and button on cream, then three big rounded photo cards that stack on a phone.
+- `default` (default): Words on the left and a large rounded photo on the right; stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -3804,15 +3876,9 @@ The top of the page: the headline, a short promise, the one button and a chooser
 | `intro` | Words under the headline | yes | up to 300 characters |
 | `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Small line by the button | yes | up to 120 characters |
-| `chooserHeading` | Words above the three cards | yes | up to 60 characters |
-| `choices` | Cards | yes | 3 to 3 items |
-| `choices[].label` | Name of the work | yes | up to 20 characters |
-| `choices[].text` | One line | yes | up to 110 characters |
-| `choices[].more` | Link words | yes | up to 40 characters |
-| `choices[].href` | Where it jumps to | yes | a link (see Page rules) |
-| `choices[].image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Kitchen photo | no | a picture under /images/ with real alt text, shape 3:2 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
 **Example:**
 
@@ -3824,40 +3890,19 @@ The top of the page: the headline, a short promise, the one button and a chooser
     "label": "Book a free in-home estimate",
     "href": "/demos/home-services#estimate"
   },
-  "note": "Free, at your home, no obligation.",
-  "chooserHeading": "What are you planning?",
-  "choices": [
-    {
-      "label": "Floors",
-      "text": "Wood, vinyl plank and tile.",
-      "more": "See floor costs",
-      "href": "/demos/home-services#floors"
-    },
-    {
-      "label": "Kitchens",
-      "text": "New cabinets, counters and layouts.",
-      "more": "See kitchen costs",
-      "href": "/demos/home-services#kitchens"
-    },
-    {
-      "label": "Baths",
-      "text": "Showers, tubs and vanities.",
-      "more": "See bath costs",
-      "href": "/demos/home-services#baths"
-    }
-  ]
+  "note": "Free, at your home, no obligation."
 }
 ```
 
-## Home services section heading (`home-services-lead`)
+## Home services cost chooser (`home-services-chooser`)
 
-A large heading with a short paragraph that opens a part of the page, such as what things cost.
+What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
 
-**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Label, heading and paragraph on cream, left aligned.
+- `default` (default): Three large choices with a sliding marker, then a photo beside the words and prices; stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -3865,73 +3910,145 @@ A large heading with a short paragraph that opens a part of the page, such as wh
 | --- | --- | --- | --- |
 | `eyebrow` | Small label | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
-| `text` | Words | yes | up to 420 characters |
+| `text` | Words under the heading | yes | up to 420 characters |
+| `legend` | Question above the choices | yes | up to 80 characters |
+| `panels` | Choices | yes | 3 to 3 items |
+| `panels[].label` | Name of the work | yes | up to 20 characters |
+| `panels[].blurb` | One line about the work | yes | up to 110 characters |
+| `panels[].text` | Words about how it is priced | yes | up to 300 characters |
+| `panels[].rowsHeading` | Table label | yes | up to 60 characters |
+| `panels[].rows` | Price ranges | yes | 2 to 6 items |
+| `panels[].rows[].item` | What it is | yes | up to 70 characters |
+| `panels[].rows[].range` | Typical range | yes | up to 40 characters |
+| `panels[].rows[].time` | Typical time | yes | up to 40 characters |
+| `panels[].footnote` | Line under the table | yes | up to 220 characters |
+| `panels[].action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `panels[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own CSS motion; the swap runs only when the visitor chooses.
 
 **Example:**
 
 ```json
 {
   "eyebrow": "What things cost",
-  "heading": "Ranges first, a price in writing second.",
-  "text": "These are typical ranges for our area."
+  "heading": "Typical ranges first.",
+  "text": "Your exact number comes in writing.",
+  "legend": "What are you planning?",
+  "panels": [
+    {
+      "label": "Floors",
+      "blurb": "Wood, vinyl plank and tile.",
+      "text": "Priced by the square foot, installed.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Vinyl plank",
+          "range": "$5 to $9 per sq ft",
+          "time": "2 to 3 days"
+        },
+        {
+          "item": "Hardwood",
+          "range": "$9 to $16 per sq ft",
+          "time": "3 to 5 days"
+        }
+      ],
+      "footnote": "Your written quote has your exact numbers.",
+      "action": {
+        "label": "Get a floor quote",
+        "href": "/demos/home-services#estimate"
+      }
+    },
+    {
+      "label": "Kitchens",
+      "blurb": "New cabinets and counters.",
+      "text": "Priced by the job.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Refresh",
+          "range": "$15,000 to $35,000",
+          "time": "2 to 4 weeks"
+        },
+        {
+          "item": "Full remodel",
+          "range": "$90,000 to $150,000",
+          "time": "10 to 16 weeks"
+        }
+      ],
+      "footnote": "Permits are on your quote.",
+      "action": {
+        "label": "Get a kitchen quote",
+        "href": "/demos/home-services#estimate"
+      }
+    },
+    {
+      "label": "Baths",
+      "blurb": "Showers, tubs and vanities.",
+      "text": "Priced by the job too.",
+      "rowsHeading": "Typical ranges",
+      "rows": [
+        {
+          "item": "Tub to shower",
+          "range": "$8,000 to $16,000",
+          "time": "1 to 2 weeks"
+        },
+        {
+          "item": "Primary bath",
+          "range": "$30,000 to $60,000",
+          "time": "4 to 8 weeks"
+        }
+      ],
+      "footnote": "We write up any hidden damage first.",
+      "action": {
+        "label": "Get a bath quote",
+        "href": "/demos/home-services#estimate"
+      }
+    }
+  ]
 }
 ```
 
-## Home services cost card (`home-services-room`)
+## Home services detail mosaic (`home-services-gallery`)
 
-One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.
+A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 
-**Where it can go:** anywhere, up to 3 times. This is one of this site's own blocks.
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `floors` (default): Oak planks in a sunny living room.
-- `kitchens`: A green island kitchen under pendant lights.
-- `baths`: A walk-in shower with a glass panel.
+- `default` (default): One tall photo, two small ones and a wide one in a grid; two by two on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `heading` | Heading | yes | up to 40 characters |
-| `text` | Words under the heading | yes | up to 300 characters |
-| `rowsHeading` | Table label | yes | up to 60 characters |
-| `rows` | Price ranges | yes | 2 to 6 items |
-| `rows[].item` | What it is | yes | up to 70 characters |
-| `rows[].range` | Typical range | yes | up to 40 characters |
-| `rows[].time` | Typical time | yes | up to 40 characters |
-| `footnote` | Line under the table | yes | up to 220 characters |
-| `action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `heading` | Heading | yes | up to 80 characters |
+| `items` | Details | yes | 4 to 4 items |
+| `items[].caption` | Caption | yes | up to 50 characters |
+| `items[].image` | Photo | no | a picture under /images/ with real alt text, shape 1:1 |
 
-**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+**Motion:** No entrance motion. A sample site plays its own CSS motion.
 
 **Example:**
 
 ```json
 {
-  "heading": "Floors",
-  "text": "Priced by the square foot, installed.",
-  "rowsHeading": "Typical ranges",
-  "rows": [
+  "heading": "A closer look",
+  "items": [
     {
-      "item": "Vinyl plank",
-      "range": "$5 to $9 per sq ft",
-      "time": "2 to 3 days"
+      "caption": "Brass pulls"
     },
     {
-      "item": "Hardwood",
-      "range": "$9 to $16 per sq ft",
-      "time": "3 to 5 days"
+      "caption": "Herringbone tile"
+    },
+    {
+      "caption": "Sanded oak"
+    },
+    {
+      "caption": "A round mirror"
     }
-  ],
-  "footnote": "Your written quote has your exact numbers.",
-  "action": {
-    "label": "Get a floor quote",
-    "href": "/demos/home-services#estimate"
-  }
+  ]
 }
 ```
 
@@ -4295,13 +4412,13 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 ## Civil engineering opening (`engineering-hero`)
 
-The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.
+The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Headline and action on the left, the site plan on the right, a ruled title block across the bottom.
+- `default` (default): Headline and action on the left, the site plan on the right, the title block in the drawing's lower-right corner.
 
 **Fields** (inside `content`):
 
@@ -4311,7 +4428,10 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
 | `intro` | Sentence under the headline | yes | up to 200 characters |
 | `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 140 characters |
-| `image` | Photo: a graded site | no | a picture under /images/ with real alt text, shape 3:2 |
+| `planTitle` | Drawing title (on the plan) | yes | up to 24 characters |
+| `planPad` | Pad note (on the plan) | yes | up to 24 characters |
+| `planLength` | Dimension (on the plan) | yes | up to 16 characters |
+| `planRevision` | Revision note (the redline) | yes | up to 16 characters |
 | `titleBlock` | Title block cells | yes | 2 to 6 items |
 | `titleBlock[].label` | Small label | yes | up to 24 characters |
 | `titleBlock[].value` | Value | yes | up to 48 characters |
@@ -4329,6 +4449,10 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
     "href": "/demos/engineering#proposal"
   },
   "note": "A proposal comes back in writing.",
+  "planTitle": "C-1 / GRADING",
+  "planPad": "PAD EL 112.0",
+  "planLength": "182.40 ft",
+  "planRevision": "REV 1",
   "titleBlock": [
     {
       "label": "Prepared by",
@@ -4339,6 +4463,33 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
       "value": "PE, C 00000 (sample)"
     }
   ]
+}
+```
+
+## Civil engineering photo band (`engineering-band`)
+
+A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): One wide photo in the sheet's column, label below.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `image` | Photo: graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "photoLog": "PHOTO 01 / SITE"
 }
 ```
 
@@ -4399,7 +4550,7 @@ A real table of what the sample engineer delivers: each deliverable with a sheet
 
 ## Civil engineering process (`engineering-process`)
 
-How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.
+How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4419,7 +4570,8 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 | `steps[].title` | Title | yes | up to 50 characters |
 | `steps[].text` | Words | yes | up to 260 characters |
 | `steps[].timing` | Typical time | yes | up to 40 characters |
-| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4430,6 +4582,7 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
   "sheet": "C-2",
   "heading": "How a job runs",
   "intro": "Five sheets, in order.",
+  "photoLog": "PHOTO 02 / STAKES",
   "steps": [
     {
       "code": "C-1",
@@ -4449,13 +4602,13 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 
 ## Civil engineering sample projects (`engineering-projects`)
 
-A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.
+A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.
+- `default` (default): Photo on the left, the projects as ruled rows on the right, stacked on a phone.
 
 **Fields** (inside `content`):
 
@@ -4464,6 +4617,8 @@ A short list of made-up sample projects as plain cards: the type, the size, the 
 | `sheet` | Sheet code | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
+| `image` | Photo: a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 | `projects` | Projects | yes | 2 to 6 items |
 | `projects[].type` | Type of project | yes | up to 60 characters |
 | `projects[].size` | Size | yes | up to 24 characters |
@@ -4479,6 +4634,7 @@ A short list of made-up sample projects as plain cards: the type, the size, the 
   "sheet": "C-3",
   "heading": "Sample projects",
   "intro": "Made up.",
+  "photoLog": "PHOTO 04 / DRAINAGE",
   "projects": [
     {
       "type": "Small office pad",
@@ -4539,7 +4695,7 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 
 ## Civil engineering checklist (`engineering-checklist`)
 
-A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.
+A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4558,6 +4714,7 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 | `items[].text` | Item | yes | up to 140 characters |
 | `note` | Closing note | yes | up to 220 characters |
 | `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Photo-log label | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4576,7 +4733,8 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
       "text": "Any plans you have"
     }
   ],
-  "note": "Missing something? Send the rest later."
+  "note": "Missing something? Send the rest later.",
+  "photoLog": "PHOTO 03 / DESK"
 }
 ```
 

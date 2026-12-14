@@ -1,17 +1,22 @@
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
-import { DemoPhoto } from "../../shared/DemoPhoto";
+import { Frame } from "../Frame";
 import { Tab } from "../Tab";
 import { DrawingsOnTable } from "../art/Art";
 import type { engineeringChecklistDefinition } from "./definition";
 
-export function EngineeringChecklistBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof engineeringChecklistDefinition.fields>>) {
+export function EngineeringChecklistBlock({
+  content,
+  anchor,
+  headingId,
+}: BlockProps<ContentOf<typeof engineeringChecklistDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="fc-section">
       <div className="fc-wrap fc-section-grid">
+        <div className="fc-ruler" data-arrive="ruler" aria-hidden="true" />
         <Tab sheet={content.sheet} />
-        <div className="fc-section-body fc-checklist-grid">
+        <div className="fc-section-body fc-checklist-grid" data-arrive="slide">
           <div>
             <h2 id={headingId} className="fc-h2" {...field("/heading")}>
               {content.heading}
@@ -30,9 +35,17 @@ export function EngineeringChecklistBlock({ content, anchor, headingId }: BlockP
               {content.note}
             </p>
           </div>
-          <DemoPhoto slot="engineering/table" image={content.image} mark={field("/image")} sizes="(max-width: 960px) 100vw, 380px" className="fc-photo fc-photo-table">
+          <Frame
+            slot="engineering/drawings"
+            image={content.image}
+            imagePointer="/image"
+            logPointer="/photoLog"
+            log={content.photoLog}
+            sizes="(max-width: 960px) 100vw, 380px"
+            shape="fc-shape-43"
+          >
             <DrawingsOnTable />
-          </DemoPhoto>
+          </Frame>
         </div>
       </div>
     </section>

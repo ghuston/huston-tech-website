@@ -3,6 +3,7 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesHeaderDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function HomeServicesHeaderBlock({ content }: BlockProps<ContentOf<typeof homeServicesHeaderDefinition.fields>>) {
   return (
@@ -24,10 +25,10 @@ export function HomeServicesHeaderBlock({ content }: BlockProps<ContentOf<typeof
           </div>
         </div>
         <div className="hs-header-right">
-          <a className="hs-phone" href={content.phone.href}>
+          <a className="hs-phone" href={content.phone.href} {...linkProps(content.phone.href)}>
             <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
           </a>
-          <a className="hs-button hs-button-small" href={content.action.href}>
+          <a className="hs-button hs-button-small" href={content.action.href} {...linkProps(content.action.href)}>
             <Marked mark={field("/action/label")}>{content.action.label}</Marked>
           </a>
         </div>

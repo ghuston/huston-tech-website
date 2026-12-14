@@ -5,6 +5,7 @@
  * delete its line here.
  */
 @import "./shared/shared.css";
+@import "./shared/motion.css";
 @import "./therapy/therapy.css";
 @import "./home-services/home-services.css";
 @import "./fitness/fitness.css";

@@ -4,21 +4,22 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import type { homeServicesEstimateDefinition } from "./definition";
+import { linkProps } from "../../shared/link-props";
 
 export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-estimate-section">
       <div className="hs-wide">
-        <div className="hs-estimate">
+        <div className="hs-estimate" data-arrive="rise">
           <div className="hs-estimate-words">
             <h2 id={headingId} className="hs-h2" {...field("/heading")}>
-              {content.heading}
+              {content.heading.replace(/-/g, "\u2011")}
             </h2>
             <p className="hs-p" {...field("/intro")}>
               {content.intro}
             </p>
             <p className="hs-bigphone">
-              <a href={content.phone.href}>
+              <a href={content.phone.href} {...linkProps(content.phone.href)}>
                 <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
               </a>
             </p>

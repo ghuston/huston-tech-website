@@ -7,15 +7,15 @@ export function HomeServicesStepsBlock({ content, anchor, headingId }: BlockProp
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-steps-section">
       <div className="hs-wide">
-        <p className="hs-eyebrow" {...field("/eyebrow")}>
+        <p className="hs-eyebrow" data-arrive="rise" {...field("/eyebrow")}>
           {content.eyebrow}
         </p>
-        <h2 id={headingId} className="hs-h2" {...field("/heading")}>
+        <h2 id={headingId} className="hs-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
         <ol className="hs-steps">
           {content.steps.map((step, index) => (
-            <li key={index}>
+            <li key={index} data-arrive="rise" data-arrive-step={String((index % 2) + 1)}>
               <div className="hs-step-card">
                 <h3 className="hs-h3" {...field(`/steps/${index}/title`)}>
                   {step.title}

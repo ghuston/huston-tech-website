@@ -15,6 +15,8 @@ import { therapyQuestionsDefinition } from "./therapy/questions/definition.ts";
 import { therapyStepsDefinition } from "./therapy/steps/definition.ts";
 import { fitnessHeaderDefinition } from "./fitness/header/definition.ts";
 import { fitnessHeroDefinition } from "./fitness/hero/definition.ts";
+import { fitnessBoardDefinition } from "./fitness/board/definition.ts";
+import { fitnessDawnDefinition } from "./fitness/dawn/definition.ts";
 import { fitnessRoomDefinition } from "./fitness/room/definition.ts";
 import { fitnessStepsDefinition } from "./fitness/steps/definition.ts";
 import { fitnessCoachesDefinition } from "./fitness/coaches/definition.ts";
@@ -26,8 +28,8 @@ import { fitnessFooterDefinition } from "./fitness/footer/definition.ts";
 
 import { homeServicesHeaderDefinition } from "./home-services/header/definition.ts";
 import { homeServicesHeroDefinition } from "./home-services/hero/definition.ts";
-import { homeServicesLeadDefinition } from "./home-services/lead/definition.ts";
-import { homeServicesRoomDefinition } from "./home-services/room/definition.ts";
+import { homeServicesChooserDefinition } from "./home-services/chooser/definition.ts";
+import { homeServicesGalleryDefinition } from "./home-services/gallery/definition.ts";
 import { homeServicesStepsDefinition } from "./home-services/steps/definition.ts";
 import { homeServicesShowroomDefinition } from "./home-services/showroom/definition.ts";
 import { homeServicesTrustDefinition } from "./home-services/trust/definition.ts";
@@ -37,6 +39,7 @@ import { homeServicesEstimateDefinition } from "./home-services/estimate/definit
 import { homeServicesFooterDefinition } from "./home-services/footer/definition.ts";
 import { engineeringHeaderDefinition } from "./engineering/header/definition.ts";
 import { engineeringHeroDefinition } from "./engineering/hero/definition.ts";
+import { engineeringBandDefinition } from "./engineering/band/definition.ts";
 import { engineeringServicesDefinition } from "./engineering/services/definition.ts";
 import { engineeringProcessDefinition } from "./engineering/process/definition.ts";
 import { engineeringProjectsDefinition } from "./engineering/projects/definition.ts";
@@ -63,8 +66,8 @@ const therapy: AnyBlockDefinition[] = [
 const homeServices: AnyBlockDefinition[] = [
   homeServicesHeaderDefinition,
   homeServicesHeroDefinition,
-  homeServicesLeadDefinition,
-  homeServicesRoomDefinition,
+  homeServicesChooserDefinition,
+  homeServicesGalleryDefinition,
   homeServicesStepsDefinition,
   homeServicesShowroomDefinition,
   homeServicesTrustDefinition,
@@ -78,7 +81,9 @@ const homeServices: AnyBlockDefinition[] = [
 const fitness: AnyBlockDefinition[] = [
   fitnessHeaderDefinition,
   fitnessHeroDefinition,
+  fitnessBoardDefinition,
   fitnessRoomDefinition,
+  fitnessDawnDefinition,
   fitnessStepsDefinition,
   fitnessCoachesDefinition,
   fitnessPricesDefinition,
@@ -92,6 +97,7 @@ const fitness: AnyBlockDefinition[] = [
 const engineering: AnyBlockDefinition[] = [
   engineeringHeaderDefinition,
   engineeringHeroDefinition,
+  engineeringBandDefinition,
   engineeringServicesDefinition,
   engineeringProcessDefinition,
   engineeringProjectsDefinition,

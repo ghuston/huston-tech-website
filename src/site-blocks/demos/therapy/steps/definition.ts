@@ -22,7 +22,7 @@ export const therapyStepsDefinition = defineBlock({
         },
       },
     },
-    image: { kind: "image", label: "Photo: two cups", shape: "16:9", required: false },
+    image: { kind: "image", label: "Photo: two cups", shape: "3:2", required: false },
   },
   variants: [{ name: "default", description: "Steps stacked between thin rules; the length leads each one." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

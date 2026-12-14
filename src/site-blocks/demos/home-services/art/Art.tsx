@@ -3,9 +3,9 @@
 // assistive technology, and a real photo replaces them.
 import type { ReactNode } from "react";
 
-function Svg({ children, label }: { children: ReactNode; label: string }) {
+function Svg({ children, label, square = false, align = "xMidYMid" }: { children: ReactNode; label: string; square?: boolean; align?: string }) {
   return (
-    <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" focusable="false" className="hs-art" data-art={label}>
+    <svg viewBox={square ? "0 0 640 640" : "0 0 960 640"} preserveAspectRatio={`${align} slice`} focusable="false" className="hs-art" data-art={label}>
       {children}
     </svg>
   );
@@ -118,7 +118,7 @@ export function BathsClose() {
 /** rooms/floors: a living room with a window and a rug on oak planks. 3:2. */
 export function FloorsRoom() {
   return (
-    <Svg label="floors-room">
+    <Svg label="floors-room" align="xMinYMid">
       <rect width="960" height="640" className="hs-f-cream-deep" />
       <rect x="560" y="60" width="300" height="280" className="hs-f-oak-deep" />
       <rect x="574" y="74" width="132" height="252" className="hs-f-sun" />
@@ -223,6 +223,119 @@ export function SampleBoard() {
       <rect x="690" y="410" width="90" height="100" rx="4" className="hs-f-brass" />
       <rect x="790" y="410" width="90" height="100" rx="4" className="hs-f-cream" />
       <rect x="60" y="540" width="820" height="40" rx="4" className="hs-f-cream" />
+    </Svg>
+  );
+}
+
+/** hero/kitchen: a bright finished kitchen, oak counters, a green island, a window and pendants. 3:2. */
+export function HeroKitchen() {
+  return (
+    <Svg label="hero-kitchen">
+      <rect width="960" height="640" className="hs-f-cream" />
+      <rect x="560" y="50" width="330" height="300" rx="6" className="hs-f-oak-deep" />
+      <rect x="576" y="66" width="298" height="268" className="hs-f-sun" />
+      <path d="M725 66 V334 M576 200 H874" strokeWidth="8" className="hs-s-cream" fill="none" />
+      <rect x="40" y="70" width="460" height="14" className="hs-f-oak-b" />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x={50 + i * 150} y="84" width="140" height="170" rx="5" className="hs-f-cream-deep" />
+          <rect x={62 + i * 150} y="96" width="116" height="146" rx="3" className="hs-f-cream" />
+          <circle cx={170 + i * 150} cy="176" r="6" className="hs-f-brass" />
+        </g>
+      ))}
+      <rect x="0" y="350" width="960" height="16" className="hs-f-oak-a" />
+      <rect y="366" width="960" height="274" className="hs-f-oak-c" />
+      <polygon points="460,366 640,366 420,640 160,640" className="hs-f-sun-soft" />
+      <rect x="40" y="330" width="500" height="28" className="hs-f-oak-d" />
+      <rect x="40" y="358" width="500" height="150" className="hs-f-green" />
+      <rect x="56" y="374" width="220" height="118" rx="3" className="hs-f-green-deep" />
+      <rect x="300" y="374" width="224" height="118" rx="3" className="hs-f-green-deep" />
+      <rect x="140" y="400" width="60" height="9" rx="4.5" className="hs-f-brass" />
+      <rect x="360" y="400" width="60" height="9" rx="4.5" className="hs-f-brass" />
+      <rect x="250" y="440" width="640" height="34" rx="8" className="hs-f-oak-d" />
+      <rect x="270" y="474" width="600" height="166" className="hs-f-green" />
+      <rect x="290" y="494" width="560" height="130" rx="4" className="hs-f-green-deep" />
+      {[430, 580, 730].map((x) => (
+        <g key={x}>
+          <rect x={x - 1.5} y="0" width="3" height="190" className="hs-f-oak-deep" />
+          <path d={`M${x - 42} 250 q42 -86 84 0 z`} className="hs-f-brass" />
+        </g>
+      ))}
+    </Svg>
+  );
+}
+
+/** detail/hardware: brass pulls on a painted green door. 1:1. */
+export function HardwareDetail() {
+  return (
+    <Svg label="detail-hardware" square>
+      <rect width="640" height="640" className="hs-f-green" />
+      <rect x="60" y="60" width="520" height="520" rx="6" className="hs-f-green-deep" />
+      <rect x="84" y="84" width="472" height="472" rx="3" className="hs-f-green" />
+      <polygon points="0,0 360,0 0,360" className="hs-f-sun-soft" />
+      <rect x="150" y="280" width="340" height="26" rx="13" className="hs-f-brass" />
+      <rect x="170" y="300" width="22" height="46" className="hs-f-brass" />
+      <rect x="448" y="300" width="22" height="46" className="hs-f-brass" />
+      <rect x="150" y="318" width="340" height="12" rx="6" className="hs-f-oak-deep" opacity="0.25" />
+    </Svg>
+  );
+}
+
+/** detail/tile: tile laid in a herringbone. 1:1. */
+export function TileDetail() {
+  const tiles: ReactNode[] = [];
+  for (let r = 0; r < 12; r += 1) {
+    for (let c = 0; c < 12; c += 1) {
+      const x = c * 60;
+      const y = r * 60;
+      const flip = (r + c) % 2 === 0;
+      tiles.push(
+        <rect key={`${r}-${c}`} x={flip ? x + 2 : x + 8} y={flip ? y + 8 : y + 2} width={flip ? 56 : 44} height={flip ? 44 : 56} rx="2" className={(r * 5 + c * 3) % 4 === 0 ? "hs-f-tile-lit" : "hs-f-tile"} />,
+      );
+    }
+  }
+  return (
+    <Svg label="detail-tile" square>
+      <rect width="640" height="640" className="hs-f-cream-deep" />
+      {tiles}
+      <polygon points="640,640 640,260 260,640" className="hs-f-sun-soft" />
+    </Svg>
+  );
+}
+
+/** detail/floor: freshly sanded planks catching the light. 1:1. */
+export function FloorDetail() {
+  return (
+    <Svg label="detail-floor" square>
+      <rect width="640" height="640" className="hs-f-oak-d" />
+      <Planks top={0} rowHeight={91} />
+      <polygon points="0,640 0,180 460,640" className="hs-f-sun" />
+      <polygon points="640,0 640,160 420,0" className="hs-f-sun-soft" />
+    </Svg>
+  );
+}
+
+/** detail/vanity: an oak vanity with a round mirror over tile. 1:1. */
+export function VanityDetail() {
+  return (
+    <Svg label="detail-vanity" square>
+      <rect width="640" height="640" className="hs-f-tile" />
+      {Array.from({ length: 11 }, (_, r) =>
+        Array.from({ length: 8 }, (_, c) => (
+          <rect key={`${r}-${c}`} x={c * 84 + (r % 2) * 42 - 42} y={r * 58} width="82" height="56" rx="3" className="hs-f-tile-lit" />
+        )),
+      )}
+      <circle cx="320" cy="210" r="150" className="hs-f-brass" />
+      <circle cx="320" cy="210" r="134" className="hs-f-cream" />
+      <path d="M230 150 q90 -70 180 12" fill="none" strokeWidth="10" className="hs-s-sun" />
+      <rect x="90" y="400" width="460" height="30" rx="8" className="hs-f-cream" />
+      <rect x="110" y="430" width="420" height="210" className="hs-f-oak-b" />
+      <rect x="124" y="444" width="190" height="196" rx="4" className="hs-f-oak-a" />
+      <rect x="326" y="444" width="190" height="196" rx="4" className="hs-f-oak-a" />
+      <circle cx="294" cy="480" r="9" className="hs-f-brass" />
+      <circle cx="346" cy="480" r="9" className="hs-f-brass" />
+      <ellipse cx="320" cy="396" rx="70" ry="16" className="hs-f-tile" />
+      <rect x="312" y="350" width="16" height="44" className="hs-f-brass" />
     </Svg>
   );
 }

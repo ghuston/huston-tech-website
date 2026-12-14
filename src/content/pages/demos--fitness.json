@@ -47,8 +47,28 @@
             "number": "3",
             "label": "coaches on the floor"
           }
+        ]
+      }
+    },
+    {
+      "type": "fitness-board",
+      "content": {
+        "heading": "This week's classes",
+        "legendLabel": "Every class has its own plate color and shape, so you can find it at a glance.",
+        "legend": [
+          {
+            "text": "Foundations"
+          },
+          {
+            "text": "Squat"
+          },
+          {
+            "text": "Press, Hinge, Pull"
+          },
+          {
+            "text": "Full body"
+          }
         ],
-        "scheduleHeading": "This week's classes",
         "caption": "Class times, Monday to Saturday. Each class is 50 minutes.",
         "hint": "Swipe sideways to see the rest of the week.",
         "timeHeader": "Time",
@@ -212,7 +232,7 @@
             ]
           }
         ],
-        "scheduleNote": "Foundations is the one to start with. Closed means no class at that time. We are closed on Sundays."
+        "note": "Foundations is the one to start with. Closed means no class at that time. We are closed on Sundays."
       }
     },
     {
@@ -224,12 +244,18 @@
             "caption": "Four racks, so nobody waits for a bar."
           },
           {
-            "caption": "Plates, chalk and a floor that doesn't mind."
+            "caption": "Chalk, for the days your grip gives out first."
           },
           {
-            "caption": "The floor, early. This is where you'll stand first."
+            "caption": "Plates, chalk and a floor that doesn't mind."
           }
         ]
+      }
+    },
+    {
+      "type": "fitness-dawn",
+      "content": {
+        "line": "The floor, early. This is where you'll stand first."
       }
     },
     {

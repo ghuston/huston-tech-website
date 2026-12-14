@@ -7,12 +7,12 @@ export function FitnessPricesBlock({ content, anchor, headingId }: BlockProps<Co
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-tint">
       <div className="lh-wide">
-        <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+        <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
         <ul className="lh-plans">
           {content.plans.map((plan, index) => (
-            <li key={index}>
+            <li key={index} className="demo-lift" data-arrive="rise" data-arrive-step={index + 1}>
               <h3 className="lh-plan-name" {...field(`/plans/${index}/name`)}>
                 {plan.name}
               </h3>

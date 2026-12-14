@@ -35,6 +35,10 @@
           "href": "/demos/engineering#proposal"
         },
         "note": "Typical first reply: 2 to 3 business days.",
+        "planTitle": "C-1 / GRADING",
+        "planPad": "PAD EL 112.0",
+        "planLength": "182.40 ft",
+        "planRevision": "REV 1",
         "titleBlock": [
           {
             "label": "Prepared by",
@@ -53,6 +57,12 @@
             "value": "3 to 8 weeks"
           }
         ]
+      }
+    },
+    {
+      "type": "engineering-band",
+      "content": {
+        "photoLog": "PHOTO 01 / SITE"
       }
     },
     {
@@ -141,7 +151,8 @@
             "text": "The signed and stamped set goes to the city with your application. I answer the plan-check comments until they clear.",
             "timing": "Typical: 1 to 3 weeks, then city review"
           }
-        ]
+        ],
+        "photoLog": "PHOTO 02 / STAKES"
       }
     },
     {
@@ -175,7 +186,8 @@
             "city": "Anaheim",
             "scope": "Terraced pad, retaining wall layout and drainage for a hillside lot."
           }
-        ]
+        ],
+        "photoLog": "PHOTO 04 / DRAINAGE"
       }
     },
     {
@@ -225,7 +237,8 @@
             "text": "Who the owner is, and who I should send the proposal to"
           }
         ],
-        "note": "No survey yet? Say so in the form. I'll tell you what to order and from whom."
+        "note": "No survey yet? Say so in the form. I'll tell you what to order and from whom.",
+        "photoLog": "PHOTO 03 / DESK"
       }
     },
     {

@@ -5389,12 +5389,12 @@
     {
       "type": "demos-index",
       "title": "Sample sites",
-      "description": "A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
+      "description": "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Cards in a grid, two across on a wide screen.",
+          "description": "One large framed screenshot per sample, alternating sides on a wide screen.",
           "default": true
         }
       ],
@@ -5722,7 +5722,7 @@
     {
       "type": "therapy-hero",
       "title": "Couples therapy opening",
-      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).",
+      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).",
       "source": "site",
       "variants": [
         {
@@ -5778,7 +5778,7 @@
           "kind": "image",
           "label": "Photo: a chair by a window",
           "required": false,
-          "shape": "16:9"
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -5861,12 +5861,12 @@
     {
       "type": "therapy-letter",
       "title": "Couples therapy letter",
-      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.",
+      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "On a band of blush sand, in the reading column.",
+          "description": "On an oat band: the letter in the reading column, the photo beside it (below it on a phone).",
           "default": true
         }
       ],
@@ -5906,6 +5906,13 @@
             "required": true,
             "max": 420
           }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a plant on a sunlit sill",
+          "required": false,
+          "shape": "4:5"
         }
       ],
       "example": {
@@ -5991,7 +5998,7 @@
           "kind": "image",
           "label": "Photo: two cups",
           "required": false,
-          "shape": "16:9"
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -6263,7 +6270,7 @@
     {
       "type": "therapy-contact",
       "title": "Couples therapy contact",
-      "description": "The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
       "source": "site",
       "variants": [
         {
@@ -6385,6 +6392,13 @@
           "label": "Success words",
           "required": true,
           "max": 240
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a quiet path through trees",
+          "required": false,
+          "shape": "16:9"
         },
         {
           "name": "nextHeading",
@@ -6573,12 +6587,12 @@
     {
       "type": "fitness-hero",
       "title": "Strength studio opening and schedule",
-      "description": "The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.",
+      "description": "The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Charcoal band, heavy headline, orange action; the schedule sits in an off-white panel below.",
+          "description": "Full-width photo, heavy headline set low over it, orange action, three big numbers in a ruled strip.",
           "default": true
         }
       ],
@@ -6590,7 +6604,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "The hero lines play their own entrance in the demo stylesheet.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -6625,6 +6639,13 @@
           "max": 120
         },
         {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo behind the headline",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
           "name": "facts",
           "kind": "list",
           "label": "Big numbers",
@@ -6654,13 +6675,91 @@
               }
             ]
           }
+        }
+      ],
+      "example": {
+        "title": "Strength training for people who haven't lifted since high school.",
+        "intro": "Small groups, a coach on every lift.",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#first-session"
         },
+        "note": "No card needed.",
+        "facts": [
+          {
+            "number": "6",
+            "label": "people per class, at most"
+          },
+          {
+            "number": "50",
+            "label": "minutes"
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-board",
+      "title": "Strength studio class board",
+      "description": "The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.",
+      "source": "site",
+      "variants": [
         {
-          "name": "scheduleHeading",
+          "name": "default",
+          "description": "A charcoal-framed whiteboard with a marker tray; plate-colored class tiles; the Foundations tiles are circled in orange.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The board plays its own one-time moment in the demo stylesheet.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
           "kind": "text",
-          "label": "Schedule heading",
+          "label": "Heading",
           "required": true,
           "max": 60
+        },
+        {
+          "name": "legendLabel",
+          "kind": "text",
+          "label": "Words above the key",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "legend",
+          "kind": "list",
+          "label": "Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body",
+          "required": true,
+          "items": {
+            "min": 4,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Class type",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Name in the key",
+                "required": true,
+                "max": 24
+              }
+            ]
+          }
         },
         {
           "name": "caption",
@@ -6756,7 +6855,7 @@
           }
         },
         {
-          "name": "scheduleNote",
+          "name": "note",
           "kind": "text",
           "label": "Words under the table",
           "required": true,
@@ -6764,24 +6863,22 @@
         }
       ],
       "example": {
-        "title": "Strength training for people who haven't lifted since high school.",
-        "intro": "Small groups, a coach on every lift.",
-        "action": {
-          "label": "Book a free first session",
-          "href": "/demos/fitness#first-session"
-        },
-        "note": "No card needed.",
-        "facts": [
+        "heading": "This week's classes",
+        "legendLabel": "Each class type has its own color and shape.",
+        "legend": [
           {
-            "number": "6",
-            "label": "people per class, at most"
+            "text": "Foundations"
           },
           {
-            "number": "50",
-            "label": "minutes"
+            "text": "Squat"
+          },
+          {
+            "text": "Press, Hinge, Pull"
+          },
+          {
+            "text": "Full body"
           }
         ],
-        "scheduleHeading": "This week's classes",
         "caption": "Class times, Monday to Saturday",
         "hint": "Swipe sideways for the rest of the week",
         "timeHeader": "Time",
@@ -6806,18 +6903,18 @@
             ]
           }
         ],
-        "scheduleNote": "Sundays we are closed."
+        "note": "Sundays we are closed."
       }
     },
     {
       "type": "fitness-room",
       "title": "Strength studio room photos",
-      "description": "Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.",
+      "description": "Photo slots of the room, in this order: the racks, the chalk, the stacked plates (designed placeholders until photos are set), each with a short caption.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Tall photos side by side on a wide screen, stacked on a phone.",
+          "description": "Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
           "default": true
         }
       ],
@@ -6848,7 +6945,7 @@
           "label": "Photos",
           "required": true,
           "items": {
-            "min": 1,
+            "min": 3,
             "max": 3
           },
           "of": {
@@ -6881,12 +6978,57 @@
             "caption": "Four racks."
           },
           {
-            "caption": "Plates and chalk."
+            "caption": "Chalk."
           },
           {
-            "caption": "The floor before class."
+            "caption": "Plates."
           }
         ]
+      }
+    },
+    {
+      "type": "fitness-dawn",
+      "title": "Strength studio floor photo",
+      "description": "A wide full-width photo of the empty training floor in early light, with one line set over it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Full-width, wide crop, the line low on the left.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The demo stylesheet gives the line its own one-time arrival.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line over the photo",
+          "required": true,
+          "max": 120
+        }
+      ],
+      "example": {
+        "line": "The floor, early. This is where you'll stand first."
       }
     },
     {
@@ -7661,13 +7803,13 @@
     },
     {
       "type": "home-services-hero",
-      "title": "Home services hero chooser",
-      "description": "The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.",
+      "title": "Home services hero",
+      "description": "The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headline and button on cream, then three big rounded photo cards that stack on a phone.",
+          "description": "Words on the left and a large rounded photo on the right; stacked on a phone.",
           "default": true
         }
       ],
@@ -7679,7 +7821,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own load animation in CSS.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7714,62 +7856,11 @@
           "max": 120
         },
         {
-          "name": "chooserHeading",
-          "kind": "text",
-          "label": "Words above the three cards",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "choices",
-          "kind": "list",
-          "label": "Cards",
-          "required": true,
-          "items": {
-            "min": 3,
-            "max": 3
-          },
-          "of": {
-            "kind": "object",
-            "label": "Card",
-            "required": true,
-            "fields": [
-              {
-                "name": "label",
-                "kind": "text",
-                "label": "Name of the work",
-                "required": true,
-                "max": 20
-              },
-              {
-                "name": "text",
-                "kind": "text",
-                "label": "One line",
-                "required": true,
-                "max": 110
-              },
-              {
-                "name": "more",
-                "kind": "text",
-                "label": "Link words",
-                "required": true,
-                "max": 40
-              },
-              {
-                "name": "href",
-                "kind": "link",
-                "label": "Where it jumps to",
-                "required": true
-              },
-              {
-                "name": "image",
-                "kind": "image",
-                "label": "Photo",
-                "required": false,
-                "shape": "3:2"
-              }
-            ]
-          }
+          "name": "image",
+          "kind": "image",
+          "label": "Kitchen photo",
+          "required": false,
+          "shape": "3:2"
         }
       ],
       "example": {
@@ -7779,51 +7870,30 @@
           "label": "Book a free in-home estimate",
           "href": "/demos/home-services#estimate"
         },
-        "note": "Free, at your home, no obligation.",
-        "chooserHeading": "What are you planning?",
-        "choices": [
-          {
-            "label": "Floors",
-            "text": "Wood, vinyl plank and tile.",
-            "more": "See floor costs",
-            "href": "/demos/home-services#floors"
-          },
-          {
-            "label": "Kitchens",
-            "text": "New cabinets, counters and layouts.",
-            "more": "See kitchen costs",
-            "href": "/demos/home-services#kitchens"
-          },
-          {
-            "label": "Baths",
-            "text": "Showers, tubs and vanities.",
-            "more": "See bath costs",
-            "href": "/demos/home-services#baths"
-          }
-        ]
+        "note": "Free, at your home, no obligation."
       }
     },
     {
-      "type": "home-services-lead",
-      "title": "Home services section heading",
-      "description": "A large heading with a short paragraph that opens a part of the page, such as what things cost.",
+      "type": "home-services-chooser",
+      "title": "Home services cost chooser",
+      "description": "What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Label, heading and paragraph on cream, left aligned.",
+          "description": "Three large choices with a sliding marker, then a photo beside the words and prices; stacked on a phone.",
           "default": true
         }
       ],
       "placement": {
         "position": "any",
-        "maxPerPage": 2,
+        "maxPerPage": 1,
         "rhythm": "flush",
         "joinsHero": false
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own CSS motion; the swap runs only when the visitor chooses.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7846,48 +7916,221 @@
         {
           "name": "text",
           "kind": "text",
-          "label": "Words",
+          "label": "Words under the heading",
           "required": true,
           "max": 420
+        },
+        {
+          "name": "legend",
+          "kind": "text",
+          "label": "Question above the choices",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "panels",
+          "kind": "list",
+          "label": "Choices",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Choice",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Name of the work",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "blurb",
+                "kind": "text",
+                "label": "One line about the work",
+                "required": true,
+                "max": 110
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words about how it is priced",
+                "required": true,
+                "max": 300
+              },
+              {
+                "name": "rowsHeading",
+                "kind": "text",
+                "label": "Table label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "rows",
+                "kind": "list",
+                "label": "Price ranges",
+                "required": true,
+                "items": {
+                  "min": 2,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Range",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "item",
+                      "kind": "text",
+                      "label": "What it is",
+                      "required": true,
+                      "max": 70
+                    },
+                    {
+                      "name": "range",
+                      "kind": "text",
+                      "label": "Typical range",
+                      "required": true,
+                      "max": 40
+                    },
+                    {
+                      "name": "time",
+                      "kind": "text",
+                      "label": "Typical time",
+                      "required": true,
+                      "max": 40
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "footnote",
+                "kind": "text",
+                "label": "Line under the table",
+                "required": true,
+                "max": 220
+              },
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Estimate link",
+                "required": true,
+                "labelMax": 40
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:3"
+              }
+            ]
+          }
         }
       ],
       "example": {
         "eyebrow": "What things cost",
-        "heading": "Ranges first, a price in writing second.",
-        "text": "These are typical ranges for our area."
+        "heading": "Typical ranges first.",
+        "text": "Your exact number comes in writing.",
+        "legend": "What are you planning?",
+        "panels": [
+          {
+            "label": "Floors",
+            "blurb": "Wood, vinyl plank and tile.",
+            "text": "Priced by the square foot, installed.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Vinyl plank",
+                "range": "$5 to $9 per sq ft",
+                "time": "2 to 3 days"
+              },
+              {
+                "item": "Hardwood",
+                "range": "$9 to $16 per sq ft",
+                "time": "3 to 5 days"
+              }
+            ],
+            "footnote": "Your written quote has your exact numbers.",
+            "action": {
+              "label": "Get a floor quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Kitchens",
+            "blurb": "New cabinets and counters.",
+            "text": "Priced by the job.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Refresh",
+                "range": "$15,000 to $35,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "Full remodel",
+                "range": "$90,000 to $150,000",
+                "time": "10 to 16 weeks"
+              }
+            ],
+            "footnote": "Permits are on your quote.",
+            "action": {
+              "label": "Get a kitchen quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Baths",
+            "blurb": "Showers, tubs and vanities.",
+            "text": "Priced by the job too.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Tub to shower",
+                "range": "$8,000 to $16,000",
+                "time": "1 to 2 weeks"
+              },
+              {
+                "item": "Primary bath",
+                "range": "$30,000 to $60,000",
+                "time": "4 to 8 weeks"
+              }
+            ],
+            "footnote": "We write up any hidden damage first.",
+            "action": {
+              "label": "Get a bath quote",
+              "href": "/demos/home-services#estimate"
+            }
+          }
+        ]
       }
     },
     {
-      "type": "home-services-room",
-      "title": "Home services cost card",
-      "description": "One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.",
+      "type": "home-services-gallery",
+      "title": "Home services detail mosaic",
+      "description": "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
       "source": "site",
       "variants": [
         {
-          "name": "floors",
-          "description": "Oak planks in a sunny living room.",
+          "name": "default",
+          "description": "One tall photo, two small ones and a wide one in a grid; two by two on a phone.",
           "default": true
-        },
-        {
-          "name": "kitchens",
-          "description": "A green island kitchen under pendant lights.",
-          "default": false
-        },
-        {
-          "name": "baths",
-          "description": "A walk-in shower with a glass panel.",
-          "default": false
         }
       ],
       "placement": {
         "position": "any",
-        "maxPerPage": 3,
+        "maxPerPage": 1,
         "rhythm": "flush",
         "joinsHero": false
       },
       "motion": {
         "entrance": "none",
-        "reason": "A sample site moves nothing unless the visitor asks.",
+        "reason": "A sample site plays its own CSS motion.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -7898,103 +8141,56 @@
           "kind": "text",
           "label": "Heading",
           "required": true,
-          "max": 40
+          "max": 80
         },
         {
-          "name": "text",
-          "kind": "text",
-          "label": "Words under the heading",
-          "required": true,
-          "max": 300
-        },
-        {
-          "name": "rowsHeading",
-          "kind": "text",
-          "label": "Table label",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "rows",
+          "name": "items",
           "kind": "list",
-          "label": "Price ranges",
+          "label": "Details",
           "required": true,
           "items": {
-            "min": 2,
-            "max": 6
+            "min": 4,
+            "max": 4
           },
           "of": {
             "kind": "object",
-            "label": "Range",
+            "label": "Detail",
             "required": true,
             "fields": [
               {
-                "name": "item",
+                "name": "caption",
                 "kind": "text",
-                "label": "What it is",
+                "label": "Caption",
                 "required": true,
-                "max": 70
+                "max": 50
               },
               {
-                "name": "range",
-                "kind": "text",
-                "label": "Typical range",
-                "required": true,
-                "max": 40
-              },
-              {
-                "name": "time",
-                "kind": "text",
-                "label": "Typical time",
-                "required": true,
-                "max": 40
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "1:1"
               }
             ]
           }
-        },
-        {
-          "name": "footnote",
-          "kind": "text",
-          "label": "Line under the table",
-          "required": true,
-          "max": 220
-        },
-        {
-          "name": "action",
-          "kind": "action",
-          "label": "Estimate link",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "image",
-          "kind": "image",
-          "label": "Photo",
-          "required": false,
-          "shape": "3:2"
         }
       ],
       "example": {
-        "heading": "Floors",
-        "text": "Priced by the square foot, installed.",
-        "rowsHeading": "Typical ranges",
-        "rows": [
+        "heading": "A closer look",
+        "items": [
           {
-            "item": "Vinyl plank",
-            "range": "$5 to $9 per sq ft",
-            "time": "2 to 3 days"
+            "caption": "Brass pulls"
           },
           {
-            "item": "Hardwood",
-            "range": "$9 to $16 per sq ft",
-            "time": "3 to 5 days"
+            "caption": "Herringbone tile"
+          },
+          {
+            "caption": "Sanded oak"
+          },
+          {
+            "caption": "A round mirror"
           }
-        ],
-        "footnote": "Your written quote has your exact numbers.",
-        "action": {
-          "label": "Get a floor quote",
-          "href": "/demos/home-services#estimate"
-        }
+        ]
       }
     },
     {
@@ -8820,12 +9016,12 @@
     {
       "type": "engineering-hero",
       "title": "Civil engineering opening",
-      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.",
+      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headline and action on the left, the site plan on the right, a ruled title block across the bottom.",
+          "description": "Headline and action on the left, the site plan on the right, the title block in the drawing's lower-right corner.",
           "default": true
         }
       ],
@@ -8872,11 +9068,32 @@
           "max": 140
         },
         {
-          "name": "image",
-          "kind": "image",
-          "label": "Photo: a graded site",
-          "required": false,
-          "shape": "3:2"
+          "name": "planTitle",
+          "kind": "text",
+          "label": "Drawing title (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planPad",
+          "kind": "text",
+          "label": "Pad note (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planLength",
+          "kind": "text",
+          "label": "Dimension (on the plan)",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "planRevision",
+          "kind": "text",
+          "label": "Revision note (the redline)",
+          "required": true,
+          "max": 16
         },
         {
           "name": "titleBlock",
@@ -8918,6 +9135,10 @@
           "href": "/demos/engineering#proposal"
         },
         "note": "A proposal comes back in writing.",
+        "planTitle": "C-1 / GRADING",
+        "planPad": "PAD EL 112.0",
+        "planLength": "182.40 ft",
+        "planRevision": "REV 1",
         "titleBlock": [
           {
             "label": "Prepared by",
@@ -8928,6 +9149,51 @@
             "value": "PE, C 00000 (sample)"
           }
         ]
+      }
+    },
+    {
+      "type": "engineering-band",
+      "title": "Civil engineering photo band",
+      "description": "A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One wide photo in the sheet's column, label below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: graded lots from above",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "photoLog": "PHOTO 01 / SITE"
       }
     },
     {
@@ -9070,7 +9336,7 @@
     {
       "type": "engineering-process",
       "title": "Civil engineering process",
-      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.",
+      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.",
       "source": "site",
       "variants": [
         {
@@ -9164,13 +9430,21 @@
           "kind": "image",
           "label": "Photo: survey stakes",
           "required": false,
-          "shape": "16:9"
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
         "sheet": "C-2",
         "heading": "How a job runs",
         "intro": "Five sheets, in order.",
+        "photoLog": "PHOTO 02 / STAKES",
         "steps": [
           {
             "code": "C-1",
@@ -9190,12 +9464,12 @@
     {
       "type": "engineering-projects",
       "title": "Civil engineering sample projects",
-      "description": "A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.",
+      "description": "A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Four ruled cards in a row on a wide screen, two across and then one on a phone, with the facts in a monospace.",
+          "description": "Photo on the left, the projects as ruled rows on the right, stacked on a phone.",
           "default": true
         }
       ],
@@ -9233,6 +9507,20 @@
           "label": "Words under the heading",
           "required": true,
           "max": 160
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a drainage channel",
+          "required": false,
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         },
         {
           "name": "projects",
@@ -9284,6 +9572,7 @@
         "sheet": "C-3",
         "heading": "Sample projects",
         "intro": "Made up.",
+        "photoLog": "PHOTO 04 / DRAINAGE",
         "projects": [
           {
             "type": "Small office pad",
@@ -9402,7 +9691,7 @@
     {
       "type": "engineering-checklist",
       "title": "Civil engineering checklist",
-      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.",
+      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.",
       "source": "site",
       "variants": [
         {
@@ -9483,6 +9772,13 @@
           "label": "Photo: drawings on a table",
           "required": false,
           "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
@@ -9497,7 +9793,8 @@
             "text": "Any plans you have"
           }
         ],
-        "note": "Missing something? Send the rest later."
+        "note": "Missing something? Send the rest later.",
+        "photoLog": "PHOTO 03 / DESK"
       }
     },
     {
