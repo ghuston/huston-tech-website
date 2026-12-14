@@ -139,7 +139,7 @@ Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opu
 - **Showcase:** "See the AI-accelerated editor in action!", two films recorded here (phone 2.5 MB, computer 3.8 MB with posters, about
   67 s each, WebVTT captions, a "Read what happens" text version, stills under reduced motion, nothing loaded before Play), the line under
   both, and "Try it yourself:" with `?try-it=headline|style|sample` (new in the demo, to go back to the template).
-- **The sticky header:** text shows faintly through it on `main` too: it is 97% opaque by design (style guide 7.1). Not changed.
+- **The sticky header:** text shows faintly through it on `main` too (97% opaque by design, style guide 7.1). Not changed.
 - **Proof:** CI: check, lighthouse, dependency-review and CodeQL green; a11y passed every test it reached (702) before its cap; `build:launch` passes; `report:changes -- --all`: only Home and `/blocks` differ;
   Lighthouse Home 96 to 99 performance, 100 accessibility, best practices and SEO.
 
