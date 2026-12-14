@@ -66,7 +66,7 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
                         </span>
                         <span className="min-w-0 flex-1 truncate rounded-pill bg-white px-4 py-1 text-small text-ink-2">{`/demos/${id}`}</span>
                       </div>
-                      <Link href={item.see.href} aria-label={`See the ${item.name} sample site`} className="demo-pan relative block aspect-4/3 overflow-hidden bg-tint after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-12 after:bg-gradient-to-t after:from-white after:to-transparent md:aspect-video">
+                      <Link href={item.see.href} aria-label={`See the ${item.name} sample site`} className="demo-pan relative block aspect-4/3 overflow-hidden bg-tint after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-6 after:bg-gradient-to-t after:from-white after:to-transparent md:aspect-video">
                         <span className="demo-pan__slide block">
                           <picture>
                             <source media="(max-width: 767px)" srcSet={preview.srcSmall} />
