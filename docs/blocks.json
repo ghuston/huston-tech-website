@@ -6500,6 +6500,1160 @@
         },
         "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
+    },
+    {
+      "type": "home-services-header",
+      "title": "Home services header",
+      "description": "The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A round oak badge and the name on the left; the number and the button on the right, wrapping under on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Business name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Estimate button",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Floors and Remodeling",
+        "place": "Showroom in Example City",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        }
+      }
+    },
+    {
+      "type": "home-services-hero",
+      "title": "Home services hero chooser",
+      "description": "The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Headline and button on cream, then three big rounded photo cards that stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 110
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the headline",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Estimate button",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Small line by the button",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "chooserHeading",
+          "kind": "text",
+          "label": "Words above the three cards",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "choices",
+          "kind": "list",
+          "label": "Cards",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Card",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Name of the work",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "One line",
+                "required": true,
+                "max": 110
+              },
+              {
+                "name": "more",
+                "kind": "text",
+                "label": "Link words",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "href",
+                "kind": "link",
+                "label": "Where it jumps to",
+                "required": true
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "3:2"
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "title": "New floors, kitchens and baths, quoted in writing before we start.",
+        "intro": "A local showroom with a crew of our own.",
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        },
+        "note": "Free, at your home, no obligation.",
+        "chooserHeading": "What are you planning?",
+        "choices": [
+          {
+            "label": "Floors",
+            "text": "Wood, vinyl plank and tile.",
+            "more": "See floor costs",
+            "href": "/demos/home-services#floors"
+          },
+          {
+            "label": "Kitchens",
+            "text": "New cabinets, counters and layouts.",
+            "more": "See kitchen costs",
+            "href": "/demos/home-services#kitchens"
+          },
+          {
+            "label": "Baths",
+            "text": "Showers, tubs and vanities.",
+            "more": "See bath costs",
+            "href": "/demos/home-services#baths"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-lead",
+      "title": "Home services section heading",
+      "description": "A large heading with a short paragraph that opens a part of the page, such as what things cost.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Label, heading and paragraph on cream, left aligned.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words",
+          "required": true,
+          "max": 420
+        }
+      ],
+      "example": {
+        "eyebrow": "What things cost",
+        "heading": "Ranges first, a price in writing second.",
+        "text": "These are typical ranges for our area."
+      }
+    },
+    {
+      "type": "home-services-room",
+      "title": "Home services cost card",
+      "description": "One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "floors",
+          "description": "Oak planks in a sunny living room.",
+          "default": true
+        },
+        {
+          "name": "kitchens",
+          "description": "A green island kitchen under pendant lights.",
+          "default": false
+        },
+        {
+          "name": "baths",
+          "description": "A walk-in shower with a glass panel.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 3,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "rowsHeading",
+          "kind": "text",
+          "label": "Table label",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Price ranges",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Range",
+            "required": true,
+            "fields": [
+              {
+                "name": "item",
+                "kind": "text",
+                "label": "What it is",
+                "required": true,
+                "max": 70
+              },
+              {
+                "name": "range",
+                "kind": "text",
+                "label": "Typical range",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "time",
+                "kind": "text",
+                "label": "Typical time",
+                "required": true,
+                "max": 40
+              }
+            ]
+          }
+        },
+        {
+          "name": "footnote",
+          "kind": "text",
+          "label": "Line under the table",
+          "required": true,
+          "max": 220
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Estimate link",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo",
+          "required": false,
+          "shape": "3:2"
+        }
+      ],
+      "example": {
+        "heading": "Floors",
+        "text": "Priced by the square foot, installed.",
+        "rowsHeading": "Typical ranges",
+        "rows": [
+          {
+            "item": "Vinyl plank",
+            "range": "$5 to $9 per sq ft",
+            "time": "2 to 3 days"
+          },
+          {
+            "item": "Hardwood",
+            "range": "$9 to $16 per sq ft",
+            "time": "3 to 5 days"
+          }
+        ],
+        "footnote": "Your written quote has your exact numbers.",
+        "action": {
+          "label": "Get a floor quote",
+          "href": "/demos/home-services#estimate"
+        }
+      }
+    },
+    {
+      "type": "home-services-steps",
+      "title": "Home services job steps",
+      "description": "How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Round numbered markers on a vertical line, each step in a rounded card.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "who",
+                "kind": "text",
+                "label": "Who shows up",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 320
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "eyebrow": "How a job goes",
+        "heading": "From the first visit to the last walkthrough",
+        "steps": [
+          {
+            "title": "Estimate at your home",
+            "who": "Our estimator",
+            "text": "We measure and listen."
+          },
+          {
+            "title": "Written quote",
+            "who": "Our office",
+            "text": "You get every number on paper."
+          },
+          {
+            "title": "Walkthrough",
+            "who": "Your project lead",
+            "text": "We go through the finished work together."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-showroom",
+      "title": "Home services showroom",
+      "description": "The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A wide photo on top; the words and the hours side by side below, stacking on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words",
+          "required": true,
+          "max": 400
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Hours label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "hours",
+          "kind": "list",
+          "label": "Hours",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Hours line",
+            "required": true,
+            "fields": [
+              {
+                "name": "days",
+                "kind": "text",
+                "label": "Days",
+                "required": true,
+                "max": 30
+              },
+              {
+                "name": "times",
+                "kind": "text",
+                "label": "Times",
+                "required": true,
+                "max": 30
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Line under the hours",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: the sample board",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "eyebrow": "The showroom",
+        "heading": "Come and touch the samples",
+        "text": "Walk the floor and bring a photo of your room.",
+        "place": "In Example City, California",
+        "hoursHeading": "Showroom hours",
+        "hours": [
+          {
+            "days": "Monday to Friday",
+            "times": "9 am to 5:30 pm"
+          },
+          {
+            "days": "Saturday",
+            "times": "10 am to 3 pm"
+          }
+        ],
+        "note": "Estimates happen at your home, not here."
+      }
+    },
+    {
+      "type": "home-services-trust",
+      "title": "Home services license band",
+      "description": "A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A slate green rounded band with the line in large type and the words beside it.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "License and insurance line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words",
+          "required": true,
+          "max": 260
+        }
+      ],
+      "example": {
+        "line": "Licensed and insured, CSLB 000000 (sample)",
+        "text": "Ask to see the license and the insurance certificate at your estimate."
+      }
+    },
+    {
+      "type": "home-services-warranty",
+      "title": "Home services warranty",
+      "description": "The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Words on the left, three stacked fact cards on the right; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 360
+          }
+        },
+        {
+          "name": "facts",
+          "kind": "list",
+          "label": "Facts",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Fact",
+            "required": true,
+            "fields": [
+              {
+                "name": "figure",
+                "kind": "text",
+                "label": "Short figure",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it covers",
+                "required": true,
+                "max": 70
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "eyebrow": "Our warranty",
+        "heading": "If it's ours, we fix it",
+        "paragraphs": [
+          "We stand behind our labor."
+        ],
+        "facts": [
+          {
+            "figure": "2 years",
+            "label": "on our labor"
+          },
+          {
+            "figure": "Maker's",
+            "label": "terms on materials"
+          },
+          {
+            "figure": "One call",
+            "label": "to reach your project lead"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-faq",
+      "title": "Home services questions",
+      "description": "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Each question in a rounded card with a round plus that turns to a minus when it opens.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 500
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "Is the estimate free?",
+            "answer": "Yes, and it comes with no obligation."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-estimate",
+      "title": "Home services estimate form",
+      "description": "The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A slate green rounded panel: the form in a cream card on the left, the phone and the next steps on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for what happens next",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "text",
+            "label": "Step",
+            "required": true,
+            "max": 200
+          }
+        }
+      ],
+      "example": {
+        "heading": "Book a free in-home estimate",
+        "intro": "Tell us a little and we'll call to set a time.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "fields": [
+          {
+            "label": "Your name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ],
+        "submitLabel": "Request my estimate",
+        "successTitle": "Thanks. We'll call you.",
+        "successBody": "Expect a call within one business day.",
+        "nextHeading": "What happens next",
+        "next": [
+          "We call to pick a time.",
+          "We visit, measure and listen."
+        ]
+      }
+    },
+    {
+      "type": "home-services-footer",
+      "title": "Home services footer",
+      "description": "The sample showroom's footer: the name, the place, the phone number, the license line and a short note.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A deep green footer with the name and the facts in two columns.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Business name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Note",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "name": "Example Floors and Remodeling",
+        "place": "Showroom in Example City, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "license": "Licensed and insured, CSLB 000000 (sample)",
+        "note": "Written quotes. No surprises."
+      }
     }
   ],
   "collections": [

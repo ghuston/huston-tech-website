@@ -14,6 +14,18 @@ import { therapyMomentsDefinition } from "./therapy/moments/definition.ts";
 import { therapyQuestionsDefinition } from "./therapy/questions/definition.ts";
 import { therapyStepsDefinition } from "./therapy/steps/definition.ts";
 
+import { homeServicesHeaderDefinition } from "./home-services/header/definition.ts";
+import { homeServicesHeroDefinition } from "./home-services/hero/definition.ts";
+import { homeServicesLeadDefinition } from "./home-services/lead/definition.ts";
+import { homeServicesRoomDefinition } from "./home-services/room/definition.ts";
+import { homeServicesStepsDefinition } from "./home-services/steps/definition.ts";
+import { homeServicesShowroomDefinition } from "./home-services/showroom/definition.ts";
+import { homeServicesTrustDefinition } from "./home-services/trust/definition.ts";
+import { homeServicesWarrantyDefinition } from "./home-services/warranty/definition.ts";
+import { homeServicesFaqDefinition } from "./home-services/faq/definition.ts";
+import { homeServicesEstimateDefinition } from "./home-services/estimate/definition.ts";
+import { homeServicesFooterDefinition } from "./home-services/footer/definition.ts";
+
 const shared: AnyBlockDefinition[] = [demoRibbonDefinition, demoFormDefinition];
 
 const therapy: AnyBlockDefinition[] = [
@@ -29,4 +41,18 @@ const therapy: AnyBlockDefinition[] = [
   therapyFooterDefinition,
 ];
 
-export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy];
+const homeServices: AnyBlockDefinition[] = [
+  homeServicesHeaderDefinition,
+  homeServicesHeroDefinition,
+  homeServicesLeadDefinition,
+  homeServicesRoomDefinition,
+  homeServicesStepsDefinition,
+  homeServicesShowroomDefinition,
+  homeServicesTrustDefinition,
+  homeServicesWarrantyDefinition,
+  homeServicesFaqDefinition,
+  homeServicesEstimateDefinition,
+  homeServicesFooterDefinition,
+];
+
+export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...homeServices];

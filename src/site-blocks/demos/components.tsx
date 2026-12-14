@@ -13,6 +13,18 @@ import { TherapyMomentsBlock } from "./therapy/moments/TherapyMomentsBlock";
 import { TherapyQuestionsBlock } from "./therapy/questions/TherapyQuestionsBlock";
 import { TherapyStepsBlock } from "./therapy/steps/TherapyStepsBlock";
 
+import { HomeServicesHeaderBlock } from "./home-services/header/HomeServicesHeaderBlock";
+import { HomeServicesHeroBlock } from "./home-services/hero/HomeServicesHeroBlock";
+import { HomeServicesLeadBlock } from "./home-services/lead/HomeServicesLeadBlock";
+import { HomeServicesRoomBlock } from "./home-services/room/HomeServicesRoomBlock";
+import { HomeServicesStepsBlock } from "./home-services/steps/HomeServicesStepsBlock";
+import { HomeServicesShowroomBlock } from "./home-services/showroom/HomeServicesShowroomBlock";
+import { HomeServicesTrustBlock } from "./home-services/trust/HomeServicesTrustBlock";
+import { HomeServicesWarrantyBlock } from "./home-services/warranty/HomeServicesWarrantyBlock";
+import { HomeServicesFaqBlock } from "./home-services/faq/HomeServicesFaqBlock";
+import { HomeServicesEstimateBlock } from "./home-services/estimate/HomeServicesEstimateBlock";
+import { HomeServicesFooterBlock } from "./home-services/footer/HomeServicesFooterBlock";
+
 export const demoBlockComponents: Record<string, BlockComponent> = {
   "demo-ribbon": DemoRibbonBlock,
   "demo-form": DemoFormBlock,
@@ -26,4 +38,15 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "therapy-questions": TherapyQuestionsBlock,
   "therapy-contact": TherapyContactBlock,
   "therapy-footer": TherapyFooterBlock,
+  "home-services-header": HomeServicesHeaderBlock,
+  "home-services-hero": HomeServicesHeroBlock,
+  "home-services-lead": HomeServicesLeadBlock,
+  "home-services-room": HomeServicesRoomBlock,
+  "home-services-steps": HomeServicesStepsBlock,
+  "home-services-showroom": HomeServicesShowroomBlock,
+  "home-services-trust": HomeServicesTrustBlock,
+  "home-services-warranty": HomeServicesWarrantyBlock,
+  "home-services-faq": HomeServicesFaqBlock,
+  "home-services-estimate": HomeServicesEstimateBlock,
+  "home-services-footer": HomeServicesFooterBlock,
 };

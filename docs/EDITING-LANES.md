@@ -205,6 +205,17 @@ Each section below is one block you can place on a page. The list says what each
 - **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
 - **Couples therapy contact**: The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
 - **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+- **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
+- **Home services hero chooser**: The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.
+- **Home services section heading**: A large heading with a short paragraph that opens a part of the page, such as what things cost.
+- **Home services cost card**: One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to. (You can choose a look: **floors**, oak planks in a sunny living room; **kitchens**, a green island kitchen under pendant lights; **baths**, a walk-in shower with a glass panel.)
+- **Home services job steps**: How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
+- **Home services showroom**: The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
+- **Home services license band**: A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.
+- **Home services warranty**: The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.
+- **Home services questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+- **Home services estimate form**: The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.
+- **Home services footer**: The sample showroom's footer: the name, the place, the phone number, the license line and a short note.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

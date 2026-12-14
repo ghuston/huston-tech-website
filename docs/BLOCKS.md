@@ -3236,3 +3236,507 @@ The sample therapist's footer: the practice name, the license line, the city, th
   "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
 }
 ```
+
+## Home services header (`home-services-header`)
+
+The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A round oak badge and the name on the left; the number and the button on the right, wrapping under on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Business name | yes | up to 60 characters |
+| `place` | Place line | yes | up to 60 characters |
+| `phone` | Phone number | yes | a group of fields |
+| `phone.label` | Number as shown | yes | up to 24 characters |
+| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
+| `action` | Estimate button | yes | button words up to 40 characters, and a link |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Floors and Remodeling",
+  "place": "Showroom in Example City",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "action": {
+    "label": "Book a free in-home estimate",
+    "href": "/demos/home-services#estimate"
+  }
+}
+```
+
+## Home services hero chooser (`home-services-hero`)
+
+The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Headline and button on cream, then three big rounded photo cards that stack on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `title` | Headline | yes | up to 110 characters |
+| `intro` | Words under the headline | yes | up to 300 characters |
+| `action` | Estimate button | yes | button words up to 40 characters, and a link |
+| `note` | Small line by the button | yes | up to 120 characters |
+| `chooserHeading` | Words above the three cards | yes | up to 60 characters |
+| `choices` | Cards | yes | 3 to 3 items |
+| `choices[].label` | Name of the work | yes | up to 20 characters |
+| `choices[].text` | One line | yes | up to 110 characters |
+| `choices[].more` | Link words | yes | up to 40 characters |
+| `choices[].href` | Where it jumps to | yes | a link (see Page rules) |
+| `choices[].image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "title": "New floors, kitchens and baths, quoted in writing before we start.",
+  "intro": "A local showroom with a crew of our own.",
+  "action": {
+    "label": "Book a free in-home estimate",
+    "href": "/demos/home-services#estimate"
+  },
+  "note": "Free, at your home, no obligation.",
+  "chooserHeading": "What are you planning?",
+  "choices": [
+    {
+      "label": "Floors",
+      "text": "Wood, vinyl plank and tile.",
+      "more": "See floor costs",
+      "href": "/demos/home-services#floors"
+    },
+    {
+      "label": "Kitchens",
+      "text": "New cabinets, counters and layouts.",
+      "more": "See kitchen costs",
+      "href": "/demos/home-services#kitchens"
+    },
+    {
+      "label": "Baths",
+      "text": "Showers, tubs and vanities.",
+      "more": "See bath costs",
+      "href": "/demos/home-services#baths"
+    }
+  ]
+}
+```
+
+## Home services section heading (`home-services-lead`)
+
+A large heading with a short paragraph that opens a part of the page, such as what things cost.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Label, heading and paragraph on cream, left aligned.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `eyebrow` | Small label | yes | up to 40 characters |
+| `heading` | Heading | yes | up to 80 characters |
+| `text` | Words | yes | up to 420 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "eyebrow": "What things cost",
+  "heading": "Ranges first, a price in writing second.",
+  "text": "These are typical ranges for our area."
+}
+```
+
+## Home services cost card (`home-services-room`)
+
+One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to.
+
+**Where it can go:** anywhere, up to 3 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `floors` (default): Oak planks in a sunny living room.
+- `kitchens`: A green island kitchen under pendant lights.
+- `baths`: A walk-in shower with a glass panel.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 40 characters |
+| `text` | Words under the heading | yes | up to 300 characters |
+| `rowsHeading` | Table label | yes | up to 60 characters |
+| `rows` | Price ranges | yes | 2 to 6 items |
+| `rows[].item` | What it is | yes | up to 70 characters |
+| `rows[].range` | Typical range | yes | up to 40 characters |
+| `rows[].time` | Typical time | yes | up to 40 characters |
+| `footnote` | Line under the table | yes | up to 220 characters |
+| `action` | Estimate link | yes | button words up to 40 characters, and a link |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Floors",
+  "text": "Priced by the square foot, installed.",
+  "rowsHeading": "Typical ranges",
+  "rows": [
+    {
+      "item": "Vinyl plank",
+      "range": "$5 to $9 per sq ft",
+      "time": "2 to 3 days"
+    },
+    {
+      "item": "Hardwood",
+      "range": "$9 to $16 per sq ft",
+      "time": "3 to 5 days"
+    }
+  ],
+  "footnote": "Your written quote has your exact numbers.",
+  "action": {
+    "label": "Get a floor quote",
+    "href": "/demos/home-services#estimate"
+  }
+}
+```
+
+## Home services job steps (`home-services-steps`)
+
+How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Round numbered markers on a vertical line, each step in a rounded card.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `eyebrow` | Small label | yes | up to 40 characters |
+| `heading` | Heading | yes | up to 80 characters |
+| `steps` | Steps | yes | 3 to 7 items |
+| `steps[].title` | Title | yes | up to 50 characters |
+| `steps[].who` | Who shows up | yes | up to 60 characters |
+| `steps[].text` | Words | yes | up to 320 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "eyebrow": "How a job goes",
+  "heading": "From the first visit to the last walkthrough",
+  "steps": [
+    {
+      "title": "Estimate at your home",
+      "who": "Our estimator",
+      "text": "We measure and listen."
+    },
+    {
+      "title": "Written quote",
+      "who": "Our office",
+      "text": "You get every number on paper."
+    },
+    {
+      "title": "Walkthrough",
+      "who": "Your project lead",
+      "text": "We go through the finished work together."
+    }
+  ]
+}
+```
+
+## Home services showroom (`home-services-showroom`)
+
+The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A wide photo on top; the words and the hours side by side below, stacking on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `eyebrow` | Small label | yes | up to 40 characters |
+| `heading` | Heading | yes | up to 80 characters |
+| `text` | Words | yes | up to 400 characters |
+| `place` | Place line | yes | up to 80 characters |
+| `hoursHeading` | Hours label | yes | up to 40 characters |
+| `hours` | Hours | yes | 2 to 7 items |
+| `hours[].days` | Days | yes | up to 30 characters |
+| `hours[].times` | Times | yes | up to 30 characters |
+| `note` | Line under the hours | yes | up to 200 characters |
+| `image` | Photo: the sample board | no | a picture under /images/ with real alt text, shape 16:9 |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "eyebrow": "The showroom",
+  "heading": "Come and touch the samples",
+  "text": "Walk the floor and bring a photo of your room.",
+  "place": "In Example City, California",
+  "hoursHeading": "Showroom hours",
+  "hours": [
+    {
+      "days": "Monday to Friday",
+      "times": "9 am to 5:30 pm"
+    },
+    {
+      "days": "Saturday",
+      "times": "10 am to 3 pm"
+    }
+  ],
+  "note": "Estimates happen at your home, not here."
+}
+```
+
+## Home services license band (`home-services-trust`)
+
+A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A slate green rounded band with the line in large type and the words beside it.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `line` | License and insurance line | yes | up to 90 characters |
+| `text` | Words | yes | up to 260 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "line": "Licensed and insured, CSLB 000000 (sample)",
+  "text": "Ask to see the license and the insurance certificate at your estimate."
+}
+```
+
+## Home services warranty (`home-services-warranty`)
+
+The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Words on the left, three stacked fact cards on the right; stacked on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `eyebrow` | Small label | yes | up to 40 characters |
+| `heading` | Heading | yes | up to 80 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 3 items, each up to 360 characters |
+| `facts` | Facts | yes | 3 to 3 items |
+| `facts[].figure` | Short figure | yes | up to 20 characters |
+| `facts[].label` | What it covers | yes | up to 70 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "eyebrow": "Our warranty",
+  "heading": "If it's ours, we fix it",
+  "paragraphs": [
+    "We stand behind our labor."
+  ],
+  "facts": [
+    {
+      "figure": "2 years",
+      "label": "on our labor"
+    },
+    {
+      "figure": "Maker's",
+      "label": "terms on materials"
+    },
+    {
+      "figure": "One call",
+      "label": "to reach your project lead"
+    }
+  ]
+}
+```
+
+## Home services questions (`home-services-faq`)
+
+A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Each question in a rounded card with a round plus that turns to a minus when it opens.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Questions | yes | 1 to 8 items |
+| `items[].question` | Question | yes | up to 120 characters |
+| `items[].answer` | Answer | yes | up to 500 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.
+
+**Example:**
+
+```json
+{
+  "heading": "Questions",
+  "items": [
+    {
+      "question": "Is the estimate free?",
+      "answer": "Yes, and it comes with no obligation."
+    }
+  ]
+}
+```
+
+## Home services estimate form (`home-services-estimate`)
+
+The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A slate green rounded panel: the form in a cream card on the left, the phone and the next steps on the right.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `intro` | Words under the heading | yes | up to 300 characters |
+| `phone` | Phone number | yes | a group of fields |
+| `phone.label` | Number as shown | yes | up to 24 characters |
+| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
+| `fields` | Form fields | yes | 1 to 8 items |
+| `fields[].label` | Label | yes | up to 60 characters |
+| `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
+| `fields[].required` | The visitor must answer | no | yes or no |
+| `fields[].help` | Help line under the label | no | up to 120 characters |
+| `submitLabel` | Button | yes | up to 40 characters |
+| `successTitle` | Success heading | yes | up to 90 characters |
+| `successBody` | Success words | yes | up to 240 characters |
+| `nextHeading` | Heading for what happens next | yes | up to 60 characters |
+| `next` | What happens next | yes | 2 to 4 items, each up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Book a free in-home estimate",
+  "intro": "Tell us a little and we'll call to set a time.",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "fields": [
+    {
+      "label": "Your name",
+      "type": "name",
+      "required": true
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": true
+    }
+  ],
+  "submitLabel": "Request my estimate",
+  "successTitle": "Thanks. We'll call you.",
+  "successBody": "Expect a call within one business day.",
+  "nextHeading": "What happens next",
+  "next": [
+    "We call to pick a time.",
+    "We visit, measure and listen."
+  ]
+}
+```
+
+## Home services footer (`home-services-footer`)
+
+The sample showroom's footer: the name, the place, the phone number, the license line and a short note.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A deep green footer with the name and the facts in two columns.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Business name | yes | up to 60 characters |
+| `place` | Place line | yes | up to 80 characters |
+| `phone` | Phone number | yes | a group of fields |
+| `phone.label` | Number as shown | yes | up to 24 characters |
+| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
+| `license` | License line | yes | up to 90 characters |
+| `note` | Note | yes | up to 200 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Floors and Remodeling",
+  "place": "Showroom in Example City, California",
+  "phone": {
+    "label": "(714) 555-0100",
+    "href": "tel:+17145550100"
+  },
+  "license": "Licensed and insured, CSLB 000000 (sample)",
+  "note": "Written quotes. No surprises."
+}
+```
