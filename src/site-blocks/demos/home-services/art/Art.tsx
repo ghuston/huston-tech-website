@@ -3,9 +3,9 @@
 // assistive technology, and a real photo replaces them.
 import type { ReactNode } from "react";
 
-function Svg({ children, label, square = false }: { children: ReactNode; label: string; square?: boolean }) {
+function Svg({ children, label, square = false, align = "xMidYMid" }: { children: ReactNode; label: string; square?: boolean; align?: string }) {
   return (
-    <svg viewBox={square ? "0 0 640 640" : "0 0 960 640"} preserveAspectRatio="xMidYMid slice" focusable="false" className="hs-art" data-art={label}>
+    <svg viewBox={square ? "0 0 640 640" : "0 0 960 640"} preserveAspectRatio={`${align} slice`} focusable="false" className="hs-art" data-art={label}>
       {children}
     </svg>
   );
@@ -118,7 +118,7 @@ export function BathsClose() {
 /** rooms/floors: a living room with a window and a rug on oak planks. 3:2. */
 export function FloorsRoom() {
   return (
-    <Svg label="floors-room">
+    <Svg label="floors-room" align="xMinYMid">
       <rect width="960" height="640" className="hs-f-cream-deep" />
       <rect x="560" y="60" width="300" height="280" className="hs-f-oak-deep" />
       <rect x="574" y="74" width="132" height="252" className="hs-f-sun" />
