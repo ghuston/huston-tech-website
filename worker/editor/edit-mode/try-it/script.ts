@@ -2232,6 +2232,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
     askAbout = function (aim) { sampleAsk(aim); };
   }
 
+  EXTRA.ownerHome = false;
   EXTRA.filesLine = "Files you add stay in this browser.";
 
   /* ?try-it=<step> (TRY_IT_STEPS in contract.ts): a link into the demo at one screen. It runs once the page is ready and the page has no tour waiting, then
