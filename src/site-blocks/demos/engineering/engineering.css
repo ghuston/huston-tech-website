@@ -116,6 +116,10 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
+[data-demo="engineering"] p,
+[data-demo="engineering"] li {
+  text-wrap: pretty;
+}
 .fc-p,
 .fc-lede {
   margin: 0 0 1rem;
@@ -255,6 +259,7 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   margin-bottom: 1.5rem;
 }
 .fc-note {
+  text-wrap: balance;
   margin: 1.25rem 0 0 !important;
   max-width: 26rem;
   font-size: 0.8rem;
@@ -575,6 +580,76 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   }
   .fc-timeline {
     width: 24%;
+  }
+}
+
+/* Below 600px each table row is a stacked block: code and title, the description, then the timeline. The roles in the
+   markup keep the table semantics when display changes. */
+@media (max-width: 37.49rem) {
+  .fc-table,
+  .fc-table tbody,
+  .fc-table tr,
+  .fc-table th,
+  .fc-table td {
+    display: block;
+  }
+  .fc-caption {
+    display: block;
+    width: auto;
+    padding-top: 1.25rem;
+  }
+  .fc-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fc-table tbody tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--fc-grid);
+  }
+  .fc-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .fc-table tbody th,
+  .fc-table td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .fc-table tbody th {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .fc-table tbody tr:hover th,
+  .fc-table tbody tr:hover td {
+    background: none;
+  }
+  .fc-code {
+    display: inline;
+    margin: 0;
+    flex: none;
+  }
+  .fc-rowname {
+    display: inline;
+    font-size: 1.1rem;
+  }
+  .fc-table td:nth-of-type(1) {
+    margin: 0.35rem 0 0.5rem;
+  }
+  .fc-timeline {
+    width: auto;
+  }
+  .fc-dim {
+    display: inline-block;
+    padding-top: 0;
+    font-size: 0.75rem;
+  }
+  .fc-dim::before,
+  .fc-dim::after {
+    display: none;
   }
 }
 
@@ -905,10 +980,10 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
 .fc-formbox .demo-field select {
   border: 1px solid var(--fc-grid);
   border-bottom: 2px solid var(--demo-ink);
-  background:
-    linear-gradient(var(--demo-accent), var(--demo-accent)) 0 0 / 10px 2px no-repeat,
-    linear-gradient(var(--demo-accent), var(--demo-accent)) 0 0 / 2px 10px no-repeat,
-    var(--fc-sheet);
+  background: var(--fc-sheet);
+}
+.fc-formbox .demo-field input:focus-visible {
+  border-left: 3px solid var(--demo-accent);
 }
 .fc-formbox .demo-field input:hover,
 .fc-formbox .demo-field textarea:hover {
@@ -945,7 +1020,8 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   border: 1px solid var(--fc-rule);
   background:
     linear-gradient(var(--fc-grid) 1px, transparent 1px) 0 0 / 100% 1.5rem,
-    linear-gradient(90deg, var(--fc-grid) 1px, transparent 1px) 0 0 / 1.5rem 100%,
+    linear-gradient(90deg, var(--fc-grid) 1px, transparent 1px) 0 0 / 1.5rem
+      100%,
     var(--fc-sheet);
 }
 .fc-next .fc-phone {
@@ -1030,7 +1106,10 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
+}
+.fc-footer-contact span {
+  margin-bottom: 0.25rem;
 }
 .fc-footer a {
   color: var(--demo-ribbon-ink);
