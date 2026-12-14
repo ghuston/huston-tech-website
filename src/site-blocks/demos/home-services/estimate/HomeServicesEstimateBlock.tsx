@@ -12,7 +12,7 @@ export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockP
         <div className="hs-estimate" data-arrive="rise">
           <div className="hs-estimate-words">
             <h2 id={headingId} className="hs-h2" {...field("/heading")}>
-              {content.heading}
+              {content.heading.replace(/-/g, "\u2011")}
             </h2>
             <p className="hs-p" {...field("/intro")}>
               {content.intro}
