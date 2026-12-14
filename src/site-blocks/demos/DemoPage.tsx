@@ -3,6 +3,8 @@ import { EnterObserver } from "@/blocks/EnterObserver";
 import { registry } from "@/blocks/definitions";
 import type { AnyBlockDefinition, BlockInstance, PageData } from "@/blocks/schema";
 import { pageMark } from "@/edit-mode/markers";
+import { DEMO_FONT_CLASSES } from "./fonts";
+import { DemoMotion } from "./shared/DemoMotion";
 import "./demos.css";
 
 const definitions = new Map<string, AnyBlockDefinition>(registry.map((def) => [def.type, def]));
@@ -34,12 +36,13 @@ export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }
     />
   );
   return (
-    <div data-demo={page.demo.id} className="demo-root" {...pageMark(page.path)}>
+    <div data-demo={page.demo.id} className={`demo-root ${DEMO_FONT_CLASSES[page.demo.id] ?? ""}`} {...pageMark(page.path)}>
       {region("top").map(view)}
       <main id="main" tabIndex={-1} className="demo-main">
         {region("main").map(view)}
       </main>
       {region("bottom").map(view)}
+      <DemoMotion />
       {entries.some(({ index, def }) => index > 0 && def.motion.entrance !== "none") ? <EnterObserver /> : null}
     </div>
   );
