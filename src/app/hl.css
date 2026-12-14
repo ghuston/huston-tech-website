@@ -1568,3 +1568,9 @@
     transform: translateY(calc(100cqh - 100%));
   }
 }
+
+/* On /demos the closing glow reaches up over the text sections above it and washes their lines out; keep those sections' text above it. */
+main:has([data-block="demos-index"]) [data-block="text-section"] {
+  position: relative;
+  z-index: 1;
+}

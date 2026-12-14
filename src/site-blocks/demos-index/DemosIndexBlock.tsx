@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/hl/Button";
 import { Container } from "@/components/hl/Container";
-import { TextLink } from "@/components/hl/TextLink";
+import { ArrowLabel } from "@/components/hl/Arrow";
+import { HlLink } from "@/components/hl/HlLink";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -22,10 +23,10 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
   return (
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
-        <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
+        <h2 id={headingId} {...field("/heading")} className="mt-32 font-ui text-h2 font-bold md:mt-0">
           {content.heading}
         </h2>
-        <ul className="mt-10 flex flex-col gap-16 md:gap-24">
+        <ul className="mt-20 flex md:mt-10 flex-col gap-16 md:gap-24">
           {content.items.map((item, index) => {
             const id = demoId(item.see.href);
             const preview = PREVIEWS[id];
@@ -33,7 +34,7 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
               <li key={item.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
                 {preview ? (
                   <div className={`lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                    <div className="demo-frame overflow-hidden rounded-card border border-ink/10 bg-white shadow-card">
+                    <div className="demo-frame overflow-hidden rounded-card border border-ink/10 bg-white shadow-lift">
                       <div aria-hidden="true" className="flex items-center gap-3 border-b border-hairline bg-tint px-4 py-3">
                         <span className="flex gap-1.5">
                           <span className="h-2.5 w-2.5 rounded-pill bg-hairline" />
@@ -42,7 +43,7 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
                         </span>
                         <span className="min-w-0 flex-1 truncate rounded-pill bg-white px-4 py-1 text-small text-ink-2">{`/demos/${id}`}</span>
                       </div>
-                      <Link href={item.see.href} aria-label={`See the ${item.name} sample site`} className="demo-pan block aspect-video overflow-hidden bg-tint">
+                      <Link href={item.see.href} aria-label={`See the ${item.name} sample site`} className="demo-pan relative block aspect-4/3 overflow-hidden bg-tint after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-12 after:bg-gradient-to-t after:from-white after:to-transparent md:aspect-video">
                         <span className="demo-pan__slide block">
                           <picture>
                             <source media="(max-width: 767px)" srcSet={preview.srcSmall} />
@@ -77,9 +78,12 @@ export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<Conte
                     <Button href={item.see.href} mark={field(`/items/${index}/see/label`)}>
                       {item.see.label}
                     </Button>
-                    <TextLink href={item.edit.href} mark={field(`/items/${index}/edit/label`)}>
-                      {item.edit.label}
-                    </TextLink>
+                    <HlLink
+                      href={item.edit.href}
+                      className="inline-flex min-h-13.5 items-center rounded-btn border border-ink/40 px-6 font-ui text-btn font-semibold text-ink"
+                    >
+                      <ArrowLabel mark={field(`/items/${index}/edit/label`)}>{item.edit.label}</ArrowLabel>
+                    </HlLink>
                   </div>
                 </div>
               </li>

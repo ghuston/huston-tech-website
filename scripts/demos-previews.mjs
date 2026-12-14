@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { startPreviewServer } from "./preview.mjs";
 
 export const VIEWPORT = { width: 1280, height: 800 };
-export const MAX_HEIGHT = 3200;
+export const MAX_HEIGHT = 1800;
 export const SMALL_WIDTH = 640;
 export const MAX_BYTES = 300 * 1024;
 export const OUT_IMAGES = "public/images/demos-index";
@@ -85,10 +85,10 @@ async function main() {
       const meta = await sharp(png).metadata();
       const height = cropHeight(meta.height ?? MAX_HEIGHT);
       const width = VIEWPORT.width;
-      const big = await encode(sharp, png, width, height, 72);
+      const big = await encode(sharp, png, width, height, 60);
       writeFileSync(join(root, OUT_IMAGES, `${id}.webp`), big);
       const smallH = smallHeight(width, height);
-      const small = await sharp(big).resize({ width: SMALL_WIDTH, height: smallH }).webp({ quality: 50, effort: 6 }).toBuffer();
+      const small = await sharp(big).resize({ width: SMALL_WIDTH, height: smallH }).webp({ quality: 55, effort: 6 }).toBuffer();
       writeFileSync(join(root, OUT_IMAGES, `${id}-640.webp`), small);
       result[id] = entryFor(id, width, height);
       console.log(`${id}: ${width}x${height}, ${Math.round(big.length / 1024)} KB, small ${Math.round(small.length / 1024)} KB`);
