@@ -6,7 +6,7 @@ import type { fitnessQuestionsDefinition } from "./definition";
 export function FitnessQuestionsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessQuestionsDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-tint">
-      <div className="lh-wide lh-narrow">
+      <div className="lh-wide lh-faqgrid">
         <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
         </h2>
