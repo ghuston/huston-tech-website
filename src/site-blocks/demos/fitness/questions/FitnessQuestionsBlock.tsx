@@ -1,0 +1,26 @@
+import { field } from "@/edit-mode/markers";
+import type { BlockProps } from "@/blocks/types";
+import type { ContentOf } from "@/blocks/schema";
+import type { fitnessQuestionsDefinition } from "./definition";
+
+export function FitnessQuestionsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessQuestionsDefinition.fields>>) {
+  return (
+    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-tint">
+      <div className="lh-wide lh-narrow">
+        <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+          {content.heading}
+        </h2>
+        <div className="lh-faq">
+          {content.items.map((item, index) => (
+            <details key={index}>
+              <summary>
+                <span {...field(`/items/${index}/question`)}>{item.question}</span>
+              </summary>
+              <p {...field(`/items/${index}/answer`)}>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

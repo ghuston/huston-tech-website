@@ -30,6 +30,8 @@ import { serviceGroupsDefinition } from "./service-groups/definition.ts";
 import { faqListDefinition } from "./faq-list/definition.ts";
 import { caseStudiesDefinition } from "./case-studies/definition.ts";
 import { agencySnapshotsDefinition } from "./agency-snapshots/definition.ts";
+import { demosIndexDefinition } from "./demos-index/definition.ts";
+import { demoBlockDefinitions } from "./demos/definitions.ts";
 
 export const siteBlocks: AnyBlockDefinition[] = [
   pageHeroDefinition,
@@ -61,4 +63,6 @@ export const siteBlocks: AnyBlockDefinition[] = [
   faqListDefinition,
   caseStudiesDefinition,
   agencySnapshotsDefinition,
+  demosIndexDefinition,
+  ...demoBlockDefinitions,
 ];

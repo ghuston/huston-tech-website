@@ -13,11 +13,14 @@ import { readItemFiles } from "./content-files.ts";
 import { showDrafts } from "./drafts.ts";
 import { readPageFiles } from "./page-files.ts";
 
-type RoutePage = { path: string; status?: unknown; blocks?: unknown; menu?: { order?: unknown; places?: unknown } };
+type RoutePage = { path: string; status?: unknown; blocks?: unknown; demo?: unknown; menu?: { order?: unknown; places?: unknown } };
 
-const live = readPageFiles()
+const allLive = readPageFiles()
   .flatMap(({ data, error }) => (error === undefined && typeof data === "object" && data !== null ? [data as RoutePage] : []))
   .filter((page) => page.status === "live" && typeof page.path === "string");
+/** Sample sites (a page file with a `demo` key, docs/demos.md): built and scanned, never indexed, never in the sitemap or the shared Lighthouse audit. */
+const demoPaths: string[] = allLive.filter((page) => page.demo !== undefined).map((page) => page.path).sort();
+const live = allLive.filter((page) => page.demo === undefined);
 
 const orderOf = (page: RoutePage) => (typeof page.menu?.order === "number" ? page.menu.order : Number.MAX_SAFE_INTEGER);
 const inMenu = (page: RoutePage, place: string) => {
@@ -98,7 +101,7 @@ const bookingThanks = ["/booking/thanks"].filter(() => existsSync(join(process.c
 
 /**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), the showcase, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), the sample sites (`/demos/<id>`), the showcase, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...giftCardThanks, ...bookingThanks, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

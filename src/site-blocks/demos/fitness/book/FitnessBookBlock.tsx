@@ -1,0 +1,39 @@
+import { Marked } from "@/edit-mode/Marked";
+import { field } from "@/edit-mode/markers";
+import type { BlockProps } from "@/blocks/types";
+import type { ContentOf } from "@/blocks/schema";
+import { DemoForm } from "../../shared/on-demand";
+import type { fitnessBookDefinition } from "./definition";
+
+export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessBookDefinition.fields>>) {
+  return (
+    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-book">
+      <div className="lh-wide lh-book-grid">
+        <div>
+          <h2 id={headingId} className="lh-h2" {...field("/heading")}>
+            {content.heading}
+          </h2>
+          <p className="lh-p" {...field("/intro")}>
+            {content.intro}
+          </p>
+          <p className="lh-phone">
+            <a href={content.phone.href}>
+              <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
+            </a>
+          </p>
+          <p>
+            <a className="lh-mail" href={content.email.href}>
+              <Marked mark={field("/email/label")}>{content.email.label}</Marked>
+            </a>
+          </p>
+        </div>
+        <div className="lh-card">
+          <h3 className="lh-h3" {...field("/formHeading")}>
+            {content.formHeading}
+          </h3>
+          <DemoForm fields={content.fields} submitLabel={content.submitLabel} successTitle={content.successTitle} successBody={content.successBody} />
+        </div>
+      </div>
+    </section>
+  );
+}

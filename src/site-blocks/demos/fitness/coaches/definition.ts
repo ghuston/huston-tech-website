@@ -1,0 +1,31 @@
+import { defineBlock } from "../../../../blocks/schema.ts";
+
+export const fitnessCoachesDefinition = defineBlock({
+  type: "fitness-coaches",
+  title: "Strength studio coaches",
+  description: "The coaches as initials blocks (never faces), each with a name and one line in their own words.",
+  source: "site",
+  fields: {
+    heading: { kind: "text", label: "Heading", max: 60 },
+    coaches: {
+      kind: "list",
+      label: "Coaches",
+      min: 1,
+      max: 4,
+      of: {
+        kind: "object",
+        label: "Coach",
+        fields: {
+          initials: { kind: "text", label: "Initials", max: 3 },
+          name: { kind: "text", label: "Name", max: 40 },
+          line: { kind: "text", label: "One line, in their words", max: 200 },
+        },
+      },
+    },
+  },
+  variants: [{ name: "default", description: "Square initials blocks in orange and charcoal, with the line under each name." }],
+  placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
+  motion: { entrance: "none", reason: "A sample site moves nothing unless the visitor asks." },
+  notInPicker: "It belongs only to the sample strength studio site.",
+  example: { heading: "Coaches", coaches: [{ initials: "AB", name: "Sample Coach", line: "I like a clean rep." }] },
+});

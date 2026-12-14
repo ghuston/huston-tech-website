@@ -186,12 +186,55 @@ Each section below is one block you can place on a page. The list says what each
 - **What the system does**: A heading and a paragraph, the things an owner says with what the system does, and the app's phone screens.
 - **Links to this page's sections**: A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.
 - **How to read this page**: A white panel under the page hero with a title and a short list of what each kind of work on the page means.
-- **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.
+- **The website offer**: The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.
 - **Service list**: A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.
 - **What every project includes**: A heading and three columns, one per step of the framework, each with a dotted list, and one client quote under them.
 - **Questions people ask**: A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.
 - **Custom systems case studies**: A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.
 - **Agency experience**: A heading and a sentence, a list of short snapshots of earlier work with a fading line between them, and small print.
+- **Sample sites**: A heading and a card for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+- **Sample-site ribbon**: The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+- **Sample form**: A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.
+- **Couples therapy header**: The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.
+- **Couples therapy opening**: The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).
+- **Couples therapy moments**: A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.
+- **Couples therapy letter**: A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.
+- **Couples therapy steps**: How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
+- **Couples therapy about**: A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
+- **Couples therapy fees**: What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+- **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+- **Couples therapy contact**: The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+- **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+- **Strength studio header**: The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
+- **Strength studio opening and schedule**: The sample studio's opening: a headline, one sentence, the one action, three big numbers, and the week's class times as a real table (days across, times down) that scrolls sideways in a labelled region on a phone.
+- **Strength studio room photos**: Photo slots of the room, in this order: the racks, the plates and chalk, the empty floor in morning light (designed placeholders until photos are set), each with a short caption.
+- **Strength studio first session**: What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
+- **Strength studio coaches**: The coaches as initials blocks (never faces), each with a name and one line in their own words.
+- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
+- **Strength studio what to bring and parking**: Two plain columns: what to bring to a first session, and where to park and how to find the door.
+- **Strength studio questions**: Five questions a nervous first-timer asks, each opening to a short plain answer.
+- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
+- **Strength studio footer**: The sample studio's footer: the name, the city, the phone number and one health line.
+- **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
+- **Home services hero chooser**: The top of the page: the headline, a short promise, the one button and a chooser of three large photo cards (floors, kitchens, baths). Each card is a plain link that jumps to its own section lower on the page. No script.
+- **Home services section heading**: A large heading with a short paragraph that opens a part of the page, such as what things cost.
+- **Home services cost card**: One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a heading, a line of words, and a table of typical price ranges with how long each takes. The variant chooses the placeholder picture. Its anchor is what the hero chooser jumps to. (You can choose a look: **floors**, oak planks in a sunny living room; **kitchens**, a green island kitchen under pendant lights; **baths**, a walk-in shower with a glass panel.)
+- **Home services job steps**: How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
+- **Home services showroom**: The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
+- **Home services license band**: A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.
+- **Home services warranty**: The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.
+- **Home services questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
+- **Home services estimate form**: The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.
+- **Home services footer**: The sample showroom's footer: the name, the place, the phone number, the license line and a short note.
+- **Civil engineering header**: The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.
+- **Civil engineering opening**: The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan drawn in line art (a photo slot of a graded site), with a title block under both that lists a few plain facts.
+- **Civil engineering deliverables**: A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.
+- **Civil engineering process**: How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo slot of survey stakes below.
+- **Civil engineering sample projects**: A short list of made-up sample projects as plain cards: the type, the size, the city and one line about what was drawn. No photos, no outcomes.
+- **Civil engineering engineer**: About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
+- **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo slot of drawings on a table. The boxes are decoration; nothing is stored.
+- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+- **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

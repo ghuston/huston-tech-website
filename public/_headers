@@ -41,6 +41,10 @@
   Content-Disposition: attachment; filename="Grant-Huston.vcf"
   X-Robots-Tag: noindex
 
+# The sample sites (docs/demos.md) at /demos/<id> are never indexed. The index at /demos is a different path ('/demos/*' does not match '/demos') and is indexed.
+/demos/*
+  X-Robots-Tag: noindex
+
 # Keep Cloudflare preview/production *.pages.dev URLs out of search results.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

@@ -105,6 +105,8 @@ function pageKeyRule(key) {
       return { required: true, rule: "\"live\" or \"archived\"." };
     case "menu":
       return { required: false, rule: "Where the page appears in the menu: { label, order, places }." };
+    case "demo":
+      return { required: false, rule: "Makes the page a sample site (docs/demos.md): { id }, the path must be /demos/<id>. It renders without the site's header and footer, is not indexed, and takes only demo blocks." };
     case "blocks":
       return { required: true, rule: `The page's sections, in order: at most ${MAX_BLOCKS}.` };
     default:
@@ -295,7 +297,8 @@ export function placementWords(placement) {
   if (placement.position === "first") where = `first on the page, ${times(placement.maxPerPage)}`;
   else if (placement.position === "last") where = `last on the page, ${times(placement.maxPerPage)}`;
   else where = `anywhere, ${times(placement.maxPerPage)}`;
-  return placement.joinsHero ? `${where}; it sits close under the hero` : where;
+  const demo = placement.demo === undefined ? "" : `; a demo block, only on a demo page (${placement.demo})`;
+  return `${placement.joinsHero ? `${where}; it sits close under the hero` : where}${demo}`;
 }
 
 export function motionWords(motion) {

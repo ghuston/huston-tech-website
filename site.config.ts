@@ -280,6 +280,11 @@ export const siteConfig = {
         "X-Robots-Tag": "noindex",
       },
     },
+    {
+      comment: "The sample sites (docs/demos.md) at /demos/<id> are never indexed. The index at /demos is a different path ('/demos/*' does not match '/demos') and is indexed.",
+      path: "/demos/*",
+      headers: { "X-Robots-Tag": "noindex" },
+    },
   ] as { comment: string; path: string; headers: Record<string, string> }[],
   /** Fonts: the accent font is preloaded when the first screen uses it above the fold (the Home hero's second line). Outfit and Inter always preload. */
   preloadAccentFont: true,

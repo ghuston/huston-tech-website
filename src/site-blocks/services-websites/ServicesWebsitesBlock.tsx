@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/hl/ActionLink";
 import { Button } from "@/components/hl/Button";
 import { Container } from "@/components/hl/Container";
 import { DotList } from "@/components/hl/DotList";
@@ -37,6 +38,11 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
         <div className="mt-8">
           <Button href={content.cta.href} mark={field("/cta/label")}>{content.cta.label}</Button>
         </div>
+        {content.samples ? (
+          <p className="mt-5">
+            <ActionLink action={content.samples} fallback="link" mark={field("/samples/label")} />
+          </p>
+        ) : null}
       </Container>
     </section>
   );
