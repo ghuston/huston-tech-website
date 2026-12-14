@@ -2,20 +2,23 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoPhoto } from "../../shared/DemoPhoto";
-import { TwoCups } from "../art/Art";
+import { TwoCupsArt } from "../art/Art";
+import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyStepsDefinition } from "./definition";
 
 export function TherapyStepsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyStepsDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="ss-section">
-      <div className="ss-col">
-        <h2 id={headingId} className="ss-h2" {...field("/heading")}>
-          {content.heading}
-        </h2>
+      <div className="ss-col" data-arrive="fade">
+        <MarkedHeading>
+          <h2 id={headingId} className="ss-h2" {...field("/heading")}>
+            {content.heading}
+          </h2>
+        </MarkedHeading>
       </div>
       <ol className="ss-steps ss-col">
         {content.steps.map((step, index) => (
-          <li key={index}>
+          <li key={index} data-arrive="fade" data-arrive-step={Math.min(index + 1, 3)}>
             <p className="ss-length" {...field(`/steps/${index}/length`)}>
               {step.length}
             </p>
@@ -28,9 +31,9 @@ export function TherapyStepsBlock({ content, anchor, headingId }: BlockProps<Con
           </li>
         ))}
       </ol>
-      <div className="ss-wide">
-        <DemoPhoto slot="therapy/cups" image={content.image} mark={field("/image")} sizes="(max-width: 1000px) 100vw, 960px" className="ss-photo ss-photo-short">
-          <TwoCups />
+      <div className="ss-break ss-break-after" data-arrive="fade">
+        <DemoPhoto slot="therapy/two-cups" slotId="therapy/two-cups" image={content.image} mark={field("/image")} sizes="(max-width: 1200px) 100vw, 1200px" className="ss-photo ss-photo-short">
+          <TwoCupsArt />
         </DemoPhoto>
       </div>
     </section>

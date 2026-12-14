@@ -3,7 +3,8 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoPhoto } from "../../shared/DemoPhoto";
-import { ChairByWindow } from "../art/Art";
+import { HeroWindowArt } from "../art/Art";
+import { SameSideMark } from "../mark/SameSideMark";
 import type { therapyHeroDefinition } from "./definition";
 
 export function TherapyHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof therapyHeroDefinition.fields>>) {
@@ -11,24 +12,27 @@ export function TherapyHeroBlock({ content, anchor, headingId, primary }: BlockP
   return (
     <section id={anchor} aria-labelledby={headingId} className="ss-hero">
       <div className="ss-wide">
-        <Heading id={headingId} className="ss-h1" {...field("/title")}>
+        <SameSideMark drift className="ss-mark-hero" />
+        <Heading id={headingId} className="ss-h1 ss-in ss-in-1" {...field("/title")}>
           {content.title}
         </Heading>
         <div className="ss-col ss-hero-copy">
-          <p className="ss-lede" {...field("/intro")}>
+          <p className="ss-lede ss-in ss-in-2" {...field("/intro")}>
             {content.intro}
           </p>
-          <p>
-            <a className="ss-button" href={content.action.href}>
+          <p className="ss-in ss-in-3">
+            <a className="ss-button demo-press" href={content.action.href}>
               <Marked mark={field("/action/label")}>{content.action.label}</Marked>
             </a>
           </p>
-          <p className="ss-note" {...field("/note")}>
+          <p className="ss-note ss-in ss-in-3" {...field("/note")}>
             {content.note}
           </p>
         </div>
-        <DemoPhoto slot="therapy/hero" image={content.image} mark={field("/image")} sizes="(max-width: 1000px) 100vw, 960px" className="ss-photo ss-photo-wide">
-          <ChairByWindow />
+      </div>
+      <div className="ss-break ss-in ss-in-4">
+        <DemoPhoto slot="therapy/hero-window" slotId="therapy/hero-window" image={content.image} mark={field("/image")} sizes="(max-width: 1200px) 100vw, 1200px" className="ss-photo ss-photo-hero">
+          <HeroWindowArt />
         </DemoPhoto>
       </div>
     </section>

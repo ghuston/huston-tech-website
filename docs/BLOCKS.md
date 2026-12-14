@@ -2922,7 +2922,7 @@ The sample therapist's header: the practice name, the full license line and one 
 
 ## Couples therapy opening (`therapy-hero`)
 
-The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of a chair by a window (a designed placeholder until a photo is set).
+The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -2938,7 +2938,7 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | `intro` | Sentence under the headline | yes | up to 160 characters |
 | `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 120 characters |
-| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -2992,13 +2992,13 @@ A heading and four or five short moments couples will recognize, set as lines be
 
 ## Couples therapy letter (`therapy-letter`)
 
-A heading and a few short paragraphs addressed to one person, set like a letter on a band of blush sand. Used for the partner who was sent the link.
+A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): On a band of blush sand, in the reading column.
+- `default` (default): On an oat band: the letter in the reading column, the photo beside it (below it on a phone).
 
 **Fields** (inside `content`):
 
@@ -3006,6 +3006,7 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+| `image` | Photo: a plant on a sunlit sill | no | a picture under /images/ with real alt text, shape 4:5 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3039,7 +3040,7 @@ How it works as three steps in order, each with its length in oversized serif fi
 | `steps[].length` | Length (such as 15 min) | yes | up to 16 characters |
 | `steps[].title` | Title | yes | up to 60 characters |
 | `steps[].text` | Words | yes | up to 360 characters |
-| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3175,7 +3176,7 @@ A heading and a handful of questions that open to show their answers. Works with
 
 ## Couples therapy contact (`therapy-contact`)
 
-The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3203,6 +3204,7 @@ The one place to book: a heading, a tap-to-call number, a short form that sends 
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
+| `image` | Photo: a quiet path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
 | `nextHeading` | Heading for the next steps | yes | up to 40 characters |
 | `next` | What happens next | yes | 2 to 5 items, each up to 240 characters |
 

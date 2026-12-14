@@ -4,7 +4,7 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 export const therapyContactDefinition = defineBlock({
   type: "therapy-contact",
   title: "Couples therapy contact",
-  description: "The one place to book: a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+  description: "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
   source: "site",
   fixedAnchor: "call",
   fields: {
@@ -14,6 +14,7 @@ export const therapyContactDefinition = defineBlock({
     formHeading: { kind: "text", label: "Form heading", max: 60 },
     fields: demoFormFieldList,
     ...demoFormWords,
+    image: { kind: "image", label: "Photo: a quiet path through trees", shape: "16:9", required: false },
     nextHeading: { kind: "text", label: "Heading for the next steps", max: 40 },
     next: { kind: "list", label: "What happens next", min: 2, max: 5, of: { kind: "text", label: "Step", max: 240 } },
   },
