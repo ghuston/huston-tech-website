@@ -138,3 +138,13 @@ Cloud process run from 05:59 UTC, stacked on #98 (nothing merges before #95). Op
   slots, a signature moment each; `/demos` frames that pan (`npm run demos:previews`). Full a11y suite 772 passed, 0
   failed; Lighthouse medians 100 on `/demos` and each sample. unsplash.com is refused here: photos are listed in
   `docs/demo-photos.md`, placeholders until placed.
+- **After the pause (resumed 22:29 UTC):** on #101 the sample sites' arrivals now wait for a class their observer sets, so a
+  failed script hides nothing; and the a11y specs that rebuild `/blocks` wait for hydration (a race that failed 4 times in 10
+  under CI load; 34 of 34 pass now). Stage 4 (site-template #99 to #103) is recorded in that repo's STATUS.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | 05:59 to 08:31 UTC, paused, then 22:29 to about 23:45 UTC |
+| Commits | about 45 on this repo across #99, #100, #101 |
+| Time in checks | about 1.5 hours (full checks, builds, the a11y suite three times, Lighthouse medians) |
+| Time waiting on CI | in parallel with other work; #100 green, #99 and #101 a11y need the owner-only shard fix |
