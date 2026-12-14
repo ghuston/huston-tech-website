@@ -7245,10 +7245,18 @@
             "max": 3
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 360
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 360
+              }
+            ]
           }
         },
         {
@@ -7287,7 +7295,9 @@
         "eyebrow": "Our warranty",
         "heading": "If it's ours, we fix it",
         "paragraphs": [
-          "We stand behind our labor."
+          {
+            "text": "We stand behind our labor."
+          }
         ],
         "facts": [
           {
@@ -7531,10 +7541,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Step",
             "required": true,
-            "max": 200
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 200
+              }
+            ]
           }
         }
       ],
@@ -7562,8 +7580,12 @@
         "successBody": "Expect a call within one business day.",
         "nextHeading": "What happens next",
         "next": [
-          "We call to pick a time.",
-          "We visit, measure and listen."
+          {
+            "text": "We call to pick a time."
+          },
+          {
+            "text": "We visit, measure and listen."
+          }
         ]
       }
     },

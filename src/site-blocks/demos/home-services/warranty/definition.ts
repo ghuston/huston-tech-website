@@ -8,7 +8,7 @@ export const homeServicesWarrantyDefinition = defineBlock({
   fields: {
     eyebrow: { kind: "text", label: "Small label", max: 40 },
     heading: { kind: "text", label: "Heading", max: 80 },
-    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 3, of: { kind: "text", label: "Paragraph", max: 360 } },
+    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 3, of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 360 } } } },
     facts: {
       kind: "list",
       label: "Facts",
@@ -31,7 +31,7 @@ export const homeServicesWarrantyDefinition = defineBlock({
   example: {
     eyebrow: "Our warranty",
     heading: "If it's ours, we fix it",
-    paragraphs: ["We stand behind our labor."],
+    paragraphs: [{ text: "We stand behind our labor." }],
     facts: [
       { figure: "2 years", label: "on our labor" },
       { figure: "Maker's", label: "terms on materials" },

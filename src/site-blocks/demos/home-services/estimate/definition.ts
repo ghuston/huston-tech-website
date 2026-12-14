@@ -20,7 +20,7 @@ export const homeServicesEstimateDefinition = defineBlock({
     fields: demoFormFieldList,
     ...demoFormWords,
     nextHeading: { kind: "text", label: "Heading for what happens next", max: 60 },
-    next: { kind: "list", label: "What happens next", min: 2, max: 4, of: { kind: "text", label: "Step", max: 200 } },
+    next: { kind: "list", label: "What happens next", min: 2, max: 4, of: { kind: "object", label: "Step", fields: { text: { kind: "text", label: "Step", max: 200 } } } },
   },
   variants: [{ name: "default", description: "A slate green rounded panel: the form in a cream card on the left, the phone and the next steps on the right." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
@@ -38,6 +38,6 @@ export const homeServicesEstimateDefinition = defineBlock({
     successTitle: "Thanks. We'll call you.",
     successBody: "Expect a call within one business day.",
     nextHeading: "What happens next",
-    next: ["We call to pick a time.", "We visit, measure and listen."],
+    next: [{ text: "We call to pick a time." }, { text: "We visit, measure and listen." }],
   },
 });

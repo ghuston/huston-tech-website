@@ -3256,7 +3256,7 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 | `phone` | Phone number | yes | a group of fields |
 | `phone.label` | Number as shown | yes | up to 24 characters |
 | `phone.href` | Phone link (tel:) | yes | up to 32 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, and a link |
+| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3293,7 +3293,7 @@ The top of the page: the headline, a short promise, the one button and a chooser
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 110 characters |
 | `intro` | Words under the headline | yes | up to 300 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, and a link |
+| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Small line by the button | yes | up to 120 characters |
 | `chooserHeading` | Words above the three cards | yes | up to 60 characters |
 | `choices` | Cards | yes | 3 to 3 items |
@@ -3394,7 +3394,7 @@ One kind of work (floors, kitchens or baths) as a large rounded card: a photo, a
 | `rows[].range` | Typical range | yes | up to 40 characters |
 | `rows[].time` | Typical time | yes | up to 40 characters |
 | `footnote` | Line under the table | yes | up to 220 characters |
-| `action` | Estimate link | yes | button words up to 40 characters, and a link |
+| `action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `image` | Photo | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3569,7 +3569,8 @@ The warranty in plain words: a heading, a few short paragraphs and a row of thre
 | --- | --- | --- | --- |
 | `eyebrow` | Small label | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 3 items, each up to 360 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 3 items |
+| `paragraphs[].text` | Paragraph | yes | up to 360 characters |
 | `facts` | Facts | yes | 3 to 3 items |
 | `facts[].figure` | Short figure | yes | up to 20 characters |
 | `facts[].label` | What it covers | yes | up to 70 characters |
@@ -3583,7 +3584,9 @@ The warranty in plain words: a heading, a few short paragraphs and a row of thre
   "eyebrow": "Our warranty",
   "heading": "If it's ours, we fix it",
   "paragraphs": [
-    "We stand behind our labor."
+    {
+      "text": "We stand behind our labor."
+    }
   ],
   "facts": [
     {
@@ -3665,7 +3668,8 @@ The one action: a heading, a few words and a short estimate form that sends noth
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
 | `nextHeading` | Heading for what happens next | yes | up to 60 characters |
-| `next` | What happens next | yes | 2 to 4 items, each up to 200 characters |
+| `next` | What happens next | yes | 2 to 4 items |
+| `next[].text` | Step | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3696,8 +3700,12 @@ The one action: a heading, a few words and a short estimate form that sends noth
   "successBody": "Expect a call within one business day.",
   "nextHeading": "What happens next",
   "next": [
-    "We call to pick a time.",
-    "We visit, measure and listen."
+    {
+      "text": "We call to pick a time."
+    },
+    {
+      "text": "We visit, measure and listen."
+    }
   ]
 }
 ```

@@ -15,8 +15,8 @@ export function HomeServicesWarrantyBlock({ content, anchor, headingId }: BlockP
             {content.heading}
           </h2>
           {content.paragraphs.map((paragraph, index) => (
-            <p className="hs-p" key={index} {...field(`/paragraphs/${index}`)}>
-              {paragraph}
+            <p className="hs-p" key={index} {...field(`/paragraphs/${index}/text`)}>
+              {paragraph.text}
             </p>
           ))}
         </div>

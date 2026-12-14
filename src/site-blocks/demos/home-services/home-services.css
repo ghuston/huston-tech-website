@@ -656,6 +656,9 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   font-size: 0.9375rem;
   opacity: 0.95;
 }
+.hs-footer-note {
+  display: block;
+}
 .hs-footer-contact {
   display: grid;
   gap: 0.2rem;

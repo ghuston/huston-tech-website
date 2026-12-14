@@ -27,8 +27,8 @@ export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockP
             </h3>
             <ol className="hs-next">
               {content.next.map((step, index) => (
-                <li key={index} {...field(`/next/${index}`)}>
-                  {step}
+                <li key={index} {...field(`/next/${index}/text`)}>
+                  {step.text}
                 </li>
               ))}
             </ol>

@@ -15,9 +15,9 @@ export function HomeServicesFooterBlock({ content }: BlockProps<ContentOf<typeof
           <p className="hs-footer-small" {...field("/license")}>
             {content.license}
           </p>
-          <p className="hs-footer-small" {...field("/note")}>
+          <small className="hs-footer-small hs-footer-note" {...field("/note")}>
             {content.note}
-          </p>
+          </small>
         </div>
         <p className="hs-footer-contact">
           <span {...field("/place")}>{content.place}</span>
