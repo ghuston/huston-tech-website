@@ -5,7 +5,7 @@
 /** engineering/hero: a small site plan: boundary, setback, contours, a building pad, stakes and a drainage arrow. 3:2. */
 export function SitePlan() {
   return (
-    <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" focusable="false" className="fc-art">
+    <svg viewBox="100 0 760 640" preserveAspectRatio="xMidYMid slice" focusable="false" className="fc-art">
       <defs>
         <pattern id="fc-grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M40 0H0V40" className="fc-s-faint" fill="none" />
@@ -17,8 +17,8 @@ export function SitePlan() {
           <path d="M0 0L10 5L0 10z" className="fc-f-line" />
         </marker>
       </defs>
-      <rect width="960" height="640" className="fc-f-paper" />
-      <rect width="960" height="640" fill="url(#fc-grid)" />
+      <rect x="0" width="960" height="640" className="fc-f-paper" />
+      <rect x="0" width="960" height="640" fill="url(#fc-grid)" />
       <g fill="none" className="fc-s-contour" strokeWidth="1.5">
         <path d="M0 520 C180 470 300 540 470 500 S780 430 960 470" />
         <path d="M0 460 C170 410 300 480 470 440 S790 370 960 410" />
@@ -42,23 +42,23 @@ export function SitePlan() {
         <path d="M158 120H182M170 108V132M758 90H782M770 78V102M818 410H842M830 398V422M578 540H602M590 528V552M188 490H212M200 478V502" />
       </g>
       <g className="fc-s-line" strokeWidth="1.25" fill="none">
-        <path d="M170 590H830M170 580V600M830 580V600" />
-        <path d="M60 120V490M50 120H70M50 490H70" />
+        <path d="M170 566H830M170 556V576M830 556V576" />
+        <path d="M122 120V490M112 120H132M112 490H132" />
       </g>
-      <g className="fc-s-line" strokeWidth="2" fill="none" transform="translate(884 70)">
+      <g className="fc-s-line" strokeWidth="2" fill="none" transform="translate(780 510)">
         <circle r="30" />
         <path d="M0 24V-22M-10 -8L0 -24L10 -8" />
       </g>
-      <text x="884" y="124" textAnchor="middle" className="fc-art-text">
+      <text x="780" y="468" textAnchor="middle" className="fc-art-text">
         N
       </text>
-      <text x="500" y="582" textAnchor="middle" className="fc-art-text">
+      <text x="400" y="552" textAnchor="middle" className="fc-art-text">
         182.40 ft
       </text>
       <text x="470" y="296" textAnchor="middle" className="fc-art-text">
         PAD EL 112.0
       </text>
-      <text x="40" y="620" className="fc-art-text">
+      <text x="165" y="96" className="fc-art-text">
         C-1 / GRADING
       </text>
     </svg>
@@ -98,7 +98,7 @@ export function SurveyStakes() {
       <text x="520" y="312" className="fc-art-text">
         CUT 0.8 ft
       </text>
-      <text x="40" y="400" className="fc-art-text">
+      <text x="40" y="384" className="fc-art-text">
         STAKES AT 25 ft
       </text>
     </svg>

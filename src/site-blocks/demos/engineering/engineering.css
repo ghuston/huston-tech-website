@@ -219,7 +219,6 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   }
   .fc-photo-hero {
     aspect-ratio: auto;
-    min-height: 30rem;
     border-top: 0;
     border-left: 1.5px solid var(--fc-rule);
   }
@@ -577,6 +576,7 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
 .fc-next ol {
   margin: 0;
   padding-left: 1.4rem;
+  list-style: decimal;
 }
 .fc-next li {
   margin-bottom: 0.7rem;
