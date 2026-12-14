@@ -21,8 +21,8 @@ export function EngineeringChecklistBlock({ content, anchor, headingId }: BlockP
             </p>
             <ul className="fc-checks">
               {content.items.map((item, index) => (
-                <li key={index} {...field(`/items/${index}`)}>
-                  {item}
+                <li key={index} {...field(`/items/${index}/text`)}>
+                  {item.text}
                 </li>
               ))}
             </ul>

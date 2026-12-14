@@ -11,7 +11,7 @@ export const engineeringEngineerDefinition = defineBlock({
     initials: { kind: "text", label: "Initials in the block", max: 3 },
     name: { kind: "text", label: "Engineer's name", max: 60 },
     license: { kind: "text", label: "License line", max: 60 },
-    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 4, of: { kind: "text", label: "Paragraph", max: 360 } },
+    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 4, of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 360 } } } },
   },
   variants: [{ name: "default", description: "A square initials block with a title-block caption beside two or three paragraphs." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
@@ -23,6 +23,6 @@ export const engineeringEngineerDefinition = defineBlock({
     initials: "EC",
     name: "Sample Engineer",
     license: "PE, C 00000 (sample)",
-    paragraphs: ["One engineer, start to finish."],
+    paragraphs: [{ text: "One engineer, start to finish." }],
   },
 });

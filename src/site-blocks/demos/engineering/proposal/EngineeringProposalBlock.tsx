@@ -32,8 +32,8 @@ export function EngineeringProposalBlock({ content, anchor, headingId }: BlockPr
             </h3>
             <ol>
               {content.next.map((step, index) => (
-                <li key={index} {...field(`/next/${index}`)}>
-                  {step}
+                <li key={index} {...field(`/next/${index}/text`)}>
+                  {step.text}
                 </li>
               ))}
             </ol>

@@ -15,7 +15,7 @@ export const engineeringProposalDefinition = defineBlock({
     fields: demoFormFieldList,
     ...demoFormWords,
     nextHeading: { kind: "text", label: "Heading for what happens next", max: 40 },
-    next: { kind: "list", label: "What happens next", min: 1, max: 4, of: { kind: "text", label: "Step", max: 200 } },
+    next: { kind: "list", label: "What happens next", min: 1, max: 4, of: { kind: "object", label: "Step", fields: { text: { kind: "text", label: "Step", max: 200 } } } },
   },
   variants: [{ name: "default", description: "The form in a ruled box on the left, the call and what happens next on the right; they stack on a phone." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
@@ -35,6 +35,6 @@ export const engineeringProposalDefinition = defineBlock({
     successTitle: "Request received.",
     successBody: "A written proposal follows.",
     nextHeading: "What happens next",
-    next: ["I read what you sent."],
+    next: [{ text: "I read what you sent." }],
   },
 });

@@ -9,7 +9,7 @@ export const engineeringChecklistDefinition = defineBlock({
     sheet: { kind: "text", label: "Sheet code", max: 8 },
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Words under the heading", max: 200 },
-    items: { kind: "list", label: "Things to send", min: 2, max: 10, of: { kind: "text", label: "Item", max: 140 } },
+    items: { kind: "list", label: "Things to send", min: 2, max: 10, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Item", max: 140 } } } },
     note: { kind: "text", label: "Closing note", max: 220 },
     image: { kind: "image", label: "Photo: drawings on a table", shape: "4:3", required: false },
   },
@@ -21,7 +21,7 @@ export const engineeringChecklistDefinition = defineBlock({
     sheet: "C-5",
     heading: "What to send",
     intro: "Whatever you have.",
-    items: ["The address", "Any plans you have"],
+    items: [{ text: "The address" }, { text: "Any plans you have" }],
     note: "Missing something? Send the rest later.",
   },
 });

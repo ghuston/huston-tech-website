@@ -27,9 +27,9 @@ export function EngineeringEngineerBlock({ content, anchor, headingId }: BlockPr
             <h2 id={headingId} className="fc-h2" {...field("/heading")}>
               {content.heading}
             </h2>
-            {content.paragraphs.map((text, index) => (
-              <p key={index} className="fc-p" {...field(`/paragraphs/${index}`)}>
-                {text}
+            {content.paragraphs.map((paragraph, index) => (
+              <p key={index} className="fc-p" {...field(`/paragraphs/${index}/text`)}>
+                {paragraph.text}
               </p>
             ))}
           </div>
