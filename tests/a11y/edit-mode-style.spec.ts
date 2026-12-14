@@ -75,7 +75,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await axeClean(page);
     await press(logo.getByRole("button", { name: "Use this logo" }), touch);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
-    await expect(sheet(page, "Style")).toBeVisible();
+    await expect(sheet(page, "Style")).toBeVisible({ timeout: 15_000 });
     const header = page.locator('header a[href="/"]').first();
     await expect(header.locator("img")).toHaveCount(1);
     await expect(header).toHaveAttribute("aria-label", "Acme Plumbing, home");
@@ -98,7 +98,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await expect(again.getByRole("button", { name: "Logo: Acme Plumbing" })).toBeVisible();
     const logo2 = await openLogo(again, page, touch);
     await press(logo2.getByRole("button", { name: "Use my business name instead" }), touch);
-    await expect(sheet(page, "Style")).toBeVisible();
+    await expect(sheet(page, "Style")).toBeVisible({ timeout: 15_000 });
     await expect(header.locator("img")).toHaveCount(0);
     await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
   });

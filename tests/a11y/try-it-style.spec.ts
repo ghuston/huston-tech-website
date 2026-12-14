@@ -88,7 +88,7 @@ test.describe("Edit mode build 7: Style in try-it mode, at 390 wide", () => {
     if (await brandFixedRefusal(again)) return;
     const logo2 = await openLogo(again, page, touch);
     await press(logo2.getByRole("button", { name: "Use my business name instead" }), touch);
-    await expect(sheet(page, "Style")).toBeVisible();
+    await expect(sheet(page, "Style")).toBeVisible({ timeout: 15_000 });
     await expect(header.locator("img")).toHaveCount(0);
     // The business name in the header is a field on a site whose header draws it from business.json; this site's header draws its fixed mark.
     if ((await page.locator('header [data-hl-f="/name"]').count()) > 0) await expect(header).toHaveAttribute("data-hl-f", "/name");

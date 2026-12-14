@@ -157,6 +157,9 @@ export async function scrollInstantly(page: Page, to: "top" | "bottom"): Promise
 export async function axeClean(page: Page): Promise<void> {
   // The sticky header can lie over a link the editor scrolled to (axe calls it partly covered), so the scan runs from the top of the page, where nothing is.
   await scrollInstantly(page, "top");
+  // A section's moment (a fade or a rise) must be finished before the scan reads colors: wait until every running animation has ended
+  // (an endless one is given three seconds, so the scan is never held).
+  await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))), new Promise((resolve) => setTimeout(resolve, 3000))]));
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
