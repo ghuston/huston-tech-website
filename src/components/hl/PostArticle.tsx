@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import type { LoadedItem } from "@/collections/schema";
 import { blog } from "@/content/blog";
 import { BLOG_PATH, formatDate, postData, postJsonLd, postPath } from "@/lib/blog";
+import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/metadata";
 import { itemKey } from "@/edit-mode/doc-keys";
 import { docMark, field } from "@/edit-mode/markers";
@@ -15,7 +16,17 @@ import { docMark, field } from "@/edit-mode/markers";
 /** One post page: the hero (the date as the eyebrow, the title, the summary as the lede, a link back to the blog), an optional photo and the body in a reading-width column. */
 export function PostArticle({ post }: { post: LoadedItem }) {
   const data = postData(post);
-  const jsonLd = post.status === "live" ? postJsonLd({ url: absoluteUrl(postPath(post.slug)), title: data.title, date: data.date, updated: data.updated }) : null;
+  const jsonLd =
+    post.status === "live"
+      ? postJsonLd({
+          url: absoluteUrl(postPath(post.slug)),
+          title: data.title,
+          date: data.date,
+          updated: data.updated,
+          author: { name: siteConfig.founder, url: absoluteUrl("/about") },
+          publisher: { name: siteConfig.name, url: siteConfig.url },
+        })
+      : null;
   const eyebrow = (
     <>
       <time dateTime={data.date}>{formatDate(data.date)}</time>

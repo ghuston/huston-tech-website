@@ -1,0 +1,39 @@
+{
+  "path": "/blog",
+  "title": "Small Business Websites, in Plain Words | Huston Logic",
+  "description": "Short, plain notes on small business websites and the systems behind them, for owners who want to know what works and why. Numbers come with their sources.",
+  "status": "live",
+  "menu": {
+    "label": "Blog",
+    "order": 6,
+    "places": [
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "page-hero",
+      "content": {
+        "eyebrow": "Blog",
+        "title": "Small business websites, in plain words.",
+        "intro": "Notes for owners of small businesses on websites and the systems behind them. Each one is short, says where its numbers come from and ends with something you can try."
+      }
+    },
+    {
+      "type": "post-index",
+      "content": {
+        "emptyText": "The first post is on its way."
+      }
+    },
+    {
+      "type": "closing-call",
+      "content": {
+        "heading": "Rather talk it through?",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
+      }
+    }
+  ]
+}

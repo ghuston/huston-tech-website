@@ -1,0 +1,148 @@
+{
+  "status": "live",
+  "title": "Most customers choose you before they call",
+  "description": "A small business website decides who gets the call: most customers choose on a phone, after looking at two or three. What the 2025 and 2026 numbers say.",
+  "date": "2026-12-14",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "It's 9:40 on a Tuesday night. Something in a customer's house just broke, or a deadline moved up, and they need help by Friday. They pick up their phone, type what they need and the name of their town, and start tapping."
+    },
+    {
+      "type": "paragraph",
+      "text": "You don't see any of this. You find out the next morning, when someone else got the job."
+    },
+    {
+      "type": "paragraph",
+      "text": "I build websites for small businesses, and that moment is the one I build for. A small business website has one job then: to help a stranger with a problem decide, in a few minutes, that you're the one to call. Here is what that moment looks like now, in numbers, and what I do about each part of it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "It happens on a phone"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BrightLocal's 2026 Consumer Search Behavior research",
+          "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
+        },
+        " found that 73% of people started their most recent search for a local business on a phone. Only 19% used a computer."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "So the version of your site that matters most is the one a thumb scrolls through, often on a weak signal. I design the phone version first and check every page at phone width before it goes live. Your phone number is one tap away, and the way to reach you is on the first screen, not at the bottom of a long page."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Slow pages lose people"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Research by Google and SOASTA from 2017",
+          "href": "https://www.thinkwithgoogle.com/_qs/documents/57/mobile-page-speed-new-industry-benchmarks.pdf"
+        },
+        " found that as a mobile page's load time goes from one second to three, the chance a visitor leaves rises 32%. It's an older study, and nothing since has made people more patient."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Speed isn't a setting you turn on later. I keep pages light: photos sized for the screen they appear on, no heavy page builder, no pile of scripts. Every change to a site I build runs a speed check before it goes live, and a change that would slow the site down waits until it's fixed."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "They compare you to two or three others"
+    },
+    {
+      "type": "paragraph",
+      "text": "The same BrightLocal research found that 72% of people look at three or fewer businesses before they decide. You're not up against every company in town. You're up against the two that showed up next to you."
+    },
+    {
+      "type": "paragraph",
+      "text": "When people choose between them, the top three reasons BrightLocal found were clear, complete information (32%), reviews (30%) and clear pricing (29%)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Most of that is in your hands. The pages I write answer what people actually ask: what you do, where you work, how it goes, how pricing works and what happens next. If you publish prices, they're on the page in plain numbers. If you'd rather talk price, the page says so and says when. Every page ends with one clear next step."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Google matters more than most owners think"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BrightLocal's 2026 Small Business Marketing Report",
+          "href": "https://www.brightlocal.com/research/smb-marketing-report/"
+        },
+        " found that 71% of people use Google at some point while looking for a local business. The same report found that owners rank Google fifth among their channels, and only 22% believe most of their customers come from there."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "That gap is where business quietly goes missing. A site that search engines can read is housekeeping, not a trick: real page titles, clear headings, the places you serve said in plain words, a sitemap, and business details written so machines can read them. I do it on every site, and the same pages are what AI search tools read when they sum up a business."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Having a website isn't the edge anymore"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Clutch's 2025 survey",
+          "href": "https://clutch.co/resources/state-of-small-business-websites-2025"
+        },
+        " found that 83% of small businesses now have a website, up from 64% in 2018. When almost everyone has one, having one stops being the advantage. Having one that works on a phone, loads fast, answers the questions and gets the message to you is."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "A form that actually reaches you"
+    },
+    {
+      "type": "paragraph",
+      "text": "All of this is wasted if the message gets lost. A form can fail quietly: a setting breaks, the email lands in spam, or the page says thanks whether or not anything was sent."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the sites I build, a visitor sees thanks only after the message has reached you. It lands in your inbox and is saved where you keep track of leads, and the visitor gets a short reply at once, so they know a person will get back to them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Changes the same day"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your business changes. Hours shift, a service gets added, a photo gets old. If every small change means an email and a wait, the site falls behind, and visitors notice."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the sites I build, you can change words and photos yourself by tapping them on your own pages, and nothing goes public until you press publish. Anything bigger, you send to me, and small changes are usually done the same day. Every change, yours or mine, is checked before it goes live."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Try this tonight"
+    },
+    {
+      "type": "paragraph",
+      "text": "Open your own website on your phone. Pretend you're that person at 9:40 on a Tuesday night. Can you tell, within a few seconds, what you do, where you work and how to reach you? Would you call?"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you're not sure, I'm happy to look at it with you. It's a free 20-minute call, and you'll come away with a short list of what to fix first, whether or not we work together."
+    }
+  ]
+}
