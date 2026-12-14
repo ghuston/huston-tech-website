@@ -20,12 +20,12 @@ export function EngineeringServicesBlock({
           <Heading id={headingId} className="fc-h2" {...field("/heading")}>
             {content.heading}
           </Heading>
-          <table className="fc-table">
+          <table className="fc-table" role="table">
             <caption className="fc-caption" {...field("/caption")}>
               {content.caption}
             </caption>
-            <thead>
-              <tr>
+            <thead role="rowgroup">
+              <tr role="row">
                 <th
                   scope="col"
                   className="fc-mono"
@@ -33,18 +33,28 @@ export function EngineeringServicesBlock({
                 >
                   {content.deliverableHead}
                 </th>
-                <th scope="col" className="fc-mono" {...field("/coversHead")}>
+                <th
+                  scope="col"
+                  role="columnheader"
+                  className="fc-mono"
+                  {...field("/coversHead")}
+                >
                   {content.coversHead}
                 </th>
-                <th scope="col" className="fc-mono" {...field("/timelineHead")}>
+                <th
+                  scope="col"
+                  role="columnheader"
+                  className="fc-mono"
+                  {...field("/timelineHead")}
+                >
                   {content.timelineHead}
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {content.rows.map((row, index) => (
-                <tr key={index}>
-                  <th scope="row">
+                <tr key={index} role="row">
+                  <th scope="row" role="rowheader">
                     <span
                       className="fc-code fc-mono"
                       {...field(`/rows/${index}/code`)}
@@ -58,8 +68,10 @@ export function EngineeringServicesBlock({
                       {row.name}
                     </span>
                   </th>
-                  <td {...field(`/rows/${index}/covers`)}>{row.covers}</td>
-                  <td className="fc-timeline">
+                  <td role="cell" {...field(`/rows/${index}/covers`)}>
+                    {row.covers}
+                  </td>
+                  <td role="cell" className="fc-timeline">
                     <span
                       className="fc-dim fc-mono"
                       {...field(`/rows/${index}/timeline`)}

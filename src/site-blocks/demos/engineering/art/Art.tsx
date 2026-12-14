@@ -310,11 +310,11 @@ export function AerialLots() {
   );
 }
 
-/** engineering/stakes: survey stakes with a string line over a graded pad. 4:3. */
+/** engineering/stakes: survey stakes with a string line over a graded pad. Drawn on a tall view box with the subject in the middle, so a wide or tall crop keeps it. */
 export function SurveyStakes() {
   return (
     <svg
-      viewBox="0 0 800 600"
+      viewBox="0 0 600 800"
       preserveAspectRatio="xMidYMid slice"
       focusable="false"
       className="fc-art"
@@ -329,49 +329,47 @@ export function SurveyStakes() {
           <path d="M40 0H0V40" className="fc-s-faint" fill="none" />
         </pattern>
       </defs>
-      <rect width="800" height="600" className="fc-f-paper" />
-      <rect width="800" height="600" fill="url(#fc-stakes-grid)" />
+      <rect width="600" height="800" className="fc-f-paper" />
+      <rect width="600" height="800" fill="url(#fc-stakes-grid)" />
       <path
-        d="M0 400 C140 390 260 372 400 368 L520 368 C640 368 730 398 800 410 V600 H0z"
+        d="M0 520 C120 508 200 492 300 490 C400 492 480 508 600 520 V800 H0z"
         className="fc-f-tint fc-s-line"
         strokeWidth="2.5"
       />
       <path
-        d="M0 460 C140 450 260 436 400 432 L520 432 C640 432 730 458 800 470"
+        d="M0 600 C120 590 200 576 300 574 C400 576 480 590 600 600"
         fill="none"
         className="fc-s-faint"
         strokeWidth="2"
       />
       <path
-        d="M0 520 C140 510 260 498 400 494 L520 494 C640 494 730 516 800 528"
+        d="M0 690 C120 680 200 668 300 666 C400 668 480 680 600 690"
         fill="none"
         className="fc-s-faint"
         strokeWidth="2"
       />
       <g className="fc-s-line" strokeWidth="2.5" fill="none">
-        <path d="M140 390V190L172 190V386" className="fc-f-paper" />
-        <path d="M400 368V150L432 150V368" className="fc-f-paper" />
-        <path d="M650 396V210L682 210V400" className="fc-f-paper" />
-        <path d="M172 204L400 164L432 164L650 224" strokeDasharray="10 5" />
+        <path d="M130 508V330L158 330V504" className="fc-f-paper" />
+        <path d="M286 492V290L314 290V492" className="fc-f-paper" />
+        <path d="M442 506V330L470 330V510" className="fc-f-paper" />
+        <path d="M158 344L286 304L314 304L442 344" strokeDasharray="10 5" />
       </g>
-      <g className="fc-f-line">
-        <path d="M140 190L100 168V212z" />
-        <path d="M400 150L360 128V172z" />
-        <path d="M650 210L610 188V232z" />
-      </g>
-      <g className="fc-s-line" strokeWidth="1.25" fill="none">
-        <path d="M432 368V452M422 368H442M422 452H442" />
-        <path d="M480 368H620" strokeDasharray="6 5" />
-      </g>
+      <path d="M286 290L240 268V312z" className="fc-f-line" />
+      <path
+        d="M314 560V610M304 560H324M304 610H324"
+        className="fc-s-line"
+        strokeWidth="1.25"
+        fill="none"
+      />
     </svg>
   );
 }
 
-/** engineering/drawings: a plan sheet, a triangular scale and a pencil, seen from above. 4:3. */
+/** engineering/drawings: a plan sheet, a triangular scale and a pencil, seen from above, centred on a tall view box. */
 export function DrawingsOnTable() {
   return (
     <svg
-      viewBox="0 0 800 600"
+      viewBox="0 0 600 800"
       preserveAspectRatio="xMidYMid slice"
       focusable="false"
       className="fc-art"
@@ -386,134 +384,104 @@ export function DrawingsOnTable() {
           <path d="M32 0H0V32" className="fc-s-faint" fill="none" />
         </pattern>
       </defs>
-      <rect width="800" height="600" className="fc-f-tint" />
-      <g transform="rotate(-4 400 300)">
+      <rect width="600" height="800" className="fc-f-tint" />
+      <g transform="rotate(-4 300 400)">
         <rect
-          x="90"
-          y="70"
-          width="520"
+          x="130"
+          y="200"
+          width="340"
           height="400"
           className="fc-f-paper fc-s-line"
           strokeWidth="2.5"
         />
         <rect
-          x="90"
-          y="70"
-          width="520"
+          x="130"
+          y="200"
+          width="340"
           height="400"
           fill="url(#fc-desk-grid)"
         />
         <rect
-          x="104"
-          y="84"
-          width="492"
+          x="144"
+          y="214"
+          width="312"
           height="372"
           fill="none"
           className="fc-s-line"
           strokeWidth="1.25"
         />
         <polygon
-          points="190,150 420,128 460,300 280,360 200,320"
+          points="190,270 400,254 430,420 250,470 196,430"
           fill="none"
           className="fc-s-line"
           strokeWidth="2.5"
           strokeDasharray="14 6 3 6"
         />
         <rect
-          x="270"
-          y="190"
-          width="120"
-          height="76"
+          x="262"
+          y="318"
+          width="96"
+          height="62"
           fill="none"
           className="fc-s-line"
           strokeWidth="2"
         />
-        <path
-          d="M440 150C470 220 460 260 430 330"
-          fill="none"
-          className="fc-s-line"
-          strokeWidth="1.5"
-        />
         <rect
-          x="396"
-          y="388"
-          width="200"
-          height="68"
+          x="270"
+          y="510"
+          width="176"
+          height="62"
           fill="none"
           className="fc-s-line"
           strokeWidth="1.5"
         />
         <path
-          d="M396 410H596M396 432H596M490 388V456"
+          d="M270 531H446M270 552H446M358 510V572"
           fill="none"
           className="fc-s-line"
           strokeWidth="1"
         />
       </g>
-      <g transform="rotate(-18 620 470)">
+      <g transform="rotate(-70 300 400)">
         <rect
-          x="470"
-          y="440"
-          width="330"
-          height="62"
-          rx="31"
-          className="fc-f-paper fc-s-line"
-          strokeWidth="2.5"
-        />
-        <ellipse
-          cx="800"
-          cy="471"
-          rx="12"
-          ry="31"
-          className="fc-f-paper fc-s-line"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M520 450V500M600 450V500M680 450V500"
-          className="fc-s-faint"
-          strokeWidth="2"
-        />
-      </g>
-      <g transform="rotate(8 200 540)">
-        <rect
-          x="40"
-          y="520"
-          width="380"
-          height="36"
-          className="fc-f-paper fc-s-line"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M70 520V536M100 520V532M130 520V536M160 520V532M190 520V536M220 520V532M250 520V536M280 520V532M310 520V536M340 520V532M370 520V536"
-          className="fc-s-line"
-          strokeWidth="1.5"
-        />
-      </g>
-      <g transform="rotate(-62 700 150)">
-        <rect
-          x="560"
-          y="138"
-          width="230"
+          x="170"
+          y="388"
+          width="260"
           height="22"
           className="fc-f-paper fc-s-line"
           strokeWidth="2.5"
         />
         <path
-          d="M790 138L826 149L790 160z"
+          d="M430 388L462 399L430 410z"
           className="fc-f-paper fc-s-line"
           strokeWidth="2.5"
         />
-        <path d="M560 138V160" className="fc-s-line" strokeWidth="2.5" />
+        <path d="M170 388V410" className="fc-s-line" strokeWidth="2.5" />
+      </g>
+      <g transform="rotate(10 300 660)">
+        <rect
+          x="140"
+          y="640"
+          width="320"
+          height="34"
+          className="fc-f-paper fc-s-line"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M170 640V656M200 640V652M230 640V656M260 640V652M290 640V656M320 640V652M350 640V656M380 640V652M410 640V656"
+          className="fc-s-line"
+          strokeWidth="1.5"
+        />
       </g>
     </svg>
   );
 }
 
-/** engineering/drainage: a concrete channel running down beside a slope. 4:3. */
+/** engineering/drainage: a concrete channel running down the middle with a slope on its left, centred on a tall view box. */
 export function DrainageChannel() {
   return (
     <svg
-      viewBox="0 0 800 600"
+      viewBox="0 0 600 800"
       preserveAspectRatio="xMidYMid slice"
       focusable="false"
       className="fc-art"
@@ -529,32 +497,33 @@ export function DrainageChannel() {
           <path d="M0 0V14" className="fc-s-contour" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="800" height="600" className="fc-f-tint" />
-      <path d="M0 0H330L170 600H0z" fill="url(#fc-drain-hatch)" />
+      <rect width="600" height="800" className="fc-f-tint" />
+      <path d="M0 0H230L90 800H0z" fill="url(#fc-drain-hatch)" />
       <path
-        d="M330 0L170 600"
+        d="M230 0L90 800"
         fill="none"
         className="fc-s-line"
         strokeWidth="2.5"
       />
       <g fill="none" className="fc-s-contour" strokeWidth="1.5">
-        <path d="M0 110C70 90 150 100 250 70" />
-        <path d="M0 230C60 210 130 220 205 190" />
-        <path d="M0 350C50 330 110 340 170 310" />
+        <path d="M0 180C50 170 110 176 190 150" />
+        <path d="M0 400C40 390 90 394 150 372" />
+        <path d="M0 620C30 612 70 616 110 600" />
       </g>
       <path
-        d="M390 0L560 0L800 600H590z"
+        d="M255 0H345L520 800H170z"
         className="fc-f-paper fc-s-line"
         strokeWidth="2.5"
       />
       <path
-        d="M430 0L520 0L710 600H650z"
+        d="M285 0H320L440 800H250z"
         className="fc-f-tint fc-s-line"
         strokeWidth="1.5"
       />
       <g className="fc-s-line" strokeWidth="1.5" fill="none">
-        <path d="M420 120H400M452 250H432M486 380H466M520 510H500" />
-        <path d="M545 120H565M580 250H600M614 380H634M648 510H668" />
+        <path d="M262 150H240M232 400H212M208 650H188" />
+        <path d="M338 150H360M368 400H390M398 650H420" />
+        <path d="M300 120V200M295 190L300 204L305 190M300 330V410M295 400L300 414L305 400" />
       </g>
     </svg>
   );
