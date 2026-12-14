@@ -7,7 +7,7 @@ import type { therapyMomentsDefinition } from "./definition";
 export function TherapyMomentsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyMomentsDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="ss-section">
-      <div className="ss-col" data-arrive="fade">
+      <div className="ss-wide ss-split" data-arrive="fade">
         <MarkedHeading>
           <h2 id={headingId} className="ss-h2" {...field("/heading")}>
             {content.heading}
