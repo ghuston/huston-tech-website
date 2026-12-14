@@ -2738,8 +2738,8 @@ A heading and a card for each sample site (docs/demos.md): its name, the trade i
 | `items[].name` | Business name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
 | `items[].blurb` | One sentence | yes | up to 200 characters |
-| `items[].see` | See the site | yes | button words up to 30 characters, and a link |
-| `items[].edit` | Try editing it | yes | button words up to 30 characters, and a link |
+| `items[].see` | See the site | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `items[].edit` | Try editing it | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2861,7 +2861,7 @@ The sample therapist's header: the practice name, the full license line and one 
 | --- | --- | --- | --- |
 | `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `action` | Call link | yes | button words up to 40 characters, and a link |
+| `action` | Call link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -2894,7 +2894,7 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
 | `intro` | Sentence under the headline | yes | up to 160 characters |
-| `action` | The one action | yes | button words up to 40 characters, and a link |
+| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the action | yes | up to 120 characters |
 | `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 16:9 |
 
@@ -3151,7 +3151,7 @@ The one place to book: a heading, a tap-to-call number, a short form that sends 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, and a link |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `formHeading` | Form heading | yes | up to 60 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
@@ -3217,7 +3217,7 @@ The sample therapist's footer: the practice name, the license line, the city, th
 | `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
 | `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, and a link |
+| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `emergency` | Emergency notice | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
