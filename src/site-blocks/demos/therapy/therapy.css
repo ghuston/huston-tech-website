@@ -300,7 +300,8 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   aspect-ratio: 4 / 3;
 }
 .ss-photo-path {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto;
+  height: 12.5rem;
 }
 .ss-photo-portrait {
   aspect-ratio: 4 / 5;
@@ -484,12 +485,12 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 15rem);
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  aspect-ratio: 2 / 1;
   border-radius: 4px;
   background: var(--demo-oat);
   box-shadow: inset 0 0 0 1px var(--demo-sage);
-  font-size: 5.5rem;
+  font-size: 4.5rem;
   letter-spacing: -0.02em;
   color: var(--demo-ink);
 }
@@ -517,7 +518,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
     align-items: start;
   }
   .ss-initials {
-    width: 100%;
+    aspect-ratio: 4 / 5;
     font-size: 7rem;
   }
 }
@@ -658,6 +659,8 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
     align-items: start;
   }
   .ss-next {
+    position: sticky;
+    top: 2rem;
     padding-left: 3.5rem;
     border-left: 1px solid var(--demo-sage);
   }
@@ -797,7 +800,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   min-height: 2.75rem;
 }
 .ss-emergency {
-  text-wrap: pretty;
+  text-wrap: balance;
   margin-top: 2rem;
   margin-bottom: 0;
   padding-top: 1.25rem;
