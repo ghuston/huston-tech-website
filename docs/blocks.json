@@ -2748,6 +2748,20 @@
           "max": 60
         },
         {
+          "name": "stillAlt",
+          "kind": "text",
+          "label": "Alt text of each still, with {video}, {n}, {total} and {words}",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "typedLabel",
+          "kind": "text",
+          "label": "Words before what a video types in the text version, with {typed}",
+          "required": true,
+          "max": 40
+        },
+        {
           "name": "line",
           "kind": "text",
           "label": "One line under both videos",
@@ -2809,6 +2823,8 @@
           }
         ],
         "rowLabel": "The editing demo videos",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
         "line": "One line under both videos.",
         "tryHeading": "Try it yourself:",
         "steps": [

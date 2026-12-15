@@ -24,6 +24,8 @@ export const tryShowcaseDefinition = defineBlock({
       },
     },
     rowLabel: { kind: "text", label: "Name of the sliding row, for screen readers", max: 60, editInPlace: false },
+    stillAlt: { kind: "text", label: "Alt text of each still, with {video}, {n}, {total} and {words}", max: 120, editInPlace: false },
+    typedLabel: { kind: "text", label: "Words before what a video types in the text version, with {typed}", max: 40, editInPlace: false },
     line: { kind: "text", label: "One line under both videos", max: 160 },
     tryHeading: { kind: "text", label: "Words over the steps", max: 40 },
     steps: {
@@ -52,6 +54,8 @@ export const tryShowcaseDefinition = defineBlock({
       { which: "computer", videoLabel: "Video: editing a page on a computer", posterAlt: "What the picture before Play shows" },
     ],
     rowLabel: "The editing demo videos",
+    stillAlt: "{video}, beat {n} of {total}: {words}",
+    typedLabel: "Typed: {typed}",
     line: "One line under both videos.",
     tryHeading: "Try it yourself:",
     steps: [{ link: { label: "First step to try.", href: "/?try-it=headline" } }, { link: { label: "Second step to try.", href: "/?try-it=style" } }, { link: { label: "Third step to try.", href: "/?try-it=sample" } }],

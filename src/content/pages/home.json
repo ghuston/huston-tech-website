@@ -169,6 +169,8 @@
           }
         ],
         "rowLabel": "Videos of the editor",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
         "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
         "tryHeading": "Try it yourself:",
         "steps": [

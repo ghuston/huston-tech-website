@@ -1666,6 +1666,8 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `videos[].videoLabel` | Name of the video, for screen readers | yes | up to 80 characters |
 | `videos[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
 | `rowLabel` | Name of the sliding row, for screen readers | yes | up to 60 characters |
+| `stillAlt` | Alt text of each still, with {video}, {n}, {total} and {words} | yes | up to 120 characters |
+| `typedLabel` | Words before what a video types in the text version, with {typed} | yes | up to 40 characters |
 | `line` | One line under both videos | yes | up to 160 characters |
 | `tryHeading` | Words over the steps | yes | up to 40 characters |
 | `steps` | The steps to try | yes | 1 to 5 items |
@@ -1692,6 +1694,8 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
     }
   ],
   "rowLabel": "The editing demo videos",
+  "stillAlt": "{video}, beat {n} of {total}: {words}",
+  "typedLabel": "Typed: {typed}",
   "line": "One line under both videos.",
   "tryHeading": "Try it yourself:",
   "steps": [

@@ -701,6 +701,8 @@ To show a video on a page:
 - Give the video an accessible name and link `script.txt` (or print its lines) as the text version; the words are in the picture, so no running caption is needed under it.
 - With `prefers-reduced-motion: reduce`, show no video: the stills `beat-1.png` to `beat-8.png` one after another, each with its words (from `script.json`) as text beside it.
 
+On hustonlogic.com the block shows both videos in one sliding row instead (side by side from 768 px, a swipe row on a phone, each in a rounded card with soft shading like the phone screens on Work), and the stills are WebP files committed in `public/showcase/<name>/` (convert the recorder's `beat-N.png` to `beat-N.webp`). The text version is a "Read what happens" list under the row, one list per video, with each beat's words and what it types in, and each video's `aria-describedby` points at its list. The still alt text and the "Typed:" words are block fields (`stillAlt`, `typedLabel`), filled by token replacement.
+
 `--live --url <address>` types the ask for real into the enabled ask line instead of playing the sample, for a later run against a live model: for example `npm run showcase:record -- --live --url "https://example.com/?try-it"` on a site whose demo ask is on. It is never the default, because it spends credits, and it is best effort. `scripts/showcase-record.test.mjs` tests the pure parts (the script file and its errors, the card colors, sizes and holds, the shot schedule, the cut list, the filters, the budget, the arguments).
 
 ### The handoff guide

@@ -5,7 +5,7 @@ import { field } from "@/edit-mode/markers";
 import { TRY_IT } from "@/edit-mode/try-it-build";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
-import { VIDEO_FILES, videoBeats } from "./videos";
+import { VIDEO_FILES, fill, videoBeats } from "./videos";
 import { ShowcaseVideo } from "./ShowcaseVideo";
 import type { tryShowcaseDefinition } from "./definition";
 
@@ -18,6 +18,11 @@ const SLIDE = {
 } as const;
 const HEIGHT = "md:h-68 lg:h-88 xl:h-120";
 const STILL_HEIGHT = "h-72 md:h-80";
+
+/** One beat's words as text: its cards, then what it types in (the typed line is the site's own words, `typedLabel` the words around it). */
+function beatWords(beat: { lines: string[]; typed?: string }, typedLabel: string): string {
+  return [...beat.lines, ...(beat.typed ? [fill(typedLabel, { typed: beat.typed })] : [])].join(" ");
+}
 
 /**
  * The two videos of the try-it demo (made by `npm run showcase:record`, files in public/showcase/phone and public/showcase/computer)
@@ -39,7 +44,7 @@ export function TryShowcaseBlock({ content, anchor, headingId }: BlockProps<Cont
             {videos.map((video, index) => (
               <li key={index} className={`flex-none snap-start ${SLIDE[video.which]} ${HEIGHT}`}>
                 <div className={`${CARD} md:h-full md:w-fit`}>
-                  <ShowcaseVideo label={video.videoLabel} dir={video.dir} width={video.files.width} height={video.files.height} posterAlt={video.posterAlt} id={`${headingId}-${video.which}-poster`} />
+                  <ShowcaseVideo label={video.videoLabel} dir={video.dir} width={video.files.width} height={video.files.height} posterAlt={video.posterAlt} id={`${headingId}-${video.which}-poster`} wordsId={`${headingId}-${video.which}-words`} />
                 </div>
               </li>
             ))}
@@ -53,7 +58,7 @@ export function TryShowcaseBlock({ content, anchor, headingId }: BlockProps<Cont
                   <div className={`${CARD} h-full w-fit`}>
                     <Image
                       src={`${video.dir}/beat-${beat.beat}.webp`}
-                      alt={`${video.videoLabel}, beat ${beat.beat} of ${video.beats.length}: ${beat.lines.join(" ")}`}
+                      alt={fill(content.stillAlt, { video: video.videoLabel, n: beat.beat, total: video.beats.length, words: beatWords(beat, content.typedLabel) })}
                       width={video.files.width}
                       height={video.files.height}
                       unoptimized
@@ -69,13 +74,16 @@ export function TryShowcaseBlock({ content, anchor, headingId }: BlockProps<Cont
         </div>
         <details className="mt-3 text-control">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-ui font-medium text-green">{content.readLabel}</summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5">
-            {videos[0]!.beats.flatMap((beat, index) => {
-              const others = videos.slice(1).map((video) => video.beats[index]!.lines.join(" "));
-              const lines = [beat.lines.join(" "), ...others.filter((text) => text !== beat.lines.join(" "))];
-              return lines.map((text) => <li key={`${beat.beat}-${text}`}>{text}</li>);
-            })}
-          </ol>
+          {videos.map((video) => (
+            <div key={video.which} className="mt-3">
+              <p className="font-ui font-medium">{video.videoLabel}</p>
+              <ol id={`${headingId}-${video.which}-words`} className="mt-1 list-decimal space-y-1 pl-5">
+                {video.beats.map((beat) => (
+                  <li key={beat.beat}>{beatWords(beat, content.typedLabel)}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
         </details>
         <p className="mt-8 max-w-measure text-body" {...field("/line")}>
           {content.line}

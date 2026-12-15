@@ -89,7 +89,7 @@ test.describe("the Home showcase", () => {
     const items = await details.locator("li").allInnerTexts();
     expect(items).toContain("Your website. Edited from your phone.");
     expect(items).toContain("Your website. Edited from your computer.");
-    expect(items).toContain("Want to change the words? Tap. Type. Done.");
+    expect(items).toContain("Want to change the words? Tap. Type. Done. Typed: For the busywork");
   });
 
   test.describe("with motion allowed", () => {

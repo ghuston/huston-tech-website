@@ -1,5 +1,3 @@
-"use client";
-
 type ShowcaseVideoProps = {
   /** The video's accessible name. */
   label: string;
@@ -11,18 +9,20 @@ type ShowcaseVideoProps = {
   posterAlt: string;
   /** A unique id for the description element. */
   id: string;
+  /** The id of the list holding this video's words as text. */
+  wordsId: string;
 };
 
 /**
  * One video, its words burned into the picture. Nothing of it loads until Play is pressed (`preload="none"`), it never starts by
  * itself, never loops and has no captions track (the words are in the picture, and the text version sits under the row).
  */
-export function ShowcaseVideo({ label, dir, width, height, posterAlt, id }: ShowcaseVideoProps) {
+export function ShowcaseVideo({ label, dir, width, height, posterAlt, id, wordsId }: ShowcaseVideoProps) {
   return (
     <>
       <video
         aria-label={label}
-        aria-describedby={id}
+        aria-describedby={`${id} ${wordsId}`}
         className={`block h-auto w-full rounded-card bg-tint md:h-full md:w-auto ${width > height ? "aspect-16/9" : "aspect-9/16"}`}
         width={width}
         height={height}
