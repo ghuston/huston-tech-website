@@ -251,7 +251,7 @@ test.describe("the note on the sheet's own Send screen, signed in, at 390 wide",
   async function sendScreen(page: Page, touch: boolean): Promise<Locator> {
     await page.goto("/");
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
-    const dlg = await openSheet(page, headline(page), touch, HEADLINE_LABEL);
+    const dlg = await openSheet(page, headline(page), touch, HEADLINE_SHEET);
     // The ask box is off: the words typed in the line are offered to Huston Logic, with the words filled in.
     await dlg.getByLabel("Ask for a change").fill("Please add a gallery.");
     await activate(page, dlg.getByRole("button", { name: "Send", exact: true }), touch);

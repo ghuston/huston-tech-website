@@ -227,7 +227,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   const headline = heroHeadline(page);
   await expect.poll(async () => {
     // Once the demo's status has come back, the Text tile opens the Text screen (with Rewrite it for me); until then it types at once.
-    const dlg = await openSheet(page, headline, touch, HEADLINE_LABEL);
+    const dlg = await openSheet(page, headline, touch, HEADLINE_SHEET);
     await activate(page, tile(dlg, "Text"), touch);
     const there = await sheet(page, "Text").count();
     await page.keyboard.press("Escape");
@@ -237,7 +237,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   }).toBe(1);
   await axeClean(page);
 
-  await openSheet(page, headline, touch, HEADLINE_LABEL);
+  await openSheet(page, headline, touch, HEADLINE_SHEET);
   const dialog = sheet(page);
   await expect(dialog).toBeVisible();
   await axeClean(page);
