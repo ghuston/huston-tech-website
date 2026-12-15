@@ -16,7 +16,7 @@ Updated 2026-12-15 (cloud session; the run "ask from anywhere, edited videos", s
   test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
 - **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
   the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
-  slash; then #100 (PR B, the readable post), stacked on #99; then #101 (PR C, the sample sites reworked), stacked on #100; then this run's PR (Last run), stacked on #101. Not merged; merge order under Needs Grant 13.
+  slash; then #100 (PR B, the readable post), stacked on #99; then #101 (PR C, the sample sites reworked), stacked on #100; then #102 (this run), stacked on #101. Not merged; merge order under Needs Grant 13.
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
@@ -101,7 +101,7 @@ In order:
     shards behind the same `a11y` check: `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, selftest, PR.
 
 13. **The stack on #95 (14 December):** merge in order, each after the one before: #95, #96 (blog), #97 (sample sites), #98 (owner
-    home), #99, #100, #101, then the 15 December PR (the ask line and the showcase videos; Last run). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
+    home), #99, #100, #101, then #102 (15 December: the ask line and the showcase videos). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
     sample sites, the Websites link. Prices on sample sites: decided (prices may be shown anywhere now). Photos: see the run summary's list.
     After deploy: `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json` (`plan`, `fee`) is blank for you.
 
@@ -110,7 +110,7 @@ In order:
     exact file name into the folder given (`incoming/blog/` or `incoming/demos/<site>/`); then `npm run place:photos`,
     `npm run photos:list`, `npm run demos:previews` (after `npm run build`), `npm run check`, look, commit, PR.
 
-15. **The 15 December PR (stacked on #101):** copy to approve: the ask line's words (listed in the PR), the showcase's
+15. **#102 (15 December, stacked on #101):** copy to approve: the ask line's words (listed in the PR), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: the PR.
@@ -133,12 +133,12 @@ In order:
 ## Last run: ask from anywhere, edited videos, the showcase in one row (2026-12-15)
 
 Cloud process run from 03:04 UTC; stages 1 and 2 were on the template (#104, #105, merged green). Opus lead; Sonnet builders.
-- **This PR, stacked on #101 (nothing merges before #95):** the template's ask line ported (one line atop every sheet, the
+- **#102, stacked on #101 (nothing merges before #95):** the template's ask line ported (one line atop every sheet, the
   tapped field as context, free commands, the microphone; greyed with sample chips in the demo; `microphone=()` unchanged
   here while Edit mode is off), the edited-video recorder, and the Home showcase reworked: no drawn phone frame, both videos
   in one sliding row in the phone screens' card, Play on press, stills with reduced motion, a text version per video.
 - Re-recorded here: phone 9:16 and computer 16:9, 36.1 s each, every file under 1.6 MB. Lighthouse on Home 0.97 to 0.98,
-  accessibility, best practices and SEO 1. `npm run build:launch` passes. Whole a11y suite locally: see the PR.
+  accessibility, best practices and SEO 1. `npm run build:launch` passes. Whole a11y suite locally: 810 passed, 0 failed in 16.9 minutes (past the CI cap: Needs Grant 12).
 
 | Measure | Value |
 |---|---|
