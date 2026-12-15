@@ -406,3 +406,29 @@ Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opu
    - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
    - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
    - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
+
+## Moved from STATUS.md on 2026-12-15
+
+## Last run: prices, a readable post, sample sites worth showing (2026-12-14)
+
+Cloud process run from 05:59 UTC, stacked on #98 (nothing merges before #95). Opus lead; Sonnet builders and reviewers.
+- **#99 (A):** a website $750 right now plus hosting from $17 a month on `/services` (Price line, FAQ); the no-price rule
+  gone from AGENTS.md (no price in structured data); BrightLocal's 22% said as the source says; `/insights` 301 to `/blog`;
+  `scripts/preview.mjs` redirects slash forms like Cloudflare does (157 addresses checked both ways).
+- **#100 (B):** the post in five sections with lists, bold figures, a figures block, a bar chart and three photo slots;
+  body parts `figures`, `chart`, photo `slot`; `npm run place:photos` and `photos:list`. CI green.
+- **#101 (C):** the four samples and `/demos` reworked (direction per site, four builders, two screenshot reviews by
+  reviewers who never saw the code); one display font each, arrive-on-scroll layer, designed form controls, 21 photo
+  slots, a signature moment each; `/demos` frames that pan (`npm run demos:previews`). Full a11y suite 772 passed, 0
+  failed; Lighthouse medians 100 on `/demos` and each sample. unsplash.com is refused here: photos are listed in
+  `docs/demo-photos.md`, placeholders until placed.
+- **After the pause (resumed 22:29 UTC):** on #101 the sample sites' arrivals now wait for a class their observer sets, so a
+  failed script hides nothing; and the a11y specs that rebuild `/blocks` wait for hydration (a race that failed 4 times in 10
+  under CI load; 34 of 34 pass now). Stage 4 (site-template #99 to #103) is recorded in that repo's STATUS.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | 05:59 to 08:31 UTC, paused, then 22:29 to about 23:45 UTC |
+| Commits | about 45 on this repo across #99, #100, #101 |
+| Time in checks | about 1.5 hours (full checks, builds, the a11y suite three times, Lighthouse medians) |
+| Time waiting on CI | in parallel with other work; #100 green, #99 and #101 a11y need the owner-only shard fix |
