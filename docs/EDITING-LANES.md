@@ -41,8 +41,8 @@ Edit mode is on only once Huston Logic has turned it on for your site.
 
 ### By asking (the ask box in Edit mode)
 
-1. Tap the thing you mean first. On its first screen, **Ask for something else** asks about its section. On the **Text** screen, **Rewrite it for me** asks about the field's section. On the **Section** screen, **Ask for a change to this section** asks about that section.
-2. Type or say what you want.
+1. Tap the thing you mean first. The line at the top of the sheet ("Ask for a change…") says what it is about, for example "About: this headline"; its clear button asks about the whole page instead. **Rewrite it for me** puts the cursor in that line.
+2. Type what you want, or press the microphone button and say it. Plain commands such as "undo", "hide this" or "move this up" are done at once and use no ask.
 3. The box sorts what you asked into one of three sizes:
    - **Small:** the changes show on the page at once, not yet live. This uses 1 ask.
    - **Medium** (many changes, on many sections or pages): the box first says back what it thinks you want, with **Build**, **Change my ask** and **Cancel**. Nothing more is used until you press **Build**; a medium ask uses 5 asks in all. Then every change shows on the page, not yet live, and **Undo** takes all of them back in one go. If part of it could not be done, the box lists what was left.
@@ -168,7 +168,7 @@ Each section below is one block you can place on a page. The list says what each
 - **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
-- **Two films of the editing demo**: A heading, two short silent films of the try-it demo (one on a phone, one on a computer), a line under them and three steps that each open the demo at the right place. A film starts only when the visitor presses Play; with reduced motion each film is its still pictures with their captions instead.
+- **The editing demo videos**: A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
 - **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
 - **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.

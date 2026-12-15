@@ -3,10 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 import { activate, assets, axeClean, expectNoWrites, isTouch, openSheet, ownerSession, tile, watch, webkitHeaders } from "./edit-sheet-support";
 
 // This site's Home: the two doors (their words are fields of the block, tapped as Text; the cards carry no link of their own) and the
-// showcase (two films that load nothing until Play, and stills with captions under reduced motion).
-const home: { blocks: { type: string; content: { heading?: string; films?: { which: string; label: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+// showcase (two videos that load nothing until Play, and stills under reduced motion).
+const home: { blocks: { type: string; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const showcase = home.blocks.find((block) => block.type === "try-showcase")!.content;
-const FILM_FILES = /\/showcase\/(phone|computer)\/(film\.(mp4|webm)|captions\.vtt|step-\d+\.webp)$/;
+const VIDEO_FILES = /\/showcase\/(phone|computer)\/(video\.(mp4|webm)|beat-\d+\.webp)$/;
 
 test.describe("the Home doors in the demo, at 390 wide", () => {
   test.beforeEach(async ({ page, browserName }) => {
@@ -65,76 +65,77 @@ test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
 });
 
 test.describe("the Home showcase", () => {
-  test("two films, the phone first, each with a poster, and the words from the page file", async ({ page }) => {
+  test("two videos in one sliding row, the phone first, each with a poster, and the words from the page file", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 2, name: showcase.heading! })).toBeVisible();
-    const films = page.locator("video");
-    await expect(films).toHaveCount(2);
-    const labels = await page.locator('[data-block="try-showcase"] h3').allInnerTexts();
-    expect(labels).toEqual(showcase.films!.map((film) => film.label));
-    for (const film of await films.all()) {
-      await expect(film).toHaveAttribute("preload", "none");
-      await expect(film).not.toHaveAttribute("autoplay", /.*/);
-      await expect(film).not.toHaveAttribute("loop", /.*/);
-      await expect(film).toHaveAttribute("poster", /\/showcase\/(phone|computer)\/poster\.jpg$/);
-      await expect(film).toHaveAttribute("playsinline", "");
+    const videos = page.locator("video");
+    await expect(videos).toHaveCount(2);
+    await expect(videos.first()).toHaveAttribute("aria-label", showcase.videos![0]!.videoLabel);
+    for (const video of await videos.all()) {
+      await expect(video).toHaveAttribute("preload", "none");
+      await expect(video).not.toHaveAttribute("autoplay", /.*/);
+      await expect(video).not.toHaveAttribute("loop", /.*/);
+      await expect(video).toHaveAttribute("poster", /\/showcase\/(phone|computer)\/poster\.jpg$/);
+      await expect(video).toHaveAttribute("playsinline", "");
+      await expect(video.locator("track")).toHaveCount(0);
     }
     for (const step of showcase.steps!) await expect(page.getByRole("link", { name: step.link.label, exact: true })).toHaveAttribute("href", step.link.href);
+  });
+
+  test("the words are a text version under the row, from the showcase script", async ({ page }) => {
+    await page.goto("/");
+    const details = page.locator('[data-block="try-showcase"] details');
+    await details.locator("summary").click();
+    const items = await details.locator("li").allInnerTexts();
+    expect(items).toContain("Your website. Edited from your phone.");
+    expect(items).toContain("Your website. Edited from your computer.");
+    expect(items).toContain("Want to change the words? Tap. Type. Done. Typed: For the busywork");
   });
 
   test.describe("with motion allowed", () => {
     test.use({ reducedMotion: "no-preference" });
 
-    test("no film file loads before Play, and Play starts that film's file with its caption line", async ({ page }) => {
+    test("no video file loads before Play, and Play starts that video's file", async ({ page }) => {
       const files: string[] = [];
       page.on("request", (request) => {
-        if (FILM_FILES.test(new URL(request.url()).pathname)) files.push(new URL(request.url()).pathname);
+        if (VIDEO_FILES.test(new URL(request.url()).pathname)) files.push(new URL(request.url()).pathname);
       });
       await page.goto("/");
-      const films = page.locator("video");
-      await films.first().scrollIntoViewIfNeeded();
+      const videos = page.locator("video");
+      await videos.first().scrollIntoViewIfNeeded();
       await page.waitForTimeout(1500);
       expect(files).toEqual([]);
-      await expect(films.first()).toBeVisible();
-      const caption = films.first().locator("xpath=following-sibling::p[@aria-hidden='true']");
-      const first = (await caption.innerText()).trim();
-      expect(first.length).toBeGreaterThan(0);
-
-      await films.first().evaluate((video: HTMLVideoElement) => video.play());
-      await expect.poll(() => files.some((file) => /\/showcase\/phone\/film\.(mp4|webm)$/.test(file))).toBe(true);
-      await expect.poll(() => films.first().evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.5);
-      // The second film has not been asked for.
+      await expect(videos.first()).toBeVisible();
+      await videos.first().evaluate((video: HTMLVideoElement) => video.play());
+      await expect.poll(() => files.some((file) => /\/showcase\/phone\/video\.(mp4|webm)$/.test(file))).toBe(true);
+      await expect.poll(() => videos.first().evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.5);
+      // The second video has not been asked for.
       expect(files.some((file) => file.includes("/computer/"))).toBe(false);
-      await expect.poll(() => files.some((file) => /\/phone\/captions\.vtt$/.test(file))).toBe(true);
-      await films.first().evaluate((video: HTMLVideoElement) => video.pause());
+      await videos.first().evaluate((video: HTMLVideoElement) => video.pause());
     });
 
-    test("the stills are not shown, and the films are", async ({ page }) => {
+    test("the stills are not shown, and the videos are", async ({ page }) => {
       await page.goto("/");
       await expect(page.locator("video").first()).toBeVisible();
-      await expect(page.locator('[data-block="try-showcase"] figure').first()).toBeHidden();
+      await expect(page.locator('[data-block="try-showcase"] img').first()).toBeHidden();
     });
   });
 
   test.describe("with reduced motion", () => {
     test.use({ reducedMotion: "reduce" });
 
-    test("each film is its still pictures with their captions, and no film is shown or loaded", async ({ page }) => {
+    test("each video is its still pictures with their words as alt text, and no video is shown or loaded", async ({ page }) => {
       const files: string[] = [];
       page.on("request", (request) => {
-        if (/\/showcase\/(phone|computer)\/film\./.test(request.url())) files.push(request.url());
+        if (/\/showcase\/(phone|computer)\/video\./.test(request.url())) files.push(request.url());
       });
       await page.goto("/");
       const section = page.locator('[data-block="try-showcase"]');
       await section.scrollIntoViewIfNeeded();
       await expect(section.locator("video").first()).toBeHidden();
-      const figures = section.locator("figure");
-      expect(await figures.count()).toBeGreaterThanOrEqual(2 * 8);
-      for (const figure of await figures.all()) {
-        const caption = (await figure.locator("figcaption").innerText()).trim();
-        expect(caption.length).toBeGreaterThan(0);
-        expect(((await figure.locator("img").getAttribute("alt")) ?? "").length).toBeGreaterThan(caption.length);
-      }
+      const images = section.locator("img");
+      expect(await images.count()).toBe(2 * 8);
+      for (const image of await images.all()) expect(((await image.getAttribute("alt")) ?? "").length).toBeGreaterThan(20);
       expect(files).toEqual([]);
       await axeClean(page);
     });

@@ -229,10 +229,10 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await hero.click();
     await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await sheet(page, "Text").getByRole("button", { name: "Rewrite it for me", exact: true }).click();
-    const view = sheet(page, "Something else");
+    const view = sheet(page);
     await expect(view).toBeVisible();
     await expectPanel(page, hero);
-    await view.getByLabel("What would you like to change?").fill("make the headline shorter");
+    await view.getByLabel("Ask for a change").fill("make the headline shorter");
     await view.getByRole("button", { name: "Send", exact: true }).click();
     await expect(hero).toHaveText("A shorter headline");
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
@@ -320,7 +320,7 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     await page.locator(OTHER_PAGE.text.selector).first().click();
     await tile(sheet(page, HEADLINE_SHEET), "Text").click();
     await sheet(page, "Text").getByRole("button", { name: "Rewrite it for me", exact: true }).click();
-    const ask = sheet(page, /Change this page|Something else/);
+    const ask = sheet(page);
     await ask.getByRole("button", { name: /^Make this headline shorter/ }).click();
     await expectShortened(page.locator(OTHER_PAGE.text.selector).first(), OTHER_RAW);
     await axeClean(page);
