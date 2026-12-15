@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, changeWords, headline, HEADLINE_LABEL, isTouch, openSheet, order, ownerSession, SECOND_TEXT, sheet, tile, type OwnerRig } from "./edit-sheet-support";
+import { activate, assets, axeClean, changeWords, headline, HEADLINE_AT, HEADLINE_LABEL, isTouch, openSheet, order, ownerSession, SECOND_TEXT, sheet, tile, type OwnerRig } from "./edit-sheet-support";
 
 // Ask from anywhere (Edit mode, build 11): one line at the top of every screen of the sheet, signed in as the owner, at 390 wide on a
 // phone and at 1280 on a desktop. The built site, every /owner/** request answered by the real Worker routes over the editor's fakes,
@@ -97,8 +97,8 @@ test("a tap, then an ask about it: the fake AI sees which field was tapped, and 
   await expect(bar.getByText("Done: 1 change, not yet published.")).toBeAttached();
 
   expect(posted).toHaveLength(1);
-  expect(posted[0]).toMatchObject({ page: "/", block: 0, ask: "make this shorter", answering: false });
-  expect(String(posted[0]!.tapped)).toMatch(/^\/blocks\/0\/content\//);
+  expect(posted[0]).toMatchObject({ page: "/", block: HEADLINE_AT, ask: "make this shorter", answering: false });
+  expect(String(posted[0]!.tapped)).toMatch(new RegExp(`^/blocks/${HEADLINE_AT}/content/`));
   const first = rig.requests[0]!;
   expect(first.messages[0]!.content).toContain('"tapped":true');
   expect(first.system[0]!.text).toContain('"tapped": true');
@@ -285,12 +285,13 @@ test("with no way to listen the microphone says to use the keyboard's, and a rea
   await expect(headline(page)).not.toHaveText("A shorter headline");
 });
 
-test("Move this down from the line says why when the section cannot move (the template's Home has a hero and a closing section that stay put), and costs nothing", async ({ page, context, browserName }, testInfo) => {
+test("Move this down from the line says why when the section cannot move (the closing section stays at the bottom), and costs nothing", async ({ page, context, browserName }, testInfo) => {
   const touch = isTouch(testInfo);
   const { rig } = await start(page, context, browserName, touch);
   const before = await order(page);
-  const second = page.locator(SECOND_TEXT.selector).first();
-  await openSheet(page, second, touch);
+  // The page's last section is the closing one, which stays at the bottom on any site.
+  const last = page.locator("[data-hl-b]").last().locator("[data-hl-f]").first();
+  await openSheet(page, last, touch);
   await line(page).box.fill("move this down");
   await activate(page, line(page).send, touch);
   // The reason is the Section screen's own for its Move down button, said in the line; no AI is asked and nothing moves.
