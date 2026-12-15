@@ -168,7 +168,7 @@ Each section below is one block you can place on a page. The list says what each
 - **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
-- **Two films of the editing demo**: A heading, two short silent films of the try-it demo (one on a phone, one on a computer), a line under them and three steps that each open the demo at the right place. A film starts only when the visitor presses Play; with reduced motion each film is its still pictures with their captions instead.
+- **The editing demo videos**: A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
 - **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
 - **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.

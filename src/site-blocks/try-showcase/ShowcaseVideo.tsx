@@ -1,66 +1,42 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { Caption } from "./films";
-
-type ShowcaseFilmProps = {
-  /** The film's accessible name. */
+type ShowcaseVideoProps = {
+  /** The video's accessible name. */
   label: string;
-  /** The folder holding film.mp4, film.webm, poster.jpg and captions.vtt (public/showcase/<name>). */
+  /** The folder holding video.webm, video.mp4 and poster.jpg (public/showcase/<name>). */
   dir: string;
   width: number;
   height: number;
   /** What the picture before Play shows: the video's description for screen readers. */
   posterAlt: string;
-  /** The captions with their times, for the large line under the frame. */
-  cues: readonly Caption[];
+  /** A unique id for the description element. */
+  id: string;
 };
 
 /**
- * One film in its frame (the frame is part of the picture the recorder made). Nothing of the film loads until Play is pressed
- * (`preload="none"`, the captions track is added by the first play), it never starts by itself and never loops. The caption line
- * under the frame follows the film (aria-hidden: the same words are the film's captions track and the text version beside it).
+ * One video, its words burned into the picture. Nothing of it loads until Play is pressed (`preload="none"`), it never starts by
+ * itself, never loops and has no captions track (the words are in the picture, and the text version sits under the row).
  */
-export function ShowcaseFilm({ label, dir, width, height, posterAlt, cues }: ShowcaseFilmProps) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
-  const [now, setNow] = useState(0);
-  const describedBy = `${dir.replace(/[^a-z]/g, "")}-poster`;
-
-  const follow = () => {
-    const time = video.current?.currentTime ?? 0;
-    const at = cues.findIndex((cue) => time >= cue.start && time < cue.end);
-    if (at >= 0) setNow(at);
-    else if (cues.length > 0 && time >= cues[cues.length - 1]!.end) setNow(cues.length - 1);
-  };
-
+export function ShowcaseVideo({ label, dir, width, height, posterAlt, id }: ShowcaseVideoProps) {
   return (
-    <div>
+    <>
       <video
-        ref={video}
         aria-label={label}
-        aria-describedby={describedBy}
-        className="block h-auto w-full rounded-card bg-tint"
+        aria-describedby={id}
+        className={`block h-auto w-full rounded-card bg-tint md:h-full md:w-auto ${width > height ? "aspect-16/9" : "aspect-9/16"}`}
         width={width}
         height={height}
         poster={`${dir}/poster.jpg`}
         controls
         playsInline
         preload="none"
-        onPlay={() => setStarted(true)}
-        onTimeUpdate={follow}
-        onSeeked={follow}
       >
-        <source src={`${dir}/film.webm`} type="video/webm" />
-        <source src={`${dir}/film.mp4`} type="video/mp4" />
-        {started ? <track kind="captions" srcLang="en" label="English" src={`${dir}/captions.vtt`} default onLoad={(event) => { event.currentTarget.track.mode = "hidden"; }} /> : null}
+        <source src={`${dir}/video.webm`} type="video/webm" />
+        <source src={`${dir}/video.mp4`} type="video/mp4" />
       </video>
-      <span id={describedBy} className="sr-only">
+      <span id={id} className="sr-only">
         {posterAlt}
       </span>
-      <p aria-hidden="true" className="mt-4 min-h-16 font-ui text-lede font-medium leading-snug">
-        {cues[now]?.text ?? ""}
-      </p>
-    </div>
+    </>
   );
 }

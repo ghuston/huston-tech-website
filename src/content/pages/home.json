@@ -156,21 +156,19 @@
       "type": "try-showcase",
       "content": {
         "heading": "See the AI-accelerated editor in action!",
-        "films": [
+        "videos": [
           {
             "which": "phone",
-            "label": "From your phone",
-            "note": "Edit your whole site from your phone. On your morning walk, if you like.",
-            "filmLabel": "Film: editing this site from a phone",
+            "videoLabel": "Video: editing this site from a phone",
             "posterAlt": "The Home page on a phone with the editor's bar at the bottom, before any change."
           },
           {
             "which": "computer",
-            "label": "From your computer",
-            "filmLabel": "Film: editing this site from a computer",
+            "videoLabel": "Video: editing this site from a computer",
             "posterAlt": "The Home page in a browser window with the editor's panel at the side, before any change."
           }
         ],
+        "rowLabel": "Videos of the editor",
         "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
         "tryHeading": "Try it yourself:",
         "steps": [

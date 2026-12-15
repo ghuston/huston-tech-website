@@ -1646,56 +1646,53 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 }
 ```
 
-## Two films of the editing demo (`try-showcase`)
+## The editing demo videos (`try-showcase`)
 
-A heading, two short silent films of the try-it demo (one on a phone, one on a computer), a line under them and three steps that each open the demo at the right place. A film starts only when the visitor presses Play; with reduced motion each film is its still pictures with their captions instead.
+A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The phone film beside the computer film (the phone first when stacked), the line, then the steps.
+- `default` (default): The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `films` | The two films | yes | 2 to 2 items |
-| `films[].which` | Which film. The recording this entry shows. Huston Logic films them again when the demo changes. | yes | one of "phone", "computer" |
-| `films[].label` | Label over the film | yes | up to 40 characters |
-| `films[].note` | One line under the film | no | up to 160 characters |
-| `films[].filmLabel` | Name of the film, for screen readers | yes | up to 80 characters |
-| `films[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
-| `line` | One line under both films | yes | up to 160 characters |
+| `videos` | The two videos | yes | 2 to 2 items |
+| `videos[].which` | Which video. The recording this entry shows. Huston Logic records them again when the demo changes. | yes | one of "phone", "computer" |
+| `videos[].videoLabel` | Name of the video, for screen readers | yes | up to 80 characters |
+| `videos[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
+| `rowLabel` | Name of the sliding row, for screen readers | yes | up to 60 characters |
+| `line` | One line under both videos | yes | up to 160 characters |
 | `tryHeading` | Words over the steps | yes | up to 40 characters |
 | `steps` | The steps to try | yes | 1 to 5 items |
 | `steps[].link` | Step (a link into the demo). An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `readLabel` | Words that open the text version of a film's captions | yes | up to 40 characters |
+| `readLabel` | Words that open the text version of the videos' words | yes | up to 40 characters |
 
-**Motion:** No entrance motion. A film is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.
+**Motion:** No entrance motion. A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.
 
 **Example:**
 
 ```json
 {
   "heading": "A heading about the demo",
-  "films": [
+  "videos": [
     {
       "which": "phone",
-      "label": "From your phone",
-      "note": "One line about the phone film.",
-      "filmLabel": "Film: editing a page on a phone",
+      "videoLabel": "Video: editing a page on a phone",
       "posterAlt": "What the picture before Play shows"
     },
     {
       "which": "computer",
-      "label": "From your computer",
-      "filmLabel": "Film: editing a page on a computer",
+      "videoLabel": "Video: editing a page on a computer",
       "posterAlt": "What the picture before Play shows"
     }
   ],
-  "line": "One line under both films.",
+  "rowLabel": "The editing demo videos",
+  "line": "One line under both videos.",
   "tryHeading": "Try it yourself:",
   "steps": [
     {

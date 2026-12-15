@@ -2667,13 +2667,13 @@
     },
     {
       "type": "try-showcase",
-      "title": "Two films of the editing demo",
-      "description": "A heading, two short silent films of the try-it demo (one on a phone, one on a computer), a line under them and three steps that each open the demo at the right place. A film starts only when the visitor presses Play; with reduced motion each film is its still pictures with their captions instead.",
+      "title": "The editing demo videos",
+      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The phone film beside the computer film (the phone first when stacked), the line, then the steps.",
+          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.",
           "default": true
         }
       ],
@@ -2685,7 +2685,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A film is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.",
+        "reason": "A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2699,9 +2699,9 @@
           "max": 80
         },
         {
-          "name": "films",
+          "name": "videos",
           "kind": "list",
-          "label": "The two films",
+          "label": "The two videos",
           "required": true,
           "items": {
             "min": 2,
@@ -2709,14 +2709,14 @@
           },
           "of": {
             "kind": "object",
-            "label": "Film",
+            "label": "Video",
             "required": true,
             "fields": [
               {
                 "name": "which",
                 "kind": "choice",
-                "label": "Which film",
-                "help": "The recording this entry shows. Huston Logic films them again when the demo changes.",
+                "label": "Which video",
+                "help": "The recording this entry shows. Huston Logic records them again when the demo changes.",
                 "required": true,
                 "options": [
                   "phone",
@@ -2724,23 +2724,9 @@
                 ]
               },
               {
-                "name": "label",
+                "name": "videoLabel",
                 "kind": "text",
-                "label": "Label over the film",
-                "required": true,
-                "max": 40
-              },
-              {
-                "name": "note",
-                "kind": "text",
-                "label": "One line under the film",
-                "required": false,
-                "max": 160
-              },
-              {
-                "name": "filmLabel",
-                "kind": "text",
-                "label": "Name of the film, for screen readers",
+                "label": "Name of the video, for screen readers",
                 "required": true,
                 "max": 80
               },
@@ -2755,9 +2741,16 @@
           }
         },
         {
+          "name": "rowLabel",
+          "kind": "text",
+          "label": "Name of the sliding row, for screen readers",
+          "required": true,
+          "max": 60
+        },
+        {
           "name": "line",
           "kind": "text",
-          "label": "One line under both films",
+          "label": "One line under both videos",
           "required": true,
           "max": 160
         },
@@ -2796,29 +2789,27 @@
         {
           "name": "readLabel",
           "kind": "text",
-          "label": "Words that open the text version of a film's captions",
+          "label": "Words that open the text version of the videos' words",
           "required": true,
           "max": 40
         }
       ],
       "example": {
         "heading": "A heading about the demo",
-        "films": [
+        "videos": [
           {
             "which": "phone",
-            "label": "From your phone",
-            "note": "One line about the phone film.",
-            "filmLabel": "Film: editing a page on a phone",
+            "videoLabel": "Video: editing a page on a phone",
             "posterAlt": "What the picture before Play shows"
           },
           {
             "which": "computer",
-            "label": "From your computer",
-            "filmLabel": "Film: editing a page on a computer",
+            "videoLabel": "Video: editing a page on a computer",
             "posterAlt": "What the picture before Play shows"
           }
         ],
-        "line": "One line under both films.",
+        "rowLabel": "The editing demo videos",
+        "line": "One line under both videos.",
         "tryHeading": "Try it yourself:",
         "steps": [
           {

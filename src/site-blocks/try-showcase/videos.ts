@@ -1,19 +1,18 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import script from "@/content/showcase-script.json";
 
-/** The two recordings in public/showcase/<name>/ (`npm run showcase:record`): the size of each film's frame, in pixels. */
-export const FILM_FILES = {
-  phone: { width: 442, height: 896 },
-  computer: { width: 1320, height: 884 },
+/** The two recordings in public/showcase/<name>/ (`npm run showcase:record`): the size of each video, in pixels. No frame is drawn in the picture. */
+export const VIDEO_FILES = {
+  phone: { width: 720, height: 1280 },
+  computer: { width: 1280, height: 720 },
 } as const;
-export type FilmName = keyof typeof FILM_FILES;
+export type VideoName = keyof typeof VIDEO_FILES;
 
-export type Caption = { step: number; text: string; start: number; end: number };
+type Beat = { action: string; cards: string[]; typed?: string; computer?: { cards: string[] } };
 
-/** A film's captions, timed to it (captions.json beside the film). Read at build time; none while the film is not recorded. */
-export function filmCaptions(name: FilmName): Caption[] {
-  const file = join(process.cwd(), "public", "showcase", name, "captions.json");
-  if (!existsSync(file)) return [];
-  const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
-  return Array.isArray(parsed) ? (parsed as Caption[]) : [];
+/** The words of one video in order, one entry per beat (`beat-N.webp` is the still of beat N). The words are burned into the picture; this is their text. */
+export function videoBeats(name: VideoName): { beat: number; lines: string[] }[] {
+  return (script.beats as Beat[]).map((beat, index) => ({
+    beat: index + 1,
+    lines: name === "computer" && beat.computer ? beat.computer.cards : beat.cards,
+  }));
 }
