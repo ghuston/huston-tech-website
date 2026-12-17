@@ -1,12 +1,16 @@
 import type { Testimonial } from "@/site-blocks/testimonials";
 import { Text } from "@/components/ui/Text";
+import { itemKey } from "@/edit-mode/doc-keys";
+import { Marked } from "@/edit-mode/Marked";
+import { docMark, field } from "@/edit-mode/markers";
 import { FadingDivider } from "./FadingDivider";
 import { Tag } from "./Tag";
 
 /**
  * Testimonials (docs/STYLE-GUIDE.md §7.14): three columns with fading dividers, no photos, cards, carousel or stars.
  * The quote renders exactly as stored in the testimonials collection, including its "…" cuts and original punctuation; the hanging
- * rust mark is decoration. Each carries the label that says what kind of project it was, unless the section says it once.
+ * rust mark is decoration. In Edit mode the owner may change the name, role and business but not the quote: the short and long
+ * quotes are an approved pair (AGENTS.md, Content rules), so the quote carries no field mark. Each carries the label that says what kind of project it was, unless the section says it once.
  * With `swipe`, phones get a horizontal swipe row instead of a column: a focusable region named by `swipe`.
  */
 export function TestimonialRow({
@@ -33,7 +37,7 @@ export function TestimonialRow({
   const list = (
     <ul className={listClass}>
       {testimonials.map((testimonial, index) => (
-        <li key={testimonial.id} className={itemClass}>
+        <li key={testimonial.id} className={itemClass} {...docMark(itemKey("testimonials", testimonial.id))}>
           {index > 0 ? <FadingDivider direction="vertical" className="absolute -left-6 bottom-0 top-0 hidden md:block" /> : null}
           <figure>
             {tag ? <Tag>{tag}</Tag> : null}
@@ -44,9 +48,14 @@ export function TestimonialRow({
               <p>{quote === "long" ? (testimonial.quoteLong ?? testimonial.quoteShort) : testimonial.quoteShort}</p>
             </blockquote>
             <figcaption className="mt-5">
-              <span className="block font-ui text-control font-semibold">{testimonial.name}</span>
+              <span className="block font-ui text-control font-semibold" {...field("/name")}>
+                {testimonial.name}
+              </span>
               <span className="block text-small text-ink-2">
-                <Text>{testimonial.role}</Text>, {testimonial.business}
+                <Marked mark={field("/role")}>
+                  <Text>{testimonial.role}</Text>
+                </Marked>
+                , <Marked mark={field("/organization")}>{testimonial.business}</Marked>
               </span>
               {testimonial.industry ? <span className="block text-small text-ink-2">{testimonial.industry}</span> : null}
             </figcaption>

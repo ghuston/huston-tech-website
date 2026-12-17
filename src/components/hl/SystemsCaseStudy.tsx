@@ -21,16 +21,16 @@ export type CaseStudyContent = {
   id: "hideout-fitness" | "irvine-family-counseling";
   heading: string;
   client: string;
-  meta: string[];
+  meta: { text: string }[];
   testimonialId: string;
   quoteHeading: string;
-  screenshots: ScreenshotSlot[];
+  screenshots: { image: ScreenshotSlot }[];
   phases: Record<FrameworkStepKey, string>;
   challenge: string;
   builtHeading: string;
-  built: string[];
+  built: { text: string }[];
   resultsLabel: string;
-  results: string[];
+  results: { text: string }[];
 };
 
 /** A screenshot on a plain white frame (§7.30): radius 14, card shadow, no tilt. Holds the placeholder until Grant supplies a blurred image. */
@@ -70,7 +70,8 @@ function ScreenshotFrame({ shot, mark }: { shot: ScreenshotSlot; mark?: FieldMar
 export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer }: { study: CaseStudyContent; phasesHeading: string; pointer?: string; phasesPointer?: string }) {
   const titleId = `${study.id}-title`;
   const testimonial = getTestimonialById(study.testimonialId);
-  const [firstShot, secondShot] = study.screenshots;
+  const firstShot = study.screenshots[0]?.image;
+  const secondShot = study.screenshots[1]?.image;
   const mk = (path: string) => fieldAt(pointer, path);
   const h4 = "font-ui text-title-sm font-semibold leading-tight tracking-item";
 
@@ -84,9 +85,9 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {study.meta.map((item, index) => (
-          <li key={item}>
+          <li key={index}>
             <Tag>
-              <Marked mark={mk(`/meta/${index}`)}>{item}</Marked>
+              <Marked mark={mk(`/meta/${index}/text`)}>{item.text}</Marked>
             </Tag>
           </li>
         ))}
@@ -94,7 +95,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
 
       {firstShot ? (
         <div className="mt-8">
-          <ScreenshotFrame shot={firstShot} mark={fieldAt(pointer, "/screenshots/0")} />
+          <ScreenshotFrame shot={firstShot} mark={fieldAt(pointer, "/screenshots/0/image")} />
         </div>
       ) : null}
 
@@ -113,7 +114,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
         <h4 className={h4} {...mk("/builtHeading")}>
           {study.builtHeading}
         </h4>
-        <DotList items={study.built} pointer={pointer === undefined ? undefined : `${pointer}/built`} className="mt-4" />
+        <DotList items={study.built.map((item) => item.text)} pointer={pointer === undefined ? undefined : `${pointer}/built`} itemField="/text" className="mt-4" />
       </div>
 
       <div className="mt-10">
@@ -127,7 +128,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
 
       {secondShot ? (
         <div className="mt-10">
-          <ScreenshotFrame shot={secondShot} mark={fieldAt(pointer, "/screenshots/1")} />
+          <ScreenshotFrame shot={secondShot} mark={fieldAt(pointer, "/screenshots/1/image")} />
         </div>
       ) : null}
 
@@ -135,7 +136,7 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
         <h4 className={h4} {...mk("/resultsLabel")}>
           {study.resultsLabel}
         </h4>
-        <DotList items={study.results} pointer={pointer === undefined ? undefined : `${pointer}/results`} className="mt-4" />
+        <DotList items={study.results.map((item) => item.text)} pointer={pointer === undefined ? undefined : `${pointer}/results`} itemField="/text" className="mt-4" />
       </div>
     </article>
   );

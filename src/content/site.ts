@@ -21,7 +21,7 @@ export const siteConfig = {
 
 export type Offer = { name: string; line: string; button: string; href: string };
 
-/** The two offers (docs/website-rev8.md, Section A; door copy from B1 section 3). */
+/** The two offers (docs/website-rev8.md, Section A; door copy from B1 section 3). The Home doors show these words from the `home-doors` block in src/content/pages/home.json, where the owner can change them. */
 export const offers = {
   website: {
     name: "Accelerated Websites",

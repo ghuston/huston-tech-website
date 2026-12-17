@@ -4,6 +4,28 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+
+## Last run: upkeep, a11y race and wrangler (2026-12-13)
+
+Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
+
+- **a11y race (old Needs Grant 0):** `scrollInstantly` in `tests/a11y/edit-sheet-support.ts` scrolls with
+  `behavior: "instant"` and waits until `scrollY` rests; `edit-docs.spec.ts` and `edit-mode-tiles.spec.ts` use it before
+  their scans, and the scrolled pass in `site.a11y.spec.ts` does the same at the bottom. No rule or threshold loosened.
+- **ws (old Needs Grant 1, first part):** `wrangler` 4.170.0 to 4.171.0 (2026-12-03, 10 days old), exact pin, lockfile
+  by npm 10.9.9. `ws` is now 8.23.1 everywhere (`npm ls ws`); `npm audit` no longer lists it (4 moderate `glob` left).
+  `worker/worker-configuration.d.ts` was not regenerated: `wrangler types` here rewrites it far beyond the bump.
+- Proof: `npm run check` passes; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` passes; all 13 production
+  `out/` HTML files are byte-identical to `main`'s after removing per-build ids; 22 of 22 screens identical at 390 and
+  1440. `edit-docs` and `edit-mode-tiles` specs, `--repeat-each=5`: 160 passed; `site.a11y.spec.ts`: 64 passed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 45 minutes to the commits, plus CI |
+| Commits | 3 (the test fix, wrangler, this STATUS) |
+| Time in checks | about 25 minutes (`check:fast` x2, `check`, 2 production builds, the screenshot gate, repeat runs) |
+| Time waiting on CI | in the run summary |
+
 ## Last run: Dependabot alerts (2026-12-13)
 
 Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from
@@ -305,3 +327,28 @@ mobile menu (same), plus `check:fast`. The contact Worker path is unchanged from
 | Commits | 24 on the branch, including this file's fix |
 | Time in checks | about 75 minutes, estimated: about 13 full gate runs (build, 24 screenshots, behaviour, `check:fast`) |
 | Time waiting on CI | none in the run: CI starts with the PR, which I did not wait on |
+
+## Record: moved from STATUS.md on 2026-12-14 (unchanged)
+
+## Last run: Edit mode builds 7 to 9 and the showcase film (2026-12-13)
+
+Cloud draft, never merged in the run. The port (builds 7, 8, 9) is in the commits below it; this part adds the film.
+- Ran `npm run showcase:record` on this site's try-it demo (20.0 s, mp4 335 KB, webm 546 KB, poster 57 KB, 939 KB
+  together). The recorder's headline selector now also finds this site's marked `h1` line.
+- New site block `try-showcase` (after the two doors on Home): the film in a token-drawn phone frame, the four steps as a
+  numbered list, a "Try editing this page →" link (only in builds that carry try-it). No autoplay and no loop (AGENTS.md
+  Motion rules): it starts only when Play is pressed; the `<video>` (`preload="none"`, muted) mounts only near the screen;
+  with reduced motion four still pictures show instead. Checks: `check:content`, `check:design`, `check:fast`, a11y on
+  every page with and without reduced motion, `build:launch` (production build) and local Lighthouse.
+- Judgment calls: step 2's words say "sample ask" (the demo AI is off); the film's pictures are fixed files, so Edit mode
+  cannot swap them (listed by `report:fixed-images`).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time, commits | about 1 hour for this part; 2 commits (the film block, this STATUS) |
+| Time in checks, waiting on CI | a11y 3 runs about 3 minutes, `build:launch` 1, Lighthouse all 9 pages about 14 minutes (performance 95 to 100); CI not yet run |
+
+Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scrollInstantly`), `wrangler` 4.171.0 (`ws` 8.23.1); production pages byte-identical, 22 of 22 screens identical, `build:launch` passes.
+- Home shows a short film of the editing demo; it plays only when the visitor presses Play.
+- This repo now follows the site template's docs/PROCESS.md.
+- hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.

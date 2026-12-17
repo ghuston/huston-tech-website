@@ -328,7 +328,7 @@ const scenario = () => ({
 });
 
 test("gatherChange builds the change from git output and evaluateChange sorts it", () => {
-  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(scenario()) });
+  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(scenario()), rules });
   assert.deepEqual(change.files.map((f) => [f.status, f.path]), [
     ["M", "src/content/home.ts"],
     ["A", "public/images/new.jpg"],
@@ -528,7 +528,7 @@ function makeRepo(setup) {
   write("src/content/pages/home.json", pageText("/"));
   write("src/content/pages/contact.json", pageText("/contact"));
   write("src/content/pages/about.json", pageText("/about", { menu: { label: "About", order: 20, places: ["header"] } }));
-  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking"]) write(`src/content/${name}.json`, readFileSync(new URL(`../src/content/${name}.json`, import.meta.url)));
+  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking", "voice"]) write(`src/content/${name}.json`, readFileSync(new URL(`../src/content/${name}.json`, import.meta.url)));
   git(["add", "-A"]);
   commit("base");
   git(["checkout", "-q", "-b", "change/test"]);
@@ -766,12 +766,12 @@ test("gatherChange reads every page file and the image list at the head commit w
     "ls-tree -r --name-only -z HEAD -- public/images/": "public/images/a.jpg\0public/images/team/b.png\0",
     "ls-tree -r --name-only -z HEAD -- public/files/": "public/files/menu.pdf\0",
     "ls-tree -r --name-only -z HEAD -- src/content/collections/": "",
-    "ls-tree --name-only -z HEAD -- src/content/business.json src/content/brand.json src/content/notice.json src/content/catalog.json src/content/pricing.json src/content/gift-cards.json src/content/booking.json": "",
+    "ls-tree --name-only -z HEAD -- src/content/business.json src/content/brand.json src/content/notice.json src/content/catalog.json src/content/pricing.json src/content/gift-cards.json src/content/booking.json src/content/voice.json": "",
     "ls-tree --name-only -z HEAD -- src/content/forms/": "src/content/forms/contact.json\0",
     "show HEAD:src/content/forms/contact.json": "{}",
     "ls-tree --name-only -z HEAD -- src/forms/registry.generated.ts": "",
   };
-  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(table) });
+  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(table), rules });
   assert.deepEqual(change.site.forms, [{ id: "contact", data: {} }]);
   assert.deepEqual(change.headFiles, ["public/files/menu.pdf"]);
   assert.deepEqual(change.pages.map((p) => p.file), ["broken.json", "home.json"]);
@@ -863,7 +863,7 @@ test("the report lists the images with their alt text, and the problems with how
 });
 
 test("gatherChange reads each image's hidden data and the files that use it", () => {
-  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(scenario()) });
+  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(scenario()), rules });
   assert.deepEqual(change.files[1].metadata, { removed: [] });
   assert.deepEqual(change.imageRefs, { "public/images/new.jpg": [{ path: "src/content/home.ts", content: HOME_WITH_IMAGE }] });
   const result = evaluateChange(change, rules);
@@ -896,7 +896,7 @@ test("when git grep finds no file that uses the image the check fails cleanly, a
 
 test("only .ts and .tsx files count as a use of an image", () => {
   const css = { ...scenario(), [grepKey("/images/new.jpg")]: "HEAD:src/app/hl.css\0HEAD:src/content/home.ts\0" };
-  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(css) });
+  const change = gatherChange({ base: "origin/main", head: "HEAD", git: fakeGit(css), rules });
   assert.deepEqual(change.imageRefs["public/images/new.jpg"].map((f) => f.path), ["src/content/home.ts"]);
 });
 
@@ -1240,7 +1240,18 @@ test("real git: gatherChange reads items and settings at the head commit, and th
 });
 
 // On a fixed-brand site the palette and fonts are the site's own code and always tier 3 (tested above with rulesFor).
-test("real git: a hand-edited palette.css is tier 3; one that matches brand.json passes the scope", { skip: siteConfig.fixedBrand === true && "fixedBrand: the site's own palette" }, () => {
+test("real git: a hand-edited palette.css is tier 3; one that matches brand.json passes the scope (on a fixed-brand site every brand file is tier 3)", () => {
+  if (siteConfig.fixedBrand === true) {
+    const fixed = inRepo(({ write }) => {
+      write("src/content/brand.json", `${JSON.stringify(brandJson, null, 2)}\n`);
+      write("src/app/palette.css", generated["src/app/palette.css"]);
+      write("src/lib/fonts.ts", generated["src/lib/fonts.ts"]);
+    });
+    assert.equal(fixed.code, 1, fixed.report);
+    assert.match(fixed.report, /Tier 3/);
+    assert.match(fixed.report, /the brand \(colors, fonts and logo\) is fixed on this site and set by Huston Logic/);
+    return;
+  }
   const { code, report } = inRepo(({ write }) => {
     write("src/content/brand.json", `${JSON.stringify(brandJson, null, 2)}\n`);
     write("src/app/palette.css", generated["src/app/palette.css"].replace(brandJson.colors.green, "#000000"));

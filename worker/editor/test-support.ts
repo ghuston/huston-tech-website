@@ -5,11 +5,18 @@ import { DEFAULT_ASK_SETTINGS } from "./edit-mode/ask/contract.ts";
 import { registry as libraryRegistry } from "../../src/blocks/definitions.ts";
 import type { AnyBlockDefinition } from "../../src/blocks/schema.ts";
 import { COLLECTION_KINDS } from "../../src/collections/schema.ts";
+import { siteConfig as realSiteConfig } from "../../site.config.ts";
 import { FakeGitHub } from "./fake-github.ts";
 import { createEditor } from "./service.ts";
 import type { AssetsLike, Editor, EditorDeps } from "./types.ts";
 
 /** Fakes and a small realistic site for the editor's tests (service, MCP endpoint, owner page). Nothing touches the network. */
+
+/**
+ * The settings in this site's own site.config.ts that decide what the editor may change. A test of menu or brand changes reads
+ * them and checks what this site must do: the change when the setting is off, the one refusal when it is on. No test is skipped.
+ */
+export const SITE = { fixedBrand: realSiteConfig.fixedBrand === true, fixedMenu: realSiteConfig.fixedMenu === true };
 
 export const TEST_NOW = "2026-01-01T12:00:00.000Z";
 
@@ -29,6 +36,7 @@ export const testEditorConfig = (overrides: Partial<EditorConfig> = {}): EditorC
   productionBranch: "main",
   uploads: DEFAULT_UPLOADS,
   fixedBrand: false,
+  fixedMenu: false,
   editMode: true,
   ask: DEFAULT_ASK_SETTINGS,
   ...overrides,
@@ -43,6 +51,19 @@ interface StoredValue {
 export class FakeKv {
   readonly store = new Map<string, StoredValue>();
   readonly puts: { key: string; ttl: number | undefined }[] = [];
+  /** With `strict`, a second put or delete of one key before `resetRequest()` throws, as Workers KV can (one write per key per second). */
+  strict = false;
+  private readonly written = new Set<string>();
+
+  /** Starts a new request: the next write of any key is its first again. */
+  resetRequest(): void {
+    this.written.clear();
+  }
+
+  private mark(key: string): void {
+    if (this.strict && this.written.has(key)) throw new Error(`KV PUT failed: 429 Too Many Requests (a second write to ${key} in one request)`);
+    this.written.add(key);
+  }
 
   async get(key: string, type?: "json" | "text"): Promise<unknown> {
     const entry = this.store.get(key);
@@ -51,11 +72,13 @@ export class FakeKv {
   }
 
   async put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> {
+    this.mark(key);
     this.store.set(key, { value, ttl: options?.expirationTtl });
     this.puts.push({ key, ttl: options?.expirationTtl });
   }
 
   async delete(key: string): Promise<void> {
+    this.mark(key);
     this.store.delete(key);
   }
 
@@ -95,7 +118,7 @@ const repoFile = (path: string): string => readFileSync(new URL(path, REPO), "ut
 /** The template's own settings files and example items, so the seeded site tracks the real template. Posts are left out (see blogFiles). */
 function templateDocuments(): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
+  for (const name of ["business", "brand", "notice", "catalog", "pricing", "gift-cards", "booking", "voice"]) files[`src/content/${name}.json`] = template(`src/content/${name}.json`);
   files["src/content/forms/contact.json"] = repoFile("src/content/forms/contact.json");
   files["src/content/forms/quote.json"] = template("src/content/forms/quote.json");
   files["src/content/forms/booking.json"] = template("src/content/forms/booking.json");
@@ -152,7 +175,7 @@ const hours = (extra: string[] = []) => ({
   menu: { label: "Hours", order: 40, places: ["footer"] },
   blocks: [
     { type: "hero", content: { title: "Opening hours" } },
-    { type: "prose", content: { heading: "This week", paragraphs: ["Monday to Thursday: 9 to 5", "Friday: 9 to 5", ...extra] } },
+    { type: "prose", content: { heading: "This week", paragraphs: [{ text: "Monday to Thursday: 9 to 5" }, { text: "Friday: 9 to 5" }, ...extra.map((text) => ({ text }))] } },
   ],
 });
 
@@ -164,7 +187,7 @@ const pages = {
     status: "live",
     blocks: [
       { type: "hero", content: { eyebrow: "Welcome", title: "Things done well", intro: "A short line about the shop." } },
-      { type: "prose", content: { heading: "Who we are", paragraphs: ["We have been here a while."] } },
+      { type: "prose", content: { heading: "Who we are", paragraphs: [{ text: "We have been here a while." }] } },
       { type: "closing-cta", content: { heading: "Say hello", action: { label: "Get in touch", href: "/contact" } } },
     ],
   },
@@ -208,7 +231,7 @@ const pages = {
     menu: { label: "Careers", order: 20, places: ["header"] },
     blocks: [
       { type: "hero", content: { title: "Join us" } },
-      { type: "prose", content: { heading: "Open roles", paragraphs: ["There are none right now."] } },
+      { type: "prose", content: { heading: "Open roles", paragraphs: [{ text: "There are none right now." }] } },
     ],
   },
   "hours.json": hours(),

@@ -23,6 +23,10 @@ Write in the first person, "I", as [[Owner name]]. [[Or: write in the business's
 
 [[Three words that describe the tone, such as calm, direct, warm]]. Short sentences. Plain words. Say what the thing is, then what the visitor gets. No hype.
 
+### Exclamation points
+
+An exclamation point is welcome where the excitement is real, including on a heading or a pitch ("See the AI-accelerated editor in action!"). At most one in a section, and never two in a row. Where nothing is exciting, leave it out: it is not decoration. (Grant, 2026-12-13; this replaces the old "no exclamation points" rule.)
+
 ## Example
 
 A sentence in this voice:

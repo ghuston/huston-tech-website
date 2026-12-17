@@ -2,10 +2,13 @@
 // build, the static try-it script and the Worker's demo ask route share, and the demo ask route's bodies and answers.
 // Import-free at runtime (type imports only), so scripts/finish-build.mjs, the Worker and the tests can all load it.
 import type { AskModel } from "../ask/contract.ts";
+import type { BusinessState } from "../../../../src/edit-mode/business-state.ts";
 import type { EditableField } from "../../../../src/edit-mode/fields.ts";
 
 /** The address form that turns try-it mode on: any page with `?try-it`. */
 export const TRY_IT_PARAM = "try-it";
+/** The steps a link can name as `?try-it=<step>` (src/edit-mode/try-it-steps.ts). */
+export { TRY_IT_STEPS, type TryItStep } from "../../../../src/edit-mode/try-it-steps.ts";
 /** The tab's flag (`sessionStorage`), set by the loader while the visitor is in try-it mode; Exit removes it. */
 export const TRY_IT_FLAG = "hl-try";
 /** Where finish-build.mjs writes try-it's static files inside ./out (and so their served paths). */
@@ -75,6 +78,8 @@ export interface TryItLayoutEntry {
   maxPerPage?: number;
   /** Why Remove is not allowed (src/edit-mode/sections.ts, mustKeep), or null. */
   keep: string | null;
+  /** True when the page file hides the section (build 10, L3). */
+  hidden?: true;
 }
 
 /** A list of objects in a block (a FAQ's questions, the steps) the demo may add items to and take items out of (build 6, PR 2): the same limits the Worker keeps. */
@@ -89,6 +94,8 @@ export interface TryItList {
   max: number;
   /** How many items the page file holds. */
   live: number;
+  /** The indexes of the items the page file hides (build 10, L3). */
+  hidden?: number[];
 }
 
 /** `/_try-it/pages/<file>.json`: a live page's editable blocks (blocks with no editable field are left out), and every block in `layout`. */
@@ -98,20 +105,21 @@ export interface TryItPage {
   layout?: TryItLayoutEntry[];
   /** The lists a block holds, only when the page has one. */
   lists?: TryItList[];
+  /** The sections that show a collection, only when the page has one (build 9, T1): the same shape as the state answer's `collections`. */
+  collections?: { block: number | string; kind: string; word: string; canAdd: boolean; why?: string; out?: string[]; fields: { name: string; label: string; kind: "text" | "video" | "audio" | "datetime"; max: number; help?: string }[] }[];
 }
 
 /** One document in `/_try-it/docs.json` (a live post or team member, the business details): build 1's state answer shape for a document. */
 export interface TryItDoc {
-  /** `item:<kind>/<slug>` or `settings:business` (src/edit-mode/doc-fields.ts). */
+  /** `item:<kind>/<slug>` or `settings:business`, `settings:voice` or `facts:business` (src/edit-mode/doc-fields.ts). */
   key: string;
   fields: TryItField[];
-}
-
-/** One document in `/_try-it/docs.json` (a live post or team member, the business details): build 1's state answer shape for a document. */
-export interface TryItDoc {
-  /** `item:<kind>/<slug>` or `settings:business` (src/edit-mode/doc-fields.ts). */
-  key: string;
-  fields: TryItField[];
+  /** A team member's place in the list (the demo adds a new one after the highest). */
+  order?: number;
+  /** A video's or an episode's address (build 9, T2): the same shape as the state answer's `link`. */
+  link?: { pointer: string; label: string; kind: "video" | "audio"; value: string; max: number };
+  /** On the entry keyed `facts:business` only: the Business screen's facts and voice, published values (build 8). */
+  business?: BusinessState;
 }
 
 /** GET /api/try-it/ask while the demo ask is on: 200 with this; otherwise 404. */
@@ -143,6 +151,9 @@ export interface TryItAskRequest {
   earlier?: { ask: string; question: string } | null;
   /** The visitor's words where they differ from the page file. */
   edits: TryItEdit[];
+  /** The tab's voice settings and business facts (build 8, V4), `aiVoice` and `aiFacts` of the tab's values; refused with 400 when they are anything else. */
+  voice?: Record<string, string> | null;
+  facts?: Record<string, string | string[]> | null;
   /** The Turnstile token (action TRY_IT_TURNSTILE_ACTION). */
   token: string;
 }
@@ -152,6 +163,8 @@ export interface TryItSuggestRequest {
   page: string;
   suggest: { pointer: string; style: "shorter" | "friendlier" | "punchier" | "typos" };
   edits: TryItEdit[];
+  voice?: Record<string, string> | null;
+  facts?: Record<string, string | string[]> | null;
   token: string;
 }
 

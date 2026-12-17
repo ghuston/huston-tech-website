@@ -1,4 +1,5 @@
-import type { Offer } from "@/content/site";
+import { resolveHref } from "@/blocks/links";
+import { field } from "@/edit-mode/markers";
 import { Text } from "@/components/ui/Text";
 import { Button } from "./Button";
 import { Container } from "./Container";
@@ -8,8 +9,8 @@ import { TextLink } from "./TextLink";
 import type { FieldMark } from "@/edit-mode/markers";
 
 type DoorBandProps = {
-  /** The two offers from site.ts: each door's H2 is the offering's name. */
-  doors: readonly Offer[];
+  /** The block's doors (name, line, button): each door's H2 is the offering's name. */
+  doors: readonly { name: string; line: string; button: string; href: string }[];
   /** The band's accessible name. It has no visible heading, so the two door titles carry the structure. */
   label: string;
   /** An optional text link under the doors (the Home band's "Try editing this site"). */
@@ -29,13 +30,15 @@ export function DoorBand({ doors, label, link, linkMark }: DoorBandProps) {
     <section id="hello" aria-label={label} className="scroll-mt-6 md:scroll-mt-12">
       <Glow variant="seam" className="left-1/2 -top-65 -ml-162.5" />
       <Container className="relative grid gap-4.5 md:grid-cols-2 md:gap-7">
-        {doors.map((door) => (
-          <Door key={door.href}>
-            <h2 className="font-ui text-h3 font-bold">{door.name}</h2>
-            <p className="mb-7 mt-3 text-blurb leading-compact md:pr-6">
+        {doors.map((door, index) => (
+          <Door key={index}>
+            <h2 className="font-ui text-h3 font-bold" {...field(`/doors/${index}/name`)}>
+              {door.name}
+            </h2>
+            <p className="mb-7 mt-3 text-blurb leading-compact md:pr-6" {...field(`/doors/${index}/line`)}>
               <Text>{door.line}</Text>
             </p>
-            <Button href={door.href} fullWidthOnMobile className="mt-auto">
+            <Button href={resolveHref(door.href)} fullWidthOnMobile className="mt-auto" mark={field(`/doors/${index}/button`)}>
               {door.button}
             </Button>
           </Door>

@@ -123,7 +123,8 @@ const MAX_PDF_BYTES = 10_000_000; // the scope check's PDF cap (scripts/change-s
 const BUCKET_NAME = /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/;
 
 const ASK_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"];
-const ASK_KEYS = ["enabled", "model", "monthlyCredits", "dailyCredits"];
+const ASK_KEYS = ["enabled", "model", "planModel", "monthlyCredits", "dailyCredits", "bigAsks"];
+const BIG_KEYS = ["perMonth", "selfServe"];
 
 /** Whole numbers of asks from 1 to 1,000. */
 const askCredits = (value) => Number.isInteger(value) && value >= 1 && value <= 1000;
@@ -133,7 +134,7 @@ function askProblems(c, mode) {
   const ai = mode.ai;
   if (ai === undefined) return [];
   const where = "site.config.ts  editor.editMode.ai";
-  if (typeof ai !== "object" || ai === null || Array.isArray(ai)) return [`${where} must be { enabled, model, monthlyCredits, dailyCredits }`];
+  if (typeof ai !== "object" || ai === null || Array.isArray(ai)) return [`${where} must be { enabled, model, planModel, monthlyCredits, dailyCredits }`];
   const problems = [];
   for (const key of Object.keys(ai)) {
     if (!ASK_KEYS.includes(key)) problems.push(`${where}.${key} is not an ask box setting. The settings are: ${ASK_KEYS.join(", ")}`);
@@ -141,12 +142,30 @@ function askProblems(c, mode) {
   if (typeof ai.enabled !== "boolean") problems.push(`${where}.enabled must be true or false`);
   else if (ai.enabled && mode.enabled !== true) problems.push(`${where}.enabled is true, but editor.editMode.enabled is not. The ask box lives in Edit mode, so turn Edit mode on first`);
   if (!ASK_MODELS.includes(ai.model)) problems.push(`${where}.model must be one of ${ASK_MODELS.map((m) => `"${m}"`).join(", ")}, not ${JSON.stringify(ai.model)}`);
+  if (ai.planModel !== undefined && !ASK_MODELS.includes(ai.planModel)) problems.push(`${where}.planModel must be one of ${ASK_MODELS.map((m) => `"${m}"`).join(", ")}, not ${JSON.stringify(ai.planModel)}`);
   for (const key of ["monthlyCredits", "dailyCredits"]) {
     if (!askCredits(ai[key])) problems.push(`${where}.${key} must be a whole number from 1 to 1000, not ${JSON.stringify(ai[key])}`);
   }
   if (askCredits(ai.monthlyCredits) && askCredits(ai.dailyCredits) && ai.dailyCredits > ai.monthlyCredits) {
     problems.push(`${where}.dailyCredits (${ai.dailyCredits}) is more than monthlyCredits (${ai.monthlyCredits}), so the daily cap could never be reached`);
   }
+  problems.push(...bigAsksProblems(ai, where));
+  return problems;
+}
+
+/** `editor.editMode.ai.bigAsks`: { perMonth: 0 to 10, selfServe }. Above 0 the ask box must be on. */
+function bigAsksProblems(ai, ask) {
+  const big = ai.bigAsks;
+  if (big === undefined) return [];
+  const where = `${ask}.bigAsks`;
+  if (typeof big !== "object" || big === null || Array.isArray(big)) return [`${where} must be { perMonth, selfServe }`];
+  const problems = [];
+  for (const key of Object.keys(big)) {
+    if (!BIG_KEYS.includes(key)) problems.push(`${where}.${key} is not a big builds setting. The settings are: ${BIG_KEYS.join(", ")}`);
+  }
+  if (!Number.isInteger(big.perMonth) || big.perMonth < 0 || big.perMonth > 10) problems.push(`${where}.perMonth must be a whole number from 0 to 10, not ${JSON.stringify(big.perMonth)}`);
+  else if (big.perMonth > 0 && ai.enabled !== true) problems.push(`${where}.perMonth is ${big.perMonth}, but the ask box (editor.editMode.ai.enabled) is off. Big builds start from a big ask, so turn the ask box on first`);
+  if (typeof big.selfServe !== "boolean") problems.push(`${where}.selfServe must be true or false`);
   return problems;
 }
 
@@ -186,6 +205,15 @@ function tryItProblems(c) {
     problems.push(`${where}.ai.visitorAsks (${ai.visitorAsks}) is more than dailyAsks (${ai.dailyAsks}), so one visitor could use the whole day`);
   }
   return problems;
+}
+
+/** The footer's sign-in link (`editor.signInLink`) needs the editor on, or it would lead to a page that does not exist. */
+function signInLinkProblems(c) {
+  const link = c.editor?.signInLink;
+  if (link === undefined) return [];
+  if (typeof link !== "boolean") return ["site.config.ts  editor.signInLink must be true or false"];
+  if (link && c.editor?.enabled !== true) return ["site.config.ts  editor.signInLink is true, but editor.enabled is not. The link would lead to a page that does not exist, so turn the editor on first"];
+  return [];
 }
 
 /** Edit mode (`editor.editMode`) is a front door on the owner's editor, so it needs the editor on. Nothing is checked while it is off. */
@@ -310,6 +338,14 @@ export function wranglerText(c) {
     ...(askOn ? ["ANTHROPIC_API_KEY"] : []),
     ...(tryItAskOn ? ["TRY_IT_ANTHROPIC_API_KEY"] : []),
   ];
+  // The footer's sign-in link leads to /owner, which the editor answers on the site's own domain only (worker/index.ts): turn the
+  // workers.dev address off so the link cannot be reached where /owner is a 404. Branch previews keep their own addresses.
+  const signInLink = editor && c.editor.signInLink === true
+    ? `  // editor.signInLink is on: no workers.dev address, where /owner would be a 404 (docs/EDITING.md, "The sign-in link").
+  "workers_dev": false,
+  "preview_urls": true,
+`
+    : "";
   const rate = (name, id, lim, period) => `{ "name": "${name}", "namespace_id": "${id}", "simple": { "limit": ${lim}, "period": ${period} } }`;
   const contactRate = (id) => rate("CONTACT_RATE_LIMIT", id, limit, periodSeconds);
   const paths = ["/api/*", ...(editor ? EDITOR_PATHS : [])].map((p) => `"${p}"`).join(", ");
@@ -380,7 +416,7 @@ export function wranglerText(c) {
   return `{
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "${c.domain.workerName}",
-  // The Worker entry: the contact form on /api/*${editor ? " and the owner's chat tools" : ""}. Every page and file is served from ./out.
+${signInLink}  // The Worker entry: the contact form on /api/*${editor ? " and the owner's chat tools" : ""}. Every page and file is served from ./out.
   "main": "./worker/index.ts",
   "compatibility_date": "2026-11-11",
   "assets": {
@@ -496,6 +532,13 @@ function redemptionProblems(c) {
   return problems;
 }
 
+/** Problems with the `fixedMenu` setting. Missing or false is off (each page file's `menu` entry is the menu). */
+function fixedMenuProblems(c) {
+  const f = c.fixedMenu;
+  if (f === undefined || f === true || f === false) return [];
+  return [`site.config.ts  fixedMenu must be true or false, not ${JSON.stringify(f)}`];
+}
+
 /** Problems with the `fixedBrand` setting. Missing or false is off (the palette and fonts come from brand.json). */
 function fixedBrandProblems(c) {
   const f = c.fixedBrand;
@@ -530,7 +573,7 @@ function contactPathProblems(c) {
 
 /** One plain line per problem; an empty array means the config passes. */
 export function configProblems(c) {
-  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...fixedBrandProblems(c), ...tryItProblems(c), ...trackingProblems(c.tracking)];
+  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...fixedBrandProblems(c), ...fixedMenuProblems(c), ...tryItProblems(c), ...trackingProblems(c.tracking)];
 }
 
 function siteProblems(c) {
@@ -563,7 +606,7 @@ function siteProblems(c) {
   const ids = contact.rateLimitIds;
   if (!ids || typeof ids !== "object") {
     problems.push("site.config.ts  contact.rateLimitIds is missing. Set { production, preview } to two whole numbers from docs/HOSTING.md");
-    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c)];
+    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
   }
   let numeric = true;
   for (const key of ["production", "preview"]) {
@@ -588,7 +631,7 @@ function siteProblems(c) {
       }
     }
   }
-  return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c)];
+    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
 }
 
 /**

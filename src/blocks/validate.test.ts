@@ -114,6 +114,8 @@ describe("body field", () => {
     for (const href of ["/?try-it", "/contact?try-it"]) assert.deepEqual(body([para([{ text: "x", href }])], withPages), [], href);
     has(body([para([{ text: "x", href: "/missing?try-it" }], )], withPages), "not a page on this site");
     has(body([para([{ text: "x", href: "/contact?try-it#top" }])], withPages), "not a page address");
+    for (const href of ["/?try-it=headline", "/contact?try-it=style", "/?try-it=sample"]) assert.deepEqual(body([para([{ text: "x", href }])], withPages), [], href);
+    for (const href of ["/?try-it=other", "/?try-it=", "/?try-it=headline&x=1", "/?try-it=headline#top"]) has(body([para([{ text: "x", href }])], withPages), "not a page address");
     has(body([para([{ text: "x", href: "/contact#top?try-it" }])], withPages), "not lowercase");
     has(body([para([{ text: "x", href: "/contact?try-it=1" }])], withPages), "not a page address");
     has(body([para([{ text: "x", href: "/contact?other" }])], withPages), "not a page address");
@@ -252,5 +254,19 @@ describe("menu anchor", () => {
     assert.equal(menuHref("/", "hello"), "/#hello");
     assert.equal(menuHref("/about"), "/about");
     assert.equal(menuHref("/about", undefined), "/about");
+  });
+});
+
+describe("a hidden section", () => {
+  const registry = [first, { ...hero(), placement: { position: "any" as const, maxPerPage: 2, rhythm: "section" as const } }];
+  const withHidden = (hidden: unknown) => ({
+    file: "home.json",
+    data: { path: "/", title: "t", description: "d", status: "live", blocks: [{ type: "first", content: { heading: "x" } }, { type: "latest", hidden, content: { heading: "x" } }] },
+  });
+  const contact = page("/contact", "contact.json", "first");
+  it("takes hidden: true, and refuses any other value", () => {
+    assert.deepEqual(validatePages([withHidden(true), contact], registry, repo), []);
+    assert.ok(validatePages([withHidden("yes"), contact], registry, repo).some((p) => p.includes('"hidden" must be true')));
+    assert.ok(validatePages([withHidden(false), contact], registry, repo).some((p) => p.includes('"hidden" must be true')));
   });
 });

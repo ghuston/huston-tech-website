@@ -18,12 +18,26 @@ may want to change must be content fields in the block's definition, so they can
 Words that are only decoration (never read as content) stay in the design. The same report lists the words drawn inside
 a section's picture that no field marks.
 
+**Edit mode marks.** A field's mark (`field(pointer)`) goes on the element that holds exactly that field's words or
+picture and nothing else. Never put a mark on a card, on a link that wraps a card, or on any element that also holds other
+text or another mark: the editor picks the innermost marked thing under a tap, so a mark on a wrapper makes the words inside
+it unreachable, or makes a heading in a card read as the button around it. A link around a card carries no mark; its address
+is the link field. A button's label is marked on the label's own span (`Button` and `TextLink` do this), and a block draws its
+action through `ActionLink`, which reads the owner's choice of button look (the action's optional `style`). `npm run report:marks`
+lists marks that wrap another mark or words that are not their own field, and text fields no element in the `/blocks`
+showcase marks.
+
+Repeated items are a list. Any items a block repeats (steps, cards, bullets, questions, logos, paragraphs) are one list field
+of objects, never numbered fields (`step1`, `step2`) and never a list of plain words. The owner can then add to the list, take
+from it, move an item up or down and hide an item or the whole section, all by tapping, with no AI. A hidden section or item
+stays in the file with `hidden: true` and visitors do not get it. `npm run report:lists` lists every block that breaks this.
+
 ## Page rules
 
 - **Page file.** One file per page in src/content/pages/. home.json is the home page (/); every other file is named after its path (services.json is /services; services--residential.json is /services/residential, a page under another). Paths are lowercase words joined by hyphens, one or two levels deep, and each is used once. A two-level path cannot start with /blog, the catalog page or another address the site keeps, and the catalog block stays on a one-level page.
 - **Page keys.** `path`: "/", a one-level path like "/services" or a two-level path like "/services/residential". Must match the file name. `title`: The page's search-result title, 1 to 80 characters. `description`: The page's search-result description, 1 to 200 characters. `status`: "live" or "archived". `menu` (optional): Where the page appears in the menu: { label, order, places }. `blocks`: The page's sections, in order: at most 20.
 - **Menu.** `label`: The words in the menu, 1 to 24 characters. `order`: A number; lower numbers come first. `places`: Any of "header", "footer", "legal". A page appears in the menu only if it has a menu entry. At most 6 live pages may be in the header.
-- **Block keys.** `type`: The name of a block in this catalog. `variant` (optional): One of the block's variants; the first is used when it is left out. `anchor` (optional): A lowercase name (letters, digits, hyphens; starts with a letter; at most 40 characters) that links can point to as /page#name. Unique on the page. `content`: The block's fields, as listed in its entry.
+- **Block keys.** `type`: The name of a block in this catalog. `variant` (optional): One of the block's variants; the first is used when it is left out. `anchor` (optional): A lowercase name (letters, digits, hyphens; starts with a letter; at most 40 characters) that links can point to as /page#name. Unique on the page. `hidden` (optional): true hides the section: it stays in the file but visitors do not get it. Leave it out to show the section. Set it with a set on /blocks/<index>/hidden (null shows it again). The editor never hides the page's first section or the contact form. `content`: The block's fields, as listed in its entry. Any entry of a list of objects may also have "hidden": true, which keeps it in the file but not on the page (a list still needs its minimum of entries that are not hidden).
 - **Status.** `live`: the page is built, listed in the menu places it asks for, and in the sitemap. `archived`: the page leaves the build, the menu and the sitemap. The file and its content stay, and setting it back to live restores it. A link to an archived page fails the check.
 - **Required pages.** `/` and `/contact` must exist and stay live. Reserved paths no page may take: `/blocks`, `/api`, `/contact/thanks`, `/gift-cards/thanks`, `/booking/thanks`, `/og.png`, `/icon.svg`, `/sitemap.xml`, `/robots.txt`, `/404`, `/index`, `/_not-found`, `/_next`, `/mcp`, `/owner`, `/oauth`.
 - **The first block.** The first block must be a block whose position is "first" (the hero). It carries the page's one H1, so a page has exactly one.
@@ -295,6 +309,36 @@ The pieces in the catalog, in the order you choose. Each is a page under the cat
 }
 ```
 
+### Events (`events`)
+
+Events with a day, a time and a place. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).
+
+- **File.** `src/content/collections/events/<slug>.json`. Lowercase words and digits joined by hyphens, 1 to 60 characters. It is the file name and, for a post, the address (/blog/<slug>).
+- **Status.** Every item has a status: draft (built only outside production), live, or archived (never shown, never deleted).
+- **Sort.** Soonest start first.
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Name | yes | up to 90 characters |
+| `start` | Starts. The day and time it begins, in your business's time zone, like 2026-03-27T18:30. | yes | a date and a time, YYYY-MM-DDTHH:MM, in the site's time zone |
+| `end` | Ends | no | a date and a time, YYYY-MM-DDTHH:MM, in the site's time zone |
+| `place` | Place | yes | up to 120 characters |
+| `description` | Description | yes | up to 300 characters |
+| `link` | Link. A page with more about the event, like tickets or a sign-up. | no | a link (see Page rules) |
+
+**Example:**
+
+```json
+{
+  "status": "live",
+  "name": "Open evening",
+  "start": "2099-03-27T18:30",
+  "end": "2099-03-27T20:00",
+  "place": "At the shop",
+  "description": "Come in, look around and ask me anything."
+}
+```
+
 ## Settings
 
 Five files hold the site-wide settings. Each is one JSON object and is checked by `npm run check:content`.
@@ -323,7 +367,7 @@ The colors, fonts and logo. src/app/palette.css and src/lib/fonts.ts are generat
 - **accent:** `rust`. The accent color is `rust`.
 - **neutrals:** `silver`, `silver2`, `white`, `ink`, `ink2`, `line`. Text and background colors that Huston Logic sets; they are not changed by chat.
 
-**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 15 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
+**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 16 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
 
 **Fonts** (`fonts`). Each role takes one of its listed fonts, by id. The first of each role is the template default.
 
@@ -384,7 +428,7 @@ The top of a page: a small line above, the page headline, a short introduction a
 | `eyebrow` | Small line above the headline | no | up to 60 characters |
 | `title` | Headline. The page's one main heading. | yes | up to 90 characters |
 | `intro` | Introduction | no | up to 320 characters |
-| `action` | Button | no | button words up to 40 characters, and a link |
+| `action` | Button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. The first block is the first paint, so it shows at once and never waits on motion.
 
@@ -462,7 +506,8 @@ A heading with a few paragraphs under it. Good for a story, a background or a lo
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 90 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 8 items, each up to 900 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 8 items |
+| `paragraphs[].text` | Paragraph | yes | up to 900 characters |
 
 **Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
 
@@ -472,8 +517,12 @@ A heading with a few paragraphs under it. Good for a story, a background or a lo
 {
   "heading": "A short heading that says what this section covers",
   "paragraphs": [
-    "A paragraph of plain text that describes itself.",
-    "A second paragraph, also plain text, that continues the thought."
+    {
+      "text": "A paragraph of plain text that describes itself."
+    },
+    {
+      "text": "A second paragraph, also plain text, that continues the thought."
+    }
   ]
 }
 ```
@@ -533,7 +582,7 @@ The last block on a page: a heading, a line of text and one button that says wha
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 90 characters |
 | `body` | Text | no | up to 280 characters |
-| `action` | Button | yes | button words up to 40 characters, and a link |
+| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Small note under the button | no | up to 160 characters |
 
 **Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
@@ -798,8 +847,9 @@ One photo beside a heading, a few paragraphs and an optional button. Good for an
 | --- | --- | --- | --- |
 | `image` | Photo. Cropped to a 4 by 3 shape. | yes | a picture under /images/ with real alt text, shape 4:3 |
 | `heading` | Heading | yes | up to 90 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 600 characters |
-| `action` | Button | no | button words up to 40 characters, and a link |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items |
+| `paragraphs[].text` | Paragraph | yes | up to 600 characters |
+| `action` | Button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
 
@@ -813,8 +863,12 @@ One photo beside a heading, a few paragraphs and an optional button. Good for an
   },
   "heading": "A short heading that says what the photo is about",
   "paragraphs": [
-    "A few sentences that tell the story behind the photo in plain words.",
-    "A second paragraph for the detail a visitor would ask about next."
+    {
+      "text": "A few sentences that tell the story behind the photo in plain words."
+    },
+    {
+      "text": "A second paragraph for the detail a visitor would ask about next."
+    }
   ],
   "action": {
     "label": "A short button label",
@@ -915,7 +969,7 @@ The newest blog posts, with a heading and an optional link to all of them. It up
 | `heading` | Heading | yes | up to 90 characters |
 | `intro` | Introduction | no | up to 200 characters |
 | `count` | How many posts. From 1 to 6. Three when left empty. | no | a whole number from 1 to 6 |
-| `action` | Link to all posts | no | button words up to 40 characters, and a link |
+| `action` | Link to all posts | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
 
@@ -1237,6 +1291,37 @@ Lets a visitor book a time: they choose one of your services, say how many peopl
 }
 ```
 
+## Events (`event-list`)
+
+The upcoming events from your Events collection, soonest first, each with its day, time, place and a short description. Events that have passed leave the list when the site is next published. Add events in the collection; this block shows them.
+
+**Where it can go:** anywhere, once.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `list` (default): One row per event, divided by soft lines, with its day and time above its name, place and description.
+- `cards`: The events are cards in a grid, each with its day and time, name, place and description.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading. Names the list of events for everyone, including screen reader users. | yes | up to 90 characters |
+| `intro` | Intro | no | up to 240 characters |
+| `emptyText` | Text while there are no events. Shown when no event is coming up. | yes | up to 160 characters |
+
+**Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
+
+**Example:**
+
+```json
+{
+  "heading": "A short heading that introduces the events",
+  "intro": "A sentence about what is coming up.",
+  "emptyText": "No events yet"
+}
+```
+
 ## The top of the page (`page-hero`)
 
 The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
@@ -1254,9 +1339,9 @@ The top of an inner page: a small line above, the page headline and a short intr
 | `eyebrow` | Small line above the headline | no | up to 60 characters |
 | `title` | Headline. The page's one main heading. | yes | up to 90 characters |
 | `intro` | Introduction | no | up to 400 characters |
-| `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, and a link |
+| `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, a link, and optionally its look (button or link) |
 | `introAfter` | After the link | no | up to 120 characters |
-| `cta` | Call button. A button; @booking is the site's booking link. | no | button words up to 60 characters, and a link |
+| `cta` | Call button. A button; @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25).
 
@@ -1288,8 +1373,8 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 | `line1` | Heading, line 1 (first voice) | no | up to 60 characters |
 | `line2` | Heading, line 2 (second voice) | no | up to 80 characters |
 | `body` | Sentence under the heading | no | up to 240 characters |
-| `cta` | Button. @booking is the site's booking link. | yes | button words up to 60 characters, and a link |
-| `secondary` | Second link | no | button words up to 40 characters, and a link |
+| `cta` | Button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `secondary` | Second link | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4); this section has none.
 
@@ -1330,8 +1415,8 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
 | `subhead` | Pitch under the headline | yes | up to 320 characters |
 | `supportingLine` | One line of reassurance | yes | up to 60 characters |
-| `cta` | Call button. @booking is the site's booking link. | yes | button words up to 60 characters, and a link |
-| `installLink` | Link beside the button. Usually jumps to a section of Home, written #name. | yes | button words up to 60 characters, and a link |
+| `cta` | Call button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `installLink` | Link beside the button. Usually jumps to a section of Home, written #name. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `stack` | The card stack. All names on the cards are invented stand-ins; no real person's data. | yes | a group of fields |
 | `stack.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
 | `stack.board` | The owner's board | yes | a group of fields |
@@ -1427,7 +1512,7 @@ A heading with the things an owner says and what the system does, the app's phon
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the heading | yes | up to 60 characters |
-| `heading` | Heading | yes | up to 100 characters |
+| `heading` | Headline | yes | up to 100 characters |
 | `pairs` | What is said, and what happens | yes | 1 to 5 items |
 | `pairs[].said` | What the owner says | yes | up to 140 characters |
 | `pairs[].result` | What the system does | yes | up to 140 characters |
@@ -1437,7 +1522,7 @@ A heading with the things an owner says and what the system does, the app's phon
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 | `line` | Closing sentence | yes | up to 320 characters |
-| `link` | Link under the sentence | yes | button words up to 60 characters, and a link |
+| `link` | Link under the sentence | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the talk pairs play once in view.
 
@@ -1474,7 +1559,7 @@ A heading with the things an owner says and what the system does, the app's phon
 
 ## The two doors (`home-doors`)
 
-Two ways to start, one card each, taken from the site's two offers. "Say hello" in the menu lands here.
+Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -1489,7 +1574,12 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `label` | Name of the band, for screen readers. The band has no visible heading; each door's own title carries the structure. | yes | up to 60 characters |
-| `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off. | no | button words up to 40 characters, and a link |
+| `doors` | Doors. One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones). | yes | 1 to 4 items |
+| `doors[].name` | Offer name | yes | up to 60 characters |
+| `doors[].line` | Line under the name | yes | up to 260 characters |
+| `doors[].button` | Button label | yes | up to 40 characters |
+| `doors[].href` | Button address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4).
 
@@ -1498,10 +1588,99 @@ Two ways to start, one card each, taken from the site's two offers. "Say hello" 
 ```json
 {
   "label": "Two ways to start",
+  "doors": [
+    {
+      "name": "A first offer",
+      "line": "One line about the offer, in plain words.",
+      "button": "Start here →",
+      "href": "/contact"
+    },
+    {
+      "name": "A second offer",
+      "line": "One line about the other offer.",
+      "button": "See more →",
+      "href": "/about"
+    }
+  ],
   "tryLink": {
     "label": "Try editing this site →",
     "href": "/?try-it"
   }
+}
+```
+
+## Two films of the editing demo (`try-showcase`)
+
+A heading, two short silent films of the try-it demo (one on a phone, one on a computer), a line under them and three steps that each open the demo at the right place. A film starts only when the visitor presses Play; with reduced motion each film is its still pictures with their captions instead.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The phone film beside the computer film (the phone first when stacked), the line, then the steps.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `films` | The two films | yes | 2 to 2 items |
+| `films[].which` | Which film. The recording this entry shows. Huston Logic films them again when the demo changes. | yes | one of "phone", "computer" |
+| `films[].label` | Label over the film | yes | up to 40 characters |
+| `films[].note` | One line under the film | no | up to 160 characters |
+| `films[].filmLabel` | Name of the film, for screen readers | yes | up to 80 characters |
+| `films[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
+| `line` | One line under both films | yes | up to 160 characters |
+| `tryHeading` | Words over the steps | yes | up to 40 characters |
+| `steps` | The steps to try | yes | 1 to 5 items |
+| `steps[].link` | Step (a link into the demo). An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `readLabel` | Words that open the text version of a film's captions | yes | up to 40 characters |
+
+**Motion:** No entrance motion. A film is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.
+
+**Example:**
+
+```json
+{
+  "heading": "A heading about the demo",
+  "films": [
+    {
+      "which": "phone",
+      "label": "From your phone",
+      "note": "One line about the phone film.",
+      "filmLabel": "Film: editing a page on a phone",
+      "posterAlt": "What the picture before Play shows"
+    },
+    {
+      "which": "computer",
+      "label": "From your computer",
+      "filmLabel": "Film: editing a page on a computer",
+      "posterAlt": "What the picture before Play shows"
+    }
+  ],
+  "line": "One line under both films.",
+  "tryHeading": "Try it yourself:",
+  "steps": [
+    {
+      "link": {
+        "label": "First step to try.",
+        "href": "/?try-it=headline"
+      }
+    },
+    {
+      "link": {
+        "label": "Second step to try.",
+        "href": "/?try-it=style"
+      }
+    },
+    {
+      "link": {
+        "label": "Third step to try.",
+        "href": "/?try-it=sample"
+      }
+    }
+  ],
+  "readLabel": "Read what happens"
 }
 ```
 
@@ -1584,7 +1763,7 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 | `teasers` | Case-study teasers | yes | 1 to 4 items |
 | `teasers[].name` | Project | yes | up to 60 characters |
 | `teasers[].body` | One sentence | yes | up to 200 characters |
-| `teasers[].link` | Link. Usually a project on Past work, written /past-work#name. | yes | button words up to 40 characters, and a link |
+| `teasers[].link` | Link. Usually a project on Past work, written /past-work#name. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `teasers[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the score chips pop in once in view.
@@ -1773,9 +1952,10 @@ The article list on Insights: a row of categories once there are articles, and u
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items, each up to 40 characters |
+| `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items |
+| `categories[].text` | Category | yes | up to 40 characters |
 | `emptyText` | Line shown while there are no articles | yes | up to 160 characters |
-| `askLink` | Link after that line | yes | button words up to 40 characters, and a link |
+| `askLink` | Link after that line | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Plain list and text with no motion of its own (STYLE-GUIDE §9.4); it shows at once.
 
@@ -1784,8 +1964,12 @@ The article list on Insights: a row of categories once there are articles, and u
 ```json
 {
   "categories": [
-    "All",
-    "Websites"
+    {
+      "text": "All"
+    },
+    {
+      "text": "Websites"
+    }
   ],
   "emptyText": "Nothing here yet. Got a question you'd like answered?",
   "askLink": {
@@ -1813,10 +1997,10 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 | `divider` | Fading line above the heading | no | yes or no |
 | `width` | Line length of the paragraph | yes | one of "intro", "measure" |
 | `body` | Paragraph | yes | up to 800 characters |
-| `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, and a link |
+| `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `afterLink` | After the link | no | up to 40 characters |
-| `more` | Link under the paragraph | no | button words up to 40 characters, and a link |
-| `cta` | Call button. A button under the paragraph; @booking is the site's booking link. | no | button words up to 60 characters, and a link |
+| `more` | Link under the paragraph | no | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `cta` | Call button. A button under the paragraph; @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -1849,7 +2033,7 @@ A heading and a stack of paragraphs, each of which may end with a link, and a fa
 | `width` | Line length of the paragraphs | yes | one of "intro", "measure" |
 | `paragraphs` | Paragraphs | yes | 1 to 10 items |
 | `paragraphs[].text` | Paragraph | yes | up to 800 characters |
-| `paragraphs[].link` | Link at the end of the paragraph | no | button words up to 100 characters, and a link |
+| `paragraphs[].link` | Link at the end of the paragraph | no | button words up to 100 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2230,11 +2414,13 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `paragraphs` | Paragraphs beside the drawing | yes | 1 to 3 items, each up to 500 characters |
+| `paragraphs` | Paragraphs beside the drawing | yes | 1 to 3 items |
+| `paragraphs[].text` | Paragraph | yes | up to 500 characters |
 | `includesHeading` | Heading above the list | yes | up to 60 characters |
 | `includes` | What is included | yes | 1 to 8 items |
 | `includes[].text` | Words | yes | up to 200 characters |
-| `details` | Details under the list | yes | 1 to 4 items, each up to 600 characters |
+| `details` | Details under the list | yes | 1 to 4 items |
+| `details[].text` | Paragraph | yes | up to 600 characters |
 | `cta` | Button | yes | a group of fields |
 | `cta.label` | Button label | yes | up to 40 characters |
 | `cta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
@@ -2247,7 +2433,9 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 {
   "heading": "Accelerated Websites",
   "paragraphs": [
-    "What the offer is, in one paragraph."
+    {
+      "text": "What the offer is, in one paragraph."
+    }
   ],
   "includesHeading": "What's included",
   "includes": [
@@ -2256,7 +2444,9 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
     }
   ],
   "details": [
-    "**Price:** fixed, and agreed in writing before I start."
+    {
+      "text": "**Price:** fixed, and agreed in writing before I start."
+    }
   ],
   "cta": {
     "label": "Start a website →",
@@ -2321,7 +2511,8 @@ A heading and three columns, one per step of the framework, each with a dotted l
 | `divider` | Fading line above the heading | no | yes or no |
 | `groups` | Columns | yes | 1 to 3 items |
 | `groups[].label` | Column heading. Framework words ({scope}, {shape}, {ship}) are filled in from the site settings. | yes | up to 40 characters |
-| `groups[].items` | Items | yes | 1 to 4 items, each up to 200 characters |
+| `groups[].items` | Items | yes | 1 to 4 items |
+| `groups[].items[].text` | Item | yes | up to 200 characters |
 | `quote` | Client quote under the columns. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -2335,7 +2526,9 @@ A heading and three columns, one per step of the framework, each with a dotted l
     {
       "label": "{scope}",
       "items": [
-        "A written plan"
+        {
+          "text": "A written plan"
+        }
       ]
     }
   ]
@@ -2398,19 +2591,23 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `studies[].id` | Which project (its address on the page and the Home links) | yes | one of "hideout-fitness", "irvine-family-counseling" |
 | `studies[].heading` | Title | yes | up to 120 characters |
 | `studies[].client` | Client name | yes | up to 60 characters |
-| `studies[].meta` | Tags under the client name | yes | 1 to 5 items, each up to 60 characters |
+| `studies[].meta` | Tags under the client name | yes | 1 to 5 items |
+| `studies[].meta[].text` | Tag | yes | up to 60 characters |
 | `studies[].testimonialId` | The client's quote (its file name in the testimonials collection) | yes | up to 40 characters |
 | `studies[].quoteHeading` | Heading above the quote | yes | up to 40 characters |
-| `studies[].screenshots` | Screenshots | yes | 1 to 2 items, each a picture under /images/ with real alt text, shape 16:9 |
+| `studies[].screenshots` | Screenshots | yes | 1 to 2 items |
+| `studies[].screenshots[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
 | `studies[].phases` | What happened in each phase | yes | a group of fields |
 | `studies[].phases.scope` | Scoped | yes | up to 400 characters |
 | `studies[].phases.shape` | Shaped | yes | up to 400 characters |
 | `studies[].phases.ship` | Shipped | yes | up to 400 characters |
 | `studies[].challenge` | The challenge | yes | up to 700 characters |
 | `studies[].builtHeading` | Heading above what was built | yes | up to 40 characters |
-| `studies[].built` | What I built | yes | 1 to 8 items, each up to 500 characters |
+| `studies[].built` | What I built | yes | 1 to 8 items |
+| `studies[].built[].text` | Item | yes | up to 500 characters |
 | `studies[].resultsLabel` | Heading above the results | yes | up to 80 characters |
-| `studies[].results` | Results | yes | 1 to 6 items, each up to 300 characters |
+| `studies[].results` | Results | yes | 1 to 6 items |
+| `studies[].results[].text` | Result | yes | up to 300 characters |
 | `small` | The short project under the case studies | yes | a group of fields |
 | `small.id` | Its address on the page | yes | up to 40 characters |
 | `small.heading` | Title | yes | up to 80 characters |
@@ -2435,14 +2632,18 @@ A heading and the systems case studies in full (screenshots, what happened in ea
       "heading": "A short title for the project",
       "client": "A client",
       "meta": [
-        "Personal training"
+        {
+          "text": "Personal training"
+        }
       ],
       "testimonialId": "t1-hideout",
       "quoteHeading": "In his words",
       "screenshots": [
         {
-          "src": "/images/examples/vase-and-pears.jpg",
-          "alt": "Abstract still life: a pale vase and two pears in soft window light"
+          "image": {
+            "src": "/images/examples/vase-and-pears.jpg",
+            "alt": "Abstract still life: a pale vase and two pears in soft window light"
+          }
         }
       ],
       "phases": {
@@ -2453,11 +2654,15 @@ A heading and the systems case studies in full (screenshots, what happened in ea
       "challenge": "The problem, in a few sentences.",
       "builtHeading": "What I built",
       "built": [
-        "One thing I built."
+        {
+          "text": "One thing I built."
+        }
       ],
       "resultsLabel": "Results (client-reported)",
       "results": [
-        "One result."
+        {
+          "text": "One result."
+        }
       ]
     }
   ],

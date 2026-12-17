@@ -2,6 +2,7 @@
 // file, the block number and the field. Pure (no file access): the caller passes the pages and a small view of the repo.
 // Import-free apart from its siblings, so Node scripts and Next both load it.
 import { BOOKING_FORM_ID } from "../booking/schema.ts";
+import { TRY_IT_STEPS } from "../edit-mode/try-it-steps.ts";
 import {
   CATALOG_BLOCK,
   ID_RE,
@@ -20,6 +21,7 @@ import { siteRhythms, siteSeoLimits } from "../site-blocks/design.ts";
 import type { RhythmRow, SeoLimits } from "../site-blocks/design.ts";
 import { audioProviders, parseAudioUrl, parseVideoUrl, videoProviders } from "./embeds.ts";
 import {
+  ACTION_STYLES,
   BODY_HEADING_LEVELS,
   BODY_LIST_ITEMS_MAX,
   BODY_LIST_STYLES,
@@ -63,7 +65,7 @@ export const PAGE_KEYS = ["path", "title", "description", "status", "menu", "blo
 const MENU_KEYS = ["label", "order", "places"];
 /** Optional menu fields: `anchor` makes the link `path#anchor`. */
 const MENU_OPTIONAL_KEYS = ["anchor"];
-const BLOCK_KEYS = ["type", "variant", "anchor", "content"];
+const BLOCK_KEYS = ["type", "variant", "anchor", "hidden", "content"];
 const ANCHOR_RE = /^[a-z][a-z0-9-]{0,39}$/;
 const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const IMAGE_RE = /^\/images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
@@ -136,7 +138,8 @@ export function vagueLinkProblem(text: string, what: string): string | null {
 
 const LINK_HELP = "Use /page, /page#anchor, https://..., mailto:, tel:, @booking or a PDF like /files/price-sheet-k3x9q2mz.pdf.";
 
-const TRY_IT_SUFFIX = "?try-it";
+// `?try-it` or `?try-it=<step>` (src/edit-mode/try-it-steps.ts): nothing else after it.
+const TRY_IT_SUFFIX = new RegExp(`\\?try-it(?:=(?:${TRY_IT_STEPS.join("|")}))?$`);
 
 /** Why a link is not allowed, or null. */
 function linkProblem(href: string, ctx: Context): string | null {
@@ -171,8 +174,8 @@ function linkProblem(href: string, ctx: Context): string | null {
   }
   if (href.startsWith("/")) {
     // Try-it mode's way in (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T3): `<page path>?try-it`, nothing after it.
-    const tryIt = href.endsWith(TRY_IT_SUFFIX) && !href.includes("#");
-    const target = tryIt ? href.slice(0, -TRY_IT_SUFFIX.length) : href;
+    const tryIt = TRY_IT_SUFFIX.exec(href);
+    const target = tryIt !== null && !href.includes("#") ? href.slice(0, tryIt.index) : href;
     const hash = target.indexOf("#");
     const path = hash === -1 ? target : target.slice(0, hash);
     const anchor = hash === -1 ? null : target.slice(hash + 1);
@@ -202,13 +205,14 @@ function actionFields(field: Field): Fields {
   return {
     label: { kind: "text", label: "Label", max: field.kind === "action" ? field.labelMax : 40 },
     href: { kind: "link", label: "Link" },
+    style: { kind: "choice", label: "Style", options: ACTION_STYLES, required: false },
   };
 }
 
 const childLabel = (parent: string, key: string) => (parent === "" ? `"${key}"` : `${parent}, "${key}"`);
 
 /** Checks an object's keys against its fields, then each value. `noun` names what accepts the fields, for the message. */
-function checkObject(value: unknown, fields: Fields, label: string, noun: string, where: string, ctx: Context, out: string[]): void {
+function checkObject(value: unknown, fields: Fields, label: string, noun: string, where: string, ctx: Context, out: string[], listEntry = false): void {
   const prefix = label === "" ? where : `${where}: ${label}`;
   if (!isRecord(value)) {
     out.push(label === "" ? `${where}: the content must be an object.` : `${prefix} must be an object.`);
@@ -216,7 +220,9 @@ function checkObject(value: unknown, fields: Fields, label: string, noun: string
   }
   const names = Object.keys(fields);
   for (const key of Object.keys(value)) {
-    if (!Object.hasOwn(fields, key)) out.push(`${where}: ${childLabel(label, key)} is not a field ${noun}. It accepts: ${names.join(", ")}.`);
+    if (listEntry && key === "hidden") {
+      if (value[key] !== true) out.push(`${where}: ${childLabel(label, key)} must be true (to hide the entry) or left out.`);
+    } else if (!Object.hasOwn(fields, key)) out.push(`${where}: ${childLabel(label, key)} is not a field ${noun}. It accepts: ${names.join(", ")}.`);
   }
   for (const name of names) {
     const field = fields[name] as Field;
@@ -300,6 +306,11 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
       if (!isRealDate(value)) say(`"${value}" is not a real date.`);
       return;
     }
+    case "datetime": {
+      if (typeof value !== "string" || !DATE_TIME_RE.test(value)) return say("must be a date and a time written YYYY-MM-DDTHH:MM, like 2026-03-27T18:30.");
+      if (!isRealDate(value.slice(0, 10)) || Number(value.slice(11, 13)) > 23 || Number(value.slice(14, 16)) > 59) say(`"${value}" is not a real date and time.`);
+      return;
+    }
     case "number": {
       if (typeof value !== "number" || !Number.isInteger(value)) return say("must be a whole number.");
       if (value < field.min) say(`is ${value}; it needs to be at least ${field.min}.`);
@@ -373,10 +384,10 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
     case "list": {
       if (!Array.isArray(value)) return say("must be a list.");
       if (value.length > field.max) say(`has ${count(value.length, "entry", "entries")}; this block takes at most ${field.max}.`);
-      else if (value.length < field.min) say(`has ${count(value.length, "entry", "entries")}; this block needs at least ${field.min}.`);
+      else if (value.filter((entry) => !(isRecord(entry) && entry["hidden"] === true)).length < field.min) say(`has ${count(value.length, "entry", "entries")}; this block needs at least ${field.min}${value.some((entry) => isRecord(entry) && entry["hidden"] === true) ? " that are not hidden" : ""}.`);
       value.forEach((item, index) => {
         const entry = `${label} entry ${index + 1}`;
-        if (field.of.kind === "object") checkObject(item, field.of.fields, entry, "this entry accepts", where, ctx, out);
+        if (field.of.kind === "object") checkObject(item, field.of.fields, entry, "this entry accepts", where, ctx, out, true);
         else checkField(field.of, item, entry, where, ctx, out);
       });
       if (field.of.kind === "object" && field.together !== undefined) {
@@ -397,6 +408,7 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 /** True when a YYYY-MM-DD string is a day that exists (no February 30). */
 function isRealDate(text: string): boolean {
@@ -746,6 +758,7 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
     if (block["content"] === undefined) out.push(`${where}: "content" is missing.`);
     else out.push(...validateContent(def, block["content"], where, ctx));
 
+    if (block["hidden"] !== undefined && block["hidden"] !== true) out.push(`${where}: "hidden" must be true (to hide the section) or left out.`);
     const variant = block["variant"];
     if (variant !== undefined && (typeof variant !== "string" || !def.variants.some((v) => v.name === variant))) {
       out.push(`${where}: variant ${JSON.stringify(variant)} does not exist; this block has: ${def.variants.map((v) => v.name).join(", ")}.`);

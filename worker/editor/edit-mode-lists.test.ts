@@ -52,8 +52,8 @@ async function publish(t: UploadsEditor): Promise<{ blocks: { type: string; cont
 test("the state answer lists each list of objects in the live page's sections, with its limits", async () => {
   const s = await state(make());
   assert.deepEqual(s.lists, [
-    { block: 1, pointer: "/items", label: "Questions", itemLabel: "Question", min: 1, max: 12, live: 3, removed: [], added: [], canAdd: true, canRemove: true },
-    { block: 2, pointer: "/steps", label: "Steps", itemLabel: "Step", min: 2, max: 6, live: 3, removed: [], added: [], canAdd: true, canRemove: true },
+    { block: 1, pointer: "/items", label: "Questions", itemLabel: "Question", min: 1, max: 12, live: 3, removed: [], refs: [0, 1, 2], moved: false, hidden: [], fileHidden: [], added: [], canAdd: true, canRemove: true },
+    { block: 2, pointer: "/steps", label: "Steps", itemLabel: "Step", min: 2, max: 6, live: 3, removed: [], refs: [0, 1, 2], moved: false, hidden: [], fileHidden: [], added: [], canAdd: true, canRemove: true },
   ]);
   assert.deepEqual((await t0().editor.editState(owner, "/nope")).data?.lists, []);
   assert.equal((await t0().editor.editState(owner, null)).data?.lists, undefined, "a status answer never reads the site");
@@ -76,8 +76,8 @@ test("add an item, edit its words, review and publish: insert_item with the fold
     {
       id: 1,
       fields: [
-        { pointer: "/blocks/1/content/items/@1/question", kind: "text", label: "Questions 4: Question", max: 140, min: 1, required: true, value: "Question 3?" },
-        { pointer: "/blocks/1/content/items/@1/answer", kind: "text", label: "Questions 4: Answer", max: 900, min: 1, required: true, value: "Answer 3." },
+        { pointer: "/blocks/1/content/items/@1/question", kind: "text", label: "Questions 4: Question", max: 140, min: 1, required: true, format: ["bold"], value: "Question 3?" },
+        { pointer: "/blocks/1/content/items/@1/answer", kind: "text", label: "Questions 4: Answer", max: 900, min: 1, required: true, format: ["bold"], value: "Answer 3." },
       ],
     },
   ]);
@@ -327,7 +327,8 @@ test("uploads in the state answer: the inbox newest first with id, name, kind an
   const s = await state(t);
   assert.equal(s.uploads?.length, 2);
   for (const upload of s.uploads ?? []) {
-    assert.deepEqual(Object.keys(upload).sort(), ["id", "kind", "name", "onSite"]);
+    assert.deepEqual(Object.keys(upload).sort(), ["height", "id", "kind", "name", "onSite", "usedOn", "width"]);
+    assert.deepEqual(upload.usedOn, []);
     assert.equal(upload.kind, "photo");
     assert.equal(upload.onSite, false);
   }
@@ -385,5 +386,52 @@ test("POST /owner/edit/layout takes the item actions and the state route answers
   assert.equal("lists" in status.body, false);
   assert.equal("uploads" in status.body, false);
   const draft = await call("/owner/edit/draft", { page: "/help", pointer: "/blocks/1/content/items/@1/answer", value: "Typed." });
-  assert.deepEqual(draft.body, { ok: true, count: 2 });
+  assert.deepEqual({ ...draft.body, history: words(draft.body.history) }, { ok: true, count: 2, history: { undo: "questions 4: Answer on Help", redo: null } });
+});
+
+const words = (h: unknown): { undo: unknown; redo: unknown } => ({ undo: (h as { undo: unknown }).undo, redo: (h as { redo: unknown }).redo });
+
+test("POST /owner/edit/history undoes and redoes, answers the new labels, and the state carries them with the change rows", async () => {
+  const t = makeUploadsEditor({
+    github: seedSite({ "src/content/pages/help.json": helpFile() }),
+    config: { access: { teamDomain: TEAM, aud: AUD }, uploads: { ...DEFAULT_UPLOADS, enabled: true }, editMode: true },
+  });
+  const ctx: OwnerContext = { editor: t.editor, config: t.config, oauth: {} as OAuthHelpersLike, theme: THEME, fetch: accessFetch };
+  const call = async (path: string, body?: unknown) => {
+    const headers = { "Cf-Access-Jwt-Assertion": await token("owner@example.test"), ...(body === undefined ? {} : { origin: SITE, "content-type": "application/json" }) };
+    const response = await handleOwner(new Request(`${SITE}${path}`, { method: body === undefined ? "GET" : "POST", headers, body: body === undefined ? undefined : JSON.stringify(body) }), ctx);
+    return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+  };
+  const nothing = await call("/owner/edit/history", { action: "undo" });
+  assert.equal(nothing.status, 400);
+  assert.equal(nothing.body.message, "There is nothing to undo.");
+  assert.equal((await call("/owner/edit/history", { action: "sideways" })).status, 400);
+  assert.equal((await call("/owner/edit/history")).status, 405);
+
+  const saved = await call("/owner/edit/draft", { page: "/help", pointer: "/blocks/0/content/title", value: "Plain help" });
+  assert.deepEqual(words(saved.body.history), { undo: "headline on Help", redo: null });
+  const undone = await call("/owner/edit/history", { action: "undo" });
+  assert.equal(undone.status, 200);
+  assert.equal(undone.body.count, 0);
+  assert.equal(undone.body.label, "headline on Help");
+  assert.deepEqual(words(undone.body.history), { undo: null, redo: "headline on Help" });
+  const state = await call("/owner/edit/state?path=%2Fhelp");
+  assert.deepEqual(words(state.body.history), { undo: null, redo: "headline on Help" });
+  const redone = await call("/owner/edit/history", { action: "redo" });
+  assert.equal(redone.body.count, 1);
+  const stale = await call("/owner/edit/history", { action: "undo", expect: "2000-01-01T00:00:00.000Z" });
+  assert.equal(stale.status, 409);
+  assert.equal(stale.body.moved, true);
+  assert.equal(stale.body.message, "Your changes moved on in another window. Here they are now.");
+  assert.equal((stale.body.history as { undo: unknown }).undo, "headline on Help");
+  const again = await call("/owner/edit/state?path=%2Fhelp");
+  const rows = (again.body.draft as { changes: { text: string; where: string; href: string }[] }).changes;
+  assert.deepEqual(rows.map((row) => [row.text, row.where, row.href]), [["Headline: Plain help", "Help", "/help"]]);
+  const light = await call("/owner/edit/status");
+  assert.equal("changes" in (light.body.draft as object), false, "the light status answer carries no rows");
+  assert.deepEqual(words(light.body.history), { undo: "headline on Help", redo: null });
+
+  // The review answer carries the same rows for the Review dialog.
+  const review = await call("/owner/edit/review", {});
+  assert.equal(((review.body.changes as { text: string }[])[0]).text, "Headline: Plain help");
 });

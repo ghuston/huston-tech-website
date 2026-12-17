@@ -7,10 +7,10 @@ export const servicesWebsitesDefinition = defineBlock({
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
-    paragraphs: { kind: "list", label: "Paragraphs beside the drawing", min: 1, max: 3, of: { kind: "text", label: "Paragraph", max: 500 } },
+    paragraphs: { kind: "list", label: "Paragraphs beside the drawing", min: 1, max: 3, of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 500 } } } },
     includesHeading: { kind: "text", label: "Heading above the list", max: 60 },
     includes: { kind: "list", label: "What is included", min: 1, max: 8, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Words", max: 200 } } } },
-    details: { kind: "list", label: "Details under the list", min: 1, max: 4, of: { kind: "text", label: "Paragraph", max: 600 } },
+    details: { kind: "list", label: "Details under the list", min: 1, max: 4, of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 600 } } } },
     cta: {
       kind: "object",
       label: "Button",
@@ -25,10 +25,10 @@ export const servicesWebsitesDefinition = defineBlock({
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the drawing is drawn once in view." },
   example: {
     heading: "Accelerated Websites",
-    paragraphs: ["What the offer is, in one paragraph."],
+    paragraphs: [{ text: "What the offer is, in one paragraph." }],
     includesHeading: "What's included",
     includes: [{ text: "A custom design" }],
-    details: ["**Price:** fixed, and agreed in writing before I start."],
+    details: [{ text: "**Price:** fixed, and agreed in writing before I start." }],
     cta: { label: "Start a website →", href: "/contact?topic=website" },
   },
 });

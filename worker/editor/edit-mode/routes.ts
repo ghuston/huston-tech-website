@@ -35,8 +35,9 @@ const COOKIE = "hl_edit=1; Path=/; Secure; SameSite=Lax; Max-Age=28800";
 const PUBLISH_WORDS = "Published from Edit mode by the signed-in owner.";
 const NOT_FOUND = "There is nothing at this address.";
 
-const POSTS = new Set(["draft", "revert", "discard", "review", "publish", "undo", "layout", "page", "page/drop", "request"]);
-const ASK_POSTS = new Set(["ask", "ask/drop", "ask/send", "ask/suggest"]);
+const POSTS = new Set(["draft", "revert", "discard", "review", "publish", "undo", "layout", "page", "page/drop", "request", "history", "same"]);
+const BIG_ROUTES = new Set(["start", "status", "accept", "drop"]);
+const ASK_POSTS = new Set(["ask", "ask/drop", "ask/send", "ask/suggest", "ask/build", "ask/cancel"]);
 
 /** A same-site path: one leading slash, no "//", no backslash, printable ASCII only, at most 200 characters. */
 export function sameSitePath(value: string | null): string | null {
@@ -46,8 +47,8 @@ export function sameSitePath(value: string | null): string | null {
 
 /** The boot line: JSON on one line, with "<" and the two line separators escaped. No secrets. */
 function bootLine(ctx: EditRouteContext): string {
-  const ask: { ask: AskBoot } | Record<string, never> = askService(ctx) ? { ask: { maxAskChars: ASK_LIMITS.maxAskChars } } : {};
-  const boot = { colors: ctx.theme, uploadsOn: ctx.config.uploads.enabled, photoBytes: ctx.config.uploads.maxPhotoBytes, altMax: ALT_MAX, ...ask };
+  const ask: { ask: AskBoot } | Record<string, never> = askService(ctx) ? { ask: { maxAskChars: ASK_LIMITS.maxAskChars, ...(askService(ctx)?.big ? { big: true } : {}) } } : {};
+  const boot = { colors: ctx.theme, uploadsOn: ctx.config.uploads.enabled, photoBytes: ctx.config.uploads.maxPhotoBytes, altMax: ALT_MAX, ...(ctx.config.fixedMenu ? { fixedMenu: true } : {}), ...ask };
   const json = JSON.stringify(boot).replace(/</g, "\\u003c").replace(new RegExp("[" + String.fromCharCode(0x2028, 0x2029) + "]", "g"), (c) => "\\u" + c.charCodeAt(0).toString(16));
   return `var HL_EDIT_BOOT = ${json};\n`;
 }
@@ -60,7 +61,7 @@ const no = (status: number, message: string, extra: Record<string, unknown> = {}
 /** The JSON answer for a tool result: ok with the data, or a refusal with the editor's own words. */
 function answer(result: ToolResult, extra: Record<string, unknown> = {}): Response {
   if (result.isError) {
-    const problems = isObject(result.data) && Array.isArray(result.data.problems) ? { problems: result.data.problems } : {};
+    const problems = isObject(result.data) && Array.isArray(result.data.problems) ? { problems: result.data.problems, ...("nearest" in result.data ? { nearest: result.data.nearest } : {}) } : {};
     return no(400, result.text, problems);
   }
   return jsonResponse(200, { ok: true, ...(isObject(result.data) ? result.data : {}), ...extra });
@@ -99,8 +100,21 @@ async function latestChange(editor: Editor): Promise<number | null> {
   return first && first.state !== "stopped" ? first.change : null;
 }
 
-async function postAsk(name: string, body: Record<string, unknown>, ask: AskService, owner: Owner): Promise<Response> {
-  const done = name === "ask" ? await ask.ask(owner, body) : name === "ask/suggest" ? await ask.suggest(owner, body) : name === "ask/drop" ? await ask.drop(owner) : await ask.send(owner);
+async function postAsk(name: string, body: Record<string, unknown>, ask: AskService, owner: Owner, editor: Editor): Promise<Response> {
+  const done =
+    name === "ask"
+      ? await ask.ask(owner, body)
+      : name === "ask/suggest"
+        ? await ask.suggest(owner, body)
+        : name === "ask/build"
+          ? await ask.build(owner, body)
+          : name === "ask/cancel"
+            ? await ask.cancel(owner)
+            : name === "ask/drop"
+              ? await ask.drop(owner)
+              : await ask.send(owner, body);
+  // An ask, a build or a drop changes the draft: the answer carries the new Undo and Redo words (build 9, F1).
+  if (done.status === 200 && (name === "ask" || name === "ask/build" || name === "ask/drop") && isObject(done.body)) return jsonResponse(200, { ...done.body, history: await editor.historyLabels(owner) });
   return jsonResponse(done.status, done.body);
 }
 
@@ -111,18 +125,40 @@ async function askExtra(ctx: EditRouteContext, result: ToolResult<{ draft: { las
   return { ask: await ask.state(result.data.draft.lastAsk) };
 }
 
+/** The routes that change the draft answer with what Undo and Redo would do now, so the bar never shows an old label. */
+const HISTORY_ROUTES = new Set(["draft", "revert", "layout", "page", "page/drop", "history"]);
+
 async function post(name: string, body: Record<string, unknown>, ctx: EditRouteContext, owner: Owner): Promise<Response> {
+  const response = await postRoute(name, body, ctx, owner);
+  if (!HISTORY_ROUTES.has(name) || response.status !== 200) return response;
+  const data: unknown = await response.json();
+  if (!isObject(data)) return jsonResponse(200, data);
+  return jsonResponse(200, { ...data, history: await ctx.editor.historyLabels(owner) });
+}
+
+async function postRoute(name: string, body: Record<string, unknown>, ctx: EditRouteContext, owner: Owner): Promise<Response> {
   const { editor } = ctx;
   switch (name) {
     case "request":
       return ctx.kv ? postRequest(body, typeof body.page === "string" ? sameSitePath(body.page) : null, editor, ctx.kv, owner, (ctx.now ?? (() => new Date()))()) : no(404, NOT_FOUND);
     case "draft":
+      // "Everywhere" (build 10, E1): the same words in several places, saved all or none as one step of history.
+      if (body.targets !== undefined) return answer(await editor.editSaveGroup(owner, { targets: body.targets, value: body.value, was: body.was }));
       return answer(await editor.editSave(owner, { page: body.page, pointer: body.pointer, value: body.value }));
+    case "same":
+      return answer(await editor.editSame(owner, { value: body.value, page: body.page, pointer: body.pointer }));
     case "revert":
       return answer(await editor.editRevert(owner, { page: body.page, pointer: body.pointer }));
+    case "history": {
+      const stepped = await editor.editHistory(owner, body.action, body.expect);
+      // Another window changed the draft since this one drew its buttons: nothing is undone, and the answer carries the fresh words.
+      if (stepped.isError && isObject(stepped.data) && "moved" in stepped.data && stepped.data.moved === true) return no(409, stepped.text, { moved: true, history: await editor.historyLabels(owner) });
+      return answer(stepped);
+    }
     case "discard":
       return answer(await editor.editDiscard(owner));
     case "layout":
+      if (body.action === "add-doc" || body.action === "remove-doc" || body.action === "restore-doc") return answer(await editor.itemSave(owner, { action: body.action, kind: body.kind, values: body.values, item: body.item }));
       return answer(await editor.layoutSave(owner, { page: body.page, action: body.action, after: body.after, type: body.type, variant: body.variant, block: body.block, direction: body.direction, to: body.to, list: body.list, index: body.index }));
     case "page": {
       const made = await editor.pageSave(owner, { name: body.name, title: body.title, description: body.description, menu: body.menu });
@@ -164,7 +200,7 @@ export async function handleEditMode(
   path: string,
   ctx: EditRouteContext,
   owner: Owner,
-  pages: { notFound: () => Response; crossSite: () => Response },
+  pages: { notFound: () => Response; crossSite: (to: string | null) => Response },
 ): Promise<Response | null> {
   if (path !== "/owner/edit" && !path.startsWith("/owner/edit/")) return null;
   const sub = path.slice("/owner/edit".length).replace(/^\//, "");
@@ -175,9 +211,10 @@ export async function handleEditMode(
   if (sub === "") {
     if (method !== "GET") return no(405, "That is not something this page does.");
     // A page on another site must not be able to switch Edit mode on for the signed-in owner: a click on this site's own link sets it.
-    if (request.headers.get("Sec-Fetch-Site") === "cross-site") return pages.crossSite();
-    const to = sameSitePath(new URL(request.url).searchParams.get("to")) ?? "/";
-    return new Response(null, { status: 303, headers: { ...BASE_HEADERS, location: to, "set-cookie": COOKIE } });
+    const to = sameSitePath(new URL(request.url).searchParams.get("to"));
+    // The page's own link keeps the cleaned `to`, so one tap from there returns the owner to their page (a same-site click passes the check).
+    if (request.headers.get("Sec-Fetch-Site") === "cross-site") return pages.crossSite(to);
+    return new Response(null, { status: 303, headers: { ...BASE_HEADERS, location: to ?? "/", "set-cookie": COOKIE } });
   }
   if (sub === "editor.js") {
     if (method !== "GET") return no(405, "That is not something this page does.");
@@ -199,10 +236,26 @@ export async function handleEditMode(
     const state = await ctx.editor.editState(owner, params.get("path") ?? "/", docs.slice(0, MAX_DOC_KEYS));
     return answer(state, await askExtra(ctx, state));
   }
+  if (sub.startsWith("ask/big/")) {
+    const big = askService(ctx)?.big;
+    const route = sub.slice("ask/big/".length);
+    if (!big || !BIG_ROUTES.has(route)) return no(404, NOT_FOUND);
+    if (method !== (route === "status" ? "GET" : "POST")) return no(405, "That is not something this page does.", {});
+    if (route === "status") {
+      // A HEAD never asks the runner: it answers as an empty GET would.
+      if (request.method === "HEAD") return jsonResponse(200, { ok: true });
+      const found = await big.status(owner);
+      return jsonResponse(found.status, found.body);
+    }
+    const sent = await readJson(request, ctx.config);
+    if (sent instanceof Response) return sent;
+    const done = route === "start" ? await big.start(owner) : route === "accept" ? await big.accept(owner) : await big.drop(owner);
+    return jsonResponse(done.status, done.body);
+  }
   const ask = ASK_POSTS.has(sub) ? askService(ctx) : undefined;
   if (!POSTS.has(sub) && !ask) return no(404, NOT_FOUND);
   if (method !== "POST") return no(405, "That is not something this page does.", {});
   const body = await readJson(request, ctx.config);
   if (body instanceof Response) return body;
-  return ask ? postAsk(sub, body, ask, owner) : post(sub, body, ctx, owner);
+  return ask ? postAsk(sub, body, ask, owner, ctx.editor) : post(sub, body, ctx, owner);
 }

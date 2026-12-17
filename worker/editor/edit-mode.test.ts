@@ -15,7 +15,7 @@ const about = page({
   menu: { label: "About", order: 5, places: ["header"] },
   blocks: [
     { type: "hero", content: { title: "About us", eyebrow: "Our story" } },
-    { type: "photo-text", content: { image: { src: "/images/team.png", alt: "The whole team outside the shop" }, heading: "Who we are", paragraphs: ["We have been here a while."], action: { label: "Get in touch", href: "/contact" } } },
+    { type: "photo-text", content: { image: { src: "/images/team.png", alt: "The whole team outside the shop" }, heading: "Who we are", paragraphs: [{ text: "We have been here a while." }], action: { label: "Get in touch", href: "/contact" } } },
   ],
 });
 const faqPage = (path: string) =>
@@ -49,7 +49,7 @@ test("a save stores a draft with the full pointer, the first before-value and a 
   const draft = JSON.parse(t.kv.store.get(key)?.value ?? "{}");
   assert.deepEqual(draft.edits, [{ page: "/", pointer: "/blocks/0/content/title", value: "A new headline", before: "Things done well", label: "Headline" }]);
   assert.equal(t.github.pulls.length, 0, "a save opens nothing");
-  assert.equal(t.kv.store.size, 1, "a save stores no proposal");
+  assert.deepEqual([...t.kv.store.keys()].map((key) => key.split(":")[0]).sort(), ["editdraft", "edithist"], "a save stores the draft and its history, no proposal");
 });
 
 test("a second save of the same field replaces the first and keeps the first before-value; the same text as before drops the edit", async () => {
@@ -62,7 +62,8 @@ test("a second save of the same field replaces the first and keeps the first bef
   const back = await save(t, "/", "/blocks/0/content/title", "Things done well");
   assert.equal((back.data as EditSaveData).count, 0);
   assert.equal((await state(t, "/")).draft.count, 0);
-  assert.equal(t.kv.store.size, 0, "an empty draft is removed");
+  // The steps stay in the draft's history so Undo can bring the change back; nothing else is kept.
+  assert.equal((await state(t, "/")).draft.edits.length, 0);
 });
 
 test("state lists the page's editable fields per block with their values, the draft and the latest change", async () => {
@@ -74,7 +75,7 @@ test("state lists the page's editable fields per block with their values, the dr
   const image = photo?.fields.find((f) => f.kind === "image");
   assert.equal(image?.pointer, "/image");
   assert.deepEqual(image?.value, { src: "/images/team.png", alt: "The whole team outside the shop" });
-  assert.deepEqual(photo?.fields.map((f) => f.pointer), ["/image", "/heading", "/paragraphs/0", "/action/label"]);
+  assert.deepEqual(photo?.fields.map((f) => f.pointer), ["/image", "/heading", "/paragraphs/0/text", "/action/label"]);
   assert.equal(photo?.fields.find((f) => f.pointer === "/heading")?.value, "Who we are");
   assert.equal(s.uploadsOn, true);
   assert.equal(s.change, null);

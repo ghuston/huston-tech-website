@@ -12,7 +12,7 @@ export const insightsIndexDefinition = defineBlock({
       help: "Shown only once there are articles. The first is the active one.",
       min: 1,
       max: 10,
-      of: { kind: "text", label: "Category", max: 40, editInPlace: false },
+      of: { kind: "object", label: "Category", fields: { text: { kind: "text", label: "Category", max: 40, editInPlace: false } } },
     },
     emptyText: { kind: "text", label: "Line shown while there are no articles", max: 160 },
     askLink: { kind: "action", label: "Link after that line", labelMax: 40 },
@@ -22,7 +22,7 @@ export const insightsIndexDefinition = defineBlock({
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", joinsHero: true, onlyOn: "/insights", plainWrapper: true },
   motion: { entrance: "none", reason: "Plain list and text with no motion of its own (STYLE-GUIDE §9.4); it shows at once." },
   example: {
-    categories: ["All", "Websites"],
+    categories: [{ text: "All" }, { text: "Websites" }],
     emptyText: "Nothing here yet. Got a question you'd like answered?",
     askLink: { label: "Ask me →", href: "/contact" },
   },

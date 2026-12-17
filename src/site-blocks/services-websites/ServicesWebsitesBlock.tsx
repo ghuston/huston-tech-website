@@ -19,7 +19,7 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
           </h2>
           <div className="mt-5 max-w-intro space-y-4 text-body">
             {content.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} {...field(`/paragraphs/${index}`)}>{paragraph}</p>
+              <p key={index} {...field(`/paragraphs/${index}/text`)}>{paragraph.text}</p>
             ))}
           </div>
         </ArtAside>
@@ -29,8 +29,8 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
         <DotList items={content.includes.map((item) => item.text)} pointer="/includes" itemField="/text" className="mt-5 max-w-measure" />
         <div className="mt-8 max-w-measure space-y-4 text-control leading-list">
           {content.details.map((detail, index) => (
-            <p key={detail} {...field(`/details/${index}`)}>
-              <Text>{detail}</Text>
+            <p key={index} {...field(`/details/${index}/text`)}>
+              <Text>{detail.text}</Text>
             </p>
           ))}
         </div>

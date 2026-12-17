@@ -16,13 +16,27 @@
       "type": "insights-index",
       "content": {
         "categories": [
-          "All",
-          "Websites",
-          "Systems & Software",
-          "Leads & Follow-Up",
-          "Money & Reporting",
-          "Growing a Team",
-          "Tool Tips"
+          {
+            "text": "All"
+          },
+          {
+            "text": "Websites"
+          },
+          {
+            "text": "Systems & Software"
+          },
+          {
+            "text": "Leads & Follow-Up"
+          },
+          {
+            "text": "Money & Reporting"
+          },
+          {
+            "text": "Growing a Team"
+          },
+          {
+            "text": "Tool Tips"
+          }
         ],
         "emptyText": "Nothing here yet. It's on the list. Got a question you'd like answered?",
         "askLink": {

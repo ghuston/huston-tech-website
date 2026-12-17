@@ -34,6 +34,7 @@ describe("configProblems: editor.editMode.ai", () => {
 
   test("a complete enabled block has no problems, both models", () => {
     assert.deepEqual(configProblems(site({ enabled: true, ai: ai() })), []);
+    assert.deepEqual(configProblems(site({ enabled: true, ai: ai({ planModel: "claude-haiku-5-5" }) })), []);
     assert.deepEqual(configProblems(site({ enabled: true, ai: ai({ model: "claude-sonnet-5-5", monthlyCredits: 1000, dailyCredits: 1000 }) })), []);
   });
 
@@ -45,6 +46,7 @@ describe("configProblems: editor.editMode.ai", () => {
 
   test("each bad value fails with a plain message naming it", () => {
     const cases = [
+      [{ planModel: "gpt-9" }, /editor\.editMode\.ai\.planModel must be one of "claude-haiku-5-5", "claude-sonnet-5-5"/],
       [{ model: "gpt-9" }, /editor\.editMode\.ai\.model must be one of "claude-haiku-5-5", "claude-sonnet-5-5"/],
       [{ monthlyCredits: 0 }, /editor\.editMode\.ai\.monthlyCredits must be a whole number from 1 to 1000/],
       [{ monthlyCredits: 1001 }, /editor\.editMode\.ai\.monthlyCredits must be a whole number from 1 to 1000/],
@@ -69,5 +71,37 @@ describe("wranglerText: ANTHROPIC_API_KEY", () => {
     for (const c of [site({ enabled: true }), site({ enabled: true, ai: ai({ enabled: false }) }), site({ enabled: false, ai: ai() }), site({ enabled: true, ai: ai() }, { enabled: false })]) {
       assert.doesNotMatch(wranglerText(c), /ANTHROPIC_API_KEY/);
     }
+  });
+});
+
+describe("configProblems: editor.editMode.ai.bigAsks", () => {
+  test("missing, zero and a whole number up to 10 have no problems", () => {
+    assert.deepEqual(configProblems(site({ enabled: true, ai: ai() })), []);
+    assert.deepEqual(configProblems(site({ enabled: true, ai: ai({ bigAsks: { perMonth: 0, selfServe: false } }) })), []);
+    assert.deepEqual(configProblems(site({ enabled: true, ai: ai({ bigAsks: { perMonth: 10, selfServe: true } }) })), []);
+    assert.deepEqual(configProblems(site({ enabled: true, ai: ai({ enabled: false, bigAsks: { perMonth: 0, selfServe: false } }) })), []);
+  });
+
+  test("each bad value fails with a plain message naming it", () => {
+    const cases = [
+      [{ perMonth: 11, selfServe: false }, /bigAsks\.perMonth must be a whole number from 0 to 10, not 11/],
+      [{ perMonth: -1, selfServe: false }, /bigAsks\.perMonth must be a whole number from 0 to 10/],
+      [{ perMonth: 1.5, selfServe: false }, /bigAsks\.perMonth must be a whole number from 0 to 10/],
+      [{ perMonth: "2", selfServe: false }, /bigAsks\.perMonth must be a whole number from 0 to 10/],
+      [{ perMonth: 2, selfServe: "no" }, /bigAsks\.selfServe must be true or false/],
+      [{ perMonth: 2, selfServe: false, extra: 1 }, /bigAsks\.extra is not a big builds setting/],
+    ];
+    for (const [bigAsks, pattern] of cases) {
+      const problems = configProblems(site({ enabled: true, ai: ai({ bigAsks }) }));
+      assert.equal(problems.length, 1, JSON.stringify(bigAsks));
+      assert.match(problems[0], pattern);
+    }
+    assert.match(configProblems(site({ enabled: true, ai: ai({ bigAsks: [] }) }))[0], /bigAsks must be \{ perMonth, selfServe \}/);
+  });
+
+  test("perMonth above 0 is refused while the ask box is off", () => {
+    const problems = configProblems(site({ enabled: true, ai: ai({ enabled: false, bigAsks: { perMonth: 2, selfServe: false } }) }));
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /perMonth is 2, but the ask box \(editor\.editMode\.ai\.enabled\) is off/);
   });
 });
