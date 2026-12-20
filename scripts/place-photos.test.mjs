@@ -66,6 +66,35 @@ describe("place:photos", () => {
   });
 });
 
+describe("place:photos license", () => {
+  it("logs the candidate's own license, and Unsplash License when it names none", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "place-photos-license-"));
+    try {
+      const base = { width: 160, height: 100, shape: "3:2", alt: "", page: "/blog/x" };
+      mkdirSync(join(dir, "src/content"), { recursive: true });
+      mkdirSync(join(dir, "incoming/blog"), { recursive: true });
+      writeFileSync(
+        join(dir, "src/content/photo-slots.json"),
+        JSON.stringify({
+          slots: {
+            "blog/px": { ...base, file: "/images/blog/px.webp", candidate: { url: "https://www.pexels.com/photo/a", photographer: "Bo", license: "Pexels License" } },
+            "blog/un": { ...base, file: "/images/blog/un.webp", candidate: { url: "https://unsplash.com/photos/b", photographer: "Cy" } },
+          },
+        }),
+      );
+      const png = await sharp({ create: { width: 300, height: 200, channels: 3, background: "#2b6455" } }).png().toBuffer();
+      writeFileSync(join(dir, "incoming/blog/px.png"), png);
+      writeFileSync(join(dir, "incoming/blog/un.png"), png);
+      await placePhotos({ root: dir, sharp, now: new Date("2026-12-16T10:00:00Z") });
+      const rows = parseLog(readFileSync(join(dir, "docs/photo-log.md"), "utf8"));
+      assert.equal(rows.get("blog/px")[5], "Pexels License");
+      assert.equal(rows.get("blog/un")[5], "Unsplash License");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("place:photos safety", () => {
   const ok = { file: "/images/blog/a.webp" };
   it("accepts a normal slot", () => assert.equal(slotProblem("/r", "blog/a", ok), null));

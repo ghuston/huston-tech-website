@@ -1,4 +1,4 @@
 {
-  "note": "The approved stock photos for the sample sites (docs/demos.md). Empty on purpose: when the sample sites were built the session could not reach unsplash.com (the host was blocked), so no photo was downloaded. Each photo slot shows a designed placeholder until a real file is added under public/images/demos/<demo>/ and named in the page file. Add each photo here with its source page, photographer and license when it is approved.",
+  "note": "The approved stock photos for the sample sites (docs/demos.md). Empty on purpose: Unsplash and Pexels refuse automated downloads (a browser check on each site), so no photo has been downloaded yet. Each photo slot shows a designed placeholder until a real file is added under public/images/demos/<demo>/ and named in the page file. Add each photo here with its source page, photographer and license when it is approved.",
   "photos": []
 }

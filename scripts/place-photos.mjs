@@ -124,7 +124,7 @@ export async function placePhotos({ root, sharp, only = null, dryRun = false, no
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, buffer);
     const candidate = slot.candidate ?? {};
-    rows.set(id, [id, slot.file, slot.page, candidate.url ?? "", candidate.photographer ?? "", "Unsplash License", now.toISOString().slice(0, 10)]);
+    rows.set(id, [id, slot.file, slot.page, candidate.url ?? "", candidate.photographer ?? "", typeof candidate.license === "string" && candidate.license !== "" ? candidate.license : "Unsplash License", now.toISOString().slice(0, 10)]);
     results.push({ slot: id, status: "placed", path: slot.file, bytes: buffer.length });
   }
   if (!dryRun && results.some((r) => r.status === "placed")) {

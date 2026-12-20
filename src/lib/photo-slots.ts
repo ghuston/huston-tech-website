@@ -13,7 +13,7 @@ export type PhotoSlot = {
   shape: ImageShape;
   alt: string;
   page: string;
-  candidate: { url: string; photographer: string };
+  candidate: { url: string; photographer: string; license?: string };
 };
 
 const slots = slotFile.slots as Record<string, PhotoSlot>;
