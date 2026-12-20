@@ -411,7 +411,8 @@ test("try-it sections carry their tappable fields with the example's values; the
 
 test("a production try-it build without Edit mode writes only the try-it file", () => {
   const outDir = fakeOut();
-  finishBuild({ outDir, env: PROD, productionBranch: "main", siteConfig: withTryIt({ enabled: true }) });
+  const editOff = { ...siteConfig, editor: { ...siteConfig.editor, editMode: { ...siteConfig.editor.editMode, enabled: false } } };
+  finishBuild({ outDir, env: PROD, productionBranch: "main", siteConfig: withTryIt({ enabled: true }, editOff) });
   assert.equal(existsSync(join(outDir, "_sections")), false);
   assert.equal(existsSync(join(outDir, "_try-it", "sections.json")), true);
 });

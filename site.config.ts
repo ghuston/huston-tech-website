@@ -159,14 +159,14 @@ export const siteConfig = {
      * `enabled` above, and photos need `uploads` below. With it off, a production build carries nothing for it.
      */
     editMode: {
-      enabled: false as boolean,
+      enabled: true as boolean,
       /**
        * The ask box (docs/superpowers/specs/2026-12-10-edit-mode-build-2-design.md): the owner types what they want and an AI
        * called by the Worker turns it into edits of the same fields. Off by default; it needs Edit mode and the Worker secret
        * ANTHROPIC_API_KEY. `model` is "claude-haiku-5-5" or "claude-sonnet-5-5"; credits are asks (1 to 1,000), daily at most monthly.
        */
       ai: {
-        enabled: false as boolean,
+        enabled: true as boolean,
         model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
         /** Writes a medium ask's plan after the owner says Build (build 9). */
         planModel: "claude-sonnet-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
@@ -206,8 +206,8 @@ export const siteConfig = {
      * ("Settings"). Needs a private R2 bucket and the Images binding, so it stays off until that setup is done.
      */
     uploads: {
-      enabled: false,
-      bucket: null as string | null,
+      enabled: true,
+      bucket: "huston-site-uploads" as string | null,
       maxPhotoBytes: 20_000_000,
       maxPdfBytes: 10_000_000,
       maxTotalBytes: 200_000_000,

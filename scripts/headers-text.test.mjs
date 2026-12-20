@@ -18,14 +18,13 @@ describe("headersText", () => {
 
   test("the microphone is allowed to the site's own pages only with Edit mode on (build 11), and blocked everywhere else", () => {
     const policy = (text) => text.split("\n").find((line) => line.includes("Permissions-Policy:"));
-    assert.match(policy(headersText(siteConfig)), /microphone=\(\),/);
     const edit = (editMode) => ({ ...siteConfig, editor: { ...siteConfig.editor, editMode } });
     assert.match(policy(headersText(edit({ ...siteConfig.editor.editMode, enabled: false }))), /microphone=\(\),/);
     const on = policy(headersText(edit({ ...siteConfig.editor.editMode, enabled: true })));
     assert.match(on, /microphone=\(self\),/);
     assert.doesNotMatch(on, /microphone=\(\)/);
     assert.match(on, /camera=\(\)/);
-    assert.equal(policy(headersText({ ...siteConfig, editor: undefined })), policy(headersText(siteConfig)));
+    assert.equal(policy(headersText({ ...siteConfig, editor: undefined })), policy(headersText(edit({ ...siteConfig.editor.editMode, enabled: false }))));
   });
 
   test("an SVG logo in public/brand/ is sandboxed when opened directly, like the PDFs in /files/", () => {

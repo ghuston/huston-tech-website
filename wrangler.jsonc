@@ -14,13 +14,17 @@
   // Names only. Values are set with `wrangler secret put` (README, "Contact form").
   // INTAKE_SECRET (the Pipeline app) is optional and deliberately not listed yet: a deploy would fail until it is set.
   "secrets": {
-    "required": ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "GOOGLE_SERVICE_ACCOUNT_KEY", "GOOGLE_SHEET_ID", "GITHUB_APP_PRIVATE_KEY"]
+    "required": ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "GOOGLE_SERVICE_ACCOUNT_KEY", "GOOGLE_SHEET_ID", "GITHUB_APP_PRIVATE_KEY", "ANTHROPIC_API_KEY"]
   },
   // The owner's chat tools: OAuth tokens, and drafts with change times (docs/SECRETS.md).
   "kv_namespaces": [
     { "binding": "OAUTH_KV", "id": "9f63b40c72244b4898de603362eea7e6" },
     { "binding": "EDITOR_KV", "id": "61ffdf7981324364bfe8d662239759a1" }
   ],
+  // The owner's photo and PDF inbox: a private R2 bucket (docs/EDITING.md).
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "huston-site-uploads" }],
+  // Resizes and converts uploaded photos to WebP.
+  "images": { "binding": "IMAGES" },
   // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
   "ratelimits": [
     { "name": "CONTACT_RATE_LIMIT", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } },
