@@ -5098,6 +5098,9 @@ The page's working center: the visitor picks a class, a day and a time (the next
 | `words.summaryTitle` | Summary heading | yes | up to 30 characters |
 | `words.notChosen` | Summary: nothing chosen yet | yes | up to 30 characters |
 | `words.back` | Back button | yes | up to 16 characters |
+| `words.nextClassError` | Step 1 error: no class chosen | yes | up to 80 characters |
+| `words.nextWhenError` | Step 2 error: no day and time chosen | yes | up to 100 characters |
+| `words.limitReached` | People counter: no more seats | yes | up to 100 characters |
 | `words.toWhen` | Step 1 button | yes | up to 40 characters |
 | `words.toParty` | Step 2 button | yes | up to 40 characters |
 | `words.toDetails` | Step 3 button | yes | up to 40 characters |
@@ -5225,7 +5228,7 @@ The page's working center: the visitor picks a class, a day and a time (the next
     "emailLabel": "Email",
     "emailError": "Please enter an email address, like name@example.com.",
     "noteLabel": "Anything we should know? (optional)",
-    "noteHelp": "A birthday, an ink allergy, a seat near the door.",
+    "noteHelp": "A birthday, a first date, a seat near the door.",
     "rowClass": "Class",
     "rowDay": "Day",
     "rowTime": "Time",
@@ -5249,6 +5252,9 @@ The page's working center: the visitor picks a class, a day and a time (the next
     "summaryTitle": "Your booking",
     "notChosen": "Not chosen yet",
     "back": "Back",
+    "nextClassError": "Choose a class first.",
+    "nextWhenError": "Choose a day and a time first.",
+    "limitReached": "That is every seat left at this time.",
     "toWhen": "Choose a day and time",
     "toParty": "Choose how many",
     "toDetails": "Add your details",

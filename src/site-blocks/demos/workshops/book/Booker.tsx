@@ -5,22 +5,15 @@ import type { FormEvent, KeyboardEvent } from "react";
 import { field } from "@/edit-mode/markers";
 import type { ContentOf } from "@/blocks/schema";
 import type { bookFields } from "./fields";
-import { dayFromIso, longDate, looksLikeEmail, makeBookingNumber, money, normalizeCode, partyLimit, seatsLeft, shortDate, timesOn, todayStamp, upcomingDays, WEEKDAYS, MONTHS } from "../logic";
+import { dayFromIso, longDate, looksLikeEmail, makeBookingNumber, money, normalizeCode, partyLimit, seatsLeft, shortDate, timesOn, upcomingDays, WEEKDAYS, MONTHS } from "../logic";
+import { useToday } from "../useToday";
 import { getServerShelf, getShelf, spend, subscribe } from "../store";
 
 type Content = ContentOf<typeof bookFields>;
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
 type Booking = { number: string; className: string; day: string; time: string; party: number; subtotal: number; discount: number; total: number; code: string | null; left: number };
 
-const noop = () => () => {};
-const stampNow = () => todayStamp(new Date());
-const serverStamp = () => null;
-
-/** Today's date as a number, known only in the browser (the server cannot know the visitor's day), so the day strip is drawn after the page loads. */
-function useToday(): number | null {
-  return useSyncExternalStore<number | null>(noop, stampNow, serverStamp);
-}
-
+const NEXT = [null, "toWhen", "toParty", "toDetails", "toReview", "confirmButton"] as const satisfies readonly (keyof Content["words"] | null)[];
 const RAIL = ["stepClass", "stepWhen", "stepParty", "stepDetails", "stepReview"] as const;
 
 /**
@@ -49,6 +42,9 @@ export function Booker({ content }: { content: Content }) {
   const [applied, setApplied] = useState<string | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [slide, setSlide] = useState(false);
+  const [limitHit, setLimitHit] = useState(false);
+  const [stepError, setStepError] = useState<string | null>(null);
+  const [seenNonce, setSeenNonce] = useState(shelf.nonce);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -56,6 +52,9 @@ export function Booker({ content }: { content: Content }) {
   const emailRef = useRef<HTMLInputElement>(null);
   const focusNext = useRef(false);
   const keepScroll = useRef(false);
+  const stepRef = useRef<Step>(1);
+  const codeFocus = useRef<"remove" | "input" | null>(null);
+  const removeRef = useRef<HTMLButtonElement>(null);
 
   const item = cls === null ? null : (classes[cls] ?? null);
   const days = useMemo(() => (stamp === null ? [] : upcomingDays(stamp)), [stamp]);
@@ -69,7 +68,25 @@ export function Booker({ content }: { content: Content }) {
   const total = subtotal - discount;
   const codeValue = codeInput ?? shelf.suggested ?? "";
 
+  // "Use it in the booking above" starts the field again with the certificate it just made, even if something else was typed.
+  if (seenNonce !== shelf.nonce) {
+    setSeenNonce(shelf.nonce);
+    setCodeInput(null);
+    setCodeError(null);
+  }
+
   // Moving between steps puts focus on the new step's heading; the first render and typing never do.
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+
+  // Applying a code removes the Apply button and removing it removes the Remove button, so focus moves to the control that replaces it.
+  useEffect(() => {
+    if (codeFocus.current === "remove") removeRef.current?.focus();
+    else if (codeFocus.current === "input") codeRef.current?.focus();
+    codeFocus.current = null;
+  }, [applied]);
+
   useEffect(() => {
     if (!focusNext.current) return;
     focusNext.current = false;
@@ -82,25 +99,32 @@ export function Booker({ content }: { content: Content }) {
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest("a[data-op-class]") : null;
       if (link === null) return;
-      const index = Number(link.getAttribute("data-op-class"));
-      if (!Number.isInteger(index) || index < 0 || index >= classes.length) return;
+      const index = classes.findIndex((c) => c.name === link.getAttribute("data-op-class"));
+      if (index < 0) return;
       setCls(index);
       setIso(null);
       setTime(null);
-      setParty(1);
-      setApplied(null);
-      setBooking(null);
-      setSlide(true);
-      focusNext.current = true;
-      keepScroll.current = true;
+      setStepError(null);
+      if (stepRef.current === 6) {
+        setApplied(null);
+        setBooking(null);
+      }
+      if (stepRef.current !== 2) {
+        setSlide(true);
+        focusNext.current = true;
+        keepScroll.current = true;
+      }
       setStep(2);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [classes.length]);
+  }, [classes]);
 
   function go(next: Step) {
     focusNext.current = true;
+    keepScroll.current = false;
+    setStepError(null);
+    setLimitHit(false);
     setSlide(true);
     setStep(next);
   }
@@ -110,21 +134,22 @@ export function Booker({ content }: { content: Content }) {
     setCls(index);
     setIso(null);
     setTime(null);
-    setParty(1);
-    setApplied(null);
-    setCodeError(null);
+    setStepError(null);
   }
 
   function chooseDay(nextIso: string) {
     setIso(nextIso);
-    setParty(1);
+    setStepError(null);
     const options = item === null ? [] : timesOn(item, dayFromIso(nextIso).weekday);
     const only = options.length === 1 ? options[0] : undefined;
-    setTime(only !== undefined && item !== null && seatsLeft(item, nextIso, only) > 0 ? only : null);
+    const auto = only !== undefined && item !== null && seatsLeft(item, nextIso, only) > 0 ? only : null;
+    setTime(auto);
+    if (auto !== null && item !== null) setParty((p) => Math.min(p, Math.max(1, partyLimit(seatsLeft(item, nextIso, auto)))));
   }
 
   function chooseTime(next: string) {
     setTime(next);
+    setStepError(null);
     if (item !== null && iso !== null) setParty((p) => Math.min(p, Math.max(1, partyLimit(seatsLeft(item, iso, next)))));
   }
 
@@ -148,6 +173,7 @@ export function Booker({ content }: { content: Content }) {
       return;
     }
     setCodeError(null);
+    codeFocus.current = "remove";
     setApplied(code);
   }
 
@@ -197,8 +223,10 @@ export function Booker({ content }: { content: Content }) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (step === 1 && cls !== null) go(2);
-    else if (step === 2 && iso !== null && time !== null && left > 0) go(3);
+    if (step === 1 && cls === null) setStepError(words.nextClassError);
+    else if (step === 2 && (iso === null || time === null || left <= 0)) setStepError(words.nextWhenError);
+    else if (step === 1) go(2);
+    else if (step === 2) go(3);
     else if (step === 3) go(4);
     else if (step === 4 && checkDetails()) go(5);
     else if (step === 5) confirm();
@@ -212,8 +240,7 @@ export function Booker({ content }: { content: Content }) {
 
   const w = (key: keyof Content["words"]) => field(`/words/${key}`);
   const seatText = (n: number) => (n <= 0 ? words.soldOut : n === 1 ? words.oneSeatLeft : `${n} ${words.seatsLeft}`);
-  const canNext = step === 1 ? cls !== null : step === 2 ? iso !== null && time !== null && left > 0 : true;
-  const nextLabel = [null, "toWhen", "toParty", "toDetails", "toReview", "confirmButton"][step] as keyof Content["words"] | null | undefined;
+  const nextLabel = step === 6 ? null : NEXT[step];
   const heads = [null, "headClass", "headWhen", "headParty", "headDetails", "headReview"] as const;
   const barLine = item === null ? "" : [item.name, day === null ? null : shortDate(day), time, step >= 3 ? `${party}` : null].filter((x) => x !== null).join(", ");
   const personWord = party === 1 ? words.personWord : words.peopleWord;
@@ -404,19 +431,34 @@ export function Booker({ content }: { content: Content }) {
           {step === 3 && item !== null ? (
             <div className="op-party">
               <div className="op-stepper" role="group" aria-labelledby={`${uid}-h`}>
-                <button type="button" className="op-stepper-btn" aria-label={words.fewer} disabled={party <= 1} onClick={() => setParty((p) => Math.max(1, p - 1))}>
+                <button type="button" className="op-stepper-btn" aria-label={words.fewer} aria-disabled={party <= 1 ? "true" : undefined} onClick={() => {
+                    if (party <= 1) return;
+                    setLimitHit(false);
+                    setParty((p) => Math.max(1, p - 1));
+                  }}>
                   <span aria-hidden="true">&minus;</span>
                 </button>
                 <span className="op-count">
                   <span className="op-count-n">{party}</span> <span className="op-count-w">{personWord}</span>
                 </span>
-                <button type="button" className="op-stepper-btn" aria-label={words.more} disabled={party >= limit} onClick={() => setParty((p) => Math.min(limit, p + 1))}>
+                <button type="button" className="op-stepper-btn" aria-label={words.more} aria-disabled={party >= limit ? "true" : undefined} onClick={() => {
+                    if (party >= limit) {
+                      setLimitHit(true);
+                      return;
+                    }
+                    setParty((p) => Math.min(limit, p + 1));
+                  }}>
                   <span aria-hidden="true">+</span>
                 </button>
               </div>
               <p className="op-formula" aria-live="polite" aria-atomic="true">
                 {party} &times; {money(item.price)} = <strong>{money(subtotal)}</strong>
               </p>
+              {limitHit ? (
+                <p className="op-err" role="alert">
+                  {words.limitReached}
+                </p>
+              ) : null}
               <p className="op-hint">
                 {seatText(left)}. <span {...w("partyHint")}>{words.partyHint}</span>
               </p>
@@ -444,7 +486,7 @@ export function Booker({ content }: { content: Content }) {
                   }}
                 />
                 {errors.name === undefined ? null : (
-                  <p className="op-err" id={`${uid}-name-e`}>
+                  <p className="op-err" role="alert" id={`${uid}-name-e`}>
                     {errors.name}
                   </p>
                 )}
@@ -472,7 +514,7 @@ export function Booker({ content }: { content: Content }) {
                   Demo: this address is never saved or used.
                 </p>
                 {errors.email === undefined ? null : (
-                  <p className="op-err" id={`${uid}-email-e`}>
+                  <p className="op-err" role="alert" id={`${uid}-email-e`}>
                     {errors.email}
                   </p>
                 )}
@@ -505,18 +547,26 @@ export function Booker({ content }: { content: Content }) {
                 ).map(([key, value, target]) => (
                   <div key={key}>
                     <dt {...w(key)}>{words[key]}</dt>
-                    <dd>{value}</dd>
-                    <button type="button" className="op-change" onClick={() => go(target as Step)} aria-label={`${words.change}: ${words[key]}`}>
-                      <span {...w("change")}>{words.change}</span>
-                    </button>
+                    <dd className="op-review-value">{value}</dd>
+                    <dd className="op-change-cell">
+                      <button type="button" className="op-change" onClick={() => go(target as Step)} aria-label={`${words.change}: ${words[key]}`}>
+                        <span {...w("change")}>{words.change}</span>
+                      </button>
+                    </dd>
                   </div>
                 ))}
               </dl>
 
               <div className="op-code">
-                <label htmlFor={`${uid}-code`} {...w("codeLabel")}>
-                  {words.codeLabel}
-                </label>
+                {applied === null ? (
+                  <label htmlFor={`${uid}-code`} {...w("codeLabel")}>
+                    {words.codeLabel}
+                  </label>
+                ) : (
+                  <span className="op-code-label" id={`${uid}-code-l`} {...w("codeLabel")}>
+                    {words.codeLabel}
+                  </span>
+                )}
                 {applied === null ? (
                   <div className="op-code-row">
                     <input
@@ -540,18 +590,26 @@ export function Booker({ content }: { content: Content }) {
                     </button>
                   </div>
                 ) : (
-                  <div className="op-code-on" id={`${uid}-code`}>
+                  <div className="op-code-on" role="group" aria-labelledby={`${uid}-code-l`}>
                     <span className="op-code-chip">
                       <span className="op-code-no">{applied}</span> {words.codeApplied}
                     </span>
-                    <button type="button" className="op-linkbutton" onClick={() => setApplied(null)}>
+                    <button
+                      ref={removeRef}
+                      type="button"
+                      className="op-linkbutton"
+                      onClick={() => {
+                        codeFocus.current = "input";
+                        setApplied(null);
+                      }}
+                    >
                       {words.codeRemove}
                     </button>
                   </div>
                 )}
-                <div aria-live="polite">
+                <div>
                   {codeError === null ? null : (
-                    <p className="op-err" id={`${uid}-code-e`}>
+                    <p className="op-err" role="alert" id={`${uid}-code-e`}>
                       {codeError}
                     </p>
                   )}
@@ -592,6 +650,11 @@ export function Booker({ content }: { content: Content }) {
               </section>
             </div>
           ) : null}
+          {stepError !== null && (step === 1 || step === 2) ? (
+            <p className="op-err op-step-err" role="alert" id={`${uid}-step-e`}>
+              {stepError}
+            </p>
+          ) : null}
         </div>
 
         <p className="op-honest">
@@ -622,8 +685,8 @@ export function Booker({ content }: { content: Content }) {
                 <span {...w("back")}>{words.back}</span>
               </button>
             ) : null}
-            {nextLabel === null || nextLabel === undefined ? null : (
-              <button type="submit" className="op-button demo-press" disabled={!canNext} {...w(nextLabel)}>
+            {nextLabel === null ? null : (
+              <button type="submit" className="op-button demo-press" aria-describedby={stepError === null ? undefined : `${uid}-step-e`} {...w(nextLabel)}>
                 {words[nextLabel]}
               </button>
             )}
@@ -653,7 +716,7 @@ export function Booker({ content }: { content: Content }) {
             <dd>{step >= 3 ? party : <span className="op-soft">{words.notChosen}</span>}</dd>
           </div>
         </dl>
-        <div className="op-sum-total" aria-live="polite" aria-atomic="true">
+        <div className="op-sum-total">
           {discount > 0 ? (
             <p className="op-sum-line">
               <span>{words.certificateLabel}</span> <span>&minus;{money(discount)}</span>

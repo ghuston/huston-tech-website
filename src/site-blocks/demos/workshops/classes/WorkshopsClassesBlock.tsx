@@ -64,7 +64,7 @@ export function WorkshopsClassesBlock({ content, anchor, headingId }: BlockProps
                         {content.perPerson}
                       </span>
                     </p>
-                    <a className="op-button op-button-small demo-press" href="#book" data-op-class={index} aria-label={`${content.bookLabel}: ${ticket.name}`} {...linkProps("#book")}>
+                    <a className="op-button op-button-small demo-press" href="#book" data-op-class={ticket.name} aria-label={`${content.bookLabel}: ${ticket.name}`} {...linkProps("#book")}>
                       <Marked mark={field("/bookLabel")}>{content.bookLabel}</Marked>
                     </a>
                   </div>

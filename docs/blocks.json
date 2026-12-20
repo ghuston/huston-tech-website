@@ -10964,6 +10964,27 @@
               "max": 16
             },
             {
+              "name": "nextClassError",
+              "kind": "text",
+              "label": "Step 1 error: no class chosen",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "nextWhenError",
+              "kind": "text",
+              "label": "Step 2 error: no day and time chosen",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "limitReached",
+              "kind": "text",
+              "label": "People counter: no more seats",
+              "required": true,
+              "max": 100
+            },
+            {
               "name": "toWhen",
               "kind": "text",
               "label": "Step 1 button",
@@ -11177,7 +11198,7 @@
           "emailLabel": "Email",
           "emailError": "Please enter an email address, like name@example.com.",
           "noteLabel": "Anything we should know? (optional)",
-          "noteHelp": "A birthday, an ink allergy, a seat near the door.",
+          "noteHelp": "A birthday, a first date, a seat near the door.",
           "rowClass": "Class",
           "rowDay": "Day",
           "rowTime": "Time",
@@ -11201,6 +11222,9 @@
           "summaryTitle": "Your booking",
           "notChosen": "Not chosen yet",
           "back": "Back",
+          "nextClassError": "Choose a class first.",
+          "nextWhenError": "Choose a day and a time first.",
+          "limitReached": "That is every seat left at this time.",
           "toWhen": "Choose a day and time",
           "toParty": "Choose how many",
           "toDetails": "Add your details",

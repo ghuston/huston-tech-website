@@ -117,14 +117,14 @@ html:has([data-demo="workshops"]) {
 [data-demo="workshops"] .op-h1 {
   font-size: clamp(3rem, 8vw, 6.4rem);
   line-height: 0.92;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   word-spacing: 0.06em;
   text-shadow: 0.04em 0.05em 0 var(--op-paper);
 }
 [data-demo="workshops"] .op-h2 {
   font-size: clamp(2.25rem, 5.4vw, 4rem);
   line-height: 0.98;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
   word-spacing: 0.04em;
   text-shadow: 0.045em 0.055em 0 var(--op-pink);
 }
@@ -259,8 +259,13 @@ html:has([data-demo="workshops"]) {
   margin: 0;
   font-size: 1.65rem;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: var(--op-ink);
+}
+@media (max-width: 40rem) {
+  [data-demo="workshops"] .op-header .op-wm-a {
+    text-shadow: none;
+  }
 }
 [data-demo="workshops"] .op-wm-a {
   font-weight: 900;
@@ -332,7 +337,7 @@ html:has([data-demo="workshops"]) {
   position: relative;
   overflow: hidden;
   background: var(--op-pink);
-  --op-btn-shadow: #5a2f87;
+  --op-btn-shadow: var(--op-violet);
   --op-focus: #1f2f72;
   padding: clamp(2.25rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem);
 }
@@ -721,7 +726,7 @@ html.js [data-demo="workshops"] .op-nojs {
   }
 }
 
-/* The progress list. On a phone only the current step shows its name; the others are numbers (their names stay for a screen reader). */
+/* The progress list. On a phone the steps are numbers only (their names stay for a screen reader); the step heading below names the current one. */
 [data-demo="workshops"] .op-rail {
   display: flex;
   flex-wrap: wrap;
@@ -1067,14 +1072,14 @@ html.js [data-demo="workshops"] .op-nojs {
     box-shadow var(--duration-feedback) var(--ease-site),
     background-color var(--duration-feedback) var(--ease-site);
 }
-[data-demo="workshops"] .op-stepper-btn:hover {
+[data-demo="workshops"] .op-stepper-btn:not([aria-disabled="true"]):hover {
   background: var(--op-stock);
 }
-[data-demo="workshops"] .op-stepper-btn:active {
+[data-demo="workshops"] .op-stepper-btn:not([aria-disabled="true"]):active {
   transform: translate(2px, 3px);
   box-shadow: 1px 1px 0 var(--op-pink);
 }
-[data-demo="workshops"] .op-stepper-btn:disabled {
+[data-demo="workshops"] .op-stepper-btn[aria-disabled="true"] {
   border-style: dashed;
   border-color: var(--op-soft);
   background: var(--op-dis);
@@ -1234,11 +1239,11 @@ html.js [data-demo="workshops"] .op-nojs {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 0.5rem;
   }
-  [data-demo="workshops"] .op-review-list .op-change {
+  [data-demo="workshops"] .op-review-list .op-change-cell {
     grid-column: 2;
     grid-row: 1;
   }
-  [data-demo="workshops"] .op-review-list dd {
+  [data-demo="workshops"] .op-review-list .op-review-value {
     grid-column: 1 / -1;
     grid-row: 2;
     padding-bottom: 0.5rem;
@@ -1252,6 +1257,8 @@ html.js [data-demo="workshops"] .op-nojs {
 [data-demo="workshops"] .op-review-list dd {
   margin: 0;
   min-width: 0;
+}
+[data-demo="workshops"] .op-review-list .op-review-value {
   overflow-wrap: anywhere;
   font-weight: 600;
 }
@@ -1274,7 +1281,7 @@ html.js [data-demo="workshops"] .op-nojs {
   display: grid;
   gap: 0.45rem;
 }
-[data-demo="workshops"] .op-code > label {
+[data-demo="workshops"] :is(.op-code > label, .op-code-label) {
   font-weight: 700;
 }
 [data-demo="workshops"] .op-code-row {
@@ -1539,7 +1546,7 @@ html.js [data-demo="workshops"] .op-nojs {
   margin: 0;
   font-size: clamp(2.1rem, 5vw, 3.25rem);
   font-weight: 900;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   text-shadow: 0.045em 0.055em 0 var(--op-pink);
 }
 [data-demo="workshops"] .op-ticket-stage {
@@ -1787,7 +1794,7 @@ html.js [data-demo="workshops"] .op-nojs {
   font-size: clamp(3.4rem, 9vw, 4.6rem);
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   text-shadow: 0.05em 0.06em 0 var(--op-pink);
 }
 [data-demo="workshops"] .op-cert-good {
@@ -1895,11 +1902,11 @@ html.js [data-demo="workshops"] .op-nojs {
 [data-demo="workshops"] .op-ink-band {
   background: var(--op-ink);
   color: var(--op-paper);
-  --op-focus: #ffffff;
+  --op-focus: var(--op-paper);
   --op-btn-shadow: #ff48b0;
 }
 [data-demo="workshops"] .op-ink-band :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--op-paper);
 }
 [data-demo="workshops"] .op-ink-band .op-h2 {
   color: var(--op-paper);
@@ -2059,10 +2066,10 @@ html.js [data-demo="workshops"] .op-nojs {
   background: var(--op-ink);
   color: var(--op-paper);
   padding: clamp(2.5rem, 5vw, 4rem) 0;
-  --op-focus: #ffffff;
+  --op-focus: var(--op-paper);
 }
 [data-demo="workshops"] .op-footer :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--op-paper);
 }
 [data-demo="workshops"] .op-footer-in {
   display: grid;
@@ -2122,5 +2129,12 @@ html.js [data-demo="workshops"] .op-nojs {
   to {
     color: var(--op-ink);
     text-shadow: 0.04em 0.05em 0 var(--op-paper);
+  }
+}
+
+/* A short screen (a phone turned sideways) has no room for a bar that hides the field being typed in. */
+@media (max-height: 32rem) {
+  [data-demo="workshops"] .op-actions {
+    position: static;
   }
 }

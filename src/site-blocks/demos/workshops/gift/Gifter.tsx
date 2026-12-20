@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { field } from "@/edit-mode/markers";
 import type { ContentOf } from "@/blocks/schema";
 import type { giftFields } from "./fields";
-import { dayFromIso, isoFromToday, longDate, looksLikeEmail, makeGiftCode, money, todayStamp } from "../logic";
+import { dayFromIso, isoFromToday, longDate, looksLikeEmail, makeGiftCode, money } from "../logic";
+import { useToday } from "../useToday";
 import { addCertificate, suggest } from "../store";
 
 type Content = ContentOf<typeof giftFields>;
@@ -14,9 +15,6 @@ type Delivery = "print" | "email";
 type Made = { code: string; amount: number; to: string; from: string; message: string; delivery: Delivery; sendOn: string };
 type Errors = { amount?: string; to?: string; from?: string; date?: string; recipient?: string };
 
-const noop = () => () => {};
-const stampNow = () => todayStamp(new Date());
-const serverStamp = () => null;
 const MESSAGE_MAX = 140;
 const OTHER_MIN = 25;
 const OTHER_MAX = 300;
@@ -29,7 +27,7 @@ const OTHER_MAX = 300;
 export function Gifter({ content }: { content: Content }) {
   const { words, amounts } = content;
   const uid = useId();
-  const stamp = useSyncExternalStore<number | null>(noop, stampNow, serverStamp);
+  const stamp = useToday();
 
   const [stage, setStage] = useState<Stage>(1);
   const [choice, setChoice] = useState<number | "other" | null>(1);
@@ -242,7 +240,7 @@ export function Gifter({ content }: { content: Content }) {
                     autoComplete="off"
                     value={other}
                     aria-invalid={errors.amount === undefined ? undefined : true}
-                    aria-describedby={`${uid}-other-h`}
+                    aria-describedby={`${uid}-other-h${errors.amount === undefined ? "" : ` ${uid}-amount-e`}`}
                     onChange={(e) => {
                       setOther(e.target.value.replace(/[^\d]/g, "").slice(0, 3));
                       clear("amount");
@@ -254,7 +252,7 @@ export function Gifter({ content }: { content: Content }) {
                 </div>
               ) : null}
               {errors.amount === undefined ? null : (
-                <p className="op-err" id={`${uid}-amount-e`}>
+                <p className="op-err" role="alert" id={`${uid}-amount-e`}>
                   {errors.amount}
                 </p>
               )}
@@ -279,7 +277,7 @@ export function Gifter({ content }: { content: Content }) {
                 }}
               />
               {errors.to === undefined ? null : (
-                <p className="op-err" id={`${uid}-to-e`}>
+                <p className="op-err" role="alert" id={`${uid}-to-e`}>
                   {errors.to}
                 </p>
               )}
@@ -304,7 +302,7 @@ export function Gifter({ content }: { content: Content }) {
                 }}
               />
               {errors.from === undefined ? null : (
-                <p className="op-err" id={`${uid}-from-e`}>
+                <p className="op-err" role="alert" id={`${uid}-from-e`}>
                   {errors.from}
                 </p>
               )}
@@ -322,7 +320,7 @@ export function Gifter({ content }: { content: Content }) {
                 </span>
               </p>
               <span className="op-vh" aria-live="polite">
-                {remaining <= 20 ? `${remaining} ${words.countLeft}` : ""}
+                {[20, 10, 5, 0].includes(remaining) ? `${remaining} ${words.countLeft}` : ""}
               </span>
             </div>
 
@@ -364,7 +362,7 @@ export function Gifter({ content }: { content: Content }) {
                       }}
                     />
                     {errors.date === undefined ? null : (
-                      <p className="op-err" id={`${uid}-date-e`}>
+                      <p className="op-err" role="alert" id={`${uid}-date-e`}>
                         {errors.date}
                       </p>
                     )}
@@ -391,7 +389,7 @@ export function Gifter({ content }: { content: Content }) {
                       Demo: this address is never used or saved.
                     </p>
                     {errors.recipient === undefined ? null : (
-                      <p className="op-err" id={`${uid}-rcpt-e`}>
+                      <p className="op-err" role="alert" id={`${uid}-rcpt-e`}>
                         {errors.recipient}
                       </p>
                     )}
@@ -414,10 +412,12 @@ export function Gifter({ content }: { content: Content }) {
               ).map(([key, value]) => (
                 <div key={key}>
                   <dt {...w(key)}>{words[key]}</dt>
-                  <dd>{value}</dd>
-                  <button type="button" className="op-change" onClick={() => go(1)} aria-label={`${words.change}: ${words[key]}`}>
-                    <span {...w("change")}>{words.change}</span>
-                  </button>
+                  <dd className="op-review-value">{value}</dd>
+                  <dd className="op-change-cell">
+                    <button type="button" className="op-change" onClick={() => go(1)} aria-label={`${words.change}: ${words[key]}`}>
+                      <span {...w("change")}>{words.change}</span>
+                    </button>
+                  </dd>
                 </div>
               ))}
             </dl>

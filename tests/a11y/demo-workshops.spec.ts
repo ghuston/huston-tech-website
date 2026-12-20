@@ -24,7 +24,10 @@ test.describe("Overprint Studio demo", () => {
     const origin = new URL(test.info().project.use.baseURL ?? "http://localhost:4822").origin;
     const foreign: string[] = [];
     page.on("request", (request) => {
-      if (!request.url().startsWith(origin) && !request.url().startsWith("data:") && !request.url().startsWith("blob:")) foreign.push(request.url());
+      const url = request.url();
+      if (url.startsWith("data:") || url.startsWith("blob:")) return;
+      // Only plain reads of the page's own files: no other origin, no POST or other write, nothing under /api/.
+      if (!url.startsWith(origin) || !["GET", "HEAD"].includes(request.method()) || new URL(url).pathname.startsWith("/api/")) foreign.push(`${request.method()} ${url}`);
     });
 
     await page.goto("/demos/workshops", { waitUntil: "networkidle" });
@@ -96,6 +99,6 @@ test.describe("Overprint Studio demo", () => {
     await book.getByRole("button", { name: "Confirm booking" }).click();
     await expect(book.getByRole("heading", { name: "You're in." })).toBeFocused();
 
-    expect(foreign, `requests that left the page's origin: ${foreign.join(", ")}`).toEqual([]);
+    expect(foreign, `requests that were not a plain read of the page's own files: ${foreign.join(", ")}`).toEqual([]);
   });
 });
