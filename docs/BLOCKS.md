@@ -2037,7 +2037,7 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `width` | Line length of the paragraph | yes | one of "intro", "measure" |
-| `body` | Paragraph | yes | up to 800 characters |
+| `body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | yes | up to 800 characters |
 | `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `afterLink` | After the link | no | up to 40 characters |
 | `more` | Link under the paragraph | no | button words up to 40 characters, a link, and optionally its look (button or link) |
@@ -2336,6 +2336,7 @@ A heading and a paragraph, the things an owner says with what the system does, a
 | `screens[].image` | Screen. A phone screenshot, shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `screens[].label` | Name | yes | up to 30 characters |
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
+| `sideBySide` | Screens beside the words on wide screens | no | yes or no |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the talk pairs play once in view.
@@ -6202,5 +6203,145 @@ The sample bakery's footer: the name, the city, the phone and email, the hours i
   },
   "hours": "Open every day but Tuesday.",
   "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
+}
+```
+
+## What I set up (`apps-setup`)
+
+A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Heading and sentence beside the list on wide screens; stacked on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Sentence under the heading | yes | up to 300 characters |
+| `items` | Things set up | yes | 1 to 6 items |
+| `items[].title` | Small heading | yes | up to 60 characters |
+| `items[].body` | One or two sentences | yes | up to 400 characters |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "heading": "What I set up",
+  "intro": "One sentence on where the work happens and what the owner can expect.",
+  "items": [
+    {
+      "title": "A tool that fits how you sell",
+      "body": "What it is, in one or two plain sentences."
+    },
+    {
+      "title": "A second tool",
+      "body": "What it does for the owner, in a sentence."
+    }
+  ]
+}
+```
+
+## Past work cards (`past-work-cards`)
+
+A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Heading and line, the cards side by side, then the link.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | One line under the heading | yes | up to 120 characters |
+| `cards` | Project cards | yes | 1 to 4 items |
+| `cards[].name` | Project | yes | up to 60 characters |
+| `cards[].body` | One sentence | yes | up to 200 characters |
+| `cards[].link` | Link. Usually a project on Past work, written /past-work#name. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `cards[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
+| `more` | Link under the cards | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "heading": "Past work",
+  "intro": "Projects I have built, in a line.",
+  "cards": [
+    {
+      "name": "A project",
+      "body": "What it does for its owner, in one sentence.",
+      "link": {
+        "label": "Read the project →",
+        "href": "/past-work"
+      },
+      "image": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
+      }
+    }
+  ],
+  "more": {
+    "label": "See past work →",
+    "href": "/past-work"
+  }
+}
+```
+
+## Short text columns (`text-columns`)
+
+Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.
+
+**Where it can go:** anywhere, up to 4 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Parts side by side from a tablet up, stacked on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `columns` | Parts | yes | 2 to 3 items |
+| `columns[].heading` | Heading | yes | up to 60 characters |
+| `columns[].body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 400 characters |
+| `columns[].inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `columns[].afterLink` | After the link | no | up to 40 characters |
+| `columns[].steps` | Numbered items | no | 0 to 6 items |
+| `columns[].steps[].lead` | Bold lead-in | yes | up to 80 characters |
+| `columns[].steps[].rest` | Rest of the item | yes | up to 200 characters |
+| `columns[].more` | Link under the part | no | button words up to 40 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "columns": [
+    {
+      "heading": "A first short part",
+      "body": "One or two sentences that say it plainly."
+    },
+    {
+      "heading": "A second short part",
+      "body": "One or two sentences that say it plainly.",
+      "more": {
+        "label": "See the about page →",
+        "href": "/about"
+      }
+    }
+  ]
 }
 ```

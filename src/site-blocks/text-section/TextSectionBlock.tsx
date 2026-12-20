@@ -5,6 +5,7 @@ import { TextLink } from "@/components/hl/TextLink";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import { Text } from "@/components/ui/Text";
+import { fw } from "@/lib/framework";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { textSectionDefinition } from "./definition";
@@ -30,7 +31,7 @@ export function TextSectionBlock({ content, anchor, headingId }: BlockProps<Cont
             </>
           ) : (
             <Marked mark={field("/body")}>
-              <Text>{content.body}</Text>
+              <Text>{fw(content.body)}</Text>
             </Marked>
           )}
         </p>

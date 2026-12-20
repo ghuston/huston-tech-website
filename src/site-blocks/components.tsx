@@ -30,6 +30,9 @@ import { FaqListBlock } from "./faq-list/FaqListBlock";
 import { CaseStudiesBlock } from "./case-studies/CaseStudiesBlock";
 import { AgencySnapshotsBlock } from "./agency-snapshots/AgencySnapshotsBlock";
 import { DemosIndexBlock } from "./demos-index/DemosIndexBlock";
+import { AppsSetupBlock } from "./apps-setup/AppsSetupBlock";
+import { PastWorkCardsBlock } from "./past-work-cards/PastWorkCardsBlock";
+import { TextColumnsBlock } from "./text-columns/TextColumnsBlock";
 import { demoBlockComponents } from "./demos/components";
 
 export const siteBlockComponents: Record<string, BlockComponent> = {
@@ -64,4 +67,7 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "agency-snapshots": AgencySnapshotsBlock,
   "demos-index": DemosIndexBlock,
   ...demoBlockComponents,
+  "apps-setup": AppsSetupBlock,
+  "past-work-cards": PastWorkCardsBlock,
+  "text-columns": TextColumnsBlock,
 };

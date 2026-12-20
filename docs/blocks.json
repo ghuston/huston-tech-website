@@ -3592,6 +3592,7 @@
           "name": "body",
           "kind": "text",
           "label": "Paragraph",
+          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
           "required": true,
           "max": 800
         },
@@ -4324,6 +4325,12 @@
           "label": "Name of the swipe row, for screen readers",
           "required": true,
           "max": 60
+        },
+        {
+          "name": "sideBySide",
+          "kind": "boolean",
+          "label": "Screens beside the words on wide screens",
+          "required": false
         },
         {
           "name": "screensNote",
@@ -13609,6 +13616,340 @@
         },
         "hours": "Open every day but Tuesday.",
         "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
+      }
+    },
+    {
+      "type": "apps-setup",
+      "title": "What I set up",
+      "description": "A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heading and sentence beside the list on wide screens; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the heading",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Things set up",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Small heading",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "One or two sentences",
+                "required": true,
+                "max": 400
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "What I set up",
+        "intro": "One sentence on where the work happens and what the owner can expect.",
+        "items": [
+          {
+            "title": "A tool that fits how you sell",
+            "body": "What it is, in one or two plain sentences."
+          },
+          {
+            "title": "A second tool",
+            "body": "What it does for the owner, in a sentence."
+          }
+        ]
+      }
+    },
+    {
+      "type": "past-work-cards",
+      "title": "Past work cards",
+      "description": "A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heading and line, the cards side by side, then the link.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "proof",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "One line under the heading",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "cards",
+          "kind": "list",
+          "label": "Project cards",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Card",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Project",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "One sentence",
+                "required": true,
+                "max": 200
+              },
+              {
+                "name": "link",
+                "kind": "action",
+                "label": "Link",
+                "help": "Usually a project on Past work, written /past-work#name.",
+                "required": true,
+                "labelMax": 40
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Screenshot",
+                "help": "Shown at its own shape, never cropped.",
+                "required": true,
+                "shape": "16:9"
+              }
+            ]
+          }
+        },
+        {
+          "name": "more",
+          "kind": "action",
+          "label": "Link under the cards",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "heading": "Past work",
+        "intro": "Projects I have built, in a line.",
+        "cards": [
+          {
+            "name": "A project",
+            "body": "What it does for its owner, in one sentence.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work"
+            },
+            "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            }
+          }
+        ],
+        "more": {
+          "label": "See past work →",
+          "href": "/past-work"
+        }
+      }
+    },
+    {
+      "type": "text-columns",
+      "title": "Short text columns",
+      "description": "Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Parts side by side from a tablet up, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 4,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "columns",
+          "kind": "list",
+          "label": "Parts",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Part",
+            "required": true,
+            "fields": [
+              {
+                "name": "heading",
+                "kind": "text",
+                "label": "Heading",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "Paragraph",
+                "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+                "required": false,
+                "max": 400
+              },
+              {
+                "name": "inlineLink",
+                "kind": "action",
+                "label": "Link inside the paragraph",
+                "help": "Sits right after the paragraph text; anything that follows it goes in 'After the link'.",
+                "required": false,
+                "labelMax": 60
+              },
+              {
+                "name": "afterLink",
+                "kind": "text",
+                "label": "After the link",
+                "required": false,
+                "max": 40
+              },
+              {
+                "name": "steps",
+                "kind": "list",
+                "label": "Numbered items",
+                "required": false,
+                "items": {
+                  "min": 0,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Item",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "lead",
+                      "kind": "text",
+                      "label": "Bold lead-in",
+                      "required": true,
+                      "max": 80
+                    },
+                    {
+                      "name": "rest",
+                      "kind": "text",
+                      "label": "Rest of the item",
+                      "required": true,
+                      "max": 200
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "more",
+                "kind": "action",
+                "label": "Link under the part",
+                "required": false,
+                "labelMax": 40
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "columns": [
+          {
+            "heading": "A first short part",
+            "body": "One or two sentences that say it plainly."
+          },
+          {
+            "heading": "A second short part",
+            "body": "One or two sentences that say it plainly.",
+            "more": {
+              "label": "See the about page →",
+              "href": "/about"
+            }
+          }
+        ]
       }
     }
   ],

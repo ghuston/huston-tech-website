@@ -37,6 +37,7 @@ export const systemsDemoDefinition = defineBlock({
       },
     },
     screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60, editInPlace: false },
+    sideBySide: { kind: "boolean", label: "Screens beside the words on wide screens", required: false },
     screensNote: { kind: "text", label: "Line under the screens", max: 30 },
   },
   variants: [{ name: "default", description: "Heading and paragraph, the talk pairs, then the four phone screens." }],
