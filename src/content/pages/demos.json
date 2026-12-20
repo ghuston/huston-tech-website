@@ -69,6 +69,19 @@
               "label": "Try editing it",
               "href": "/demos/home-services?try-it"
             }
+          },
+          {
+            "name": "Navel & Rye Bakehouse",
+            "trade": "A cafe and bakery in Fullerton",
+            "blurb": "A bakery site for a neighbor on the sidewalk at 7:40. Today's bake hangs on a ticket rail, the menu has its prices, and an order-ahead form sends nothing.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/bakery"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/bakery?try-it"
+            }
           }
         ]
       }

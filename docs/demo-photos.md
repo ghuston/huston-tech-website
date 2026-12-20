@@ -22,6 +22,17 @@ shows a designed placeholder (a sample site) or nothing (a blog post) until its 
 4. `npm run photos:list`, `npm run check`, look at the page, then commit the files under `public/images/`,
    `docs/photo-log.md` and any change to `photo-slots.json`.
 
+## bakery
+
+| Slot | Page | Save as | In folder | Shown at | Photo page | Photographer | Shows (alt text) | Note |
+|---|---|---|---|---|---|---|---|---|
+| `bakery/bench` | /demos/bakery | `bench.jpg` | `incoming/demos/bakery/` | 1600 x 900 (16:9) | none found: search Unsplash | not shown | Flour and dough on a wooden baker's bench | Search "flour dough wooden table" or "bread dough shaping". Hands are fine if no face shows; no readable brands. Shown wide, so leave room at the sides. |
+| `bakery/espresso` | /demos/bakery | `espresso.jpg` | `incoming/demos/bakery/` | 1200 x 1200 (1:1) | none found: search Unsplash | not shown | A cup of espresso on a saucer | Search "espresso cup" or "cortado". Plain cup, no cafe's logo and no readable brand. No faces. |
+| `bakery/hero-case` | /demos/bakery | `hero-case.jpg` | `incoming/demos/bakery/` | 1600 x 1200 (4:3) | none found: search Unsplash | not shown | A bakery case with trays of croissants and buns | Search Unsplash for "pastries bakery case" or "croissants tray". A warm, close view of pastries on trays. No faces, no readable shop name or brand, no real business's sign. |
+| `bakery/morning-bun` | /demos/bakery | `morning-bun.jpg` | `incoming/demos/bakery/` | 1200 x 1200 (1:1) | none found: search Unsplash | not shown | A morning bun, a cinnamon-sugar spiral pastry | Search "cinnamon bun" or "morning bun". One or two buns, shot close. Avoid faces, readable brands and logo paper bags. |
+| `bakery/pastry-box` | /demos/bakery | `pastry-box.jpg` | `incoming/demos/bakery/` | 1600 x 1067 (3:2) | none found: search Unsplash | not shown | An open box of assorted pastries | Search "box of pastries". An open box seen from above, for the catering photo. No faces, no readable brand on the box. |
+| `bakery/rye-loaves` | /demos/bakery | `rye-loaves.jpg` | `incoming/demos/bakery/` | 1200 x 1500 (4:5) | none found: search Unsplash | not shown | Loaves of rye bread cooling on a rack | Search "rye bread loaves" or "bread cooling rack". Whole loaves, crust in focus. Avoid faces, readable brands and packaging. |
+
 ## blog
 
 | Slot | Page | Save as | In folder | Shown at | Photo page | Photographer | Shows (alt text) | Note |

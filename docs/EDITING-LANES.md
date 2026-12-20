@@ -238,6 +238,15 @@ Each section below is one block you can place on a page. The list says what each
 - **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 - **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
+- **Bakery header**: The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
+- **Bakery opening**: The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.
+- **Bakery today's bake**: Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped to it for each bake, with its amount and oven time. After the page loads, tickets whose oven time has passed (by the visitor's clock) get an "Out of the oven" stamp. On a phone the rail scrolls sideways in a labelled region.
+- **Bakery menu**: The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, each item with its price on a dotted leader and a short line where it helps. One column on a phone, two on a computer. Three photos sit above it.
+- **Bakery hours and where to find it**: A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.
+- **Bakery order-ahead form**: The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
+- **Bakery who bakes**: Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).
+- **Bakery questions**: Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
+- **Bakery footer**: The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

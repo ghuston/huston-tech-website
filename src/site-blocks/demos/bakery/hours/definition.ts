@@ -1,0 +1,55 @@
+import { defineBlock } from "../../../../blocks/schema.ts";
+
+export const bakeryHoursDefinition = defineBlock({
+  type: "bakery-hours",
+  title: "Bakery hours and where to find it",
+  description: "A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.",
+  source: "site",
+  fixedAnchor: "hours",
+  fields: {
+    heading: { kind: "text", label: "Heading", max: 60 },
+    todayLabel: { kind: "text", label: "Tag on today's row", max: 12, editInPlace: false },
+    days: {
+      kind: "list",
+      label: "The seven days, Monday first. Write the hours as \"6:30 am to 2 pm\", or \"Closed\".",
+      min: 7,
+      max: 7,
+      of: {
+        kind: "object",
+        label: "Day",
+        fields: {
+          day: { kind: "text", label: "Day", max: 12 },
+          hours: { kind: "text", label: "Hours", max: 24 },
+        },
+      },
+    },
+    hoursNote: { kind: "text", label: "Words under the table", max: 160 },
+    findHeading: { kind: "text", label: "Heading for where to find us", max: 60 },
+    findText: { kind: "text", label: "Where to find us (the city and parking, no street address)", max: 240 },
+    phone: { kind: "action", label: "Phone number (label is the number as written, link is tel:)", labelMax: 24 },
+    email: { kind: "action", label: "Email (label is the address, link is mailto:)", labelMax: 40 },
+  },
+  variants: [{ name: "default", description: "Grove-green band; the week's table on the left with today's row lit, the place and phone on the right." }],
+  placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
+  motion: { entrance: "none", reason: "A sample site moves nothing unless the visitor asks." },
+  interactive: "Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.",
+  notInPicker: "It belongs only to the sample bakery site.",
+  example: {
+    heading: "Hours",
+    todayLabel: "Today",
+    days: [
+      { day: "Monday", hours: "6:30 am to 2 pm" },
+      { day: "Tuesday", hours: "Closed" },
+      { day: "Wednesday", hours: "6:30 am to 2 pm" },
+      { day: "Thursday", hours: "6:30 am to 2 pm" },
+      { day: "Friday", hours: "6:30 am to 2 pm" },
+      { day: "Saturday", hours: "7 am to 3 pm" },
+      { day: "Sunday", hours: "7 am to 3 pm" },
+    ],
+    hoursNote: "Bread sells out some days.",
+    findHeading: "Find us",
+    findText: "We're in Fullerton, with parking nearby.",
+    phone: { label: "(714) 555-0100", href: "tel:+17145550100" },
+    email: { label: "hello@example.example", href: "mailto:hello@example.example" },
+  },
+});

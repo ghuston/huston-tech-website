@@ -10076,6 +10076,1444 @@
         },
         "note": "Sample site. No real firm."
       }
+    },
+    {
+      "type": "bakery-header",
+      "title": "Bakery header",
+      "description": "The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Green and white awning with scalloped edge over a butter-colored bar: the sign on the left, the phone and the order button on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Bakery name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "descriptor",
+          "kind": "text",
+          "label": "Words under the name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Order-ahead link",
+          "required": true,
+          "labelMax": 30
+        }
+      ],
+      "example": {
+        "name": "Example Bakery",
+        "descriptor": "Bakehouse and cafe, Fullerton",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "action": {
+          "label": "Order ahead",
+          "href": "/demos/bakery#order"
+        }
+      }
+    },
+    {
+      "type": "bakery-hero",
+      "title": "Bakery opening",
+      "description": "The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Butter page, the headline in heavy serif type on the left, the photo on a white card tilted a little on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The hero plays a short entrance in the demo stylesheet; the open-now line appears after load without movement.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": "The open-now line is worked out in the browser from the hours table. Without JavaScript the hours sentence shows instead.",
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "openText",
+          "kind": "text",
+          "label": "Open-now line; {close} becomes the closing time",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "closedText",
+          "kind": "text",
+          "label": "Closed line; {day} becomes today, tomorrow or a weekday, {time} the opening time",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "hours",
+          "kind": "text",
+          "label": "The hours in a sentence (shown before the page loads and under the open-now line)",
+          "required": true,
+          "max": 140
+        },
+        {
+          "name": "bakeAction",
+          "kind": "action",
+          "label": "First action (today's bake)",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "orderAction",
+          "kind": "action",
+          "label": "Second action (order ahead)",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo of the pastry case",
+          "required": false,
+          "shape": "4:3"
+        }
+      ],
+      "example": {
+        "title": "Fresh bread and pastry, baked every morning.",
+        "intro": "Rye, morning buns and good coffee.",
+        "openText": "Open now, until {close}",
+        "closedText": "Closed now. Opens {day} at {time}",
+        "hours": "Open every day but Tuesday.",
+        "bakeAction": {
+          "label": "See today's bake",
+          "href": "/demos/bakery#bake"
+        },
+        "orderAction": {
+          "label": "Order ahead",
+          "href": "/demos/bakery#order"
+        }
+      }
+    },
+    {
+      "type": "bakery-bake",
+      "title": "Bakery today's bake",
+      "description": "Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped to it for each bake, with its amount and oven time. After the page loads, tickets whose oven time has passed (by the visitor's clock) get an \"Out of the oven\" stamp. On a phone the rail scrolls sideways in a labelled region.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A steel rail with paper tickets hung from clips, each tilted a little; the bottom edge is torn. Four to a row on a computer.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The rail plays its own one-time moment in the demo stylesheet: the tickets drop on and settle.",
+        "signature": null
+      },
+      "fixedAnchor": "bake",
+      "interactive": "The Out of the oven stamps are worked out in the browser from the visitor's clock. Without JavaScript every ticket shows its oven time.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "hint",
+          "kind": "text",
+          "label": "Hint for small screens",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "railLabel",
+          "kind": "text",
+          "label": "Name of the sideways-scrolling region (read aloud only)",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "laterLabel",
+          "kind": "text",
+          "label": "Words before the oven time",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "outLabel",
+          "kind": "text",
+          "label": "Stamp on a bake that is out",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "tickets",
+          "kind": "list",
+          "label": "Tickets, in oven order",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Ticket",
+            "required": true,
+            "fields": [
+              {
+                "name": "time",
+                "kind": "text",
+                "label": "Oven time, such as 10:30 am",
+                "required": true,
+                "max": 10
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "What it is",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "note",
+                "kind": "text",
+                "label": "A few words about it",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "amount",
+                "kind": "text",
+                "label": "How much",
+                "required": true,
+                "max": 24
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the rail",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "heading": "Today's bake",
+        "intro": "What comes out of the oven, and when.",
+        "hint": "Swipe sideways for the rest of the bake",
+        "railLabel": "Today's bake, one ticket for each bake",
+        "laterLabel": "Out at",
+        "outLabel": "Out of the oven",
+        "tickets": [
+          {
+            "time": "6:30 am",
+            "name": "Morning buns",
+            "note": "Orange sugar",
+            "amount": "3 trays"
+          },
+          {
+            "time": "7:30 am",
+            "name": "Country rye",
+            "note": "Caraway",
+            "amount": "24 loaves"
+          },
+          {
+            "time": "10:30 am",
+            "name": "Focaccia",
+            "note": "Rosemary",
+            "amount": "4 slabs"
+          }
+        ],
+        "note": "Times are when it leaves the oven."
+      }
+    },
+    {
+      "type": "bakery-menu",
+      "title": "Bakery menu",
+      "description": "The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, each item with its price on a dotted leader and a short line where it helps. One column on a phone, two on a computer. Three photos sit above it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A cream paper card with dotted leaders and tabular prices; section names in heavy serif type.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "bunImage",
+          "kind": "image",
+          "label": "Photo of a morning bun",
+          "required": false,
+          "shape": "1:1"
+        },
+        {
+          "name": "loavesImage",
+          "kind": "image",
+          "label": "Photo of rye loaves",
+          "required": false,
+          "shape": "4:5"
+        },
+        {
+          "name": "espressoImage",
+          "kind": "image",
+          "label": "Photo of an espresso",
+          "required": false,
+          "shape": "1:1"
+        },
+        {
+          "name": "sections",
+          "kind": "list",
+          "label": "Menu sections",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Section",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Section name",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "note",
+                "kind": "text",
+                "label": "A few words about the section, such as when it is served",
+                "required": false,
+                "max": 60
+              },
+              {
+                "name": "items",
+                "kind": "list",
+                "label": "Items",
+                "required": true,
+                "items": {
+                  "min": 1,
+                  "max": 10
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Item",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "name",
+                      "kind": "text",
+                      "label": "Item",
+                      "required": true,
+                      "max": 50
+                    },
+                    {
+                      "name": "price",
+                      "kind": "text",
+                      "label": "Price, such as $4.75",
+                      "required": true,
+                      "max": 8
+                    },
+                    {
+                      "name": "description",
+                      "kind": "text",
+                      "label": "A short line about it",
+                      "required": false,
+                      "max": 100
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the menu",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "heading": "The menu",
+        "intro": "Everything is baked here.",
+        "sections": [
+          {
+            "name": "Coffee",
+            "items": [
+              {
+                "name": "Drip",
+                "price": "$3.25"
+              },
+              {
+                "name": "Latte",
+                "price": "$5.25",
+                "description": "Whole or oat milk"
+              }
+            ]
+          },
+          {
+            "name": "Bread",
+            "note": "Baked every day",
+            "items": [
+              {
+                "name": "Country rye",
+                "price": "$11"
+              }
+            ]
+          }
+        ],
+        "note": "Prices are before tax."
+      }
+    },
+    {
+      "type": "bakery-hours",
+      "title": "Bakery hours and where to find it",
+      "description": "A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Grove-green band; the week's table on the left with today's row lit, the place and phone on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "hours",
+      "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "todayLabel",
+          "kind": "text",
+          "label": "Tag on today's row",
+          "required": true,
+          "max": 12
+        },
+        {
+          "name": "days",
+          "kind": "list",
+          "label": "The seven days, Monday first. Write the hours as \"6:30 am to 2 pm\", or \"Closed\".",
+          "required": true,
+          "items": {
+            "min": 7,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Day",
+            "required": true,
+            "fields": [
+              {
+                "name": "day",
+                "kind": "text",
+                "label": "Day",
+                "required": true,
+                "max": 12
+              },
+              {
+                "name": "hours",
+                "kind": "text",
+                "label": "Hours",
+                "required": true,
+                "max": 24
+              }
+            ]
+          }
+        },
+        {
+          "name": "hoursNote",
+          "kind": "text",
+          "label": "Words under the table",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "findHeading",
+          "kind": "text",
+          "label": "Heading for where to find us",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "findText",
+          "kind": "text",
+          "label": "Where to find us (the city and parking, no street address)",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "heading": "Hours",
+        "todayLabel": "Today",
+        "days": [
+          {
+            "day": "Monday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Tuesday",
+            "hours": "Closed"
+          },
+          {
+            "day": "Wednesday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Thursday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Friday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Saturday",
+            "hours": "7 am to 3 pm"
+          },
+          {
+            "day": "Sunday",
+            "hours": "7 am to 3 pm"
+          }
+        ],
+        "hoursNote": "Bread sells out some days.",
+        "findHeading": "Find us",
+        "findText": "We're in Fullerton, with parking nearby.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        }
+      }
+    },
+    {
+      "type": "bakery-order",
+      "title": "Bakery order-ahead form",
+      "description": "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The rules and a photo beside a white card holding the form; two radio cards choose the kind of order. They stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; steppers and chips answer presses.",
+        "signature": null
+      },
+      "fixedAnchor": "order",
+      "interactive": "The form, its running total and its pickup days run in the browser; nothing is sent. The phone link works without JavaScript.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "rules",
+          "kind": "list",
+          "label": "The rules, plainly",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Rule",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Rule",
+                "required": true,
+                "max": 100
+              }
+            ]
+          }
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo of a box of pastries",
+          "required": false,
+          "shape": "3:2"
+        },
+        {
+          "name": "cutoffHour",
+          "kind": "number",
+          "label": "Pre-order cutoff: the hour of the day before, on a 24-hour clock (14 is 2 pm)",
+          "required": true,
+          "min": 8,
+          "max": 20
+        },
+        {
+          "name": "typeLegend",
+          "kind": "text",
+          "label": "Question above the two kinds of order",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "preorderName",
+          "kind": "text",
+          "label": "Pickup pre-order, name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "preorderHint",
+          "kind": "text",
+          "label": "Pickup pre-order, one line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "cateringName",
+          "kind": "text",
+          "label": "Catering, name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "cateringHint",
+          "kind": "text",
+          "label": "Catering, one line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "itemsLegend",
+          "kind": "text",
+          "label": "Heading above the items",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Items to order ahead",
+          "required": true,
+          "items": {
+            "min": 4,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Item",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "price",
+                "kind": "text",
+                "label": "Price, such as $4.75",
+                "required": true,
+                "max": 8
+              }
+            ]
+          }
+        },
+        {
+          "name": "totalLabel",
+          "kind": "text",
+          "label": "Word before the total",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "dayLegend",
+          "kind": "text",
+          "label": "Pickup day, heading",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "dayHint",
+          "kind": "text",
+          "label": "Pickup day, words under the heading",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "closedTag",
+          "kind": "text",
+          "label": "Tag on a day we are closed",
+          "required": true,
+          "max": 12
+        },
+        {
+          "name": "lateTag",
+          "kind": "text",
+          "label": "Tag on a day past the cutoff",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "timeLabel",
+          "kind": "text",
+          "label": "Pickup time, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "timeChoose",
+          "kind": "text",
+          "label": "Time list, first choice",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "timeWait",
+          "kind": "text",
+          "label": "Time list before a day is picked",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "nameLabel",
+          "kind": "text",
+          "label": "Name, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "phoneLabel",
+          "kind": "text",
+          "label": "Phone, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "noteLabel",
+          "kind": "text",
+          "label": "Note, label",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "submitPreorder",
+          "kind": "text",
+          "label": "Pickup order, button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "countLabel",
+          "kind": "text",
+          "label": "Head count, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "countHelp",
+          "kind": "text",
+          "label": "Head count, help",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "dateLabel",
+          "kind": "text",
+          "label": "Catering date, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "dateHelp",
+          "kind": "text",
+          "label": "Catering date, help",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "cateringTimeLabel",
+          "kind": "text",
+          "label": "Catering time, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "kindsLegend",
+          "kind": "text",
+          "label": "Kind of spread, heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "kinds",
+          "kind": "list",
+          "label": "Kinds of spread",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Kind",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Kind",
+                "required": true,
+                "max": 30
+              }
+            ]
+          }
+        },
+        {
+          "name": "detailsLabel",
+          "kind": "text",
+          "label": "Details, label",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "emailLabel",
+          "kind": "text",
+          "label": "Email, label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "submitCatering",
+          "kind": "text",
+          "label": "Catering request, button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "preorderDoneTitle",
+          "kind": "text",
+          "label": "Pickup order, success heading",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "cateringDoneTitle",
+          "kind": "text",
+          "label": "Catering request, success heading",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "summaryHeading",
+          "kind": "text",
+          "label": "Heading above the summary",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "newOrder",
+          "kind": "text",
+          "label": "Start again, button",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "stepperFewer",
+          "kind": "text",
+          "label": "Read aloud on the minus button; {item} is the item",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "stepperMore",
+          "kind": "text",
+          "label": "Read aloud on the plus button; {item} is the item",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "errors",
+          "kind": "object",
+          "label": "Error messages",
+          "required": true,
+          "fields": [
+            {
+              "name": "items",
+              "kind": "text",
+              "label": "No items",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "day",
+              "kind": "text",
+              "label": "No pickup day",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "time",
+              "kind": "text",
+              "label": "No time",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "name",
+              "kind": "text",
+              "label": "No name",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "phone",
+              "kind": "text",
+              "label": "Phone number too short",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "email",
+              "kind": "text",
+              "label": "Email does not look right",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "count",
+              "kind": "text",
+              "label": "Head count out of range",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "date",
+              "kind": "text",
+              "label": "Date too soon or missing",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "closed",
+              "kind": "text",
+              "label": "Date on a day we are closed",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "kinds",
+              "kind": "text",
+              "label": "No kind of spread",
+              "required": true,
+              "max": 80
+            }
+          ]
+        }
+      ],
+      "example": {
+        "heading": "Order ahead",
+        "intro": "Skip the line for your pickup, or ask us to cater a group.",
+        "rules": [
+          {
+            "text": "Pickup orders by 2 pm the day before."
+          },
+          {
+            "text": "Catering needs three days' notice."
+          }
+        ],
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "cutoffHour": 14,
+        "typeLegend": "What are you ordering?",
+        "preorderName": "Pickup pre-order",
+        "preorderHint": "Ready when you walk in.",
+        "cateringName": "Catering for a group",
+        "cateringHint": "For ten people or more.",
+        "itemsLegend": "What would you like?",
+        "items": [
+          {
+            "name": "Morning bun",
+            "price": "$4.75"
+          },
+          {
+            "name": "Butter croissant",
+            "price": "$4.25"
+          },
+          {
+            "name": "Country rye",
+            "price": "$11"
+          },
+          {
+            "name": "Focaccia slab",
+            "price": "$6"
+          }
+        ],
+        "totalLabel": "Total",
+        "dayLegend": "Pickup day",
+        "dayHint": "Tomorrow through next week.",
+        "closedTag": "closed",
+        "lateTag": "too late",
+        "timeLabel": "Pickup time",
+        "timeChoose": "Choose a time",
+        "timeWait": "Pick a day first",
+        "nameLabel": "Name",
+        "phoneLabel": "Phone",
+        "noteLabel": "Anything we should know? (optional)",
+        "submitPreorder": "Send my pickup order",
+        "countLabel": "How many people?",
+        "countHelp": "From 10 to 200.",
+        "dateLabel": "Date",
+        "dateHelp": "At least three days from today.",
+        "cateringTimeLabel": "Time",
+        "kindsLegend": "What kind of spread?",
+        "kinds": [
+          {
+            "text": "Breakfast pastries"
+          },
+          {
+            "text": "Bread and spreads"
+          }
+        ],
+        "detailsLabel": "Details",
+        "emailLabel": "Email",
+        "submitCatering": "Send my catering request",
+        "preorderDoneTitle": "Got it. We'll text you by 4 pm the day before to confirm.",
+        "cateringDoneTitle": "Got it. We'll email you within a day to talk it through.",
+        "summaryHeading": "What you asked for",
+        "newOrder": "Start a new order",
+        "stepperFewer": "One fewer {item}",
+        "stepperMore": "One more {item}",
+        "errors": {
+          "items": "Add at least one item.",
+          "day": "Pick a pickup day.",
+          "time": "Choose a time.",
+          "name": "Tell us your name.",
+          "phone": "Enter a phone number we can text.",
+          "email": "Enter an email address like name@example.com.",
+          "count": "Enter a head count from 10 to 200.",
+          "date": "Pick a date at least three days out.",
+          "closed": "We're closed that day. Pick another.",
+          "kinds": "Choose at least one kind."
+        }
+      }
+    },
+    {
+      "type": "bakery-people",
+      "title": "Bakery who bakes",
+      "description": "Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The wide photo on the left and the words on the right; initials in round stamps. They stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "body",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": true,
+          "max": 420
+        },
+        {
+          "name": "people",
+          "kind": "list",
+          "label": "People, by initials",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Person",
+            "required": true,
+            "fields": [
+              {
+                "name": "initials",
+                "kind": "text",
+                "label": "Initials",
+                "required": true,
+                "max": 6
+              },
+              {
+                "name": "role",
+                "kind": "text",
+                "label": "What they do",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo of flour and dough on the bench",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "heading": "Who bakes",
+        "body": "Two of us run the place.",
+        "people": [
+          {
+            "initials": "J. O.",
+            "role": "Bakes the bread and pastry."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bakery-questions",
+      "title": "Bakery questions",
+      "description": "Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Serif question lines between dotted rules; each opens in place.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 100
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 420
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "A sample question?",
+            "answer": "A sample answer."
+          },
+          {
+            "question": "Another sample question?",
+            "answer": "Another sample answer."
+          },
+          {
+            "question": "A third sample question?",
+            "answer": "A third sample answer."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bakery-footer",
+      "title": "Bakery footer",
+      "description": "The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Dark rye brown with the name in butter-colored serif type and the contact lines in a row.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Bakery name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "hours",
+          "kind": "text",
+          "label": "Hours in a sentence",
+          "required": true,
+          "max": 140
+        },
+        {
+          "name": "allergy",
+          "kind": "text",
+          "label": "Allergy line",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "name": "Example Bakery",
+        "place": "Fullerton, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "hours": "Open every day but Tuesday.",
+        "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
+      }
     }
   ],
   "collections": [

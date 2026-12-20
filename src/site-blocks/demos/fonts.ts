@@ -1,4 +1,4 @@
-import { Figtree, Fraunces, Newsreader, Sora, Work_Sans } from "next/font/google";
+import { Figtree, Fraunces, Newsreader, Playfair_Display, Sora, Work_Sans } from "next/font/google";
 
 // One display font per sample site, from the curated list in src/brand/fonts.ts (docs/demos.md). Declared only here and
 // added by DemoPage to its wrapper for that demo alone, so Huston Logic's own pages never load them. `preload: false`:
@@ -55,10 +55,22 @@ export const demoHomeServicesBody = Figtree({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+/** Navel & Rye Bakehouse: Playfair Display at the heavy weights, for the sign, headlines and menu section names. */
+export const demoBakery = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  style: ["normal"],
+  variable: "--demo-font-bakery",
+  display: "swap",
+  preload: false,
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
 /** The class names that put a demo's font variables on its wrapper. */
 export const DEMO_FONT_CLASSES: Record<string, string> = {
   therapy: demoTherapy.variable,
   fitness: demoFitness.variable,
   engineering: demoEngineering.variable,
   "home-services": `${demoHomeServices.variable} ${demoHomeServicesBody.variable}`,
+  bakery: demoBakery.variable,
 };

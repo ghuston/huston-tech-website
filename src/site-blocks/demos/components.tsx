@@ -46,6 +46,15 @@ import { EngineeringEngineerBlock } from "./engineering/engineer/EngineeringEngi
 import { EngineeringChecklistBlock } from "./engineering/checklist/EngineeringChecklistBlock";
 import { EngineeringProposalBlock } from "./engineering/proposal/EngineeringProposalBlock";
 import { EngineeringFooterBlock } from "./engineering/footer/EngineeringFooterBlock";
+import { BakeryHeaderBlock } from "./bakery/header/BakeryHeaderBlock";
+import { BakeryHeroBlock } from "./bakery/hero/BakeryHeroBlock";
+import { BakeryBakeBlock } from "./bakery/bake/BakeryBakeBlock";
+import { BakeryMenuBlock } from "./bakery/menu/BakeryMenuBlock";
+import { BakeryHoursBlock } from "./bakery/hours/BakeryHoursBlock";
+import { BakeryOrderBlock } from "./bakery/order/BakeryOrderBlock";
+import { BakeryPeopleBlock } from "./bakery/people/BakeryPeopleBlock";
+import { BakeryQuestionsBlock } from "./bakery/questions/BakeryQuestionsBlock";
+import { BakeryFooterBlock } from "./bakery/footer/BakeryFooterBlock";
 
 export const demoBlockComponents: Record<string, BlockComponent> = {
   "demo-ribbon": DemoRibbonBlock,
@@ -93,4 +102,13 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "engineering-checklist": EngineeringChecklistBlock,
   "engineering-proposal": EngineeringProposalBlock,
   "engineering-footer": EngineeringFooterBlock,
+  "bakery-header": BakeryHeaderBlock,
+  "bakery-hero": BakeryHeroBlock,
+  "bakery-bake": BakeryBakeBlock,
+  "bakery-menu": BakeryMenuBlock,
+  "bakery-hours": BakeryHoursBlock,
+  "bakery-order": BakeryOrderBlock,
+  "bakery-people": BakeryPeopleBlock,
+  "bakery-questions": BakeryQuestionsBlock,
+  "bakery-footer": BakeryFooterBlock,
 };
