@@ -17,17 +17,17 @@ Updated 2026-12-20 (the photo run; the folded stack #106 is merged).
   Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
   list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
   logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
-  photo PR (editor off). It passed in CI until about 00:20 UTC on 20 December and fails every run since, when the runners got
-  faster; the CI snapshot shows the tap on "Use my business name instead" never reached its button (no save, no error). It
+  photo PR (editor off). It passed in CI until about 00:20 UTC on 20 December, then failed 3 of the next 6 runs on faster
+  runners; the CI snapshot shows the tap on "Use my business name instead" never reached its button (no save, no error). It
   never fails here (about 150 local runs; this machine is slower than CI). Likely cause, unproven: CI's newer Chrome reads
-  the last two taps, both at the screen's centre well under 300 ms apart, as one double tap. Nothing changed for it yet.
+  the last two taps, both at the screen's centre well under 300 ms apart, as one double tap. Not changed yet (Needs Grant 16).
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** none placed yet. Unsplash and Pexels refuse automated downloads with a browser check, so every photo slot still shows its placeholder: the sample sites their own drawings, and the blog post leaves the photo out. The open pull request from this run makes the pages look finished meanwhile (Needs Grant 14).
-- **Stop queue:** the real editor and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
+- **Photos:** none placed yet. Unsplash and Pexels refuse automated downloads with a browser check, so every photo slot still shows its placeholder: the sample sites their own drawings, and the blog post leaves the photo out. #108 made the pages look finished meanwhile (Needs Grant 14).
+- **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
 
@@ -49,30 +49,15 @@ In order:
 6. **Turn on the real editor and the real AI: one checklist, in this order.** Values go into `site.config.ts` or a
    `wrangler` prompt, never into chat, a PR or a log. Ask a run to do the `site.config.ts` edits once you give it the
    non-secret values. Template steps: `docs/EDITING.md` a to l, "Set it up on one site", "The ask box", "The sign-in link".
-   - 6.1 **GitHub App.** github.com, your picture, Settings, Developer settings, GitHub Apps, New GitHub App (on `ghuston`).
-     Name `Huston Logic editor`, homepage `https://hustonlogic.com`, untick Webhook "Active". Repository permissions:
-     Contents, Pull requests, Issues = Read and write; Checks, Metadata = Read-only; nothing else. "Only on this account".
-     Create. Write down the **App ID** (top of the App page). Under Private keys press Generate: a `.pem` downloads.
-     Install App, "Only select repositories", `huston-tech-website` only. **Installation id** = the number at the end of
-     the installation settings URL. **Bot login** = `<slug>[bot]` (slug is in `github.com/apps/<slug>`).
+   - 6.1, 6.3, 6.4 and 6.7 are done (the editor went on in #107); their steps moved to `docs/history/STATUS-history.md`.
    - 6.2 `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/key.pem`, then delete the `.pem`. You see
      "Success! Uploaded secret". Production only.
-   - 6.3 `npx wrangler kv namespace create OAUTH_KV` and `npx wrangler kv namespace create EDITOR_KV`. Each prints a
-     32-character id: write both down (not secrets).
-   - 6.4 **Cloudflare Access.** Dashboard, Zero Trust, Access, Applications, Add, Self-hosted. Name `Huston Logic owner`,
-     domain `hustonlogic.com`, path `owner`. Login method One-time PIN. One Allow policy, Include = your email(s) only.
-     Save, copy the **AUD tag**; the **team name** is the part before `.cloudflareaccess.com`. Do not protect `/mcp`,
-     `/oauth` or `/.well-known`.
    - 6.5 *Optional, easier sign-in (the build 9 design; its "two decisions" section is not in this repo's EDITING.md, so
      check the screen names as you go).* In the same Access application set Session duration to 1 month (you then
      sign in about once a month). For a passkey: Zero Trust, Settings, Authentication, Login methods, add Google, and
      keep a passkey on that Google account; the owner list stays the gate. Skipping both costs only a code per visit.
    - 6.6 **Repo.** GitHub `ghuston/huston-tech-website`: Settings, General, turn on Allow auto-merge; Issues, Labels, New
      label `owner-request`; Watch, All activity.
-   - 6.7 **Turn the editor on (PR).** Fill `editor` in `site.config.ts`: `ownerEmails`, `access.teamDomain`, `access.aud`,
-     `github.owner` `ghuston`, `github.repo` `huston-tech-website`, `appId`, `installationId`, `botLogin`,
-     `workersSubdomain` `granthuston7`, `kv.oauth`, `kv.editor` (`rateLimitId` is already `2103`); `enabled: true` last;
-     `npm run sync:config`, `npm run check:config`, PR, merge. You see the production deploy go green.
    - 6.8 **Footer sign-in link (small PR after 6.7; it needs `enabled` first).** `editor.signInLink: true`,
      `npm run sync:config`, PR, merge. The footer then shows "Site owner? Sign in"; a preview never shows it.
    - 6.9 **Check the editor.** Open `https://hustonlogic.com/owner`, sign in with the emailed code, add the Claude
@@ -132,7 +117,7 @@ In order:
 - hustonlogic.com shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
-- The site editor, photo uploads, collections and owner-built forms are in place on hustonlogic.com but switched off.
+- The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
