@@ -42,7 +42,14 @@ describe("indexPath and formatDate", () => {
 describe("postJsonLd", () => {
   it("carries the real dates and address only", () => {
     const data = postJsonLd({ url: "https://x.test/blog/a", title: "A post", date: "2026-03-27", updated: "2026-04-02" });
-    assert.deepEqual(data, { "@context": "https://schema.org", "@type": "BlogPosting", headline: "A post", datePublished: "2026-03-27", dateModified: "2026-04-02", url: "https://x.test/blog/a" });
+    assert.deepEqual(data, { "@context": "https://schema.org", "@type": "BlogPosting", headline: "A post", datePublished: "2026-03-27", dateModified: "2026-04-02", url: "https://x.test/blog/a", mainEntityOfPage: "https://x.test/blog/a" });
+  });
+  it("adds the author and publisher the caller gives, and nothing else", () => {
+    const data = postJsonLd({ url: "https://x.test/blog/a", title: "A post", date: "2026-03-27", author: { name: "A Person", url: "https://x.test/about" }, publisher: { name: "A Business", url: "https://x.test" } });
+    assert.deepEqual(data?.["author"], { "@type": "Person", name: "A Person", url: "https://x.test/about" });
+    assert.deepEqual(data?.["publisher"], { "@type": "Organization", name: "A Business", url: "https://x.test" });
+    assert.equal(data?.["image"], undefined);
+    assert.equal(data?.["aggregateRating"], undefined);
   });
   it("leaves out dateModified when the post was not updated", () => {
     assert.equal(postJsonLd({ url: "u", title: "A post", date: "2026-03-27" })?.["dateModified"], undefined);

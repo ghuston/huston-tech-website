@@ -21,11 +21,11 @@ export function InsightsIndexBlock({ content, items }: BlockProps<ContentOf<type
               const active = index === 0;
               return (
                 <li
-                  key={category}
+                  key={index}
                   aria-current={active ? "true" : undefined}
                   className={`inline-flex min-h-11 items-center font-ui text-chip font-medium ${active ? "underline decoration-rust decoration-link underline-offset-third-em" : "text-ink-2"}`}
                 >
-                  {category}
+                  {category.text}
                 </li>
               );
             })}

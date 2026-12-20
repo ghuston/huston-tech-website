@@ -2,14 +2,14 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
-import { HOME_HEADING_LABEL, HOME_HEADING_SECTION, HOME_HEADLINE, HOME_HEADLINE_SHEET } from "./site-home";
-import { JPEG, assets, axeClean, chooseFile, headline, openScreen, order, pageFiles, press, rigs, routeOwner, sheet, startWords, tile, webkitHeaders, type OwnerRig } from "./edit-sheet-support";
+import { FIRST_BLOCK, firstTextOf, HEADLINE, assets, axeClean, chooseFile, headline, HEADLINE_BLOCK_TITLE, HEADLINE_LABEL, HEADLINE_SHEET, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated } from "./edit-sheet-support";
 
 // Edit mode build 5 in a real browser (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md), as the sheet shows it since
 // build 6 (big one-word tiles, a screen for each): one tap opens one sheet from the bottom; words are typed in a card at the top on a touch screen and in place with a mouse; photos, sections, the page and the
 // close paths all work from the sheet. Every /owner/** request is answered by the real Worker route code over the editor's fakes,
 // as in edit-mode.spec.ts. The phone project runs at 390 by 844 with touch; the desktop project uses the mouse. The same file runs
 // in WebKit at 390 wide (`npm run test:sheet`).
+const WORDS = "Fresh bread baked every morning in town";
 
 const setCookie = (context: { addCookies(cookies: { name: string; value: string; url: string }[]): Promise<void> }): Promise<void> => context.addCookies([{ name: "hl_edit", value: "1", url: "http://localhost:4822" }]);
 
@@ -31,9 +31,10 @@ test.describe("the tap sheet on the home page", () => {
   let rig: OwnerRig;
   test.beforeEach(async ({ page, context, browserName }, testInfo) => {
     if (testInfo.project.name !== "desktop") await page.setViewportSize({ width: 390, height: 844 });
-    // This site's Home headline already has real words (the template's held a [[placeholder]], which a suggestion never offers),
-    // so the fake AI has something to shorten.
-    rig = await (await rigs()).makeOwnerRig(pageFiles(), { assets, ai: {} });
+    // The template's page files hold [[placeholders]], which a suggestion never offers; the Worker's copy of the home page has real
+    // words for the headline, so the fake AI has something to shorten (the page's HTML still shows the placeholder until it is changed).
+    const files = withHeadline(pageFiles(), WORDS);
+    rig = await makeRig(files, { assets, ai: {} });
     await setCookie(context);
     await webkitHeaders(page, browserName);
     await routeOwner(page, rig);
@@ -51,19 +52,20 @@ test.describe("the tap sheet on the home page", () => {
     const node = headline(page);
     await expect(node).toHaveAttribute("tabindex", "0");
     await press(node, mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     await expect(node).toHaveAttribute("data-hl-target", "");
     // The first screen is tiles: Text first, then the grid, then the ask row.
     await expect(tile(dlg, "Text")).toBeFocused();
-    for (const name of ["Section", "Page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
+    for (const name of ["Section", "Switch page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
     await expect(tile(dlg, "Files")).toBeVisible();
-    await expect(dlg.getByRole("button", { name: "Ask for something else" })).toBeVisible();
+    await expect(dlg.getByRole("textbox", { name: "Ask for a change" })).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Close" })).toBeVisible();
-    // The tapped thing sits above the sheet, not under it, and the sheet is about half the screen at most.
+    // The tapped thing sits above the sheet, not under it (beside the side panel on a wide screen), and the sheet is about half the screen at most.
     const box = await node.boundingBox();
     const sheetBox = await dlg.boundingBox();
-    expect(box!.y + box!.height).toBeLessThanOrEqual(sheetBox!.y + 1);
+    if (page.viewportSize()!.width >= 1024) expect(box!.x + box!.width).toBeLessThanOrEqual(sheetBox!.x + 1);
+    else expect(box!.y + box!.height).toBeLessThanOrEqual(sheetBox!.y + 1);
     if (mobile) expect(sheetBox!.height).toBeLessThanOrEqual(844 * 0.52 + 1);
     await axeClean(page);
 
@@ -77,9 +79,9 @@ test.describe("the tap sheet on the home page", () => {
     await press(sheet(page).getByRole("button", { name: "Change the words", exact: true }), mobile);
     await expect(page.locator("dialog.sheet")).toBeHidden();
     if (mobile) {
-      const card = sheet(page, HOME_HEADING_LABEL);
+      const card = page.getByRole("dialog", { name: HEADLINE_SHEET });
       await expect(card).toBeVisible();
-      const ta = card.getByRole("textbox", { name: HOME_HEADING_LABEL });
+      const ta = card.getByRole("textbox", { name: HEADLINE.label });
       await expect(ta).toBeFocused();
       await axeClean(page);
       await ta.fill("Fresh words for the top");
@@ -92,7 +94,7 @@ test.describe("the tap sheet on the home page", () => {
       await card.getByRole("button", { name: "Done" }).tap();
       await expect(card).toBeHidden();
     } else {
-      await expect(page.locator(`[contenteditable][aria-label="${HOME_HEADING_LABEL}"]`)).toBeFocused();
+      await expect(page.locator(`[contenteditable][aria-label="${HEADLINE.label}"]`)).toBeFocused();
       await page.keyboard.press("Control+A");
       await page.keyboard.type("Fresh words for the top");
       await page.keyboard.press("Enter");
@@ -128,9 +130,9 @@ test.describe("the tap sheet on the home page", () => {
     await expect(tile(dlg, "Image")).toHaveCount(0);
     await expect(tile(dlg, "Section")).toBeVisible();
     await expect(dlg.getByRole("button", { name: "Send this to Huston Logic" })).toBeVisible();
-    await expect(dlg.getByRole("button", { name: "Ask for something else" })).toBeVisible();
-    await press(tile(dlg, "Page"), mobile);
-    await expect(sheet(page, "Page")).toBeVisible();
+    await expect(dlg.getByRole("textbox", { name: "Ask for a change" })).toBeVisible();
+    await press(tile(dlg, "Switch page"), mobile);
+    await expect(sheet(page, "Switch page")).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
@@ -143,10 +145,10 @@ test.describe("the tap sheet on the home page", () => {
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const before = await order(page);
 
-    // New, then Section: the picker is a screen of the same sheet. On this site the top section's headline is tapped, so the new
-    // section goes right after the top one.
-    await press(page.locator(HOME_HEADLINE).first(), mobile);
-    const top = sheet(page, HOME_HEADLINE_SHEET);
+    // New, then Section: the picker is a screen of the same sheet.
+    // From the top section's own words, so the new section lands right after the top one.
+    await press(page.locator(firstTextOf(FIRST_BLOCK).selector).first(), mobile);
+    const top = sheet(page);
     await openScreen(page, top, "New", mobile);
     await press(sheet(page, "New").getByRole("button", { name: "Section", exact: true }), mobile);
     await expect(page.getByRole("dialog")).toHaveCount(1);
@@ -164,7 +166,7 @@ test.describe("the tap sheet on the home page", () => {
     const fresh = page.locator('[data-hl-sect="new"] [data-hl-f]').first();
     await fresh.scrollIntoViewIfNeeded();
     await press(fresh, mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     const screen = await openScreen(page, dlg, "Section", mobile);
     // The section was added right after the top one, so it can go down but not up.
@@ -191,7 +193,7 @@ test.describe("the tap sheet on the home page", () => {
     const kept = (): Promise<number | undefined> => page.evaluate(() => (window as unknown as { __kept?: number }).__kept);
     const open = async (): Promise<Locator> => {
       await press(headline(page), mobile);
-      const dlg = sheet(page, "Headline");
+      const dlg = sheet(page, HEADLINE_SHEET);
       await expect(dlg).toBeVisible();
       return dlg;
     };
@@ -212,8 +214,9 @@ test.describe("the tap sheet on the home page", () => {
     expect(await kept()).toBe(1);
     expect(new URL(page.url()).pathname).toBe("/");
 
-    // After all those, the next open still works, and a swipe down on the handle closes it.
+    // After all those, the next open still works, and a swipe down on the handle closes it (the side panel on a wide screen has no handle to drag).
     dlg = await open();
+    if (page.viewportSize()!.width >= 1024) return;
     const head = dlg.locator(".shead");
     const hb = await head.boundingBox();
     await page.mouse.move(hb!.x + hb!.width / 2, hb!.y + 20);
@@ -229,7 +232,7 @@ test.describe("the tap sheet on the home page", () => {
     await page.goto("/");
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
     await press(headline(page), mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     const sheetTop = (await dlg.boundingBox())!.y;
     // A spot above the sheet that is not the headline: the top of the page, which is the header.
@@ -242,7 +245,8 @@ test.describe("the tap sheet on the home page", () => {
     test.skip(target === null, "no header control above the sheet at this size");
     await page.mouse.click(target!.x, target!.y);
     await expect(page.getByRole("dialog")).toHaveCount(1);
-    await expect(sheet(page, /^(Link|Edit)$/)).toBeVisible();
+    // The header's home link is the business name now (build 7, R1): it opens its own sheet.
+    await expect(sheet(page, /^(Link|Edit|Words)$/)).toBeVisible();
   });
 
   test("the keyboard reaches each section through its quiet mark", async ({ page }) => {
@@ -301,7 +305,7 @@ test.describe("the tap sheet on the home page", () => {
     await page.goto("/");
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
     await press(headline(page), true);
-    await openScreen(page, sheet(page, "Headline"), "Text", true);
+    await openScreen(page, sheet(page, HEADLINE_SHEET), "Text", true);
     const chips = sheet(page, "Text").locator("button.chip");
     await expect(chips).toHaveCount(4);
     const boxes = await chips.evaluateAll((all) =>
@@ -325,15 +329,16 @@ test.describe("the tap sheet on the home page", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await press(headline(page), mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     const text = await openScreen(page, dlg, "Text", mobile);
     await press(text.getByRole("button", { name: "Rewrite it for me" }), mobile);
-    const ask = page.getByRole("dialog", { name: "Something else" });
-    await expect(ask.getByText(`About: This headline, in ${HOME_HEADING_SECTION}`)).toBeVisible();
+    const ask = sheet(page);
+    await expect(ask.getByText(`About: this ${HEADLINE_LABEL.toLowerCase()}`)).toBeVisible();
     await expect(ask.getByRole("textbox")).toBeFocused();
     await axeClean(page);
     await ask.getByRole("textbox").fill("which days");
     await ask.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(sheet(page, "Something else").getByText(`About: This ${HEADLINE_LABEL.toLowerCase()}, in ${HEADLINE_BLOCK_TITLE}`)).toBeVisible();
     await expect(ask.getByText("Which days are you closed?")).toBeVisible();
     await ask.getByRole("textbox").fill("Dec 24 and 25");
     await ask.getByRole("button", { name: "Send", exact: true }).click();
@@ -355,7 +360,7 @@ test.describe("the tap sheet on the home page", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     await press(headline(page), mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     const text = await openScreen(page, dlg, "Text", mobile);
     await expect(text.getByRole("group", { name: "Suggestions" })).toBeVisible();
     await expect(text.getByRole("button", { name: "Punchier" })).toBeVisible();
@@ -364,8 +369,8 @@ test.describe("the tap sheet on the home page", () => {
     await expect(refused.getByText("This is already short.")).toBeVisible();
     await press(refused.getByRole("button", { name: "Back" }), mobile);
     // Back always returns to the tiles, with focus on the tile that opened the screen.
-    await expect(tile(sheet(page, "Headline"), "Text")).toBeFocused();
-    await openScreen(page, sheet(page, "Headline"), "Text", mobile);
+    await expect(tile(sheet(page, HEADLINE_SHEET), "Text")).toBeFocused();
+    await openScreen(page, sheet(page, HEADLINE_SHEET), "Text", mobile);
     await press(sheet(page, "Text").getByRole("button", { name: "Shorter" }), mobile);
     const view = page.getByRole("dialog", { name: "Shorter" });
     await expect(view.getByText("Pick one")).toBeVisible();
@@ -391,11 +396,11 @@ test.describe("the tap sheet on the home page", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const node = headline(page);
-    const first = (await node.innerText()).split(/\s+/).slice(0, 3).join(" ");
+    const first = WORDS.split(/\s+/).slice(0, 3).join(" ");
     const left = await creditsLeft(page);
 
     await press(node, mobile);
-    const dlg = await openScreen(page, sheet(page, "Headline"), "Text", mobile);
+    const dlg = await openScreen(page, sheet(page, HEADLINE_SHEET), "Text", mobile);
     await expect(dlg.getByRole("group", { name: "Suggestions" })).toBeVisible();
     await press(dlg.getByRole("button", { name: "Shorter" }), mobile);
     // The sheet is one dialog whose name follows its view: this one is "Shorter".
@@ -424,14 +429,14 @@ test.describe("the tap sheet on the home page", () => {
     await changeWords(page, node, mobile, "A notypos headline");
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await press(node, mobile);
-    const typos = await openScreen(page, sheet(page, "Headline"), "Text", mobile);
+    const typos = await openScreen(page, sheet(page, HEADLINE_SHEET), "Text", mobile);
     await press(typos.getByRole("button", { name: "Fix typos" }), mobile);
     const view = sheet(page, "Fix typos");
     await expect(view.getByText("No typos found.")).toBeVisible();
     await expect(view.locator("button.opt2")).toHaveCount(0);
     await axeClean(page);
     await press(view.getByRole("button", { name: "Back" }), mobile);
-    await expect(sheet(page, "Headline")).toBeVisible();
+    await expect(sheet(page, HEADLINE_SHEET)).toBeVisible();
     await expect(node).toHaveText("A notypos headline");
   });
 
@@ -466,28 +471,31 @@ test.describe("the tap sheet on the home page", () => {
 test.describe("the sheet with the ask box off", () => {
   test("Text types at once, no Suggestions show, and the ask row opens the Send screen", async ({ page, context, browserName }, testInfo) => {
     const mobile = testInfo.project.name !== "desktop";
-    const rig = await (await rigs()).makeOwnerRig(pageFiles(), { assets });
+    const rig = await makeRig(pageFiles(), { assets });
     await setCookie(context);
     await webkitHeaders(page, browserName);
     await routeOwner(page, rig);
     await page.goto("/");
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
     await press(headline(page), mobile);
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(tile(dlg, "Text")).toBeVisible();
     await expect(dlg.getByRole("group", { name: "Suggestions" })).toHaveCount(0);
     await expect(dlg.getByRole("button", { name: "Shorter" })).toHaveCount(0);
-    await openScreen(page, dlg, "Page", mobile);
-    await expect(sheet(page, "Page").getByRole("button", { name: "Ask for a change to this page" })).toHaveCount(0);
+    await openScreen(page, dlg, "Switch page", mobile);
+    await expect(sheet(page, "Switch page").getByRole("button", { name: "Ask for a change to this page" })).toHaveCount(0);
     await axeClean(page);
-    await press(sheet(page, "Page").getByRole("button", { name: "Back", exact: true }), mobile);
-    await openScreen(page, dlg, "Ask for something else", mobile, "Send this to Huston Logic");
+    await press(sheet(page, "Switch page").getByRole("button", { name: "Back", exact: true }), mobile);
+    await dlg.getByLabel("Ask for a change").fill("Please change this.");
+    await press(dlg.getByRole("button", { name: "Send", exact: true }), mobile);
+    await press(dlg.getByRole("button", { name: "Send this to Huston Logic", exact: true }), mobile);
+    await expect(sheet(page, "Send this to Huston Logic")).toBeVisible();
     await axeClean(page);
     await press(sheet(page, "Send this to Huston Logic").getByRole("button", { name: "Back", exact: true }), mobile);
     // Text, with the ask box off, goes straight to typing.
     await press(tile(dlg, "Text"), mobile);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    if (mobile) await expect(page.getByRole("dialog", { name: HOME_HEADING_LABEL }).getByRole("textbox")).toBeFocused();
+    if (mobile) await expect(page.getByRole("dialog", { name: HEADLINE_SHEET }).getByRole("textbox")).toBeFocused();
     else await expect(page.locator("[contenteditable]")).toBeFocused();
   });
 });
@@ -516,12 +524,13 @@ test("a photo: Swap photo opens the chooser, then the description is required an
   const cta = contents.find((entry) => entry.type === "closing-cta")!;
   const demo = { path: "/edit-demo", title: "Edit demo", description: "A page made to try Edit mode.", status: "live", blocks: [hero, photo, cta] };
   const src = (photo.content.image as { src: string }).src;
-  const rig = await (await rigs()).makeOwnerRig({ ...pageFiles(), "src/content/pages/edit-demo.json": JSON.stringify(demo, null, 2) + "\n", [`public${src}`]: "image-bytes" });
+  const rig = await makeRig({ ...pageFiles(), "src/content/pages/edit-demo.json": JSON.stringify(demo, null, 2) + "\n", [`public${src}`]: "image-bytes" });
   // No hl_edit cookie: the editor is loaded by hand, after the showcase is rearranged into a page of three sections.
   await webkitHeaders(page, browserName);
   await routeOwner(page, rig);
   await page.goto("/blocks");
   await page.waitForLoadState("networkidle");
+  await page.waitForFunction(blocksHydrated);
   await page.evaluate(() => {
     const heroWrap = document.querySelector('[data-block="hero"][data-hl-b]')!;
     const root = heroWrap.parentElement!;

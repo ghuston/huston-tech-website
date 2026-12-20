@@ -1,0 +1,54 @@
+/* The sample sites' shared motion (docs/demos.md, "Motion"). A demo picks a style by attribute: data-arrive="fade", "rise"
+   or "slide", and staggers children with data-arrive-step="1" to "8". DemoMotion.tsx adds data-arrived once the element is
+   in view. Every start frame is behind html.demo-arrive (set in <head> before first paint) and no-preference motion, so without
+   JavaScript, or under reduced motion, everything shows in its end state. Each demo tunes the feel with variables on its
+   [data-demo] wrapper: --demo-arrive-duration (600ms), --demo-arrive-ease (the site's ease), --demo-arrive-stagger (70ms),
+   --demo-arrive-distance (20px), --demo-lift-shadow. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.demo-arrive [data-arrive] {
+    transition-property: opacity, transform;
+    transition-duration: var(--demo-arrive-duration, 600ms);
+    transition-timing-function: var(--demo-arrive-ease, var(--ease-site));
+  }
+  html.demo-arrive [data-arrive="fade"]:not([data-arrived]) {
+    opacity: 0;
+  }
+  html.demo-arrive [data-arrive="rise"]:not([data-arrived]) {
+    opacity: 0;
+    transform: translateY(var(--demo-arrive-distance, 20px));
+  }
+  html.demo-arrive [data-arrive="slide"]:not([data-arrived]) {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  html.demo-arrive [data-arrive-step="1"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 1); }
+  html.demo-arrive [data-arrive-step="2"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 2); }
+  html.demo-arrive [data-arrive-step="3"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 3); }
+  html.demo-arrive [data-arrive-step="4"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 4); }
+  html.demo-arrive [data-arrive-step="5"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 5); }
+  html.demo-arrive [data-arrive-step="6"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 6); }
+  html.demo-arrive [data-arrive-step="7"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 7); }
+  html.demo-arrive [data-arrive-step="8"] { transition-delay: calc(var(--demo-arrive-stagger, 70ms) * 8); }
+}
+
+/* Press and hover helpers. Feedback timing is the site's own token. */
+.demo-press,
+.demo-lift {
+  transition: transform var(--duration-feedback) var(--ease-site), box-shadow var(--duration-feedback) var(--ease-site);
+}
+.demo-press:active {
+  transform: translateY(1px) scale(0.99);
+}
+.demo-lift:hover,
+.demo-lift:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--demo-lift-shadow, 0 10px 24px rgb(0 0 0 / 0.14));
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-press:active,
+  .demo-lift:hover,
+  .demo-lift:focus-within {
+    transform: none;
+  }
+}

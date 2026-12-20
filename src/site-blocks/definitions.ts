@@ -6,6 +6,7 @@ import { closingCallDefinition } from "./closing-call/definition.ts";
 import { homeHeroDefinition } from "./home-hero/definition.ts";
 import { homeInstallingDefinition } from "./home-installing/definition.ts";
 import { homeDoorsDefinition } from "./home-doors/definition.ts";
+import { tryShowcaseDefinition } from "./try-showcase/definition.ts";
 import { homeWhyDefinition } from "./home-why/definition.ts";
 import { homeProofDefinition } from "./home-proof/definition.ts";
 import { homeAboutDefinition } from "./home-about/definition.ts";
@@ -29,6 +30,8 @@ import { serviceGroupsDefinition } from "./service-groups/definition.ts";
 import { faqListDefinition } from "./faq-list/definition.ts";
 import { caseStudiesDefinition } from "./case-studies/definition.ts";
 import { agencySnapshotsDefinition } from "./agency-snapshots/definition.ts";
+import { demosIndexDefinition } from "./demos-index/definition.ts";
+import { demoBlockDefinitions } from "./demos/definitions.ts";
 
 export const siteBlocks: AnyBlockDefinition[] = [
   pageHeroDefinition,
@@ -36,6 +39,7 @@ export const siteBlocks: AnyBlockDefinition[] = [
   homeHeroDefinition,
   homeInstallingDefinition,
   homeDoorsDefinition,
+  tryShowcaseDefinition,
   homeWhyDefinition,
   homeProofDefinition,
   homeAboutDefinition,
@@ -59,4 +63,6 @@ export const siteBlocks: AnyBlockDefinition[] = [
   faqListDefinition,
   caseStudiesDefinition,
   agencySnapshotsDefinition,
+  demosIndexDefinition,
+  ...demoBlockDefinitions,
 ];

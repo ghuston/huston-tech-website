@@ -1,11 +1,10 @@
-import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
+import { expect, test, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { HOME_HEADING_POINTER } from "./site-home";
-import { PNG, activate, axeClean, chooseFile, expectNoWrites, headline as heroHeadline, isTouch, openScreen, openSheet, press, sheet, startWords, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { HEADLINE, libraryHeroTitle, HEADLINE_AT, activate, axeClean, chooseFile, expectNoWrites, headline as heroHeadline, HEADLINE_SHEET, isTouch, openScreen, openSheet, OTHER_PAGE, otherPageUrl, PNG, press, sheet, startWords, tile, watch, webkitHeaders, blocksHydrated } from "./edit-sheet-support";
 
 // Try-it mode in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T12): the built site, opened the
 // way a visitor opens it. Nothing here is signed in, and no request may go to the owner's routes or write anything.
@@ -25,9 +24,6 @@ interface EditorJs {
 }
 const EDITOR_JS_PATH = "../../worker/editor/edit-mode/try-it/editor-js";
 const editorJs = (): Promise<EditorJs> => import(EDITOR_JS_PATH) as Promise<EditorJs>;
-
-// The test page is made from the template's library blocks (this site keeps them for the /blocks showcase), so its headline is the library hero's.
-const demoHeadline = (page: Page): Locator => page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
 
 function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<string>): Record<string, unknown> {
   const content = def.example as Record<string, unknown>;
@@ -111,6 +107,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
 
   await page.goto("/blocks");
   await page.waitForLoadState("networkidle");
+  await page.waitForFunction(blocksHydrated);
   await page.evaluate(() => {
     const heroWrap = document.querySelector('[data-block="hero"][data-hl-b]')!;
     const root = heroWrap.parentElement!;
@@ -123,7 +120,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
 
   const bar = page.getByRole("region", { name: "Edit mode demo" });
   await expect(bar.getByText("No changes yet")).toBeVisible();
-  const headline = demoHeadline(page);
+  const headline = libraryHeroTitle(page);
   const original = await headline.innerText();
   const holder = page.locator('[data-block="photo-text"] [data-hl-f="/image"]');
   const img = holder.locator("img");
@@ -191,7 +188,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
   await expect(img).toHaveAttribute("alt", "A tiny test picture");
 
   await Promise.all([page.waitForEvent("load"), activate(page, bar.getByRole("button", { name: "Reset" }), touch)]);
-  await expect(demoHeadline(page)).toHaveText(original);
+  await expect(libraryHeroTitle(page)).toHaveText(original);
   await expect(page.locator('[data-block="photo-text"] [data-hl-f="/image"] img').first()).toHaveAttribute("src", originalSrc!);
   expectNoWrites(seen);
 });
@@ -205,13 +202,17 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   await page.route("**/_try-it/editor.js", (route: Route) => route.fulfill({ status: 200, contentType: "application/javascript", body: script }));
   await page.route("https://challenges.cloudflare.com/**", (route: Route) => route.fulfill({ status: 200, contentType: "text/javascript", body: TURNSTILE_STUB }));
   const sent: Record<string, unknown>[] = [];
+  // The answer waits for the test, so the ask screen (and the check slotted into it) can be looked at while the ask is out.
+  let release: () => void = () => {};
+  const gate = new Promise<void>((resolve) => { release = resolve; });
   await page.route("**/api/try-it/ask", async (route: Route) => {
     if (route.request().method() === "POST") {
       sent.push(route.request().postDataJSON() as Record<string, unknown>);
+      await gate;
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: HOME_HEADING_POINTER, text: "Asked headline" }] }),
+        body: JSON.stringify({ ok: true, outcome: "done", message: "Done.", status: { visitorLeft: 2, siteLeft: false }, changes: [{ pointer: `/blocks/${HEADLINE_AT}/content${HEADLINE.pointer}`, text: "Asked headline" }] }),
       });
       return;
     }
@@ -221,14 +222,14 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   await page.goto("/?try-it");
   const bar = page.getByRole("region", { name: "Edit mode demo" });
   await expect(bar).toBeVisible();
-  // The bar has no Ask button and no credits line any more: asking is the sheet's "Something else" row.
+  // The bar has no Ask button and no credits line any more: asking is the ask line at the top of the sheet.
   await expect(bar.getByRole("button", { name: "Ask", exact: true })).toHaveCount(0);
   const headline = heroHeadline(page);
   await expect.poll(async () => {
-    // Once the demo's status has come back, the ask row opens the ask box; until then it opens the Send screen.
-    const dlg = await openSheet(page, headline, touch, "Headline");
-    await activate(page, tile(dlg, "Ask for something else"), touch);
-    const there = await sheet(page, "Something else").count();
+    // Once the demo's status has come back, the Text tile opens the Text screen (with Rewrite it for me); until then it types at once.
+    const dlg = await openSheet(page, headline, touch, HEADLINE_SHEET);
+    await activate(page, tile(dlg, "Text"), touch);
+    const there = await sheet(page, "Text").count();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
     await expect(headline).not.toHaveAttribute("data-hl-target", /.*/);
@@ -236,25 +237,26 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   }).toBe(1);
   await axeClean(page);
 
-  const top = await openSheet(page, headline, touch, "Headline");
-  await activate(page, tile(top, "Ask for something else"), touch);
-  const dialog = sheet(page, "Something else");
+  await openSheet(page, headline, touch, HEADLINE_SHEET);
+  const dialog = sheet(page);
   await expect(dialog).toBeVisible();
+  await axeClean(page);
+  await dialog.getByLabel("Ask for a change").fill("Make the headline different");
+  await activate(page, dialog.getByRole("button", { name: "Send", exact: true }), touch);
   await expect(dialog.locator("slot[name=hl-try-ts]")).toHaveCount(1);
   await axeClean(page);
-  await dialog.getByLabel("What would you like to change?").fill("Make the headline different");
-  await activate(page, dialog.getByRole("button", { name: "Send", exact: true }), touch);
+  release();
   await expect(dialog).toBeHidden();
 
   expect(sent).toHaveLength(1);
-  // Aimed at the section that was tapped (block 1 of Home, whose heading is the headline here), where the old bar's Ask aimed at the whole page.
-  expect(sent[0]).toMatchObject({ page: "/", block: 1, ask: "Make the headline different", edits: [], token: "test-token-1" });
+  // Aimed at the section that was tapped (block 0), where the old bar's Ask aimed at the whole page.
+  expect(sent[0]).toMatchObject({ page: "/", block: HEADLINE_AT, ask: "Make the headline different", edits: [], token: "test-token-1" });
   await expect(headline).toHaveText("Asked headline");
   await expect(bar.getByText("1 change, only in this tab", { exact: true })).toBeVisible();
   await axeClean(page);
 
   // The demo's asks are used up for today: the sheet says when they are back and offers none.
-  const again = await openSheet(page, headline, touch, "Headline");
+  const again = await openSheet(page, headline, touch, HEADLINE_SHEET);
   await expect(again.getByText("Suggestions are back tomorrow.")).toBeVisible();
   await expect(again.getByRole("group", { name: "Suggestions" })).toHaveCount(0);
   await axeClean(page);
@@ -271,13 +273,13 @@ test("a same-site ?try-it link loads the next page whole, so the demo starts on 
   await webkitHeaders(page, browserName);
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Edit mode demo" })).toHaveCount(0);
-  await page.evaluate(() => {
+  await page.evaluate((path) => {
     const link = document.createElement("a");
-    link.href = "/about?try-it";
+    link.href = `${path}?try-it`;
     link.textContent = "Try the editor";
     document.body.prepend(link);
-  });
+  }, OTHER_PAGE.path);
   await activate(page, page.getByRole("link", { name: "Try the editor" }), touch);
-  await expect(page).toHaveURL(/\/about\?try-it$/);
+  await expect(page).toHaveURL(otherPageUrl("\\?try-it"));
   await expect(page.getByRole("region", { name: "Edit mode demo" })).toBeVisible();
 });

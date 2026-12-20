@@ -4,6 +4,49 @@ Older history moved out of `docs/STATUS.md` on 2026-11-24, unchanged (the Change
 after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs Grant, For the master and the last run.
 PR numbers here are the numbers they had when written.
 
+
+## Last run: the blog, four sample sites, and the owner home (2026-12-14)
+
+Stage 3 of the run of 14 December. Grant moved the base mid-run: everything sits on #95's branch, stacked, and nothing merges
+before #95. Opus lead; Sonnet implementers (blog, groundwork and therapy, fitness, engineering, home services, owner-home port).
+- **#96** the blog (`/blog`, feed, footer link) and its first post, five sourced figures (checked through search: the source sites
+  are refused by this session's network). **#97** `/demos` and four sample sites with their own chrome (a `demo` page option, demo
+  blocks, a form that sends nothing), noindex, placeholders for every photo (Unsplash refused), and a link from Websites. **#98** the
+  template's owner home, handoff guide and monthly note (this site's contact and forms handlers keep one monthly count, inert while
+  the editor is off).
+- **Proof:** `check` and `build:launch` pass at each step of the stack; #96 green on CI (a11y included); each sample site axe-clean
+  at 390 and 1280 with `?try-it` working; Lighthouse 90 to 100 for performance on the samples; an editor-off production build of
+  #98 differs from #97's only in the try-it script (the Owner home button's code, off in the demo).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours (02:50 to about 04:50 UTC), beside stages 1 and 2's last PRs |
+| Commits | about 20 across the three PRs, plus this STATUS |
+| Time in checks | about 1 hour (full checks, launch builds, a11y suites, Lighthouse per sample site) |
+| Time waiting on CI | see the PRs |
+
+
+## Last run: upkeep, a11y race and wrangler (2026-12-13)
+
+Cloud process run, one Sonnet session. Two small fixes, no visitor-facing change.
+
+- **a11y race (old Needs Grant 0):** `scrollInstantly` in `tests/a11y/edit-sheet-support.ts` scrolls with
+  `behavior: "instant"` and waits until `scrollY` rests; `edit-docs.spec.ts` and `edit-mode-tiles.spec.ts` use it before
+  their scans, and the scrolled pass in `site.a11y.spec.ts` does the same at the bottom. No rule or threshold loosened.
+- **ws (old Needs Grant 1, first part):** `wrangler` 4.170.0 to 4.171.0 (2026-12-03, 10 days old), exact pin, lockfile
+  by npm 10.9.9. `ws` is now 8.23.1 everywhere (`npm ls ws`); `npm audit` no longer lists it (4 moderate `glob` left).
+  `worker/worker-configuration.d.ts` was not regenerated: `wrangler types` here rewrites it far beyond the bump.
+- Proof: `npm run check` passes; `WORKERS_CI=1 WORKERS_CI_BRANCH=main npm run build:launch` passes; all 13 production
+  `out/` HTML files are byte-identical to `main`'s after removing per-build ids; 22 of 22 screens identical at 390 and
+  1440. `edit-docs` and `edit-mode-tiles` specs, `--repeat-each=5`: 160 passed; `site.a11y.spec.ts`: 64 passed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 45 minutes to the commits, plus CI |
+| Commits | 3 (the test fix, wrangler, this STATUS) |
+| Time in checks | about 25 minutes (`check:fast` x2, `check`, 2 production builds, the screenshot gate, repeat runs) |
+| Time waiting on CI | in the run summary |
+
 ## Last run: Dependabot alerts (2026-12-13)
 
 Cloud process run, Opus in one session (a two-file change; three review agents, no findings). Alerts read from
@@ -305,3 +348,87 @@ mobile menu (same), plus `check:fast`. The contact Worker path is unchanged from
 | Commits | 24 on the branch, including this file's fix |
 | Time in checks | about 75 minutes, estimated: about 13 full gate runs (build, 24 screenshots, behaviour, `check:fast`) |
 | Time waiting on CI | none in the run: CI starts with the PR, which I did not wait on |
+
+## Record: moved from STATUS.md on 2026-12-14 (unchanged)
+
+## Last run: Edit mode builds 7 to 9 and the showcase film (2026-12-13)
+
+Cloud draft, never merged in the run. The port (builds 7, 8, 9) is in the commits below it; this part adds the film.
+- Ran `npm run showcase:record` on this site's try-it demo (20.0 s, mp4 335 KB, webm 546 KB, poster 57 KB, 939 KB
+  together). The recorder's headline selector now also finds this site's marked `h1` line.
+- New site block `try-showcase` (after the two doors on Home): the film in a token-drawn phone frame, the four steps as a
+  numbered list, a "Try editing this page →" link (only in builds that carry try-it). No autoplay and no loop (AGENTS.md
+  Motion rules): it starts only when Play is pressed; the `<video>` (`preload="none"`, muted) mounts only near the screen;
+  with reduced motion four still pictures show instead. Checks: `check:content`, `check:design`, `check:fast`, a11y on
+  every page with and without reduced motion, `build:launch` (production build) and local Lighthouse.
+- Judgment calls: step 2's words say "sample ask" (the demo AI is off); the film's pictures are fixed files, so Edit mode
+  cannot swap them (listed by `report:fixed-images`).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time, commits | about 1 hour for this part; 2 commits (the film block, this STATUS) |
+| Time in checks, waiting on CI | a11y 3 runs about 3 minutes, `build:launch` 1, Lighthouse all 9 pages about 14 minutes (performance 95 to 100); CI not yet run |
+
+Earlier today (#94, merged, all checks green): the a11y scan race fixed (`scrollInstantly`), `wrangler` 4.171.0 (`ws` 8.23.1); production pages byte-identical, 22 of 22 screens identical, `build:launch` passes.
+- Home shows a short film of the editing demo; it plays only when the visitor presses Play.
+- This repo now follows the site template's docs/PROCESS.md.
+- hustonlogic.com has no blog yet; turning one on needs real words for the blog page first.
+
+## Record: moved from STATUS.md on 2026-12-14 (unchanged)
+
+### Last run: Edit mode build 10 and the showcase redone (2026-12-13 to 14)
+
+Stage 2 of the run "Edit mode build 10". Draft #95, never merged in the run. Opus lead; one Sonnet implementer.
+- **Port:** the template's #84 to #94 (big asks, thin and off; build 10; the a11y run's 13-minute cap and a test server that compresses
+  each file once; the booking specs' hydration wait). Repeated sets became lists of objects (insights categories, services paragraphs and
+  details, service groups, case studies' meta, built, results and screenshots); the Home doors' words became fields, tappable as Text.
+- **Showcase:** "See the AI-accelerated editor in action!", two films recorded here (phone 2.5 MB, computer 3.8 MB with posters, about
+  67 s each, WebVTT captions, a "Read what happens" text version, stills under reduced motion, nothing loaded before Play), the line under
+  both, and "Try it yourself:" with `?try-it=headline|style|sample` (new in the demo, to go back to the template).
+- **The sticky header:** text shows faintly through it on `main` too (97% opaque by design, style guide 7.1). Not changed.
+- **Proof:** CI: check, lighthouse, dependency-review and CodeQL green; a11y passed every test it reached (702) before its cap; `build:launch` passes; `report:changes -- --all`: only Home and `/blocks` differ;
+  Lighthouse Home 96 to 99 performance, 100 accessibility, best practices and SEO.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 3 hours 45 minutes (21:40 to 01:25 UTC), beside two other stages |
+| Commits | 11 plus this STATUS |
+| Time in checks | about 1 hour (full a11y suites on a shared machine, builds, Lighthouse, the films) |
+| Time waiting on CI | about 45 minutes (three CI runs) |
+
+## Record: Needs Grant item 9 moved from STATUS.md on 2026-12-14 (unchanged)
+
+9. **Decide** (none blocks a merge):
+   - Wire the template's payments, booking, quote and visit routes into this site's Worker entry, if this site ever
+     uses them (today they are 404s; their code and tests are in place).
+   - Audit `/blocks` in Lighthouse the template's way (no SEO category)? It changes `lighthouserc.cjs` (no threshold).
+   - Health words in owner-built forms only warn (template rule); AGENTS.md says never ask for health records. Refuse?
+   - Each owner-built form gets its own rate-limit budget per visitor (template design). Keep, or one budget?
+   - The template's example photos in the `/blocks` showcase clash with this site's green (production removes `/blocks`).
+   - Turn the blog on: write `blog.json` (title, description, words), then I port `src/app/(site)/blog/`.
+
+## Moved from STATUS.md on 2026-12-15
+
+## Last run: prices, a readable post, sample sites worth showing (2026-12-14)
+
+Cloud process run from 05:59 UTC, stacked on #98 (nothing merges before #95). Opus lead; Sonnet builders and reviewers.
+- **#99 (A):** a website $750 right now plus hosting from $17 a month on `/services` (Price line, FAQ); the no-price rule
+  gone from AGENTS.md (no price in structured data); BrightLocal's 22% said as the source says; `/insights` 301 to `/blog`;
+  `scripts/preview.mjs` redirects slash forms like Cloudflare does (157 addresses checked both ways).
+- **#100 (B):** the post in five sections with lists, bold figures, a figures block, a bar chart and three photo slots;
+  body parts `figures`, `chart`, photo `slot`; `npm run place:photos` and `photos:list`. CI green.
+- **#101 (C):** the four samples and `/demos` reworked (direction per site, four builders, two screenshot reviews by
+  reviewers who never saw the code); one display font each, arrive-on-scroll layer, designed form controls, 21 photo
+  slots, a signature moment each; `/demos` frames that pan (`npm run demos:previews`). Full a11y suite 772 passed, 0
+  failed; Lighthouse medians 100 on `/demos` and each sample. unsplash.com is refused here: photos are listed in
+  `docs/demo-photos.md`, placeholders until placed.
+- **After the pause (resumed 22:29 UTC):** on #101 the sample sites' arrivals now wait for a class their observer sets, so a
+  failed script hides nothing; and the a11y specs that rebuild `/blocks` wait for hydration (a race that failed 4 times in 10
+  under CI load; 34 of 34 pass now). Stage 4 (site-template #99 to #103) is recorded in that repo's STATUS.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | 05:59 to 08:31 UTC, paused, then 22:29 to about 23:45 UTC |
+| Commits | about 45 on this repo across #99, #100, #101 |
+| Time in checks | about 1.5 hours (full checks, builds, the a11y suite three times, Lighthouse medians) |
+| Time waiting on CI | in parallel with other work; #100 green, #99 and #101 a11y need the owner-only shard fix |

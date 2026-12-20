@@ -30,6 +30,11 @@
         "rule": "Where the page appears in the menu: { label, order, places }."
       },
       {
+        "key": "demo",
+        "required": false,
+        "rule": "Makes the page a sample site (docs/demos.md): { id }, the path must be /demos/<id>. It renders without the site's header and footer, is not indexed, and takes only demo blocks."
+      },
+      {
         "key": "blocks",
         "required": true,
         "rule": "The page's sections, in order: at most 20."
@@ -69,9 +74,14 @@
         "rule": "A lowercase name (letters, digits, hyphens; starts with a letter; at most 40 characters) that links can point to as /page#name. Unique on the page."
       },
       {
+        "key": "hidden",
+        "required": false,
+        "rule": "true hides the section: it stays in the file but visitors do not get it. Leave it out to show the section. Set it with a set on /blocks/<index>/hidden (null shows it again). The editor never hides the page's first section or the contact form."
+      },
+      {
         "key": "content",
         "required": true,
-        "rule": "The block's fields, as listed in its entry."
+        "rule": "The block's fields, as listed in its entry. Any entry of a list of objects may also have \"hidden\": true, which keeps it in the file but not on the page (a list still needs its minimum of entries that are not hidden)."
       }
     ],
     "status": {
@@ -392,18 +402,30 @@
             "max": 8
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 900
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 900
+              }
+            ]
           }
         }
       ],
       "example": {
         "heading": "A short heading that says what this section covers",
         "paragraphs": [
-          "A paragraph of plain text that describes itself.",
-          "A second paragraph, also plain text, that continues the thought."
+          {
+            "text": "A paragraph of plain text that describes itself."
+          },
+          {
+            "text": "A second paragraph, also plain text, that continues the thought."
+          }
         ]
       }
     },
@@ -1068,10 +1090,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 600
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 600
+              }
+            ]
           }
         },
         {
@@ -1089,8 +1119,12 @@
         },
         "heading": "A short heading that says what the photo is about",
         "paragraphs": [
-          "A few sentences that tell the story behind the photo in plain words.",
-          "A second paragraph for the detail a visitor would ask about next."
+          {
+            "text": "A few sentences that tell the story behind the photo in plain words."
+          },
+          {
+            "text": "A second paragraph for the detail a visitor would ask about next."
+          }
         ],
         "action": {
           "label": "A short button label",
@@ -1826,6 +1860,67 @@
       }
     },
     {
+      "type": "event-list",
+      "title": "Events",
+      "description": "The upcoming events from your Events collection, soonest first, each with its day, time, place and a short description. Events that have passed leave the list when the site is next published. Add events in the collection; this block shows them.",
+      "source": "library",
+      "variants": [
+        {
+          "name": "list",
+          "description": "One row per event, divided by soft lines, with its day and time above its name, place and description.",
+          "default": true
+        },
+        {
+          "name": "cards",
+          "description": "The events are cards in a grid, each with its day and time, name, place and description.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "default",
+        "reason": null,
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "help": "Names the list of events for everyone, including screen reader users.",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Intro",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "emptyText",
+          "kind": "text",
+          "label": "Text while there are no events",
+          "help": "Shown when no event is coming up.",
+          "required": true,
+          "max": 160
+        }
+      ],
+      "example": {
+        "heading": "A short heading that introduces the events",
+        "intro": "A sentence about what is coming up.",
+        "emptyText": "No events yet"
+      }
+    },
+    {
       "type": "page-hero",
       "title": "The top of the page",
       "description": "The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.",
@@ -2335,7 +2430,7 @@
         {
           "name": "heading",
           "kind": "text",
-          "label": "Heading",
+          "label": "Headline",
           "required": true,
           "max": 100
         },
@@ -2461,7 +2556,7 @@
     {
       "type": "home-doors",
       "title": "The two doors",
-      "description": "Two ways to start, one card each, taken from the site's two offers. \"Say hello\" in the menu lands here.",
+      "description": "Two ways to start, one card each: the offer's name, a line and a button. \"Say hello\" in the menu lands here.",
       "source": "site",
       "variants": [
         {
@@ -2493,6 +2588,53 @@
           "max": 60
         },
         {
+          "name": "doors",
+          "kind": "list",
+          "label": "Doors",
+          "help": "One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones).",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Door",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Offer name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "line",
+                "kind": "text",
+                "label": "Line under the name",
+                "required": true,
+                "max": 260
+              },
+              {
+                "name": "button",
+                "kind": "text",
+                "label": "Button label",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "href",
+                "kind": "text",
+                "label": "Button address",
+                "help": "Written as /contact?topic=website; the contact form reads the topic.",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        },
+        {
           "name": "tryLink",
           "kind": "action",
           "label": "Link under the doors",
@@ -2503,10 +2645,209 @@
       ],
       "example": {
         "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "A first offer",
+            "line": "One line about the offer, in plain words.",
+            "button": "Start here →",
+            "href": "/contact"
+          },
+          {
+            "name": "A second offer",
+            "line": "One line about the other offer.",
+            "button": "See more →",
+            "href": "/about"
+          }
+        ],
         "tryLink": {
           "label": "Try editing this site →",
           "href": "/?try-it"
         }
+      }
+    },
+    {
+      "type": "try-showcase",
+      "title": "The editing demo videos",
+      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "showcase",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "videos",
+          "kind": "list",
+          "label": "The two videos",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Video",
+            "required": true,
+            "fields": [
+              {
+                "name": "which",
+                "kind": "choice",
+                "label": "Which video",
+                "help": "The recording this entry shows. Huston Logic records them again when the demo changes.",
+                "required": true,
+                "options": [
+                  "phone",
+                  "computer"
+                ]
+              },
+              {
+                "name": "videoLabel",
+                "kind": "text",
+                "label": "Name of the video, for screen readers",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "posterAlt",
+                "kind": "text",
+                "label": "What the picture before Play shows (alt text)",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        },
+        {
+          "name": "rowLabel",
+          "kind": "text",
+          "label": "Name of the sliding row, for screen readers",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "stillAlt",
+          "kind": "text",
+          "label": "Alt text of each still, with {video}, {n}, {total} and {words}",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "typedLabel",
+          "kind": "text",
+          "label": "Words before what a video types in the text version, with {typed}",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "One line under both videos",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "tryHeading",
+          "kind": "text",
+          "label": "Words over the steps",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "The steps to try",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "link",
+                "kind": "action",
+                "label": "Step (a link into the demo)",
+                "help": "An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words.",
+                "required": true,
+                "labelMax": 60
+              }
+            ]
+          }
+        },
+        {
+          "name": "readLabel",
+          "kind": "text",
+          "label": "Words that open the text version of the videos' words",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "heading": "A heading about the demo",
+        "videos": [
+          {
+            "which": "phone",
+            "videoLabel": "Video: editing a page on a phone",
+            "posterAlt": "What the picture before Play shows"
+          },
+          {
+            "which": "computer",
+            "videoLabel": "Video: editing a page on a computer",
+            "posterAlt": "What the picture before Play shows"
+          }
+        ],
+        "rowLabel": "The editing demo videos",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
+        "line": "One line under both videos.",
+        "tryHeading": "Try it yourself:",
+        "steps": [
+          {
+            "link": {
+              "label": "First step to try.",
+              "href": "/?try-it=headline"
+            }
+          },
+          {
+            "link": {
+              "label": "Second step to try.",
+              "href": "/?try-it=style"
+            }
+          },
+          {
+            "link": {
+              "label": "Third step to try.",
+              "href": "/?try-it=sample"
+            }
+          }
+        ],
+        "readLabel": "Read what happens"
       }
     },
     {
@@ -3130,10 +3471,18 @@
             "max": 10
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Category",
             "required": true,
-            "max": 40
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Category",
+                "required": true,
+                "max": 40
+              }
+            ]
           }
         },
         {
@@ -3153,8 +3502,12 @@
       ],
       "example": {
         "categories": [
-          "All",
-          "Websites"
+          {
+            "text": "All"
+          },
+          {
+            "text": "Websites"
+          }
         ],
         "emptyText": "Nothing here yet. Got a question you'd like answered?",
         "askLink": {
@@ -4127,7 +4480,7 @@
     {
       "type": "services-websites",
       "title": "The website offer",
-      "description": "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price) and a button.",
+      "description": "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.",
       "source": "site",
       "variants": [
         {
@@ -4167,10 +4520,18 @@
             "max": 3
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 500
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 500
+              }
+            ]
           }
         },
         {
@@ -4214,10 +4575,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 600
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 600
+              }
+            ]
           }
         },
         {
@@ -4242,12 +4611,22 @@
               "max": 80
             }
           ]
+        },
+        {
+          "name": "samples",
+          "kind": "action",
+          "label": "Link under the button",
+          "help": "Optional: a text link under the button, such as the sample sites.",
+          "required": false,
+          "labelMax": 40
         }
       ],
       "example": {
         "heading": "Accelerated Websites",
         "paragraphs": [
-          "What the offer is, in one paragraph."
+          {
+            "text": "What the offer is, in one paragraph."
+          }
         ],
         "includesHeading": "What's included",
         "includes": [
@@ -4256,11 +4635,17 @@
           }
         ],
         "details": [
-          "**Price:** fixed, and agreed in writing before I start."
+          {
+            "text": "**Price:** fixed, and agreed in writing before I start."
+          }
         ],
         "cta": {
           "label": "Start a website →",
           "href": "/contact?topic=website"
+        },
+        "samples": {
+          "label": "See sample sites →",
+          "href": "/demos"
         }
       }
     },
@@ -4424,10 +4809,18 @@
                   "max": 4
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Item",
                   "required": true,
-                  "max": 200
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Item",
+                      "required": true,
+                      "max": 200
+                    }
+                  ]
                 }
               }
             ]
@@ -4453,7 +4846,9 @@
           {
             "label": "{scope}",
             "items": [
-              "A written plan"
+              {
+                "text": "A written plan"
+              }
             ]
           }
         ]
@@ -4628,10 +5023,18 @@
                   "max": 5
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Tag",
                   "required": true,
-                  "max": 60
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Tag",
+                      "required": true,
+                      "max": 60
+                    }
+                  ]
                 }
               },
               {
@@ -4658,11 +5061,19 @@
                   "max": 2
                 },
                 "of": {
-                  "kind": "image",
+                  "kind": "object",
                   "label": "Screenshot",
-                  "help": "Shown at its own shape, never cropped.",
                   "required": true,
-                  "shape": "16:9"
+                  "fields": [
+                    {
+                      "name": "image",
+                      "kind": "image",
+                      "label": "Screenshot",
+                      "help": "Shown at its own shape, never cropped.",
+                      "required": true,
+                      "shape": "16:9"
+                    }
+                  ]
                 }
               },
               {
@@ -4718,10 +5129,18 @@
                   "max": 8
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Item",
                   "required": true,
-                  "max": 500
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Item",
+                      "required": true,
+                      "max": 500
+                    }
+                  ]
                 }
               },
               {
@@ -4741,10 +5160,18 @@
                   "max": 6
                 },
                 "of": {
-                  "kind": "text",
+                  "kind": "object",
                   "label": "Result",
                   "required": true,
-                  "max": 300
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Result",
+                      "required": true,
+                      "max": 300
+                    }
+                  ]
                 }
               }
             ]
@@ -4834,14 +5261,18 @@
             "heading": "A short title for the project",
             "client": "A client",
             "meta": [
-              "Personal training"
+              {
+                "text": "Personal training"
+              }
             ],
             "testimonialId": "t1-hideout",
             "quoteHeading": "In his words",
             "screenshots": [
               {
-                "src": "/images/examples/vase-and-pears.jpg",
-                "alt": "Abstract still life: a pale vase and two pears in soft window light"
+                "image": {
+                  "src": "/images/examples/vase-and-pears.jpg",
+                  "alt": "Abstract still life: a pale vase and two pears in soft window light"
+                }
               }
             ],
             "phases": {
@@ -4852,11 +5283,15 @@
             "challenge": "The problem, in a few sentences.",
             "builtHeading": "What I built",
             "built": [
-              "One thing I built."
+              {
+                "text": "One thing I built."
+              }
             ],
             "resultsLabel": "Results (client-reported)",
             "results": [
-              "One result."
+              {
+                "text": "One result."
+              }
             ]
           }
         ],
@@ -4957,6 +5392,4690 @@
         ],
         "footnote": "A line of small print."
       }
+    },
+    {
+      "type": "demos-index",
+      "title": "Sample sites",
+      "description": "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One large framed screenshot per sample, alternating sides on a wide screen.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Sample sites",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sample site",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Business name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "trade",
+                "kind": "text",
+                "label": "What it is, in a few words",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "blurb",
+                "kind": "text",
+                "label": "One sentence",
+                "required": true,
+                "max": 200
+              },
+              {
+                "name": "see",
+                "kind": "action",
+                "label": "See the site",
+                "required": true,
+                "labelMax": 30
+              },
+              {
+                "name": "edit",
+                "kind": "action",
+                "label": "Try editing it",
+                "required": true,
+                "labelMax": 30
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "The sample sites",
+        "items": [
+          {
+            "name": "Example Business",
+            "trade": "A made-up trade",
+            "blurb": "One sentence about the sample.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/therapy"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/therapy?try-it"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "demo-ribbon",
+      "title": "Sample-site ribbon",
+      "description": "The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One line on a dark band, wrapping on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "first",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; the ribbon is a notice, not a section.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "The made-up business's name",
+          "required": true,
+          "max": 60
+        }
+      ],
+      "example": {
+        "name": "Example Business"
+      }
+    },
+    {
+      "type": "demo-form",
+      "title": "Sample form",
+      "description": "A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The heading and the form in one narrow column, in the sample site's own colors.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; the form answers a tap.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": "Checking the answers and showing the success state need JavaScript. Without it the form cannot be submitted, which is the same as a real form that sends nothing.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Ask for a call back",
+        "intro": "This form is a demo.",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Send",
+        "successTitle": "Thank you. I'll be in touch.",
+        "successBody": "You'll hear back within one business day."
+      }
+    },
+    {
+      "type": "therapy-header",
+      "title": "Couples therapy header",
+      "description": "The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The name in a soft serif on the left, the call link on the right, a thin clay rule under both.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Practice name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "Therapist and license line",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Call link",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Couples Therapy",
+        "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+        "action": {
+          "label": "Book a free 15-minute call",
+          "href": "/demos/therapy#call"
+        }
+      }
+    },
+    {
+      "type": "therapy-hero",
+      "title": "Couples therapy opening",
+      "description": "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Headline across the page in a soft serif, the action in clay, a photo slot below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a chair by a window",
+          "required": false,
+          "shape": "3:2"
+        }
+      ],
+      "example": {
+        "title": "The same argument, for the fourth time this month.",
+        "intro": "Couples therapy for two people who are tired of going in circles.",
+        "action": {
+          "label": "Book a free 15-minute call",
+          "href": "/demos/therapy#call"
+        },
+        "note": "Either of you can book. You don't both need to be on the call."
+      }
+    },
+    {
+      "type": "therapy-moments",
+      "title": "Couples therapy moments",
+      "description": "A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Moments in italic serif between thin clay rules, in the reading column.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Moments",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 6
+          },
+          "of": {
+            "kind": "text",
+            "label": "Moment",
+            "required": true,
+            "max": 140
+          }
+        },
+        {
+          "name": "closing",
+          "kind": "text",
+          "label": "Closing line",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "heading": "Sound familiar?",
+        "items": [
+          "It starts with the dishwasher.",
+          "It ends with one of you leaving the room.",
+          "Nobody wins."
+        ],
+        "closing": "You have had this fight enough times to know all the lines."
+      }
+    },
+    {
+      "type": "therapy-letter",
+      "title": "Couples therapy letter",
+      "description": "A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "On an oat band: the letter in the reading column, the photo beside it (below it on a phone).",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 420
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a plant on a sunlit sill",
+          "required": false,
+          "shape": "4:5"
+        }
+      ],
+      "example": {
+        "heading": "If you're the one who got sent this link",
+        "paragraphs": [
+          "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+        ]
+      }
+    },
+    {
+      "type": "therapy-steps",
+      "title": "Couples therapy steps",
+      "description": "How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Steps stacked between thin rules; the length leads each one.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "length",
+                "kind": "text",
+                "label": "Length (such as 15 min)",
+                "required": true,
+                "max": 16
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 360
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: two cups",
+          "required": false,
+          "shape": "3:2"
+        }
+      ],
+      "example": {
+        "heading": "How it works",
+        "steps": [
+          {
+            "length": "15 min",
+            "title": "A free call",
+            "text": "We talk on the phone and you ask what you want to ask."
+          },
+          {
+            "length": "75 min",
+            "title": "The first session",
+            "text": "Both of you come and we start with what each of you wants to change."
+          }
+        ]
+      }
+    },
+    {
+      "type": "therapy-about",
+      "title": "Couples therapy about",
+      "description": "A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The initials on a sand panel beside the words; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "initials",
+          "kind": "text",
+          "label": "Initials in the portrait block",
+          "required": true,
+          "max": 3
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 460
+          }
+        },
+        {
+          "name": "credential",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 120
+        }
+      ],
+      "example": {
+        "heading": "Hi, I'm a sample therapist.",
+        "initials": "ST",
+        "paragraphs": [
+          "I work with couples only."
+        ],
+        "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
+      }
+    },
+    {
+      "type": "therapy-fees",
+      "title": "Couples therapy fees",
+      "description": "What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Amounts in oversized serif beside their labels, between thin rules.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Fees",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Fee",
+            "required": true,
+            "fields": [
+              {
+                "name": "amount",
+                "kind": "text",
+                "label": "Amount (such as $340)",
+                "required": true,
+                "max": 12
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it is for",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Detail",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Paragraph",
+            "required": true,
+            "max": 420
+          }
+        }
+      ],
+      "example": {
+        "heading": "What it costs",
+        "rows": [
+          {
+            "amount": "$100",
+            "label": "A sample session",
+            "detail": "50 minutes"
+          }
+        ],
+        "paragraphs": [
+          "These numbers are made up."
+        ]
+      }
+    },
+    {
+      "type": "therapy-questions",
+      "title": "Couples therapy questions",
+      "description": "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Questions in serif between thin rules, each opening with a plus that turns to a minus.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 500
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "Do we both have to come?",
+            "answer": "For the sessions, yes."
+          }
+        ]
+      }
+    },
+    {
+      "type": "therapy-contact",
+      "title": "Couples therapy contact",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The call and the form on the left, what happens next on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "call",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "formHeading",
+          "kind": "text",
+          "label": "Form heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a quiet path through trees",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for the next steps",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 5
+          },
+          "of": {
+            "kind": "text",
+            "label": "Step",
+            "required": true,
+            "max": 240
+          }
+        }
+      ],
+      "example": {
+        "heading": "Book a free 15-minute call",
+        "intro": "Either of you can book.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "formHeading": "Or ask me to call you",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Ask for a call",
+        "successTitle": "Got it. I'll call you.",
+        "successBody": "Within one business day.",
+        "nextHeading": "What happens next",
+        "next": [
+          "I call you.",
+          "We talk for fifteen minutes."
+        ]
+      }
+    },
+    {
+      "type": "therapy-footer",
+      "title": "Couples therapy footer",
+      "description": "The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Espresso band with cream words; the emergency notice sits last and is as large as the body.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Practice name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "Therapist and license line",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "emergency",
+          "kind": "text",
+          "label": "Emergency notice",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "name": "Example Couples Therapy",
+        "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
+        "place": "Costa Mesa, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
+      }
+    },
+    {
+      "type": "fitness-header",
+      "title": "Strength studio header",
+      "description": "The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Name in heavy type on charcoal with a hot orange bar, the booking link on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Booking link",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Strength",
+        "place": "Small-group strength, Costa Mesa",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#first-session"
+        }
+      }
+    },
+    {
+      "type": "fitness-hero",
+      "title": "Strength studio opening and schedule",
+      "description": "The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Full-width photo, heavy headline set low over it, orange action, three big numbers in a ruled strip.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The hero lines play their own entrance in the demo stylesheet.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 100
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo behind the headline",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "facts",
+          "kind": "list",
+          "label": "Big numbers",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Number",
+            "required": true,
+            "fields": [
+              {
+                "name": "number",
+                "kind": "text",
+                "label": "Number",
+                "required": true,
+                "max": 6
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it counts",
+                "required": true,
+                "max": 40
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "title": "Strength training for people who haven't lifted since high school.",
+        "intro": "Small groups, a coach on every lift.",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#first-session"
+        },
+        "note": "No card needed.",
+        "facts": [
+          {
+            "number": "6",
+            "label": "people per class, at most"
+          },
+          {
+            "number": "50",
+            "label": "minutes"
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-board",
+      "title": "Strength studio class board",
+      "description": "The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A charcoal-framed whiteboard with a marker tray; plate-colored class tiles; the Foundations tiles are circled in orange.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The board plays its own one-time moment in the demo stylesheet.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "legendLabel",
+          "kind": "text",
+          "label": "Words above the key",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "legend",
+          "kind": "list",
+          "label": "Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body",
+          "required": true,
+          "items": {
+            "min": 4,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Class type",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Name in the key",
+                "required": true,
+                "max": 24
+              }
+            ]
+          }
+        },
+        {
+          "name": "caption",
+          "kind": "text",
+          "label": "Table caption (read aloud, shown above the table)",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "hint",
+          "kind": "text",
+          "label": "Hint for small screens",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "timeHeader",
+          "kind": "text",
+          "label": "Heading of the time column",
+          "required": true,
+          "max": 20
+        },
+        {
+          "name": "days",
+          "kind": "list",
+          "label": "Day columns",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Day",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Day",
+                "required": true,
+                "max": 12
+              }
+            ]
+          }
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Time rows",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Time row",
+            "required": true,
+            "fields": [
+              {
+                "name": "time",
+                "kind": "text",
+                "label": "Start time",
+                "required": true,
+                "max": 12
+              },
+              {
+                "name": "cells",
+                "kind": "list",
+                "label": "Class for each day, in the order of the day columns",
+                "required": true,
+                "items": {
+                  "min": 2,
+                  "max": 7
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Class",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "text",
+                      "kind": "text",
+                      "label": "Class",
+                      "required": true,
+                      "max": 18
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the table",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "heading": "This week's classes",
+        "legendLabel": "Each class type has its own color and shape.",
+        "legend": [
+          {
+            "text": "Foundations"
+          },
+          {
+            "text": "Squat"
+          },
+          {
+            "text": "Press, Hinge, Pull"
+          },
+          {
+            "text": "Full body"
+          }
+        ],
+        "caption": "Class times, Monday to Saturday",
+        "hint": "Swipe sideways for the rest of the week",
+        "timeHeader": "Time",
+        "days": [
+          {
+            "text": "Mon"
+          },
+          {
+            "text": "Tue"
+          }
+        ],
+        "rows": [
+          {
+            "time": "6:00 am",
+            "cells": [
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Squat"
+              }
+            ]
+          }
+        ],
+        "note": "Sundays we are closed."
+      }
+    },
+    {
+      "type": "fitness-room",
+      "title": "Strength studio room photos",
+      "description": "Photo slots of the room, in this order: the racks, the chalk, the stacked plates (designed placeholders until photos are set), each with a short caption.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "photos",
+          "kind": "list",
+          "label": "Photos",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Photo",
+            "required": true,
+            "fields": [
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:5"
+              },
+              {
+                "name": "caption",
+                "kind": "text",
+                "label": "Caption",
+                "required": true,
+                "max": 80
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "The room",
+        "photos": [
+          {
+            "caption": "Four racks."
+          },
+          {
+            "caption": "Chalk."
+          },
+          {
+            "caption": "Plates."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-dawn",
+      "title": "Strength studio floor photo",
+      "description": "A wide full-width photo of the empty training floor in early light, with one line set over it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Full-width, wide crop, the line low on the left.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The demo stylesheet gives the line its own one-time arrival.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line over the photo",
+          "required": true,
+          "max": 120
+        }
+      ],
+      "example": {
+        "line": "The floor, early. This is where you'll stand first."
+      }
+    },
+    {
+      "type": "fitness-steps",
+      "title": "Strength studio first session",
+      "description": "What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Giant numerals in orange beside each step on a charcoal band.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Step name",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "What happens",
+                "required": true,
+                "max": 260
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Your first session",
+        "intro": "About an hour.",
+        "steps": [
+          {
+            "title": "Arrive",
+            "body": "Come ten minutes early."
+          },
+          {
+            "title": "Move",
+            "body": "We start light."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-coaches",
+      "title": "Strength studio coaches",
+      "description": "The coaches as initials blocks (never faces), each with a name and one line in their own words.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Square initials blocks in orange and charcoal, with the line under each name.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "coaches",
+          "kind": "list",
+          "label": "Coaches",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Coach",
+            "required": true,
+            "fields": [
+              {
+                "name": "initials",
+                "kind": "text",
+                "label": "Initials",
+                "required": true,
+                "max": 3
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "line",
+                "kind": "text",
+                "label": "One line, in their words",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Coaches",
+        "coaches": [
+          {
+            "initials": "AB",
+            "name": "Sample Coach",
+            "line": "I like a clean rep."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-prices",
+      "title": "Strength studio prices",
+      "description": "What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Three columns of heavy numerals on cards; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "plans",
+          "kind": "list",
+          "label": "Plans",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Plan",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Plan name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "amount",
+                "kind": "text",
+                "label": "Amount (such as $99)",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "per",
+                "kind": "text",
+                "label": "Per what",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Detail",
+                "required": true,
+                "max": 160
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the prices",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Prices",
+        "plans": [
+          {
+            "name": "A sample plan",
+            "amount": "$100",
+            "per": "a month",
+            "detail": "Made up."
+          }
+        ],
+        "note": "These numbers are made up."
+      }
+    },
+    {
+      "type": "fitness-visit",
+      "title": "Strength studio what to bring and parking",
+      "description": "Two plain columns: what to bring to a first session, and where to park and how to find the door.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A checklist with square ticks beside a plain list of directions.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "bringHeading",
+          "kind": "text",
+          "label": "Heading for what to bring",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "bring",
+          "kind": "list",
+          "label": "What to bring",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Item",
+                "required": true,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "parkHeading",
+          "kind": "text",
+          "label": "Heading for parking",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "parking",
+          "kind": "list",
+          "label": "Parking and finding us",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 5
+          },
+          "of": {
+            "kind": "object",
+            "label": "Line",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Line",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "bringHeading": "Bring",
+        "bring": [
+          {
+            "text": "Water"
+          },
+          {
+            "text": "Flat shoes"
+          }
+        ],
+        "parkHeading": "Parking",
+        "parking": [
+          {
+            "text": "Free lot behind the building."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-questions",
+      "title": "Strength studio questions",
+      "description": "Five questions a nervous first-timer asks, each opening to a short plain answer.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heavy question lines between thin rules; each opens in place.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 100
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 420
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "A sample question?",
+            "answer": "A sample answer."
+          },
+          {
+            "question": "Another sample question?",
+            "answer": "Another sample answer."
+          },
+          {
+            "question": "A third sample question?",
+            "answer": "A third sample answer."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-book",
+      "title": "Strength studio booking",
+      "description": "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heavy heading and the contact lines on the left, the form in an off-white card on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "first-session",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone and email links work without it.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "formHeading",
+          "kind": "text",
+          "label": "Form heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "heading": "Book a free first session",
+        "intro": "Tell us when.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "formHeading": "Pick a time",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone or email",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Ask for a spot",
+        "successTitle": "You're on the list.",
+        "successBody": "We'll confirm by text."
+      }
+    },
+    {
+      "type": "fitness-footer",
+      "title": "Strength studio footer",
+      "description": "The sample studio's footer: the name, the city, the phone number and one health line.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Charcoal band with the name in heavy type; the health line sits last.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "health",
+          "kind": "text",
+          "label": "Health line",
+          "required": true,
+          "max": 240
+        }
+      ],
+      "example": {
+        "name": "Example Strength",
+        "place": "Costa Mesa, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "health": "Check with your doctor before you start something new."
+      }
+    },
+    {
+      "type": "home-services-header",
+      "title": "Home services header",
+      "description": "The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A round oak badge and the name on the left; the number and the button on the right, wrapping under on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Business name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Estimate button",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "name": "Example Floors and Remodeling",
+        "place": "Showroom in Example City",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        }
+      }
+    },
+    {
+      "type": "home-services-hero",
+      "title": "Home services hero",
+      "description": "The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Words on the left and a large rounded photo on the right; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site plays its own load animation in CSS.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 110
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the headline",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Estimate button",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Small line by the button",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Kitchen photo",
+          "required": false,
+          "shape": "3:2"
+        }
+      ],
+      "example": {
+        "title": "New floors, kitchens and baths, quoted in writing before we start.",
+        "intro": "A local showroom with a crew of our own.",
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        },
+        "note": "Free, at your home, no obligation."
+      }
+    },
+    {
+      "type": "home-services-chooser",
+      "title": "Home services cost chooser",
+      "description": "What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Three large choices with a sliding marker, then a photo beside the words and prices; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site plays its own CSS motion; the swap runs only when the visitor chooses.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 420
+        },
+        {
+          "name": "legend",
+          "kind": "text",
+          "label": "Question above the choices",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "panels",
+          "kind": "list",
+          "label": "Choices",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Choice",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Name of the work",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "blurb",
+                "kind": "text",
+                "label": "One line about the work",
+                "required": true,
+                "max": 110
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words about how it is priced",
+                "required": true,
+                "max": 300
+              },
+              {
+                "name": "rowsHeading",
+                "kind": "text",
+                "label": "Table label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "rows",
+                "kind": "list",
+                "label": "Price ranges",
+                "required": true,
+                "items": {
+                  "min": 2,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Range",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "item",
+                      "kind": "text",
+                      "label": "What it is",
+                      "required": true,
+                      "max": 70
+                    },
+                    {
+                      "name": "range",
+                      "kind": "text",
+                      "label": "Typical range",
+                      "required": true,
+                      "max": 40
+                    },
+                    {
+                      "name": "time",
+                      "kind": "text",
+                      "label": "Typical time",
+                      "required": true,
+                      "max": 40
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "footnote",
+                "kind": "text",
+                "label": "Line under the table",
+                "required": true,
+                "max": 220
+              },
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Estimate link",
+                "required": true,
+                "labelMax": 40
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:3"
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "eyebrow": "What things cost",
+        "heading": "Typical ranges first.",
+        "text": "Your exact number comes in writing.",
+        "legend": "What are you planning?",
+        "panels": [
+          {
+            "label": "Floors",
+            "blurb": "Wood, vinyl plank and tile.",
+            "text": "Priced by the square foot, installed.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Vinyl plank",
+                "range": "$5 to $9 per sq ft",
+                "time": "2 to 3 days"
+              },
+              {
+                "item": "Hardwood",
+                "range": "$9 to $16 per sq ft",
+                "time": "3 to 5 days"
+              }
+            ],
+            "footnote": "Your written quote has your exact numbers.",
+            "action": {
+              "label": "Get a floor quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Kitchens",
+            "blurb": "New cabinets and counters.",
+            "text": "Priced by the job.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Refresh",
+                "range": "$15,000 to $35,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "Full remodel",
+                "range": "$90,000 to $150,000",
+                "time": "10 to 16 weeks"
+              }
+            ],
+            "footnote": "Permits are on your quote.",
+            "action": {
+              "label": "Get a kitchen quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Baths",
+            "blurb": "Showers, tubs and vanities.",
+            "text": "Priced by the job too.",
+            "rowsHeading": "Typical ranges",
+            "rows": [
+              {
+                "item": "Tub to shower",
+                "range": "$8,000 to $16,000",
+                "time": "1 to 2 weeks"
+              },
+              {
+                "item": "Primary bath",
+                "range": "$30,000 to $60,000",
+                "time": "4 to 8 weeks"
+              }
+            ],
+            "footnote": "We write up any hidden damage first.",
+            "action": {
+              "label": "Get a bath quote",
+              "href": "/demos/home-services#estimate"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-gallery",
+      "title": "Home services detail mosaic",
+      "description": "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One tall photo, two small ones and a wide one in a grid; two by two on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site plays its own CSS motion.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Details",
+          "required": true,
+          "items": {
+            "min": 4,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Detail",
+            "required": true,
+            "fields": [
+              {
+                "name": "caption",
+                "kind": "text",
+                "label": "Caption",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "1:1"
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "A closer look",
+        "items": [
+          {
+            "caption": "Brass pulls"
+          },
+          {
+            "caption": "Herringbone tile"
+          },
+          {
+            "caption": "Sanded oak"
+          },
+          {
+            "caption": "A round mirror"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-steps",
+      "title": "Home services job steps",
+      "description": "How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Round numbered markers on a vertical line, each step in a rounded card.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "who",
+                "kind": "text",
+                "label": "Who shows up",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 320
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "eyebrow": "How a job goes",
+        "heading": "From the first visit to the last walkthrough",
+        "steps": [
+          {
+            "title": "Estimate at your home",
+            "who": "Our estimator",
+            "text": "We measure and listen."
+          },
+          {
+            "title": "Written quote",
+            "who": "Our office",
+            "text": "You get every number on paper."
+          },
+          {
+            "title": "Walkthrough",
+            "who": "Your project lead",
+            "text": "We go through the finished work together."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-showroom",
+      "title": "Home services showroom",
+      "description": "The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A wide photo on top; the words and the hours side by side below, stacking on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words",
+          "required": true,
+          "max": 400
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Hours label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "hours",
+          "kind": "list",
+          "label": "Hours",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 7
+          },
+          "of": {
+            "kind": "object",
+            "label": "Hours line",
+            "required": true,
+            "fields": [
+              {
+                "name": "days",
+                "kind": "text",
+                "label": "Days",
+                "required": true,
+                "max": 30
+              },
+              {
+                "name": "times",
+                "kind": "text",
+                "label": "Times",
+                "required": true,
+                "max": 30
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Line under the hours",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: the sample board",
+          "required": false,
+          "shape": "16:9"
+        }
+      ],
+      "example": {
+        "eyebrow": "The showroom",
+        "heading": "Come and touch the samples",
+        "text": "Walk the floor and bring a photo of your room.",
+        "place": "In Example City, California",
+        "hoursHeading": "Showroom hours",
+        "hours": [
+          {
+            "days": "Monday to Friday",
+            "times": "9 am to 5:30 pm"
+          },
+          {
+            "days": "Saturday",
+            "times": "10 am to 3 pm"
+          }
+        ],
+        "note": "Estimates happen at your home, not here."
+      }
+    },
+    {
+      "type": "home-services-trust",
+      "title": "Home services license band",
+      "description": "A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A slate green rounded band with the line in large type and the words beside it.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "License and insurance line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "text",
+          "kind": "text",
+          "label": "Words",
+          "required": true,
+          "max": 260
+        }
+      ],
+      "example": {
+        "line": "Licensed and insured, CSLB 000000 (sample)",
+        "text": "Ask to see the license and the insurance certificate at your estimate."
+      }
+    },
+    {
+      "type": "home-services-warranty",
+      "title": "Home services warranty",
+      "description": "The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Words on the left, three stacked fact cards on the right; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Paragraph",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 360
+              }
+            ]
+          }
+        },
+        {
+          "name": "facts",
+          "kind": "list",
+          "label": "Facts",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Fact",
+            "required": true,
+            "fields": [
+              {
+                "name": "figure",
+                "kind": "text",
+                "label": "Short figure",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "What it covers",
+                "required": true,
+                "max": 70
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "eyebrow": "Our warranty",
+        "heading": "If it's ours, we fix it",
+        "paragraphs": [
+          {
+            "text": "We stand behind our labor."
+          }
+        ],
+        "facts": [
+          {
+            "figure": "2 years",
+            "label": "on our labor"
+          },
+          {
+            "figure": "Maker's",
+            "label": "terms on materials"
+          },
+          {
+            "figure": "One call",
+            "label": "to reach your project lead"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-faq",
+      "title": "Home services questions",
+      "description": "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Each question in a rounded card with a round plus that turns to a minus when it opens.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks; an answer opens when it is tapped.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 500
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "Is the estimate free?",
+            "answer": "Yes, and it comes with no obligation."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-estimate",
+      "title": "Home services estimate form",
+      "description": "The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A slate green rounded panel: the form in a cream card on the left, the phone and the next steps on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for what happens next",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Book a free in-home estimate",
+        "intro": "Tell us a little and we'll call to set a time.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "fields": [
+          {
+            "label": "Your name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ],
+        "submitLabel": "Request my estimate",
+        "successTitle": "Thanks. We'll call you.",
+        "successBody": "Expect a call within one business day.",
+        "nextHeading": "What happens next",
+        "next": [
+          {
+            "text": "We call to pick a time."
+          },
+          {
+            "text": "We visit, measure and listen."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-footer",
+      "title": "Home services footer",
+      "description": "The sample showroom's footer: the name, the place, the phone number, the license line and a short note.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A deep green footer with the name and the facts in two columns.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Business name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place line",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "phone",
+          "kind": "object",
+          "label": "Phone number",
+          "required": true,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Number as shown",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Phone link (tel:)",
+              "required": true,
+              "max": 32
+            }
+          ]
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Note",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "name": "Example Floors and Remodeling",
+        "place": "Showroom in Example City, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "license": "Licensed and insured, CSLB 000000 (sample)",
+        "note": "Written quotes. No surprises."
+      }
+    },
+    {
+      "type": "engineering-header",
+      "title": "Civil engineering header",
+      "description": "The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Square cells divided by thin blue rules, details in a monospace, the action as a solid blue square button.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Firm name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line under the name",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet note",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 30
+        }
+      ],
+      "example": {
+        "name": "Example Civil",
+        "line": "Civil engineering for small sites",
+        "sheet": "SHEET C-0 / INDEX",
+        "action": {
+          "label": "Request a proposal",
+          "href": "/demos/engineering#proposal"
+        }
+      }
+    },
+    {
+      "type": "engineering-hero",
+      "title": "Civil engineering opening",
+      "description": "The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Headline and action on the left, the site plan on the right, the title block in the drawing's lower-right corner.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "The one action",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Words under the action",
+          "required": true,
+          "max": 140
+        },
+        {
+          "name": "planTitle",
+          "kind": "text",
+          "label": "Drawing title (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planPad",
+          "kind": "text",
+          "label": "Pad note (on the plan)",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "planLength",
+          "kind": "text",
+          "label": "Dimension (on the plan)",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "planRevision",
+          "kind": "text",
+          "label": "Revision note (the redline)",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "titleBlock",
+          "kind": "list",
+          "label": "Title block cells",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Cell",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Small label",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "value",
+                "kind": "text",
+                "label": "Value",
+                "required": true,
+                "max": 48
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "title": "Civil engineering for small projects.",
+        "intro": "Stamped plans and a clear proposal.",
+        "action": {
+          "label": "Request a proposal",
+          "href": "/demos/engineering#proposal"
+        },
+        "note": "A proposal comes back in writing.",
+        "planTitle": "C-1 / GRADING",
+        "planPad": "PAD EL 112.0",
+        "planLength": "182.40 ft",
+        "planRevision": "REV 1",
+        "titleBlock": [
+          {
+            "label": "Prepared by",
+            "value": "Example Civil"
+          },
+          {
+            "label": "Stamped by",
+            "value": "PE, C 00000 (sample)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-band",
+      "title": "Civil engineering photo band",
+      "description": "A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "One wide photo in the sheet's column, label below.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: graded lots from above",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "photoLog": "PHOTO 01 / SITE"
+      }
+    },
+    {
+      "type": "engineering-services",
+      "title": "Civil engineering deliverables",
+      "description": "A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A ruled table on a pale sheet with a monospace header row and the timelines in the last column.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "caption",
+          "kind": "text",
+          "label": "Table caption (what the timelines mean)",
+          "required": true,
+          "max": 260
+        },
+        {
+          "name": "deliverableHead",
+          "kind": "text",
+          "label": "First column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "coversHead",
+          "kind": "text",
+          "label": "Second column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "timelineHead",
+          "kind": "text",
+          "label": "Third column title",
+          "required": true,
+          "max": 24
+        },
+        {
+          "name": "rows",
+          "kind": "list",
+          "label": "Deliverables",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Deliverable",
+            "required": true,
+            "fields": [
+              {
+                "name": "code",
+                "kind": "text",
+                "label": "Sheet code",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Deliverable",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "covers",
+                "kind": "text",
+                "label": "What it covers",
+                "required": true,
+                "max": 160
+              },
+              {
+                "name": "timeline",
+                "kind": "text",
+                "label": "Typical timeline",
+                "required": true,
+                "max": 28
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-1",
+        "heading": "What you get",
+        "caption": "Typical timelines, in weeks.",
+        "deliverableHead": "Deliverable",
+        "coversHead": "What it covers",
+        "timelineHead": "Typical timeline",
+        "rows": [
+          {
+            "code": "C-1",
+            "name": "Grading plan",
+            "covers": "Pad, slopes and drainage.",
+            "timeline": "2 to 3 weeks"
+          },
+          {
+            "code": "C-2",
+            "name": "Drainage report",
+            "covers": "Flow and sizing.",
+            "timeline": "1 to 2 weeks"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-process",
+      "title": "Civil engineering process",
+      "description": "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Sheets laid out in a grid of ruled cards, each with its number in a monospace corner tab.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Sheets",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sheet",
+            "required": true,
+            "fields": [
+              {
+                "name": "code",
+                "kind": "text",
+                "label": "Sheet number",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 260
+              },
+              {
+                "name": "timing",
+                "kind": "text",
+                "label": "Typical time",
+                "required": true,
+                "max": 40
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: survey stakes",
+          "required": false,
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "sheet": "C-2",
+        "heading": "How a job runs",
+        "intro": "Five sheets, in order.",
+        "photoLog": "PHOTO 02 / STAKES",
+        "steps": [
+          {
+            "code": "C-1",
+            "title": "Send what you have",
+            "text": "Plans, address and a goal.",
+            "timing": "Typical: a day"
+          },
+          {
+            "code": "C-2",
+            "title": "Proposal",
+            "text": "Scope, fee and schedule in writing.",
+            "timing": "Typical: 2 to 3 business days"
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-projects",
+      "title": "Civil engineering sample projects",
+      "description": "A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Photo on the left, the projects as ruled rows on the right, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: a drainage channel",
+          "required": false,
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "projects",
+          "kind": "list",
+          "label": "Projects",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Project",
+            "required": true,
+            "fields": [
+              {
+                "name": "type",
+                "kind": "text",
+                "label": "Type of project",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "size",
+                "kind": "text",
+                "label": "Size",
+                "required": true,
+                "max": 24
+              },
+              {
+                "name": "city",
+                "kind": "text",
+                "label": "City",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "scope",
+                "kind": "text",
+                "label": "What was drawn",
+                "required": true,
+                "max": 160
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-3",
+        "heading": "Sample projects",
+        "intro": "Made up.",
+        "photoLog": "PHOTO 04 / DRAINAGE",
+        "projects": [
+          {
+            "type": "Small office pad",
+            "size": "0.8 acres",
+            "city": "Tustin",
+            "scope": "Grading and drainage."
+          },
+          {
+            "type": "Infill homes",
+            "size": "0.4 acres",
+            "city": "Orange",
+            "scope": "Grading and utilities."
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-engineer",
+      "title": "Civil engineering engineer",
+      "description": "About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A square initials block with a title-block caption beside two or three paragraphs.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "initials",
+          "kind": "text",
+          "label": "Initials in the block",
+          "required": true,
+          "max": 3
+        },
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Engineer's name",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "paragraphs",
+          "kind": "list",
+          "label": "Paragraphs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Paragraph",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 360
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-4",
+        "heading": "Who stamps the plans",
+        "initials": "EC",
+        "name": "Sample Engineer",
+        "license": "PE, C 00000 (sample)",
+        "paragraphs": [
+          {
+            "text": "One engineer, start to finish."
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-checklist",
+      "title": "Civil engineering checklist",
+      "description": "A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The checklist on the left with square boxes, the photo slot on the right, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Things to send",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 10
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Item",
+                "required": true,
+                "max": 140
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Closing note",
+          "required": true,
+          "max": 220
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo: drawings on a table",
+          "required": false,
+          "shape": "4:3"
+        },
+        {
+          "name": "photoLog",
+          "kind": "text",
+          "label": "Photo-log label",
+          "required": true,
+          "max": 40
+        }
+      ],
+      "example": {
+        "sheet": "C-5",
+        "heading": "What to send",
+        "intro": "Whatever you have.",
+        "items": [
+          {
+            "text": "The address"
+          },
+          {
+            "text": "Any plans you have"
+          }
+        ],
+        "note": "Missing something? Send the rest later.",
+        "photoLog": "PHOTO 03 / DESK"
+      }
+    },
+    {
+      "type": "engineering-proposal",
+      "title": "Civil engineering proposal request",
+      "description": "The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The form in a ruled box on the left, the call and what happens next on the right; they stack on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": "proposal",
+      "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "fields": [
+        {
+          "name": "sheet",
+          "kind": "text",
+          "label": "Sheet code",
+          "required": true,
+          "max": 8
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "fields",
+          "kind": "list",
+          "label": "Form fields",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Field",
+            "required": true,
+            "fields": [
+              {
+                "name": "label",
+                "kind": "text",
+                "label": "Label",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "type",
+                "kind": "choice",
+                "label": "Kind of answer",
+                "required": true,
+                "options": [
+                  "name",
+                  "text",
+                  "email",
+                  "tel",
+                  "long",
+                  "yesno"
+                ]
+              },
+              {
+                "name": "required",
+                "kind": "boolean",
+                "label": "The visitor must answer",
+                "required": false
+              },
+              {
+                "name": "help",
+                "kind": "text",
+                "label": "Help line under the label",
+                "required": false,
+                "max": 120
+              }
+            ]
+          }
+        },
+        {
+          "name": "submitLabel",
+          "kind": "text",
+          "label": "Button",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "successTitle",
+          "kind": "text",
+          "label": "Success heading",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "successBody",
+          "kind": "text",
+          "label": "Success words",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "nextHeading",
+          "kind": "text",
+          "label": "Heading for what happens next",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "next",
+          "kind": "list",
+          "label": "What happens next",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "sheet": "C-6",
+        "heading": "Request a proposal",
+        "intro": "Tell me about the project.",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "fields": [
+          {
+            "label": "Name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Email or phone",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "submitLabel": "Request a proposal",
+        "successTitle": "Request received.",
+        "successBody": "A written proposal follows.",
+        "nextHeading": "What happens next",
+        "next": [
+          {
+            "text": "I read what you sent."
+          }
+        ]
+      }
+    },
+    {
+      "type": "engineering-footer",
+      "title": "Civil engineering footer",
+      "description": "The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A dark ink band with the details set in a monospace, ruled like the bottom edge of a sheet.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Firm name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "license",
+          "kind": "text",
+          "label": "License line",
+          "required": true,
+          "max": 100
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Closing line",
+          "required": true,
+          "max": 200
+        }
+      ],
+      "example": {
+        "name": "Example Civil",
+        "license": "Sample Engineer, PE, C 00000 (sample)",
+        "place": "Santa Ana, California",
+        "phone": {
+          "label": "(714) 555-0100",
+          "href": "tel:+17145550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "note": "Sample site. No real firm."
+      }
     }
   ],
   "collections": [
@@ -5054,6 +10173,43 @@
             "type": "quote",
             "text": "[[A short quote worth pulling out]]",
             "source": "[[Who said it]]"
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": "[[00%]]",
+                "label": "[[What the first number measures]]",
+                "source": "[[Who measured it, and the year]]"
+              },
+              {
+                "value": "[[00%]]",
+                "label": "[[What the second number measures]]"
+              }
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "[[What the chart compares]]",
+            "unit": "%",
+            "bars": [
+              {
+                "label": "[[First group]]",
+                "value": 60
+              },
+              {
+                "label": "[[Second group]]",
+                "value": 30
+              },
+              {
+                "label": "[[Third group]]",
+                "value": 10
+              }
+            ],
+            "summary": "[[One or two sentences that say what the chart shows, for readers who cannot see it]]",
+            "source": {
+              "text": "[[Who measured it, and the year]]"
+            }
           },
           {
             "type": "photo",
@@ -5455,6 +10611,68 @@
         ],
         "order": 1
       }
+    },
+    {
+      "kind": "events",
+      "title": "Events",
+      "singular": "event",
+      "description": "Events with a day, a time and a place. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).",
+      "file": "src/content/collections/events/<slug>.json",
+      "slug": "Lowercase words and digits joined by hyphens, 1 to 60 characters. It is the file name and, for a post, the address (/blog/<slug>).",
+      "status": "Every item has a status: draft (built only outside production), live, or archived (never shown, never deleted).",
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Name",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "start",
+          "kind": "datetime",
+          "label": "Starts",
+          "help": "The day and time it begins, in your business's time zone, like 2026-03-27T18:30.",
+          "required": true
+        },
+        {
+          "name": "end",
+          "kind": "datetime",
+          "label": "Ends",
+          "required": false
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "Place",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "label": "Description",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "link",
+          "kind": "link",
+          "label": "Link",
+          "help": "A page with more about the event, like tickets or a sign-up.",
+          "required": false
+        }
+      ],
+      "sort": "Soonest start first.",
+      "labelField": "name",
+      "example": {
+        "status": "live",
+        "name": "Open evening",
+        "start": "2099-03-27T18:30",
+        "end": "2099-03-27T20:00",
+        "place": "At the shop",
+        "description": "Come in, look around and ask me anything."
+      }
     }
   ],
   "settings": {
@@ -5536,7 +10754,7 @@
         }
       ],
       "colorFormat": "#rrggbb",
-      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 15 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
+      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 16 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
       "fonts": {
         "display": [
           {

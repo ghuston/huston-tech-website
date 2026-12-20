@@ -2,6 +2,7 @@
 // file, the block number and the field. Pure (no file access): the caller passes the pages and a small view of the repo.
 // Import-free apart from its siblings, so Node scripts and Next both load it.
 import { BOOKING_FORM_ID } from "../booking/schema.ts";
+import { TRY_IT_STEPS } from "../edit-mode/try-it-steps.ts";
 import {
   CATALOG_BLOCK,
   ID_RE,
@@ -20,6 +21,10 @@ import { siteRhythms, siteSeoLimits } from "../site-blocks/design.ts";
 import type { RhythmRow, SeoLimits } from "../site-blocks/design.ts";
 import { audioProviders, parseAudioUrl, parseVideoUrl, videoProviders } from "./embeds.ts";
 import {
+  ACTION_STYLES,
+  BODY_CHART_BARS,
+  BODY_CHART_VALUE_MAX,
+  BODY_FIGURES_MAX,
   BODY_HEADING_LEVELS,
   BODY_LIST_ITEMS_MAX,
   BODY_LIST_STYLES,
@@ -30,6 +35,7 @@ import {
   IMAGE_SHAPES,
   MENU_PLACES,
   PAGE_PATH_RE,
+  PHOTO_SLOT_RE,
   REQUIRED_LIVE,
   RESERVED_FIRST_SEGMENTS,
   RESERVED_PATHS,
@@ -59,11 +65,11 @@ export type Context = {
 };
 export type PageFile = { file: string; data: unknown; error?: string };
 
-export const PAGE_KEYS = ["path", "title", "description", "status", "menu", "blocks"];
+export const PAGE_KEYS = ["path", "title", "description", "status", "menu", "demo", "blocks"];
 const MENU_KEYS = ["label", "order", "places"];
 /** Optional menu fields: `anchor` makes the link `path#anchor`. */
 const MENU_OPTIONAL_KEYS = ["anchor"];
-const BLOCK_KEYS = ["type", "variant", "anchor", "content"];
+const BLOCK_KEYS = ["type", "variant", "anchor", "hidden", "content"];
 const ANCHOR_RE = /^[a-z][a-z0-9-]{0,39}$/;
 const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const IMAGE_RE = /^\/images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
@@ -136,7 +142,8 @@ export function vagueLinkProblem(text: string, what: string): string | null {
 
 const LINK_HELP = "Use /page, /page#anchor, https://..., mailto:, tel:, @booking or a PDF like /files/price-sheet-k3x9q2mz.pdf.";
 
-const TRY_IT_SUFFIX = "?try-it";
+// `?try-it` or `?try-it=<step>` (src/edit-mode/try-it-steps.ts): nothing else after it.
+const TRY_IT_SUFFIX = new RegExp(`\\?try-it(?:=(?:${TRY_IT_STEPS.join("|")}))?$`);
 
 /** Why a link is not allowed, or null. */
 function linkProblem(href: string, ctx: Context): string | null {
@@ -171,8 +178,8 @@ function linkProblem(href: string, ctx: Context): string | null {
   }
   if (href.startsWith("/")) {
     // Try-it mode's way in (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T3): `<page path>?try-it`, nothing after it.
-    const tryIt = href.endsWith(TRY_IT_SUFFIX) && !href.includes("#");
-    const target = tryIt ? href.slice(0, -TRY_IT_SUFFIX.length) : href;
+    const tryIt = TRY_IT_SUFFIX.exec(href);
+    const target = tryIt !== null && !href.includes("#") ? href.slice(0, tryIt.index) : href;
     const hash = target.indexOf("#");
     const path = hash === -1 ? target : target.slice(0, hash);
     const anchor = hash === -1 ? null : target.slice(hash + 1);
@@ -202,13 +209,14 @@ function actionFields(field: Field): Fields {
   return {
     label: { kind: "text", label: "Label", max: field.kind === "action" ? field.labelMax : 40 },
     href: { kind: "link", label: "Link" },
+    style: { kind: "choice", label: "Style", options: ACTION_STYLES, required: false },
   };
 }
 
 const childLabel = (parent: string, key: string) => (parent === "" ? `"${key}"` : `${parent}, "${key}"`);
 
 /** Checks an object's keys against its fields, then each value. `noun` names what accepts the fields, for the message. */
-function checkObject(value: unknown, fields: Fields, label: string, noun: string, where: string, ctx: Context, out: string[]): void {
+function checkObject(value: unknown, fields: Fields, label: string, noun: string, where: string, ctx: Context, out: string[], listEntry = false): void {
   const prefix = label === "" ? where : `${where}: ${label}`;
   if (!isRecord(value)) {
     out.push(label === "" ? `${where}: the content must be an object.` : `${prefix} must be an object.`);
@@ -216,7 +224,9 @@ function checkObject(value: unknown, fields: Fields, label: string, noun: string
   }
   const names = Object.keys(fields);
   for (const key of Object.keys(value)) {
-    if (!Object.hasOwn(fields, key)) out.push(`${where}: ${childLabel(label, key)} is not a field ${noun}. It accepts: ${names.join(", ")}.`);
+    if (listEntry && key === "hidden") {
+      if (value[key] !== true) out.push(`${where}: ${childLabel(label, key)} must be true (to hide the entry) or left out.`);
+    } else if (!Object.hasOwn(fields, key)) out.push(`${where}: ${childLabel(label, key)} is not a field ${noun}. It accepts: ${names.join(", ")}.`);
   }
   for (const name of names) {
     const field = fields[name] as Field;
@@ -300,6 +310,11 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
       if (!isRealDate(value)) say(`"${value}" is not a real date.`);
       return;
     }
+    case "datetime": {
+      if (typeof value !== "string" || !DATE_TIME_RE.test(value)) return say("must be a date and a time written YYYY-MM-DDTHH:MM, like 2026-03-27T18:30.");
+      if (!isRealDate(value.slice(0, 10)) || Number(value.slice(11, 13)) > 23 || Number(value.slice(14, 16)) > 59) say(`"${value}" is not a real date and time.`);
+      return;
+    }
     case "number": {
       if (typeof value !== "number" || !Number.isInteger(value)) return say("must be a whole number.");
       if (value < field.min) say(`is ${value}; it needs to be at least ${field.min}.`);
@@ -373,10 +388,10 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
     case "list": {
       if (!Array.isArray(value)) return say("must be a list.");
       if (value.length > field.max) say(`has ${count(value.length, "entry", "entries")}; this block takes at most ${field.max}.`);
-      else if (value.length < field.min) say(`has ${count(value.length, "entry", "entries")}; this block needs at least ${field.min}.`);
+      else if (value.filter((entry) => !(isRecord(entry) && entry["hidden"] === true)).length < field.min) say(`has ${count(value.length, "entry", "entries")}; this block needs at least ${field.min}${value.some((entry) => isRecord(entry) && entry["hidden"] === true) ? " that are not hidden" : ""}.`);
       value.forEach((item, index) => {
         const entry = `${label} entry ${index + 1}`;
-        if (field.of.kind === "object") checkObject(item, field.of.fields, entry, "this entry accepts", where, ctx, out);
+        if (field.of.kind === "object") checkObject(item, field.of.fields, entry, "this entry accepts", where, ctx, out, true);
         else checkField(field.of, item, entry, where, ctx, out);
       });
       if (field.of.kind === "object" && field.together !== undefined) {
@@ -397,6 +412,7 @@ function checkField(field: Field, value: unknown, label: string, where: string, 
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 /** True when a YYYY-MM-DD string is a day that exists (no February 30). */
 function isRealDate(text: string): boolean {
@@ -410,8 +426,31 @@ const LINK_FIELDS: Fields = {
   text: { kind: "text", label: "Link text", max: 200 },
   href: { kind: "link", label: "Link" },
 };
-const PART_TYPES = ["heading", "paragraph", "list", "quote", "photo"] as const;
-const PART_FIELDS: Record<"heading" | "quote" | "photo", Fields> = {
+const PART_TYPES = ["heading", "paragraph", "list", "quote", "photo", "figures", "chart"] as const;
+const PART_FIELDS: Record<"heading" | "quote" | "photo" | "photoSlot" | "figure" | "chart" | "bar" | "chartSource", Fields> = {
+  photoSlot: {
+    type: { kind: "choice", label: "Type", options: ["photo"] },
+    slot: { kind: "text", label: "Photo slot", max: 80 },
+    caption: { kind: "text", label: "Caption", max: 200, required: false },
+  },
+  figure: {
+    value: { kind: "text", label: "Figure", max: 12 },
+    label: { kind: "text", label: "Figure label", max: 140 },
+    source: { kind: "text", label: "Figure source", max: 120, required: false },
+  },
+  chart: {
+    type: { kind: "choice", label: "Type", options: ["chart"] },
+    title: { kind: "text", label: "Chart title", max: 140 },
+    unit: { kind: "text", label: "Unit", max: 8, required: false },
+    summary: { kind: "text", label: "Chart summary", max: 300 },
+  },
+  bar: {
+    label: { kind: "text", label: "Bar label", max: 60 },
+  },
+  chartSource: {
+    text: { kind: "text", label: "Source text", max: 120 },
+    href: { kind: "link", label: "Source link", required: false },
+  },
   heading: {
     type: { kind: "choice", label: "Type", options: ["heading"] },
     level: { kind: "number", label: "Level", min: BODY_HEADING_LEVELS[0], max: BODY_HEADING_LEVELS[1] },
@@ -469,9 +508,59 @@ function partChars(part: Record<string, unknown>): number {
   const len = (v: unknown): number => (typeof v === "string" ? v.length : 0);
   const inline = (v: unknown): number =>
     typeof v === "string" ? v.length : Array.isArray(v) ? v.reduce<number>((sum, p) => sum + (isRecord(p) ? len(p["text"]) : len(p)), 0) : 0;
-  const image = isRecord(part["image"]) ? len(part["image"]["alt"]) : 0;
-  const items = Array.isArray(part["items"]) ? part["items"].reduce<number>((sum, item) => sum + inline(item), 0) : 0;
-  return inline(part["text"]) + len(part["source"]) + len(part["caption"]) + image + items;
+  const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+  switch (part["type"]) {
+    case "heading":
+    case "paragraph":
+      return inline(part["text"]);
+    case "list":
+      return list(part["items"]).reduce<number>((sum, item) => sum + inline(item), 0);
+    case "quote":
+      return len(part["text"]) + len(part["source"]);
+    case "photo":
+      return "slot" in part ? len(part["caption"]) : (isRecord(part["image"]) ? len(part["image"]["alt"]) : 0) + len(part["caption"]);
+    case "figures":
+      return list(part["items"]).reduce<number>((sum, item) => sum + (isRecord(item) ? len(item["value"]) + len(item["label"]) + len(item["source"]) : 0), 0);
+    case "chart":
+      return (
+        len(part["title"]) +
+        len(part["summary"]) +
+        (isRecord(part["source"]) ? len(part["source"]["text"]) : 0) +
+        list(part["bars"]).reduce<number>((sum, bar) => sum + (isRecord(bar) ? len(bar["label"]) : 0), 0)
+      );
+    default:
+      return 0;
+  }
+}
+
+function checkFigures(part: Record<string, unknown>, here: string, where: string, ctx: Context, out: string[]): void {
+  for (const key of Object.keys(part)) if (key !== "type" && key !== "items") out.push(`${where}: ${here}, "${key}" is not a field this part accepts. It accepts: type, items.`);
+  const items = part["items"];
+  if (!Array.isArray(items)) return void out.push(`${where}: ${here}, "items" must be a list.`);
+  if (items.length < 1 || items.length > BODY_FIGURES_MAX) out.push(`${where}: ${here}, "items" has ${items.length} items; figures take 1 to ${BODY_FIGURES_MAX}.`);
+  items.forEach((item, i) => checkObject(item, PART_FIELDS["figure"], `${here}, figure ${i + 1}`, "a figure accepts", where, ctx, out));
+}
+
+function checkChart(part: Record<string, unknown>, here: string, where: string, ctx: Context, out: string[]): void {
+  const { bars, source, ...head } = part;
+  checkObject(head, PART_FIELDS["chart"], here, "this part accepts", where, ctx, out);
+  if (!Array.isArray(bars)) out.push(`${where}: ${here}, "bars" must be a list.`);
+  else {
+    if (bars.length < BODY_CHART_BARS.min || bars.length > BODY_CHART_BARS.max) out.push(`${where}: ${here}, "bars" has ${bars.length} bars; a chart takes ${BODY_CHART_BARS.min} to ${BODY_CHART_BARS.max}.`);
+    bars.forEach((bar, i) => {
+      const at = `${here}, bar ${i + 1}`;
+      const { value, ...rest } = isRecord(bar) ? bar : ({} as Record<string, unknown>);
+      checkObject(isRecord(bar) ? rest : bar, PART_FIELDS["bar"], at, "a bar accepts", where, ctx, out);
+      if (!isRecord(bar)) return;
+      if (value === undefined) out.push(`${where}: ${at}, "value" is required.`);
+      else if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > BODY_CHART_VALUE_MAX) {
+        out.push(`${where}: ${at}, "value" must be a number from 0 to ${bigNumber(BODY_CHART_VALUE_MAX)}.`);
+      }
+    });
+    const values = bars.map((bar) => (isRecord(bar) ? bar["value"] : undefined));
+    if (values.every((v) => typeof v === "number") && values.every((v) => v === 0)) out.push(`${where}: ${here}, "bars" needs at least one value above 0.`);
+  }
+  checkObject(source, PART_FIELDS["chartSource"], `${here}, "source"`, "a chart source accepts", where, ctx, out);
 }
 
 function checkBody(field: BodyField, value: unknown, label: string, where: string, ctx: Context, out: string[]): void {
@@ -490,10 +579,18 @@ function checkBody(field: BodyField, value: unknown, label: string, where: strin
     if (typeof type !== "string" || !(PART_TYPES as readonly string[]).includes(type)) {
       return void out.push(`${where}: ${here}: ${JSON.stringify(type)} is not a body part. Parts are: ${PART_TYPES.join(", ")}.`);
     }
+    if (type === "photo" && "slot" in part) {
+      if ("image" in part) out.push(`${where}: ${here} has both "image" and "slot"; a photo takes one or the other.`);
+      checkObject(part, PART_FIELDS["photoSlot"], here, "this part accepts", where, ctx, out);
+      if (typeof part["slot"] === "string" && !PHOTO_SLOT_RE.test(part["slot"])) out.push(`${where}: ${here}, "slot" must look like group/name, in lowercase letters, digits and hyphens.`);
+      return;
+    }
     if (type === "heading" || type === "quote" || type === "photo") {
       checkObject(part, PART_FIELDS[type], here, "this part accepts", where, ctx, out);
       return;
     }
+    if (type === "figures") return checkFigures(part, here, where, ctx, out);
+    if (type === "chart") return checkChart(part, here, where, ctx, out);
     const allowed = type === "paragraph" ? ["type", "text"] : ["type", "style", "items"];
     for (const key of Object.keys(part)) if (!allowed.includes(key)) out.push(`${where}: ${here}, "${key}" is not a field this part accepts. It accepts: ${allowed.join(", ")}.`);
     if (type === "paragraph") {
@@ -713,7 +810,19 @@ function checkMenu(menu: unknown, file: string, out: string[]): void {
   }
 }
 
-function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<string, AnyBlockDefinition>, ctx: Context, out: string[]): void {
+/** A demo page's `demo` key: `{ id }`, the id a lowercase word, and the path `/demos/<id>`; a demo has no menu entry. */
+function checkDemo(demo: unknown, path: string, hasMenu: boolean, file: string, out: string[]): void {
+  if (!isRecord(demo) || Object.keys(demo).some((key) => key !== "id")) {
+    out.push(`${file}: "demo" must be an object with only "id".`);
+    return;
+  }
+  const id = demo["id"];
+  if (typeof id !== "string" || !KEBAB_RE.test(id)) out.push(`${file}: demo "id" must be lowercase letters, numbers and hyphens, starting with a letter (like therapy).`);
+  else if (path !== "" && path !== `/demos/${id}`) out.push(`${file}: a demo page's path must be /demos/${id}; this one is ${path}.`);
+  if (hasMenu) out.push(`${file}: a demo page has no menu entry; the demos index page links to it.`);
+}
+
+function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<string, AnyBlockDefinition>, ctx: Context, out: string[], demo = false): void {
   if (!Array.isArray(blocks)) {
     out.push(`${file}: "blocks" must be a list.`);
     return;
@@ -746,6 +855,7 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
     if (block["content"] === undefined) out.push(`${where}: "content" is missing.`);
     else out.push(...validateContent(def, block["content"], where, ctx));
 
+    if (block["hidden"] !== undefined && block["hidden"] !== true) out.push(`${where}: "hidden" must be true (to hide the section) or left out.`);
     const variant = block["variant"];
     if (variant !== undefined && (typeof variant !== "string" || !def.variants.some((v) => v.name === variant))) {
       out.push(`${where}: variant ${JSON.stringify(variant)} does not exist; this block has: ${def.variants.map((v) => v.name).join(", ")}.`);
@@ -767,10 +877,19 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
   const total = blocks.length;
   const perType = new Map<string, number>();
   const focal: { index: number; type: string }[] = [];
+  const REGION_ORDER = { top: 0, main: 1, bottom: 2 } as const;
+  let regionSoFar = 0;
   for (const { index, def } of known) {
     const n = index + 1;
     const where = `${file}, block ${n} (${def.type})`;
     const { position, maxPerPage, onlyOn } = def.placement;
+    const region = def.placement.demo;
+    if (region !== undefined && !demo) out.push(`${where}: "${def.type}" is a demo block, so it can only be used on a demo page (a page file with a "demo" key).`);
+    if (demo && region === undefined) out.push(`${where}: a demo page is built only from demo blocks; "${def.type}" is not one.`);
+    if (demo && region !== undefined) {
+      if (REGION_ORDER[region] < regionSoFar) out.push(`${where}: on a demo page the blocks go top (ribbon, header), then main, then bottom (footer); "${def.type}" is a ${region} block and comes too late.`);
+      regionSoFar = Math.max(regionSoFar, REGION_ORDER[region]);
+    }
     if (onlyOn !== undefined && path !== onlyOn) out.push(`${where}: "${def.type}" can only be used on the page ${onlyOn}; this page is ${path === "" ? "missing its path" : path}.`);
     if (index === 0 && position !== "first") out.push(`${where}: a page must open with ${firstTypes.length === 1 ? `a "${firstTypes[0]}" block` : `one of: ${firstTypes.join(", ")}`}; this page opens with "${def.type}".`);
     if (index > 0 && position === "first") out.push(`${where}: "${def.type}" opens a page, so it can only be block 1; it is block ${n}.`);
@@ -780,6 +899,7 @@ function checkBlocks(file: string, path: string, blocks: unknown, defs: Map<stri
     if (seenOfType === maxPerPage + 1) out.push(`${where}: a page takes at most ${count(maxPerPage, "block", "blocks")} of type "${def.type}".`);
     if (def.motion.signature !== undefined) focal.push({ index, type: def.type });
   }
+  if (demo && !known.some(({ def }) => def.placement.demo === "main")) out.push(`${file}: a demo page needs at least one main block.`);
   if (focal.length > 1) {
     const second = focal[1] as { index: number; type: string };
     out.push(`${file}, block ${second.index + 1} (${second.type}): a page may have only one focal animation, and block ${(focal[0] as { index: number }).index + 1} already has it.`);
@@ -852,7 +972,7 @@ export function validatePages(
   let headerLinks = 0;
   for (const { file, data, path } of readable) {
     for (const key of Object.keys(data)) if (!PAGE_KEYS.includes(key)) out.push(`${file}: "${key}" is not a page field. A page has: ${PAGE_KEYS.join(", ")}.`);
-    for (const key of PAGE_KEYS) if (key !== "menu" && data[key] === undefined) out.push(`${file}: "${key}" is missing.`);
+    for (const key of PAGE_KEYS) if (key !== "menu" && key !== "demo" && data[key] === undefined) out.push(`${file}: "${key}" is missing.`);
 
     if (data["path"] !== undefined) {
       if (typeof data["path"] !== "string") out.push(`${file}: "path" must be text.`);
@@ -875,7 +995,8 @@ export function validatePages(
       const menu = data["menu"];
       if (status === "live" && isRecord(menu) && Array.isArray(menu["places"]) && menu["places"].includes("header")) headerLinks += 1;
     }
-    if (data["blocks"] !== undefined) checkBlocks(file, path, data["blocks"], defs, ctx, out);
+    if (data["demo"] !== undefined) checkDemo(data["demo"], path, data["menu"] !== undefined, file, out);
+    if (data["blocks"] !== undefined) checkBlocks(file, path, data["blocks"], defs, ctx, out, data["demo"] !== undefined);
   }
 
   out.push(...duplicateSeoProblems([], liveSeoEntries(files)));

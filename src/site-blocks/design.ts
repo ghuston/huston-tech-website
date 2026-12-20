@@ -16,6 +16,8 @@ export const siteRhythms = {
   installing: { full: "py-12 md:pb-20 md:pt-18", bottom: "pb-12 md:pb-20" },
   /** Home, the two doors. */
   doors: { full: "pb-16 pt-6 md:pb-24 md:pt-12", bottom: "pb-16 md:pb-24" },
+  /** Home, the film of the editing demo, right under the doors. */
+  showcase: { full: "pb-16 md:pb-24", bottom: "pb-16 md:pb-24" },
   /** Home, "why hire me". */
   why: { full: "pb-16 pt-8 md:pb-24", bottom: "pb-16 md:pb-24" },
   /** Home, the proof. */

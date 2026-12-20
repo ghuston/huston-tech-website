@@ -1,17 +1,15 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { HOME_HEADLINE } from "./site-home";
-import { homeProofDefinition } from "../../src/site-blocks/home-proof/definition";
-import { activate, assets, axeClean, changeWords, isTouch, openScreen, order, ownerSession, press, sheet, type OwnerRig } from "./edit-sheet-support";
+import { MAX_HEADER_LINKS } from "../../src/blocks/validate";
+import { pageFiles, activate, ADD, assets, axeClean, changeWords, FIRST_BLOCK, firstTextOf, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, SECOND_TITLE, sheet, SITE, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at
 // phone width, as the sheet shows them since build 5: a tap on a section's words opens the sheet, whose "This section" and "This page"
 // rows add, move and remove sections and make a new page. Every /owner/** request is answered by the real Worker route code over the
 // editor's fakes, as in edit-mode.spec.ts. The rig's static assets serve the build's own out/_sections/pieces.json, as the Worker's
 // ASSETS binding does.
-const FAQ = "Questions and answers";
+const FAQ = ADD.title;
 
-const PROOF_SECTION: string = homeProofDefinition.title;
-const headingOf = (page: Page, block: string): Locator => page.locator(`[data-block="${block}"] [data-hl-f="/heading"]`).first();
+const secondOf = (page: Page): Locator => page.locator(SECOND_TEXT.selector).first();
 
 /** Opens the sheet on a thing and its Section screen (Move up, Move down, Remove). */
 async function sectionRows(page: Page, thing: Locator, touch: boolean): Promise<Locator> {
@@ -40,7 +38,7 @@ async function pageRows(page: Page, thing: Locator, touch: boolean): Promise<Loc
   const dlg = sheet(page);
   await expect(dlg).toBeVisible();
   await expect(dlg.locator(":focus")).toHaveCount(1);
-  return openScreen(page, dlg, "Page", touch);
+  return openScreen(page, dlg, "Switch page", touch);
 }
 
 test.describe("sections and new pages in Edit mode, at 390 wide", () => {
@@ -51,15 +49,17 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
   });
 
   test("add, edit, move, remove and take back, make a new page with two sections, review, publish, go live and undo", async ({ page }, testInfo) => {
+    // One long walk through sections, a new page, a publish and an undo: three times the usual 30 seconds.
+    test.slow();
     const touch = isTouch(testInfo);
     await page.goto("/");
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
     const before = await order(page);
-    expect(before[0]).toBe("home-hero");
+    expect(before[0]).toBe(FIRST_BLOCK);
 
     // The top section cannot move or go, and says why (in the sheet's rows, not on a bar over the section).
-    const heroHeading = page.locator(HOME_HEADLINE).first();
+    const heroHeading = page.locator(firstTextOf(FIRST_BLOCK).selector).first();
     let dlg = await sectionRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: "Remove", exact: true })).toHaveAttribute("aria-disabled", "true");
     await expect(dlg.getByRole("button", { name: "Move up", exact: true })).toHaveAttribute("aria-disabled", "true");
@@ -68,8 +68,8 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
 
-    // Add a section from the picker, below the second section (what I'm installing now).
-    dlg = await newRows(page, headingOf(page, "home-installing"), touch);
+    // Add a section from the picker, below the second one.
+    dlg = await newRows(page, secondOf(page), touch);
     await press(dlg.getByRole("button", { name: "Section", exact: true }), touch);
     const picker = sheet(page, "Add a section");
     await expect(picker).toBeVisible();
@@ -78,7 +78,7 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await press(picker.getByRole("button", { name: new RegExp(`^${FAQ}`) }), touch);
     await expect(picker).toBeHidden();
     // The new section has no bar over it: its quiet mark says where it is and that it is new, and focus is on the mark.
-    const faqMark = page.getByRole("button", { name: new RegExp(`^Section 3 of \\d+: ${FAQ}, new, not published$`) });
+    const faqMark = page.getByRole("button", { name: new RegExp(`^Section ${SECOND_INDEX + 2} of \\d+: ${FAQ}, new, not published$`) });
     await expect(faqMark).toBeAttached();
     await expect(faqMark).toBeFocused();
     await expect(bar.getByText(`Added ${FAQ}, not published`)).toBeAttached();
@@ -97,24 +97,22 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     // Move it up: the move is announced and focus stays on Move up in the sheet.
     dlg = await sectionRows(page, headline, touch);
     await press(dlg.getByRole("button", { name: "Move up", exact: true }), touch);
-    await expect(bar.getByText(new RegExp(`^Moved ${FAQ} up, now section 2 of \\d+$`))).toBeAttached();
+    await expect(bar.getByText(new RegExp(`^Moved ${FAQ} up, now section ${SECOND_INDEX + 1} of \\d+$`))).toBeAttached();
     await expect(dlg.getByRole("button", { name: "Move up", exact: true })).toBeFocused();
-    expect(await order(page)).toEqual([before[0], "faq", ...before.slice(1)]);
+    expect(await order(page)).toEqual([...before.slice(0, SECOND_INDEX), ADD.type, ...before.slice(SECOND_INDEX)]);
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(dlg).toBeHidden();
 
     // Remove another section and take it back.
-    // Client proof: What I'm installing now and Why hire me cannot go while links point to their anchors (#installing on Home,
-    // /#why on /systems); the build refuses a link to a section that is gone.
-    dlg = await sectionRows(page, headingOf(page, "home-proof"), touch);
+    dlg = await sectionRows(page, secondOf(page), touch);
     await press(dlg.getByRole("button", { name: "Remove", exact: true }), touch);
     await expect(dlg).toBeHidden();
-    const gone = page.getByRole("group", { name: `Section removed, not published: ${PROOF_SECTION}` });
-    await expect(gone.getByRole("button", { name: `Take back: ${PROOF_SECTION}` })).toBeFocused();
+    const gone = page.getByRole("group", { name: `Section removed, not published: ${SECOND_TITLE}` });
+    await expect(gone.getByRole("button", { name: `Take back: ${SECOND_TITLE}` })).toBeFocused();
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(1);
     await axeClean(page);
-    await press(gone.getByRole("button", { name: `Take back: ${PROOF_SECTION}` }), touch);
+    await press(gone.getByRole("button", { name: `Take back: ${SECOND_TITLE}` }), touch);
     await expect(page.locator('[data-hl-sect="removed"]')).toHaveCount(0);
 
     // The draft is the owner's: it is still there after a reload.
@@ -130,19 +128,24 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
     await expect(form.getByText("Its address will be /our-process")).toBeVisible();
     await form.getByLabel("Title for search (max 60)").fill("Our process");
     await form.getByLabel("Description for search (50 to 160)").fill("How I work with you, from the first call to the finished job, with the steps in between.");
-    // This site's header menu is already full (six pages fit), so asking for a menu entry is refused in words; the page is made without one.
-    await form.getByLabel("Show it in the menu").check();
-    await press(form.getByRole("button", { name: "Make the page" }), touch);
-    await expect(form.getByRole("alert").filter({ hasText: /at most 6 fit/ })).toBeVisible();
-    await expect(page).toHaveURL(/\/$/);
-    await form.getByLabel("Show it in the menu").uncheck();
+    // A fixed menu offers no menu choice at all; any other site puts the page in its menu.
+    if (SITE.fixedMenu) await expect(form.getByLabel("Show it in the menu")).toHaveCount(0);
+    else await form.getByLabel("Show it in the menu").check();
     await axeClean(page);
+    // A header that already lists as many pages as fit (this site's: seven live pages ask for it, six fit) refuses one more, in words,
+    // and the page is made without a menu place.
+    const headerPages = Object.entries(pageFiles()).filter(([path]) => path.startsWith("src/content/pages/")).map(([, file]) => file).filter((file) => { const p = JSON.parse(file) as { status?: string; menu?: { places?: string[] } }; return p.status === "live" && (p.menu?.places ?? []).includes("header"); }).length;
+    if (!SITE.fixedMenu && headerPages >= MAX_HEADER_LINKS) {
+      await press(form.getByRole("button", { name: "Make the page" }), touch);
+      await expect(form.getByRole("alert").filter({ hasText: `at most ${MAX_HEADER_LINKS} fit` })).toBeVisible();
+      await form.getByLabel("Show it in the menu").uncheck();
+    }
     await press(form.getByRole("button", { name: "Make the page" }), touch);
     await expect(page).toHaveURL(/\/our-process$/);
     const note = page.getByRole("group", { name: "New page, not published" });
     await expect(note).toBeVisible();
     await expect(note.getByRole("link", { name: "Back to the home page" })).toBeVisible();
-    const newHero = page.locator('[data-hl-page="/our-process"] [data-block="hero"] [data-hl-f="/title"]').first();
+    const newHero = page.locator(`[data-hl-page="/our-process"] ${NEW_PAGE_HEADLINE.selector}`).first();
     await expect(newHero).toHaveText("Our process");
     await axeClean(page);
 
@@ -153,13 +156,13 @@ test.describe("sections and new pages in Edit mode, at 390 wide", () => {
       await expect(page.getByRole("button", { name: new RegExp(`^Section \\d+ of \\d+: ${title}, new, not published$`) })).toBeAttached();
     }
     // Each section goes right after the one that was tapped (the top one), so the last added is second.
-    expect(await order(page)).toEqual(["hero", "steps", "faq"]);
+    expect(await order(page)).toEqual([NEW_PAGE_HEADLINE.block, "steps", "faq"]);
     await axeClean(page);
 
     // Back to the home page, where the sheet offers a way to the new page; then review, publish and watch it go live.
     await press(note.getByRole("link", { name: "Back to the home page" }), touch);
     await expect(page).toHaveURL(/\/$/);
-    await expect(bar.getByText(/unpublished changes?$/)).toBeVisible();
+    await expect(bar.getByText(/unpublished changes?$/)).toBeVisible({ timeout: 15_000 });
     dlg = await pageRows(page, heroHeading, touch);
     await expect(dlg.getByRole("button", { name: /^Our process/ })).toBeVisible();
     await page.keyboard.press("Escape");

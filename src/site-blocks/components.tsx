@@ -5,6 +5,7 @@ import { ClosingCallBlock } from "./closing-call/ClosingCallBlock";
 import { HomeHeroBlock } from "./home-hero/HomeHeroBlock";
 import { HomeInstallingBlock } from "./home-installing/HomeInstallingBlock";
 import { HomeDoorsBlock } from "./home-doors/HomeDoorsBlock";
+import { TryShowcaseBlock } from "./try-showcase/TryShowcaseBlock";
 import { HomeWhyBlock } from "./home-why/HomeWhyBlock";
 import { HomeProofBlock } from "./home-proof/HomeProofBlock";
 import { HomeAboutBlock } from "./home-about/HomeAboutBlock";
@@ -28,6 +29,8 @@ import { ServiceGroupsBlock } from "./service-groups/ServiceGroupsBlock";
 import { FaqListBlock } from "./faq-list/FaqListBlock";
 import { CaseStudiesBlock } from "./case-studies/CaseStudiesBlock";
 import { AgencySnapshotsBlock } from "./agency-snapshots/AgencySnapshotsBlock";
+import { DemosIndexBlock } from "./demos-index/DemosIndexBlock";
+import { demoBlockComponents } from "./demos/components";
 
 export const siteBlockComponents: Record<string, BlockComponent> = {
   "page-hero": PageHeroBlock,
@@ -35,6 +38,7 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "home-hero": HomeHeroBlock,
   "home-installing": HomeInstallingBlock,
   "home-doors": HomeDoorsBlock,
+  "try-showcase": TryShowcaseBlock,
   "home-why": HomeWhyBlock,
   "home-proof": HomeProofBlock,
   "home-about": HomeAboutBlock,
@@ -58,4 +62,6 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "faq-list": FaqListBlock,
   "case-studies": CaseStudiesBlock,
   "agency-snapshots": AgencySnapshotsBlock,
+  "demos-index": DemosIndexBlock,
+  ...demoBlockComponents,
 };

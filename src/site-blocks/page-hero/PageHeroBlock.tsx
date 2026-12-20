@@ -1,9 +1,8 @@
-import { Button } from "@/components/hl/Button";
+import { ActionLink } from "@/components/hl/ActionLink";
 import { PageHeroInner } from "@/components/hl/PageHero";
 import { TextLink } from "@/components/hl/TextLink";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
-import { resolveHref } from "@/blocks/links";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { pageHeroDefinition } from "./definition";
@@ -31,7 +30,7 @@ export function PageHeroBlock({ content, primary }: BlockProps<ContentOf<typeof 
         intro={intro}
         marks={{ eyebrow: field("/eyebrow"), title: field("/title"), intro: content.introLink ? undefined : field("/intro") }}
       >
-        {content.cta ? <Button href={resolveHref(content.cta.href)} mark={field("/cta/label")}>{content.cta.label}</Button> : null}
+        {content.cta ? <ActionLink action={content.cta} fallback="button" mark={field("/cta/label")} /> : null}
       </PageHeroInner>
     </section>
   );

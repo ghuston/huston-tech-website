@@ -82,6 +82,9 @@ export type TextField = FieldBase &
     editInPlace?: false;
   };
 export type LinkField = FieldBase & Optionality & { kind: "link" };
+/** The looks a button may take: the filled Button and the green Text link. A site adds one here and in `actionLook` (src/blocks/action-look.ts). */
+export const ACTION_STYLES = ["button", "link"] as const;
+export type ActionStyle = (typeof ACTION_STYLES)[number];
 export type ActionField = FieldBase & Optionality & { kind: "action"; labelMax: number };
 export type ImageField = FieldBase & Optionality & { kind: "image"; shape: ImageShape };
 export type VideoField = FieldBase & Optionality & { kind: "video" };
@@ -98,6 +101,8 @@ export type ListField = FieldBase & Optionality & {
 export type ObjectField = FieldBase & Optionality & { kind: "object"; fields: Fields };
 /** A calendar date written YYYY-MM-DD. */
 export type DateField = FieldBase & Optionality & { kind: "date" };
+/** A calendar date and a time of day written YYYY-MM-DDTHH:MM, in the site's time zone. */
+export type DateTimeField = FieldBase & Optionality & { kind: "datetime" };
 /** A whole number from `min` to `max`. */
 export type NumberField = FieldBase & Optionality & { kind: "number"; min: number; max: number };
 /** The id of a live form (src/content/forms/<id>.json) other than the contact form. */
@@ -126,6 +131,7 @@ export type Field =
   | ListField
   | ObjectField
   | DateField
+  | DateTimeField
   | NumberField
   | AudioField
   | BodyField
@@ -149,13 +155,29 @@ export type BodyPart =
   | { type: "paragraph"; text: Inline }
   | { type: "list"; style: "bullet" | "number"; items: Inline[] }
   | { type: "quote"; text: string; source?: string }
-  | { type: "photo"; image: { src: string; alt: string; focus?: ImageFocus }; caption?: string };
+  | { type: "photo"; image: { src: string; alt: string; focus?: ImageFocus }; caption?: string }
+  | { type: "photo"; slot: string; caption?: string }
+  | { type: "figures"; items: { value: string; label: string; source?: string }[] }
+  | {
+      type: "chart";
+      title: string;
+      unit?: string;
+      bars: { label: string; value: number }[];
+      summary: string;
+      source: { text: string; href?: string };
+    };
+
+/** A photo slot id: `<group>/<name>`, both lowercase letters, digits and hyphens (src/content/photo-slots.json). */
+export const PHOTO_SLOT_RE = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+export const BODY_FIGURES_MAX = 3;
+export const BODY_CHART_BARS = { min: 2, max: 8 } as const;
+export const BODY_CHART_VALUE_MAX = 1_000_000;
 
 type Simplify<T> = { [K in keyof T]: T[K] } & {};
 type RequiredKeys<F> = { [K in keyof F]: F[K] extends { required: false } ? never : K }[keyof F];
 type OptionalKeys<F> = { [K in keyof F]: F[K] extends { required: false } ? K : never }[keyof F];
 
-type ValueOf<T> = T extends { kind: "text" | "link" | "video" | "date" | "audio" | "form" | "catalog-item" }
+type ValueOf<T> = T extends { kind: "text" | "link" | "video" | "date" | "datetime" | "audio" | "form" | "catalog-item" }
   ? string
   : T extends { kind: "price" }
     ? { low: number; high: number } | "ask"
@@ -168,7 +190,7 @@ type ValueOf<T> = T extends { kind: "text" | "link" | "video" | "date" | "audio"
     : T extends { kind: "body" }
       ? BodyPart[]
   : T extends { kind: "action" }
-    ? { label: string; href: string }
+    ? { label: string; href: string; style?: ActionStyle }
     : T extends { kind: "image" }
       ? { src: string; alt: string; focus?: ImageFocus }
       : T extends { kind: "boolean" }
@@ -206,6 +228,12 @@ export type Placement = {
    * inside its parent box, and the wrapper would otherwise be that parent.
    */
   contents?: boolean;
+  /**
+   * Set only on a demo block (docs/demos.md): where it sits on a demo page (a page file with a `demo` key). `top` is the
+   * ribbon and the demo's own header (above `main#main`), `main` is the content, `bottom` is its footer. A demo block can be
+   * used on a demo page only, and a demo page takes only demo blocks, in that order.
+   */
+  demo?: "top" | "main" | "bottom";
 };
 
 export type Motion = ({ entrance: "default" } | { entrance: "none"; reason: string }) & {
@@ -236,6 +264,8 @@ export type BlockDefinition<F extends Fields = Fields> = {
   interactive?: string;
   /** The collection a list block reads its items from; the renderer resolves them. */
   collection?: CollectionKind;
+  /** A list block that shows its own empty text, so it stays on the page (and in the picker) with no items. */
+  showsWhenEmpty?: true;
   example: ContentOf<F>;
 };
 
@@ -251,6 +281,8 @@ export type BlockInstance = {
   type: string;
   variant?: string;
   anchor?: string;
+  /** `true` keeps the section in the file but out of the built page (Edit mode build 10, L3). */
+  hidden?: true;
   content: Record<string, unknown>;
 };
 
@@ -268,6 +300,11 @@ export type PageData = {
   description: string;
   status: "live" | "archived";
   menu?: PageMenu;
+  /**
+   * Makes the page a sample site (docs/demos.md): it renders without this site's header, notice and footer (its own blocks
+   * draw them), is not indexed and is not in the sitemap. `id` is the demo's folder name and the path must be `/demos/<id>`.
+   */
+  demo?: { id: string };
   blocks: BlockInstance[];
 };
 

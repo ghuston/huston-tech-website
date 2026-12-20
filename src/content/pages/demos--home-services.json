@@ -1,0 +1,369 @@
+{
+  "path": "/demos/home-services",
+  "title": "Harbor & Oak Floors and Remodeling, Orange (sample site)",
+  "description": "A sample website for a made-up flooring showroom and remodeler in Orange. Built by Huston Logic to show the work. Not a real business.",
+  "status": "live",
+  "demo": {
+    "id": "home-services"
+  },
+  "blocks": [
+    {
+      "type": "demo-ribbon",
+      "content": {
+        "name": "Harbor & Oak Floors and Remodeling"
+      }
+    },
+    {
+      "type": "home-services-header",
+      "content": {
+        "name": "Harbor & Oak Floors and Remodeling",
+        "place": "Showroom in Orange, California",
+        "phone": {
+          "label": "(714) 555-0163",
+          "href": "tel:+17145550163"
+        },
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        }
+      }
+    },
+    {
+      "type": "home-services-hero",
+      "content": {
+        "title": "New floors, kitchens and baths, quoted in writing before we start.",
+        "intro": "Harbor & Oak is a showroom in Orange with a crew of our own. We come to your home, measure, and put the price on paper before anyone picks up a tool.",
+        "action": {
+          "label": "Book a free in-home estimate",
+          "href": "/demos/home-services#estimate"
+        },
+        "note": "Free, at your house, no obligation."
+      }
+    },
+    {
+      "type": "home-services-chooser",
+      "anchor": "costs",
+      "content": {
+        "eyebrow": "What things cost",
+        "heading": "Typical ranges first. Your exact number in writing.",
+        "text": "Every house is different, so these are the ranges we usually see in Orange County, with the materials and the work included. After your estimate visit you get one written quote with every line in it, and the price doesn't change unless you change the job.",
+        "legend": "What are you planning? Pick one and see what it costs.",
+        "panels": [
+          {
+            "label": "Floors",
+            "blurb": "Hardwood, vinyl plank, tile and laminate, for one room or the whole house.",
+            "text": "Floors are priced by the square foot, installed. That covers the material, taking out the old floor, the prep and the new baseboard trim where it's needed.",
+            "rowsHeading": "Typical ranges, installed",
+            "rows": [
+              {
+                "item": "Luxury vinyl plank",
+                "range": "$5 to $9 per sq ft",
+                "time": "2 to 3 days for a few rooms"
+              },
+              {
+                "item": "Laminate",
+                "range": "$4 to $8 per sq ft",
+                "time": "2 to 3 days for a few rooms"
+              },
+              {
+                "item": "Engineered or solid hardwood",
+                "range": "$9 to $16 per sq ft",
+                "time": "3 to 5 days for a few rooms"
+              },
+              {
+                "item": "Porcelain tile",
+                "range": "$12 to $22 per sq ft",
+                "time": "4 to 7 days for a few rooms"
+              },
+              {
+                "item": "Sanding and refinishing hardwood you have",
+                "range": "$4 to $7 per sq ft",
+                "time": "2 to 4 days"
+              }
+            ],
+            "footnote": "Stairs, furniture moving and repairs to the subfloor are priced as their own lines in your quote.",
+            "action": {
+              "label": "Get a floor quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Kitchens",
+            "blurb": "New cabinets, counters and lighting, with or without moving a wall.",
+            "text": "Kitchens are priced by the job. The big swing is whether the layout stays the same, because moving plumbing, gas or walls adds time and permits.",
+            "rowsHeading": "Typical ranges, complete",
+            "rows": [
+              {
+                "item": "Refresh: paint, counters, backsplash, hardware",
+                "range": "$15,000 to $35,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "New cabinets and counters, same layout",
+                "range": "$45,000 to $85,000",
+                "time": "6 to 10 weeks"
+              },
+              {
+                "item": "Full remodel with a changed layout",
+                "range": "$90,000 to $150,000",
+                "time": "10 to 16 weeks"
+              }
+            ],
+            "footnote": "Appliances are usually extra, and we'll show you the range for those too. Permits are on your quote.",
+            "action": {
+              "label": "Get a kitchen quote",
+              "href": "/demos/home-services#estimate"
+            }
+          },
+          {
+            "label": "Baths",
+            "blurb": "Showers, tubs, vanities and tile, from a quick refresh to a full remodel.",
+            "text": "Baths are priced by the job too. A small bathroom still holds a lot of trades in a tiny space, so it costs more per square foot than most rooms.",
+            "rowsHeading": "Typical ranges, complete",
+            "rows": [
+              {
+                "item": "Tub to walk-in shower",
+                "range": "$8,000 to $16,000",
+                "time": "1 to 2 weeks"
+              },
+              {
+                "item": "Hall bath refresh: tile, vanity, fixtures",
+                "range": "$12,000 to $25,000",
+                "time": "2 to 4 weeks"
+              },
+              {
+                "item": "Primary bath remodel",
+                "range": "$30,000 to $60,000",
+                "time": "4 to 8 weeks"
+              }
+            ],
+            "footnote": "If we open a wall and find water damage, we stop, show you, and write up the fix before doing it.",
+            "action": {
+              "label": "Get a bath quote",
+              "href": "/demos/home-services#estimate"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-gallery",
+      "content": {
+        "heading": "A closer look at the details",
+        "items": [
+          {
+            "caption": "Brass pulls on a painted door"
+          },
+          {
+            "caption": "Herringbone tile"
+          },
+          {
+            "caption": "Freshly sanded oak"
+          },
+          {
+            "caption": "A vanity and a round mirror"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-steps",
+      "anchor": "how",
+      "content": {
+        "eyebrow": "How a job goes",
+        "heading": "From the first visit to the last walkthrough",
+        "steps": [
+          {
+            "title": "Estimate at your home",
+            "who": "Our estimator, about an hour",
+            "text": "We measure, look at the room, and listen to what you want and what bugs you now. Bring your questions and any photos you've saved."
+          },
+          {
+            "title": "Your quote in writing",
+            "who": "Our office, within a few days",
+            "text": "You get one page per room with every line and every price. Take your time with it. It's good for 30 days."
+          },
+          {
+            "title": "Pick your materials",
+            "who": "You, in the showroom",
+            "text": "Come in and see the real samples in your own light. We'll write your choices into the quote."
+          },
+          {
+            "title": "A date on the calendar",
+            "who": "Your project lead",
+            "text": "We order everything, and we call you when it arrives. Then we set the start date and tell you who is coming."
+          },
+          {
+            "title": "The work",
+            "who": "Our own crew",
+            "text": "We protect your floors and furniture, keep the dust in one place, and leave the house clean every evening. Your project lead texts you what's next."
+          },
+          {
+            "title": "The final walkthrough",
+            "who": "You and your project lead",
+            "text": "We walk through the finished room together with a list in hand. Anything you spot gets fixed before we call the job done."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-showroom",
+      "anchor": "showroom",
+      "content": {
+        "eyebrow": "The showroom",
+        "heading": "Come and touch the samples",
+        "text": "Flooring looks different on a screen. Walk our floor, hold the planks, and set a tile next to a cabinet door. Bring a photo of your room or a paint chip, and we'll help you match.",
+        "place": "In Orange, California. Parking is free right out front.",
+        "hoursHeading": "Showroom hours",
+        "hours": [
+          {
+            "days": "Monday to Friday",
+            "times": "9 am to 5:30 pm"
+          },
+          {
+            "days": "Saturday",
+            "times": "10 am to 3 pm"
+          },
+          {
+            "days": "Sunday",
+            "times": "Closed"
+          }
+        ],
+        "note": "Estimates happen at your home, on a day that works for you, including some evenings."
+      }
+    },
+    {
+      "type": "home-services-trust",
+      "content": {
+        "line": "Licensed and insured, CSLB 000000 (sample)",
+        "text": "Ask to see our license and our insurance certificate at your estimate. We'll hand you copies."
+      }
+    },
+    {
+      "type": "home-services-warranty",
+      "anchor": "warranty",
+      "content": {
+        "eyebrow": "Our warranty",
+        "heading": "If we did it, we make it right",
+        "paragraphs": [
+          {
+            "text": "We stand behind our own work for two years. If a seam opens, a cabinet door sags or a tile lifts because of how we installed it, call us and we'll come back and fix it at no charge."
+          },
+          {
+            "text": "The materials carry their makers' warranties, and we'll give you the paperwork for each one. If something is a material problem, we'll help you with the claim."
+          }
+        ],
+        "facts": [
+          {
+            "figure": "2 years",
+            "label": "on our labor, in writing"
+          },
+          {
+            "figure": "Maker's terms",
+            "label": "on materials, with the papers"
+          },
+          {
+            "figure": "One call",
+            "label": "to reach your project lead"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-faq",
+      "content": {
+        "heading": "Five questions we hear a lot",
+        "items": [
+          {
+            "question": "Is the estimate really free?",
+            "answer": "Yes. We come to your house, measure and talk it through, and you pay nothing. There's no pressure to sign, and you can take the quote to anyone else."
+          },
+          {
+            "question": "Will the price change once you start?",
+            "answer": "Not unless you change the job or we find something hidden, like water damage under a floor. If that happens we stop, show you, and write up the added cost for you to approve before we go on."
+          },
+          {
+            "question": "Do I need to move out during a remodel?",
+            "answer": "For floors, no. We work one room at a time. For a kitchen you'll cook without a kitchen for a few weeks, and we'll help you plan for it. For a bath, we'll talk about where you'll shower."
+          },
+          {
+            "question": "Who pulls the permits?",
+            "answer": "We do. Any permit your job needs is on your quote, and we handle the inspections."
+          },
+          {
+            "question": "How soon can you start?",
+            "answer": "It depends on the season and on how long your materials take to arrive. Most floors start within a few weeks. Kitchens and baths are usually booked a month or two out. We'll tell you the real date at your estimate."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-estimate",
+      "anchor": "estimate",
+      "content": {
+        "heading": "Book a free in-home estimate",
+        "intro": "Tell us a little about the job and we'll call you to pick a day. It takes about a minute.",
+        "phone": {
+          "label": "(714) 555-0163",
+          "href": "tel:+17145550163"
+        },
+        "fields": [
+          {
+            "label": "Your name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Phone number",
+            "type": "tel",
+            "required": true
+          },
+          {
+            "label": "City",
+            "type": "text",
+            "required": true
+          },
+          {
+            "label": "Which room?",
+            "type": "text",
+            "required": true,
+            "help": "For example, kitchen, hall bath or the whole downstairs."
+          },
+          {
+            "label": "When would you like to start?",
+            "type": "text",
+            "help": "For example, within two months, or just getting prices."
+          }
+        ],
+        "submitLabel": "Request my free estimate",
+        "successTitle": "Thanks. We'll call you.",
+        "successBody": "Someone from our office will call within one business day to pick a day for your estimate. If you'd rather talk now, call (714) 555-0163.",
+        "nextHeading": "What happens next",
+        "next": [
+          {
+            "text": "We call to find a day, and some evenings, that works for you."
+          },
+          {
+            "text": "We come to your home, measure and talk about what you want. It takes about an hour."
+          },
+          {
+            "text": "You get your written quote within a few days. There's no pressure, and no charge for any of it."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-services-footer",
+      "content": {
+        "name": "Harbor & Oak Floors and Remodeling",
+        "place": "Showroom in Orange, California",
+        "phone": {
+          "label": "(714) 555-0163",
+          "href": "tel:+17145550163"
+        },
+        "license": "Licensed and insured, CSLB 000000 (sample)",
+        "note": "Every price in writing before we start."
+      }
+    }
+  ]
+}

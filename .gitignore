@@ -16,6 +16,7 @@
 /test-results/
 /.lighthouseci/
 /change-report/
+/out-showcase/
 
 # next.js
 /.next/
@@ -67,3 +68,8 @@ secrets/
 
 # Claude Code's temporary git worktrees
 /.claude/worktrees/
+
+# The handoff guide and its pictures (npm run handoff:guide)
+/out-handoff/
+# The monthly note's working files (npm run owner-note)
+/out-notes/

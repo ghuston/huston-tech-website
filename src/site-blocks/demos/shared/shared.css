@@ -1,0 +1,291 @@
+/* Parts every sample site shares: the page wrapper, the honesty ribbon, the demo form and the photo slot. They read only
+   the --demo-* variables a demo defines on its [data-demo] wrapper. */
+
+.demo-root {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  font-family: var(--demo-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.demo-main {
+  flex: 1 1 auto;
+  outline: none;
+}
+.demo-root :where(a) {
+  text-underline-offset: 0.2em;
+}
+.demo-root :focus-visible {
+  outline: 2px solid var(--demo-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The ribbon: slim, one line when it fits, always above the demo's own header. */
+.demo-ribbon {
+  background: var(--demo-ribbon-bg);
+  color: var(--demo-ribbon-ink);
+  font-family: var(--demo-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 0.5rem 1.25rem;
+  text-align: center;
+}
+.demo-ribbon p {
+  margin: 0;
+}
+.demo-ribbon a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.demo-ribbon :focus-visible {
+  outline-color: var(--demo-ribbon-ink);
+}
+
+/* The photo slot: a box that holds its shape; the placeholder art or the real photo fills it. */
+.demo-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--demo-photo-bg);
+}
+.demo-photo-art,
+.demo-photo-art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.demo-photo-img {
+  object-fit: cover;
+}
+
+/* The demo form. */
+.demo-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.demo-field {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.demo-field > label,
+.demo-field > legend {
+  font-weight: 600;
+  padding: 0;
+}
+.demo-help {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--demo-ink-soft);
+}
+/* Designed controls. No control keeps the browser's own look. Each demo tunes them with variables on its wrapper:
+   --demo-control-radius, --demo-control-border, --demo-control-bg, --demo-control-focus, --demo-choice-radius,
+   --demo-choice-checked-bg, --demo-choice-checked-ink and --demo-error. The defaults follow the demo's palette. */
+.demo-field input[type="text"],
+.demo-field input[type="email"],
+.demo-field input[type="tel"],
+.demo-field textarea,
+.demo-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--demo-control-border, var(--demo-ink-soft));
+  border-radius: var(--demo-control-radius, var(--demo-radius, 2px));
+  background: var(--demo-control-bg, var(--demo-field-bg));
+  color: var(--demo-ink);
+  font: inherit;
+  appearance: none;
+  transition: border-color var(--duration-feedback) var(--ease-site), box-shadow var(--duration-feedback) var(--ease-site);
+}
+.demo-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+.demo-field select {
+  padding-right: 2.75rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentcolor 50%), linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position: calc(100% - 1.4rem) 50%, calc(100% - 1.05rem) 50%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+.demo-field input:hover,
+.demo-field textarea:hover,
+.demo-field select:hover {
+  border-color: var(--demo-ink);
+}
+.demo-root .demo-field input:focus-visible,
+.demo-root .demo-field textarea:focus-visible,
+.demo-root .demo-field select:focus-visible {
+  outline: 2px solid var(--demo-control-focus, var(--demo-focus));
+  outline-offset: 2px;
+  border-color: var(--demo-ink);
+}
+.demo-field input:user-invalid,
+.demo-field textarea:user-invalid,
+.demo-field select:user-invalid {
+  border-color: var(--demo-error, #9b1c1c);
+  box-shadow: inset 0 0 0 1px var(--demo-error, #9b1c1c);
+}
+.demo-field:has(:user-invalid) .demo-help {
+  color: var(--demo-error, #9b1c1c);
+  font-weight: 600;
+}
+
+/* A single choice (Yes / No) is a row of pills. The native input is visually hidden but stays focusable and keyboard
+   operable (arrow keys move the choice); the label is the pill. */
+.demo-choice-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+.demo-radio,
+.demo-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--demo-control-border, var(--demo-ink-soft));
+  border-radius: var(--demo-choice-radius, 999px);
+  background: var(--demo-control-bg, var(--demo-field-bg));
+  color: var(--demo-ink);
+  cursor: pointer;
+  font-weight: 500;
+  user-select: none;
+  transition: background-color var(--duration-feedback) var(--ease-site), border-color var(--duration-feedback) var(--ease-site);
+}
+.demo-check {
+  border-radius: var(--demo-control-radius, var(--demo-radius, 2px));
+}
+.demo-radio input,
+.demo-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.demo-radio:hover,
+.demo-check:hover {
+  border-color: var(--demo-ink);
+}
+.demo-radio > span::before,
+.demo-check > span::before {
+  content: "";
+  display: inline-block;
+  height: 0.7rem;
+  margin-right: 0;
+  border: solid var(--demo-choice-checked-ink, var(--demo-accent-ink));
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  width: 0;
+  opacity: 0;
+  vertical-align: 0.1em;
+  transition: width var(--duration-feedback) var(--ease-site), margin-right var(--duration-feedback) var(--ease-site), opacity var(--duration-feedback) var(--ease-site);
+}
+.demo-radio:has(input:checked),
+.demo-check:has(input:checked) {
+  background: var(--demo-choice-checked-bg, var(--demo-accent-deep));
+  border-color: var(--demo-choice-checked-bg, var(--demo-accent-deep));
+  color: var(--demo-choice-checked-ink, var(--demo-accent-ink));
+}
+.demo-radio:has(input:checked) > span::before,
+.demo-check:has(input:checked) > span::before {
+  width: 0.35rem;
+  margin-right: 0.6rem;
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+.demo-root .demo-radio:has(input:focus-visible),
+.demo-root .demo-check:has(input:focus-visible) {
+  outline: 2px solid var(--demo-control-focus, var(--demo-focus));
+  outline-offset: 3px;
+}
+.demo-choice:has(input:user-invalid) .demo-radio {
+  border-color: var(--demo-error, #9b1c1c);
+}
+.demo-button {
+  justify-self: start;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: var(--demo-control-radius, var(--demo-radius, 2px));
+  background: var(--demo-accent);
+  color: var(--demo-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duration-feedback) var(--ease-site), transform var(--duration-feedback) var(--ease-site);
+}
+.demo-button:hover {
+  background: var(--demo-accent-deep);
+}
+.demo-root .demo-button:focus-visible {
+  outline: 2px solid var(--demo-control-focus, var(--demo-focus));
+  outline-offset: 3px;
+}
+.demo-form-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--demo-ink-soft);
+}
+.demo-done {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--demo-ink);
+  border-radius: var(--demo-radius, 2px);
+  background: var(--demo-field-bg);
+  outline: none;
+}
+.demo-done p {
+  margin: 0 0 0.6rem;
+}
+.demo-done-title {
+  font-family: var(--demo-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.demo-done-note {
+  font-weight: 600;
+}
+.demo-linkbutton {
+  padding: 0.6rem 0;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--demo-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* A standalone sample form section (the demo-form block). */
+.demo-formblock-inner {
+  width: min(100% - 2.5rem, 38rem);
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+.demo-formblock h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--demo-display);
+  font-size: 2rem;
+  line-height: 1.15;
+}

@@ -6,6 +6,7 @@ import { siteConfig } from "../site.config.ts";
 import { handleApi } from "./api.ts";
 import { workerConfig } from "./config.ts";
 import { log, type EditorEnv } from "./env.ts";
+import { presentSecretNames } from "./editor/connections.ts";
 import { buildAsk, buildEditor } from "./editor/factory.ts";
 import { editorActive, isEditorPath, missingBindings } from "./editor/gate.ts";
 import { plainText } from "./http.ts";
@@ -65,6 +66,8 @@ function createProvider(origin: string): OAuthProvider<ProviderEnv> {
           ...(ask ? { ask } : {}),
           ...(env.ASSETS ? { assets: env.ASSETS } : {}),
           ...(env.EDITOR_KV ? { kv: env.EDITOR_KV } : {}),
+          connections: workerConfig,
+          secrets: presentSecretNames(env),
           ...(env.EDITOR_RATE_LIMIT ? { rateLimit: env.EDITOR_RATE_LIMIT } : {}),
         });
       },
@@ -116,6 +119,8 @@ export default {
     if (url.pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     // The section pieces are served only through /owner/edit/sections; never from the public side (wrangler.jsonc runs the Worker first for this path).
     if (url.pathname.startsWith("/_sections/")) return notFound();
+    // The owner's guide and notes are files in the build, served only through the signed-in /owner/guide and /owner/notes routes.
+    if (url.pathname.startsWith("/_owner/")) return notFound();
     if (!editorActive(workerConfig, env, url) || !isEditorPath(url.pathname)) return notFound();
     return handleEditor(request, env, ctx, url);
   },

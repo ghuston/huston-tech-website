@@ -13,11 +13,14 @@ import { readItemFiles } from "./content-files.ts";
 import { showDrafts } from "./drafts.ts";
 import { readPageFiles } from "./page-files.ts";
 
-type RoutePage = { path: string; status?: unknown; blocks?: unknown; menu?: { order?: unknown; places?: unknown } };
+type RoutePage = { path: string; status?: unknown; blocks?: unknown; demo?: unknown; menu?: { order?: unknown; places?: unknown } };
 
-const live = readPageFiles()
+const allLive = readPageFiles()
   .flatMap(({ data, error }) => (error === undefined && typeof data === "object" && data !== null ? [data as RoutePage] : []))
   .filter((page) => page.status === "live" && typeof page.path === "string");
+/** Sample sites (a page file with a `demo` key, docs/demos.md): built and scanned, never indexed, never in the sitemap or the shared Lighthouse audit. */
+const demoPaths: string[] = allLive.filter((page) => page.demo !== undefined).map((page) => page.path).sort();
+const live = allLive.filter((page) => page.demo === undefined);
 
 const orderOf = (page: RoutePage) => (typeof page.menu?.order === "number" ? page.menu.order : Number.MAX_SAFE_INTEGER);
 const inMenu = (page: RoutePage, place: string) => {
@@ -82,6 +85,9 @@ export const auditRoutes: string[] = [...pageRoutes, ...blog.posts.slice(0, 1), 
 /** The block showcase: every block and variant with its example content. Built, scanned and audited, never indexed. */
 export const showcaseRoute = "/blocks";
 
+/** The same showcase under a dark fixture palette (src/brand/dark-fixture.ts), so a block that takes a color outside the checked contrast pairs fails the accessibility run. Built and removed with /blocks. */
+export const darkShowcaseRoute = `${showcaseRoute}/dark`;
+
 /** Every example piece of the showcase has a page at /blocks/catalog/<slug> (built outside production, like /blocks). */
 export const showcaseItemRoutes: string[] = exampleCatalog.items.map((item) => `${showcaseRoute}/catalog/${item.slug}`);
 /** The one example item page the accessibility scan covers (the others are the same design with other data). */
@@ -95,7 +101,7 @@ const bookingThanks = ["/booking/thanks"].filter(() => existsSync(join(process.c
 
 /**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), the showcase, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), the sample sites (`/demos/<id>`), the showcase, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...giftCardThanks, ...bookingThanks, showcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

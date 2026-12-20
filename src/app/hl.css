@@ -36,8 +36,10 @@
 }
 
 /* v3 utilities: bg-silver, text-ink-2, border-hairline, text-green, text-rust, bg-tint ...
-   `ink` is set in globals.css. `hairline` is the guide's `line`. */
+   `hairline` is the guide's `line`. Every color utility reads its `--hl-*` variable (so bg-ink and text-ink follow the brand
+   like the rest), which is how the dark fixture on /blocks/dark re-colors every block. */
 @theme inline {
+  --color-ink: var(--hl-ink);
   --color-silver: var(--hl-silver);
   --color-silver-2: var(--hl-silver-2);
   --color-ink-2: var(--hl-ink-2);
@@ -346,6 +348,12 @@
     inset: 0;
   }
 
+  /* Edit mode (a build with marks only: the attribute is not in production): the stretch lets taps through, so a door's words are tapped
+     as their own fields; the link itself stays a link, and the editor offers it in "Something else here?". */
+  [data-hl-card] > a::before {
+    pointer-events: none;
+  }
+
   .hl-door:is(:hover, :focus-within) .hl-leaf {
     transform: rotateY(14deg);
   }
@@ -541,7 +549,7 @@
 
   .hl-card {
     position: absolute;
-    background: #fff;
+    background: var(--hl-white);
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -684,7 +692,7 @@
     padding: 10px 14px;
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: 12px;
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: var(--shadow-chip);
     color: var(--hl-ink-2);
     font: 400 12px/1.3 var(--font-text);
@@ -726,7 +734,7 @@
     padding: 28px;
     border: 1px solid rgba(41, 51, 45, 0.1);
     border-radius: var(--radius-card);
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: var(--shadow-card);
     will-change: transform;
   }
@@ -775,7 +783,7 @@
     bottom: 38px;
     width: 16px;
     border-radius: 8px;
-    background: #fff;
+    background: var(--hl-white);
   }
 
   .hl-stop {
@@ -806,7 +814,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--hl-white);
     box-shadow: 0 0 0 1px rgba(41, 51, 45, 0.08);
   }
 
@@ -1426,7 +1434,7 @@
     display: block;
     height: 16px;
     margin: 22px -18px 0 0;
-    background: #fff;
+    background: var(--hl-white);
   }
 
   .hl-stop:first-child .hl-stop-bar {
@@ -1540,4 +1548,29 @@
   .hl-card:is(:hover, :has(a:focus-visible)) .hl-card-frame {
     transform: none;
   }
+}
+
+/* ---- /demos showcase: the page screenshot pans down through its frame on hover or focus (the visitor's own action; nothing on load) ---- */
+.demo-pan {
+  container-type: size;
+}
+.demo-pan__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-pan__slide {
+    transition: transform var(--duration-pan) linear;
+    will-change: transform;
+  }
+  .demo-frame:is(:hover, :has(:focus-visible)) .demo-pan__slide {
+    transform: translateY(calc(100cqh - 100%));
+  }
+}
+
+/* On /demos the closing glow reaches up over the text sections above it and washes their lines out; keep those sections' text above it. */
+main:has([data-block="demos-index"]) [data-block="text-section"] {
+  position: relative;
+  z-index: 1;
 }

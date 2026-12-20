@@ -9,18 +9,19 @@ if (!existsSync("out/index.html")) {
 
 const baseURL = "http://localhost:4822";
 
+/** The specs that scan a block in its states; each runs again under the dark fixture palette (the `desktop-dark` project below). */
+const DARK_SPECS = ["booking", "catalog", "gift-card"].map((name) => new RegExp(`${name}\\.spec\\.ts$`));
+
 export default defineConfig({
   testDir: "tests/a11y",
   forbidOnly: !!process.env.CI,
   retries: 0,
-  // Two workers on CI (Grant, 2026-12-13): with Edit mode's tile sheet the suite is about 380 tests, and on one worker it
-  // passed the 10 minute cap below on slower runners (#92: 271 to 318 tests in 10 minutes, none failing). The runner has 4
-  // CPUs; every test still runs, with the same assertions and its own page.
-  workers: process.env.CI ? 2 : undefined,
-  // A cap for a run that hangs, not a speed target: each test still has its own 30 second limit. On one worker 278 tests
-  // took about 4.3 minutes on the runner and 320 about 7.7; 10 minutes leaves room for growth inside the a11y job's 15
-  // minute limit in ci.yml.
-  globalTimeout: 10 * 60 * 1000,
+  // Three workers on CI (the public runner has 4 cores; Grant, 2026-12-13): with Edit mode build 10 the suite outgrew 10 minutes on two.
+  // Each test opens its own page and owner rig, so files run side by side safely.
+  workers: process.env.CI ? 3 : undefined,
+  // A cap for a run that hangs, not a speed target: each test still has its own 30 second limit. The cap is 13 minutes (Grant,
+  // 2026-12-13: fix it): install, build and Chromium take about one minute, so the a11y job's 15 minute limit in ci.yml still stops a hang.
+  globalTimeout: 13 * 60 * 1000,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
   use: {
     baseURL,
@@ -30,6 +31,9 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 720 } } },
     { name: "mobile", use: { browserName: "chromium", viewport: { width: 375, height: 812 }, hasTouch: true } },
+    // The state specs again under the dark fixture palette (tests/a11y/palette-test.ts): the same flows, so every state a
+    // block can be in is scanned on a dark brand too. Only these specs run in it, at desktop width (a second project at phone width would cost the CI run more than its 10 minute cap leaves).
+    { name: "desktop-dark", testMatch: DARK_SPECS, use: { browserName: "chromium", viewport: { width: 1280, height: 720 } } },
   ],
   webServer: {
     command: "npm run preview",

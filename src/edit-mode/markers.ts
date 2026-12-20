@@ -28,6 +28,16 @@ export function pageMark(path: string): { "data-hl-page"?: string } {
   return EDIT_MARKERS ? { "data-hl-page": path } : {};
 }
 
+/** On a block with hidden list entries: which entries of which list the page file holds that this build leaves out (JSON, `hiddenLists`), so the editor maps a shown place back to its place in the file. */
+export function hidMark(lists: readonly unknown[]): { "data-hl-hid"?: string } {
+  return EDIT_MARKERS && lists.length > 0 ? { "data-hl-hid": JSON.stringify(lists) } : {};
+}
+
+/** A hidden section's stand-in in a build that carries marks: nothing for visitors to see, a place for the editor's "Hidden" bar. */
+export function goneMark(index: number, name: string): { "data-hl-b"?: string; "data-hl-gone"?: string } {
+  return EDIT_MARKERS ? { "data-hl-b": String(index), "data-hl-gone": name } : {};
+}
+
 export function blockMark(index: number | undefined): { "data-hl-b"?: string } {
   return EDIT_MARKERS && index !== undefined ? { "data-hl-b": String(index) } : {};
 }
@@ -35,4 +45,26 @@ export function blockMark(index: number | undefined): { "data-hl-b"?: string } {
 /** On the element that holds a document's fields (a post's page, a team card, the business details): its key, `item:<kind>/<slug>` or `settings:business`. Fields inside use `field(pointer)` relative to that document. */
 export function docMark(key: string): { "data-hl-doc"?: string } {
   return EDIT_MARKERS ? { "data-hl-doc": key } : {};
+}
+
+/** On the logo's home link: its accessible name with "{name}" where the logo's description or the business name goes, so the editor labels a draft logo the way the site does. */
+export function logoMark(labelPattern: string): { "data-hl-logo"?: string } {
+  return EDIT_MARKERS ? { "data-hl-logo": labelPattern } : {};
+}
+
+export type LookMark = { "data-hl-look"?: string; "data-hl-look-set"?: string };
+
+/** On a button's link: which look it has now ("button" or "link"), so the editor can tell and swap it. Nothing in a build without markers. */
+export function lookMark(look: string, explicit = false): LookMark {
+  return EDIT_MARKERS ? { "data-hl-look": look, ...(explicit ? { "data-hl-look-set": "" } : {}) } : {};
+}
+
+/**
+ * A card whose one link is stretched over the whole card (`a::before` at inset 0, as the Home doors draw it). In a build that carries
+ * Edit mode marks the link's stretch lets taps through (hl.css), so the words inside the card are tapped as their own fields; the
+ * editor then offers the card's link in "Something else here?", and a tap on the card's empty part is the link. Nothing in a
+ * production build.
+ */
+export function cardMark(): { "data-hl-card"?: string } {
+  return EDIT_MARKERS ? { "data-hl-card": "" } : {};
 }

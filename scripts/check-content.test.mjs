@@ -612,7 +612,7 @@ test("registry problems: the real registry has none", async () => {
   assert.deepEqual(validateRegistry(registry), []);
   assert.deepEqual(
     libraryBlocks.map((def) => def.type),
-    ["hero", "highlights", "prose", "faq", "closing-cta", "contact-form", "form", "steps", "legal-sections", "video", "video-grid", "photo-text", "gallery", "latest-posts", "post-index", "business-details", "video-list", "episode-list", "testimonials", "team", "catalog", "quote-builder", "gift-card", "booking"],
+    ["hero", "highlights", "prose", "faq", "closing-cta", "contact-form", "form", "steps", "legal-sections", "video", "video-grid", "photo-text", "gallery", "latest-posts", "post-index", "business-details", "video-list", "episode-list", "testimonials", "team", "catalog", "quote-builder", "gift-card", "booking", "event-list"],
   );
 });
 
@@ -735,9 +735,11 @@ test("check:content judges the whole site and reports the page, block and item c
     cpSync(join(repoRoot, "site.config.ts"), join(dir, "site.config.ts"));
     cpSync(join(repoRoot, "public/images"), join(dir, "public/images"), { recursive: true });
     mkdirSync(join(dir, "docs"));
-    for (const name of ["blocks.json", "BLOCKS.md", "EDITING-LANES.md"]) cpSync(join(repoRoot, "docs", name), join(dir, "docs", name));
+    for (const name of ["blocks.json", "BLOCKS.md", "EDITING-LANES.md", "demo-photos.md"]) cpSync(join(repoRoot, "docs", name), join(dir, "docs", name));
     rmSync(join(dir, "src/content/pages"), { recursive: true, force: true });
     mkdirSync(join(dir, "src/content/pages"), { recursive: true });
+    // Live posts need a live /blog page, which these fixture pages do not have, so the fixture holds none.
+    rmSync(join(dir, "src/content/collections/posts"), { recursive: true, force: true });
     for (const [file, path] of [["home", "/"], ["contact", "/contact"], ["how-i-work", "/how-i-work"], ["services", "/services"], ["systems", "/systems"]]) {
       const page = { path, title: `Fixture ${file} | Example`, description: `A page that exists only for this test (${file}).`, status: "live", blocks: [{ type: "hero", ...(file === "services" ? { anchor: "websites" } : {}), content: { title: `Fixture ${file}` } }] };
       writeFileSync(join(dir, `src/content/pages/${file}.json`), JSON.stringify(page));

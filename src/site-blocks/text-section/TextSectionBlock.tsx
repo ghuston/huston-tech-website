@@ -1,10 +1,9 @@
-import { Button } from "@/components/hl/Button";
+import { ActionLink } from "@/components/hl/ActionLink";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TextLink } from "@/components/hl/TextLink";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
-import { resolveHref } from "@/blocks/links";
 import { Text } from "@/components/ui/Text";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -37,12 +36,12 @@ export function TextSectionBlock({ content, anchor, headingId }: BlockProps<Cont
         </p>
         {content.more ? (
           <div className="mt-4">
-            <TextLink href={content.more.href} mark={field("/more/label")}>{content.more.label}</TextLink>
+            <ActionLink action={content.more} fallback="link" mark={field("/more/label")} />
           </div>
         ) : null}
         {content.cta ? (
           <div className="mt-8">
-            <Button href={resolveHref(content.cta.href)} mark={field("/cta/label")}>{content.cta.label}</Button>
+            <ActionLink action={content.cta} fallback="button" mark={field("/cta/label")} />
           </div>
         ) : null}
       </Container>

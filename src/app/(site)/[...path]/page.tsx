@@ -28,7 +28,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   const { pagePath, items } = getCatalog();
-  return staticParams({ pagePaths: getPages().map((page) => page.path), blogPath: BLOG_PATH, catalogPagePath: pagePath, itemSlugs: items.map((item) => item.slug), thanksPath: THANKS_PATH });
+  return staticParams({ pagePaths: getPages().filter((page) => page.demo === undefined).map((page) => page.path), blogPath: BLOG_PATH, catalogPagePath: pagePath, itemSlugs: items.map((item) => item.slug), thanksPath: THANKS_PATH });
 }
 
 /** What an address names: the thank-you page, a page, an item of the catalog page, or nothing. */

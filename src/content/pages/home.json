@@ -132,10 +132,68 @@
       "type": "home-doors",
       "content": {
         "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "Accelerated Websites",
+            "line": "Custom-designed, AI-accelerated, owned by you. Want something changed? Say it in a sentence. It's checked before it goes live.",
+            "button": "Start a website →",
+            "href": "/contact?topic=website"
+          },
+          {
+            "name": "AI-Centric System Redesign",
+            "line": "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
+            "button": "See the system →",
+            "href": "/systems"
+          }
+        ],
         "tryLink": {
           "label": "Try editing this site →",
           "href": "/?try-it"
         }
+      }
+    },
+    {
+      "type": "try-showcase",
+      "content": {
+        "heading": "See the AI-accelerated editor in action!",
+        "videos": [
+          {
+            "which": "phone",
+            "videoLabel": "Video: editing this site from a phone",
+            "posterAlt": "The Home page on a phone with the editor's bar at the bottom, before any change."
+          },
+          {
+            "which": "computer",
+            "videoLabel": "Video: editing this site from a computer",
+            "posterAlt": "The Home page in a browser window with the editor's panel at the side, before any change."
+          }
+        ],
+        "rowLabel": "Videos of the editor",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
+        "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
+        "tryHeading": "Try it yourself:",
+        "steps": [
+          {
+            "link": {
+              "label": "Tap a headline. Type.",
+              "href": "/?try-it=headline"
+            }
+          },
+          {
+            "link": {
+              "label": "Open Style. Pick a look.",
+              "href": "/?try-it=style"
+            }
+          },
+          {
+            "link": {
+              "label": "Run a sample ask.",
+              "href": "/?try-it=sample"
+            }
+          }
+        ],
+        "readLabel": "Read what happens"
       }
     },
     {

@@ -18,12 +18,16 @@ import { TRY_IT_DIR } from "../worker/editor/edit-mode/try-it/contract.ts";
 import { bookingForBuild } from "../src/booking/config.ts";
 import { paymentsForBuild } from "../src/payments/config.ts";
 import { FIXTURE_ENV, FIXTURE_TRACKING } from "../src/tracking/config.ts";
+import { brandJudgeScript, factsScript, itemsScript } from "./brand-judge.mjs";
 import { headersText } from "./headers-text.mjs";
+import { writeOwnerGuide } from "./handoff/write-guide.mjs";
+import { writeOwnerNotes } from "./owner-note/site-notes.mjs";
 
 const PAGES_DIR = fileURLToPath(new URL("../src/content/pages/", import.meta.url));
 const CONTENT_DIR = fileURLToPath(new URL("../src/content/", import.meta.url));
 /** The item kinds whose documents try-it mode can change (src/edit-mode/doc-fields.ts). */
-const TRY_IT_ITEM_KINDS = ["posts", "team"];
+const TRY_IT_ITEM_KINDS = ["posts", "team", "testimonials", "videos", "episodes", "events"];
+const EDIT_FONTS_DIR = fileURLToPath(new URL("../src/brand/edit-fonts/", import.meta.url));
 const CERTIFICATE_FONTS_DIR = fileURLToPath(new URL("../src/brand/certificate-fonts/", import.meta.url));
 
 /**
@@ -48,6 +52,19 @@ export function copyCertificateFonts(outDir, brandFonts, sourceDir = CERTIFICATE
 }
 
 /**
+ * Copies the editor-only font files (src/brand/edit-fonts/, one latin woff2 per curated font and role) to <outDir>/_edit-fonts/,
+ * where the Style screen loads the one the owner or demo visitor picks. Only a build that carries Edit mode markers or try-it
+ * mode calls it. Returns how many files. `sourceDir` is for tests.
+ */
+export function copyEditFonts(outDir, sourceDir = EDIT_FONTS_DIR) {
+  const names = readdirSync(sourceDir).filter((name) => name.endsWith(".woff2")).sort();
+  const target = join(outDir, "_edit-fonts");
+  mkdirSync(target, { recursive: true });
+  for (const name of names) copyFileSync(join(sourceDir, name), join(target, name));
+  return names.length;
+}
+
+/**
  * Try-it mode's static files (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T4): <outDir>/_try-it/editor.js and
  * <outDir>/_try-it/pages/<page file name>.json for every live page file, and <outDir>/_try-it/docs.json (the editable fields of the
  * live posts and team members and the business details a visitor can already see, design E15), site.json (the live pages) and brand.json (the brand with its judged swatches, build 6 D8). `pagesDir`, `registry` and
@@ -56,7 +73,7 @@ export function copyCertificateFonts(outDir, brandFonts, sourceDir = CERTIFICATE
 export function writeTryItFiles(outDir, siteConfig, production, pagesDir = PAGES_DIR, registry = blockRegistry, contentDir = CONTENT_DIR) {
   const target = join(outDir, TRY_IT_DIR);
   mkdirSync(join(target, "pages"), { recursive: true });
-  writeFileSync(join(target, "editor.js"), tryItEditorJs(tryItOptionsFor(siteConfig, production)));
+  writeFileSync(join(target, "editor.js"), tryItEditorJs({ ...tryItOptionsFor(siteConfig, production), prelude: `${brandJudgeScript()}${factsScript()}${itemsScript()}` }));
   const files = readdirSync(pagesDir).filter((entry) => entry.endsWith(".json")).map((name) => [name, JSON.parse(readFileSync(join(pagesDir, name), "utf8"))]);
   // The page that holds the catalog block is the one that must keep it (src/edit-mode/sections.ts, mustKeep).
   const catalog = files.find(([, file]) => file?.status === "live" && Array.isArray(file.blocks) && file.blocks.some((block) => block?.type === "catalog"));
@@ -77,7 +94,9 @@ export function writeTryItFiles(outDir, siteConfig, production, pagesDir = PAGES
   }
   const businessFile = join(contentDir, "business.json");
   const business = existsSync(businessFile) ? JSON.parse(readFileSync(businessFile, "utf8")) : null;
-  writeFileSync(join(target, "docs.json"), `${JSON.stringify(tryItDocs(items, business, { blockTypes }))}\n`);
+  const voiceFile = join(contentDir, "voice.json");
+  const voice = existsSync(voiceFile) ? JSON.parse(readFileSync(voiceFile, "utf8")) : {};
+  writeFileSync(join(target, "docs.json"), `${JSON.stringify(tryItDocs(items, business, { blockTypes }, voice))}\n`);
   writeFileSync(join(target, "site.json"), `${JSON.stringify(tryItSite(files.map(([, file]) => file)))}\n`);
   const brandFile = join(contentDir, "brand.json");
   const brand = existsSync(brandFile) ? tryItBrand(JSON.parse(readFileSync(brandFile, "utf8")), siteConfig.fixedBrand === true) : null;
@@ -115,7 +134,7 @@ export function cutTemplates(html) {
 /**
  * Edit mode's section pieces (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S2): cuts every template out of
  * <outDir>/blocks/sections.html and writes <outDir>/_sections/pieces.json when `owner`, and <outDir>/_try-it/sections.json
- * (no list blocks, no business details) when `tryIt`. The page's own files are always removed, so a build that writes
+ * (no list blocks that need items, no business details) when `tryIt`. The page's own files are always removed, so a build that writes
  * neither ships nothing new. A first-position block (a new page's hero) is a piece with `pickable: false`.
  * Throws when a file is wanted and the page holds no pieces.
  */
@@ -148,11 +167,12 @@ export function writeSectionPieces(outDir, { owner, tryIt, registry = blockRegis
       writeFileSync(join(outDir, dir, name), `${JSON.stringify({ sections: list })}\n`);
     };
     if (owner) write("_sections", "pieces.json", sections);
-    const shown = sections.filter((section) => defs.get(section.type)?.collection === undefined && section.type !== "business-details");
+    // A list that shows its own empty text (the events list) needs no items, so the demo can add it; its sample items are drawn into its piece.
+    const shown = sections.filter((section) => (defs.get(section.type)?.collection === undefined || defs.get(section.type)?.showsWhenEmpty === true) && section.type !== "business-details");
     // Try-it keeps no server, so each section carries its tappable fields with the example's values (same shape as a try-it page's block fields).
     const withFields = shown.map((section) => {
       const def = defs.get(section.type);
-      return { ...section, fields: editableFields(def.fields, def.example).map((f) => ({ ...f, value: valueAt(def.example, f.pointer) })) };
+      return { ...section, ...(def.collection === undefined ? {} : { collection: def.collection }), fields: editableFields(def.fields, def.example).map((f) => ({ ...f, value: valueAt(def.example, f.pointer) })) };
     });
     if (tryIt) write(TRY_IT_DIR, "sections.json", withFields);
     return { owner: owner ? sections.length : 0, tryIt: tryIt ? shown.length : 0 };
@@ -192,9 +212,10 @@ export function browserFilesWithConfig(outDir) {
  * While payments (`siteConfig.payments`, or PAYMENTS_FIXTURE=1) are off, removes the gift card thank-you page's files from <outDir>/gift-cards (and the folder if that leaves it empty).
  * While booking (`siteConfig.booking`, or BOOKING_FIXTURE=1) is off, removes the booking thank-you page's files from <outDir>/booking the same way.
  * In a build that carries try-it mode (`tryItFor`, with a `siteConfig`), writes <outDir>/_try-it/ (see writeTryItFiles); otherwise nothing.
+ * With the editor on (`siteConfig.editor.enabled`), writes the owner's handoff guide to <outDir>/_owner/guide/ (scripts/handoff/write-guide.mjs); otherwise no _owner folder.
  * First it throws if a browser file carries site.config.ts (browserFilesWithConfig).
  */
-export function finishBuild({ outDir, env, productionBranch, siteConfig, brandFonts, pagesDir, registry }) {
+export function finishBuild({ outDir, env, productionBranch, siteConfig, brandFonts, pagesDir, registry, root }) {
   const leaked = browserFilesWithConfig(outDir);
   if (leaked.length > 0) {
     throw new Error(`site.config.ts reached a browser file (${leaked.join(", ")}). Pass the browser only the values it needs, as src/edit-mode/marker-flag.ts does.`);
@@ -213,6 +234,9 @@ export function finishBuild({ outDir, env, productionBranch, siteConfig, brandFo
   const cfg = siteConfig?.editor !== undefined ? { ...siteConfig, domain: { ...siteConfig.domain, productionBranch } } : null;
   const ownerPieces = cfg !== null && editMarkersFor(cfg, env) && (!showcaseRemoved || (cfg.editor.enabled === true && cfg.editor.editMode?.enabled === true));
   writeSectionPieces(outDir, { owner: ownerPieces, tryIt: tryItWritten, registry });
+  // The Style screen's font previews (build 7, E2) ship only with the markers or try-it mode; a production build with both off carries none.
+  const editFontsWritten = cfg !== null && (editMarkersFor(cfg, env) || tryItWritten);
+  if (editFontsWritten) copyEditFonts(outDir);
   if (showcaseRemoved) {
     for (const name of ["blocks.html", "blocks.txt", "blocks"]) rmSync(join(outDir, name), { recursive: true, force: true });
   }
@@ -234,7 +258,12 @@ export function finishBuild({ outDir, env, productionBranch, siteConfig, brandFo
   }
   // Try-it mode (design T2, T4): only a build that carries it ships its files; `siteConfig` is optional, and without it try-it counts as off.
   if (tryItWritten) writeTryItFiles(outDir, siteConfig, showcaseRemoved, pagesDir, registry);
-  return { commit, showcaseRemoved, drafts, giftCardsRemoved, bookingRemoved, tryItWritten };
+  // The owner's handoff guide (docs/superpowers/specs/2026-12-13-owner-home-guide-and-note-design.md, O2, B5): only a site with the editor on has an _owner folder.
+  const ownerGuideWritten = siteConfig?.editor?.enabled === true;
+  if (ownerGuideWritten) writeOwnerGuide(outDir, siteConfig, root);
+  // The owner's saved monthly notes (src/content/owner-notes), only with the editor on; the Worker serves them to the signed-in owner.
+  writeOwnerNotes(outDir, siteConfig);
+  return { commit, showcaseRemoved, drafts, giftCardsRemoved, bookingRemoved, tryItWritten, editFontsWritten, ownerGuideWritten };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -242,6 +271,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { siteConfig } = await import(pathToFileURL(join(root, "site.config.ts")).href);
   const { fonts: brandFonts } = JSON.parse(readFileSync(join(root, "src/content/brand.json"), "utf8"));
   const result = finishBuild({ outDir: join(root, "out"), env: process.env, productionBranch: siteConfig.domain.productionBranch, siteConfig, brandFonts });
-  console.log(`Build stamp: ${result.commit ?? "no commit known"}${result.showcaseRemoved ? "; /blocks removed (production build)" : ""}${result.giftCardsRemoved ? "; gift cards not shipped (payments off)" : ""}${result.bookingRemoved ? "; booking not shipped (calendar off)" : ""}${result.tryItWritten ? "; try-it mode files written" : ""}`);
+  console.log(`Build stamp: ${result.commit ?? "no commit known"}${result.showcaseRemoved ? "; /blocks removed (production build)" : ""}${result.giftCardsRemoved ? "; gift cards not shipped (payments off)" : ""}${result.bookingRemoved ? "; booking not shipped (calendar off)" : ""}${result.tryItWritten ? "; try-it mode files written" : ""}${result.editFontsWritten ? "; editor font files copied" : ""}${result.ownerGuideWritten ? "; owner handoff guide written" : ""}`);
   if (result.drafts) console.log("Drafts included (not a production build)");
 }

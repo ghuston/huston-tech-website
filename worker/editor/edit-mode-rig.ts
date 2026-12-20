@@ -3,6 +3,7 @@
 import { DEFAULT_UPLOADS } from "../config.ts";
 import { resetAccessKeyCache } from "./access.ts";
 import { DEFAULT_ASK_SETTINGS } from "./edit-mode/ask/contract.ts";
+import type { MockRunner } from "./edit-mode/ask/big-build.ts";
 import { createAsk } from "./edit-mode/ask/service.ts";
 import { FakeGitHub } from "./fake-github.ts";
 import { handleOwner, type OAuthHelpersLike, type OwnerContext } from "./owner-routes.ts";
@@ -60,7 +61,11 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 export function userMessageOf(body: unknown): string {
   const messages = isRecord(body) && Array.isArray(body.messages) ? body.messages : [];
   const first = messages[0];
-  return isRecord(first) && typeof first.content === "string" ? first.content : "";
+  if (!isRecord(first)) return "";
+  if (typeof first.content === "string") return first.content;
+  // A request with pictures sends the text as the first of its content blocks.
+  const block = Array.isArray(first.content) ? first.content[0] : undefined;
+  return isRecord(block) && typeof block.text === "string" ? block.text : "";
 }
 
 /** The owner's words in a request body the ask service sent (the user message's <owner_ask> JSON). */
@@ -83,8 +88,10 @@ function offeredFields(body: unknown): { id: string; label: string }[] {
 /** The headline's id when one is offered, else the first field's; and the field after it. */
 function headlineAndNext(body: unknown): [string, string] {
   const fields = offeredFields(body);
-  // "Headline" on the library hero; this site's home hero labels its first line "Headline, line 1 (first voice)".
-  const at = Math.max(0, fields.findIndex((field) => field.label === "Headline" || field.label.startsWith("Headline,")));
+  // "Headline" on the library hero, and on the heading of this site's second Home section (the field the specs call the headline: a heading
+  // element, so the editor names it by kind); this site's home hero labels its first line "Headline, line 1 (first voice)", which is only the fallback.
+  const exact = fields.findIndex((field) => field.label === "Headline");
+  const at = Math.max(0, exact >= 0 ? exact : fields.findIndex((field) => field.label.startsWith("Headline,")));
   return [fields[at]?.id ?? "f1", fields[at + 1]?.id ?? "f2"];
 }
 
@@ -116,10 +123,58 @@ export function suggestionReply(body: unknown): Response {
   return toolReply("offer_options", { options: first === second ? [first] : [first, second] });
 }
 
+const planTools = (body: unknown): boolean => isRecord(body) && Array.isArray(body.tools) && body.tools.some((tool) => isRecord(tool) && tool.name === "make_plan");
+
+/** The plan call's fake answer (build 9): new words for the first two text fields of the home page, and with "partial" a step that is not allowed. */
+function planReply(body: unknown): Response {
+  const user = userMessageOf(body);
+  const outline: unknown = JSON.parse(/<site_outline>(.*?)<\/site_outline>/s.exec(user)?.[1] ?? "{}");
+  const pages = isRecord(outline) && Array.isArray(outline.pages) ? outline.pages.filter(isRecord) : [];
+  const home = pages.find((page) => page.page === "/") ?? pages[0] ?? {};
+  const sections = Array.isArray(home.sections) ? home.sections.filter(isRecord) : [];
+  const fields = sections.flatMap((section) => (Array.isArray(section.fields) ? section.fields.filter(isRecord) : [])).filter((field) => field.kind === "text");
+  const none = { field: null, text: null, upload: null, section: null, after: null, to: null, type: null, variant: null, list: null, item: null, name: null, title: null, description: null, menu: null, kind: null, start: null, place: null, role: null, url: null, body: null };
+  const step = (action: string, extra: Record<string, unknown>) => ({ action, page: "/", ...none, ...extra });
+  const asked = askTextOf(body).toLowerCase();
+  // Build 10: the events page (a new page, kept out of the menu: this site's header already lists as many pages as fit, an events list on it and three events) and a tour whose second change is far down the page.
+  if (asked.includes("events page")) {
+    const event = (name: string, start: string) => step("add_doc", { page: null, kind: "events", name, start, place: "At the shop", description: "Come and see what I have been making." });
+    return toolReply("make_plan", {
+      steps: [
+        step("new_page", { page: null, name: "Events", title: "Events at the shop", description: "Upcoming events at the shop: open evenings, workshops and the spring showcase, with the day, time and place of each.", menu: false }),
+        step("add_section", { page: "@new", after: 1, type: "event-list", variant: "list" }),
+        event("Open evening", "2099-03-27T18:30"),
+        event("Saturday workshop", "2099-04-10T10:00"),
+        event("Spring showcase", "2099-05-02T17:00"),
+      ],
+      left_out: [],
+    });
+  }
+  if (asked.includes("tour")) {
+    // The last words that are not a button's label (a button's arrow clips them) and whose limit holds the new words.
+    const last = [...fields].reverse().find((field) => Number(field.max) >= 40 && !String(field.label).includes("button text")) ?? fields[fields.length - 1];
+    return toolReply("make_plan", { steps: [step("change_text", { field: (fields.find((field) => field.label === "Headline") ?? fields[1])?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
+  }
+  // The template's hero lists a line, then its headline; here the headline (the field labelled exactly "Headline") takes the second change, whichever field comes first.
+  const hAt = fields.findIndex((field) => field.label === "Headline");
+  const [one, two] = hAt >= 1 ? [fields[hAt - 1], fields[hAt]] : [fields[0], fields[1]];
+  const steps = [step("change_text", { field: one?.id, text: "A fresh headline" }), step("change_text", { field: two?.id, text: "A fresh second line" })];
+  const partial = askTextOf(body).toLowerCase().includes("partial");
+  return toolReply("make_plan", { steps: partial ? [...steps, step("set_theme", {})] : steps, left_out: partial ? ["a link to Instagram"] : [] });
+}
+
 /** The fake AI: replies by keywords in the owner's ask, so a browser or a test can walk every outcome without a key. */
 function scripted(body: unknown): Response {
   if (suggestTools(body)) return suggestionReply(body);
+  if (planTools(body)) return planReply(body);
   const ask = askTextOf(body).toLowerCase();
+  // Build 9: "make over" is a medium ask (said back, then Build); "calculator" is big and "payments" needs Huston Logic.
+  // Build 10 (E2): "whole site" says the plan reaches every page; the rest reach this page only.
+  if (ask.includes("tour")) return toolReply("size_up", { size: "medium", understood: ["You want fresh words at the top and the bottom of the home page."], needs: "", pages: ["/"], photos: [], huston_part: "", reach: "page" });
+  if (ask.includes("events page")) return toolReply("size_up", { size: "medium", understood: ["You want a new Events page."], needs: "", pages: [], photos: [], huston_part: "Connecting your calendar", reach: "page" });
+  if (ask.includes("make over")) return toolReply("size_up", { size: "medium", understood: ["You want fresh words on the home page."], needs: "", pages: ["/"], photos: [], reach: ask.includes("whole site") ? "site" : "page" });
+  if (ask.includes("calculator")) return toolReply("size_up", { size: "big", understood: ["You want a price calculator."], needs: "A new calculator section.", pages: [], photos: [] });
+  if (ask.includes("payments")) return toolReply("size_up", { size: "huston", understood: ["You want to take card payments."], needs: "A payment account.", pages: [], photos: [] });
   const [first, second] = headlineAndNext(body);
   if (userMessageOf(body).includes("<earlier>")) return toolReply("change_text", { changes: [{ field: first, text: "Closed on the days you named" }] });
   if (ask.includes("shorter")) return toolReply("change_text", { changes: [{ field: first, text: "A shorter headline" }] });
@@ -134,7 +189,13 @@ type Replier = (body: unknown) => Response | Promise<Response>;
 
 export interface RigOptions {
   /** Turns the ask box on with a fake AI and these credits (defaults 100 a month, 30 a day). */
-  ai?: { monthlyCredits?: number; dailyCredits?: number };
+  ai?: { monthlyCredits?: number; dailyCredits?: number; bigAsks?: { perMonth: number; selfServe?: boolean } };
+  /** Wires a scripted mock big build runner (only with `ai.bigAsks.perMonth` above 0); the rig exposes it as `big`. */
+  bigRunner?: MockRunner;
+  /** This site's own settings that change what the editor may do (site.config.ts); the browser specs pass them so the rig is the site's editor. Default: both off. */
+  site?: { fixedBrand?: boolean; fixedMenu?: boolean };
+  /** Makes the fake KV refuse a second write to one key within a request, as Workers KV can. */
+  strictKv?: boolean;
   /** The Worker's static assets; with none, Edit mode's section pieces are not found. */
   assets?: AssetsLike;
 }
@@ -146,8 +207,12 @@ export interface OwnerRig {
   handle(request: Request): Promise<Response>;
   /** The request bodies the fake AI received, in order. */
   requests: unknown[];
+  /** The x-api-key header of each request the fake AI received, in order. */
+  keys: (string | null)[];
   /** Replies used before the keyword script, first in first out (a test scripts a failure or an attack with these). */
   queue: Replier[];
+  /** The mock runner behind the big routes, when the rig was given one. */
+  big?: MockRunner;
   /** The ask box's clock: starts at the editor's own start time, then follows real time; `advance` jumps it. */
   clock: { advance(ms: number): void };
 }
@@ -158,18 +223,21 @@ export async function makeOwnerRig(pages: Record<string, string>, options: RigOp
   resetAccessKeyCache();
   const files = Object.fromEntries(Object.entries(seedFiles()).filter(([path]) => !path.startsWith("src/content/pages/")));
   const ai = options.ai;
-  const ask = { ...DEFAULT_ASK_SETTINGS, enabled: ai !== undefined, ...(ai?.monthlyCredits !== undefined ? { monthlyCredits: ai.monthlyCredits } : {}), ...(ai?.dailyCredits !== undefined ? { dailyCredits: ai.dailyCredits } : {}) };
+  const ask = { ...DEFAULT_ASK_SETTINGS, enabled: ai !== undefined, ...(ai?.monthlyCredits !== undefined ? { monthlyCredits: ai.monthlyCredits } : {}), ...(ai?.dailyCredits !== undefined ? { dailyCredits: ai.dailyCredits } : {}), ...(ai?.bigAsks ? { bigAsks: { perMonth: ai.bigAsks.perMonth, selfServe: ai.bigAsks.selfServe === true } } : {}) };
   const t = makeUploadsEditor({
     github: new FakeGitHub({ ...files, ...pages }),
-    config: { access: { teamDomain: TEAM, aud: AUD }, uploads: { ...DEFAULT_UPLOADS, enabled: true }, editMode: true, ask, workersSubdomain: "rig-account" },
+    config: { access: { teamDomain: TEAM, aud: AUD }, uploads: { ...DEFAULT_UPLOADS, enabled: true }, editMode: true, ask, workersSubdomain: "rig-account", fixedBrand: options.site?.fixedBrand === true, fixedMenu: options.site?.fixedMenu === true },
   });
+  if (options.strictKv === true) t.kv.strict = true;
   const requests: unknown[] = [];
+  const apiKeys: (string | null)[] = [];
   const queue: Replier[] = [];
   const started = { real: Date.now(), at: t.now.value.getTime(), jump: 0 };
   const clock = { advance: (ms: number): void => void (started.jump += ms) };
   const fakeAi = (async (_url: unknown, init?: RequestInit) => {
     const body: unknown = JSON.parse(String(init?.body ?? "null"));
     requests.push(body);
+    apiKeys.push(new Headers(init?.headers).get("x-api-key"));
     const next = queue.shift();
     return next ? next(body) : scripted(body);
   }) as typeof fetch;
@@ -182,8 +250,11 @@ export async function makeOwnerRig(pages: Record<string, string>, options: RigOp
     theme: THEME,
     ...(options.assets ? { assets: options.assets } : {}),
     fetch: (async () => Response.json({ keys: [jwk] })) as typeof fetch,
-    ...(ai ? { ask: createAsk({ editor: t.editor, kv: t.kv.asNamespace(), settings: ask, timeZone: t.config.timeZone, apiKey: "test-key", fetch: fakeAi, now }) } : {}),
+    ...(ai ? { ask: createAsk({ editor: t.editor, kv: t.kv.asNamespace(), settings: ask, timeZone: t.config.timeZone, env: { ANTHROPIC_API_KEY: "test-key" }, fetch: fakeAi, now, ...(options.bigRunner ? { bigRunner: options.bigRunner } : {}) }) } : {}),
   };
-  return { t, ctx, handle: async (request) => handleOwner(request, ctx), requests, queue, clock };
+  return { t, ctx, handle: async (request) => {
+      t.kv.resetRequest();
+      return handleOwner(request, ctx);
+    }, requests, keys: apiKeys, queue, clock, ...(options.bigRunner ? { big: options.bigRunner } : {}) };
 }
 

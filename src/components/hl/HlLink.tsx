@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { FILE_LINK_RE } from "@/blocks/schema";
 import { fileLink } from "@/content/files";
+import type { LookMark } from "@/edit-mode/markers";
 
 type HlLinkProps = {
   href: string;
@@ -10,6 +11,8 @@ type HlLinkProps = {
   /** "page" for the page itself; "true" for the section a page sits under (a post under /blog, a page under /services). */
   "aria-current"?: "page" | "true";
   onClick?: () => void;
+  /** Edit mode's mark for a button's look (`lookMark`); nothing at all in a build without markers. */
+  look?: LookMark;
 };
 
 const WEB_LINK = /^(https?:)?\/\//;
@@ -26,7 +29,7 @@ function isPlainAnchor(href: string) {
  * mailto:, tel:, sms: and same-site files are plain anchors in the same tab. A link to a PDF in public/files/ also downloads
  * and shows a small PDF note after its label.
  */
-export function HlLink({ href, className, children, "aria-current": ariaCurrent, onClick }: HlLinkProps) {
+export function HlLink({ href, className, children, "aria-current": ariaCurrent, onClick, look }: HlLinkProps) {
   if (isPlainAnchor(href)) {
     const opensNewTab = WEB_LINK.test(href);
     const isPdf = FILE_LINK_RE.test(href);
@@ -36,6 +39,7 @@ export function HlLink({ href, className, children, "aria-current": ariaCurrent,
         className={className}
         aria-current={ariaCurrent}
         onClick={onClick}
+        {...look}
         {...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...(isPdf ? { download: "" } : {})}
       >
@@ -45,7 +49,7 @@ export function HlLink({ href, className, children, "aria-current": ariaCurrent,
     );
   }
   return (
-    <Link href={href} className={className} aria-current={ariaCurrent} onClick={onClick}>
+    <Link href={href} className={className} aria-current={ariaCurrent} onClick={onClick} {...look}>
       {children}
     </Link>
   );

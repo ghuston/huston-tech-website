@@ -132,6 +132,12 @@ export const siteConfig = {
     /** The account's workers.dev subdomain, used to compute preview links. */
     workersSubdomain: null as string | null,
     dailyChangeLimit: 10,
+    /**
+     * A small footer link "Site owner? Sign in" to /owner (docs/superpowers/specs/2026-12-13-edit-mode-build-9-design.md, S1).
+     * Off by default. It shows only when `enabled` above is true and the build is the production build, so it is never a dead
+     * link; a production build with it off is unchanged.
+     */
+    signInLink: false as boolean,
     /** Colors of the owner page (/owner), which the Worker draws itself and so cannot read the site's CSS. Wiring, like contact.emailColors. */
     pageColors: {
       white: "#ffffff",
@@ -162,8 +168,16 @@ export const siteConfig = {
       ai: {
         enabled: false as boolean,
         model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
+        /** Writes a medium ask's plan after the owner says Build (build 9). */
+        planModel: "claude-sonnet-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
         monthlyCredits: 100,
         dailyCredits: 30,
+        /**
+         * Big builds (docs/superpowers/specs/2026-12-13-edit-mode-big-asks-design.md): a big ask can be built as a preview the owner
+         * accepts or drops. `perMonth` is 0 to 10 (0 is off); above 0 it needs the ask box on. `selfServe` stays false until
+         * Huston Logic has reviewed the first ten builds. Without a build runner wired into the Worker the routes answer 404.
+         */
+        bigAsks: { perMonth: 0, selfServe: false },
       },
       /**
        * Try-it mode (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md): a visitor with no account opens any
@@ -235,8 +249,16 @@ export const siteConfig = {
    * palette.css and fonts.ts owner files. Owner-only file: no chat tool can turn it on.
    */
   fixedBrand: false as boolean,
+  /**
+   * A site whose menu is code, not page data (it lists its pages in src/content/nav.ts, or draws its own header, instead
+   * of reading each page file's `menu` entry; docs/TEMPLATE.md, "G. A fixed menu"). false (the default) means each page's
+   * `menu` entry in its JSON file is the menu and the site editor may change a page's menu name and put a new page in it.
+   * true means the site editor refuses every menu change (a page's `/menu/...`, a new page's menu entry) with one plain
+   * message and the Edit mode sheet offers none. Owner-only file: no chat tool can turn it on.
+   */
+  fixedMenu: false as boolean,
   /** Published price text. Empty means none is published (not a launch blocker). */
-  prices: { website: "" },
+  prices: { website: "$750 right now, plus hosting from $17 a month" },
   /** Extra origins appended to the CSP in public/_headers. */
   csp: {
     extraScriptSrc: [] as string[],
@@ -258,6 +280,11 @@ export const siteConfig = {
         "X-Robots-Tag": "noindex",
       },
     },
+    {
+      comment: "The sample sites (docs/demos.md) at /demos/<id> are never indexed. The index at /demos is a different path ('/demos/*' does not match '/demos') and is indexed.",
+      path: "/demos/*",
+      headers: { "X-Robots-Tag": "noindex" },
+    },
   ] as { comment: string; path: string; headers: Record<string, string> }[],
   /** Fonts: the accent font is preloaded when the first screen uses it above the fold (the Home hero's second line). Outfit and Inter always preload. */
   preloadAccentFont: true,
@@ -274,5 +301,15 @@ export const siteConfig = {
     googleAds: { id: null as string | null, leadLabel: null as string | null, purchaseLabel: null as string | null },
     /** Meta Pixel ID (15 to 17 digits). */
     metaPixelId: null as string | null,
+  },
+  /**
+   * Where the monthly note reads its totals (docs/TRACKING.md, "Reports for the monthly note"). Owner-only; both null means the
+   * note leaves those sections out. `ga4PropertyId` is the GA4 property's number (digits only, not the "G-" measurement ID);
+   * `searchConsoleSite` is "sc-domain:example.com" or an https address ending in "/". The service account must be added as a
+   * viewer of each. No secret lives here.
+   */
+  reports: {
+    ga4PropertyId: null as string | null,
+    searchConsoleSite: null as string | null,
   },
 } as const;

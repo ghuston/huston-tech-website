@@ -5,6 +5,7 @@ import { QUOTE_FORM_ID } from "../src/catalog/schema.ts";
 import { CONTACT_FORM_ID, FORM_ID_RE, type FormDefinition } from "../src/forms/schema.ts";
 import { parseForm, validateSubmission } from "../src/forms/validate.ts";
 import { workerConfig, type WorkerConfig } from "./config.ts";
+import { makeTally } from "./counts.ts";
 import { sendEmail } from "./email.ts";
 import { log, resolveMode, type ContactEnv } from "./env.ts";
 import { downloadEmail, formNotificationEmail, formPipelineLead, formSheetRow } from "./form-messages.ts";
@@ -60,7 +61,7 @@ export function findForm(config: WorkerConfig, source: FormSource, id: string): 
   return def.status === "live" ? { kind: "found", def } : { kind: "missing" };
 }
 
-async function handleForm(config: WorkerConfig, def: FormDefinition, id: string, request: Request, env: ContactEnv, url: URL): Promise<Response> {
+async function handleForm(config: WorkerConfig, def: FormDefinition, id: string, request: Request, env: ContactEnv, url: URL, ctx?: ExecutionContext): Promise<Response> {
   const mode = resolveMode(env.SITE_ENV, url.hostname, config.workerName, config.previewHostSuffix);
   if (!mode) {
     log("config_invalid_mode");
@@ -182,6 +183,8 @@ async function handleForm(config: WorkerConfig, def: FormDefinition, id: string,
     return json(502, { ok: false, error: "failed" });
   }
   if (!notified) log(app === "saved" ? "notify_failed_app_saved" : "notify_failed_sheet_saved");
+  // The monthly count (worker/counts.ts): scheduled, never awaited, never changes the answer. Inert while EDITOR_KV is unbound.
+  makeTally(env.EDITOR_KV, ctx, mode === "production")("form");
 
   const { download } = def;
   if (!download) return json(200, { ok: true });
@@ -203,7 +206,7 @@ async function handleForm(config: WorkerConfig, def: FormDefinition, id: string,
  */
 export function createFormsWorker(config: WorkerConfig, forms: FormSource = formFiles) {
   return {
-    async fetch(request: Request, env: ContactEnv): Promise<Response> {
+    async fetch(request: Request, env: ContactEnv, ctx?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
       const id = url.pathname.startsWith(FORMS_PREFIX) ? url.pathname.slice(FORMS_PREFIX.length) : null;
       if (id === null) return json(404, { error: "not_found" });
@@ -215,7 +218,7 @@ export function createFormsWorker(config: WorkerConfig, forms: FormSource = form
         return json(500, { ok: false, error: "failed" });
       }
       if (request.method !== "POST") return json(405, { error: "method_not_allowed" }, { allow: "POST" });
-      return handleForm(config, found.def, id, request, env, url);
+      return handleForm(config, found.def, id, request, env, url, ctx);
     },
   } satisfies ExportedHandler<ContactEnv>;
 }

@@ -3,7 +3,7 @@ import { buildAutoReply, type AutoReply, type AutoReplyConfig } from "../src/con
 import { DEFAULT_FORM_SETTINGS, type FormSettings } from "../src/forms/schema.ts";
 import type { BookingConfig } from "../src/booking/schema.ts";
 import type { PaymentsConfig } from "../src/payments/config.ts";
-import { DEFAULT_ASK_SETTINGS, type AskSettings } from "./editor/edit-mode/ask/contract.ts";
+import { DEFAULT_ASK_SETTINGS, DEFAULT_BIG_ASKS, type AskSettings, type BigAsksSettings } from "./editor/edit-mode/ask/contract.ts";
 import { DEFAULT_TRY_IT, type TryItAiSettings, type TryItSettings } from "./editor/edit-mode/try-it/contract.ts";
 import type { UploadsConfig } from "./uploads/types.ts";
 
@@ -31,8 +31,12 @@ export interface WorkerSiteConfig extends AutoReplyConfig {
   booking?: BookingConfig | null;
   /** Optional so an older fixture still compiles; missing means gift certificates cannot be spent at booking checkout. */
   giftCardRedemption?: boolean;
+  /** The monthly note's Google readers (owner home spec, C3); optional so an older fixture still compiles. */
+  reports?: { ga4PropertyId: string | null; searchConsoleSite: string | null };
   /** Optional so an older fixture still compiles; missing means the brand comes from brand.json and the editor may change it. */
   fixedBrand?: boolean;
+  /** Optional so an older fixture still compiles; missing means the menu is page data and the editor may change it. */
+  fixedMenu?: boolean;
   contact: {
     siteEmail: string | null;
     fromName: string;
@@ -72,7 +76,7 @@ export interface EditorSiteConfig {
   /** Optional so an older fixture still compiles; missing means Edit mode is off. */
   editMode?: {
     enabled: boolean;
-    ai?: Partial<AskSettings>;
+    ai?: Partial<Omit<AskSettings, "bigAsks">> & { bigAsks?: Partial<BigAsksSettings> };
     /** Try-it mode: optional, partial-friendly; needs neither the editor nor Edit mode. */
     tryIt?: Partial<Omit<TryItSettings, "ai">> & { ai?: Partial<TryItAiSettings> };
   };
@@ -106,6 +110,8 @@ export interface EditorConfig {
   uploads: UploadsConfig;
   /** The `fixedBrand` setting: true means the editor refuses every brand change (colors, fonts, logo) and never writes brand.json, palette.css or fonts.ts. */
   fixedBrand: boolean;
+  /** The `fixedMenu` setting: true means the editor refuses every menu change (a page's /menu/..., a new page's menu entry). */
+  fixedMenu: boolean;
   /** Edit mode (`editor.editMode.enabled`): the /owner/edit routes answer only while this and `enabled` are true. */
   editMode: boolean;
   /** The ask box (`editor.editMode.ai`), resolved: `enabled` is true only while the editor and Edit mode are on too. The Worker also needs ANTHROPIC_API_KEY. */
@@ -164,6 +170,8 @@ export interface WorkerConfig {
   editor: EditorConfig;
   /** Optional so an older fixture still compiles; missing means try-it mode is off. */
   tryIt?: TryItConfig;
+  /** The monthly note's Google settings, for the owner's Connections page only; null when the site has none. */
+  reports?: { ga4PropertyId: string | null; searchConsoleSite: string | null } | null;
 }
 
 export function buildTryItConfig(config: WorkerSiteConfig): TryItConfig {
@@ -210,8 +218,9 @@ export function buildEditorConfig(config: WorkerSiteConfig): EditorConfig {
     productionBranch: config.domain.productionBranch ?? "main",
     uploads: { ...DEFAULT_UPLOADS, ...(editor?.uploads ?? {}), types: [...(editor?.uploads?.types ?? DEFAULT_UPLOADS.types)] },
     fixedBrand: config.fixedBrand === true,
+    fixedMenu: config.fixedMenu === true,
     editMode,
-    ask: { ...DEFAULT_ASK_SETTINGS, ...(editor?.editMode?.ai ?? {}), enabled: editMode && editor?.editMode?.ai?.enabled === true },
+    ask: { ...DEFAULT_ASK_SETTINGS, ...(editor?.editMode?.ai ?? {}), bigAsks: { ...DEFAULT_BIG_ASKS, ...(editor?.editMode?.ai?.bigAsks ?? {}) }, enabled: editMode && editor?.editMode?.ai?.enabled === true },
   };
 }
 
@@ -253,6 +262,7 @@ export function buildWorkerConfig(config: WorkerSiteConfig): WorkerConfig {
     timeZone: config.business.timeZone ?? "UTC",
     editor: buildEditorConfig(config),
     tryIt: buildTryItConfig(config),
+    reports: config.reports ? { ga4PropertyId: config.reports.ga4PropertyId, searchConsoleSite: config.reports.searchConsoleSite } : null,
   };
 }
 

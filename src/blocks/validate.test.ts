@@ -82,6 +82,53 @@ describe("body field", () => {
     );
   });
 
+  it("takes photo slots, figures and charts", () => {
+    const chart = { type: "chart", title: "Chart", bars: [{ label: "A", value: 32.5 }, { label: "B", value: 0 }], summary: "A is bigger.", source: { text: "Someone 2026", href: "https://example.com/x" } };
+    assert.deepEqual(
+      body([
+        { type: "photo", slot: "blog/late-night-search", caption: "A caption" },
+        { type: "figures", items: [{ value: "73%", label: "of people", source: "BrightLocal" }, { value: "1,200", label: "other" }] },
+        chart,
+        { ...chart, unit: "%", source: { text: "No link" } },
+      ]),
+      [],
+    );
+  });
+
+  it("counts the characters of each part type toward the body total", () => {
+    const small = { body: { kind: "body", label: "Body", maxParts: 10, maxChars: 30 } } as unknown as Fields;
+    const check = (parts: unknown) => run(small, { body: parts });
+    // figures: value + label + source = 3 + 20 + 10 = 33
+    has(check([{ type: "figures", items: [{ value: "73%", label: "x".repeat(20), source: "y".repeat(10) }] }]), "characters in all");
+    // chart: title + summary + label + source.text = 10 + 10 + 5 + 8 = 33
+    has(check([{ type: "chart", title: "t".repeat(10), bars: [{ label: "a".repeat(5), value: 1 }, { label: "", value: 2 }], summary: "s".repeat(10), source: { text: "u".repeat(8) } }]), "characters in all");
+    // a slot photo counts its caption only
+    assert.deepEqual(check([{ type: "photo", slot: "blog/one", caption: "c".repeat(30) }]), []);
+    has(check([{ type: "photo", slot: "blog/one", caption: "c".repeat(31) }]), "characters in all");
+  });
+
+  it("refuses bad photo slots, figures and charts", () => {
+    const chart = { type: "chart", title: "Chart", bars: [{ label: "A", value: 1 }, { label: "B", value: 2 }], summary: "S", source: { text: "T" } };
+    has(body([{ type: "photo", slot: "Blog/One" }]), "group/name");
+    has(body([{ type: "photo", slot: "blog/one", image: { src: "/images/examples/window-light.jpg", alt: "x" } }]), "one or the other");
+    has(body([{ type: "photo" }]), "image");
+    has(body([{ type: "figures", items: [] }]), "1 to 3");
+    has(body([{ type: "figures", items: Array.from({ length: 4 }, () => ({ value: "1", label: "l" })) }]), "1 to 3");
+    has(body([{ type: "figures", items: [{ value: "1234567890123", label: "l" }] }]), "at most 12");
+    has(body([{ type: "figures", items: [{ value: "1" }] }]), "label");
+    has(body([{ ...chart, bars: [{ label: "A", value: 1 }] }]), "2 to 8");
+    has(body([{ ...chart, bars: Array.from({ length: 9 }, () => ({ label: "A", value: 1 })) }]), "2 to 8");
+    has(body([{ ...chart, bars: [{ label: "A", value: -1 }, { label: "B", value: 2 }] }]), "0 to 1,000,000");
+    has(body([{ ...chart, bars: [{ label: "A", value: 1000001 }, { label: "B", value: 2 }] }]), "0 to 1,000,000");
+    has(body([{ ...chart, bars: [{ label: "A", value: "5" }, { label: "B", value: 2 }] }]), "value");
+    has(body([{ ...chart, bars: [{ label: "A", value: 0 }, { label: "B", value: 0 }] }]), "at least one value above 0");
+    has(body([{ ...chart, bars: [{ label: "A" }, { label: "B", value: 2 }] }]), '"value" is required');
+    has(body([{ ...chart, summary: undefined }]), "summary");
+    has(body([{ ...chart, source: { text: "T", href: "javascript:alert(1)" } }]), "javascript");
+    has(body([{ ...chart, source: {} }]), "text");
+    has(body([{ ...chart, extra: 1 }]), "extra");
+  });
+
   it("refuses a body that is not a list, is empty, or has too many parts", () => {
     has(body("text"), "must be a list");
     has(body([]), "at least one part");
@@ -114,6 +161,8 @@ describe("body field", () => {
     for (const href of ["/?try-it", "/contact?try-it"]) assert.deepEqual(body([para([{ text: "x", href }])], withPages), [], href);
     has(body([para([{ text: "x", href: "/missing?try-it" }], )], withPages), "not a page on this site");
     has(body([para([{ text: "x", href: "/contact?try-it#top" }])], withPages), "not a page address");
+    for (const href of ["/?try-it=headline", "/contact?try-it=style", "/?try-it=sample"]) assert.deepEqual(body([para([{ text: "x", href }])], withPages), [], href);
+    for (const href of ["/?try-it=other", "/?try-it=", "/?try-it=headline&x=1", "/?try-it=headline#top"]) has(body([para([{ text: "x", href }])], withPages), "not a page address");
     has(body([para([{ text: "x", href: "/contact#top?try-it" }])], withPages), "not lowercase");
     has(body([para([{ text: "x", href: "/contact?try-it=1" }])], withPages), "not a page address");
     has(body([para([{ text: "x", href: "/contact?other" }])], withPages), "not a page address");
@@ -252,5 +301,49 @@ describe("menu anchor", () => {
     assert.equal(menuHref("/", "hello"), "/#hello");
     assert.equal(menuHref("/about"), "/about");
     assert.equal(menuHref("/about", undefined), "/about");
+  });
+});
+
+describe("a hidden section", () => {
+  const registry = [first, { ...hero(), placement: { position: "any" as const, maxPerPage: 2, rhythm: "section" as const } }];
+  const withHidden = (hidden: unknown) => ({
+    file: "home.json",
+    data: { path: "/", title: "t", description: "d", status: "live", blocks: [{ type: "first", content: { heading: "x" } }, { type: "latest", hidden, content: { heading: "x" } }] },
+  });
+  const contact = page("/contact", "contact.json", "first");
+  it("takes hidden: true, and refuses any other value", () => {
+    assert.deepEqual(validatePages([withHidden(true), contact], registry, repo), []);
+    assert.ok(validatePages([withHidden("yes"), contact], registry, repo).some((p) => p.includes('"hidden" must be true')));
+    assert.ok(validatePages([withHidden(false), contact], registry, repo).some((p) => p.includes('"hidden" must be true')));
+  });
+});
+
+describe("demo pages (docs/demos.md)", () => {
+  const demoDef = (type: string, demo: "top" | "main" | "bottom", position: "first" | "any" = "any"): AnyBlockDefinition => ({ ...hero(), type, placement: { position, maxPerPage: 1, rhythm: "flush" as never, demo } });
+  const registry = [first, demoDef("d-ribbon", "top", "first"), demoDef("d-body", "main"), demoDef("d-foot", "bottom")];
+  const block = (type: string) => ({ type, content: { heading: "x" } });
+  const demoPage = (extra: Record<string, unknown>, blocks = ["d-ribbon", "d-body", "d-foot"]) => ({
+    file: "demos--sample.json",
+    data: { path: "/demos/sample", title: "t", description: "d", status: "live", demo: { id: "sample" }, blocks: blocks.map(block), ...extra },
+  });
+  const files = (demo: ReturnType<typeof demoPage>) => [page("/", "home.json", "first"), page("/contact", "contact.json", "first"), demo];
+  const problems = (demo: ReturnType<typeof demoPage>) => validatePages(files(demo), registry, repo);
+
+  it("takes a demo page of demo blocks in top, main, bottom order", () => {
+    assert.deepEqual(problems(demoPage({})), []);
+  });
+  it("needs the path /demos/<id> and no menu entry", () => {
+    has(problems({ ...demoPage({}), file: "demos--other.json", data: { ...demoPage({}).data, path: "/demos/other" } }), "path must be /demos/sample");
+    has(problems(demoPage({ menu: { label: "A", order: 1, places: ["header"] } })), "no menu entry");
+    has(problems(demoPage({ demo: { id: "Bad Id" } })), 'demo "id"');
+    has(problems(demoPage({ demo: { id: "sample", more: 1 } })), 'only "id"');
+  });
+  it("refuses ordinary blocks on a demo page, and demo blocks anywhere else", () => {
+    has(problems(demoPage({}, ["d-ribbon", "first", "d-body"])), "built only from demo blocks");
+    has(validatePages([page("/", "home.json", "first"), page("/contact", "contact.json", "first"), { file: "x.json", data: { path: "/x", title: "t", description: "d", status: "live", blocks: [block("d-ribbon")] } }], registry, repo), "only be used on a demo page");
+  });
+  it("keeps the order and needs a main block", () => {
+    has(problems(demoPage({}, ["d-ribbon", "d-foot", "d-body"])), "comes too late");
+    has(problems(demoPage({}, ["d-ribbon", "d-foot"])), "at least one main block");
   });
 });

@@ -1,15 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
-import { HOME_HEADING_LABEL } from "./site-home";
-import { JPEG, PDF, assets, axeClean, changeWords, chooseFile, drawPhotoPage, headline, isTouch, openScreen, openSheet, order, ownerSession, pageFiles, photoPage, press, rigs, routeOwner, scrollInstantly, sheet, tile, webkitHeaders } from "./edit-sheet-support";
+import { libraryHeroTitle, assets, axeClean, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, headline, HEADLINE_SHEET, isTouch, JPEG, makeRig, openOwnerDemo, openScreen, openSheet, order, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, PDF, photoPage, press, routeOwner, sheet, tile, webkitHeaders } from "./edit-sheet-support";
 
 // Edit mode build 6, the tile sheet, as the owner sees it at 390 wide (docs/superpowers/specs/2026-12-12-edit-mode-build-6-design.md,
 // the proof list): the tiles, each tile's screen, Back, the pages, the every-page line, Style and Send this to Huston Logic. Every
 // /owner/** request is answered by the real Worker route code over the editor's fakes.
 const EVERY = "This shows on every page. A change here changes them all.";
-// This site's adaptations: the button is Home's call button (home-hero, a button field going to @booking); the footer has an email
-// and no phone; the Services FAQ is `faq-list` with nine questions and no placeholder (the refused add puts one in); list limits are
-// shown on /how-i-work's three steps; the photo page's own hero opens the Files screen.
-const QUESTIONS = '[data-block="faq-list"] [data-hl-f$="/question"]';
 
 test.describe("the tile sheet for the owner, at 390 wide", () => {
   test.beforeEach(async ({ page, context, browserName }) => {
@@ -28,23 +23,24 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     const bar = await ready(page);
     await headline(page).scrollIntoViewIfNeeded();
     await (touch ? headline(page).tap() : headline(page).click());
-    const dlg = sheet(page, "Headline");
+    const dlg = sheet(page, HEADLINE_SHEET);
     await expect(dlg).toBeVisible();
     await expect(tile(dlg, "Text")).toBeFocused();
-    for (const name of ["Section", "Page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
+    for (const name of ["Section", "Switch page", "New", "Files", "Style"]) await expect(tile(dlg, name)).toBeVisible();
     await expect(tile(dlg, "Files")).toBeVisible();
-    await expect(dlg.getByRole("button", { name: "Ask for something else" })).toBeVisible();
-    await expect(dlg.getByText("This headline")).toHaveCount(0);
+    await expect(dlg.getByRole("textbox", { name: "Ask for a change" })).toBeVisible();
+    await expect(dlg.getByText("About: this headline", { exact: true })).toBeVisible();
+    await expect(dlg.getByText("This headline", { exact: true })).toHaveCount(0);
     // The tiles fit without scrolling, and the sheet is about half the screen at most.
     const fits = await dlg.locator(".sbody").evaluate((n) => n.scrollHeight <= n.clientHeight + 1);
     expect(fits).toBe(true);
     expect((await dlg.boundingBox())!.height).toBeLessThanOrEqual(844 * 0.52 + 1);
-    for (const name of ["Text", "Section", "Page", "New", "Style"]) expect((await tile(dlg, name).boundingBox())!.height).toBeGreaterThanOrEqual(64);
+    for (const name of ["Text", "Section", "Switch page", "New", "Style"]) expect((await tile(dlg, name).boundingBox())!.height).toBeGreaterThanOrEqual(64);
     await axeClean(page);
     // With the ask box off, Text goes straight to typing.
     await (touch ? tile(dlg, "Text").tap() : tile(dlg, "Text").click());
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    if (touch) await expect(page.getByRole("dialog", { name: HOME_HEADING_LABEL }).getByRole("textbox")).toBeFocused();
+    if (touch) await expect(page.getByRole("dialog", { name: HEADLINE_SHEET }).getByRole("textbox")).toBeFocused();
     else await expect(page.locator("[contenteditable]")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
@@ -53,9 +49,9 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
   test("a button's words change, and where it goes is a draft change that shows on the page", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const bar = await ready(page);
-    const label = page.locator('[data-block="home-hero"] a [data-hl-f="/cta/label"]').first();
+    const label = page.locator('main a [data-hl-f$="/label"]').first();
     await label.scrollIntoViewIfNeeded();
-    const link = page.locator('[data-block="home-hero"] a:has([data-hl-f="/cta/label"])').first();
+    const link = page.locator('main a:has([data-hl-f$="/label"])').first();
     const before = await link.getAttribute("href");
     await changeWords(page, label, touch, "Call me now");
     await expect(label).toContainText("Call me now");
@@ -73,11 +69,11 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     await goes.getByLabel("Web address").fill("http://not-secure.example");
     await goes.getByRole("button", { name: "Use this address" }).click();
     await expect(goes.getByRole("alert")).toContainText("https://");
-    const target = goes.getByRole("button", { name: /^(About|Contact)$/ }).first();
+    const target = goes.getByRole("button", { name: OTHER_PAGE.name, exact: true }).first();
     const name = (await target.textContent())!.trim();
     await target.click();
     await expect(goes).toBeHidden();
-    await expect(link).toHaveAttribute("href", name === "About" ? "/about" : "/contact");
+    await expect(link).toHaveAttribute("href", name === OTHER_PAGE.name ? OTHER_PAGE.path : "/contact");
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
   });
 
@@ -107,7 +103,7 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     await changeWords(page, headline(page), touch, "A headline for the tour");
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await (touch ? headline(page).tap() : headline(page).click());
-    const pages = await openScreen(page, sheet(page), "Page", touch);
+    const pages = await openScreen(page, sheet(page), "Switch page", touch);
     await expect(pages.locator('[aria-current="page"]')).toHaveCount(1);
     await axeClean(page);
 
@@ -120,34 +116,33 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
 
     await (touch ? headline(page).tap() : headline(page).click());
-    const again = await openScreen(page, sheet(page), "Page", touch);
-    await again.getByRole("button", { name: "About", exact: true }).click();
-    await expect(page).toHaveURL(/\/about$/);
+    const again = await openScreen(page, sheet(page), "Switch page", touch);
+    await again.getByRole("button", { name: OTHER_PAGE.name, exact: true }).click();
+    await expect(page).toHaveURL(otherPageUrl("$"));
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
   });
 
-  test("a footer email says it shows on every page, and the review says so too", async ({ page }, testInfo) => {
+  test("a footer phone says it shows on every page, and the review says so too", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const bar = await ready(page);
-    const phone = page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/email"]');
-    await phone.scrollIntoViewIfNeeded();
+    // A shared business detail in the footer: the phone number, or on a site whose footer shows no phone (this one) the email address.
+    const hasPhone = (await page.locator('footer [data-hl-doc="settings:business"] [data-hl-f="/phone"]').count()) > 0;
+    const phone = page.locator(`footer [data-hl-doc="settings:business"] [data-hl-f="${hasPhone ? "/phone" : "/email"}"]`);
+    await expect(phone.first()).toBeAttached();
+    await phone.first().scrollIntoViewIfNeeded();
     const dlg = await (async () => {
-      await (touch ? phone.tap() : phone.click());
-      const d = sheet(page, "Email address");
+      await (touch ? phone.first().tap() : phone.first().click());
+      const d = sheet(page, hasPhone ? "Phone number" : "Email address");
       await expect(d).toBeVisible();
       return d;
     })();
     await expect(dlg.getByText(EVERY)).toBeVisible();
-    // The editor scrolls the footer email clear of the bar, leaving the footer's link row under the sticky header (axe calls it
-    // partly covered); the scans run from the top of the page, as in edit-docs.spec.ts.
-    await scrollInstantly(page, "top");
     await axeClean(page);
     await page.keyboard.press("Escape");
-    await changeWords(page, phone, touch, "studio@example.com");
+    await changeWords(page, phone.first(), touch, hasPhone ? "555 0188" : "desk@example.com");
     await bar.getByRole("button", { name: "Review and publish" }).click();
     const review = page.getByRole("dialog", { name: "Review your changes" });
     await expect(review).toContainText("Shows on every page:");
-    await scrollInstantly(page, "top");
     await axeClean(page);
   });
 
@@ -156,18 +151,19 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     const bar = await ready(page);
     await (touch ? headline(page).tap() : headline(page).click());
     const style = await openScreen(page, sheet(page), "Style", touch);
+    if (await brandFixedRefusal(style)) return;
     await expect(style.getByText(EVERY)).toBeVisible();
     await axeClean(page);
     const var0 = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim());
-    const swatch = style.locator('button.swatch[aria-label^="Brand color"][aria-pressed="false"]').first();
+    const swatch = style.locator('button.swatch[aria-label^="Brand color"][aria-pressed="false"]:not(.hard)').first();
     await swatch.click();
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim())).not.toBe(var0);
-    // Show before takes the draft's colors off; the owner's own color input is refused when it is hard to read.
-    await style.getByLabel("Other brand color").fill("#f5e663");
+    // Show before takes the draft's colors off; the owner's own color input is refused when it is hard to read, and says why.
+    await style.getByLabel("Any brand color").fill("#f5e663");
     await style.getByRole("button", { name: "Use this color for brand color" }).click();
-    await expect(style.getByRole("alert")).toContainText("not strong enough");
-    await expect(style.getByText("New fonts show on the page once published.").first()).toBeVisible();
+    await expect(style.getByRole("alert").filter({ hasText: /\S/ })).toContainText("hard to read");
+    await expect(style.getByText("New fonts show on the page once published.")).toHaveCount(0);
     await page.keyboard.press("Escape");
     await bar.getByRole("button", { name: "Show before" }).click();
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--hl-green").trim())).toBe(var0);
@@ -206,6 +202,7 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     await axeClean(page);
     await send.getByLabel("What would you like Huston Logic to do?").fill("Please change this picture to our shop front.");
     await send.getByRole("button", { name: "Send this to Huston Logic" }).click();
+    await send.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(send.getByRole("status")).not.toBeEmpty();
     await axeClean(page);
   });
@@ -230,7 +227,7 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
     const { file, src } = photoPage("/edit-demo", "Edit demo");
-    const rig = await (await rigs()).makeOwnerRig({ ...pageFiles(), "src/content/pages/edit-demo.json": JSON.stringify(file, null, 2) + "\n", [`public${src}`]: "image-bytes" }, { assets });
+    const rig = await makeRig({ ...pageFiles(), "src/content/pages/edit-demo.json": JSON.stringify(file, null, 2) + "\n", [`public${src}`]: "image-bytes" }, { assets });
     await webkitHeaders(page, browserName);
     await routeOwner(page, rig);
     await drawPhotoPage(page, "/edit-demo");
@@ -238,7 +235,7 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
 
-    const dlg = await openSheet(page, page.locator('[data-block="hero"] [data-hl-f="/title"]').first(), touch);
+    const dlg = await openSheet(page, libraryHeroTitle(page), touch);
     const files = await openScreen(page, dlg, "Files", touch);
     await expect(files.getByText("Nothing here yet.")).toBeVisible();
     await axeClean(page);
@@ -247,7 +244,9 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     await press(files.getByRole("button", { name: "Add a photo or file" }), touch);
     await chooseFile(page, await chooser, { name: "team.jpg", mimeType: "image/jpeg", buffer: Buffer.from(JPEG) });
     await expect(files.getByText("Photo added: team")).toBeVisible();
-    await expect(files.getByRole("img", { name: "team", exact: true })).toBeVisible();
+    await expect(files.locator("li", { hasText: "team" }).locator("img")).toBeVisible();
+    await expect(files.getByText("Not used yet")).toBeVisible();
+    await expect(files.getByText("Your AI can see these files and their descriptions when you ask it to use them.")).toBeVisible();
     // A file the Worker refuses is refused in its words.
     const chooser2 = page.waitForEvent("filechooser");
     await press(files.getByRole("button", { name: "Add a photo or file" }), touch);
@@ -283,35 +282,39 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     await expect(img).toHaveAttribute("src", /\/owner\/uploads\/up\d{6}\/preview$/);
     await expect(img).toHaveAttribute("alt", alt!);
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
+    // The Files screen now says where the photo is used, and the description written beside it.
+    const used = await openSheet(page, libraryHeroTitle(page), touch);
+    const again = await openScreen(page, used, "Files", touch);
+    const photoRow = again.getByRole("listitem").filter({ hasText: "team" }).first();
+    await expect(photoRow.getByText(/^Used on .+/)).toBeVisible();
+    await expect(photoRow.getByText(alt!)).toBeVisible();
+    await expect(again.getByRole("listitem").filter({ hasText: "menu" }).getByText("Not used yet")).toBeVisible();
   });
 
-  test("a question is added from New, its words change, then a question is taken out and taken back", async ({ page, context, browserName }, testInfo) => {
+  test("a question is added from New, its words change, then a question is taken out and taken back", async ({ page, browserName }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
-    // A page with real words, so a copied question passes the placeholder check.
-    const pages = pageFiles();
-    pages["src/content/pages/services.json"] = pages["src/content/pages/services.json"]!.replace(/\[\[([^\]]+)\]\]/g, "$1 here");
-    await ownerSession(page, context, browserName, pages, { assets });
-    await page.goto("/services");
+    // A page with real words (the library's example questions), so a copied question passes the placeholder check.
+    await openOwnerDemo(page, browserName, ["faq"]);
     const bar = page.getByRole("region", { name: "Edit mode" });
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
-    const questions = page.locator(QUESTIONS);
-    await expect(questions).toHaveCount(9);
+    const questions = page.locator('[data-block="faq"] [data-hl-f$="/question"]');
+    await expect(questions).toHaveCount(2);
 
     // New > Item in this list adds a copy of the last question after it, drawn as new and focused.
-    await questions.nth(8).scrollIntoViewIfNeeded();
-    const dlg = await openSheet(page, questions.nth(8), touch, "Question");
+    await questions.nth(1).scrollIntoViewIfNeeded();
+    const dlg = await openSheet(page, questions.nth(1), touch, "Question");
     const add = await openScreen(page, dlg, "New", touch);
     await axeClean(page);
     await press(add.getByRole("button", { name: "Item in this list" }), touch);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    await expect(questions).toHaveCount(10);
+    await expect(questions).toHaveCount(3);
     await expect(page.locator('[data-hl-item="new"]')).toHaveCount(1);
-    await expect(questions.nth(9)).toBeFocused();
+    await expect(questions.nth(2)).toBeFocused();
     await expect(bar.getByText("1 unpublished change")).toBeVisible();
-    await expect(questions.nth(9)).toHaveAttribute("data-hl-f", /^\/items\/@\d+\/question$/);
-    await changeWords(page, questions.nth(9), touch, "Do you deliver?");
-    await expect(questions.nth(9)).toHaveText("Do you deliver?");
+    await expect(questions.nth(2)).toHaveAttribute("data-hl-f", /^\/items\/@\d+\/question$/);
+    await changeWords(page, questions.nth(2), touch, "Do you deliver?");
+    await expect(questions.nth(2)).toHaveText("Do you deliver?");
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
     await axeClean(page);
 
@@ -336,38 +339,35 @@ test.describe("Files and list items for the owner, at 390 wide", () => {
     await expect(page.locator('[data-hl-item="removed"]')).toHaveCount(0);
     await expect(bar.getByText("2 unpublished changes")).toBeVisible();
 
-    // Taking out the new question goes straight away.
-    await questions.nth(9).scrollIntoViewIfNeeded();
-    const n = await openSheet(page, questions.nth(9), touch, "Question");
+    // Taking out the new question goes straight away; the list never goes below its minimum.
+    await questions.nth(2).scrollIntoViewIfNeeded();
+    const n = await openSheet(page, questions.nth(2), touch, "Question");
     const s2 = await openScreen(page, n, "Section", touch);
     await press(s2.getByRole("button", { name: "Take out this item" }), touch);
-    await expect(questions).toHaveCount(9);
+    await expect(questions).toHaveCount(2);
     await expect(bar.getByText("No unpublished changes")).toBeVisible();
-    // A list's own limits hold: How I work shows exactly three steps, so none can be taken out, and the screen says why.
-    await page.goto("/how-i-work");
-    await expect(bar.getByText("No unpublished changes")).toBeVisible();
-    const step = page.locator('[data-block="process-steps"] [data-hl-f^="/steps/"]').first();
-    await step.scrollIntoViewIfNeeded();
-    const s4 = await openScreen(page, await openSheet(page, step, touch), "Section", touch);
+    await questions.nth(0).scrollIntoViewIfNeeded();
+    const a = await openSheet(page, questions.nth(0), touch, "Question");
+    const s3 = await openScreen(page, a, "Section", touch);
+    await s3.getByRole("button", { name: "Take out this item" }).click();
+    await questions.nth(1).scrollIntoViewIfNeeded();
+    const b = await openSheet(page, questions.nth(1), touch, "Question");
+    const s4 = await openScreen(page, b, "Section", touch);
     const last = s4.getByRole("button", { name: "Take out this item" });
     await expect(last).toHaveAttribute("aria-disabled", "true");
-    await expect(s4.getByText(/needs at least 3 steps/)).toBeVisible();
+    await expect(s4.getByText(/needs at least 1 question/)).toBeVisible();
     await axeClean(page);
   });
 
-  test("a refused add shows its reason in the screen", async ({ page, context, browserName }, testInfo) => {
+  test("a refused add shows its reason in the screen", async ({ page, browserName }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
-    // This site's Services FAQ has no placeholder, so its last question is made one here: a copy of it must be refused.
-    const pages = pageFiles();
-    const services = JSON.parse(pages["src/content/pages/services.json"]!) as { blocks: { type: string; content: { items: { question: string }[] } }[] };
-    const faq = services.blocks.find((block) => block.type === "faq-list")!;
-    faq.content.items[faq.content.items.length - 1]!.question = "[[A question people ask]]";
-    pages["src/content/pages/services.json"] = JSON.stringify(services, null, 2) + "\n";
-    await ownerSession(page, context, browserName, pages, { assets });
-    await page.goto("/services");
+    // The Worker's copy holds a [[placeholder]] question, which a copied question must refuse.
+    await openOwnerDemo(page, browserName, ["faq"], {
+      fileBlocks: (blocks) => blocks.map((b) => (b.type === "faq" ? { ...b, content: { ...b.content, items: [{ question: "[[A question]]", answer: "An answer." }, { question: "[[Another question]]", answer: "Another answer." }] } } : b)),
+    });
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
-    const question = page.locator(QUESTIONS).first();
+    const question = page.locator('[data-block="faq"] [data-hl-f$="/question"]').first();
     await question.scrollIntoViewIfNeeded();
     const dlg = await openSheet(page, question, touch, "Question");
     const add = await openScreen(page, dlg, "New", touch);

@@ -22,8 +22,12 @@
 # Next.js copies everything in public/ into out/, so this file is built to out/_redirects and
 # deployed with the site. Cloudflare does not serve _redirects or _headers as public files.
 #
-# Nothing here is a rule yet. The owner adds the old-site URLs at launch, then runs
+# Rules below. The owner adds old-site URLs here too, then runs
 #   node scripts/check-redirects.mjs old-urls.txt https://<site>
 # against a preview URL and again against production.
 #
 # Check https://developers.cloudflare.com/workers/static-assets/redirects/ before launch
+
+# Insights became the blog (Grant, 2026-12-14). insights.json is archived, so no page answers /insights.
+/insights /blog 301
+/insights/ /blog 301

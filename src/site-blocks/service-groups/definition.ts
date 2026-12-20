@@ -18,7 +18,7 @@ export const serviceGroupsDefinition = defineBlock({
         label: "Column",
         fields: {
           label: { kind: "text", label: "Column heading", max: 40, help: "Framework words ({scope}, {shape}, {ship}) are filled in from the site settings." },
-          items: { kind: "list", label: "Items", min: 1, max: 4, of: { kind: "text", label: "Item", max: 200 } },
+          items: { kind: "list", label: "Items", min: 1, max: 4, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Item", max: 200 } } } },
         },
       },
     },
@@ -29,6 +29,6 @@ export const serviceGroupsDefinition = defineBlock({
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none." },
   example: {
     heading: "What every project includes",
-    groups: [{ label: "{scope}", items: ["A written plan"] }],
+    groups: [{ label: "{scope}", items: [{ text: "A written plan" }] }],
   },
 });

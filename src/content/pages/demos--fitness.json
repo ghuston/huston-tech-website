@@ -1,0 +1,453 @@
+{
+  "path": "/demos/fitness",
+  "title": "Longhand Strength, Costa Mesa (sample site)",
+  "description": "A sample website for a made-up small-group strength studio in Costa Mesa. Built by Huston Logic to show the work. Not a real business.",
+  "status": "live",
+  "demo": {
+    "id": "fitness"
+  },
+  "blocks": [
+    {
+      "type": "demo-ribbon",
+      "content": {
+        "name": "Longhand Strength"
+      }
+    },
+    {
+      "type": "fitness-header",
+      "content": {
+        "name": "Longhand Strength",
+        "place": "Small-group strength, Costa Mesa",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#first-session"
+        }
+      }
+    },
+    {
+      "type": "fitness-hero",
+      "content": {
+        "title": "Strength training for people who haven't lifted since high school.",
+        "intro": "Small classes, a coach on every lift, and a plan for the whole hour. You don't need to know what a deadlift is yet.",
+        "action": {
+          "label": "Book a free first session",
+          "href": "/demos/fitness#first-session"
+        },
+        "note": "The first session is free. No card, no contract.",
+        "facts": [
+          {
+            "number": "6",
+            "label": "people in a class, at most"
+          },
+          {
+            "number": "50",
+            "label": "minutes, start to finish"
+          },
+          {
+            "number": "3",
+            "label": "coaches on the floor"
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-board",
+      "content": {
+        "heading": "This week's classes",
+        "legendLabel": "Every class has its own plate color and shape, so you can find it at a glance.",
+        "legend": [
+          {
+            "text": "Foundations"
+          },
+          {
+            "text": "Squat"
+          },
+          {
+            "text": "Press, Hinge, Pull"
+          },
+          {
+            "text": "Full body"
+          }
+        ],
+        "caption": "Class times, Monday to Saturday. Each class is 50 minutes.",
+        "hint": "Swipe sideways to see the rest of the week.",
+        "timeHeader": "Time",
+        "days": [
+          {
+            "text": "Mon"
+          },
+          {
+            "text": "Tue"
+          },
+          {
+            "text": "Wed"
+          },
+          {
+            "text": "Thu"
+          },
+          {
+            "text": "Fri"
+          },
+          {
+            "text": "Sat"
+          }
+        ],
+        "rows": [
+          {
+            "time": "6:00 am",
+            "cells": [
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Press"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Closed"
+              }
+            ]
+          },
+          {
+            "time": "8:00 am",
+            "cells": [
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Foundations"
+              }
+            ]
+          },
+          {
+            "time": "9:30 am",
+            "cells": [
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Pull"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Full body"
+              }
+            ]
+          },
+          {
+            "time": "12:15 pm",
+            "cells": [
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Closed"
+              }
+            ]
+          },
+          {
+            "time": "5:30 pm",
+            "cells": [
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              }
+            ]
+          },
+          {
+            "time": "6:45 pm",
+            "cells": [
+              {
+                "text": "Press"
+              },
+              {
+                "text": "Full body"
+              },
+              {
+                "text": "Squat"
+              },
+              {
+                "text": "Foundations"
+              },
+              {
+                "text": "Closed"
+              },
+              {
+                "text": "Closed"
+              }
+            ]
+          }
+        ],
+        "note": "Foundations is the one to start with. Closed means no class at that time. We are closed on Sundays."
+      }
+    },
+    {
+      "type": "fitness-room",
+      "content": {
+        "heading": "The room",
+        "photos": [
+          {
+            "caption": "Four racks, so nobody waits for a bar."
+          },
+          {
+            "caption": "Chalk, for the days your grip gives out first."
+          },
+          {
+            "caption": "Plates, chalk and a floor that doesn't mind."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-dawn",
+      "content": {
+        "line": "The floor, early. This is where you'll stand first."
+      }
+    },
+    {
+      "type": "fitness-steps",
+      "content": {
+        "heading": "What a first session is",
+        "intro": "About an hour, mostly spent moving. Nobody watches you struggle.",
+        "steps": [
+          {
+            "title": "Show up ten minutes early",
+            "body": "A coach meets you at the door, shows you where things are and asks what you've done before, what hurts and what you want. \"Nothing\" is a fine answer."
+          },
+          {
+            "title": "Learn five lifts with an empty bar",
+            "body": "Squat, hinge, press, row and carry. You practice each one with a bar or a light weight until it feels like yours."
+          },
+          {
+            "title": "Do a short, easy workout",
+            "body": "Three rounds of the lifts you just learned. It's meant to leave you tired, not wrecked."
+          },
+          {
+            "title": "Talk about what comes next",
+            "body": "We write down a plan for your first month. If it isn't for you, you walk out with the plan and nothing owed."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-coaches",
+      "content": {
+        "heading": "Your coaches",
+        "coaches": [
+          {
+            "initials": "MR",
+            "name": "Marisol R.",
+            "line": "I started lifting at 38. I remember what the first week felt like, so I won't rush you."
+          },
+          {
+            "initials": "DK",
+            "name": "Dev K.",
+            "line": "I'd rather you do four slow reps right than ten fast ones. I'll say so, kindly."
+          },
+          {
+            "initials": "JT",
+            "name": "Jo T.",
+            "line": "Bring your bad knee, your desk back, whatever. We'll work around it and then work on it."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-prices",
+      "content": {
+        "heading": "What it costs",
+        "plans": [
+          {
+            "name": "Intro month",
+            "amount": "$99",
+            "per": "for 4 weeks",
+            "detail": "Up to 3 classes a week. For new members only. It rolls into a membership if you want it to."
+          },
+          {
+            "name": "Twice a week",
+            "amount": "$169",
+            "per": "a month",
+            "detail": "Two classes a week, any time on the schedule."
+          },
+          {
+            "name": "Any class",
+            "amount": "$229",
+            "per": "a month",
+            "detail": "As many classes as there are spots, and the open floor before morning classes."
+          }
+        ],
+        "note": "Month to month. Pause or cancel with 30 days' notice. The first session is free whether or not you join. These prices are made up, like the studio."
+      }
+    },
+    {
+      "type": "fitness-visit",
+      "content": {
+        "bringHeading": "What to bring",
+        "bring": [
+          {
+            "text": "Water. There's a fountain, but a bottle is easier."
+          },
+          {
+            "text": "Flat shoes with a firm sole. Running shoes with big cushions make squats wobbly."
+          },
+          {
+            "text": "Clothes you can bend in. Shorts or leggings, any shirt."
+          },
+          {
+            "text": "A towel, if you sweat."
+          },
+          {
+            "text": "A list of anything that hurts. We'll ask."
+          }
+        ],
+        "parkHeading": "Where to park",
+        "parking": [
+          {
+            "text": "Free lot behind the building, off the alley. There are 20 spots and they're ours until 9 pm."
+          },
+          {
+            "text": "If the lot is full, the street is free after 6 pm and the first two hours before then."
+          },
+          {
+            "text": "The door has a green stripe and a buzzer. Press it; a coach will let you in."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-questions",
+      "content": {
+        "heading": "Five questions",
+        "items": [
+          {
+            "question": "I haven't exercised in years. Is this too much?",
+            "answer": "No. The first session starts with an empty bar, and every lift has an easier version. You set the weight; the coach checks it."
+          },
+          {
+            "question": "Will people watch me?",
+            "answer": "Six people at most are in a room with two coaches, and everyone is busy with their own bar. Nobody is there to look at you."
+          },
+          {
+            "question": "What if I get hurt?",
+            "answer": "Tell us about old injuries before you start and we'll change the lifts. If something hurts during a class, you stop and we adjust. Check with your doctor first if you aren't sure."
+          },
+          {
+            "question": "How often should I come?",
+            "answer": "Twice a week is enough to get stronger. Most people start there. Three times is fine if you recover well."
+          },
+          {
+            "question": "Do I have to join after the free session?",
+            "answer": "No. You leave with a written plan, and we won't call you three times to ask."
+          }
+        ]
+      }
+    },
+    {
+      "type": "fitness-book",
+      "content": {
+        "heading": "Book a free first session",
+        "intro": "Tell us when you'd like to come and we'll text you to confirm. First sessions run before the 9:30 am and 5:30 pm classes.",
+        "phone": {
+          "label": "(714) 555-0173",
+          "href": "tel:+17145550173"
+        },
+        "email": {
+          "label": "hello@longhand.example",
+          "href": "mailto:hello@longhand.example"
+        },
+        "formHeading": "Ask for a spot",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "name",
+            "required": true
+          },
+          {
+            "label": "Mobile number",
+            "type": "tel",
+            "required": true,
+            "help": "We'll text to confirm."
+          },
+          {
+            "label": "Email",
+            "type": "email"
+          },
+          {
+            "label": "Which time works best?",
+            "type": "text",
+            "help": "Day and time, such as Tuesday at 5:30 pm."
+          }
+        ],
+        "submitLabel": "Ask for a spot",
+        "successTitle": "You're on the list.",
+        "successBody": "We'll text you within a day to confirm your first session. Bring water."
+      }
+    },
+    {
+      "type": "fitness-footer",
+      "content": {
+        "name": "Longhand Strength",
+        "place": "Costa Mesa, California",
+        "phone": {
+          "label": "(714) 555-0173",
+          "href": "tel:+17145550173"
+        },
+        "health": "If you have a heart condition, are pregnant or have had recent surgery, check with your doctor before starting."
+      }
+    }
+  ]
+}
