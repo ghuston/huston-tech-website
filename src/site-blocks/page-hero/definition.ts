@@ -11,7 +11,16 @@ export const pageHeroDefinition = defineBlock({
     intro: { kind: "text", label: "Introduction", max: 400, required: false },
     introLink: { kind: "action", label: "Link inside the introduction", labelMax: 80, required: false, help: "Sits right after the introduction text; the words that follow it go in 'After the link'." },
     introAfter: { kind: "text", label: "After the link", max: 120, required: false },
-    cta: { kind: "action", label: "Call button", labelMax: 60, required: false, help: "A button; @booking is the site's booking link." },
+    cta: { kind: "action", label: "Call button", labelMax: 60, required: false, help: "A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode." },
+    fallbackCta: {
+      kind: "object",
+      label: "Button when try-it is not in the build",
+      required: false,
+      fields: {
+        label: { kind: "text", label: "Button label", max: 60 },
+        href: { kind: "text", label: "Address", max: 80, editInPlace: false, help: "Written as /contact?topic=website; the contact form reads the topic." },
+      },
+    },
   },
   variants: [{ name: "default", description: "Left-aligned, with the ring and a green glow in the top-right corner." }],
   placement: { position: "first", maxPerPage: 1, rhythm: "hero" },

@@ -1987,9 +1987,32 @@
           "name": "cta",
           "kind": "action",
           "label": "Call button",
-          "help": "A button; @booking is the site's booking link.",
+          "help": "A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode.",
           "required": false,
           "labelMax": 60
+        },
+        {
+          "name": "fallbackCta",
+          "kind": "object",
+          "label": "Button when try-it is not in the build",
+          "required": false,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Button label",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Address",
+              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "required": true,
+              "max": 80
+            }
+          ]
         }
       ],
       "example": {
@@ -3777,6 +3800,14 @@
               }
             ]
           }
+        },
+        {
+          "name": "photoSlot",
+          "kind": "text",
+          "label": "Photo slot beside the list",
+          "help": "The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows.",
+          "required": false,
+          "max": 60
         },
         {
           "name": "quote",

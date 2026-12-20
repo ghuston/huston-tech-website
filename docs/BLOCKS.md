@@ -1378,7 +1378,10 @@ The top of an inner page: a small line above, the page headline and a short intr
 | `intro` | Introduction | no | up to 400 characters |
 | `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, a link, and optionally its look (button or link) |
 | `introAfter` | After the link | no | up to 120 characters |
-| `cta` | Call button. A button; @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Call button. A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `fallbackCta` | Button when try-it is not in the build | no | a group of fields |
+| `fallbackCta.label` | Button label | yes | up to 60 characters |
+| `fallbackCta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
 
 **Motion:** No entrance motion. The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25).
 
@@ -2115,6 +2118,7 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 | `intro` | Sentence above the list. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 300 characters |
 | `items` | List items | yes | 1 to 12 items |
 | `items[].text` | Words | yes | up to 700 characters |
+| `photoSlot` | Photo slot beside the list. The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows. | no | up to 60 characters |
 | `quote` | Client quote under the list. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.

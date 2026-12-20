@@ -88,6 +88,12 @@ shows a designed placeholder (a sample site) or nothing (a blog post) until its 
 | `therapy/quiet-path` | /demos/therapy | `quiet-path.jpg` | `incoming/demos/therapy/` | 1800 x 900 (16:9) | https://unsplash.com/photos/sunlight-streams-through-a-misty-forest-path-R9tPheZuGnA | Ingmar | Morning sun through misty trees | Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. |
 | `therapy/two-cups` | /demos/therapy | `two-cups.jpg` | `incoming/demos/therapy/` | 1600 x 1067 (3:2) | https://unsplash.com/photos/two-coffee-cups-sitting-on-top-of-a-wooden-table-f6UNiOH7uBo | Sixteen Miles Out | Three cups on a wooden table by a window | Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. |
 
+## websites
+
+| Slot | Page | Save as | In folder | Shown at | Photo page | Photographer | Shows (alt text) | Note |
+|---|---|---|---|---|---|---|---|---|
+| `websites/phone-at-the-counter` | /services | `phone-at-the-counter.jpg` | `incoming/demos/websites/` | 1600 x 1200 (4:3) | none found: search Unsplash | not shown | A hand holding a phone at a shop counter | Stock photo for atmosphere, no face. Search words: phone in hand, shop counter, small business, card reader or till in the background, no face. |
+
 ## workshops
 
 | Slot | Page | Save as | In folder | Shown at | Photo page | Photographer | Shows (alt text) | Note |
