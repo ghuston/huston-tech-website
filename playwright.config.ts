@@ -27,6 +27,9 @@ export default defineConfig({
     baseURL,
     // Animations end in the static design under reduced motion, so scans never catch a half-faded colour.
     reducedMotion: "reduce",
+    // On CI a failing test keeps its trace (every step, with page snapshots) in the HTML report, which the a11y job uploads only
+    // when a shard fails (Grant, 2026-12-20: to find why the logo-then-name Style test fails on CI and never locally). Off locally.
+    trace: process.env.CI ? "retain-on-failure" : "off",
   },
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 720 } } },

@@ -57,7 +57,8 @@ test("the logo is a site path in the site copy and a data address in the portabl
 });
 
 test("what is off is read from the settings", () => {
-  const data = gatherGuideData({ root: fixture(), siteConfig: config });
+  const askOff = { ...config, editor: { ...config.editor, editMode: { ...config.editor.editMode, ai: { ...config.editor.editMode.ai, enabled: false } } } };
+  const data = gatherGuideData({ root: fixture(), siteConfig: askOff });
   assert.equal(data.on.booking, false);
   assert.equal(data.on.payments, false);
   assert.equal(data.on.askBox, false);
