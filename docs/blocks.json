@@ -10078,6 +10078,2071 @@
       }
     },
     {
+      "type": "workshops-header",
+      "title": "Print studio header",
+      "description": "The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "White bar with the name in heavy blue type over a pink offset copy, the two links and the phone on the right.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City line",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "book",
+          "kind": "action",
+          "label": "Booking link",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "gift",
+          "kind": "action",
+          "label": "Gift certificate link",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        }
+      ],
+      "example": {
+        "name": "Example Studio",
+        "place": "Print workshops, Laguna Beach",
+        "book": {
+          "label": "Book a class",
+          "href": "/demos/workshops#book-a-class"
+        },
+        "gift": {
+          "label": "Gift certificates",
+          "href": "/demos/workshops#gift-certificates"
+        },
+        "phone": {
+          "label": "(949) 555-0100",
+          "href": "tel:+19495550100"
+        }
+      }
+    },
+    {
+      "type": "workshops-hero",
+      "title": "Print studio opening",
+      "description": "The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Fluorescent pink field, the headline in heavy blue type with a white offset copy that prints in two passes on load, the photo as a tilted print with a violet offset.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The headline plays its own two-pass print in the demo stylesheet.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the headline",
+          "required": true,
+          "max": 240
+        },
+        {
+          "name": "book",
+          "kind": "action",
+          "label": "Booking action",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "gift",
+          "kind": "action",
+          "label": "Gift certificate action",
+          "required": true,
+          "labelMax": 30
+        },
+        {
+          "name": "facts",
+          "kind": "list",
+          "label": "Plain facts",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Fact",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Fact",
+                "required": true,
+                "max": 60
+              }
+            ]
+          }
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo set into the pink field",
+          "required": false,
+          "shape": "4:3"
+        }
+      ],
+      "example": {
+        "title": "Two hours, two inks, one thing you made.",
+        "intro": "A small print studio.",
+        "book": {
+          "label": "Book a class",
+          "href": "/demos/workshops#book-a-class"
+        },
+        "gift": {
+          "label": "Buy a gift certificate",
+          "href": "/demos/workshops#gift-certificates"
+        },
+        "facts": [
+          {
+            "text": "Six people in a class, at most"
+          },
+          {
+            "text": "Everything is included"
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-classes",
+      "title": "Print studio classes",
+      "description": "The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Four tickets with notched sides on pink stock, each with a pink offset copy behind it and a dashed perforation above the price stub.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The tickets only react to a hover or a press.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "lengthLabel",
+          "kind": "text",
+          "label": "Label: how long",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "levelLabel",
+          "kind": "text",
+          "label": "Label: who it suits",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "runsLabel",
+          "kind": "text",
+          "label": "Label: when it runs",
+          "required": true,
+          "max": 16
+        },
+        {
+          "name": "perPerson",
+          "kind": "text",
+          "label": "Words after the price",
+          "required": true,
+          "max": 20
+        },
+        {
+          "name": "bookLabel",
+          "kind": "text",
+          "label": "Ticket link",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "tickets",
+          "kind": "list",
+          "label": "Class tickets (the same four, in the same order, as the booking's classes)",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Ticket",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Class name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "make",
+                "kind": "text",
+                "label": "What you make",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "length",
+                "kind": "text",
+                "label": "How long",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "level",
+                "kind": "text",
+                "label": "Who it suits",
+                "required": true,
+                "max": 50
+              },
+              {
+                "name": "runs",
+                "kind": "text",
+                "label": "When it runs",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "price",
+                "kind": "number",
+                "label": "Price per person, in dollars",
+                "required": true,
+                "min": 1,
+                "max": 500
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Photo",
+                "required": false,
+                "shape": "4:3"
+              }
+            ]
+          }
+        },
+        {
+          "name": "groups",
+          "kind": "text",
+          "label": "Line about groups",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        }
+      ],
+      "example": {
+        "heading": "Four classes",
+        "intro": "Each one ends with something you made.",
+        "lengthLabel": "How long",
+        "levelLabel": "Good for",
+        "runsLabel": "Runs",
+        "perPerson": "a person",
+        "bookLabel": "Book this class",
+        "tickets": [
+          {
+            "name": "Example class",
+            "make": "Make a thing.",
+            "length": "2 hours",
+            "level": "Anyone",
+            "runs": "Saturdays, 10:00 am",
+            "price": 60
+          },
+          {
+            "name": "Another class",
+            "make": "Make another thing.",
+            "length": "3 hours",
+            "level": "Anyone",
+            "runs": "Sundays, 1:30 pm",
+            "price": 70
+          }
+        ],
+        "groups": "Groups can book the whole studio.",
+        "phone": {
+          "label": "(949) 555-0100",
+          "href": "tel:+19495550100"
+        }
+      }
+    },
+    {
+      "type": "workshops-book",
+      "title": "Print workshop booking",
+      "description": "The page's working center: the visitor picks a class, a day and a time (the next two weeks, made-up seats), a party size with the price worked out, then gives a name and email, reviews, and gets a printed confirmation ticket. A gift certificate made in the same tab can be applied at the review. Nothing is charged and nothing is sent.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A white sheet with a progress list, one step at a time, and a running summary: beside the steps on a computer, a bar at the bottom of the screen on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A step slides in by 12 px when the visitor moves on, and the confirmation ticket's pink layer settles into register once.",
+        "signature": null
+      },
+      "fixedAnchor": "book-a-class",
+      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "noScript",
+          "kind": "text",
+          "label": "Words when JavaScript is off",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "classes",
+          "kind": "list",
+          "label": "Classes you can book",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Class",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "length",
+                "kind": "text",
+                "label": "How long it runs",
+                "required": true,
+                "max": 20
+              },
+              {
+                "name": "price",
+                "kind": "number",
+                "label": "Price per person, in dollars",
+                "required": true,
+                "min": 1,
+                "max": 500
+              },
+              {
+                "name": "seats",
+                "kind": "number",
+                "label": "Seats in each class",
+                "required": true,
+                "min": 1,
+                "max": 6
+              },
+              {
+                "name": "make",
+                "kind": "text",
+                "label": "What you make",
+                "required": true,
+                "max": 120
+              },
+              {
+                "name": "sessions",
+                "kind": "list",
+                "label": "When it runs",
+                "required": true,
+                "items": {
+                  "min": 1,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Weekly time",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "day",
+                      "kind": "choice",
+                      "label": "Day of the week",
+                      "required": true,
+                      "options": [
+                        "Sun",
+                        "Mon",
+                        "Tue",
+                        "Wed",
+                        "Thu",
+                        "Fri",
+                        "Sat"
+                      ]
+                    },
+                    {
+                      "name": "time",
+                      "kind": "text",
+                      "label": "Start time, written like 6:30 pm",
+                      "required": true,
+                      "max": 10
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "words",
+          "kind": "object",
+          "label": "Words on the booking screens",
+          "required": true,
+          "fields": [
+            {
+              "name": "stepClass",
+              "kind": "text",
+              "label": "Progress list: step 1",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "stepWhen",
+              "kind": "text",
+              "label": "Progress list: step 2",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "stepParty",
+              "kind": "text",
+              "label": "Progress list: step 3",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "stepDetails",
+              "kind": "text",
+              "label": "Progress list: step 4",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "stepReview",
+              "kind": "text",
+              "label": "Progress list: step 5",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "railLabel",
+              "kind": "text",
+              "label": "Progress list name (read aloud)",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "headClass",
+              "kind": "text",
+              "label": "Step 1 heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "headWhen",
+              "kind": "text",
+              "label": "Step 2 heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "headParty",
+              "kind": "text",
+              "label": "Step 3 heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "headDetails",
+              "kind": "text",
+              "label": "Step 4 heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "headReview",
+              "kind": "text",
+              "label": "Step 5 heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "seatsPerClass",
+              "kind": "text",
+              "label": "After the seat count on a class card",
+              "required": true,
+              "max": 24
+            },
+            {
+              "name": "perPerson",
+              "kind": "text",
+              "label": "After the price on a class card",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "dayLegend",
+              "kind": "text",
+              "label": "Label over the days",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "stripHint",
+              "kind": "text",
+              "label": "Line under the days",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "timesLegend",
+              "kind": "text",
+              "label": "Label over the times",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "timesEmpty",
+              "kind": "text",
+              "label": "Words before a day is chosen",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "partyHint",
+              "kind": "text",
+              "label": "Line under the people counter",
+              "required": true,
+              "max": 120
+            },
+            {
+              "name": "fewer",
+              "kind": "text",
+              "label": "Counter button, minus (read aloud)",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "more",
+              "kind": "text",
+              "label": "Counter button, plus (read aloud)",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "personWord",
+              "kind": "text",
+              "label": "One person",
+              "required": true,
+              "max": 16
+            },
+            {
+              "name": "peopleWord",
+              "kind": "text",
+              "label": "More than one person",
+              "required": true,
+              "max": 16
+            },
+            {
+              "name": "nameLabel",
+              "kind": "text",
+              "label": "Name field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "nameError",
+              "kind": "text",
+              "label": "Name error",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "emailLabel",
+              "kind": "text",
+              "label": "Email field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "emailError",
+              "kind": "text",
+              "label": "Email error",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "noteLabel",
+              "kind": "text",
+              "label": "Note field",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "noteHelp",
+              "kind": "text",
+              "label": "Words under the note field",
+              "required": true,
+              "max": 140
+            },
+            {
+              "name": "rowClass",
+              "kind": "text",
+              "label": "Review row: class",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowDay",
+              "kind": "text",
+              "label": "Review row: day",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowTime",
+              "kind": "text",
+              "label": "Review row: time",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowParty",
+              "kind": "text",
+              "label": "Review row: people",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowName",
+              "kind": "text",
+              "label": "Review row: name",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowEmail",
+              "kind": "text",
+              "label": "Review row: email",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowNote",
+              "kind": "text",
+              "label": "Review row: note",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "change",
+              "kind": "text",
+              "label": "Change button",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "codeLabel",
+              "kind": "text",
+              "label": "Gift certificate field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "codeHelp",
+              "kind": "text",
+              "label": "Words under the gift certificate field",
+              "required": true,
+              "max": 140
+            },
+            {
+              "name": "codeApply",
+              "kind": "text",
+              "label": "Apply button",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "codeRemove",
+              "kind": "text",
+              "label": "Remove button",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "codeApplied",
+              "kind": "text",
+              "label": "After an applied code",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "codeEmpty",
+              "kind": "text",
+              "label": "Gift code error: empty",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "codeUnknown",
+              "kind": "text",
+              "label": "Gift code error: not a demo code",
+              "required": true,
+              "max": 220
+            },
+            {
+              "name": "codeUsed",
+              "kind": "text",
+              "label": "Gift code error: used up",
+              "required": true,
+              "max": 120
+            },
+            {
+              "name": "subtotalLabel",
+              "kind": "text",
+              "label": "Total lines: subtotal",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "certificateLabel",
+              "kind": "text",
+              "label": "Total lines: gift certificate",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "totalLabel",
+              "kind": "text",
+              "label": "Total lines: total",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "payHeading",
+              "kind": "text",
+              "label": "Payment box heading",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "summaryTitle",
+              "kind": "text",
+              "label": "Summary heading",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "notChosen",
+              "kind": "text",
+              "label": "Summary: nothing chosen yet",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "back",
+              "kind": "text",
+              "label": "Back button",
+              "required": true,
+              "max": 16
+            },
+            {
+              "name": "nextClassError",
+              "kind": "text",
+              "label": "Step 1 error: no class chosen",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "nextWhenError",
+              "kind": "text",
+              "label": "Step 2 error: no day and time chosen",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "limitReached",
+              "kind": "text",
+              "label": "People counter: no more seats",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "toWhen",
+              "kind": "text",
+              "label": "Step 1 button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "toParty",
+              "kind": "text",
+              "label": "Step 2 button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "toDetails",
+              "kind": "text",
+              "label": "Step 3 button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "toReview",
+              "kind": "text",
+              "label": "Step 4 button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "confirmButton",
+              "kind": "text",
+              "label": "Step 5 button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "seatsLeft",
+              "kind": "text",
+              "label": "After a seat count",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "oneSeatLeft",
+              "kind": "text",
+              "label": "One seat left",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "soldOut",
+              "kind": "text",
+              "label": "Sold out",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "noClass",
+              "kind": "text",
+              "label": "No class that day",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "confirmHeading",
+              "kind": "text",
+              "label": "Confirmation heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "confirmLead",
+              "kind": "text",
+              "label": "Confirmation words",
+              "required": true,
+              "max": 160
+            },
+            {
+              "name": "ticketNumber",
+              "kind": "text",
+              "label": "Ticket: booking number",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "address",
+              "kind": "text",
+              "label": "Confirmation: where to find us",
+              "required": true,
+              "max": 200
+            },
+            {
+              "name": "another",
+              "kind": "text",
+              "label": "Confirmation button: another class",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "gift",
+              "kind": "text",
+              "label": "Confirmation button: gift certificate",
+              "required": true,
+              "max": 40
+            }
+          ]
+        }
+      ],
+      "example": {
+        "heading": "Book a class",
+        "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
+        "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        },
+        "classes": [
+          {
+            "name": "Linocut Basics",
+            "length": "2.5 hours",
+            "price": 68,
+            "seats": 6,
+            "make": "Carve a block and print an edition of ten cards.",
+            "sessions": [
+              {
+                "day": "Sat",
+                "time": "10:00 am"
+              },
+              {
+                "day": "Sat",
+                "time": "1:30 pm"
+              },
+              {
+                "day": "Sun",
+                "time": "10:00 am"
+              }
+            ]
+          },
+          {
+            "name": "Letterpress Cards",
+            "length": "3 hours",
+            "price": 85,
+            "seats": 6,
+            "make": "Set type by hand and print a dozen two-color cards.",
+            "sessions": [
+              {
+                "day": "Fri",
+                "time": "6:30 pm"
+              },
+              {
+                "day": "Sun",
+                "time": "1:30 pm"
+              }
+            ]
+          },
+          {
+            "name": "Screen-Print a Tote",
+            "length": "2 hours",
+            "price": 55,
+            "seats": 6,
+            "make": "Print a two-color tote bag and take it home.",
+            "sessions": [
+              {
+                "day": "Wed",
+                "time": "6:30 pm"
+              },
+              {
+                "day": "Sat",
+                "time": "1:30 pm"
+              }
+            ]
+          },
+          {
+            "name": "Riso Zine Night",
+            "length": "3 hours",
+            "price": 48,
+            "seats": 6,
+            "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
+            "sessions": [
+              {
+                "day": "Thu",
+                "time": "6:30 pm"
+              }
+            ]
+          }
+        ],
+        "words": {
+          "stepClass": "Class",
+          "stepWhen": "Day and time",
+          "stepParty": "People",
+          "stepDetails": "Your details",
+          "stepReview": "Review",
+          "railLabel": "Booking steps",
+          "headClass": "Which class?",
+          "headWhen": "Which day and time?",
+          "headParty": "How many people?",
+          "headDetails": "Your details",
+          "headReview": "Check it over",
+          "seatsPerClass": "seats in each class",
+          "perPerson": "a person",
+          "dayLegend": "Day, over the next two weeks",
+          "stripHint": "Days with no class are greyed out.",
+          "timesLegend": "Time",
+          "timesEmpty": "Pick a day to see the times.",
+          "partyHint": "Everyone makes their own, so everyone gets a seat.",
+          "fewer": "One fewer person",
+          "more": "One more person",
+          "personWord": "person",
+          "peopleWord": "people",
+          "nameLabel": "Your name",
+          "nameError": "Please tell us your name.",
+          "emailLabel": "Email",
+          "emailError": "Please enter an email address, like name@example.com.",
+          "noteLabel": "Anything we should know? (optional)",
+          "noteHelp": "A birthday, a first date, a seat near the door.",
+          "rowClass": "Class",
+          "rowDay": "Day",
+          "rowTime": "Time",
+          "rowParty": "People",
+          "rowName": "Name",
+          "rowEmail": "Email",
+          "rowNote": "Note",
+          "change": "Change",
+          "codeLabel": "Gift certificate code (optional)",
+          "codeHelp": "Bought one in the section below? Type its code here.",
+          "codeApply": "Apply",
+          "codeRemove": "Remove",
+          "codeApplied": "applied",
+          "codeEmpty": "Type the code from the gift certificate first.",
+          "codeUnknown": "That isn't a code this demo made. Make a gift certificate in the section below, then use its code here.",
+          "codeUsed": "That certificate has been used up in this demo.",
+          "subtotalLabel": "Subtotal",
+          "certificateLabel": "Gift certificate",
+          "totalLabel": "Total",
+          "payHeading": "Payment",
+          "summaryTitle": "Your booking",
+          "notChosen": "Not chosen yet",
+          "back": "Back",
+          "nextClassError": "Choose a class first.",
+          "nextWhenError": "Choose a day and a time first.",
+          "limitReached": "That is every seat left at this time.",
+          "toWhen": "Choose a day and time",
+          "toParty": "Choose how many",
+          "toDetails": "Add your details",
+          "toReview": "Review your booking",
+          "confirmButton": "Confirm booking",
+          "seatsLeft": "seats left",
+          "oneSeatLeft": "1 seat left",
+          "soldOut": "Sold out",
+          "noClass": "no class",
+          "confirmHeading": "You're in.",
+          "confirmLead": "Your seats are held. Here is your ticket.",
+          "ticketNumber": "Booking number",
+          "address": "On a real site the street address and parking notes would arrive with your confirmation.",
+          "another": "Book another class",
+          "gift": "Buy a gift certificate"
+        }
+      }
+    },
+    {
+      "type": "workshops-gift",
+      "title": "Print workshop gift certificates",
+      "description": "The second working flow: an amount (three chips or another amount from $25 to $300), to, from, a message of up to 140 characters, print or email on a date, a live preview of the printed certificate in two inks, a review, and a confirmation with a demo code that works in the booking section in the same tab. Nothing is charged and nothing is sent.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "The form on one side and the certificate preview on the other (stacked on a phone), on pink stock.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "The sections only move when the visitor moves between steps; the certificate settles into register once.",
+        "signature": null
+      },
+      "fixedAnchor": "gift-certificates",
+      "interactive": "The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.",
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 220
+        },
+        {
+          "name": "noScript",
+          "kind": "text",
+          "label": "Words when JavaScript is off",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number as written, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "amounts",
+          "kind": "list",
+          "label": "Amount choices (the Other chip comes after them)",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Amount",
+            "required": true,
+            "fields": [
+              {
+                "name": "amount",
+                "kind": "number",
+                "label": "Dollars",
+                "required": true,
+                "min": 25,
+                "max": 300
+              }
+            ]
+          }
+        },
+        {
+          "name": "words",
+          "kind": "object",
+          "label": "Words on the gift certificate screens",
+          "required": true,
+          "fields": [
+            {
+              "name": "headMake",
+              "kind": "text",
+              "label": "Heading over the form",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "amountLegend",
+              "kind": "text",
+              "label": "Amount label",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "otherLabel",
+              "kind": "text",
+              "label": "Other-amount chip",
+              "required": true,
+              "max": 16
+            },
+            {
+              "name": "otherInputLabel",
+              "kind": "text",
+              "label": "Other-amount field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "otherHelp",
+              "kind": "text",
+              "label": "Words under the other-amount field",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "amountError",
+              "kind": "text",
+              "label": "Amount error",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "toLabel",
+              "kind": "text",
+              "label": "To field",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "toError",
+              "kind": "text",
+              "label": "To error",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "fromLabel",
+              "kind": "text",
+              "label": "From field",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "fromError",
+              "kind": "text",
+              "label": "From error",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "messageLabel",
+              "kind": "text",
+              "label": "Message field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "messageHelp",
+              "kind": "text",
+              "label": "Words under the message field",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "countLeft",
+              "kind": "text",
+              "label": "After the characters-left count",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "deliveryLegend",
+              "kind": "text",
+              "label": "Delivery label",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "deliveryPrint",
+              "kind": "text",
+              "label": "Delivery choice: print",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "deliveryEmail",
+              "kind": "text",
+              "label": "Delivery choice: email",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "dateLabel",
+              "kind": "text",
+              "label": "Send-on date field",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "dateError",
+              "kind": "text",
+              "label": "Send-on date error",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "recipientLabel",
+              "kind": "text",
+              "label": "Recipient email field",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "recipientError",
+              "kind": "text",
+              "label": "Recipient email error",
+              "required": true,
+              "max": 100
+            },
+            {
+              "name": "previewHeading",
+              "kind": "text",
+              "label": "Heading over the preview",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "certTitle",
+              "kind": "text",
+              "label": "On the certificate: title",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "certGood",
+              "kind": "text",
+              "label": "On the certificate: what it is good for",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "certTo",
+              "kind": "text",
+              "label": "On the certificate: to",
+              "required": true,
+              "max": 12
+            },
+            {
+              "name": "certFrom",
+              "kind": "text",
+              "label": "On the certificate: from",
+              "required": true,
+              "max": 12
+            },
+            {
+              "name": "certToEmpty",
+              "kind": "text",
+              "label": "On the certificate: to, before it is filled in",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "certFromEmpty",
+              "kind": "text",
+              "label": "On the certificate: from, before it is filled in",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "certCode",
+              "kind": "text",
+              "label": "On the certificate: code",
+              "required": true,
+              "max": 12
+            },
+            {
+              "name": "certCodePending",
+              "kind": "text",
+              "label": "On the certificate: code, before it is made",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "toReview",
+              "kind": "text",
+              "label": "Make-step button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "headReview",
+              "kind": "text",
+              "label": "Review heading",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "rowAmount",
+              "kind": "text",
+              "label": "Review row: amount",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowTo",
+              "kind": "text",
+              "label": "Review row: to",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowFrom",
+              "kind": "text",
+              "label": "Review row: from",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowMessage",
+              "kind": "text",
+              "label": "Review row: message",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "rowDelivery",
+              "kind": "text",
+              "label": "Review row: delivery",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "change",
+              "kind": "text",
+              "label": "Change button",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "totalLabel",
+              "kind": "text",
+              "label": "Total line",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "payHeading",
+              "kind": "text",
+              "label": "Payment box heading",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "back",
+              "kind": "text",
+              "label": "Back button",
+              "required": true,
+              "max": 16
+            },
+            {
+              "name": "confirmButton",
+              "kind": "text",
+              "label": "Review-step button",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "deliveryPrintSummary",
+              "kind": "text",
+              "label": "Review: delivery by print",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "deliveryEmailSummary",
+              "kind": "text",
+              "label": "Review: delivery by email",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "doneHeading",
+              "kind": "text",
+              "label": "Confirmation heading",
+              "required": true,
+              "max": 50
+            },
+            {
+              "name": "doneLead",
+              "kind": "text",
+              "label": "Confirmation words",
+              "required": true,
+              "max": 160
+            },
+            {
+              "name": "useIt",
+              "kind": "text",
+              "label": "Confirmation button: use it in the booking",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "another",
+              "kind": "text",
+              "label": "Confirmation button: another certificate",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "printNote",
+              "kind": "text",
+              "label": "Confirmation: how it would arrive",
+              "required": true,
+              "max": 200
+            }
+          ]
+        }
+      ],
+      "example": {
+        "heading": "Gift certificates",
+        "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
+        "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        },
+        "amounts": [
+          {
+            "amount": 50
+          },
+          {
+            "amount": 85
+          },
+          {
+            "amount": 150
+          }
+        ],
+        "words": {
+          "headMake": "Make a certificate",
+          "amountLegend": "Amount",
+          "otherLabel": "Other",
+          "otherInputLabel": "Amount, in dollars",
+          "otherHelp": "Anything from $25 to $300, in whole dollars.",
+          "amountError": "Choose an amount from $25 to $300.",
+          "toLabel": "To",
+          "toError": "Who is it for?",
+          "fromLabel": "From",
+          "fromError": "Who is it from?",
+          "messageLabel": "Message (optional)",
+          "messageHelp": "A line or two, up to 140 characters.",
+          "countLeft": "left",
+          "deliveryLegend": "How should it get there?",
+          "deliveryPrint": "Print it at home",
+          "deliveryEmail": "Email it on a date",
+          "dateLabel": "Send it on",
+          "dateError": "Pick a day between tomorrow and a year from now.",
+          "recipientLabel": "Their email",
+          "recipientError": "Please enter an email address, like name@example.com.",
+          "previewHeading": "Your certificate",
+          "certTitle": "Gift certificate",
+          "certGood": "Good for any class at Overprint Studio.",
+          "certTo": "To",
+          "certFrom": "From",
+          "certToEmpty": "Someone lucky",
+          "certFromEmpty": "Someone fond of them",
+          "certCode": "Code",
+          "certCodePending": "Made when you confirm",
+          "toReview": "Review the certificate",
+          "headReview": "Check it over",
+          "rowAmount": "Amount",
+          "rowTo": "To",
+          "rowFrom": "From",
+          "rowMessage": "Message",
+          "rowDelivery": "Delivery",
+          "change": "Change",
+          "totalLabel": "Total",
+          "payHeading": "Payment",
+          "back": "Back",
+          "confirmButton": "Confirm certificate",
+          "deliveryPrintSummary": "Print it at home",
+          "deliveryEmailSummary": "Email on",
+          "doneHeading": "Your certificate is ready.",
+          "doneLead": "Here it is, with its code.",
+          "useIt": "Use it in the booking above",
+          "another": "Make another certificate",
+          "printNote": "On a real site you would print this page, or the email would arrive on the day you chose."
+        }
+      }
+    },
+    {
+      "type": "workshops-steps",
+      "title": "Print studio: how a class goes",
+      "description": "How a class goes, as four numbered steps (a real sequence), each with a short line.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Four columns on a computer, a single column on a phone, with large blue numerals over a pink offset copy.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "steps",
+          "kind": "list",
+          "label": "Steps",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 5
+          },
+          "of": {
+            "kind": "object",
+            "label": "Step",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Step name",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "What happens",
+                "required": true,
+                "max": 240
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "How a class goes",
+        "intro": "A short line.",
+        "steps": [
+          {
+            "title": "Arrive",
+            "body": "Come a few minutes early."
+          },
+          {
+            "title": "Make",
+            "body": "We print together."
+          },
+          {
+            "title": "Leave",
+            "body": "Take it home."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-studio",
+      "title": "Print studio: the room and the people",
+      "description": "The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A deep-blue band: the room photo framed with a pink offset, the teachers as pink initials blocks, the notes in two columns.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Words under the heading",
+          "required": true,
+          "max": 260
+        },
+        {
+          "name": "image",
+          "kind": "image",
+          "label": "Photo of the room",
+          "required": false,
+          "shape": "16:9"
+        },
+        {
+          "name": "teachersHeading",
+          "kind": "text",
+          "label": "Heading over the teachers",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "teachers",
+          "kind": "list",
+          "label": "Teachers",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Teacher",
+            "required": true,
+            "fields": [
+              {
+                "name": "initials",
+                "kind": "text",
+                "label": "Initials",
+                "required": true,
+                "max": 8
+              },
+              {
+                "name": "role",
+                "kind": "text",
+                "label": "What they teach",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "about",
+                "kind": "text",
+                "label": "A line about them",
+                "required": true,
+                "max": 200
+              }
+            ]
+          }
+        },
+        {
+          "name": "notes",
+          "kind": "list",
+          "label": "Practical notes",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Note",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "required": true,
+                "max": 40
+              },
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Words",
+                "required": true,
+                "max": 220
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "The studio",
+        "intro": "A bright room with a big table.",
+        "teachersHeading": "Who teaches",
+        "teachers": [
+          {
+            "initials": "A. B.",
+            "role": "Teaches printing",
+            "about": "Likes ink."
+          }
+        ],
+        "notes": [
+          {
+            "title": "What to wear",
+            "text": "Clothes that can get ink on them."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-questions",
+      "title": "Print studio questions",
+      "description": "The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Questions in bold blue between thin rules; each opens in place.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Questions",
+          "required": true,
+          "items": {
+            "min": 3,
+            "max": 8
+          },
+          "of": {
+            "kind": "object",
+            "label": "Question",
+            "required": true,
+            "fields": [
+              {
+                "name": "question",
+                "kind": "text",
+                "label": "Question",
+                "required": true,
+                "max": 100
+              },
+              {
+                "name": "answer",
+                "kind": "text",
+                "label": "Answer",
+                "required": true,
+                "max": 420
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "A sample question?",
+            "answer": "A sample answer."
+          },
+          {
+            "question": "Another sample question?",
+            "answer": "Another sample answer."
+          },
+          {
+            "question": "A third sample question?",
+            "answer": "A third sample answer."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-footer",
+      "title": "Print studio footer",
+      "description": "The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Deep blue band with the name in heavy white type over a pink offset copy, the contact lines beside it and the link to the top.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "flush",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A sample site moves nothing unless the visitor asks.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Studio name",
+          "required": true,
+          "max": 40
+        },
+        {
+          "name": "place",
+          "kind": "text",
+          "label": "City",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "phone",
+          "kind": "action",
+          "label": "Phone number (label is the number, link is tel:)",
+          "required": true,
+          "labelMax": 24
+        },
+        {
+          "name": "email",
+          "kind": "action",
+          "label": "Email (label is the address, link is mailto:)",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "hours",
+          "kind": "text",
+          "label": "When the front desk is open",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "top",
+          "kind": "action",
+          "label": "Link back to the top",
+          "required": true,
+          "labelMax": 30
+        }
+      ],
+      "example": {
+        "name": "Example Studio",
+        "place": "Laguna Beach, California",
+        "phone": {
+          "label": "(949) 555-0100",
+          "href": "tel:+19495550100"
+        },
+        "email": {
+          "label": "hello@example.example",
+          "href": "mailto:hello@example.example"
+        },
+        "hours": "Front desk open weekdays, 10 am to 6 pm.",
+        "top": {
+          "label": "Back to the top",
+          "href": "/demos/workshops#top"
+        }
+      }
+    },
+    {
       "type": "bakery-header",
       "title": "Bakery header",
       "description": "The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",

@@ -1,4 +1,4 @@
-import { Figtree, Fraunces, Newsreader, Playfair_Display, Sora, Work_Sans } from "next/font/google";
+import { DM_Sans, Figtree, Fraunces, Newsreader, Playfair_Display, Sora, Work_Sans } from "next/font/google";
 
 // One display font per sample site, from the curated list in src/brand/fonts.ts (docs/demos.md). Declared only here and
 // added by DemoPage to its wrapper for that demo alone, so Huston Logic's own pages never load them. `preload: false`:
@@ -55,6 +55,16 @@ export const demoHomeServicesBody = Figtree({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+/** Overprint Studio: DM Sans with its optical-size axis, 900 for headlines and 700 for class names and prices (the font is variable in weight). */
+export const demoWorkshops = DM_Sans({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--demo-font-workshops",
+  display: "swap",
+  preload: false,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
 /** Navel & Rye Bakehouse: Playfair Display at the heavy weights, for the sign, headlines and menu section names. */
 export const demoBakery = Playfair_Display({
   subsets: ["latin"],
@@ -72,5 +82,6 @@ export const DEMO_FONT_CLASSES: Record<string, string> = {
   fitness: demoFitness.variable,
   engineering: demoEngineering.variable,
   "home-services": `${demoHomeServices.variable} ${demoHomeServicesBody.variable}`,
+  workshops: demoWorkshops.variable,
   bakery: demoBakery.variable,
 };

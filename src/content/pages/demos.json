@@ -71,6 +71,19 @@
             }
           },
           {
+            "name": "Overprint Studio",
+            "trade": "Print workshops in Laguna Beach",
+            "blurb": "A print studio's site where you book a class or buy a gift certificate all the way to a confirmation, with made-up times and nothing charged.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/workshops"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/workshops?try-it"
+            }
+          },
+          {
             "name": "Navel & Rye Bakehouse",
             "trade": "A cafe and bakery in Fullerton",
             "blurb": "A bakery site for a neighbor on the sidewalk at 7:40. Today's bake hangs on a ticket rail, the menu has its prices, and an order-ahead form sends nothing.",
