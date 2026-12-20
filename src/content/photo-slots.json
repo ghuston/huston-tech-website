@@ -11,7 +11,7 @@
         "url": "https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw",
         "photographer": "Andrew Guan"
       },
-      "note": "Search said Unsplash License. Check no shop sign or face is readable; second choice: https://unsplash.com/photos/a-hand-silhouetted-holding-a-smartphone-4j2H4-J21yU"
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/comparing-on-a-laptop": {
       "file": "/images/blog/comparing-on-a-laptop.webp",
@@ -22,191 +22,191 @@
       "page": "/blog/most-customers-choose-you-before-they-call",
       "candidate": {
         "url": "https://unsplash.com/photos/person-using-laptop-on-white-wooden-table-iusJ25iYu1c",
-        "photographer": ""
+        "photographer": "Tyler Franta"
       },
-      "note": "Search said Unsplash License. Check no face and no logo on the laptop; second choice: https://unsplash.com/photos/a-man-sitting-at-a-table-working-on-a-laptop-ITkU8nYU7Fo"
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/phone-on-the-counter": {
       "file": "/images/blog/phone-on-the-counter.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "A cup of coffee and a phone on a table",
+      "alt": "A hand holding a phone beside a drink on a café counter",
       "page": "/blog/most-customers-choose-you-before-they-call",
       "candidate": {
-        "url": "https://unsplash.com/photos/a-cup-of-coffee-and-a-cell-phone-on-a-table-pPEOQPPg7f8",
-        "photographer": "Brigitte Tohm"
+        "url": "https://unsplash.com/photos/person-holding-phone-near-a-drink-on-a-cafe-counter-sdMA8qpSdgQ",
+        "photographer": "Trương Tuyết Ly"
       },
-      "note": "Search said free photo. Check no phone logo shows; second choice: https://unsplash.com/photos/a-cell-phone-sitting-on-top-of-a-wooden-table-Hqk5hcD0QF4"
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Replaces the first pick, which turned out to be a paid Unsplash+ photo."
     },
     "therapy/hero-window": {
       "file": "/images/demos/therapy/hero-window.webp",
       "width": 1800,
       "height": 1200,
       "shape": "3:2",
-      "alt": "An armchair beside a window in soft daylight",
+      "alt": "An armchair in warm sunlight beside a window",
       "page": "/demos/therapy",
       "candidate": {
-        "url": "https://unsplash.com/photos/an-empty-chair-sits-beside-a-window-X-2UpU_gY-Q",
-        "photographer": "Nellie Adamyan"
+        "url": "https://unsplash.com/photos/armchair-bathed-in-warm-sunlight-by-a-window-EhYkcMnfBhs",
+        "photographer": "@aizerd on Unsplash"
       },
-      "note": "Free photo on Unsplash. Check the chair is empty and no person or view of a house shows. Second choice: https://unsplash.com/photos/a-chair-bathed-in-sunlight-near-a-window-eCeWryPRiB4 (Puscas Adryan)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Replaces the first pick after seeing it cropped in the slot."
     },
     "therapy/two-cups": {
       "file": "/images/demos/therapy/two-cups.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "Two cups on a wooden table",
+      "alt": "Three cups on a wooden table by a window",
       "page": "/demos/therapy",
       "candidate": {
         "url": "https://unsplash.com/photos/two-coffee-cups-sitting-on-top-of-a-wooden-table-f6UNiOH7uBo",
-        "photographer": ""
+        "photographer": "Sixteen Miles Out"
       },
-      "note": "Free photo on Unsplash; photographer not shown on the search page, read it on the photo page. Second choice: https://unsplash.com/photos/ktG-0sCXc34 (Seb Cumberbirch, teapot and two cups)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "therapy/plant-sill": {
       "file": "/images/demos/therapy/plant-sill.webp",
       "width": 1200,
       "height": 1500,
       "shape": "4:5",
-      "alt": "A green plant on a sunlit windowsill",
+      "alt": "Two small potted trees on a sunlit windowsill",
       "page": "/demos/therapy",
       "candidate": {
         "url": "https://unsplash.com/photos/potted-green-plant-near-window-R9Lm61DXrtA",
         "photographer": "Lucas Alexander"
       },
-      "note": "Free photo on Unsplash. Second choice: https://unsplash.com/photos/sunlit-corner-with-a-green-plant-window-and-mirror-7JY7eaRChXk (Maximilian Bungart; check no one shows in the mirror)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "therapy/quiet-path": {
       "file": "/images/demos/therapy/quiet-path.webp",
       "width": 1800,
       "height": 900,
       "shape": "16:9",
-      "alt": "A quiet path through trees in morning light",
+      "alt": "Morning sun through misty trees",
       "page": "/demos/therapy",
       "candidate": {
         "url": "https://unsplash.com/photos/sunlight-streams-through-a-misty-forest-path-R9tPheZuGnA",
         "photographer": "Ingmar"
       },
-      "note": "Free photo on Unsplash. Shown at 2:1 (1800 x 900); the shape is 16:9 because that is the nearest one the slot list supports. Second choice: https://unsplash.com/photos/a-winding-path-through-a-forest-blooming-with-white-flowers-exQrTh5nKGU (Pascal Debrunner)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "fitness/hero-barbell": {
       "file": "/images/demos/fitness/hero-barbell.webp",
       "width": 2000,
       "height": 1125,
       "shape": "16:9",
-      "alt": "A loaded barbell on a rack in a dim gym",
+      "alt": "A loaded barbell on a rack in a gym",
       "page": "/demos/fitness",
       "candidate": {
-        "url": "https://unsplash.com/photos/gym-interior-with-squat-racks-2e4lbLTqPIo",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/barbell-on-rack-gzeTjGu3b_k",
+        "photographer": "Jelmer Assink"
       },
-      "note": "Free photo on Unsplash; photographer not shown. Weak match: it shows squat racks and colored plates on a black floor, not a close barbell. The dark barbell photo found shows a man and is rejected. Search words if this does not do: \"barbell on rack empty gym\"."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Replaces the first pick after seeing it cropped in the slot."
     },
     "fitness/room-racks": {
       "file": "/images/demos/fitness/room-racks.webp",
       "width": 1200,
       "height": 1500,
       "shape": "4:5",
-      "alt": "A row of squat racks in an empty gym",
+      "alt": "A power rack and weight plates in a small gym",
       "page": "/demos/fitness",
       "candidate": {
         "url": "https://unsplash.com/photos/home-gym-with-power-rack-fEMDebOEq5I",
         "photographer": "Brett Jordan"
       },
-      "note": "Free photo on Unsplash. Weak match: it shows one power rack, a bench and plates on rubber flooring, not a row of racks."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "fitness/room-chalk": {
       "file": "/images/demos/fitness/room-chalk.webp",
       "width": 1200,
       "height": 1500,
       "shape": "4:5",
-      "alt": "Chalked hands over a chalk bowl",
+      "alt": "Chalked hands holding a block of chalk",
       "page": "/demos/fitness",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/a-close-up-of-a-hand-with-a-gloved-hand-NGxOpcDYOjc",
+        "photographer": "The Filmic"
       },
-      "note": "No candidate found. Search Unsplash for \"gym chalk\" or \"chalked hands\" with the free filter; no face should show."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "fitness/room-plates": {
       "file": "/images/demos/fitness/room-plates.webp",
       "width": 1200,
       "height": 1500,
       "shape": "4:5",
-      "alt": "Stacked weight plates on a rubber floor",
+      "alt": "A close-up of a 45 lb weight plate",
       "page": "/demos/fitness",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/close-up-of-a-45-lbs-weight-plate-Dfk3z6fDN84",
+        "photographer": "Russell Moore"
       },
-      "note": "No separate candidate found (the gym candidates above show plates too). Search Unsplash for \"weight plates stacked\" with the free filter. Lead from a web search (Dec 20, not opened, license not shown): https://unsplash.com/photos/a-gym-with-a-barbell-and-weight-plates-AzX5iNFYBMY (Eduardo Cano Photo Co.); check plates on a rubber floor and no brand readable."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "fitness/floor-dawn": {
       "file": "/images/demos/fitness/floor-dawn.webp",
       "width": 2000,
       "height": 900,
       "shape": "16:9",
-      "alt": "An empty training floor in early light",
+      "alt": "A squat rack and barbell in front of a window at sunrise",
       "page": "/demos/fitness",
       "candidate": {
-        "url": "https://unsplash.com/photos/empty-fitness-gym-dDp-6pXrYik",
-        "photographer": "Humphrey M"
+        "url": "https://unsplash.com/photos/black-and-red-metal-frame-9MR78HGoflw",
+        "photographer": "Javier Santos Guzmán"
       },
-      "note": "Unsplash License. Shown at 20:9 (2000 x 900); the shape is 16:9 because that is the nearest one the slot list supports. Second choice: https://unsplash.com/photos/spacious-empty-gym-with-black-walls-weights-and-exposed-beams-nGqp4FL1Mtg (Ahmad Thomas)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Shown at 20:9 (2000 x 900); the shape is 16:9 because that is the nearest one the slot list supports. Replaces the first pick, a row of exercise bikes."
     },
     "engineering/aerial-lots": {
       "file": "/images/demos/engineering/aerial-lots.webp",
       "width": 2000,
       "height": 1000,
       "shape": "16:9",
-      "alt": "An aerial view of graded lots and new streets",
+      "alt": "An aerial view of fields and marked-out lots",
       "page": "/demos/engineering",
       "candidate": {
         "url": "https://unsplash.com/photos/aerial-view-of-agricultural-fields-and-construction-site-development-plots-G_Xd4FOfTE8",
-        "photographer": ""
+        "photographer": "@ravisankarsq on Unsplash"
       },
-      "note": "Free photo on Unsplash; photographer not shown. Shown at 2:1 (2000 x 1000); the shape is 16:9 because that is the nearest one the slot list supports. Second choice: https://unsplash.com/photos/an-aerial-view-of-a-neighborhood-with-lots-of-houses-RJ-CaBQH7Sk."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Shown at 2:1 (2000 x 1000); the shape is 16:9 because that is the nearest one the slot list supports."
     },
     "engineering/stakes": {
       "file": "/images/demos/engineering/stakes.webp",
       "width": 1200,
       "height": 900,
       "shape": "4:3",
-      "alt": "Survey stakes with orange flagging in bare soil",
+      "alt": "Red numbered marker stakes on a gravel slope",
       "page": "/demos/engineering",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/white-and-red-wooden-poles-on-white-sand-during-daytime-Wk2sfjj97nI",
+        "photographer": "Simon Infanger"
       },
-      "note": "No candidate found. Fallback to consider (weak, an instrument and no stakes): https://unsplash.com/photos/a-yellow-surveying-instrument-stands-outdoors-MK2ZSaI0W2k. Search words: \"survey stakes flagging\"."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "engineering/drawings": {
       "file": "/images/demos/engineering/drawings.webp",
       "width": 1200,
       "height": 900,
       "shape": "4:3",
-      "alt": "Rolled construction drawings on a desk",
+      "alt": "Building plans on a desk with drafting tools",
       "page": "/demos/engineering",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/architectural-blueprints-with-drafting-tools-Yn8D5B8C-eY",
+        "photographer": "Lucas Kepner"
       },
-      "note": "No candidate found. Search Unsplash for \"architectural blueprints\" or \"rolled drawings desk\"; no readable project name or face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "engineering/drainage": {
       "file": "/images/demos/engineering/drainage.webp",
       "width": 1200,
       "height": 900,
       "shape": "4:3",
-      "alt": "A concrete drainage channel beside a slope",
+      "alt": "A concrete crossing over a rocky stream",
       "page": "/demos/engineering",
       "candidate": {
         "url": "https://unsplash.com/photos/concrete-bridge-over-a-rocky-overgrown-stream-AwVsLkW7_DU",
-        "photographer": ""
+        "photographer": "@bundo on Unsplash"
       },
-      "note": "Free photo on Unsplash; photographer not shown. Weak match: a concrete crossing over a rocky stream (tagged culvert), not a drainage channel. Search words: \"concrete drainage channel\"."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/hero-kitchen": {
       "file": "/images/demos/home-services/hero-kitchen.webp",
@@ -219,20 +219,20 @@
         "url": "https://unsplash.com/photos/a-modern-kitchen-with-light-wood-countertops-and-island-mhDeeOvBs9o",
         "photographer": "Clay Banks"
       },
-      "note": "Unsplash License. Second choice: https://unsplash.com/photos/a-kitchen-with-a-wooden-counter-top-next-to-a-stove-top-oven-FPhpVpwUviA (Clay Banks)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/floors": {
       "file": "/images/demos/home-services/floors.webp",
       "width": 1400,
       "height": 1050,
       "shape": "4:3",
-      "alt": "Wide oak floorboards in daylight",
+      "alt": "Light wood floorboards in window light",
       "page": "/demos/home-services",
       "candidate": {
         "url": "https://unsplash.com/photos/sunlight-on-wooden-floorboards-Q9ttGXgFYFk",
         "photographer": "Franco Debartolo"
       },
-      "note": "Unsplash License. Second choice: https://unsplash.com/photos/bright-empty-room-with-hardwood-floors-and-large-windows-P10Yd3OMijE (Salvo Media)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/kitchens": {
       "file": "/images/demos/home-services/kitchens.webp",
@@ -245,150 +245,150 @@
         "url": "https://unsplash.com/photos/kitchen-with-dark-green-cabinets-8OvuBRDLN4U",
         "photographer": "Clay Banks"
       },
-      "note": "Free photo on Unsplash. Second choice: https://unsplash.com/photos/green-kitchen-cabinets-with-white-subway-tile-backsplash-and-countertop-El8evy6XLmw (Caroline Badran)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/baths": {
       "file": "/images/demos/home-services/baths.webp",
       "width": 1400,
       "height": 1050,
       "shape": "4:3",
-      "alt": "A walk-in shower with white tile",
+      "alt": "A walk-in shower with a glass door",
       "page": "/demos/home-services",
       "candidate": {
         "url": "https://unsplash.com/photos/a-white-toilet-sitting-next-to-a-walk-in-shower-hSBWoSl0VDU",
-        "photographer": ""
+        "photographer": "@3dottawa on Unsplash"
       },
-      "note": "Free photo on Unsplash; photographer not shown. Second choice: https://unsplash.com/photos/a-white-bathroom-with-a-walk-in-shower-next-to-a-sink-F9db3tf_kiY (Lisa Anna; license not confirmed)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/detail-hardware": {
       "file": "/images/demos/home-services/detail-hardware.webp",
       "width": 1000,
       "height": 1000,
       "shape": "1:1",
-      "alt": "Brass cabinet hardware on a painted door",
+      "alt": "A brass latch on a white painted window frame",
       "page": "/demos/home-services",
       "candidate": {
         "url": "https://unsplash.com/photos/close-up-of-a-brass-door-handle-on-a-white-door-ZJhVfADOwTk",
-        "photographer": ""
+        "photographer": "@jhc on Unsplash"
       },
-      "note": "Unsplash License; photographer not shown. Close match: a brass handle on a white door."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/detail-tile": {
       "file": "/images/demos/home-services/detail-tile.webp",
       "width": 1000,
       "height": 1000,
       "shape": "1:1",
-      "alt": "Tile in a herringbone pattern",
+      "alt": "Green glazed brick in a herringbone pattern",
       "page": "/demos/home-services",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/green-brick-herringbone-pattern-on-a-wall-dSPFlpu6Kjs",
+        "photographer": "Bernd Dittrich"
       },
-      "note": "No candidate found. Search Unsplash for \"herringbone tile\" with the free filter."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "home-services/detail-floor": {
       "file": "/images/demos/home-services/detail-floor.webp",
       "width": 1000,
       "height": 1000,
       "shape": "1:1",
-      "alt": "A freshly sanded hardwood floor",
+      "alt": "A close-up of a finished hardwood floor",
       "page": "/demos/home-services",
       "candidate": {
-        "url": "https://unsplash.com/photos/MCiRFIS7VNE",
-        "photographer": "Kaffeebart"
+        "url": "https://unsplash.com/photos/a-close-up-of-a-wood-floor-T4aCo0AnV8A",
+        "photographer": "@photo_11 on Unsplash"
       },
-      "note": "Free photo on Unsplash. It is a close-up of a wooden floor in light; check it reads as hardwood, not decking."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License. Replaces the first pick after seeing it cropped in the slot."
     },
     "home-services/detail-vanity": {
       "file": "/images/demos/home-services/detail-vanity.webp",
       "width": 1000,
       "height": 1000,
       "shape": "1:1",
-      "alt": "A bathroom vanity with a round mirror",
+      "alt": "A round lit mirror on a marble wall",
       "page": "/demos/home-services",
       "candidate": {
         "url": "https://unsplash.com/photos/a-round-mirror-hanging-on-the-wall-above-a-sink-BqYUwF9IQkc",
-        "photographer": ""
+        "photographer": "@tilemerchant on Unsplash"
       },
-      "note": "Free photo on Unsplash; photographer not shown. Second choice: https://unsplash.com/photos/elegant-bathroom-with-navy-vanity-marble-walls-and-round-mirror-Lu5B_WCpyCw (Tile Merchant Ireland)."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/quote-on-the-desk": {
       "file": "/images/blog/quote-on-the-desk.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "A printed quote and a pen on a desk",
+      "alt": "Printed papers and a pen on a wooden table",
       "page": "/blog/what-a-small-business-website-should-cost",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/a-wooden-table-topped-with-papers-and-a-pen-VnK5iT01HYQ",
+        "photographer": "2H Media"
       },
-      "note": "Wanted: a printed one-page quote or invoice lying on a plain desk, a pen beside it, soft daylight. No readable company name, logo or real figures; the page can be blurred or turned slightly away. No face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/checking-a-site-on-a-phone": {
       "file": "/images/blog/checking-a-site-on-a-phone.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "A hand holding a phone, scrolling a website",
+      "alt": "A finger scrolling on a phone beside a cup of coffee",
       "page": "/blog/what-a-small-business-website-should-cost",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/person-using-a-smartphone-with-a-cup-of-coffee-t8OuU12Wt7o",
+        "photographer": "Marco Palumbo"
       },
-      "note": "Wanted: a hand holding a phone at a counter or table, thumb on the screen as if scrolling a simple website. The screen can be soft or blurred: no readable brand, app or logo. No face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/asking-a-question": {
       "file": "/images/blog/asking-a-question.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "A person typing a question on a phone",
+      "alt": "Hands typing on a phone keyboard",
       "page": "/blog/show-up-when-customers-ask-ai",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/selective-focus-photography-of-person-using-smartphone-mw6Onwg4frY",
+        "photographer": "freestocks"
       },
-      "note": "Wanted: close-up of two hands typing on a phone, held over a table or a lap, warm indoor light. Screen blurred or angled away: no readable app, brand or logo, and no AI product name. No face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/hours-on-the-door": {
       "file": "/images/blog/hours-on-the-door.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "Opening hours on a sign in a shop door",
+      "alt": "An open sign hanging in a glass shop door",
       "page": "/blog/show-up-when-customers-ask-ai",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/an-open-sign-hanging-from-a-glass-door-5kCKpKHvWt4",
+        "photographer": "Tim Mossholder"
       },
-      "note": "Wanted: a simple 'open' sign or an hours card hanging in a glass door, shot from outside. No business name, street name or logo readable; the hours can be generic or blurred. No people."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/two-paths-on-the-desk": {
       "file": "/images/blog/two-paths-on-the-desk.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "An open laptop and a paper notebook side by side on a desk",
+      "alt": "A laptop beside an open notebook on a desk",
       "page": "/blog/wix-squarespace-or-a-site-built-for-you",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/macbook-pro-near-white-open-book-FHnnjk1Yj7Y",
+        "photographer": "Nick Morrison"
       },
-      "note": "Wanted: an open laptop next to an open paper notebook on a wooden desk, a cup nearby: the choice between doing it yourself and having it done. Laptop screen blank or blurred, no logo on the lid. No face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     },
     "blog/sketching-the-pages": {
       "file": "/images/blog/sketching-the-pages.webp",
       "width": 1600,
       "height": 1067,
       "shape": "3:2",
-      "alt": "A hand sketching web page layouts on paper",
+      "alt": "A pencil lying on hand-drawn page layouts",
       "page": "/blog/wix-squarespace-or-a-site-built-for-you",
       "candidate": {
-        "url": "",
-        "photographer": ""
+        "url": "https://unsplash.com/photos/pink-pencil-on-grid-paper-wireframes-Jz6ol2vASgw",
+        "photographer": "Vitalii Abakumov"
       },
-      "note": "Wanted: a hand with a pencil sketching simple boxes for web pages (wireframes) on paper or sticky notes. No readable brand or words beyond page boxes. No face."
+      "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
     }
   }
 }
