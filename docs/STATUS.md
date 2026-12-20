@@ -6,17 +6,13 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-15 (cloud session; the run "ask from anywhere, edited videos", stage 3).
+Updated 2026-12-19 (the stack folded into one pull request, at Grant's word in the planning chat).
 
-- **Live:** hustonlogic.com serves `main` as of #92 (the editor, merged 2026-12-13). Visitors get the "Try editing this
-  site →" link on Home and the try-it demo at `?try-it` on any page.
-- **Open (draft, not merged, #95):** the template's Edit mode builds 7 to 10 ported (looks, business and voice, history,
-  Switch page, Files, easier sign-in; build 10: tap what I meant, Format, reorder and hide, Everywhere, Events, What changed,
-  the computer panel, the note box), and the showcase redone with two films and three "Try it yourself" links. On CI every
-  test that ran passed; the a11y job stops at its 13-minute cap with about 16 of 800 tests left (Needs Grant 12). Draft.
-- **Open, stacked on #98 (this run):** #99 (PR A), prices on `/services` ($750 a website right now, hosting from $17 a month),
-  the BrightLocal 22% sentence, `/insights` redirected to `/blog`, and every address working with and without a trailing
-  slash; then #100 (PR B, the readable post), stacked on #99; then #101 (PR C, the sample sites reworked), stacked on #100; then #102 (this run), stacked on #101. Not merged; merge order under Needs Grant 13.
+- **Live once `feat/land-editor-stack` merges:** everything that was stacked in #95 to #102, as one pull request: the
+  template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
+  its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
+  `/services`, `/insights` redirected to `/blog`. #95 to #102 and #105 are superseded by it.
+- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
@@ -95,25 +91,21 @@ In order:
 10. Still open from before: check the live Home and /systems against the Revision 8 mockups; read the copy listed under
     "Copy written without verbatim Rev 8 text" in `docs/history/STATUS-history.md`; decide on the three review agents'
     wording ("the Huston Tech site").
-11. **#95, the draft (yours to merge):** read its "New words" (the showcase words and the phone line's two alternatives, the film
-    captions, the template's build 10 words), walk the iPhone and computer checks in its description, then mark it ready and merge.
-12. **Before merging #95 (owner-only):** the suite (about 800 tests) needs 10 to 14 minutes on CI, past its 13-minute cap. Fix: three
-    shards behind the same `a11y` check: `cp docs/proposals/a11y-shards/ci.yml.proposed .github/workflows/ci.yml`, selftest, PR.
-
-13. **The stack on #95 (14 December):** merge in order, each after the one before: #95, #96 (blog), #97 (sample sites), #98 (owner
-    home), #99, #100, #101, then #102 (15 December: the ask line and the showcase videos). Open the post's five figure links once first (checked only through search). Copy to approve: blog, post, `/demos`, the
-    sample sites, the Websites link. Prices on sample sites: decided (prices may be shown anywhere now). Photos: see the run summary's list.
-    After deploy: `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json` (`plan`, `fee`) is blank for you.
+11. **After the folded pull request deploys:** walk the phone and computer checks from #95's description on the live site.
+    Copy still yours to approve (live under your Dec 13 rule): the showcase words and the phone line's two alternatives,
+    the video captions, the blog, the post, `/demos`, the sample sites, the Websites link. Open the post's five figure
+    links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
+    (`plan`, `fee`) is blank for you.
 
 14. **Photos (this run; this session could not reach unsplash.com):** open `docs/demo-photos.md`; for each row open the
     photo page, check it says Unsplash License (not Unsplash+), no face, no logo, no real business; download it as the
     exact file name into the folder given (`incoming/blog/` or `incoming/demos/<site>/`); then `npm run place:photos`,
     `npm run photos:list`, `npm run demos:previews` (after `npm run build`), `npm run check`, look, commit, PR.
 
-15. **#102 (15 December, stacked on #101):** copy to approve: the ask line's words (listed in the PR), the showcase's
+15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
-    Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: the PR.
+    Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
 
 ## For the master
 
@@ -127,22 +119,20 @@ In order:
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
-- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent), all waiting on the new editor; Insights is retired and its address goes to the blog.
+- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent); Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: ask from anywhere, edited videos, the showcase in one row (2026-12-15)
+## Last run: the stack folded into one pull request (2026-12-19)
 
-Cloud process run from 03:04 UTC; stages 1 and 2 were on the template (#104, #105, merged green). Opus lead; Sonnet builders.
-- **#102, stacked on #101 (nothing merges before #95):** the template's ask line ported (one line atop every sheet, the
-  tapped field as context, free commands, the microphone; greyed with sample chips in the demo; `microphone=()` unchanged
-  here while Edit mode is off), the edited-video recorder, and the Home showcase reworked: no drawn phone frame, both videos
-  in one sliding row in the phone screens' card, Play on press, stills with reduced motion, a text version per video.
-- Re-recorded here: phone 9:16 and computer 16:9, 36.1 s each, every file under 1.6 MB. Lighthouse on Home 0.97 to 0.98,
-  accessibility, best practices and SEO 1. `npm run build:launch` passes. Whole a11y suite locally: 810 passed, 0 failed in 16.9 minutes (past the CI cap: Needs Grant 12).
+Done from the planning chat at Grant's word ("fold them into one PR and merge when green"), one Fable session, no builders.
+- **`feat/land-editor-stack`:** the head of #102 (which holds #95 to #101), with `main` merged in (the Dependabot updates
+  of 17 December; no conflict) and the three-shard `ci.yml` from `docs/proposals/a11y-shards/` (#105's one-file change;
+  `node .claude/hooks/selftest.mjs`: All 132 passed). No other file changed but this one. `npm run check` passes.
+- Nothing new was built. What each part does is in the descriptions of #95 to #102.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | 03:04 to about 07:00 UTC |
-| Commits | 8 on the template (two PRs, squashed) and about 20 here |
-| Time in checks | about 1.5 hours (full checks, the a11y suite four times, recordings, Lighthouse) |
-| Time waiting on CI | about 25 minutes (#104 and #105, in parallel with other work) |
+| Wall-clock time | about 1 hour, most of it waiting on checks |
+| Commits | 2 merge commits and this one |
+| Time in checks | one `npm run check` locally |
+| Time waiting on CI | in the pull request |
