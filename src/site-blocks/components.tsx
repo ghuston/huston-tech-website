@@ -33,6 +33,8 @@ import { DemosIndexBlock } from "./demos-index/DemosIndexBlock";
 import { AppsSetupBlock } from "./apps-setup/AppsSetupBlock";
 import { PastWorkCardsBlock } from "./past-work-cards/PastWorkCardsBlock";
 import { TextColumnsBlock } from "./text-columns/TextColumnsBlock";
+import { PeoplePairBlock } from "./people-pair/PeoplePairBlock";
+import { OutsideWorkBlock } from "./outside-work/OutsideWorkBlock";
 import { demoBlockComponents } from "./demos/components";
 
 export const siteBlockComponents: Record<string, BlockComponent> = {
@@ -70,4 +72,6 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "apps-setup": AppsSetupBlock,
   "past-work-cards": PastWorkCardsBlock,
   "text-columns": TextColumnsBlock,
+  "people-pair": PeoplePairBlock,
+  "outside-work": OutsideWorkBlock,
 };

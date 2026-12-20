@@ -3837,12 +3837,12 @@
     {
       "type": "about-intro",
       "title": "About, the short version",
-      "description": "The founder's headshot in the logo ring beside a heading and a paragraph.",
+      "description": "A wide photo of the people behind the business beside a heading and a paragraph.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The headshot on the left, the words on the right; stacked on a phone.",
+          "description": "The photo on the left, the words on the right; the photo above the words on a phone.",
           "default": true
         }
       ],
@@ -3864,9 +3864,9 @@
           "name": "photo",
           "kind": "image",
           "label": "Photo",
-          "help": "Cropped to a circle inside the logo ring.",
+          "help": "A wide photo, cropped to 3:2.",
           "required": true,
-          "shape": "1:1"
+          "shape": "3:2"
         },
         {
           "name": "heading",
@@ -4399,6 +4399,13 @@
           "name": "sticky",
           "kind": "boolean",
           "label": "Stays under the header while scrolling",
+          "required": false
+        },
+        {
+          "name": "roomBelow",
+          "kind": "boolean",
+          "label": "Space below the links",
+          "help": "Adds breathing room before the next section, for a section that starts right under the links.",
           "required": false
         },
         {
@@ -13950,6 +13957,217 @@
             }
           }
         ]
+      }
+    },
+    {
+      "type": "people-pair",
+      "title": "Who does what",
+      "description": "A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Two people side by side on wide screens (up to four across), stacked on a phone; photo above name, title and words.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "people",
+          "kind": "list",
+          "label": "People",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Person",
+            "required": true,
+            "fields": [
+              {
+                "name": "photo",
+                "kind": "image",
+                "label": "Photo",
+                "help": "A portrait, cropped to 4:5.",
+                "required": true,
+                "shape": "4:5"
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "help": "It may wrap onto a second line.",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "A few words",
+                "required": true,
+                "max": 400
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Who does what",
+        "people": [
+          {
+            "photo": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "name": "First person",
+            "title": "Founder and builder",
+            "body": "A few words about what this person does and how they work with clients."
+          },
+          {
+            "photo": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "name": "Second person",
+            "title": "Designer and checker",
+            "body": "A few words about the other half of the business and what they take care of."
+          }
+        ]
+      }
+    },
+    {
+      "type": "outside-work",
+      "title": "Outside of work",
+      "description": "A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Words on the left, the photo cluster on the right; the words first and the photos below on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "body",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": true,
+          "max": 800
+        },
+        {
+          "name": "cta",
+          "kind": "action",
+          "label": "Button",
+          "help": "@booking is the site's booking link.",
+          "required": false,
+          "labelMax": 60
+        },
+        {
+          "name": "wideLarge",
+          "kind": "image",
+          "label": "Wide photo, large",
+          "help": "Spans the top of the cluster.",
+          "required": true,
+          "shape": "3:2"
+        },
+        {
+          "name": "tallLarge",
+          "kind": "image",
+          "label": "Tall photo, large",
+          "help": "Bottom left of the cluster; a mood photo works well here.",
+          "required": true,
+          "shape": "4:5"
+        },
+        {
+          "name": "wideSmall",
+          "kind": "image",
+          "label": "Wide photo, small",
+          "help": "Shown small, so a small file is fine.",
+          "required": true,
+          "shape": "3:2"
+        },
+        {
+          "name": "tallSmall",
+          "kind": "image",
+          "label": "Tall photo, small",
+          "help": "Shown small, so a small file is fine.",
+          "required": true,
+          "shape": "4:5"
+        }
+      ],
+      "example": {
+        "heading": "Outside of work",
+        "body": "A short paragraph about what you do when you are not working, in your own words.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
+        "wideLarge": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "tallLarge": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "wideSmall": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "tallSmall": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        }
       }
     }
   ],

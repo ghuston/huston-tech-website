@@ -34,6 +34,8 @@ import { demosIndexDefinition } from "./demos-index/definition.ts";
 import { appsSetupDefinition } from "./apps-setup/definition.ts";
 import { pastWorkCardsDefinition } from "./past-work-cards/definition.ts";
 import { textColumnsDefinition } from "./text-columns/definition.ts";
+import { peoplePairDefinition } from "./people-pair/definition.ts";
+import { outsideWorkDefinition } from "./outside-work/definition.ts";
 import { demoBlockDefinitions } from "./demos/definitions.ts";
 
 export const siteBlocks: AnyBlockDefinition[] = [
@@ -71,4 +73,6 @@ export const siteBlocks: AnyBlockDefinition[] = [
   appsSetupDefinition,
   pastWorkCardsDefinition,
   textColumnsDefinition,
+  peoplePairDefinition,
+  outsideWorkDefinition,
 ];

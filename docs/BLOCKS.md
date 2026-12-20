@@ -2139,19 +2139,19 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 
 ## About, the short version (`about-intro`)
 
-The founder's headshot in the logo ring beside a heading and a paragraph.
+A wide photo of the people behind the business beside a heading and a paragraph.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The headshot on the left, the words on the right; stacked on a phone.
+- `default` (default): The photo on the left, the words on the right; the photo above the words on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `photo` | Photo. Cropped to a circle inside the logo ring. | yes | a picture under /images/ with real alt text, shape 1:1 |
+| `photo` | Photo. A wide photo, cropped to 3:2. | yes | a picture under /images/ with real alt text, shape 3:2 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 500 characters |
 
@@ -2385,6 +2385,7 @@ A row of links to the sections further down the page, with the current one under
 | --- | --- | --- | --- |
 | `label` | Name of the navigation, for screen readers | yes | up to 40 characters |
 | `sticky` | Stays under the header while scrolling | no | yes or no |
+| `roomBelow` | Space below the links. Adds breathing room before the next section, for a section that starts right under the links. | no | yes or no |
 | `items` | Links | yes | 2 to 6 items |
 | `items[].label` | Link text | yes | up to 30 characters |
 | `items[].href` | Section address. A # and the anchor of a block further down this page, such as #websites. | yes | up to 40 characters |
@@ -6343,5 +6344,109 @@ Two or three short parts side by side on wide screens and one under the other on
       }
     }
   ]
+}
+```
+
+## Who does what (`people-pair`)
+
+A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.
+
+**Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Two people side by side on wide screens (up to four across), stacked on a phone; photo above name, title and words.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `people` | People | yes | 1 to 4 items |
+| `people[].photo` | Photo. A portrait, cropped to 4:5. | yes | a picture under /images/ with real alt text, shape 4:5 |
+| `people[].name` | Name | yes | up to 80 characters |
+| `people[].title` | Title. It may wrap onto a second line. | yes | up to 80 characters |
+| `people[].body` | A few words | yes | up to 400 characters |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "heading": "Who does what",
+  "people": [
+    {
+      "photo": {
+        "src": "/images/examples/window-light.jpg",
+        "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      },
+      "name": "First person",
+      "title": "Founder and builder",
+      "body": "A few words about what this person does and how they work with clients."
+    },
+    {
+      "photo": {
+        "src": "/images/examples/window-light.jpg",
+        "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      },
+      "name": "Second person",
+      "title": "Designer and checker",
+      "body": "A few words about the other half of the business and what they take care of."
+    }
+  ]
+}
+```
+
+## Outside of work (`outside-work`)
+
+A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Words on the left, the photo cluster on the right; the words first and the photos below on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `body` | Paragraph | yes | up to 800 characters |
+| `cta` | Button. @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `wideLarge` | Wide photo, large. Spans the top of the cluster. | yes | a picture under /images/ with real alt text, shape 3:2 |
+| `tallLarge` | Tall photo, large. Bottom left of the cluster; a mood photo works well here. | yes | a picture under /images/ with real alt text, shape 4:5 |
+| `wideSmall` | Wide photo, small. Shown small, so a small file is fine. | yes | a picture under /images/ with real alt text, shape 3:2 |
+| `tallSmall` | Tall photo, small. Shown small, so a small file is fine. | yes | a picture under /images/ with real alt text, shape 4:5 |
+
+**Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
+
+**Example:**
+
+```json
+{
+  "heading": "Outside of work",
+  "body": "A short paragraph about what you do when you are not working, in your own words.",
+  "cta": {
+    "label": "Book a free 20-minute call →",
+    "href": "@booking"
+  },
+  "wideLarge": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  },
+  "tallLarge": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  },
+  "wideSmall": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  },
+  "tallSmall": {
+    "src": "/images/examples/window-light.jpg",
+    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+  }
 }
 ```
