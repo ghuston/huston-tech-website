@@ -51,7 +51,7 @@ export const engineeringProjectsDefinition = defineBlock({
     sheet: "C-3",
     heading: "Sample projects",
     intro: "Made up.",
-    photoLog: "PHOTO 04 / DRAINAGE",
+    photoLog: "FIG. 03 / DRAINAGE",
     projects: [
       {
         type: "Small office pad",

@@ -27,5 +27,5 @@ export const engineeringBandDefinition = defineBlock({
     reason: "A sample site moves nothing unless the visitor asks.",
   },
   notInPicker: "It belongs only to the sample civil engineering site.",
-  example: { photoLog: "PHOTO 01 / SITE" },
+  example: { photoLog: "FIG. 01 / SITE" },
 });

@@ -185,11 +185,12 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   inset: 0;
   z-index: -2;
 }
+/* This shade keeps the text at WCAG AA even over a pure-white photo (measured with the headline's top edge). */
 .lh-hero-shade {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgb(38 40 43 / 0.96) 0%, rgb(38 40 43 / 0.82) 42%, rgb(38 40 43 / 0.35) 100%);
+  background: linear-gradient(0deg, rgb(38 40 43 / 0.96) 0%, rgb(38 40 43 / 0.86) 42%, rgb(38 40 43 / 0.6) 100%);
 }
 .lh-hero-copy {
   padding-top: 4rem;
@@ -632,11 +633,12 @@ html.demo-arrive .lh-cls.lh-k-foundations::after {
   inset: 0;
   z-index: -2;
 }
+/* This shade keeps the text at WCAG AA even over a pure-white photo (measured with the headline's top edge). */
 .lh-dawn-shade {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgb(38 40 43 / 0.92) 0%, rgb(38 40 43 / 0.2) 70%);
+  background: linear-gradient(0deg, rgb(38 40 43 / 0.94) 0%, rgb(38 40 43 / 0.72) 50%, rgb(38 40 43 / 0.25) 100%);
 }
 .lh-dawn-line {
   margin-block: 0;

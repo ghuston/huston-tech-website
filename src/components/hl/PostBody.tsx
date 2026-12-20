@@ -75,11 +75,11 @@ export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
               </figure>
             );
           case "photo": {
-            // A slot whose photo is not placed shows a decorative placeholder, so its caption (about a picture that is not there) is hidden too.
+            // An empty slot would show a picture of nothing, so it renders nothing (no figure, no caption); the photo appears by itself once `npm run place:photos` writes its file.
             const slot = "slot" in part ? photoSlot(part.slot) : null;
-            const unplaced = slot !== null && !slotFileExists(slot);
+            if (slot !== null && !slotFileExists(slot)) return null;
             return (
-              <figure key={index} className="mt-10 first:mt-0" aria-hidden={unplaced ? true : undefined}>
+              <figure key={index} className="mt-10 first:mt-0">
                 {"slot" in part ? (
                   <PhotoSlot slot={part.slot} sizes="(min-width: 1024px) 700px, 100vw" />
                 ) : (
