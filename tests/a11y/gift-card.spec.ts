@@ -41,7 +41,23 @@ async function setUp(page: Page, answer: { status: number; body: unknown } = { s
   });
   await page.route("https://checkout.stripe.test/**", (route: Route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Stripe stand-in</title><p>Pay</p>" }));
   await page.goto("/blocks", { waitUntil: "networkidle" });
+  await formsReady(page);
   return sent;
+}
+
+/**
+ * Waits until React has attached its submit handler to every gift card form. The form is a next/dynamic chunk that hydrates on
+ * its own after the page; it has no `action` and `method="post"`, so a Send pressed before then posts the page back to itself
+ * (a reload of /blocks) instead of showing the field errors. Fast CI runners pressed it in that gap.
+ */
+async function formsReady(page: Page) {
+  await page.waitForFunction(([panel, beside]) => {
+    const forms = [...document.querySelectorAll(`${panel} form, ${beside} form`)];
+    return forms.length > 0 && forms.every((form) => {
+      const props = form as unknown as Record<string, { onSubmit?: unknown } | undefined>;
+      return Object.keys(form).some((key) => key.startsWith("__reactProps") && typeof props[key]?.onSubmit === "function");
+    });
+  }, [PANEL, BESIDE]);
 }
 
 /** Records what the page reports to analytics. An exposed function lives on in Node, so it keeps the record across the move to Stripe's page. */
