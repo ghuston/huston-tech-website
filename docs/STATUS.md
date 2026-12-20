@@ -16,9 +16,11 @@ Updated 2026-12-19 (the stack folded into one pull request, at Grant's word in t
   application, two owner emails); `/owner` and `/mcp` answer on the live site. Uploads, Edit mode and the ask box are still off.
   Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
   list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
-  logo-then-name Style test failed once on mobile in CI. Cause not found: it never failed in about 150 local runs with the editor
-  on (alone, in CI's order, CPU overloaded and 6x slowed), and the test's editor rig ignores the editor values, so turning the
-  editor on is not its cause. Nothing changed for it; watch for a repeat (main's shard 3 also flaked once, on gift cards).
+  logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
+  photo PR (editor off). It passed in CI until about 00:20 UTC on 20 December and fails every run since, when the runners got
+  faster; the CI snapshot shows the tap on "Use my business name instead" never reached its button (no save, no error). It
+  never fails here (about 150 local runs; this machine is slower than CI). Likely cause, unproven: CI's newer Chrome reads
+  the last two taps, both at the screen's centre well under 300 ms apart, as one double tap. Nothing changed for it yet.
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
@@ -114,7 +116,8 @@ In order:
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
-    editor on fails "every built page is in src/lib/routes.ts" without it), and watch its logo-then-name Style test the same way.
+    editor on fails without it). The Style test's fix goes to both repos once proven: let a run install CI's Chromium (build
+    1255, cdn.playwright.dev) to reproduce it, or decide to change the test's last tap. It blocks `a11y` on every PR until then.
 
 ## For the master
 
