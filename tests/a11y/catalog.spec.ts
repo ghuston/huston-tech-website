@@ -40,14 +40,15 @@ async function swipeLeft(cdp: CDPSession, box: { x: number; y: number; width: nu
 }
 
 /**
- * The filters are a client component: a key press or click made before React hydrates it is lost (the panel never opens). Waits until
- * React owns the first filter button, as the booking specs do for their radios. Seen on CI 2026-12-19 (desktop-dark, a busy runner).
+ * The filters are a client component: a key press or click made before React has finished hydrating it is lost (the panel never
+ * opens). React puts its props on the buttons while hydration is still under way, so waiting for those (as this did) still let a
+ * press land before the commit, and the update was dropped (seen on CI 2026-12-19 and 2026-12-20, desktop-dark). The grid's
+ * `data-ready` is set by the filters' own effect after they mount, so once it is there the component is live.
  */
 async function open(page: Page) {
   await page.goto("/blocks", { waitUntil: "networkidle" });
   const block = page.locator(BLOCK);
-  const trigger = block.locator("[data-trigger]").first();
-  await expect.poll(() => trigger.evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))), { timeout: 15_000 }).toBe(true);
+  await expect(block.locator("[data-catalog-grid]")).toHaveAttribute("data-ready", "", { timeout: 15_000 });
   return block;
 }
 
