@@ -9,7 +9,7 @@ export const textSectionDefinition = defineBlock({
     heading: { kind: "text", label: "Heading", max: 90 },
     divider: { kind: "boolean", label: "Fading line above the heading", required: false },
     width: { kind: "choice", label: "Line length of the paragraph", options: ["intro", "measure"] },
-    body: { kind: "text", label: "Paragraph", max: 800 },
+    body: { kind: "text", label: "Paragraph", max: 800, help: "Framework words ({stepsList} and the like) are filled in from the site settings." },
     inlineLink: { kind: "action", label: "Link inside the paragraph", labelMax: 60, required: false, help: "Sits right after the paragraph text; anything that follows it goes in 'After the link'." },
     afterLink: { kind: "text", label: "After the link", max: 40, required: false },
     more: { kind: "action", label: "Link under the paragraph", labelMax: 40, required: false },

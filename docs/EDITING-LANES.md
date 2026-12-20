@@ -256,6 +256,9 @@ Each section below is one block you can place on a page. The list says what each
 - **Bakery who bakes**: Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).
 - **Bakery questions**: Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
 - **Bakery footer**: The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+- **What I set up**: A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.
+- **Past work cards**: A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.
+- **Short text columns**: Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built
