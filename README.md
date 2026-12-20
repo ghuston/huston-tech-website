@@ -11,7 +11,8 @@ Permanent architecture, security and content rules are in [`AGENTS.md`](./AGENTS
 | `/` | Home |
 | `/services` | Services (Websites, Care, FAQ) |
 | `/how-i-work` | How I work (the three steps) |
-| `/systems` | Systems (personal software for a business) |
+| `/business-apps` | Business apps (CRM and the apps around it, set up for a business); `/systems` redirects here (301, `public/_redirects`) |
+| `/demos` | Sample sites for made-up businesses (`/demos/<id>` each, noindex) |
 | `/past-work` | Past Work and testimonials |
 | `/about` | About Grant |
 | `/blog` | The blog and its posts (`/blog/<slug>`); `/insights` redirects here (301, `public/_redirects`) |

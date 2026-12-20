@@ -2,15 +2,7 @@
   "path": "/systems",
   "title": "AI Systems for Small Businesses | Huston Logic",
   "description": "A sales follow-up system you run by talking, hosted by me. A one-time install, an optional care plan, and flat-fee hosting.",
-  "status": "live",
-  "menu": {
-    "label": "Systems",
-    "order": 3,
-    "places": [
-      "header",
-      "footer"
-    ]
-  },
+  "status": "archived",
   "blocks": [
     {
       "type": "page-hero",

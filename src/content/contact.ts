@@ -66,7 +66,7 @@ export const thanks = {
     lead: "While you wait:",
     links: [
       { label: "What's included in a website →", href: "/services#websites" },
-      { label: "See the system →", href: "/systems" },
+      { label: "See business apps →", href: "/business-apps" },
     ],
   },
 };

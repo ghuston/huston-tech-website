@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "About",
-    "order": 5,
+    "order": 7,
     "places": [
       "header",
       "footer"

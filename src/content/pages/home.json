@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Say hello ↘",
-    "order": 6,
+    "order": 8,
     "places": [
       "header"
     ],
@@ -124,7 +124,7 @@
         "line": "I set it up, host it for you, and tune it for 30 days. Your data stays yours, and if you ever want to run it yourself, I hand it all over.",
         "link": {
           "label": "See how the install works →",
-          "href": "/systems"
+          "href": "/business-apps"
         }
       }
     },
@@ -143,7 +143,7 @@
             "name": "AI-Centric System Redesign",
             "line": "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
             "button": "See the system →",
-            "href": "/systems"
+            "href": "/business-apps"
           }
         ],
         "tryLink": {

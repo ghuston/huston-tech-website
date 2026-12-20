@@ -4,7 +4,7 @@ import { getMenu } from "@/lib/pages";
 import { HeaderNav } from "./HeaderNav";
 import { Logo } from "./Logo";
 
-/** Sticky site header (docs/STYLE-GUIDE.md §7.1): logo on the left, the six Rev 7.1 links on the right. */
+/** Sticky site header (docs/STYLE-GUIDE.md §7.1): logo on the left, the header menu's links (six at most) on the right. */
 export function Header() {
   return (
     <header className="hl-header sticky top-0 z-40">

@@ -740,7 +740,7 @@ test("check:content judges the whole site and reports the page, block and item c
     mkdirSync(join(dir, "src/content/pages"), { recursive: true });
     // Live posts need a live /blog page, which these fixture pages do not have, so the fixture holds none.
     rmSync(join(dir, "src/content/collections/posts"), { recursive: true, force: true });
-    for (const [file, path] of [["home", "/"], ["contact", "/contact"], ["how-i-work", "/how-i-work"], ["services", "/services"], ["systems", "/systems"]]) {
+    for (const [file, path] of [["home", "/"], ["contact", "/contact"], ["how-i-work", "/how-i-work"], ["services", "/services"], ["business-apps", "/business-apps"]]) {
       const page = { path, title: `Fixture ${file} | Example`, description: `A page that exists only for this test (${file}).`, status: "live", blocks: [{ type: "hero", ...(file === "services" ? { anchor: "websites" } : {}), content: { title: `Fixture ${file}` } }] };
       writeFileSync(join(dir, `src/content/pages/${file}.json`), JSON.stringify(page));
     }
