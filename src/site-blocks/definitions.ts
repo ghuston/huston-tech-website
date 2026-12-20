@@ -10,6 +10,8 @@ import { tryShowcaseDefinition } from "./try-showcase/definition.ts";
 import { homeWhyDefinition } from "./home-why/definition.ts";
 import { homeProofDefinition } from "./home-proof/definition.ts";
 import { homeAboutDefinition } from "./home-about/definition.ts";
+import { blogLinkDefinition } from "./blog-link/definition.ts";
+import { homeSamplesDefinition } from "./home-samples/definition.ts";
 import { contactPanelDefinition } from "./contact-panel/definition.ts";
 import { contactNextDefinition } from "./contact-next/definition.ts";
 import { privacyTextDefinition } from "./privacy-text/definition.ts";
@@ -43,6 +45,8 @@ export const siteBlocks: AnyBlockDefinition[] = [
   homeWhyDefinition,
   homeProofDefinition,
   homeAboutDefinition,
+  homeSamplesDefinition,
+  blogLinkDefinition,
   contactPanelDefinition,
   contactNextDefinition,
   privacyTextDefinition,
