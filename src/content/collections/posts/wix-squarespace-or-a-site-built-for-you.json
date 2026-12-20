@@ -1,0 +1,185 @@
+{
+  "status": "live",
+  "title": "Wix, Squarespace or a site built for you: how to choose",
+  "description": "Wix vs Squarespace vs a site built for you: an honest way for a small business to choose, with 2025 speed data, including when a builder is the right answer.",
+  "date": "2026-12-20",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "If you're working out how to get a website, you've probably narrowed it to two paths: build it yourself on Wix or Squarespace, or pay someone to build it for you."
+    },
+    {
+      "type": "paragraph",
+      "text": "I'm the someone, so read this with that in mind. I'll still tell you when I think a builder is the better answer, because sometimes it is."
+    },
+    {
+      "type": "photo",
+      "slot": "blog/two-paths-on-the-desk",
+      "caption": "There are honest reasons to pick either path."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "value": "74%",
+          "label": "of Wix sites passed Google's speed and stability checks on phones in 2025, up from 55% a year earlier",
+          "source": "HTTP Archive, Web Almanac 2025"
+        },
+        {
+          "value": "96%",
+          "label": "of Squarespace sites on phones responded quickly to taps, the best of the platforms compared",
+          "source": "HTTP Archive, Web Almanac 2025"
+        },
+        {
+          "value": "45%",
+          "label": "of WordPress sites passed the same speed and stability checks on phones",
+          "source": "HTTP Archive, Web Almanac 2025"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Builders have gotten good"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The ",
+        {
+          "text": "HTTP Archive's Web Almanac 2025",
+          "href": "https://almanac.httparchive.org/en/2025/cms"
+        },
+        ", a yearly study of the web published in January 2026, compared how real visitors on phones experience sites on each platform. It used Core Web Vitals, Google's checks for how fast a page loads, how quickly it responds and whether it jumps around."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "On Wix, **74%** of sites passed, up from 55% a year earlier. On WordPress, which runs about 64% of sites built on a content system like these, 45% did."
+    },
+    {
+      "type": "chart",
+      "title": "Share of sites that passed Core Web Vitals on phones in 2025, by platform",
+      "unit": "%",
+      "bars": [
+        {
+          "label": "Duda",
+          "value": 85
+        },
+        {
+          "label": "Wix",
+          "value": 74
+        },
+        {
+          "label": "Weebly",
+          "value": 47
+        },
+        {
+          "label": "WordPress",
+          "value": 45
+        }
+      ],
+      "summary": "On phones in 2025, 85% of Duda sites passed Core Web Vitals, 74% of Wix sites, 47% of Weebly sites and 45% of WordPress sites.",
+      "source": {
+        "text": "HTTP Archive, Web Almanac 2025, CMS chapter",
+        "href": "https://almanac.httparchive.org/en/2025/cms"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": "Squarespace did well too. **96%** of its sites on phones responded quickly to taps, the best result of the platforms the Almanac compared. In automated accessibility tests, Squarespace scored a median of 94 out of 100, just behind Wix at 95."
+    },
+    {
+      "type": "paragraph",
+      "text": "So **\"built for you\" isn't automatically better.** A site built on a heavy setup can be slower than a builder site. The Almanac estimates that around 60% of WordPress sites use a page builder, and found that builder-heavy sites still trail more tightly built ones on speed."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When a builder is the right answer"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "**You have more time than budget**, and you'd enjoy doing it yourself.",
+        "**Your needs are simple:** a few pages, a contact form, and maybe bookings or a small shop the builder already offers.",
+        "**You'll keep it up to date yourself.** A site is only as good as the last time someone touched it.",
+        "**You want to start this week** and improve it as you go."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "If that's you, pick the builder whose templates you like and whose plan covers what you need, and start. Check the current prices on ",
+        {
+          "text": "Wix's plans page",
+          "href": "https://www.wix.com/plans"
+        },
+        " and ",
+        {
+          "text": "Squarespace's pricing page",
+          "href": "https://www.squarespace.com/pricing"
+        },
+        ". They change with promotions and with where you live."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When a site built for you is worth paying for"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "**Your time is worth more running the business** than learning a page editor.",
+        "**The site has to do something specific:** send a new lead to where you keep track of them, write back to the person who asked, or connect to a tool you already use.",
+        "**You want someone to check it:** speed, accessibility, security and search basics, before launch and after every change.",
+        "**You want to own it outright**, and to be able to move it if you ever need to."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "That last point matters either way. Ask any builder, or anyone who builds your site: if I leave, what comes with me? Whichever you choose, **your domain should stay in your name.**"
+    },
+    {
+      "type": "photo",
+      "slot": "blog/sketching-the-pages",
+      "caption": "Whichever path you pick, start with what the site has to do."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I build, and what it costs"
+    },
+    {
+      "type": "paragraph",
+      "text": "I don't use a page builder. Every site I build is designed from scratch for one business, fast on phones, and checked for accessibility, security and search basics before launch. A website is $750 right now, plus hosting from $17 a month."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "If you'd like to see what that money should buy, whoever you hire, I wrote about it in \"What a small business website should cost in 2026\", on ",
+        {
+          "text": "the blog",
+          "href": "/blog"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Try this this week"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write down the three things your website has to do for your business, like \"get people to call me\" or \"take bookings\". Next to each one, write who will make it happen and keep it working: you, a feature of the builder, or someone you pay."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the answer is you, all the way down, and you have the time, a builder will likely serve you well. If it isn't, that's worth a conversation. I'm happy to have it with you on a free 20-minute call, and you'll come away knowing which path fits, whether or not we work together."
+    }
+  ]
+}
