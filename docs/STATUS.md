@@ -27,7 +27,7 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 30 slots are placed (2026-12-19: the four blog posts and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass, in a chat at Grant's Mac.
-- **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are in the open pull request from this run; each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
+- **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
@@ -100,11 +100,12 @@ In order:
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
-    editor on fails without it). The Style test's fix goes to both repos once proven: let a run install CI's Chromium (build
-    1255, cdn.playwright.dev) to reproduce it, or decide to change the test's last tap. It blocks `a11y` on every PR until then.
+    editor on fails without it). The Style test (`edit-mode-style.spec.ts:272`, mobile) is still flaky on CI and unfixed. Tried on
+    20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled out a double tap (the last two taps are 180 px
+    apart) and a late save redrawing the reopened Logo screen; a late logo preview pushing the button was not confirmed. Re-run once.
 
-17. **The three new posts (20 December):** read them on the preview or live (copy is yours to approve). Place their six photos by hand: `docs/demo-photos.md`, rows `blog/quote-on-the-desk`, `checking-a-site-on-a-phone`, `asking-a-question`, `hours-on-the-door`, `two-paths-on-the-desk`, `sketching-the-pages` (no candidate yet: each row says what picture is wanted). Then `npm run place:photos` and a PR.
-18. **First post's figures:** opened on 20 December, BrightLocal's Consumer Search Behavior page (the post's link) does not say 73% started on a phone, 19% on a computer, 72% look at three or fewer businesses, or the chart's 32/30/29%. The 72% sentence is on BrightLocal's `smb-report-confident-visibility` page (Small Business Marketing Report 2026). Decide whether to relink, replace or drop them (a change to copy, so yours).
+17. **Photos for the three new posts:** done on 2026-12-19 (see 14).
+18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
 
 ## For the master
