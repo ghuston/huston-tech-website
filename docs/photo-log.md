@@ -4,6 +4,12 @@ Written by `npm run place:photos`. One row per placed slot; a re-run replaces th
 
 | Slot | File | Page | Photo page | Photographer | License | Placed (UTC date) |
 | --- | --- | --- | --- | --- | --- | --- |
+| bakery/bench | /images/demos/bakery/bench.webp | /demos/bakery | https://unsplash.com/photos/a-few-hands-holding-eggs-zsTz9slkspg | Ian Talmacs | Unsplash License | 2026-12-20 |
+| bakery/espresso | /images/demos/bakery/espresso.webp | /demos/bakery | https://unsplash.com/photos/white-ceramic-teacup-filled-with-brown-coffee-niAkR1H24tE | Gabi Miranda | Unsplash License | 2026-12-20 |
+| bakery/hero-case | /images/demos/bakery/hero-case.webp | /demos/bakery | https://unsplash.com/photos/a-pile-of-freshly-baked-croissants-dusted-with-sugar-yOnOXMYpMoQ | Richard Bell | Unsplash License | 2026-12-20 |
+| bakery/morning-bun | /images/demos/bakery/morning-bun.webp | /demos/bakery | https://unsplash.com/photos/brown-bread-on-brown-wooden-chopping-board-1PEqqv4i2iM | Yosep Sugiarto | Unsplash License | 2026-12-20 |
+| bakery/pastry-box | /images/demos/bakery/pastry-box.webp | /demos/bakery | https://unsplash.com/photos/five-croissants-in-brown-box-Se-FD6umITU | Camille Chen | Unsplash License | 2026-12-20 |
+| bakery/rye-loaves | /images/demos/bakery/rye-loaves.webp | /demos/bakery | https://unsplash.com/photos/a-close-up-of-a-bunch-of-breads-a8l5M_qn-ts | Sehii Dominov | Unsplash License | 2026-12-20 |
 | blog/asking-a-question | /images/blog/asking-a-question.webp | /blog/show-up-when-customers-ask-ai | https://unsplash.com/photos/selective-focus-photography-of-person-using-smartphone-mw6Onwg4frY | freestocks | Unsplash License | 2026-12-20 |
 | blog/checking-a-site-on-a-phone | /images/blog/checking-a-site-on-a-phone.webp | /blog/what-a-small-business-website-should-cost | https://unsplash.com/photos/person-using-a-smartphone-with-a-cup-of-coffee-t8OuU12Wt7o | Marco Palumbo | Unsplash License | 2026-12-20 |
 | blog/comparing-on-a-laptop | /images/blog/comparing-on-a-laptop.webp | /blog/most-customers-choose-you-before-they-call | https://unsplash.com/photos/person-using-laptop-on-white-wooden-table-iusJ25iYu1c | Tyler Franta | Unsplash License | 2026-12-20 |
@@ -34,3 +40,9 @@ Written by `npm run place:photos`. One row per placed slot; a re-run replaces th
 | therapy/plant-sill | /images/demos/therapy/plant-sill.webp | /demos/therapy | https://unsplash.com/photos/potted-green-plant-near-window-R9Lm61DXrtA | Lucas Alexander | Unsplash License | 2026-12-20 |
 | therapy/quiet-path | /images/demos/therapy/quiet-path.webp | /demos/therapy | https://unsplash.com/photos/sunlight-streams-through-a-misty-forest-path-R9tPheZuGnA | Ingmar | Unsplash License | 2026-12-20 |
 | therapy/two-cups | /images/demos/therapy/two-cups.webp | /demos/therapy | https://unsplash.com/photos/two-coffee-cups-sitting-on-top-of-a-wooden-table-f6UNiOH7uBo | Sixteen Miles Out | Unsplash License | 2026-12-20 |
+| workshops/hero-ink | /images/demos/workshops/hero-ink.webp | /demos/workshops | https://unsplash.com/photos/hand-rolling-black-ink-onto-a-surface-7e3JPKP5Jm8 | Filippo Castegnaro | Unsplash License | 2026-12-20 |
+| workshops/letterpress | /images/demos/workshops/letterpress.webp | /demos/workshops | https://unsplash.com/photos/close-up-of-antique-wooden-letterpress-type-blocks-JzcEdsEy1hg | Declan Sun | Unsplash License | 2026-12-20 |
+| workshops/linocut | /images/demos/workshops/linocut.webp | /demos/workshops | https://unsplash.com/photos/a-person-is-working-on-a-piece-of-wood-aeOvJ24HnFE | Paulina Herpel | Unsplash License | 2026-12-20 |
+| workshops/screen | /images/demos/workshops/screen.webp | /demos/workshops | https://unsplash.com/photos/man-holding-printing-screen-near-white-window-ZCTh4f4mv18 | emarts emarts | Unsplash License | 2026-12-20 |
+| workshops/studio | /images/demos/workshops/studio.webp | /demos/workshops | https://unsplash.com/photos/a-room-filled-with-lots-of-different-types-of-furniture-RUrfkFwYe98 | Declan Sun | Unsplash License | 2026-12-20 |
+| workshops/zine | /images/demos/workshops/zine.webp | /demos/workshops | https://unsplash.com/photos/blue-leaves-and-white-papers-t6iXAZLeHJE | Giulia Bertelli | Unsplash License | 2026-12-20 |

@@ -26,7 +26,7 @@ Updated 2026-12-20 (the sample-sites run: #118 and #119 are merged; the bakery p
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** the 30 earlier slots are placed (2026-12-19; sources in `docs/photo-log.md`). The two new sample sites add 12 empty slots (six each), listed with search words in `docs/demo-photos.md`; each shows a designed placeholder until placed, in a chat at Grant's Mac (the place-site-photos skill).
+- **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
 - **Sample sites:** six at `/demos`: the first four, Overprint Studio (print workshops in Laguna Beach; a class booking and a gift certificate purchase run in the browser to a confirmation, nothing charged or sent) and Navel & Rye Bakehouse (a cafe and bakery in Fullerton; today's bake on a ticket rail, the menu with prices, an order-ahead form that sends nothing). Each has its design direction in `docs/demos.md`. Try-it mode now keeps a sample's footer at the bottom (#119).
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
@@ -94,7 +94,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos for the two new sample sites:** fill the 12 empty slots (`docs/demo-photos.md`, groups `workshops` and `bakery`) with the place-site-photos skill at your Mac, then rerun `npm run demos:previews` so their /demos cards show the photos. Approve the two sites' words (written in the run, made-up businesses).
+14. **Photos for the two new sample sites:** done on 2026-12-20. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos. Still yours: approve the two sites' words (written in the run, made-up businesses).
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
