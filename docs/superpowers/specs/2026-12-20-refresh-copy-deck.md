@@ -21,7 +21,7 @@ and looked after by two real people. A website is $750 right now, plus hosting f
 | Small line above the headline | Websites and business apps for small businesses |
 | Headline, line 1 | A website you can change yourself. |
 | Headline, line 2 (second voice) | Looked after by two real people. |
-| Pitch | I build your site fast with AI. Then you change it yourself, by tapping the page or saying what you want. I host it and check every change before it goes live. When something breaks, a real person answers. |
+| Pitch | I build your site fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. |
 | Price line | A website is $750 right now, plus hosting from $17 a month. |
 | Main button | Try editing this site → (opens `/?try-it`) |
 | Link beside it | Book a free 20-minute call → (the booking link) |
