@@ -46,6 +46,15 @@ import { EngineeringEngineerBlock } from "./engineering/engineer/EngineeringEngi
 import { EngineeringChecklistBlock } from "./engineering/checklist/EngineeringChecklistBlock";
 import { EngineeringProposalBlock } from "./engineering/proposal/EngineeringProposalBlock";
 import { EngineeringFooterBlock } from "./engineering/footer/EngineeringFooterBlock";
+import { WorkshopsHeaderBlock } from "./workshops/header/WorkshopsHeaderBlock";
+import { WorkshopsHeroBlock } from "./workshops/hero/WorkshopsHeroBlock";
+import { WorkshopsClassesBlock } from "./workshops/classes/WorkshopsClassesBlock";
+import { WorkshopsBookBlock } from "./workshops/book/WorkshopsBookBlock";
+import { WorkshopsGiftBlock } from "./workshops/gift/WorkshopsGiftBlock";
+import { WorkshopsStepsBlock } from "./workshops/steps/WorkshopsStepsBlock";
+import { WorkshopsStudioBlock } from "./workshops/studio/WorkshopsStudioBlock";
+import { WorkshopsQuestionsBlock } from "./workshops/questions/WorkshopsQuestionsBlock";
+import { WorkshopsFooterBlock } from "./workshops/footer/WorkshopsFooterBlock";
 
 export const demoBlockComponents: Record<string, BlockComponent> = {
   "demo-ribbon": DemoRibbonBlock,
@@ -93,4 +102,13 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "engineering-checklist": EngineeringChecklistBlock,
   "engineering-proposal": EngineeringProposalBlock,
   "engineering-footer": EngineeringFooterBlock,
+  "workshops-header": WorkshopsHeaderBlock,
+  "workshops-hero": WorkshopsHeroBlock,
+  "workshops-classes": WorkshopsClassesBlock,
+  "workshops-book": WorkshopsBookBlock,
+  "workshops-gift": WorkshopsGiftBlock,
+  "workshops-steps": WorkshopsStepsBlock,
+  "workshops-studio": WorkshopsStudioBlock,
+  "workshops-questions": WorkshopsQuestionsBlock,
+  "workshops-footer": WorkshopsFooterBlock,
 };

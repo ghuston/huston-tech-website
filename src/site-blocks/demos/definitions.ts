@@ -48,6 +48,16 @@ import { engineeringChecklistDefinition } from "./engineering/checklist/definiti
 import { engineeringProposalDefinition } from "./engineering/proposal/definition.ts";
 import { engineeringFooterDefinition } from "./engineering/footer/definition.ts";
 
+import { workshopsHeaderDefinition } from "./workshops/header/definition.ts";
+import { workshopsHeroDefinition } from "./workshops/hero/definition.ts";
+import { workshopsClassesDefinition } from "./workshops/classes/definition.ts";
+import { workshopsBookDefinition } from "./workshops/book/definition.ts";
+import { workshopsGiftDefinition } from "./workshops/gift/definition.ts";
+import { workshopsStepsDefinition } from "./workshops/steps/definition.ts";
+import { workshopsStudioDefinition } from "./workshops/studio/definition.ts";
+import { workshopsQuestionsDefinition } from "./workshops/questions/definition.ts";
+import { workshopsFooterDefinition } from "./workshops/footer/definition.ts";
+
 const shared: AnyBlockDefinition[] = [demoRibbonDefinition, demoFormDefinition];
 
 const therapy: AnyBlockDefinition[] = [
@@ -107,4 +117,16 @@ const engineering: AnyBlockDefinition[] = [
   engineeringFooterDefinition,
 ];
 
-export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices, ...engineering];
+const workshops: AnyBlockDefinition[] = [
+  workshopsHeaderDefinition,
+  workshopsHeroDefinition,
+  workshopsClassesDefinition,
+  workshopsBookDefinition,
+  workshopsGiftDefinition,
+  workshopsStepsDefinition,
+  workshopsStudioDefinition,
+  workshopsQuestionsDefinition,
+  workshopsFooterDefinition,
+];
+
+export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices, ...engineering, ...workshops];

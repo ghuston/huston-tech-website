@@ -389,6 +389,84 @@
         "photographer": "Vitalii Abakumov"
       },
       "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
+    },
+    "workshops/hero-ink": {
+      "file": "/images/demos/workshops/hero-ink.webp",
+      "width": 1600,
+      "height": 1200,
+      "shape": "4:3",
+      "alt": "A brayer rolling ink on a glass slab",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"brayer ink roller\" or \"printmaking ink\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business."
+    },
+    "workshops/linocut": {
+      "file": "/images/demos/workshops/linocut.webp",
+      "width": 1200,
+      "height": 900,
+      "shape": "4:3",
+      "alt": "A linocut block being carved with a gouge",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"linocut carving\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business. Hands are fine; faces are not."
+    },
+    "workshops/letterpress": {
+      "file": "/images/demos/workshops/letterpress.webp",
+      "width": 1200,
+      "height": 900,
+      "shape": "4:3",
+      "alt": "Blocks of metal type in a letterpress frame",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"letterpress type\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business."
+    },
+    "workshops/screen": {
+      "file": "/images/demos/workshops/screen.webp",
+      "width": 1200,
+      "height": 900,
+      "shape": "4:3",
+      "alt": "A squeegee pulling ink across a silkscreen",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"screen printing squeegee\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business."
+    },
+    "workshops/zine": {
+      "file": "/images/demos/workshops/zine.webp",
+      "width": 1200,
+      "height": 900,
+      "shape": "4:3",
+      "alt": "Risograph prints and a folded zine on a table",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"risograph print\" or \"zine\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business."
+    },
+    "workshops/studio": {
+      "file": "/images/demos/workshops/studio.webp",
+      "width": 1600,
+      "height": 900,
+      "shape": "16:9",
+      "alt": "A print studio with a drying rack of prints",
+      "page": "/demos/workshops",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Search Unsplash for \"print studio drying rack\" or \"printmaking studio\". Free Unsplash License only, no face, no readable brand or shop name, nothing that reads as a real business."
     }
   }
 }
