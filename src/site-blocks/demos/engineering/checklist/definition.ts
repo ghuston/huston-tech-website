@@ -49,6 +49,6 @@ export const engineeringChecklistDefinition = defineBlock({
     intro: "Whatever you have.",
     items: [{ text: "The address" }, { text: "Any plans you have" }],
     note: "Missing something? Send the rest later.",
-    photoLog: "PHOTO 03 / DESK",
+    photoLog: "FIG. 04 / DESK",
   },
 });

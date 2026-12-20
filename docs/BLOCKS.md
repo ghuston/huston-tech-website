@@ -4490,7 +4490,7 @@ A full-width photo of a graded site between the opening and the first section, f
 
 ```json
 {
-  "photoLog": "PHOTO 01 / SITE"
+  "photoLog": "FIG. 01 / SITE"
 }
 ```
 
@@ -4583,7 +4583,7 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
   "sheet": "C-2",
   "heading": "How a job runs",
   "intro": "Five sheets, in order.",
-  "photoLog": "PHOTO 02 / STAKES",
+  "photoLog": "FIG. 02 / STAKES",
   "steps": [
     {
       "code": "C-1",
@@ -4635,7 +4635,7 @@ A short list of made-up sample projects as ruled rows: the size, the type, the c
   "sheet": "C-3",
   "heading": "Sample projects",
   "intro": "Made up.",
-  "photoLog": "PHOTO 04 / DRAINAGE",
+  "photoLog": "FIG. 03 / DRAINAGE",
   "projects": [
     {
       "type": "Small office pad",
@@ -4735,7 +4735,7 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
     }
   ],
   "note": "Missing something? Send the rest later.",
-  "photoLog": "PHOTO 03 / DESK"
+  "photoLog": "FIG. 04 / DESK"
 }
 ```
 

@@ -9200,7 +9200,7 @@
         }
       ],
       "example": {
-        "photoLog": "PHOTO 01 / SITE"
+        "photoLog": "FIG. 01 / SITE"
       }
     },
     {
@@ -9451,7 +9451,7 @@
         "sheet": "C-2",
         "heading": "How a job runs",
         "intro": "Five sheets, in order.",
-        "photoLog": "PHOTO 02 / STAKES",
+        "photoLog": "FIG. 02 / STAKES",
         "steps": [
           {
             "code": "C-1",
@@ -9579,7 +9579,7 @@
         "sheet": "C-3",
         "heading": "Sample projects",
         "intro": "Made up.",
-        "photoLog": "PHOTO 04 / DRAINAGE",
+        "photoLog": "FIG. 03 / DRAINAGE",
         "projects": [
           {
             "type": "Small office pad",
@@ -9801,7 +9801,7 @@
           }
         ],
         "note": "Missing something? Send the rest later.",
-        "photoLog": "PHOTO 03 / DESK"
+        "photoLog": "FIG. 04 / DESK"
       }
     },
     {

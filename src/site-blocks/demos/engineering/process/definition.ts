@@ -51,7 +51,7 @@ export const engineeringProcessDefinition = defineBlock({
     sheet: "C-2",
     heading: "How a job runs",
     intro: "Five sheets, in order.",
-    photoLog: "PHOTO 02 / STAKES",
+    photoLog: "FIG. 02 / STAKES",
     steps: [
       {
         code: "C-1",
