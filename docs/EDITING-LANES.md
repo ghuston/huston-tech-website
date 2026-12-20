@@ -173,7 +173,6 @@ Each section below is one block you can place on a page. The list says what each
 - **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
 - **The two of us**: Two portraits side by side, a heading, one paragraph and a link to the About page.
 - **Sample sites on Home**: A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.
-- **Link to the blog**: One link, set right under a list of the newest posts, to the page that holds all of them.
 - **The contact form and booking**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 - **What happens next**: A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.
 - **The privacy statement**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.

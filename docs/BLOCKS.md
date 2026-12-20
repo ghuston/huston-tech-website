@@ -1892,34 +1892,6 @@ A heading, a line, a link to all the sample sites and, for each sample, its pict
 }
 ```
 
-## Link to the blog (`blog-link`)
-
-One link, set right under a list of the newest posts, to the page that holds all of them.
-
-**Where it can go:** anywhere, once. This is one of this site's own blocks.
-
-**Variants** (set with `variant`; the first is used when it is left out):
-
-- `default` (default): A text link with an arrow, left-aligned, close under the section above it.
-
-**Fields** (inside `content`):
-
-| Field | What it is | Required | Limits |
-| --- | --- | --- | --- |
-| `label` | Link text | yes | up to 40 characters |
-| `href` | Link address. Written as /blog. | yes | up to 80 characters |
-
-**Motion:** No entrance motion. A single link; no motion.
-
-**Example:**
-
-```json
-{
-  "label": "Read the blog →",
-  "href": "/blog"
-}
-```
-
 ## The contact form and booking (`contact-panel`)
 
 The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.

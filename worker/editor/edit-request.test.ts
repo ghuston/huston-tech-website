@@ -117,7 +117,7 @@ const sitePages = (): Record<string, string> => ({
       .filter((name) => /\.(jpe?g|png|webp|avif)$/i.test(name))
       .map((name) => [`public/images/${name.split("\\").join("/")}`, "image-bytes"]),
   ),
-  ...Object.fromEntries(readdirSync("src/content/pages").filter((name) => name.endsWith(".json") && name !== "blog.json").map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")])),
+  ...Object.fromEntries(readdirSync("src/content/pages").filter((name) => name.endsWith(".json")).map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")])),
 });
 
 const post = async (rig: OwnerRig, path: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> => {

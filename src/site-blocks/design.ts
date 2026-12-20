@@ -24,8 +24,6 @@ export const siteRhythms = {
   proof: { full: "pb-16 pt-8 md:pb-24 md:pt-0", bottom: "pb-16 md:pb-24" },
   /** Home, the sample sites right under the first screen. */
   samples: { full: "pb-16 pt-2 md:pb-24 md:pt-4", bottom: "pb-16 md:pb-24" },
-  /** A single link right under the section above it (Home, under the newest posts). */
-  tail: { full: "-mt-10 pb-16 md:-mt-14 md:pb-24", bottom: "pb-16 md:pb-24" },
   /** Home, the about teaser. */
   teaser: { full: "py-12 md:py-20", bottom: "pb-12 md:pb-20" },
   /** /how-i-work, the three steps in full. */

@@ -3210,53 +3210,6 @@
       }
     },
     {
-      "type": "blog-link",
-      "title": "Link to the blog",
-      "description": "One link, set right under a list of the newest posts, to the page that holds all of them.",
-      "source": "site",
-      "variants": [
-        {
-          "name": "default",
-          "description": "A text link with an arrow, left-aligned, close under the section above it.",
-          "default": true
-        }
-      ],
-      "placement": {
-        "position": "any",
-        "maxPerPage": 1,
-        "rhythm": "tail",
-        "joinsHero": false
-      },
-      "motion": {
-        "entrance": "none",
-        "reason": "A single link; no motion.",
-        "signature": null
-      },
-      "fixedAnchor": null,
-      "interactive": null,
-      "fields": [
-        {
-          "name": "label",
-          "kind": "text",
-          "label": "Link text",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "href",
-          "kind": "text",
-          "label": "Link address",
-          "help": "Written as /blog.",
-          "required": true,
-          "max": 80
-        }
-      ],
-      "example": {
-        "label": "Read the blog →",
-        "href": "/blog"
-      }
-    },
-    {
       "type": "contact-panel",
       "title": "The contact form and booking",
       "description": "The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.",

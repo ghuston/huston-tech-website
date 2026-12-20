@@ -82,30 +82,6 @@
       }
     },
     {
-      "type": "home-doors",
-      "content": {
-        "label": "Two ways to start",
-        "doors": [
-          {
-            "name": "Websites you can change yourself",
-            "line": "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
-            "button": "Start a website →",
-            "href": "/contact?topic=website"
-          },
-          {
-            "name": "Business apps set up for you",
-            "line": "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
-            "button": "See business apps →",
-            "href": "/business-apps"
-          }
-        ],
-        "tryLink": {
-          "label": "Try editing this site →",
-          "href": "/?try-it"
-        }
-      }
-    },
-    {
       "type": "try-showcase",
       "content": {
         "heading": "See the AI-accelerated editor in action!",
@@ -147,6 +123,30 @@
           }
         ],
         "readLabel": "Read what happens"
+      }
+    },
+    {
+      "type": "home-doors",
+      "content": {
+        "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "Websites you can change yourself",
+            "line": "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
+            "button": "Start a website →",
+            "href": "/contact?topic=website"
+          },
+          {
+            "name": "Business apps set up for you",
+            "line": "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
+            "button": "See business apps →",
+            "href": "/business-apps"
+          }
+        ],
+        "tryLink": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        }
       }
     },
     {
@@ -284,14 +284,11 @@
       "variant": "list",
       "content": {
         "heading": "From the blog",
-        "count": 3
-      }
-    },
-    {
-      "type": "blog-link",
-      "content": {
-        "label": "Read the blog →",
-        "href": "/blog"
+        "count": 3,
+        "action": {
+          "label": "Read the blog →",
+          "href": "/blog"
+        }
       }
     },
     {
