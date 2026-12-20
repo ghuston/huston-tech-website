@@ -9,12 +9,12 @@ Permanent architecture, security and content rules are in [`AGENTS.md`](./AGENTS
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/services` | Services (Websites, Care, FAQ) |
+| `/services` | Websites (the editor, what you get, how it is looked after, questions) |
 | `/how-i-work` | How I work (the three steps) |
 | `/business-apps` | Business apps (CRM and the apps around it, set up for a business); `/systems` redirects here (301, `public/_redirects`) |
 | `/demos` | Sample sites for made-up businesses (`/demos/<id>` each, noindex) |
 | `/past-work` | Past Work and testimonials |
-| `/about` | About Grant |
+| `/about` | About Grant and Anaise |
 | `/blog` | The blog and its posts (`/blog/<slug>`); `/insights` redirects here (301, `public/_redirects`) |
 | `/contact` | Scheduler placeholder and the contact form (`?topic=website` or `?topic=system` preselects the need; an old `?topic=workflow` link is treated as `system`) |
 | `/contact/thanks` | Form confirmation, reached only after a real send (noindex) |

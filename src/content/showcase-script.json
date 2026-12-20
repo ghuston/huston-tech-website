@@ -1,7 +1,7 @@
 {
   "beats": [
     { "action": "title", "cards": ["Your website. Edited from your phone."], "computer": { "cards": ["Your website. Edited from your computer."] } },
-    { "action": "headline", "cards": ["Want to change the words?", "Tap. Type. Done."], "typed": "For the busywork" },
+    { "action": "headline", "cards": ["Want to change the words?", "Tap. Type. Done."], "typed": "Your site, changed by you." },
     { "action": "look", "cards": ["Want a new look?", "One tap."] },
     { "action": "ask", "cards": ["Want something bigger?", "Just ask!"], "typed": "Add an events page" },
     { "action": "plan", "cards": ["It tells you the plan. You say go."] },

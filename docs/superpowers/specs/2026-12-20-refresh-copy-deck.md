@@ -28,17 +28,31 @@ and looked after by two real people. A website is $750 right now, plus hosting f
 
 In a build without try-it mode the main button is the booking button and the link is left out.
 
-### Words inside the first-screen picture (made-up stand-ins, never a real business)
+### The first-screen photo (direction C won; see the judgement beside this file)
 
-The stand-in shop is "Corner Loaf" (the style guide's own stand-in). A direction uses only its own row.
+The photo of both, with the caption "Grant and Anaise Huston" and under it "Grant builds it. Anaise designs it and
+checks it." Alt text: "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them".
 
-| Direction | Words |
+### Section order on Home
+
+First screen · Sample sites · The editor videos · The two doors · The checks · What clients said · The two of us ·
+From the blog · The closing call.
+
+### The before-and-after picture in the editor section (from direction B; made-up stand-ins, never a real business)
+
+| Part | Words |
 |---|---|
-| A, the editor at work | Shop headline before: "Fresh bread, baked at dawn". Label on the tapped headline: "Tap". Sheet tiles: "Text", "Image", "Style". Typed line: "Open Saturdays now, 8 to 2". Chip: "Checked" / "Then it's live". |
-| B, one edit start to finish | Card labels: "Before", "After". Before line: "Open Saturday 8 to 12". Label: "You say". Said: "Change Saturday to 9 to 2." After line: "Open Saturday 9 to 2". Checks: "Accessibility checked", "Security checked". Chip: "Live" / "A minute later". |
-| C, the two of us | Photo caption: "Grant and Anaise Huston". Under it: "Grant builds it. Anaise designs it and checks it." |
+| Card labels | Before · After |
+| Shop name | Corner Loaf (the style guide's own stand-in) |
+| Before line | Open Saturday 8 to 12 |
+| Said | You say · Change Saturday to 9 to 2. |
+| After line | Open Saturday 9 to 2 |
+| Checks | Accessibility checked · Security checked |
+| Chip | Live |
+| Note under the picture (new, written in the run) | Corner Loaf is a made-up shop. |
+| Read to screen readers | A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2. |
 
-"A minute later" is not a promise of speed, so direction B uses "Live" alone if the judge or Grant prefers.
+The same picture is on the Websites page, in its editor section.
 
 ### The two doors (label kept: "Two ways to start")
 
@@ -49,10 +63,11 @@ The stand-in shop is "Corner Loaf" (the style guide's own stand-in). A direction
 
 Link under the doors, kept: Try editing this site →
 
-### The editor videos (all words kept)
+### The editor videos (all words kept, one typed line changed)
 
 "See the AI-accelerated editor in action!", "Most changes, you make yourself. When you hit a wall, send it to me.",
-"Try it yourself:" and its three steps stay as they are.
+"Try it yourself:" and its three steps stay as they are. The videos are recorded again on the new Home. In them the
+headline is retyped as "Your site, changed by you." (it was "For the busywork"; the words are in `src/content/showcase-script.json`).
 
 ### Sample sites (new section)
 
@@ -81,13 +96,14 @@ The first of the three points changes, because the work is now shared by two peo
 | Heading | Hi, I'm Grant. This is Anaise. |
 | Body | I do the building, the software and the business apps. Anaise, my wife, does the design, the ads and the quality checks. We're a couple using our skills to help small businesses. |
 | Link | More about Grant and Anaise → (`/about`) |
-| Photo alt text | Grant and Anaise Huston smiling on a beach at sunset, a pier behind them |
+| Photos | Two small portraits, because the first screen already shows the photo of both. Alt texts: "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him" and "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA" |
 
 The last sentence of the body is Home's one "we" sentence.
 
 ### From the blog (new, small, near the end)
 
-Heading: "From the blog". Link: "Read the blog →" (`/blog`). The three newest posts show their own titles.
+Heading: "From the blog". Button: "Read the blog →" (`/blog`). The three newest posts show their own titles, dates and
+summaries, as the Blog page does.
 
 ### The closing call (all words kept)
 

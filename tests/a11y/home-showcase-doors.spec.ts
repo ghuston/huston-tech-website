@@ -6,6 +6,9 @@ import { activate, assets, axeClean, expectNoWrites, isTouch, openSheet, ownerSe
 // showcase (two videos that load nothing until Play, and stills under reduced motion).
 const home: { blocks: { type: string; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const showcase = home.blocks.find((block) => block.type === "try-showcase")!.content;
+// What the recorder types into the headline (src/content/showcase-script.json); the text version under the videos repeats it.
+const script: { beats: { action: string; cards: string[]; typed?: string }[] } = JSON.parse(readFileSync("src/content/showcase-script.json", "utf8"));
+const headlineBeat = script.beats.find((beat) => beat.action === "headline")!;
 const VIDEO_FILES = /\/showcase\/(phone|computer)\/(video\.(mp4|webm)|beat-\d+\.webp)$/;
 
 test.describe("the Home doors in the demo, at 390 wide", () => {
@@ -89,7 +92,7 @@ test.describe("the Home showcase", () => {
     const items = await details.locator("li").allInnerTexts();
     expect(items).toContain("Your website. Edited from your phone.");
     expect(items).toContain("Your website. Edited from your computer.");
-    expect(items).toContain("Want to change the words? Tap. Type. Done. Typed: For the busywork");
+    expect(items).toContain(`${headlineBeat.cards.join(" ")} Typed: ${headlineBeat.typed}`);
   });
 
   test.describe("with motion allowed", () => {

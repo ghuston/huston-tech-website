@@ -48,8 +48,8 @@ One plain line on the Websites page only: "We can set up and run your ads." No r
 
 | Place | What shows |
 |---|---|
-| Home, first screen | The headline's second line ("two real people"). The winning direction decides whether a photo joins it. |
-| Home, lower | One section with a photo of both, both names and who does what. It holds Home's single "we" sentence. |
+| Home, first screen | The headline's second line ("two real people") and, right under it, the photo of both with their names and who does what (direction C won). |
+| Home, lower | One section with a small portrait of each, both names and who does what. It holds Home's single "we" sentence. (It shows two portraits, not the photo of both, so the page never shows the same photo twice.) |
 | About | Both, by name, with photos. Anaise's portrait is the one under the letters "ANA". Her title, word for word: "Graphic designer, ads specialist, head of QA, Swiss army knife". What each does. The wider idea: the technical side of your business, handled by people you can actually reach. An "outside of work" part with the guitar photos. |
 | Websites | The ads line ("we"), and who answers when something breaks. |
 | Footer | The brand line names both: "Grant and Anaise Huston". |
@@ -59,13 +59,15 @@ ads line, and one sentence on Home. Never "our team".
 
 ## Proof order on Home
 
-1. The editor itself: a button in the first screen that opens it on this page.
-2. The two short videos, and the three "try it yourself" steps.
+1. The two of us, in the first screen, with a photo.
+2. The editor itself: a button in the first screen that opens it on this page.
 3. The price, in the first screen and on the websites door.
 4. Six sample sites.
-5. The checks every change passes ("Why hire me", "Five tries, five blocked").
-6. What clients said, labeled "Custom systems, 2024 to 2025", with the survey figures and their small-sample note.
-7. The two of us, with a photo.
+5. One edit from start to finish (a drawn before and after), the two short videos, and the three "try it yourself" steps.
+6. The checks every change passes ("Why hire me", "Five tries, five blocked").
+7. What clients said, labeled "Custom systems, 2024 to 2025", with the survey figures and their small-sample note.
+
+(This is the order after the judge's pick; the first draft of this page put the people last.)
 
 ## The menu
 
@@ -108,6 +110,10 @@ Each is built on its own branch with a preview link. A judge that built none of 
 screenshots at 390 and 1440 against the five-second goal, the style guide, accessibility and honesty, picks one and
 lists what to take from the other two. The pick and its reasons are recorded in `2026-12-20-home-directions-judgement.md`.
 
+**The pick: C, "The two of us"** (31 of 40; A and B 27 each). Taken from A: the bold price line, the editor before the
+two doors, and one link per sample card. Taken from B: the before-and-after picture of one edit, now in the editor
+section, and the blog link inside the blog section.
+
 ## Judgment calls made in this run (for Grant to check)
 
 - The header keeps six links, so How I work and Past work are footer links now.
@@ -115,3 +121,9 @@ lists what to take from the other two. The pick and its reasons are recorded in 
 - The page's address is `/business-apps`. The Websites page keeps its address, `/services`.
 - Anaise is not added to the structured data (JSON-LD): the rule there allows a founder, and nothing says she is one.
 - "Site Care (websites)" leaves the Websites page, because looking after the site is now part of hosting it.
+- The note "Corner Loaf is a made-up shop." under the before-and-after picture is new. The judge asked for a visible
+  note, and a placeholder would have stopped the live build.
+- In the editor videos the retyped headline is now "Your site, changed by you." (it was "For the busywork").
+- Home's lower "two of us" section shows a portrait of each, not the photo of both, which is in the first screen.
+- The client quotes on a phone stay a row you swipe, as on the live site today. The judge would make them one column.
+- Anaise's title is longer than the built-in team section allows, so About has its own "Who does what" section.
