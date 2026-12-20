@@ -5,6 +5,26 @@ after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs 
 PR numbers here are the numbers they had when written.
 
 
+## Last run: the photo run (2026-12-20)
+
+An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.
+- **Blocked:** the environment did not allow unsplash.com and pexels.com as briefed, so a personal environment that does
+  was made. Both sites refused automated clients (a browser check). No workaround: no photo downloaded, all 24 slots in
+  Needs Grant 14. A web search for the 5 empty slots found one unverified lead (fitness/room-plates).
+- **Design critique** (screenshots at 390 and 1440: /demos, the four sample sites, the blog post) and fixes: the blog post
+  drops abstract art and a missing-photo caption (an empty slot renders nothing until placed); engineering figure labels
+  read FIG. 01 to 04; fitness hero and dawn shades darkened for WCAG AA text over any photo (worst case, a pure-white
+  photo: headline 4.08 where 3 is needed). /demos previews refreshed.
+- **Photo tools:** `place:photos` records a per-slot license; the shopping list says why nothing is placed.
+- Reviews: review-code, review-a11y and review-security found nothing. Local a11y on these pages: 36 passed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 25 minutes to the pull request |
+| Commits | 4 |
+| Time in checks | about 4 minutes (two builds 17 s each, check:fast 78 s, check 82 s, a11y 34 s) |
+| Time waiting on CI | in the pull request (auto-merge queued) |
+
 ## Needs Grant 6.1, 6.3, 6.4 and 6.7, done (moved 2026-12-20)
 
 The editor went on in #107 with these steps done. Moved from `docs/STATUS.md`, unchanged.
