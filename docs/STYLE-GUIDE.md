@@ -6,6 +6,8 @@
 
 **Revision 8 (Nov 20, 2026):** `docs/website-rev8.md` is now the copy source (a set of changes on top of the copy in the repo), and its Section C amends the motion rules: see §9.4, which overrides §9's "two orchestrated moments" wherever they disagree. The Revision 8 Home layout reference is `design-v3/reference/rev8/` (phone and desktop mockups); the hero eyebrow, H1 and cards in §3, §5 and §5.1 are now the Revision 8 ones.
 
+**Dec 20, 2026 (Grant):** the site now shows real photos of Grant and Anaise Huston (cropped files in `public/images/people/`). Where a photo of them is the point, it overrides §7.34's "Grant's real headshot only" and §12's "First screen: no images"; the Lighthouse bar in §12 still holds. Stock photos stay atmosphere only and never show a stranger's face (AGENTS.md, "Photos of people"). The header menu is now Websites · Business apps · Sample sites · Blog · About · Say hello ↘ (§7.1's list is history).
+
 **Chosen direction:** Direction A, "Ring and stack", with two parts taken from Direction B: **the doors that swing open** (two-door band) and **the arc layout for the three steps**. Grant's pick, Nov 14.
 
 **Source of truth, in order:**
