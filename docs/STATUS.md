@@ -104,7 +104,7 @@ In order:
     20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled out a double tap (the last two taps are 180 px
     apart) and a late save redrawing the reopened Logo screen; a late logo preview pushing the button was not confirmed. Re-run once.
 
-17. **Photos for the three new posts:** done on 2026-12-19 (see 14).
+17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
 18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
 
