@@ -350,6 +350,49 @@ describe("the caps", () => {
   });
 });
 
+describe("nothing is spent before the checks, nothing is kept after", () => {
+  test("with no origin header at all, nothing runs", async () => {
+    const response = await worker().fetch(new Request(`${ORIGIN}/api/try-it/ask`, { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": IP }, body: JSON.stringify(GOOD) }), env());
+    assert.equal(response.status, 403);
+    untouched();
+    assert.deepEqual(turnstileCalls, []);
+  });
+
+  test("the rate limit, Turnstile and the meter all run before the one AI call", async () => {
+    const order: string[] = [];
+    const e = env({ CONTACT_RATE_LIMIT: { limit: async () => (order.push("rate-limit"), { success: true }) } });
+    const w = worker();
+    aiReply = () => {
+      order.push(`ai (meter so far: ${meterCalls.join(",")}; turnstile so far: ${turnstileCalls.length})`);
+      return changeText(["f1", "Plain websites, made friendly"]);
+    };
+    const { answer } = await ask(GOOD, {}, e, w);
+    assert.equal(answer.outcome, "done");
+    assert.deepEqual(order, ["rate-limit", "ai (meter so far: take; turnstile so far: 1)"]);
+  });
+
+  test("an ask writes nothing: no store is touched, and the only call out is the AI", async () => {
+    const touched: string[] = [];
+    const trap = (name: string) => new Proxy({}, { get: (_target, key) => (touched.push(`${name}.${String(key)}`), () => { throw new Error(`${name} touched`); }) });
+    const e = env({ EDITOR_KV: trap("EDITOR_KV") as never, IMAGES: trap("IMAGES") as never, BOOKING_LOCK: trap("BOOKING_LOCK") as never, RESEND_API_KEY: "re-key", GOOGLE_SHEET_ID: "sheet" });
+    const outside: string[] = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => (outside.push(String(input instanceof Request ? input.url : input)), new Response("no", { status: 500 }))) as typeof fetch;
+    try {
+      const { answer } = await ask(GOOD, {}, e);
+      assert.equal(answer.outcome, "done");
+      assert.equal(answer.message, "Done. Nothing is saved: it is only in this tab.");
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    assert.deepEqual(touched, []);
+    assert.deepEqual(outside, []);
+    assert.deepEqual(aiCalls.map((call) => call.url), ["https://api.anthropic.com/v1/messages"]);
+    // The meter keeps only counts, never the words.
+    for (const value of storage.values()) assert.ok(!JSON.stringify(value).includes("friendl"), "the meter stored the ask's words");
+  });
+});
+
 describe("refunds", () => {
   const stats = async (w: ReturnType<typeof worker>) => ((await (await w.fetch(get(), env())).json()) as TryItAskStatus).visitorLeft;
 
