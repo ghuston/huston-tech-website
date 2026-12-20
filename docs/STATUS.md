@@ -6,9 +6,9 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-19 (the stack folded into one pull request, at Grant's word in the planning chat).
+Updated 2026-12-20 (the photo run; the folded stack #106 is merged).
 
-- **Live once `feat/land-editor-stack` merges:** everything that was stacked in #95 to #102, as one pull request: the
+- **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
   its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
   `/services`, `/insights` redirected to `/blog`. #95 to #102 and #105 are superseded by it.
@@ -17,6 +17,7 @@ Updated 2026-12-19 (the stack folded into one pull request, at Grant's word in t
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
+- **Photos:** none placed yet. Unsplash and Pexels refuse automated downloads with a browser check, so every photo slot still shows its placeholder: the sample sites their own drawings, and the blog post leaves the photo out. The open pull request from this run makes the pages look finished meanwhile (Needs Grant 14).
 - **Stop queue:** the real editor and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
@@ -97,10 +98,16 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos (this run; this session could not reach unsplash.com):** open `docs/demo-photos.md`; for each row open the
-    photo page, check it says Unsplash License (not Unsplash+), no face, no logo, no real business; download it as the
-    exact file name into the folder given (`incoming/blog/` or `incoming/demos/<site>/`); then `npm run place:photos`,
-    `npm run photos:list`, `npm run demos:previews` (after `npm run build`), `npm run check`, look, commit, PR.
+14. **Photos, by hand in a browser (20 December):** this session's network now allows unsplash.com and pexels.com (a new
+    personal environment, "huston-tech-website"), but both sites answer automated clients with a browser check, so nothing
+    could be downloaded. Open `docs/demo-photos.md` (24 slots, 5 with no candidate yet). For each row: open the photo page,
+    check Unsplash License (not Unsplash+), no face, no logo, no real business; download the largest size as the exact file
+    name into the folder given. A Pexels photo is the fallback: add `"license": "Pexels License"` to the slot's `candidate`.
+    Then `npm run place:photos`, update the header in `scripts/photo-list.mjs` and the note in
+    `docs/stock-photos-approved.json` (both say no photo is placed), `npm run photos:list`, `npm run build`,
+    `npm run demos:previews`, `npm run check`, look at /demos, the four sample sites and the blog post at phone and
+    computer width, commit, PR. Or give a run an Unsplash API key (an account step) and it can do this through the
+    official API.
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
@@ -122,17 +129,22 @@ In order:
 - hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent); Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: the stack folded into one pull request (2026-12-19)
+## Last run: the photo run (2026-12-20)
 
-Done from the planning chat at Grant's word ("fold them into one PR and merge when green"), one Fable session, no builders.
-- **`feat/land-editor-stack`:** the head of #102 (which holds #95 to #101), with `main` merged in (the Dependabot updates
-  of 17 December; no conflict) and the three-shard `ci.yml` from `docs/proposals/a11y-shards/` (#105's one-file change;
-  `node .claude/hooks/selftest.mjs`: All 132 passed). No other file changed but this one. `npm run check` passes.
-- Nothing new was built. What each part does is in the descriptions of #95 to #102.
+An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.
+- **Blocked:** the environment did not allow unsplash.com and pexels.com as briefed, so a personal environment that does
+  was made. Both sites refused automated clients (a browser check). No workaround: no photo downloaded, all 24 slots in
+  Needs Grant 14. A web search for the 5 empty slots found one unverified lead (fitness/room-plates).
+- **Design critique** (screenshots at 390 and 1440: /demos, the four sample sites, the blog post) and fixes: the blog post
+  drops abstract art and a missing-photo caption (an empty slot renders nothing until placed); engineering figure labels
+  read FIG. 01 to 04; fitness hero and dawn shades darkened for WCAG AA text over any photo (worst case, a pure-white
+  photo: headline 4.08 where 3 is needed). /demos previews refreshed.
+- **Photo tools:** `place:photos` records a per-slot license; the shopping list says why nothing is placed.
+- Reviews: review-code, review-a11y and review-security found nothing. Local a11y on these pages: 36 passed.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 1 hour, most of it waiting on checks |
-| Commits | 2 merge commits and this one |
-| Time in checks | one `npm run check` locally |
-| Time waiting on CI | in the pull request |
+| Wall-clock time | about 25 minutes to the pull request |
+| Commits | 4 |
+| Time in checks | about 4 minutes (two builds 17 s each, check:fast 78 s, check 82 s, a11y 34 s) |
+| Time waiting on CI | in the pull request (auto-merge queued) |
