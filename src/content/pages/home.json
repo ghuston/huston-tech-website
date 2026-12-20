@@ -1,7 +1,7 @@
 {
   "path": "/",
-  "title": "Huston Logic | Personal Software and Websites for Small Businesses",
-  "description": "I build websites and AI-run systems for small businesses, starting with sales follow-up you run by talking. Checked the way a big software team would. Handed over whenever you ask.",
+  "title": "Huston Logic | Small Business Websites You Can Change Yourself",
+  "description": "I build your website fast with AI, and you change it yourself by tapping or talking. Hosted and looked after by two real people. A website is $750 right now, plus hosting from $17 a month.",
   "status": "live",
   "menu": {
     "label": "Say hello ↘",
@@ -16,116 +16,69 @@
       "type": "home-hero",
       "anchor": "hero",
       "content": {
-        "eyebrow": "Hi, I'm Grant. Personal software and AI acceleration for small businesses.",
-        "line1": "For the parts of the job",
-        "line2": "you never signed up for.",
-        "subhead": "I build the systems that handle them, starting with sales follow-up you run by talking to your phone. I host it for you, and it changes when you tell it to.",
-        "supportingLine": "AI-accelerated, checked by hand.",
-        "cta": {
+        "eyebrow": "Websites and business apps for small businesses",
+        "line1": "A website you can change yourself.",
+        "line2": "Looked after by two real people.",
+        "subhead": "I build your site fast with AI. You change it by tapping or talking. I host it and check every change before it goes live.",
+        "priceLine": "A website is $750 right now, plus hosting from $17 a month.",
+        "tryButton": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "bookButton": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
         },
-        "installLink": {
-          "label": "See what I'm installing now ↘",
-          "href": "/#installing"
+        "photo": {
+          "src": "/images/people/grant-and-anaise-beach-square.webp",
+          "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
         },
-        "stack": {
-          "ariaLabel": "The owner's board in front, with a new follow-up for Dana. Around it: the spoken note that created it, a brief before the next call, and a rule added by asking.",
-          "board": {
-            "heading": "Today",
-            "rows": [
-              {
-                "name": "Dana Ortiz",
-                "detail": "Quote, three units",
-                "status": "Due Fri",
-                "highlighted": true
-              },
-              {
-                "name": "R. Alvarez",
-                "detail": "Proposal, no reply yet",
-                "status": "Nudge",
-                "highlighted": false
-              },
-              {
-                "name": "Kim Lee",
-                "detail": "Call back",
-                "status": "Today",
-                "highlighted": false
-              }
-            ]
-          },
-          "say": {
-            "tag": "You say, after the call",
-            "said": "Just talked to Dana. She wants a quote for three units by Friday."
-          },
-          "brief": {
-            "tag": "Before your next call",
-            "name": "Dana Ortiz",
-            "time": "2:00 pm",
-            "line": "Wants three units. Quote due Friday."
-          },
-          "rule": {
-            "tag": "A rule you added by asking",
-            "rule": "Nudge me three days after any proposal with no reply.",
-            "undo": "Don't like it? “Undo that.”"
-          },
-          "chip": {
-            "figure": "Notes saved",
-            "text": "Follow-up set for Friday"
-          }
-        }
+        "caption": "Grant and Anaise Huston",
+        "captionLine": "Grant builds it. Anaise designs it and checks it."
       }
     },
     {
-      "type": "home-installing",
-      "anchor": "installing",
+      "type": "home-samples",
+      "anchor": "samples",
       "content": {
-        "eyebrow": "What I'm installing now",
-        "heading": "A sales follow-up system you run by talking.",
-        "pairs": [
-          {
-            "said": "“Just talked to Dana. She wants a quote for three units by Friday.”",
-            "result": "Notes saved. Follow-up set for Friday."
-          },
-          {
-            "said": "“Who do I need to talk to today?”",
-            "result": "A short list, with what was said last time."
-          },
-          {
-            "said": "“From now on, nudge me three days after any proposal with no reply.”",
-            "result": "The rule is added, in plain English. Changed your mind? “Undo that.”"
-          }
-        ],
-        "screens": [
-          {
-            "image": {
-              "src": "/images/work/pipeline-today.webp",
-              "alt": "The Today screen of the follow-up app, with demo data"
-            },
-            "label": "Today"
-          },
-          {
-            "image": {
-              "src": "/images/work/pipeline-pipeline.webp",
-              "alt": "The Pipeline screen of the follow-up app, with demo data"
-            },
-            "label": "Pipeline"
-          },
-          {
-            "image": {
-              "src": "/images/work/pipeline-brief.webp",
-              "alt": "The Brief screen of the follow-up app, with demo data"
-            },
-            "label": "Brief"
-          }
-        ],
-        "screensLabel": "App screens, demo data",
-        "screensNote": "Demo data",
-        "line": "I set it up, host it for you, and tune it for 30 days. Your data stays yours, and if you ever want to run it yourself, I hand it all over.",
+        "heading": "Six sample sites, each with its own look.",
+        "line": "I built these for made-up businesses to show the work. Open one, look around, then try editing it.",
         "link": {
-          "label": "See how the install works →",
-          "href": "/business-apps"
-        }
+          "label": "See the sample sites →",
+          "href": "/demos"
+        },
+        "items": [
+          {
+            "name": "Same Side Couples Therapy",
+            "trade": "Couples therapy in Costa Mesa",
+            "href": "/demos/therapy"
+          },
+          {
+            "name": "Longhand Strength",
+            "trade": "A small-group strength studio in Costa Mesa",
+            "href": "/demos/fitness"
+          },
+          {
+            "name": "Fieldnote Civil",
+            "trade": "Civil engineering in Santa Ana",
+            "href": "/demos/engineering"
+          },
+          {
+            "name": "Harbor & Oak Floors and Remodeling",
+            "trade": "Floors, kitchens and baths in Orange",
+            "href": "/demos/home-services"
+          },
+          {
+            "name": "Overprint Studio",
+            "trade": "Print workshops in Laguna Beach",
+            "href": "/demos/workshops"
+          },
+          {
+            "name": "Navel & Rye Bakehouse",
+            "trade": "A cafe and bakery in Fullerton",
+            "href": "/demos/bakery"
+          }
+        ]
       }
     },
     {
@@ -134,15 +87,15 @@
         "label": "Two ways to start",
         "doors": [
           {
-            "name": "Accelerated Websites",
-            "line": "Custom-designed, AI-accelerated, owned by you. Want something changed? Say it in a sentence. It's checked before it goes live.",
+            "name": "Websites you can change yourself",
+            "line": "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
             "button": "Start a website →",
             "href": "/contact?topic=website"
           },
           {
-            "name": "AI-Centric System Redesign",
-            "line": "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
-            "button": "See the system →",
+            "name": "Business apps set up for you",
+            "line": "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
+            "button": "See business apps →",
             "href": "/business-apps"
           }
         ],
@@ -236,8 +189,8 @@
         "callout": "I broke each automatic check on purpose to prove it blocks a bad change. Five tries, five blocked.",
         "points": [
           {
-            "title": "You work with me.",
-            "body": "The person on the call is the person doing the work."
+            "title": "A real person answers.",
+            "body": "When something breaks, you reach one of the two people who built it."
           },
           {
             "title": "You see the price first.",
@@ -304,16 +257,41 @@
       "type": "home-about",
       "anchor": "about-teaser",
       "content": {
-        "photo": {
-          "src": "/images/grant-huston.webp",
-          "alt": "Grant Huston"
-        },
-        "heading": "Hi, I'm Grant.",
-        "body": "I've spent my career where software meets business, as an application developer, business analyst and software consultant. I started Huston Logic to bring small businesses into the AI age, one useful system at a time.",
+        "portraits": [
+          {
+            "image": {
+              "src": "/images/people/grant-huston-patio-400.webp",
+              "alt": "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/people/anaise-huston-400.webp",
+              "alt": "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA"
+            }
+          }
+        ],
+        "heading": "Hi, I'm Grant. This is Anaise.",
+        "body": "I do the building, the software and the business apps. Anaise, my wife, does the design, the ads and the quality checks. We're a couple using our skills to help small businesses.",
         "link": {
-          "label": "More about me →",
+          "label": "More about Grant and Anaise →",
           "href": "/about"
         }
+      }
+    },
+    {
+      "type": "latest-posts",
+      "variant": "list",
+      "content": {
+        "heading": "From the blog",
+        "count": 3
+      }
+    },
+    {
+      "type": "blog-link",
+      "content": {
+        "label": "Read the blog →",
+        "href": "/blog"
       }
     },
     {

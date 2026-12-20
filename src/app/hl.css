@@ -907,6 +907,142 @@
     font-style: normal;
     overflow-wrap: anywhere;
   }
+
+  /* Home sample cards: the picture lifts 2px on hover and focus (the compact-door lift, §9.1 #8). */
+  .hl-sample-pic {
+    transition: transform var(--duration-feedback) var(--hl-ease);
+  }
+
+  .hl-sample:is(:hover, :focus-visible) .hl-sample-pic {
+    transform: translateY(-2px);
+  }
+
+  /* ---- Home first screen, direction C: the headline, the photo of both owners in the logo's ring, the pitch ----
+     Phone and tablet: headline, photo, pitch in one column. From 1101px: the photo spans both rows on the right. */
+  .hl-duo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "photo" "body";
+    row-gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 56px;
+  }
+
+  .hl-duo-head {
+    grid-area: head;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hl-duo-body {
+    grid-area: body;
+    position: relative;
+    z-index: 2;
+    margin-top: 6px;
+  }
+
+  .hl-duo {
+    grid-area: photo;
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .hl-duo .hl-ringbg {
+    z-index: -1;
+  }
+
+  .hl-duo-photo {
+    position: relative;
+    aspect-ratio: 7 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--hl-tint);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hl-duo-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hl-duo-caption {
+    position: relative;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 768px) {
+    .hl-duo-grid {
+      row-gap: 28px;
+      padding-top: 40px;
+      padding-bottom: 72px;
+    }
+
+    .hl-duo {
+      justify-self: center;
+    }
+
+    .hl-duo-photo {
+      aspect-ratio: 3 / 2;
+    }
+
+    .hl-duo .hl-ringbg {
+      left: auto;
+      right: -90px;
+      top: -70px;
+      width: 440px;
+      height: 440px;
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 1101px) {
+    .hl-duo-grid {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      grid-template-areas: "head photo" "body photo";
+      grid-template-rows: auto auto;
+      column-gap: 48px;
+      row-gap: 0;
+      align-content: center;
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+
+    .hl-duo-head {
+      align-self: end;
+    }
+
+    .hl-duo-body {
+      align-self: start;
+      margin-top: 26px;
+    }
+
+    .hl-duo {
+      align-self: center;
+      justify-self: stretch;
+      max-width: none;
+    }
+
+    .hl-duo-photo {
+      aspect-ratio: 4 / 5;
+    }
+
+    .hl-duo-photo img {
+      object-position: 40% 50%;
+    }
+
+    .hl-duo .hl-ringbg {
+      left: 50%;
+      right: auto;
+      top: 50%;
+      width: 780px;
+      height: 780px;
+      margin: -410px 0 0 -390px;
+    }
+  }
 }
 
 /* Phones: the doors stack and do not swing (§7.8, §10). */
@@ -1352,6 +1488,16 @@
     width: 440px;
     height: 440px;
     margin: 0;
+  }
+}
+
+/* Phones, first screen: the ring peeks out behind the photo's top-right corner (the stage rule above is for the old stack). */
+@media (max-width: 767px) {
+  .hl-duo .hl-ringbg {
+    right: -64px;
+    top: -52px;
+    width: 340px;
+    height: 340px;
   }
 }
 

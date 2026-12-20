@@ -165,13 +165,15 @@ Each section below is one block you can place on a page. The list says what each
 - **Events**: The upcoming events from your Events collection, soonest first, each with its day, time, place and a short description. Events that have passed leave the list when the site is next published. Add events in the collection; this block shows them. (You can choose a look: **list**, one row per event, divided by soft lines, with its day and time above its name, place and description; **cards**, the events are cards in a grid, each with its day and time, name, place and description.)
 - **The top of the page**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
-- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, and a photo of the two owners with a caption.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
 - **The editing demo videos**: A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
 - **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
-- **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
+- **The two of us**: Two portraits side by side, a heading, one paragraph and a link to the About page.
+- **Sample sites on Home**: A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.
+- **Link to the blog**: One link, set right under a list of the newest posts, to the page that holds all of them.
 - **The contact form and booking**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 - **What happens next**: A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.
 - **The privacy statement**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.

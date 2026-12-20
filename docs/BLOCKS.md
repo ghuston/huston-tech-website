@@ -1438,13 +1438,13 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 
 ## The top of Home (`home-hero`)
 
-The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, and a photo of the two owners with a caption.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Text on the left, the card stack on the right (below it on phones), with a green glow behind the stack.
+- `default` (default): Text on the left, the photo on the right inside the logo's ring (under the headline on phones), with a green glow behind it.
 
 **Fields** (inside `content`):
 
@@ -1454,35 +1454,14 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | `line1` | Headline, line 1 (first voice) | yes | up to 60 characters |
 | `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
 | `subhead` | Pitch under the headline | yes | up to 320 characters |
-| `supportingLine` | One line of reassurance | yes | up to 60 characters |
-| `cta` | Call button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `installLink` | Link beside the button. Usually jumps to a section of Home, written #name. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `stack` | The card stack. All names on the cards are invented stand-ins; no real person's data. | yes | a group of fields |
-| `stack.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
-| `stack.board` | The owner's board | yes | a group of fields |
-| `stack.board.heading` | Board heading | yes | up to 30 characters |
-| `stack.board.rows` | Board rows | yes | 1 to 4 items |
-| `stack.board.rows[].name` | Name | yes | up to 40 characters |
-| `stack.board.rows[].detail` | Detail | yes | up to 60 characters |
-| `stack.board.rows[].status` | Status | yes | up to 20 characters |
-| `stack.board.rows[].highlighted` | Highlighted row | yes | yes or no |
-| `stack.say` | The spoken note | yes | a group of fields |
-| `stack.say.tag` | Label | yes | up to 40 characters |
-| `stack.say.said` | What is said | yes | up to 160 characters |
-| `stack.brief` | The brief before the next call | yes | a group of fields |
-| `stack.brief.tag` | Label | yes | up to 40 characters |
-| `stack.brief.name` | Name | yes | up to 40 characters |
-| `stack.brief.time` | Time | yes | up to 20 characters |
-| `stack.brief.line` | Line | yes | up to 80 characters |
-| `stack.rule` | The rule added by asking | yes | a group of fields |
-| `stack.rule.tag` | Label | yes | up to 40 characters |
-| `stack.rule.rule` | The rule | yes | up to 120 characters |
-| `stack.rule.undo` | The undo line | yes | up to 80 characters |
-| `stack.chip` | The chip | yes | a group of fields |
-| `stack.chip.figure` | Figure | yes | up to 30 characters |
-| `stack.chip.text` | Words after the figure | yes | up to 60 characters |
+| `priceLine` | Price line | yes | up to 100 characters |
+| `tryButton` | Main button (opens the editor). Shows only in a build that carries try-it mode; otherwise the booking button takes its place. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `bookButton` | Booking link. @booking is the site's booking link. Without try-it mode it becomes the main button. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `photo` | Photo of the two of you. Drawn square on a wide screen and wide on a phone. The site keeps a smaller copy of each size (src/site-blocks/photos.ts). | yes | a picture under /images/ with real alt text, shape 1:1 |
+| `caption` | Caption under the photo | yes | up to 60 characters |
+| `captionLine` | Line under the caption | yes | up to 100 characters |
 
-**Motion:** No entrance motion. Keeps this site's own headline rise and stack motion (STYLE-GUIDE §5, §9); the first block never waits on scroll.
+**Motion:** No entrance motion. Keeps this site's own headline rise and the ring's dot travelling once on load (STYLE-GUIDE §5, §9); the first block never waits on scroll.
 
 **Example:**
 
@@ -1492,48 +1471,21 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
   "line1": "A first line in the heading voice",
   "line2": "and a second in the other.",
   "subhead": "Two sentences that say what you build and how it works for the client.",
-  "supportingLine": "One short line of reassurance.",
-  "cta": {
+  "priceLine": "One line about the price.",
+  "tryButton": {
+    "label": "Try editing this site →",
+    "href": "/?try-it"
+  },
+  "bookButton": {
     "label": "Book a free 20-minute call →",
     "href": "@booking"
   },
-  "installLink": {
-    "label": "See what I'm working on ↘",
-    "href": "/#installing"
+  "photo": {
+    "src": "/images/people/grant-and-anaise-beach-square.webp",
+    "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
   },
-  "stack": {
-    "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
-    "board": {
-      "heading": "Today",
-      "rows": [
-        {
-          "name": "Dana Ortiz",
-          "detail": "Quote, three units",
-          "status": "Due Fri",
-          "highlighted": true
-        }
-      ]
-    },
-    "say": {
-      "tag": "You say",
-      "said": "Just talked to Dana. She wants a quote by Friday."
-    },
-    "brief": {
-      "tag": "Before your next call",
-      "name": "Dana Ortiz",
-      "time": "2:00 pm",
-      "line": "Wants three units."
-    },
-    "rule": {
-      "tag": "A rule you added",
-      "rule": "Nudge me three days after any proposal.",
-      "undo": "Don't like it? “Undo that.”"
-    },
-    "chip": {
-      "figure": "Notes saved",
-      "text": "Follow-up set for Friday"
-    }
-  }
+  "caption": "Grant and Anaise Huston",
+  "captionLine": "Grant builds it. Anaise designs it and checks it."
 }
 ```
 
@@ -1840,43 +1792,131 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 }
 ```
 
-## About me, in short (`home-about`)
+## The two of us (`home-about`)
 
-The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
+Two portraits side by side, a heading, one paragraph and a link to the About page.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Headshot on the left, words on the right (stacked on phones); the rust dot travels the ring once in view.
+- `default` (default): The portraits on the left, words on the right (portraits first on phones).
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `photo` | Photo. Cropped to a circle inside the logo ring. | yes | a picture under /images/ with real alt text, shape 1:1 |
+| `portraits` | Portraits. Shown side by side, the second one a little lower. | yes | 1 to 2 items |
+| `portraits[].image` | Portrait | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 400 characters |
 | `link` | Link | yes | a group of fields |
 | `link.label` | Link text | yes | up to 40 characters |
 | `link.href` | Link | yes | a link (see Page rules) |
 
-**Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the ring's dot travels once in view.
+**Motion:** No entrance motion. No motion here: the first screen holds this page's one moment of the two of us.
 
 **Example:**
 
 ```json
 {
-  "photo": {
-    "src": "/images/examples/window-light.jpg",
-    "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
-  },
+  "portraits": [
+    {
+      "image": {
+        "src": "/images/examples/window-light.jpg",
+        "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      }
+    },
+    {
+      "image": {
+        "src": "/images/examples/window-light.jpg",
+        "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      }
+    }
+  ],
   "heading": "Hi, I'm Grant.",
   "body": "Two sentences about who I am and why I started the business.",
   "link": {
     "label": "More about me →",
     "href": "/about"
   }
+}
+```
+
+## Sample sites on Home (`home-samples`)
+
+A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A grid of sample pages, two across on a phone and three across on a wide screen; the whole card is one link.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `line` | Line under the heading | yes | up to 200 characters |
+| `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `items` | Sample sites. The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews). | yes | 2 to 6 items |
+| `items[].name` | Business name | yes | up to 60 characters |
+| `items[].trade` | What it is, in a few words | yes | up to 60 characters |
+| `items[].href` | Sample site | yes | a link (see Page rules) |
+
+**Motion:** No entrance motion. This section has no motion of its own (STYLE-GUIDE §9.4); the cards lift a little on hover and focus.
+
+**Example:**
+
+```json
+{
+  "heading": "Sample sites, each with its own look.",
+  "line": "One line that says what the samples are.",
+  "link": {
+    "label": "See the sample sites →",
+    "href": "/demos"
+  },
+  "items": [
+    {
+      "name": "Example Business",
+      "trade": "A made-up trade",
+      "href": "/demos/therapy"
+    },
+    {
+      "name": "Another Business",
+      "trade": "Another made-up trade",
+      "href": "/demos/fitness"
+    }
+  ]
+}
+```
+
+## Link to the blog (`blog-link`)
+
+One link, set right under a list of the newest posts, to the page that holds all of them.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A text link with an arrow, left-aligned, close under the section above it.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `label` | Link text | yes | up to 40 characters |
+| `href` | Link address. Written as /blog. | yes | up to 80 characters |
+
+**Motion:** No entrance motion. A single link; no motion.
+
+**Example:**
+
+```json
+{
+  "label": "Read the blog →",
+  "href": "/blog"
 }
 ```
 
