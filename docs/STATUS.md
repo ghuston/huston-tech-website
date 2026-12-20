@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
+Updated 2026-12-20 (the sample-sites run: #118 and #119 are merged; the bakery pull request is open with auto-merge queued).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
@@ -26,7 +26,8 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** all 30 slots are placed (2026-12-19: the four blog posts and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass, in a chat at Grant's Mac.
+- **Photos:** the 30 earlier slots are placed (2026-12-19; sources in `docs/photo-log.md`). The two new sample sites add 12 empty slots (six each), listed with search words in `docs/demo-photos.md`; each shows a designed placeholder until placed, in a chat at Grant's Mac (the place-site-photos skill).
+- **Sample sites:** six at `/demos`: the first four, Overprint Studio (print workshops in Laguna Beach; a class booking and a gift certificate purchase run in the browser to a confirmation, nothing charged or sent) and Navel & Rye Bakehouse (a cafe and bakery in Fullerton; today's bake on a ticket rail, the menu with prices, an order-ahead form that sends nothing). Each has its design direction in `docs/demos.md`. Try-it mode now keeps a sample's footer at the bottom (#119).
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
@@ -93,7 +94,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos:** done on 2026-12-19. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos.
+14. **Photos for the two new sample sites:** fill the 12 empty slots (`docs/demo-photos.md`, groups `workshops` and `bakery`) with the place-site-photos skill at your Mac, then rerun `npm run demos:previews` so their /demos cards show the photos. Approve the two sites' words (written in the run, made-up businesses).
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
@@ -109,6 +110,7 @@ In order:
 17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
 18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
+20. **Optional, Harbor & Oak sample:** its hero headline fades in from invisible, so local Lighthouse scores its performance 0.84 (the page is not in the CI audit). The bakery had the same and now rises without fading (1.00); the same small CSS change would fix it.
 
 ## For the master
 
@@ -121,23 +123,22 @@ In order:
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
-- hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent); Insights is retired and its address goes to the blog.
+- hustonlogic.com has a blog and six sample sites for made-up businesses at /demos (not indexed, nothing sent or charged), including a class-booking studio and a bakery; Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: photos placed (2026-12-19)
+## Last run: two new sample sites (2026-12-20)
 
-A chat session with Grant at his Mac, one pull request.
-- All 30 photo slots are placed: 9 across the four blog posts and 21 across the four sample sites. Each photo page was opened in
-  Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
-- Of the first 24, seven have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
-  three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).
-- Alt text on thirteen slots now says what the photo shows. `docs/photo-log.md` holds each source and photographer.
-- Not done here: `npm run demos:previews` (this session cannot build), so the /demos cards still show the old previews.
+An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
+- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
+- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
+- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
+- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
+- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 25 minutes |
-| Commits | 1 |
-| Time in checks | about 2 minutes (check:fast; the build runs in CI) |
-| Time waiting on CI | in the pull request (auto-merge queued) |
+| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
+| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
+| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
+| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
