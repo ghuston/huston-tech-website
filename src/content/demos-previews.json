@@ -22,5 +22,11 @@
     "width": 1280,
     "height": 1800,
     "srcSmall": "/images/demos-index/therapy-640.webp"
+  },
+  "workshops": {
+    "src": "/images/demos-index/workshops.webp",
+    "width": 1280,
+    "height": 1800,
+    "srcSmall": "/images/demos-index/workshops-640.webp"
   }
 }
