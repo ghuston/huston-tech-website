@@ -1,7 +1,7 @@
 {
   "path": "/",
-  "title": "Huston Logic | Personal Software and Websites for Small Businesses",
-  "description": "I build websites and AI-run systems for small businesses, starting with sales follow-up you run by talking. Checked the way a big software team would. Handed over whenever you ask.",
+  "title": "Huston Logic | Small Business Websites You Can Change Yourself",
+  "description": "I build your website fast with AI, and you change it yourself by tapping or talking. Hosted and looked after by two real people. A website is $750 right now, plus hosting from $17 a month.",
   "status": "live",
   "menu": {
     "label": "Say hello ↘",
@@ -16,140 +16,99 @@
       "type": "home-hero",
       "anchor": "hero",
       "content": {
-        "eyebrow": "Hi, I'm Grant. Personal software and AI acceleration for small businesses.",
-        "line1": "For the parts of the job",
-        "line2": "you never signed up for.",
-        "subhead": "I build the systems that handle them, starting with sales follow-up you run by talking to your phone. I host it for you, and it changes when you tell it to.",
-        "supportingLine": "AI-accelerated, checked by hand.",
-        "cta": {
+        "eyebrow": "Websites and business apps for small businesses",
+        "line1": "A website you can change yourself.",
+        "line2": "Looked after by two real people.",
+        "subhead": "I build your site fast with AI. You change it by tapping or talking. I host it and check every change before it goes live.",
+        "priceLine": "A website is $750 right now, plus hosting from $17 a month.",
+        "tryButton": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "bookLink": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
         },
-        "installLink": {
-          "label": "See what I'm installing now ↘",
-          "href": "/#installing"
-        },
+        "credit": "Grant and Anaise Huston",
         "stack": {
-          "ariaLabel": "The owner's board in front, with a new follow-up for Dana. Around it: the spoken note that created it, a brief before the next call, and a rule added by asking.",
-          "board": {
-            "heading": "Today",
-            "rows": [
-              {
-                "name": "Dana Ortiz",
-                "detail": "Quote, three units",
-                "status": "Due Fri",
-                "highlighted": true
-              },
-              {
-                "name": "R. Alvarez",
-                "detail": "Proposal, no reply yet",
-                "status": "Nudge",
-                "highlighted": false
-              },
-              {
-                "name": "Kim Lee",
-                "detail": "Call back",
-                "status": "Today",
-                "highlighted": false
-              }
-            ]
+          "ariaLabel": "One edit, start to finish, on a stand-in shop called Corner Loaf. Before: the page says Open Saturday 8 to 12. You say: Change Saturday to 9 to 2. After: the page says Open Saturday 9 to 2. Then it is marked accessibility checked and security checked, and it is live.",
+          "shop": "Corner Loaf",
+          "before": {
+            "tag": "Before",
+            "line": "Open Saturday 8 to 12"
           },
           "say": {
-            "tag": "You say, after the call",
-            "said": "Just talked to Dana. She wants a quote for three units by Friday."
+            "tag": "You say",
+            "said": "Change Saturday to 9 to 2."
           },
-          "brief": {
-            "tag": "Before your next call",
-            "name": "Dana Ortiz",
-            "time": "2:00 pm",
-            "line": "Wants three units. Quote due Friday."
+          "after": {
+            "tag": "After",
+            "line": "Open Saturday 9 to 2"
           },
-          "rule": {
-            "tag": "A rule you added by asking",
-            "rule": "Nudge me three days after any proposal with no reply.",
-            "undo": "Don't like it? “Undo that.”"
-          },
-          "chip": {
-            "figure": "Notes saved",
-            "text": "Follow-up set for Friday"
-          }
+          "checks": [
+            {
+              "text": "Accessibility checked"
+            },
+            {
+              "text": "Security checked"
+            }
+          ],
+          "live": "Live"
         }
       }
     },
     {
-      "type": "home-installing",
-      "anchor": "installing",
+      "type": "home-why",
+      "anchor": "why",
       "content": {
-        "eyebrow": "What I'm installing now",
-        "heading": "A sales follow-up system you run by talking.",
-        "pairs": [
+        "eyebrow": "Why hire me",
+        "line1": "Anyone can vibe-code an app these days.",
+        "line2": "Here's why you'd still hire me.",
+        "body": "You could build this yourself with AI, and the first version would probably work. The hard part is knowing it still works next month, on a slow phone, after an update nobody noticed. So nothing I build goes live until it passes the checks a big software team would run. I can't skip them either.",
+        "stops": [
           {
-            "said": "“Just talked to Dana. She wants a quote for three units by Friday.”",
-            "result": "Notes saved. Follow-up set for Friday."
+            "title": "It builds clean.",
+            "line": "On a fresh machine, not only my laptop."
           },
           {
-            "said": "“Who do I need to talk to today?”",
-            "result": "A short list, with what was said last time."
+            "title": "Everyone can use it.",
+            "line": "Every page scanned for accessibility, at phone and desktop size."
           },
           {
-            "said": "“From now on, nudge me three days after any proposal with no reply.”",
-            "result": "The rule is added, in plain English. Changed your mind? “Undo that.”"
+            "title": "It's fast, and Google can read it.",
+            "line": "Audited as a mid-range phone on a slow connection."
+          },
+          {
+            "title": "The building blocks are safe.",
+            "line": "Every outside package checked against known vulnerabilities."
+          },
+          {
+            "title": "The code is safe.",
+            "line": "Scanned for the patterns attackers look for."
+          },
+          {
+            "title": "I've tried to break it.",
+            "line": "By hand, on a phone and with a keyboard."
+          },
+          {
+            "title": "Then it goes live."
           }
         ],
-        "screens": [
+        "callout": "I broke each automatic check on purpose to prove it blocks a bad change. Five tries, five blocked.",
+        "points": [
           {
-            "image": {
-              "src": "/images/work/pipeline-today.webp",
-              "alt": "The Today screen of the follow-up app, with demo data"
-            },
-            "label": "Today"
+            "title": "A real person answers.",
+            "body": "When something breaks, you reach one of the two people who built it."
           },
           {
-            "image": {
-              "src": "/images/work/pipeline-pipeline.webp",
-              "alt": "The Pipeline screen of the follow-up app, with demo data"
-            },
-            "label": "Pipeline"
+            "title": "You see the price first.",
+            "body": "Fixed, and agreed in writing before I start."
           },
           {
-            "image": {
-              "src": "/images/work/pipeline-brief.webp",
-              "alt": "The Brief screen of the follow-up app, with demo data"
-            },
-            "label": "Brief"
+            "title": "It's yours.",
+            "body": "Your domain, email and data stay in your name. Ask, and I hand everything over."
           }
-        ],
-        "screensLabel": "App screens, demo data",
-        "screensNote": "Demo data",
-        "line": "I set it up, host it for you, and tune it for 30 days. Your data stays yours, and if you ever want to run it yourself, I hand it all over.",
-        "link": {
-          "label": "See how the install works →",
-          "href": "/business-apps"
-        }
-      }
-    },
-    {
-      "type": "home-doors",
-      "content": {
-        "label": "Two ways to start",
-        "doors": [
-          {
-            "name": "Accelerated Websites",
-            "line": "Custom-designed, AI-accelerated, owned by you. Want something changed? Say it in a sentence. It's checked before it goes live.",
-            "button": "Start a website →",
-            "href": "/contact?topic=website"
-          },
-          {
-            "name": "AI-Centric System Redesign",
-            "line": "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
-            "button": "See the system →",
-            "href": "/business-apps"
-          }
-        ],
-        "tryLink": {
-          "label": "Try editing this site →",
-          "href": "/?try-it"
-        }
+        ]
       }
     },
     {
@@ -197,55 +156,93 @@
       }
     },
     {
-      "type": "home-why",
-      "anchor": "why",
+      "type": "home-doors",
       "content": {
-        "eyebrow": "Why hire me",
-        "line1": "Anyone can vibe-code an app these days.",
-        "line2": "Here's why you'd still hire me.",
-        "body": "You could build this yourself with AI, and the first version would probably work. The hard part is knowing it still works next month, on a slow phone, after an update nobody noticed. So nothing I build goes live until it passes the checks a big software team would run. I can't skip them either.",
-        "stops": [
+        "label": "Two ways to start",
+        "doors": [
           {
-            "title": "It builds clean.",
-            "line": "On a fresh machine, not only my laptop."
+            "name": "Websites you can change yourself",
+            "line": "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
+            "button": "Start a website →",
+            "href": "/contact?topic=website"
           },
           {
-            "title": "Everyone can use it.",
-            "line": "Every page scanned for accessibility, at phone and desktop size."
-          },
-          {
-            "title": "It's fast, and Google can read it.",
-            "line": "Audited as a mid-range phone on a slow connection."
-          },
-          {
-            "title": "The building blocks are safe.",
-            "line": "Every outside package checked against known vulnerabilities."
-          },
-          {
-            "title": "The code is safe.",
-            "line": "Scanned for the patterns attackers look for."
-          },
-          {
-            "title": "I've tried to break it.",
-            "line": "By hand, on a phone and with a keyboard."
-          },
-          {
-            "title": "Then it goes live."
+            "name": "Business apps set up for you",
+            "line": "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
+            "button": "See business apps →",
+            "href": "/business-apps"
           }
         ],
-        "callout": "I broke each automatic check on purpose to prove it blocks a bad change. Five tries, five blocked.",
-        "points": [
+        "tryLink": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        }
+      }
+    },
+    {
+      "type": "home-samples",
+      "anchor": "samples",
+      "content": {
+        "heading": "Six sample sites, each with its own look.",
+        "line": "I built these for made-up businesses to show the work. Open one, look around, then try editing it.",
+        "link": {
+          "label": "See the sample sites →",
+          "href": "/demos"
+        },
+        "items": [
           {
-            "title": "You work with me.",
-            "body": "The person on the call is the person doing the work."
+            "name": "Same Side Couples Therapy",
+            "trade": "Couples therapy in Costa Mesa",
+            "image": {
+              "src": "/images/demos-index/therapy-640.webp",
+              "alt": "Screenshot of the Same Side Couples Therapy sample site's home page"
+            },
+            "href": "/demos/therapy"
           },
           {
-            "title": "You see the price first.",
-            "body": "Fixed, and agreed in writing before I start."
+            "name": "Longhand Strength",
+            "trade": "A small-group strength studio in Costa Mesa",
+            "image": {
+              "src": "/images/demos-index/fitness-640.webp",
+              "alt": "Screenshot of the Longhand Strength sample site's home page"
+            },
+            "href": "/demos/fitness"
           },
           {
-            "title": "It's yours.",
-            "body": "Your domain, email and data stay in your name. Ask, and I hand everything over."
+            "name": "Fieldnote Civil",
+            "trade": "Civil engineering in Santa Ana",
+            "image": {
+              "src": "/images/demos-index/engineering-640.webp",
+              "alt": "Screenshot of the Fieldnote Civil sample site's home page"
+            },
+            "href": "/demos/engineering"
+          },
+          {
+            "name": "Harbor & Oak Floors and Remodeling",
+            "trade": "Floors, kitchens and baths in Orange",
+            "image": {
+              "src": "/images/demos-index/home-services-640.webp",
+              "alt": "Screenshot of the Harbor & Oak Floors and Remodeling sample site's home page"
+            },
+            "href": "/demos/home-services"
+          },
+          {
+            "name": "Overprint Studio",
+            "trade": "Print workshops in Laguna Beach",
+            "image": {
+              "src": "/images/demos-index/workshops-640.webp",
+              "alt": "Screenshot of the Overprint Studio sample site's home page"
+            },
+            "href": "/demos/workshops"
+          },
+          {
+            "name": "Navel & Rye Bakehouse",
+            "trade": "A cafe and bakery in Fullerton",
+            "image": {
+              "src": "/images/demos-index/bakery-640.webp",
+              "alt": "Screenshot of the Navel & Rye Bakehouse sample site's home page"
+            },
+            "href": "/demos/bakery"
           }
         ]
       }
@@ -305,14 +302,27 @@
       "anchor": "about-teaser",
       "content": {
         "photo": {
-          "src": "/images/grant-huston.webp",
-          "alt": "Grant Huston"
+          "src": "/images/people/grant-and-anaise-beach.webp",
+          "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
         },
-        "heading": "Hi, I'm Grant.",
-        "body": "I've spent my career where software meets business, as an application developer, business analyst and software consultant. I started Huston Logic to bring small businesses into the AI age, one useful system at a time.",
+        "heading": "Hi, I'm Grant. This is Anaise.",
+        "body": "I do the building, the software and the business apps. Anaise, my wife, does the design, the ads and the quality checks. We're a couple using our skills to help small businesses.",
         "link": {
-          "label": "More about me →",
+          "label": "More about Grant and Anaise →",
           "href": "/about"
+        }
+      }
+    },
+    {
+      "type": "latest-posts",
+      "variant": "list",
+      "anchor": "blog",
+      "content": {
+        "heading": "From the blog",
+        "count": 3,
+        "action": {
+          "label": "Read the blog →",
+          "href": "/blog"
         }
       }
     },

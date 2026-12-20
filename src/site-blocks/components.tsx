@@ -9,6 +9,7 @@ import { TryShowcaseBlock } from "./try-showcase/TryShowcaseBlock";
 import { HomeWhyBlock } from "./home-why/HomeWhyBlock";
 import { HomeProofBlock } from "./home-proof/HomeProofBlock";
 import { HomeAboutBlock } from "./home-about/HomeAboutBlock";
+import { HomeSamplesBlock } from "./home-samples/HomeSamplesBlock";
 import { ContactPanelBlock } from "./contact-panel/ContactPanelBlock";
 import { ContactNextBlock } from "./contact-next/ContactNextBlock";
 import { PrivacyTextBlock } from "./privacy-text/PrivacyTextBlock";
@@ -42,6 +43,7 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "home-why": HomeWhyBlock,
   "home-proof": HomeProofBlock,
   "home-about": HomeAboutBlock,
+  "home-samples": HomeSamplesBlock,
   "contact-panel": ContactPanelBlock,
   "contact-next": ContactNextBlock,
   "privacy-text": PrivacyTextBlock,

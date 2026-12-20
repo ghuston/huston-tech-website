@@ -27,10 +27,10 @@
   --duration-pan: 6s;
   --duration-art-draw: 1.1s;
   --delay-say: 0.25s;
-  --delay-row: 0.37s;
-  --delay-brief: 0.49s;
-  --delay-rule: 0.61s;
-  --delay-chip: 1.1s;
+  --delay-after: 0.9s;
+  --delay-check-1: 1.5s;
+  --delay-check-2: 1.85s;
+  --delay-live: 2.3s;
   --delay-orbit: 0.2s;
   --delay-about-orbit: 0.1s;
   --delay-tick-pairs: 0.25s;

@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
-import { Marked } from "@/edit-mode/Marked";
 import { ActionLink } from "./ActionLink";
 import { Container } from "./Container";
 import { Eyebrow } from "./Eyebrow";
 import { Glow } from "./Glow";
 import { fieldAt } from "./fieldAt";
-import { Pill } from "./Pill";
-import { CircleTick } from "./Tick";
+
+type Action = { label: string; href: string };
 
 type HeroProps = {
   content: {
@@ -14,12 +13,13 @@ type HeroProps = {
     line1: string;
     line2: string;
     subhead: string;
-    supportingLine: string;
-    /** The call button; its `href` is already resolved (`@booking` becomes the site's booking link). */
-    cta: { label: string; href: string };
-    installLink: { label: string; href: string };
+    priceLine: string;
+    /** The main button. In a build without try-it mode it is the booking link and `link` is left out. */
+    button: Action & { pointer: string };
+    link?: Action & { pointer: string };
+    credit: string;
   };
-  /** The card stack on the right (HeroStack). */
+  /** The picture on the right (HeroStack). */
   stack: ReactNode;
   /** H1 for the page's own hero; the block showcase shows further heroes as H2. */
   headingLevel?: "h1" | "h2";
@@ -28,9 +28,9 @@ type HeroProps = {
 };
 
 /**
- * The first screen (docs/STYLE-GUIDE.md §5, Revision 8): the eyebrow, H1, subhead, pill, the call button with the
- * "installing now" link beside it, and the stack. Only the H1 lines animate in the text column (CSS only, so a script
- * error can never hide them). No images here: the H1 stays the largest paint.
+ * The first screen (docs/STYLE-GUIDE.md §5, Revision 8): the eyebrow, H1 in two voices, the pitch, the price line, the
+ * main button with a link beside it, a small credit, and the picture. Only the H1 lines animate in the text column (CSS
+ * only, so a script error can never hide them). No images here: the H1 stays the largest paint.
  */
 export function Hero({ content, stack, headingLevel = "h1", pointer }: HeroProps) {
   const Heading = headingLevel;
@@ -48,14 +48,13 @@ export function Hero({ content, stack, headingLevel = "h1", pointer }: HeroProps
               {content.line2}
             </span>
           </Heading>
-          <p className="mt-6 max-w-hero-copy text-lede md:mt-6.5" {...fieldAt(pointer, "/subhead")}>{content.subhead}</p>
-          <div className="mt-5">
-            <Pill icon={<CircleTick className="size-4.5" />}><Marked mark={fieldAt(pointer, "/supportingLine")}>{content.supportingLine}</Marked></Pill>
+          <p className="mt-5 max-w-hero-copy text-lede md:mt-6.5" {...fieldAt(pointer, "/subhead")}>{content.subhead}</p>
+          <p className="mt-3 max-w-hero-copy font-ui text-label font-semibold md:mt-4" {...fieldAt(pointer, "/priceLine")}>{content.priceLine}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-1 md:mt-7.5 md:gap-y-2">
+            <ActionLink action={content.button} fallback="button" fullWidthOnMobile mark={fieldAt(pointer, `${content.button.pointer}/label`)} />
+            {content.link ? <ActionLink action={content.link} fallback="link" mark={fieldAt(pointer, `${content.link.pointer}/label`)} /> : null}
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1.5 md:mt-7.5 md:gap-y-2">
-            <ActionLink action={content.cta} fallback="button" fullWidthOnMobile mark={fieldAt(pointer, "/cta/label")} />
-            <ActionLink action={content.installLink} fallback="link" mark={fieldAt(pointer, "/installLink/label")} />
-          </div>
+          <p className="mt-3 font-ui text-small font-medium text-ink-2 md:mt-4" {...fieldAt(pointer, "/credit")}>{content.credit}</p>
         </div>
         {stack}
       </Container>

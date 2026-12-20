@@ -2086,12 +2086,12 @@
     {
       "type": "home-hero",
       "title": "The top of Home",
-      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.",
+      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn before and after of one spoken edit (said, after, checked, live).",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Text on the left, the card stack on the right (below it on phones), with a green glow behind the stack.",
+          "description": "Text on the left, the before and after on the right (below it on phones), with a green glow and the logo ring behind it.",
           "default": true
         }
       ],
@@ -2103,7 +2103,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "Keeps this site's own headline rise and stack motion (STYLE-GUIDE §5, §9); the first block never waits on scroll.",
+        "reason": "Keeps this site's own headline rise and one load moment (STYLE-GUIDE §5, §9): said, after, checks drawn, live. The first block never waits on scroll.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2138,33 +2138,40 @@
           "max": 320
         },
         {
-          "name": "supportingLine",
+          "name": "priceLine",
           "kind": "text",
-          "label": "One line of reassurance",
+          "label": "Price line",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "tryButton",
+          "kind": "action",
+          "label": "Main button (opens the editor)",
+          "help": "Shows only in a build that carries try-it mode. Without it the booking link below becomes the main button.",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "bookLink",
+          "kind": "action",
+          "label": "Booking link beside the button",
+          "help": "@booking is the site's booking link.",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "credit",
+          "kind": "text",
+          "label": "Small credit",
           "required": true,
           "max": 60
         },
         {
-          "name": "cta",
-          "kind": "action",
-          "label": "Call button",
-          "help": "@booking is the site's booking link.",
-          "required": true,
-          "labelMax": 60
-        },
-        {
-          "name": "installLink",
-          "kind": "action",
-          "label": "Link beside the button",
-          "help": "Usually jumps to a section of Home, written #name.",
-          "required": true,
-          "labelMax": 60
-        },
-        {
           "name": "stack",
           "kind": "object",
-          "label": "The card stack",
-          "help": "All names on the cards are invented stand-ins; no real person's data.",
+          "label": "The before and after",
+          "help": "All words in the picture are made-up stand-ins for an invented shop; no real business.",
           "required": true,
           "fields": [
             {
@@ -2175,126 +2182,38 @@
               "max": 300
             },
             {
-              "name": "board",
-              "kind": "object",
-              "label": "The owner's board",
+              "name": "shop",
+              "kind": "text",
+              "label": "Stand-in shop name",
               "required": true,
-              "fields": [
-                {
-                  "name": "heading",
-                  "kind": "text",
-                  "label": "Board heading",
-                  "required": true,
-                  "max": 30
-                },
-                {
-                  "name": "rows",
-                  "kind": "list",
-                  "label": "Board rows",
-                  "required": true,
-                  "items": {
-                    "min": 1,
-                    "max": 4
-                  },
-                  "of": {
-                    "kind": "object",
-                    "label": "Row",
-                    "required": true,
-                    "fields": [
-                      {
-                        "name": "name",
-                        "kind": "text",
-                        "label": "Name",
-                        "required": true,
-                        "max": 40
-                      },
-                      {
-                        "name": "detail",
-                        "kind": "text",
-                        "label": "Detail",
-                        "required": true,
-                        "max": 60
-                      },
-                      {
-                        "name": "status",
-                        "kind": "text",
-                        "label": "Status",
-                        "required": true,
-                        "max": 20
-                      },
-                      {
-                        "name": "highlighted",
-                        "kind": "boolean",
-                        "label": "Highlighted row",
-                        "required": true
-                      }
-                    ]
-                  }
-                }
-              ]
+              "max": 30
             },
             {
-              "name": "say",
+              "name": "before",
               "kind": "object",
-              "label": "The spoken note",
+              "label": "The page before",
               "required": true,
               "fields": [
                 {
                   "name": "tag",
                   "kind": "text",
                   "label": "Label",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "said",
-                  "kind": "text",
-                  "label": "What is said",
-                  "required": true,
-                  "max": 160
-                }
-              ]
-            },
-            {
-              "name": "brief",
-              "kind": "object",
-              "label": "The brief before the next call",
-              "required": true,
-              "fields": [
-                {
-                  "name": "tag",
-                  "kind": "text",
-                  "label": "Label",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "name",
-                  "kind": "text",
-                  "label": "Name",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "time",
-                  "kind": "text",
-                  "label": "Time",
                   "required": true,
                   "max": 20
                 },
                 {
                   "name": "line",
                   "kind": "text",
-                  "label": "Line",
+                  "label": "The hours line",
                   "required": true,
-                  "max": 80
+                  "max": 40
                 }
               ]
             },
             {
-              "name": "rule",
+              "name": "say",
               "kind": "object",
-              "label": "The rule added by asking",
+              "label": "The spoken change",
               "required": true,
               "fields": [
                 {
@@ -2302,45 +2221,69 @@
                   "kind": "text",
                   "label": "Label",
                   "required": true,
-                  "max": 40
+                  "max": 30
                 },
                 {
-                  "name": "rule",
+                  "name": "said",
                   "kind": "text",
-                  "label": "The rule",
+                  "label": "What is said",
                   "required": true,
-                  "max": 120
-                },
-                {
-                  "name": "undo",
-                  "kind": "text",
-                  "label": "The undo line",
-                  "required": true,
-                  "max": 80
+                  "max": 100
                 }
               ]
             },
             {
-              "name": "chip",
+              "name": "after",
               "kind": "object",
-              "label": "The chip",
+              "label": "The page after",
               "required": true,
               "fields": [
                 {
-                  "name": "figure",
+                  "name": "tag",
                   "kind": "text",
-                  "label": "Figure",
+                  "label": "Label",
                   "required": true,
-                  "max": 30
+                  "max": 20
                 },
                 {
-                  "name": "text",
+                  "name": "line",
                   "kind": "text",
-                  "label": "Words after the figure",
+                  "label": "The hours line",
                   "required": true,
-                  "max": 60
+                  "max": 40
                 }
               ]
+            },
+            {
+              "name": "checks",
+              "kind": "list",
+              "label": "The checks",
+              "required": true,
+              "items": {
+                "min": 1,
+                "max": 3
+              },
+              "of": {
+                "kind": "object",
+                "label": "Check",
+                "required": true,
+                "fields": [
+                  {
+                    "name": "text",
+                    "kind": "text",
+                    "label": "Words",
+                    "required": true,
+                    "max": 40
+                  }
+                ]
+              }
+            },
+            {
+              "name": "live",
+              "kind": "text",
+              "label": "The live chip",
+              "required": true,
+              "max": 20
             }
           ]
         }
@@ -2350,47 +2293,40 @@
         "line1": "A first line in the heading voice",
         "line2": "and a second in the other.",
         "subhead": "Two sentences that say what you build and how it works for the client.",
-        "supportingLine": "One short line of reassurance.",
-        "cta": {
+        "priceLine": "One line about the price.",
+        "tryButton": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "bookLink": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
         },
-        "installLink": {
-          "label": "See what I'm working on ↘",
-          "href": "/#installing"
-        },
+        "credit": "Your name and your partner's",
         "stack": {
-          "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
-          "board": {
-            "heading": "Today",
-            "rows": [
-              {
-                "name": "Dana Ortiz",
-                "detail": "Quote, three units",
-                "status": "Due Fri",
-                "highlighted": true
-              }
-            ]
+          "ariaLabel": "A shop's hours line before and after one spoken change, then two checks and a live chip.",
+          "shop": "Corner Loaf",
+          "before": {
+            "tag": "Before",
+            "line": "Open Saturday 8 to 12"
           },
           "say": {
             "tag": "You say",
-            "said": "Just talked to Dana. She wants a quote by Friday."
+            "said": "Change Saturday to 9 to 2."
           },
-          "brief": {
-            "tag": "Before your next call",
-            "name": "Dana Ortiz",
-            "time": "2:00 pm",
-            "line": "Wants three units."
+          "after": {
+            "tag": "After",
+            "line": "Open Saturday 9 to 2"
           },
-          "rule": {
-            "tag": "A rule you added",
-            "rule": "Nudge me three days after any proposal.",
-            "undo": "Don't like it? “Undo that.”"
-          },
-          "chip": {
-            "figure": "Notes saved",
-            "text": "Follow-up set for Friday"
-          }
+          "checks": [
+            {
+              "text": "Accessibility checked"
+            },
+            {
+              "text": "Security checked"
+            }
+          ],
+          "live": "Live"
         }
       }
     },
@@ -3160,13 +3096,13 @@
     },
     {
       "type": "home-about",
-      "title": "About me, in short",
-      "description": "The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.",
+      "title": "The two of us",
+      "description": "A photo of the two owners, a heading, one paragraph and a link to the About page.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headshot on the left, words on the right (stacked on phones); the rust dot travels the ring once in view.",
+          "description": "Photo on the left, words on the right (stacked on phones).",
           "default": true
         }
       ],
@@ -3178,7 +3114,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the ring's dot travels once in view.",
+        "reason": "A photo and words at rest; this section has no motion (STYLE-GUIDE §9.4).",
         "signature": null
       },
       "fixedAnchor": null,
@@ -3188,9 +3124,9 @@
           "name": "photo",
           "kind": "image",
           "label": "Photo",
-          "help": "Cropped to a circle inside the logo ring.",
+          "help": "Cropped to a 3 by 2 box.",
           "required": true,
-          "shape": "1:1"
+          "shape": "3:2"
         },
         {
           "name": "heading",
@@ -3233,12 +3169,125 @@
           "src": "/images/examples/window-light.jpg",
           "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
         },
-        "heading": "Hi, I'm Grant.",
-        "body": "Two sentences about who I am and why I started the business.",
+        "heading": "Hi, we're the two of us.",
+        "body": "Two sentences about who does what, and why you started the business.",
         "link": {
-          "label": "More about me →",
+          "label": "More about us →",
           "href": "/about"
         }
+      }
+    },
+    {
+      "type": "home-samples",
+      "title": "Sample sites, short",
+      "description": "A heading, one line and a link to all the sample sites, with a small picture card for each sample: its page picture, its name and its trade. Each card opens that sample.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Two columns of picture cards on a phone, three on a wide screen.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "A quiet list of links; this section has no motion (STYLE-GUIDE §9.4).",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "link",
+          "kind": "action",
+          "label": "Link to all the samples",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Sample sites",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sample site",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Business name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "trade",
+                "kind": "text",
+                "label": "What it is, in a few words",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Picture of its page",
+                "help": "A screenshot of the sample's home page; the top of it shows.",
+                "required": true,
+                "shape": "4:3"
+              },
+              {
+                "name": "href",
+                "kind": "link",
+                "label": "Opens",
+                "required": true
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "A few sample sites, each with its own look.",
+        "line": "One sentence about what the samples are.",
+        "link": {
+          "label": "See the sample sites →",
+          "href": "/demos"
+        },
+        "items": [
+          {
+            "name": "Example Business",
+            "trade": "A made-up trade",
+            "image": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "href": "/demos/therapy"
+          }
+        ]
       }
     },
     {

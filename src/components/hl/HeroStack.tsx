@@ -1,30 +1,46 @@
-import { field } from "@/edit-mode/markers";
 import { DOT_PATH, RING_PATH } from "./Marks";
 import { StackTilt } from "./PointerTilt";
+import { CircleTick } from "./Tick";
 
-/** The words on the stack's cards (home.json, the home-hero block). All names are invented stand-ins. */
+/** The words in the picture (home.json, the home-hero block). Every name is an invented stand-in. */
 export type HeroStackContent = {
   ariaLabel: string;
-  board: { heading: string; rows: readonly { name: string; detail: string; status: string; highlighted: boolean }[] };
+  shop: string;
+  before: { tag: string; line: string };
   say: { tag: string; said: string };
-  brief: { tag: string; name: string; time: string; line: string };
-  rule: { tag: string; rule: string; undo: string };
-  chip: { figure: string; text: string };
+  after: { tag: string; line: string };
+  checks: readonly { text: string }[];
+  live: string;
 };
 
+/** A small page: a browser bar with the shop's name and a label, two grey bars where its words would be, and the hours line. */
+function PageCard({ className, shop, tag, line }: { className: string; shop: string; tag: string; line: string }) {
+  return (
+    <div className={`hl-card hl-pg ${className}`}>
+      <div className="hl-pg-bar">
+        <span className="hl-pg-dots" />
+        <b>{shop}</b>
+        <span className="hl-pg-tag">{tag}</span>
+      </div>
+      <div className="hl-pg-body">
+        <i className="hl-pg-bar-1" />
+        <i className="hl-pg-bar-2" />
+        <p className="hl-pg-hours">{line}</p>
+      </div>
+    </div>
+  );
+}
+
 /**
- * The H1 drawn as a picture (docs/STYLE-GUIDE.md §5.1, Revision 8): in front, the owner's board with the new
- * follow-up for Dana; around it, the spoken note that created it, the brief before the next call and a rule added by
- * asking. One image with one accessible name; everything inside is decorative, so nothing is read twice.
- * The words on the cards live in src/content/pages/home.json and are invented stand-ins. Each is an Edit mode field
- * (`/stack/...`), so the owner can tap a card's words and change them; while editing, the picture becomes a labelled group.
+ * The H1's promise drawn as one edit (docs/STYLE-GUIDE.md §5.1, direction B): a page before, what the owner says, the
+ * same page after, the two checks and a Live chip. One image with one accessible name; everything inside is decorative
+ * and its words are invented stand-ins, so nothing is read twice. On load it plays once, in order: said, after, the
+ * checks draw, live (§9.4). The ring behind it is the badge's, with its dot travelling into the gap.
  */
 export function HeroStack({ content }: { content: HeroStackContent }) {
-  const { board, say, brief, rule, chip } = content;
-  const at = (pointer: string) => field(`/stack${pointer}`);
+  const { shop, before, say, after, checks, live } = content;
   return (
     <figure role="img" aria-label={content.ariaLabel} className="hl-stage">
-      {/* The badge's ring, with the dot travelling it into its gap on load. Same path data as the logo. */}
       <svg className="hl-ringbg" viewBox="-380.18 -380.18 760.36 760.36" aria-hidden="true">
         <g transform="translate(-766.97 -435.17)">
           <path className="hl-ring-r" d={RING_PATH} />
@@ -35,50 +51,22 @@ export function HeroStack({ content }: { content: HeroStackContent }) {
           </g>
         </g>
       </svg>
-      <StackTilt max={5}>
+      <StackTilt max={4}>
+        <PageCard className="hl-pg-before" shop={shop} tag={before.tag} line={before.line} />
         <div className="hl-card hl-c-say">
-          <span className="hl-tag" {...at("/say/tag")}>{say.tag}</span>
-          <p className="hl-say-bubble" {...at("/say/said")}>{say.said}</p>
+          <span className="hl-tag">{say.tag}</span>
+          <p className="hl-say-bubble">{say.said}</p>
         </div>
-        {/* DOM order is paint order on phones (no 3D): the brief sits over the rule card. */}
-        <div className="hl-card hl-c-rule">
-          <span className="hl-tag" {...at("/rule/tag")}>{rule.tag}</span>
-          <p>
-            <b {...at("/rule/rule")}>{rule.rule}</b>
-          </p>
-          <p className="hl-muted mt-1" {...at("/rule/undo")}>{rule.undo}</p>
-        </div>
-        <div className="hl-card hl-c-brief">
-          <span className="hl-tag" {...at("/brief/tag")}>{brief.tag}</span>
-          <div className="hl-row">
-            <b {...at("/brief/name")}>{brief.name}</b>
-            <span className="hl-muted" {...at("/brief/time")}>{brief.time}</span>
+        <PageCard className="hl-pg-after" shop={shop} tag={after.tag} line={after.line} />
+        {checks.map((check, index) => (
+          <div key={index} className={`hl-check hl-check-${index + 1}`}>
+            <CircleTick draw className="size-4.5" />
+            <span>{check.text}</span>
           </div>
-          <p className="hl-muted mt-1" {...at("/brief/line")}>{brief.line}</p>
-        </div>
-        <div className="hl-card hl-c-board">
-          <p className="hl-board-h" {...at("/board/heading")}>{board.heading}</p>
-          <ul className="hl-board-rows">
-            {board.rows.map((row, index) => (
-              <li key={row.name} className={row.highlighted ? "hl-row-new" : undefined}>
-                <span>
-                  <b {...at(`/board/rows/${index}/name`)}>{row.name}</b>
-                  <br />
-                  <span {...at(`/board/rows/${index}/detail`)}>{row.detail}</span>
-                </span>
-                <span className="hl-board-status" {...at(`/board/rows/${index}/status`)}>
-                  {row.status}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        ))}
         <div className="hl-chip">
           <i />
-          <span>
-            <b {...at("/chip/figure")}>{chip.figure}</b>
-            <span {...at("/chip/text")}>{chip.text}</span>
-          </span>
+          <b>{live}</b>
         </div>
       </StackTilt>
     </figure>
