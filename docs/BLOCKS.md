@@ -1435,51 +1435,38 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 
 ## The top of Home (`home-hero`)
 
-The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Text on the left, the card stack on the right (below it on phones), with a green glow behind the stack.
+- `default` (default): Words on the left, the picture on the right (below the words on phones), with the logo's ring behind the picture.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small line above the headline | yes | up to 120 characters |
+| `eyebrow` | Small line above the headline | yes | up to 80 characters |
 | `line1` | Headline, line 1 (first voice) | yes | up to 60 characters |
 | `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
-| `subhead` | Pitch under the headline | yes | up to 320 characters |
-| `supportingLine` | One line of reassurance | yes | up to 60 characters |
-| `cta` | Call button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `installLink` | Link beside the button. Usually jumps to a section of Home, written #name. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `stack` | The card stack. All names on the cards are invented stand-ins; no real person's data. | yes | a group of fields |
-| `stack.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
-| `stack.board` | The owner's board | yes | a group of fields |
-| `stack.board.heading` | Board heading | yes | up to 30 characters |
-| `stack.board.rows` | Board rows | yes | 1 to 4 items |
-| `stack.board.rows[].name` | Name | yes | up to 40 characters |
-| `stack.board.rows[].detail` | Detail | yes | up to 60 characters |
-| `stack.board.rows[].status` | Status | yes | up to 20 characters |
-| `stack.board.rows[].highlighted` | Highlighted row | yes | yes or no |
-| `stack.say` | The spoken note | yes | a group of fields |
-| `stack.say.tag` | Label | yes | up to 40 characters |
-| `stack.say.said` | What is said | yes | up to 160 characters |
-| `stack.brief` | The brief before the next call | yes | a group of fields |
-| `stack.brief.tag` | Label | yes | up to 40 characters |
-| `stack.brief.name` | Name | yes | up to 40 characters |
-| `stack.brief.time` | Time | yes | up to 20 characters |
-| `stack.brief.line` | Line | yes | up to 80 characters |
-| `stack.rule` | The rule added by asking | yes | a group of fields |
-| `stack.rule.tag` | Label | yes | up to 40 characters |
-| `stack.rule.rule` | The rule | yes | up to 120 characters |
-| `stack.rule.undo` | The undo line | yes | up to 80 characters |
-| `stack.chip` | The chip | yes | a group of fields |
-| `stack.chip.figure` | Figure | yes | up to 30 characters |
-| `stack.chip.text` | Words after the figure | yes | up to 60 characters |
+| `subhead` | Pitch under the headline | yes | up to 240 characters |
+| `priceLine` | Price line | yes | up to 100 characters |
+| `cta` | Main button. Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `link` | Link beside the button. @booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `credit` | Small credit | yes | up to 60 characters |
+| `picture` | The picture of the editor at work. All words in it are invented stand-ins for a made-up shop; never a real business. | yes | a group of fields |
+| `picture.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
+| `picture.shop` | The stand-in shop's name | yes | up to 30 characters |
+| `picture.shopHeadline` | The shop's headline, before the edit | yes | up to 60 characters |
+| `picture.tapLabel` | Label on the tapped headline | yes | up to 20 characters |
+| `picture.tiles` | Tiles on the editor's sheet | yes | 3 to 3 items |
+| `picture.tiles[].label` | Tile name | yes | up to 20 characters |
+| `picture.typed` | The typed line | yes | up to 60 characters |
+| `picture.chipFigure` | Chip, first line | yes | up to 30 characters |
+| `picture.chipText` | Chip, second line | yes | up to 40 characters |
 
-**Motion:** No entrance motion. Keeps this site's own headline rise and stack motion (STYLE-GUIDE §5, §9); the first block never waits on scroll.
+**Motion:** No entrance motion. Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.
 
 **Example:**
 
@@ -1489,47 +1476,35 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
   "line1": "A first line in the heading voice",
   "line2": "and a second in the other.",
   "subhead": "Two sentences that say what you build and how it works for the client.",
-  "supportingLine": "One short line of reassurance.",
+  "priceLine": "One line about what it costs.",
   "cta": {
+    "label": "Try editing this site →",
+    "href": "/?try-it"
+  },
+  "link": {
     "label": "Book a free 20-minute call →",
     "href": "@booking"
   },
-  "installLink": {
-    "label": "See what I'm working on ↘",
-    "href": "/#installing"
-  },
-  "stack": {
-    "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
-    "board": {
-      "heading": "Today",
-      "rows": [
-        {
-          "name": "Dana Ortiz",
-          "detail": "Quote, three units",
-          "status": "Due Fri",
-          "highlighted": true
-        }
-      ]
-    },
-    "say": {
-      "tag": "You say",
-      "said": "Just talked to Dana. She wants a quote by Friday."
-    },
-    "brief": {
-      "tag": "Before your next call",
-      "name": "Dana Ortiz",
-      "time": "2:00 pm",
-      "line": "Wants three units."
-    },
-    "rule": {
-      "tag": "A rule you added",
-      "rule": "Nudge me three days after any proposal.",
-      "undo": "Don't like it? “Undo that.”"
-    },
-    "chip": {
-      "figure": "Notes saved",
-      "text": "Follow-up set for Friday"
-    }
+  "credit": "Your names here",
+  "picture": {
+    "ariaLabel": "A shop's page with its headline tapped, the editor's sheet open and a new line typed in, then a chip that says it was checked.",
+    "shop": "Corner Loaf",
+    "shopHeadline": "Fresh bread, baked at dawn",
+    "tapLabel": "Tap",
+    "tiles": [
+      {
+        "label": "Text"
+      },
+      {
+        "label": "Image"
+      },
+      {
+        "label": "Style"
+      }
+    ],
+    "typed": "Open Saturdays now, 8 to 2",
+    "chipFigure": "Checked",
+    "chipText": "Then it's live"
   }
 }
 ```
@@ -2804,6 +2779,58 @@ A heading and, for each sample site (docs/demos.md): its name, the trade it is m
         "label": "Try editing it",
         "href": "/demos/therapy?try-it"
       }
+    }
+  ]
+}
+```
+
+## Sample sites, short (`home-samples`)
+
+A heading, one line and a link, then a small card for each sample site: its preview picture, its name and what it is. The whole card opens that sample.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Cards two across on a phone and three across on a wide screen; each shows the top of the sample's home page.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 80 characters |
+| `line` | Line under the heading | yes | up to 200 characters |
+| `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `items` | Sample sites | yes | 1 to 6 items |
+| `items[].name` | Business name | yes | up to 60 characters |
+| `items[].trade` | What it is, in a few words | yes | up to 60 characters |
+| `items[].alt` | What the preview picture shows, for screen readers | yes | up to 140 characters |
+| `items[].href` | Address of the sample. Written as /demos/therapy. The preview picture comes from the sample's id (the last part). | yes | up to 60 characters |
+
+**Motion:** No entrance motion. Quiet on purpose: this section has no motion of its own (STYLE-GUIDE §9.4).
+
+**Example:**
+
+```json
+{
+  "heading": "Sample sites, each with its own look.",
+  "line": "One line about what the samples are.",
+  "link": {
+    "label": "See the sample sites →",
+    "href": "/demos"
+  },
+  "items": [
+    {
+      "name": "Example Business",
+      "trade": "A made-up trade",
+      "alt": "Screenshot of the Example Business sample site's home page",
+      "href": "/demos/therapy"
+    },
+    {
+      "name": "Another Business",
+      "trade": "Another made-up trade",
+      "alt": "Screenshot of the Another Business sample site's home page",
+      "href": "/demos/fitness"
     }
   ]
 }

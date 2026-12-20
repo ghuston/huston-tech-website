@@ -72,7 +72,7 @@ type AboutTeaserProps = {
 export function AboutTeaser({ heading, body, link, photo, pointer }: AboutTeaserProps) {
   return (
     <section aria-labelledby="about-teaser-title">
-      <Container className="relative z-1 grid items-center gap-7 md:grid-cols-[260px_minmax(0,1fr)] md:gap-18">
+      <Container className="relative z-1 grid items-center gap-7 md:grid-cols-[340px_minmax(0,1fr)] md:gap-16">
         <RingHeadshot className="max-w-portrait md:max-w-none" orbit image={photo} mark={fieldAt(pointer, "/photo")} />
         <div className="max-w-about">
           <h2 id="about-teaser-title" className="font-ui text-h2 font-bold" {...fieldAt(pointer, "/heading")}>

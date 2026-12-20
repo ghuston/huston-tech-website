@@ -37,6 +37,15 @@
   --delay-run: 0.15s;
   --delay-art-draw: 0.1s;
   --delay-art-fill: 0.7s;
+  --duration-try-ring: 0.5s;
+  --duration-try-type: 0.9s;
+  --delay-try-page: 0.1s;
+  --delay-try-ring: 0.55s;
+  --delay-try-tap: 0.95s;
+  --delay-try-sheet: 1.2s;
+  --delay-try-type: 1.8s;
+  --delay-try-hours: 2.8s;
+  --delay-try-chip: 3.1s;
   --delay-failsafe: 4s;
   --stagger-pairs: 0.3s;
   --stagger-track: 0.29s;

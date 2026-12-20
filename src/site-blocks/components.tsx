@@ -29,6 +29,7 @@ import { ServiceGroupsBlock } from "./service-groups/ServiceGroupsBlock";
 import { FaqListBlock } from "./faq-list/FaqListBlock";
 import { CaseStudiesBlock } from "./case-studies/CaseStudiesBlock";
 import { AgencySnapshotsBlock } from "./agency-snapshots/AgencySnapshotsBlock";
+import { HomeSamplesBlock } from "./home-samples/HomeSamplesBlock";
 import { DemosIndexBlock } from "./demos-index/DemosIndexBlock";
 import { demoBlockComponents } from "./demos/components";
 
@@ -63,5 +64,6 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "case-studies": CaseStudiesBlock,
   "agency-snapshots": AgencySnapshotsBlock,
   "demos-index": DemosIndexBlock,
+  "home-samples": HomeSamplesBlock,
   ...demoBlockComponents,
 };
