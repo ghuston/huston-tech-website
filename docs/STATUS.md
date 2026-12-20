@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-20 (the photo run; the folded stack #106 is merged).
+Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
@@ -26,7 +26,8 @@ Updated 2026-12-20 (the photo run; the folded stack #106 is merged).
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** all 24 slots placed on 2026-12-19 (the blog post and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass.
+- **Photos:** the first 24 slots are placed (2026-12-19: the first blog post and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. The 6 slots of the three newer posts are still empty (those posts show no photo); they need the same pass (Needs Grant 14).
+- **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are in the open pull request from this run; each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
@@ -92,7 +93,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos:** done on 2026-12-19. Still to do after a build: `npm run demos:previews`, so the /demos cards show the photos.
+14. **Photos:** 24 of 30 slots placed. Left: the 6 blog slots in `docs/demo-photos.md` (a chat at Grant's Mac: he saves one zip), then `npm run demos:previews` after a build so the /demos cards show the photos.
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
@@ -102,10 +103,13 @@ In order:
     editor on fails without it). The Style test's fix goes to both repos once proven: let a run install CI's Chromium (build
     1255, cdn.playwright.dev) to reproduce it, or decide to change the test's last tap. It blocks `a11y` on every PR until then.
 
+17. **The three new posts (20 December):** read them on the preview or live (copy is yours to approve). Place their six photos by hand: `docs/demo-photos.md`, rows `blog/quote-on-the-desk`, `checking-a-site-on-a-phone`, `asking-a-question`, `hours-on-the-door`, `two-paths-on-the-desk`, `sketching-the-pages` (no candidate yet: each row says what picture is wanted). Then `npm run place:photos` and a PR.
+18. **First post's figures:** opened on 20 December, BrightLocal's Consumer Search Behavior page (the post's link) does not say 73% started on a phone, 19% on a computer, 72% look at three or fewer businesses, or the chart's 32/30/29%. The 72% sentence is on BrightLocal's `smb-report-confident-visibility` page (Small Business Marketing Report 2026). Decide whether to relink, replace or drop them (a change to copy, so yours).
+19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
+
 ## For the master
 
-- The site has two offers: Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty).
-- hustonlogic.com shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
+- The site has two offers, Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty), and it shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
@@ -116,11 +120,12 @@ In order:
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
 - hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent); Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
+- The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
 ## Last run: photos placed (2026-12-19)
 
 A chat session with Grant at his Mac, one pull request.
-- All 24 photo slots are placed: 3 on the blog post and 21 across the four sample sites. Each photo page was opened in
+- The first 24 photo slots are placed: 3 on the first blog post and 21 across the four sample sites. Each photo page was opened in
   Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
 - Seven slots have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
   three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).

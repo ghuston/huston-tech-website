@@ -311,6 +311,84 @@
         "photographer": "@tilemerchant on Unsplash"
       },
       "note": "Checked on its Unsplash page on 2026-12-19: free under the Unsplash License."
+    },
+    "blog/quote-on-the-desk": {
+      "file": "/images/blog/quote-on-the-desk.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A printed quote and a pen on a desk",
+      "page": "/blog/what-a-small-business-website-should-cost",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: a printed one-page quote or invoice lying on a plain desk, a pen beside it, soft daylight. No readable company name, logo or real figures; the page can be blurred or turned slightly away. No face."
+    },
+    "blog/checking-a-site-on-a-phone": {
+      "file": "/images/blog/checking-a-site-on-a-phone.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A hand holding a phone, scrolling a website",
+      "page": "/blog/what-a-small-business-website-should-cost",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: a hand holding a phone at a counter or table, thumb on the screen as if scrolling a simple website. The screen can be soft or blurred: no readable brand, app or logo. No face."
+    },
+    "blog/asking-a-question": {
+      "file": "/images/blog/asking-a-question.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A person typing a question on a phone",
+      "page": "/blog/show-up-when-customers-ask-ai",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: close-up of two hands typing on a phone, held over a table or a lap, warm indoor light. Screen blurred or angled away: no readable app, brand or logo, and no AI product name. No face."
+    },
+    "blog/hours-on-the-door": {
+      "file": "/images/blog/hours-on-the-door.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "Opening hours on a sign in a shop door",
+      "page": "/blog/show-up-when-customers-ask-ai",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: a simple 'open' sign or an hours card hanging in a glass door, shot from outside. No business name, street name or logo readable; the hours can be generic or blurred. No people."
+    },
+    "blog/two-paths-on-the-desk": {
+      "file": "/images/blog/two-paths-on-the-desk.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "An open laptop and a paper notebook side by side on a desk",
+      "page": "/blog/wix-squarespace-or-a-site-built-for-you",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: an open laptop next to an open paper notebook on a wooden desk, a cup nearby: the choice between doing it yourself and having it done. Laptop screen blank or blurred, no logo on the lid. No face."
+    },
+    "blog/sketching-the-pages": {
+      "file": "/images/blog/sketching-the-pages.webp",
+      "width": 1600,
+      "height": 1067,
+      "shape": "3:2",
+      "alt": "A hand sketching web page layouts on paper",
+      "page": "/blog/wix-squarespace-or-a-site-built-for-you",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Wanted: a hand with a pencil sketching simple boxes for web pages (wireframes) on paper or sticky notes. No readable brand or words beyond page boxes. No face."
     }
   }
 }
