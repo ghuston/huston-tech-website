@@ -238,6 +238,15 @@ Each section below is one block you can place on a page. The list says what each
 - **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 - **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
+- **Print studio header**: The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+- **Print studio opening**: The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.
+- **Print studio classes**: The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.
+- **Print workshop booking**: The page's working center: the visitor picks a class, a day and a time (the next two weeks, made-up seats), a party size with the price worked out, then gives a name and email, reviews, and gets a printed confirmation ticket. A gift certificate made in the same tab can be applied at the review. Nothing is charged and nothing is sent.
+- **Print workshop gift certificates**: The second working flow: an amount (three chips or another amount from $25 to $300), to, from, a message of up to 140 characters, print or email on a date, a live preview of the printed certificate in two inks, a review, and a confirmation with a demo code that works in the booking section in the same tab. Nothing is charged and nothing is sent.
+- **Print studio: how a class goes**: How a class goes, as four numbered steps (a real sequence), each with a short line.
+- **Print studio: the room and the people**: The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).
+- **Print studio questions**: The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.
+- **Print studio footer**: The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

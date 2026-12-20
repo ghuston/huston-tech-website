@@ -1,0 +1,57 @@
+import { defineBlock } from "../../../../blocks/schema.ts";
+
+export const workshopsClassesDefinition = defineBlock({
+  type: "workshops-classes",
+  title: "Print studio classes",
+  description: "The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.",
+  source: "site",
+  fields: {
+    heading: { kind: "text", label: "Heading", max: 40 },
+    intro: { kind: "text", label: "Words under the heading", max: 200 },
+    lengthLabel: { kind: "text", label: "Label: how long", max: 16 },
+    levelLabel: { kind: "text", label: "Label: who it suits", max: 16 },
+    runsLabel: { kind: "text", label: "Label: when it runs", max: 16 },
+    perPerson: { kind: "text", label: "Words after the price", max: 20 },
+    bookLabel: { kind: "text", label: "Ticket link", max: 30 },
+    tickets: {
+      kind: "list",
+      label: "Class tickets (the same four, in the same order, as the booking's classes)",
+      min: 2,
+      max: 4,
+      of: {
+        kind: "object",
+        label: "Ticket",
+        fields: {
+          name: { kind: "text", label: "Class name", max: 40 },
+          make: { kind: "text", label: "What you make", max: 120 },
+          length: { kind: "text", label: "How long", max: 20 },
+          level: { kind: "text", label: "Who it suits", max: 50 },
+          runs: { kind: "text", label: "When it runs", max: 60 },
+          price: { kind: "number", label: "Price per person, in dollars", min: 1, max: 500 },
+          image: { kind: "image", label: "Photo", shape: "4:3", required: false },
+        },
+      },
+    },
+    groups: { kind: "text", label: "Line about groups", max: 200 },
+    phone: { kind: "action", label: "Phone number (label is the number as written, link is tel:)", labelMax: 24 },
+  },
+  variants: [{ name: "default", description: "Four tickets with notched sides on pink stock, each with a pink offset copy behind it and a dashed perforation above the price stub." }],
+  placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
+  motion: { entrance: "none", reason: "The tickets only react to a hover or a press." },
+  notInPicker: "It belongs only to the sample print studio site.",
+  example: {
+    heading: "Four classes",
+    intro: "Each one ends with something you made.",
+    lengthLabel: "How long",
+    levelLabel: "Good for",
+    runsLabel: "Runs",
+    perPerson: "a person",
+    bookLabel: "Book this class",
+    tickets: [
+      { name: "Example class", make: "Make a thing.", length: "2 hours", level: "Anyone", runs: "Saturdays, 10:00 am", price: 60 },
+      { name: "Another class", make: "Make another thing.", length: "3 hours", level: "Anyone", runs: "Sundays, 1:30 pm", price: 70 },
+    ],
+    groups: "Groups can book the whole studio.",
+    phone: { label: "(949) 555-0100", href: "tel:+19495550100" },
+  },
+});

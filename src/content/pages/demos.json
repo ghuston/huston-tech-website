@@ -69,6 +69,19 @@
               "label": "Try editing it",
               "href": "/demos/home-services?try-it"
             }
+          },
+          {
+            "name": "Overprint Studio",
+            "trade": "Print workshops in Laguna Beach",
+            "blurb": "A print studio's site where you book a class or buy a gift certificate all the way to a confirmation, with made-up times and nothing charged.",
+            "see": {
+              "label": "See the site",
+              "href": "/demos/workshops"
+            },
+            "edit": {
+              "label": "Try editing it",
+              "href": "/demos/workshops?try-it"
+            }
           }
         ]
       }
