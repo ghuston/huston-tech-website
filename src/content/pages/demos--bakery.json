@@ -1,0 +1,471 @@
+{
+  "path": "/demos/bakery",
+  "title": "Navel & Rye Bakehouse, Fullerton (sample site)",
+  "description": "A sample website for a made-up cafe and bakery in Fullerton. Built by Huston Logic to show the work. Not a real business.",
+  "status": "live",
+  "demo": {
+    "id": "bakery"
+  },
+  "blocks": [
+    {
+      "type": "demo-ribbon",
+      "content": {
+        "name": "Navel & Rye Bakehouse"
+      }
+    },
+    {
+      "type": "bakery-header",
+      "content": {
+        "name": "Navel & Rye",
+        "descriptor": "Bakehouse and cafe, Fullerton",
+        "phone": {
+          "label": "(714) 555-0186",
+          "href": "tel:+17145550186"
+        },
+        "action": {
+          "label": "Order ahead",
+          "href": "/demos/bakery#order"
+        }
+      }
+    },
+    {
+      "type": "bakery-hero",
+      "content": {
+        "title": "Fresh bread and pastry, baked every morning in Fullerton.",
+        "intro": "Rye loaves, morning buns, navel orange scones and good coffee. Come early for the croissants.",
+        "openText": "Open now, until {close}",
+        "closedText": "Closed now. Opens {day} at {time}",
+        "hours": "Open every day but Tuesday: 6:30 am to 2 pm on weekdays, 7 am to 3 pm on weekends.",
+        "bakeAction": {
+          "label": "See today's bake",
+          "href": "/demos/bakery#bake"
+        },
+        "orderAction": {
+          "label": "Order ahead",
+          "href": "/demos/bakery#order"
+        }
+      }
+    },
+    {
+      "type": "bakery-bake",
+      "content": {
+        "heading": "Today's bake",
+        "intro": "One ticket for each bake, with the time it comes out of the oven. The same bake every day we're open.",
+        "hint": "Swipe sideways for the rest of the bake",
+        "railLabel": "Today's bake tickets",
+        "laterLabel": "Out at",
+        "outLabel": "Out of the oven",
+        "tickets": [
+          {
+            "time": "6:30 am",
+            "name": "Morning buns",
+            "note": "Orange sugar, baked dark",
+            "amount": "3 trays"
+          },
+          {
+            "time": "6:45 am",
+            "name": "Butter croissants",
+            "note": "Plain and almond",
+            "amount": "4 trays"
+          },
+          {
+            "time": "7:30 am",
+            "name": "Country rye",
+            "note": "Caraway, thick crust",
+            "amount": "24 loaves"
+          },
+          {
+            "time": "8:00 am",
+            "name": "Navel orange scones",
+            "note": "Zest and a sticky glaze",
+            "amount": "2 trays"
+          },
+          {
+            "time": "9:00 am",
+            "name": "Seeded sourdough",
+            "note": "Sunflower and sesame",
+            "amount": "16 loaves"
+          },
+          {
+            "time": "10:30 am",
+            "name": "Focaccia",
+            "note": "Rosemary and sea salt",
+            "amount": "6 slabs"
+          },
+          {
+            "time": "11:30 am",
+            "name": "Rye chocolate chip cookies",
+            "note": "Dark chocolate, flaky salt",
+            "amount": "5 dozen"
+          },
+          {
+            "time": "12:30 pm",
+            "name": "Seasonal galettes",
+            "note": "Whatever fruit is good",
+            "amount": "10 galettes"
+          }
+        ],
+        "note": "Times are when each bake leaves the oven. The bread goes fast, so order ahead for anything you can't miss."
+      }
+    },
+    {
+      "type": "bakery-menu",
+      "content": {
+        "heading": "The menu",
+        "intro": "Everything is baked or made here. Lunch is served from 11 to 2.",
+        "sections": [
+          {
+            "name": "Coffee",
+            "note": "Whole milk, oat or almond",
+            "items": [
+              {
+                "name": "Drip",
+                "price": "$3.25"
+              },
+              {
+                "name": "Espresso",
+                "price": "$3.50"
+              },
+              {
+                "name": "Cortado",
+                "price": "$4.25",
+                "description": "Espresso with warm milk, in a small glass"
+              },
+              {
+                "name": "Latte",
+                "price": "$5.25"
+              },
+              {
+                "name": "Orange blossom latte",
+                "price": "$5.75",
+                "description": "Orange blossom honey and a twist of peel"
+              },
+              {
+                "name": "Cold brew",
+                "price": "$4.75"
+              },
+              {
+                "name": "Tea",
+                "price": "$3.50",
+                "description": "Black, green or mint"
+              }
+            ]
+          },
+          {
+            "name": "Pastry",
+            "note": "Baked early, out until they're gone",
+            "items": [
+              {
+                "name": "Morning bun",
+                "price": "$4.75",
+                "description": "Laminated dough rolled in orange sugar"
+              },
+              {
+                "name": "Butter croissant",
+                "price": "$4.25"
+              },
+              {
+                "name": "Navel orange scone",
+                "price": "$4.25",
+                "description": "Orange zest and a sticky glaze"
+              },
+              {
+                "name": "Almond croissant",
+                "price": "$5.25",
+                "description": "Filled with almond cream"
+              },
+              {
+                "name": "Rye chocolate chip cookie",
+                "price": "$3.50",
+                "description": "Rye flour, dark chocolate, flaky salt"
+              },
+              {
+                "name": "Seasonal galette slice",
+                "price": "$5.75",
+                "description": "Whatever fruit is good this week"
+              }
+            ]
+          },
+          {
+            "name": "Bread",
+            "note": "Whole loaves, baked every day",
+            "items": [
+              {
+                "name": "Country rye",
+                "price": "$11",
+                "description": "Rye starter, caraway and a thick crust"
+              },
+              {
+                "name": "Seeded sourdough",
+                "price": "$12",
+                "description": "Sunflower, sesame and flax"
+              },
+              {
+                "name": "Baguette",
+                "price": "$5"
+              },
+              {
+                "name": "Focaccia slab",
+                "price": "$6",
+                "description": "Rosemary and sea salt"
+              },
+              {
+                "name": "Sourdough rolls, four",
+                "price": "$6",
+                "description": "Soft crumb, good for sandwiches"
+              }
+            ]
+          },
+          {
+            "name": "Lunch",
+            "note": "Served 11 am to 2 pm",
+            "items": [
+              {
+                "name": "Egg and cheese on a bun",
+                "price": "$8.50"
+              },
+              {
+                "name": "Turkey and pickled onion on rye",
+                "price": "$13",
+                "description": "With mustard and butter lettuce"
+              },
+              {
+                "name": "Tomato and white bean salad",
+                "price": "$11",
+                "description": "Olive oil, lemon and grilled bread on the side"
+              },
+              {
+                "name": "Soup and a slice of bread",
+                "price": "$9",
+                "description": "Changes daily; ask at the counter"
+              },
+              {
+                "name": "Ham and gruyere croissant",
+                "price": "$9.50"
+              }
+            ]
+          }
+        ],
+        "note": "Prices are before tax. Ask at the counter if you want something warmed."
+      }
+    },
+    {
+      "type": "bakery-hours",
+      "content": {
+        "heading": "Hours",
+        "todayLabel": "Today",
+        "days": [
+          {
+            "day": "Monday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Tuesday",
+            "hours": "Closed"
+          },
+          {
+            "day": "Wednesday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Thursday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Friday",
+            "hours": "6:30 am to 2 pm"
+          },
+          {
+            "day": "Saturday",
+            "hours": "7 am to 3 pm"
+          },
+          {
+            "day": "Sunday",
+            "hours": "7 am to 3 pm"
+          }
+        ],
+        "hoursNote": "Closed Tuesdays. Some days the bread sells out, so come early or order ahead.",
+        "findHeading": "Find us",
+        "findText": "We're in Fullerton, in a small shop with the bakery counter at the front. There's street parking nearby and a public lot a short walk away. Weekday mornings are the easiest.",
+        "phone": {
+          "label": "(714) 555-0186",
+          "href": "tel:+17145550186"
+        },
+        "email": {
+          "label": "hello@navelandrye.example",
+          "href": "mailto:hello@navelandrye.example"
+        }
+      }
+    },
+    {
+      "type": "bakery-order",
+      "content": {
+        "heading": "Order ahead",
+        "intro": "Skip the line for your usual, or ask us to cater a meeting or a party. Nothing is charged online. You pay at the counter when you pick up.",
+        "rules": [
+          {
+            "text": "Pickup orders by 2 pm the day before."
+          },
+          {
+            "text": "Catering needs three days' notice."
+          },
+          {
+            "text": "Questions? Call and we'll sort it out."
+          }
+        ],
+        "phone": {
+          "label": "(714) 555-0186",
+          "href": "tel:+17145550186"
+        },
+        "cutoffHour": 14,
+        "typeLegend": "What are you ordering?",
+        "preorderName": "Pickup pre-order",
+        "preorderHint": "Ready and bagged when you walk in.",
+        "cateringName": "Catering for a group",
+        "cateringHint": "Pastries, bread or lunch for ten or more.",
+        "itemsLegend": "What would you like?",
+        "items": [
+          {
+            "name": "Morning bun",
+            "price": "$4.75"
+          },
+          {
+            "name": "Butter croissant",
+            "price": "$4.25"
+          },
+          {
+            "name": "Navel orange scone",
+            "price": "$4.25"
+          },
+          {
+            "name": "Country rye",
+            "price": "$11"
+          },
+          {
+            "name": "Focaccia slab",
+            "price": "$6"
+          },
+          {
+            "name": "Rye chocolate chip cookie",
+            "price": "$3.50"
+          }
+        ],
+        "totalLabel": "Total",
+        "dayLegend": "Pickup day",
+        "dayHint": "Tomorrow through next week. We're closed Tuesdays.",
+        "closedTag": "closed",
+        "lateTag": "too late",
+        "timeLabel": "Pickup time",
+        "timeChoose": "Choose a time",
+        "timeWait": "Pick a day first",
+        "nameLabel": "Name",
+        "phoneLabel": "Phone",
+        "noteLabel": "Anything we should know? (optional)",
+        "submitPreorder": "Send my pickup order",
+        "countLabel": "How many people?",
+        "countHelp": "From 10 to 200.",
+        "dateLabel": "Date",
+        "dateHelp": "At least three days from today.",
+        "cateringTimeLabel": "Time",
+        "kindsLegend": "What kind of spread?",
+        "kinds": [
+          {
+            "text": "Breakfast pastries"
+          },
+          {
+            "text": "Bread and spreads"
+          },
+          {
+            "text": "Sandwich lunch"
+          },
+          {
+            "text": "Coffee service"
+          }
+        ],
+        "detailsLabel": "Details (optional)",
+        "emailLabel": "Email",
+        "submitCatering": "Send my catering request",
+        "preorderDoneTitle": "Got it. We'll text you by 4 pm the day before to confirm.",
+        "cateringDoneTitle": "Got it. We'll email you within a day to talk it through.",
+        "summaryHeading": "What you asked for",
+        "newOrder": "Start a new order",
+        "stepperFewer": "One fewer {item}",
+        "stepperMore": "One more {item}",
+        "errors": {
+          "items": "Add at least one item.",
+          "day": "Pick a pickup day.",
+          "time": "Choose a time.",
+          "name": "Tell us your name.",
+          "phone": "Enter a phone number we can text.",
+          "email": "Enter an email address like name@example.com.",
+          "count": "Enter a head count from 10 to 200.",
+          "date": "Pick a date at least three days from today.",
+          "closed": "We're closed that day. Pick another.",
+          "kinds": "Choose at least one kind."
+        }
+      }
+    },
+    {
+      "type": "bakery-people",
+      "content": {
+        "heading": "Who bakes",
+        "body": "Two people run Navel & Rye. One is at the oven before dawn and shapes every loaf by hand. The other runs the counter, the coffee and the phone, and knows what's still warm.",
+        "people": [
+          {
+            "initials": "J. O.",
+            "role": "Bakes the bread and pastry"
+          },
+          {
+            "initials": "R. O.",
+            "role": "Runs the counter and the coffee"
+          }
+        ]
+      }
+    },
+    {
+      "type": "bakery-questions",
+      "content": {
+        "heading": "Questions",
+        "items": [
+          {
+            "question": "Is anything free of allergens?",
+            "answer": "We can't promise it. One kitchen handles wheat, milk, eggs, tree nuts and sesame, and flour is in the air all morning. Ask at the counter and we'll tell you what's in each thing."
+          },
+          {
+            "question": "Do you have anything gluten free?",
+            "answer": "Not a baked thing. The tomato and white bean salad has no gluten in it, but it's made on a bench that has flour on it, so it isn't safe if you have celiac disease."
+          },
+          {
+            "question": "When does the bread sell out?",
+            "answer": "The country rye is usually gone by noon on weekends and around one on weekdays. Order a loaf ahead and we'll set it aside with your name on it."
+          },
+          {
+            "question": "Do you make whole cakes?",
+            "answer": "We don't keep them in the case. For a birthday or a party, ask through the catering request at least three days ahead and we'll tell you what we can do."
+          },
+          {
+            "question": "Where do I park?",
+            "answer": "Street parking is free nearby and there's a public lot a short walk away. Weekday mornings are the easiest; on weekends, give yourself a few extra minutes."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bakery-footer",
+      "content": {
+        "name": "Navel & Rye Bakehouse",
+        "place": "Fullerton, California",
+        "phone": {
+          "label": "(714) 555-0186",
+          "href": "tel:+17145550186"
+        },
+        "email": {
+          "label": "hello@navelandrye.example",
+          "href": "mailto:hello@navelandrye.example"
+        },
+        "hours": "Open every day but Tuesday. 6:30 am to 2 pm on weekdays, 7 am to 3 pm on weekends.",
+        "allergy": "Our kitchen handles wheat, milk, eggs, tree nuts and sesame."
+      }
+    }
+  ]
+}

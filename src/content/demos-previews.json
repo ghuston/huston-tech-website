@@ -1,4 +1,10 @@
 {
+  "bakery": {
+    "src": "/images/demos-index/bakery.webp",
+    "width": 1280,
+    "height": 1800,
+    "srcSmall": "/images/demos-index/bakery-640.webp"
+  },
   "engineering": {
     "src": "/images/demos-index/engineering.webp",
     "width": 1280,

@@ -47,6 +47,15 @@ import { engineeringEngineerDefinition } from "./engineering/engineer/definition
 import { engineeringChecklistDefinition } from "./engineering/checklist/definition.ts";
 import { engineeringProposalDefinition } from "./engineering/proposal/definition.ts";
 import { engineeringFooterDefinition } from "./engineering/footer/definition.ts";
+import { bakeryHeaderDefinition } from "./bakery/header/definition.ts";
+import { bakeryHeroDefinition } from "./bakery/hero/definition.ts";
+import { bakeryBakeDefinition } from "./bakery/bake/definition.ts";
+import { bakeryMenuDefinition } from "./bakery/menu/definition.ts";
+import { bakeryHoursDefinition } from "./bakery/hours/definition.ts";
+import { bakeryOrderDefinition } from "./bakery/order/definition.ts";
+import { bakeryPeopleDefinition } from "./bakery/people/definition.ts";
+import { bakeryQuestionsDefinition } from "./bakery/questions/definition.ts";
+import { bakeryFooterDefinition } from "./bakery/footer/definition.ts";
 
 import { workshopsHeaderDefinition } from "./workshops/header/definition.ts";
 import { workshopsHeroDefinition } from "./workshops/hero/definition.ts";
@@ -129,4 +138,16 @@ const workshops: AnyBlockDefinition[] = [
   workshopsFooterDefinition,
 ];
 
-export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices, ...engineering, ...workshops];
+const bakery: AnyBlockDefinition[] = [
+  bakeryHeaderDefinition,
+  bakeryHeroDefinition,
+  bakeryBakeDefinition,
+  bakeryMenuDefinition,
+  bakeryHoursDefinition,
+  bakeryOrderDefinition,
+  bakeryPeopleDefinition,
+  bakeryQuestionsDefinition,
+  bakeryFooterDefinition,
+];
+
+export const demoBlockDefinitions: AnyBlockDefinition[] = [...shared, ...therapy, ...fitness, ...homeServices, ...engineering, ...workshops, ...bakery];

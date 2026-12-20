@@ -34,6 +34,22 @@ A chat session with Grant at his Mac, one pull request.
      true` (defaults: Haiku reads, Sonnet plans, 100 asks a month, 30 a day), sync, check, PR, merge. The try-it demo's
      own AI (`TRY_IT_ANTHROPIC_API_KEY`) stays off until you decide on it and the privacy wording.
 
+## Two new sample sites (2026-12-20), moved from STATUS.md on 2026-12-20
+
+An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
+- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
+- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
+- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
+- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
+- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
+| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
+| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
+| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
+
 ## Last run: the photo run (2026-12-20)
 
 An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.

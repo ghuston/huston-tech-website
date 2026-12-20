@@ -41,8 +41,8 @@ test("one POST with the key and version headers, and a timeout signal", async ()
 });
 
 test("a thrown fetch and a non-200 reply are no answer; a 200 that cannot be read was billed, so it is unusable", async () => {
-  assert.deepEqual(await callAsk({ ...input, fetch: (async () => { throw new Error("offline"); }) as typeof fetch }), { kind: "no-answer", status: 0 });
-  assert.deepEqual(await callAsk({ ...input, fetch: (async () => new Response("{}", { status: 500 })) as typeof fetch }), { kind: "no-answer", status: 500 });
+  assert.deepEqual(await callAsk({ ...input, fetch: (async () => { throw new Error("offline"); }) as typeof fetch }), { kind: "no-answer", status: 0, reason: "network" });
+  assert.deepEqual(await callAsk({ ...input, fetch: (async () => new Response("{}", { status: 500 })) as typeof fetch }), { kind: "no-answer", status: 500, reason: "http" });
   assert.deepEqual(await callAsk({ ...input, fetch: (async () => new Response("not json")) as typeof fetch }), { kind: "unusable", usage: { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 } });
 });
 
@@ -63,4 +63,21 @@ test("a reply is one tool call or unusable, with its usage either way", async ()
   assert.deepEqual(cached.kind === "tool" ? cached.usage : null, { input: 5, output: 6, cacheWrite: 7, cacheRead: 8 });
   const bare = parseAnswer({ content: [tool], stop_reason: "tool_use" });
   assert.deepEqual(bare.kind === "tool" ? bare.usage : null, { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 });
+});
+
+test("a failed call says why, in a fixed word: a timeout, a key that cannot be a header, the API's own error type", async () => {
+  const timeout = (async () => { throw new DOMException("timed out", "TimeoutError"); }) as typeof fetch;
+  assert.deepEqual(await callAsk({ ...input, fetch: timeout }), { kind: "no-answer", status: 0, reason: "timeout" });
+  const badHeader = (async () => { throw new TypeError("Invalid header value."); }) as typeof fetch;
+  assert.deepEqual(await callAsk({ ...input, fetch: badHeader }), { kind: "no-answer", status: 0, reason: "request" });
+  const refused = (async () => new Response(JSON.stringify({ type: "error", error: { type: "authentication_error", message: "invalid x-api-key sk-secret" } }), { status: 401 })) as typeof fetch;
+  assert.deepEqual(await callAsk({ ...input, fetch: refused }), { kind: "no-answer", status: 401, reason: "authentication_error" });
+  const odd = (async () => new Response(JSON.stringify({ error: { type: "Has Spaces And sk-secret" } }), { status: 400 })) as typeof fetch;
+  assert.deepEqual(await callAsk({ ...input, fetch: odd }), { kind: "no-answer", status: 400, reason: "http" });
+});
+
+test("the key is sent without the spaces or line break a paste can leave around it", async () => {
+  const seen: RequestInit[] = [];
+  await callAsk({ ...input, apiKey: "  sk-test\n", fetch: (async (_url: string, init: RequestInit) => (seen.push(init), new Response("{}", { status: 500 }))) as unknown as typeof fetch });
+  assert.equal((seen[0]?.headers as Record<string, string>)["x-api-key"], "sk-test");
 });

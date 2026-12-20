@@ -55,6 +55,15 @@ import { WorkshopsStepsBlock } from "./workshops/steps/WorkshopsStepsBlock";
 import { WorkshopsStudioBlock } from "./workshops/studio/WorkshopsStudioBlock";
 import { WorkshopsQuestionsBlock } from "./workshops/questions/WorkshopsQuestionsBlock";
 import { WorkshopsFooterBlock } from "./workshops/footer/WorkshopsFooterBlock";
+import { BakeryHeaderBlock } from "./bakery/header/BakeryHeaderBlock";
+import { BakeryHeroBlock } from "./bakery/hero/BakeryHeroBlock";
+import { BakeryBakeBlock } from "./bakery/bake/BakeryBakeBlock";
+import { BakeryMenuBlock } from "./bakery/menu/BakeryMenuBlock";
+import { BakeryHoursBlock } from "./bakery/hours/BakeryHoursBlock";
+import { BakeryOrderBlock } from "./bakery/order/BakeryOrderBlock";
+import { BakeryPeopleBlock } from "./bakery/people/BakeryPeopleBlock";
+import { BakeryQuestionsBlock } from "./bakery/questions/BakeryQuestionsBlock";
+import { BakeryFooterBlock } from "./bakery/footer/BakeryFooterBlock";
 
 export const demoBlockComponents: Record<string, BlockComponent> = {
   "demo-ribbon": DemoRibbonBlock,
@@ -111,4 +120,13 @@ export const demoBlockComponents: Record<string, BlockComponent> = {
   "workshops-studio": WorkshopsStudioBlock,
   "workshops-questions": WorkshopsQuestionsBlock,
   "workshops-footer": WorkshopsFooterBlock,
+  "bakery-header": BakeryHeaderBlock,
+  "bakery-hero": BakeryHeroBlock,
+  "bakery-bake": BakeryBakeBlock,
+  "bakery-menu": BakeryMenuBlock,
+  "bakery-hours": BakeryHoursBlock,
+  "bakery-order": BakeryOrderBlock,
+  "bakery-people": BakeryPeopleBlock,
+  "bakery-questions": BakeryQuestionsBlock,
+  "bakery-footer": BakeryFooterBlock,
 };
