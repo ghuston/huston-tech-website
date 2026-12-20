@@ -133,7 +133,7 @@ In order:
 
 ## Last run: the demo AI made ready (2026-12-20)
 
-An autonomous live-site run, one pull request. Opus led and reviewed; Haiku wrote the EDITING.md lines.
+An autonomous live-site run, one pull request (#121, auto-merge queued). Opus led and reviewed; Haiku wrote the EDITING.md lines.
 - `editor.editMode.tryIt.ai`: still off, `dailyAsks` 20, `visitorAsks` 3. Worst case at the caps: 620 asks a month, each at most
   about 12,000 input and 3,000 output tokens on Haiku 5.5 ($0.10 and $0.50 a million), so about $1.68 (the PR has the arithmetic).
 - The demo's line with the AI on: a note in Grant's voice (three versions in the PR); used up or unreachable, it greys out and says
