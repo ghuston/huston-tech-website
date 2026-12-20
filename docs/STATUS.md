@@ -26,7 +26,7 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** the first 24 slots are placed (2026-12-19: the first blog post and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. The 6 slots of the three newer posts are still empty (those posts show no photo); they need the same pass (Needs Grant 14).
+- **Photos:** all 30 slots are placed (2026-12-19: the four blog posts and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass, in a chat at Grant's Mac.
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are in the open pull request from this run; each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
@@ -93,7 +93,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos:** 24 of 30 slots placed. Left: the 6 blog slots in `docs/demo-photos.md` (a chat at Grant's Mac: he saves one zip), then `npm run demos:previews` after a build so the /demos cards show the photos.
+14. **Photos:** done on 2026-12-19. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos.
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
@@ -125,9 +125,9 @@ In order:
 ## Last run: photos placed (2026-12-19)
 
 A chat session with Grant at his Mac, one pull request.
-- The first 24 photo slots are placed: 3 on the first blog post and 21 across the four sample sites. Each photo page was opened in
+- All 30 photo slots are placed: 9 across the four blog posts and 21 across the four sample sites. Each photo page was opened in
   Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
-- Seven slots have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
+- Of the first 24, seven have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
   three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).
 - Alt text on thirteen slots now says what the photo shows. `docs/photo-log.md` holds each source and photographer.
 - Not done here: `npm run demos:previews` (this session cannot build), so the /demos cards still show the old previews.
