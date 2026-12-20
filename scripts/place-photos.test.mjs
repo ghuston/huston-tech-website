@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, wri
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { findIncoming, parseLog, placePhotos, slotProblem } from "./place-photos.mjs";
+import { findIncoming, parseLog, placePhotos, renderLog, slotProblem } from "./place-photos.mjs";
 
 const sharp = (await import("sharp")).default;
 const slotsFile = {
@@ -86,5 +86,14 @@ describe("place:photos safety", () => {
     assert.ok(!existsSync(join(bad, "public")));
     assert.ok(!existsSync(join(bad, "docs")));
     rmSync(bad, { recursive: true, force: true });
+  });
+});
+
+describe("the photo log's cells", () => {
+  it("keeps a pipe and a backslash through a write and a read", () => {
+    const row = ["blog/one", "/images/blog/one.webp", "/blog/x", "https://unsplash.com/photos/a", "Ann \\ Bo | Co", "Unsplash License", "2026-12-19"];
+    const text = renderLog(new Map([[row[0], row]]));
+    assert.deepEqual(parseLog(text).get("blog/one"), row);
+    assert.deepEqual(parseLog(renderLog(parseLog(text))).get("blog/one"), row);
   });
 });

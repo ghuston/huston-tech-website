@@ -49,14 +49,26 @@ export async function encodeSlot(sharp, input, width, height) {
   }
 }
 
-const cell = (text) => String(text ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+const cell = (text) => String(text ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+
+/** Splits a table row at its unescaped pipes and undoes `cell`'s escaping (a doubled backslash is one backslash, backslash-pipe a pipe). */
+function splitRow(row) {
+  const cells = [""];
+  for (let i = 0; i < row.length; i++) {
+    const ch = row[i];
+    if (ch === "\\" && (row[i + 1] === "\\" || row[i + 1] === "|")) cells[cells.length - 1] += row[++i];
+    else if (ch === "|") cells.push("");
+    else cells[cells.length - 1] += ch;
+  }
+  return cells;
+}
 
 /** The rows of an existing photo log, keyed by slot. */
 export function parseLog(text) {
   const rows = new Map();
   for (const line of text.split("\n")) {
     if (!line.startsWith("|")) continue;
-    const cells = line.slice(1, line.lastIndexOf("|")).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+    const cells = splitRow(line.slice(1, line.lastIndexOf("|"))).map((c) => c.trim());
     if (cells.length !== HEADER.length || cells[0] === HEADER[0] || /^-+$/.test(cells[0])) continue;
     rows.set(cells[0], cells);
   }

@@ -39,9 +39,16 @@ async function swipeLeft(cdp: CDPSession, box: { x: number; y: number; width: nu
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
 }
 
+/**
+ * The filters are a client component: a key press or click made before React hydrates it is lost (the panel never opens). Waits until
+ * React owns the first filter button, as the booking specs do for their radios. Seen on CI 2026-12-19 (desktop-dark, a busy runner).
+ */
 async function open(page: Page) {
   await page.goto("/blocks", { waitUntil: "networkidle" });
-  return page.locator(BLOCK);
+  const block = page.locator(BLOCK);
+  const trigger = block.locator("[data-trigger]").first();
+  await expect.poll(() => trigger.evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))), { timeout: 15_000 }).toBe(true);
+  return block;
 }
 
 test.describe("with JavaScript", () => {
