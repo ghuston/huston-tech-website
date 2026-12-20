@@ -100,8 +100,15 @@ const giftCardThanks = ["/gift-cards/thanks"].filter(() => existsSync(join(proce
 const bookingThanks = ["/booking/thanks"].filter(() => existsSync(join(process.cwd(), "out", "booking", "thanks.html")));
 
 /**
+ * The owner's handoff guide is built only while the editor is on (finish-build writes out/_owner/guide/) and is served only to the
+ * signed-in owner, at /owner/guide (the public side of /_owner/ is a 404, worker/index.ts). It is listed only when the build in `out/`
+ * has it, so the accessibility scan covers it; it carries `noindex` and is never in the sitemap.
+ */
+const ownerGuide = ["/_owner/guide"].filter(() => existsSync(join(process.cwd(), "out", "_owner", "guide", "index.html")));
+
+/**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), the sample sites (`/demos/<id>`), the showcase, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), the sample sites (`/demos/<id>`), the owner's guide (editor on), the showcase, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerGuide, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

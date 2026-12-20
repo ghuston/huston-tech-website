@@ -1,23 +1,31 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "huston-site",
-  // The Worker entry: the contact form on /api/*. Every page and file is served from ./out.
+  // The Worker entry: the contact form on /api/* and the owner's chat tools. Every page and file is served from ./out.
   "main": "./worker/index.ts",
   "compatibility_date": "2026-11-11",
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/mcp", "/owner", "/owner/*", "/oauth/*", "/_sections/*", "/_owner/*", "/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/*"]
   },
   "vars": { "SITE_ENV": "production" },
   // Names only. Values are set with `wrangler secret put` (README, "Contact form").
   // INTAKE_SECRET (the Pipeline app) is optional and deliberately not listed yet: a deploy would fail until it is set.
   "secrets": {
-    "required": ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "GOOGLE_SERVICE_ACCOUNT_KEY", "GOOGLE_SHEET_ID"]
+    "required": ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "GOOGLE_SERVICE_ACCOUNT_KEY", "GOOGLE_SHEET_ID", "GITHUB_APP_PRIVATE_KEY"]
   },
+  // The owner's chat tools: OAuth tokens, and drafts with change times (docs/SECRETS.md).
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "9f63b40c72244b4898de603362eea7e6" },
+    { "binding": "EDITOR_KV", "id": "61ffdf7981324364bfe8d662239759a1" }
+  ],
   // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
-  "ratelimits": [{ "name": "CONTACT_RATE_LIMIT", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } }],
+  "ratelimits": [
+    { "name": "CONTACT_RATE_LIMIT", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "EDITOR_RATE_LIMIT", "namespace_id": "2103", "simple": { "limit": 30, "period": 60 } }
+  ],
   // Invocation logs would store request metadata; the Worker's own log lines hold no personal data.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   // Worker Previews (branch previews) do not inherit the settings above, so they are repeated here.
