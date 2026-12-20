@@ -19,8 +19,8 @@ export const workshopsHeaderDefinition = defineBlock({
   example: {
     name: "Example Studio",
     place: "Print workshops, Laguna Beach",
-    book: { label: "Book a class", href: "/demos/workshops#book" },
-    gift: { label: "Gift certificates", href: "/demos/workshops#gift" },
+    book: { label: "Book a class", href: "/demos/workshops#book-a-class" },
+    gift: { label: "Gift certificates", href: "/demos/workshops#gift-certificates" },
     phone: { label: "(949) 555-0100", href: "tel:+19495550100" },
   },
 });

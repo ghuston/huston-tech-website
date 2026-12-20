@@ -14,7 +14,7 @@ async function expectClean(page: Page, label: string) {
 /** Waits until React has attached the booking's and the certificate's submit handlers. */
 async function ready(page: Page) {
   await page.waitForFunction(() => {
-    const forms = [...document.querySelectorAll("#book form, #gift form")];
+    const forms = [...document.querySelectorAll("#book-a-class form, #gift-certificates form")];
     return forms.length === 2 && forms.every((form) => Object.keys(form).some((key) => key.startsWith("__reactProps") && typeof (form as unknown as Record<string, { onSubmit?: unknown }>)[key]?.onSubmit === "function"));
   });
 }
@@ -32,8 +32,8 @@ test.describe("Overprint Studio demo", () => {
 
     await page.goto("/demos/workshops", { waitUntil: "networkidle" });
     await ready(page);
-    const book = page.locator("#book");
-    const gift = page.locator("#gift");
+    const book = page.locator("#book-a-class");
+    const gift = page.locator("#gift-certificates");
     await expectClean(page, "the page");
 
     async function bookClass(name: string, dayIndex: number, details: boolean) {

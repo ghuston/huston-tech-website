@@ -4882,11 +4882,11 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
   "place": "Print workshops, Laguna Beach",
   "book": {
     "label": "Book a class",
-    "href": "/demos/workshops#book"
+    "href": "/demos/workshops#book-a-class"
   },
   "gift": {
     "label": "Gift certificates",
-    "href": "/demos/workshops#gift"
+    "href": "/demos/workshops#gift-certificates"
   },
   "phone": {
     "label": "(949) 555-0100",
@@ -4927,11 +4927,11 @@ The sample print studio's first screen: a big pink field with the headline overp
   "intro": "A small print studio.",
   "book": {
     "label": "Book a class",
-    "href": "/demos/workshops#book"
+    "href": "/demos/workshops#book-a-class"
   },
   "gift": {
     "label": "Buy a gift certificate",
-    "href": "/demos/workshops#gift"
+    "href": "/demos/workshops#gift-certificates"
   },
   "facts": [
     {
@@ -5021,7 +5021,7 @@ The page's working center: the visitor picks a class, a day and a time (the next
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
-**Fixed anchor:** `#book` (links can point to it; it cannot be changed).
+**Fixed anchor:** `#book-a-class` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.
 
@@ -5280,7 +5280,7 @@ The second working flow: an amount (three chips or another amount from $25 to $3
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
-**Fixed anchor:** `#gift` (links can point to it; it cannot be changed).
+**Fixed anchor:** `#gift-certificates` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.
 

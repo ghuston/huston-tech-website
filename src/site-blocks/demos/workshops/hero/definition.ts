@@ -26,8 +26,8 @@ export const workshopsHeroDefinition = defineBlock({
   example: {
     title: "Two hours, two inks, one thing you made.",
     intro: "A small print studio.",
-    book: { label: "Book a class", href: "/demos/workshops#book" },
-    gift: { label: "Buy a gift certificate", href: "/demos/workshops#gift" },
+    book: { label: "Book a class", href: "/demos/workshops#book-a-class" },
+    gift: { label: "Buy a gift certificate", href: "/demos/workshops#gift-certificates" },
     facts: [{ text: "Six people in a class, at most" }, { text: "Everything is included" }],
   },
 });

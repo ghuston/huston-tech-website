@@ -21,11 +21,11 @@
         "place": "Print workshops in Laguna Beach",
         "book": {
           "label": "Book a class",
-          "href": "/demos/workshops#book"
+          "href": "/demos/workshops#book-a-class"
         },
         "gift": {
           "label": "Gift certificates",
-          "href": "/demos/workshops#gift"
+          "href": "/demos/workshops#gift-certificates"
         },
         "phone": {
           "label": "(949) 555-0124",
@@ -40,11 +40,11 @@
         "intro": "Overprint is a small print studio in Laguna Beach. Pick a class, bring a friend, and leave with what you printed. You don't need any experience.",
         "book": {
           "label": "Book a class",
-          "href": "/demos/workshops#book"
+          "href": "/demos/workshops#book-a-class"
         },
         "gift": {
           "label": "Buy a gift certificate",
-          "href": "/demos/workshops#gift"
+          "href": "/demos/workshops#gift-certificates"
         },
         "facts": [
           {

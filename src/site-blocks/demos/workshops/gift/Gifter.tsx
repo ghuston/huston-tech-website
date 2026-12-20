@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { field } from "@/edit-mode/markers";
 import type { ContentOf } from "@/blocks/schema";
-import type { giftFields } from "./fields";
+import { giftFields } from "./fields";
 import { dayFromIso, isoFromToday, longDate, looksLikeEmail, makeGiftCode, money } from "../logic";
 import { useToday } from "../useToday";
 import { addCertificate, suggest } from "../store";
@@ -114,7 +114,8 @@ export function Gifter({ content }: { content: Content }) {
     else if (stage === 2) confirm();
   }
 
-  const w = (key: keyof Content["words"]) => field(`/words/${key}`);
+  // Only words Edit mode can change in place carry a mark; the rest only show after a step (tn in fields.ts).
+  const w = (key: keyof Content["words"]) => ("editInPlace" in giftFields.words.fields[key] ? {} : field(`/words/${key}`));
   const clear = (key: keyof Errors) => setErrors((prev) => (prev[key] === undefined ? prev : { ...prev, [key]: undefined }));
   const firstDay = stamp === null ? undefined : isoFromToday(stamp, 1);
   const lastDay = stamp === null ? undefined : isoFromToday(stamp, 365);
@@ -171,7 +172,7 @@ export function Gifter({ content }: { content: Content }) {
           </p>
           <p className="op-honest">This was a demo. Nothing was charged and no email was sent.</p>
           <p className="op-action-row">
-            <a className="op-button demo-press" href="#book" onClick={() => suggest(made.code)}>
+            <a className="op-button demo-press" href="#book-a-class" onClick={() => suggest(made.code)}>
               {words.useIt}
             </a>
             <button type="button" className="op-button op-button-ghost demo-press" onClick={restart}>
@@ -210,7 +211,7 @@ export function Gifter({ content }: { content: Content }) {
                     />
                     <span>
                       <span className="op-cur">$</span>
-                      <span {...field(`/amounts/${index}/amount`)}>{a.amount}</span>
+                      <span>{a.amount}</span>
                     </span>
                   </label>
                 ))}

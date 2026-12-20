@@ -7,7 +7,7 @@ export const workshopsGiftDefinition = defineBlock({
   title: "Print workshop gift certificates",
   description: "The second working flow: an amount (three chips or another amount from $25 to $300), to, from, a message of up to 140 characters, print or email on a date, a live preview of the printed certificate in two inks, a review, and a confirmation with a demo code that works in the booking section in the same tab. Nothing is charged and nothing is sent.",
   source: "site",
-  fixedAnchor: "gift",
+  fixedAnchor: "gift-certificates",
   fields: giftFields,
   variants: [{ name: "default", description: "The form on one side and the certificate preview on the other (stacked on a phone), on pink stock." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

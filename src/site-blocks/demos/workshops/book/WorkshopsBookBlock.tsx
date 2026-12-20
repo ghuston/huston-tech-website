@@ -29,11 +29,11 @@ export function WorkshopsBookBlock({ content, anchor, headingId }: BlockProps<Co
             {content.classes.map((c, index) => (
               <li key={index}>
                 <strong {...field(`/classes/${index}/name`)}>{c.name}</strong>, <span {...field(`/classes/${index}/length`)}>{c.length}</span>, $
-                <span {...field(`/classes/${index}/price`)}>{c.price}</span>.{" "}
+                <span>{c.price}</span>.{" "}
                 {c.sessions.map((s, i) => (
                   <span key={i}>
                     {i > 0 ? ", " : ""}
-                    <span {...field(`/classes/${index}/sessions/${i}/day`)}>{s.day}</span> <span {...field(`/classes/${index}/sessions/${i}/time`)}>{s.time}</span>
+                    <span>{s.day}</span> <span {...field(`/classes/${index}/sessions/${i}/time`)}>{s.time}</span>
                   </span>
                 ))}
               </li>

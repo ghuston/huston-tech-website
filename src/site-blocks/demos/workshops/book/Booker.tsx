@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } fro
 import type { FormEvent, KeyboardEvent } from "react";
 import { field } from "@/edit-mode/markers";
 import type { ContentOf } from "@/blocks/schema";
-import type { bookFields } from "./fields";
+import { bookFields } from "./fields";
 import { dayFromIso, longDate, looksLikeEmail, makeBookingNumber, money, normalizeCode, partyLimit, seatsLeft, shortDate, timesOn, upcomingDays, WEEKDAYS, MONTHS } from "../logic";
 import { useToday } from "../useToday";
 import { getServerShelf, getShelf, spend, subscribe } from "../store";
@@ -238,7 +238,8 @@ export function Booker({ content }: { content: Content }) {
     applyCode();
   }
 
-  const w = (key: keyof Content["words"]) => field(`/words/${key}`);
+  // Only words Edit mode can change in place carry a mark; the rest only show after a step or are built from a count (tn in fields.ts).
+  const w = (key: keyof Content["words"]) => ("editInPlace" in bookFields.words.fields[key] ? {} : field(`/words/${key}`));
   const seatText = (n: number) => (n <= 0 ? words.soldOut : n === 1 ? words.oneSeatLeft : `${n} ${words.seatsLeft}`);
   const nextLabel = step === 6 ? null : NEXT[step];
   const heads = [null, "headClass", "headWhen", "headParty", "headDetails", "headReview"] as const;
@@ -295,7 +296,7 @@ export function Booker({ content }: { content: Content }) {
             <button type="button" className="op-button demo-press" onClick={restart}>
               {words.another}
             </button>
-            <a className="op-button op-button-ghost demo-press" href="#gift">
+            <a className="op-button op-button-ghost demo-press" href="#gift-certificates">
               {words.gift}
             </a>
           </p>
@@ -352,7 +353,7 @@ export function Booker({ content }: { content: Content }) {
                     </span>
                     <span className="op-pick-price">
                       <span className="op-cur">$</span>
-                      <span {...field(`/classes/${index}/price`)}>{c.price}</span> <span className="op-pick-per" {...w("perPerson")}>{words.perPerson}</span>
+                      <span>{c.price}</span> <span className="op-pick-per" {...w("perPerson")}>{words.perPerson}</span>
                     </span>
                   </span>
                   <span className="op-pick-make" {...field(`/classes/${index}/make`)}>
@@ -361,7 +362,7 @@ export function Booker({ content }: { content: Content }) {
                   <span className="op-pick-meta">
                     <span {...field(`/classes/${index}/length`)}>{c.length}</span>
                     <span>
-                      <span {...field(`/classes/${index}/seats`)}>{c.seats}</span> <span {...w("seatsPerClass")}>{words.seatsPerClass}</span>
+                      <span>{c.seats}</span> <span {...w("seatsPerClass")}>{words.seatsPerClass}</span>
                     </span>
                   </span>
                 </label>

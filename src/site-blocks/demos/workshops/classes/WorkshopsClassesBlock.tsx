@@ -58,13 +58,13 @@ export function WorkshopsClassesBlock({ content, anchor, headingId }: BlockProps
                     <p className="op-price">
                       <span className="op-price-n">
                         <span className="op-cur">$</span>
-                        <span {...field(`/tickets/${index}/price`)}>{ticket.price}</span>
+                        <span>{ticket.price}</span>
                       </span>
                       <span className="op-price-per" {...field("/perPerson")}>
                         {content.perPerson}
                       </span>
                     </p>
-                    <a className="op-button op-button-small demo-press" href="#book" data-op-class={ticket.name} aria-label={`${content.bookLabel}: ${ticket.name}`} {...linkProps("#book")}>
+                    <a className="op-button op-button-small demo-press" href="#book-a-class" data-op-class={ticket.name} aria-label={`${content.bookLabel}: ${ticket.name}`} {...linkProps("#book")}>
                       <Marked mark={field("/bookLabel")}>{content.bookLabel}</Marked>
                     </a>
                   </div>

@@ -10144,11 +10144,11 @@
         "place": "Print workshops, Laguna Beach",
         "book": {
           "label": "Book a class",
-          "href": "/demos/workshops#book"
+          "href": "/demos/workshops#book-a-class"
         },
         "gift": {
           "label": "Gift certificates",
-          "href": "/demos/workshops#gift"
+          "href": "/demos/workshops#gift-certificates"
         },
         "phone": {
           "label": "(949) 555-0100",
@@ -10247,11 +10247,11 @@
         "intro": "A small print studio.",
         "book": {
           "label": "Book a class",
-          "href": "/demos/workshops#book"
+          "href": "/demos/workshops#book-a-class"
         },
         "gift": {
           "label": "Buy a gift certificate",
-          "href": "/demos/workshops#gift"
+          "href": "/demos/workshops#gift-certificates"
         },
         "facts": [
           {
@@ -10476,7 +10476,7 @@
         "reason": "A step slides in by 12 px when the visitor moves on, and the confirmation ticket's pink layer settles into register once.",
         "signature": null
       },
-      "fixedAnchor": "book",
+      "fixedAnchor": "book-a-class",
       "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.",
       "fields": [
         {
@@ -11266,7 +11266,7 @@
         "reason": "The sections only move when the visitor moves between steps; the certificate settles into register once.",
         "signature": null
       },
-      "fixedAnchor": "gift",
+      "fixedAnchor": "gift-certificates",
       "interactive": "The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.",
       "fields": [
         {
