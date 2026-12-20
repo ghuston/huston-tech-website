@@ -1762,7 +1762,8 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
   }
   /* The ask box shows only once the Worker answers that the demo ask is on; a 404 or anything else keeps it hidden. */
   function tryAskStatus() {
-    if (!TRY.ai || !tryKey()) return;
+    if (!TRY.ai) return;
+    if (!tryKey()) { tryAskDown(); return; }
     fetch(TRY_ASK_URL, { credentials: "same-origin", headers: { accept: "application/json" } }).then(function (response) {
       return response.ok ? response.json() : null;
     }).then(function (answer) {
@@ -2241,13 +2242,14 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       var small = sampleSmall() || sampleMedium();
       if (small) samplePlay(small, false);
     };
-  }
+  /* The branches stay inside this block: the script is strict, so the sample functions above are visible only here. */
   if (BOOT.ask) {
     /* What the demo is, in Grant's words: shown under the live line. */
     var TRY_AI_NOTE = "This is a sample. It runs on a smaller, faster AI than I set up for your own site, and it has a daily limit, so it may not be available. Your own site's editor does more.";
     var TRY_LIMIT_VISITOR = "You've used your demo asks for today. You can still try the samples.";
     var TRY_LIMIT_SITE = "The demo's asks are used up for today. You can still try the samples.";
     var TRY_LIMIT_DOWN = "The demo's AI isn't available right now. You can still try the samples.";
+    var TRY_WAIT = "One moment: the demo is checking how many asks it has left.";
     var aiBaseBuildUi = buildUi;
     buildUi = function () {
       aiBaseBuildUi();
@@ -2262,11 +2264,14 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
     tryLinePaint = function () {
       if (!line.box || !line.demo) return;
       var s = T.status;
-      var why = T.askDown ? TRY_LIMIT_DOWN : s && !s.siteLeft ? TRY_LIMIT_SITE : s && s.visitorLeft === 0 ? TRY_LIMIT_VISITOR : "";
-      var was = line.off;
-      line.off = why !== "";
-      line.offWords = why;
-      line.box.disabled = line.off;
+      var why = T.askDown ? TRY_LIMIT_DOWN : !s ? "" : !s.siteLeft ? TRY_LIMIT_SITE : s.visitorLeft === 0 ? TRY_LIMIT_VISITOR : "";
+      var was = line.offWords;
+      /* Until the status answers, the line waits with the note in place: Send says it is checking, nothing is sent. */
+      line.off = why !== "" || !s;
+      line.offWords = why || (s ? "" : TRY_WAIT);
+      /* Read-only and aria-disabled rather than disabled, so a visitor typing when the limit arrives keeps focus (and their words). */
+      line.box.readOnly = line.off || line.locked;
+      if (line.off) line.box.setAttribute("aria-disabled", "true"); else line.box.removeAttribute("aria-disabled");
       if (line.off) {
         lineStopMic();
         line.mic.setAttribute("aria-disabled", "true");
@@ -2277,8 +2282,14 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       }
       line.demo.textContent = why || TRY_AI_NOTE;
       linePaintSend();
-      if (line.off && !was && sh.open) announce(why);
+      /* Said once, and only on the first sheet: on the ask screen its own status is speaking the answer. */
+      if (why && why !== was && sh.open && sh.view === "main") announce(why);
     };
+    /* Closing the sheet and ending a say-back give the box back its typing: keep it greyed while the asks are used up. */
+    var aiBaseLineReset = lineReset;
+    lineReset = function () { aiBaseLineReset(); tryLinePaint(); };
+    var aiBaseLineLock = lineLock;
+    lineLock = function (on) { aiBaseLineLock(on); tryLinePaint(); };
   } else {
     /* The line is greyed out (a disabled box, a microphone that says it is off) with what it will do on the owner's own site. */
     var sampleBaseBuildUi = buildUi;
@@ -2304,6 +2315,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       sh.keepFocus = sampleSmall() ? "sample-small" : sampleMedium() ? "sample-medium" : "sample-us";
       renderMain();
     };
+  }
   }
 
   EXTRA.ownerHome = false;

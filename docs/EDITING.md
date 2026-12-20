@@ -625,7 +625,7 @@ The caps are counted in code before any AI call. A refused ask costs nothing.
 
 - Per visitor: 2 asks a minute, and `visitorAsks` a day (default 5, from 1 to 20).
 - For the whole site: `dailyAsks` a day (default 50, from 1 to 1,000). The day is the business's day, in its time zone.
-- hustonlogic.com keeps them low: `dailyAsks` 20 and `visitorAsks` 3. Every ask and every suggestion takes one from the same count, and there is one AI call per ask, so a month can never pass 20 × 31 = 620 calls.
+- hustonlogic.com keeps them low: `dailyAsks` 20 and `visitorAsks` 3. Every ask and every suggestion takes one from the same count, and there is one AI call per ask, so a month can never pass 20 × 31 = 620 counted asks. (An ask is given back only when the AI answers with an error, which is not billed; a timeout stays counted.)
 - When this visitor's or the site's asks for the day are used up, the ask line greys out and says so; the sample asks still work.
 - A visitor is counted by a scrambled form of their internet address (for a newer IPv6 address, the part that names their home or phone network). The scramble uses a random key that changes every day. The address itself is never stored.
 - The counts are kept in a small Cloudflare storage object (a Durable Object: a storage unit that holds state for one site). Cloudflare sets it up from `wrangler.jsonc` when the site deploys.

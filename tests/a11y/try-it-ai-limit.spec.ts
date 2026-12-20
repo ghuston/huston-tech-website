@@ -85,7 +85,11 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     const again = await openSheet(page, headline(page), touch);
     await expect(again.getByText("You've used your demo asks for today. You can still try the samples.", { exact: true })).toBeVisible();
     await expect(again.getByText(NOTE, { exact: true })).toHaveCount(0);
-    await expect(again.getByLabel("Ask for a change")).toBeDisabled();
+    // Greyed out but still focusable (read-only and aria-disabled), so focus is never dropped.
+    await expect(again.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
+    await expect(again.getByLabel("Ask for a change")).not.toBeEditable();
+    await again.getByLabel("Ask for a change").focus();
+    await expect(again.getByLabel("Ask for a change")).toBeFocused();
     await expect(again.getByRole("button", { name: "Send", exact: true })).toHaveAttribute("aria-disabled", "true");
     await axeClean(page);
     await page.keyboard.press("Escape");
@@ -100,7 +104,8 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const dlg = await openSheet(page, headline(page), touch);
     await expect(dlg.getByText("The demo's asks are used up for today. You can still try the samples.", { exact: true })).toBeVisible();
-    await expect(dlg.getByLabel("Ask for a change")).toBeDisabled();
+    await expect(dlg.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
+    await expect(dlg.getByLabel("Ask for a change")).not.toBeEditable();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
     await samplePlays(page, posts, touch, 0);
@@ -113,7 +118,8 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const dlg = await openSheet(page, headline(page), touch);
     await expect(dlg.getByText("The demo's AI isn't available right now. You can still try the samples.", { exact: true })).toBeVisible();
-    await expect(dlg.getByLabel("Ask for a change")).toBeDisabled();
+    await expect(dlg.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
+    await expect(dlg.getByLabel("Ask for a change")).not.toBeEditable();
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
