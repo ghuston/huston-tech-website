@@ -141,22 +141,6 @@ In order:
 - hustonlogic.com has a blog with a first post, and four sample sites for made-up businesses at /demos (not indexed, nothing sent); Insights is retired and its address goes to the blog.
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 
-## Last run: the photo run (2026-12-20)
+## Last run: three blog posts (2026-12-20)
 
-An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.
-- **Blocked:** the environment did not allow unsplash.com and pexels.com as briefed, so a personal environment that does
-  was made. Both sites refused automated clients (a browser check). No workaround: no photo downloaded, all 24 slots in
-  Needs Grant 14. A web search for the 5 empty slots found one unverified lead (fitness/room-plates).
-- **Design critique** (screenshots at 390 and 1440: /demos, the four sample sites, the blog post) and fixes: the blog post
-  drops abstract art and a missing-photo caption (an empty slot renders nothing until placed); engineering figure labels
-  read FIG. 01 to 04; fitness hero and dawn shades darkened for WCAG AA text over any photo (worst case, a pure-white
-  photo: headline 4.08 where 3 is needed). /demos previews refreshed.
-- **Photo tools:** `place:photos` records a per-slot license; the shopping list says why nothing is placed.
-- Reviews: review-code, review-a11y and review-security found nothing. Local a11y on these pages: 36 passed.
-
-| Measure | Value |
-|---|---|
-| Wall-clock time | about 25 minutes to the pull request |
-| Commits | 4 |
-| Time in checks | about 4 minutes (two builds 17 s each, check:fast 78 s, check 82 s, a11y 34 s) |
-| Time waiting on CI | in the pull request (auto-merge queued) |
+In progress; this section is rewritten at the end of the run.
