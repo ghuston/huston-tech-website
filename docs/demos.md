@@ -92,3 +92,90 @@ CSS sets the real box. The therapy about block shows a designed initials block (
    and `/demos/<id>?try-it`.
 5. `npm run blocks:catalog`, `npm run check`, build, then run the accessibility suite (the route is picked up from the
    page file) and Lighthouse on the new route (it is not in the shared audit because it is `noindex`).
+
+## Design directions
+
+Each sample site has one written direction, set before it is built: who it is for, the one memorable thing, type, palette,
+rhythm, photo slots, motion and one signature moment. A new sample must be clearly different from every site below and
+from Huston Logic's own look (ink, silver, green and rust, Outfit). Colors here are the starting values; each site's CSS
+file holds the final ones with their measured contrast.
+
+### The first four, in one line each (their CSS files hold the detail)
+
+| Site | Feels like | Type | Palette | Signature |
+|---|---|---|---|---|
+| Same Side Couples Therapy (`therapy`) | A quiet letter in a sunlit room | Newsreader | Morning-wall blue-grey, oat, ink blue, marigold | The two-part mark drifts together once |
+| Longhand Strength (`fitness`) | Chalk, iron and a whiteboard | Sora 800 | Chalk, charcoal, UI orange, bumper-plate colors as a code | The Foundations tiles ring orange in a stagger |
+| Fieldnote Civil (`engineering`) | A drawing set on a big desk | Work Sans, system mono for sheet labels | Drafting film, blueprint blue, one redline | The revision cloud on the hero's site plan |
+| Harbor & Oak Floors and Remodeling (`home-services`) | Samples spread on a showroom table | Fraunces with Figtree | Limewash, slate green, white oak, brass | The Floors, Kitchens, Baths chooser |
+
+### Overprint Studio (`workshops`): print workshops in Laguna Beach
+
+- **Who it is for.** Someone on a phone planning a Saturday with their hands: a date, a birthday, two friends, a team
+  outing. And someone buying a gift for a person like that. They decide in a few minutes: which class, when, what it
+  costs for three of us. The site's job is to let them do it, so booking is the page's center, not a link to elsewhere.
+- **The one memorable thing.** Two inks, slightly out of register. Every display headline is printed in ink blue over a
+  fluorescent pink copy offset a few pixels down and right, the way a risograph print comes off the drum. The same offset
+  pink block marks what the visitor has chosen in the booker (a class, a date, a time), so the device carries meaning.
+- **Type.** DM Sans (opsz axis) for display: 900 for headlines with tight tracking, 700 for class names and prices. Inter
+  for everything else, 17 px at 1.55, tabular figures for prices and totals.
+- **Palette.** Paper white `#ffffff` (page); pink stock `#fde7f1` (alternate bands, like riso on colored paper); ink blue
+  `#1f2f72` (all text, buttons, rules); soft ink `#4b5791` (secondary text); fluorescent pink `#ff48b0` (fills, the
+  offset layer, the hero field; never text); overprint violet `#5a2f87` (where the inks overlap in art; decoration).
+- **Shapes.** Classes are tickets: notched sides and a perforation line between the class and its price. Controls have an
+  8 px radius, choice chips are pills. No hairline-and-zero-radius broadsheet look.
+- **Rhythm.** A loud first screen (a big pink field with the headline overprinted on it and one photo set into it like a
+  print), then the practical middle comes early and dense: the four class tickets, then the booker, then gift
+  certificates. Then it relaxes: how a class goes (a real sequence, so numbered), visiting (Laguna Beach only; the address
+  comes with the booking), questions, footer.
+- **The booker** (the working demo). Class, then date and time (the next two weeks, made-up times and seats, worked out in
+  the browser), then party size (1 to 6, with the price as "3 x $68 = $204"), then name and email, then a review, then a
+  confirmation. A gift certificate made in the same tab can be applied at the review. A running summary sits beside the
+  steps on a computer and as a bar at the bottom on a phone. Every screen says plainly: a demo, made-up times, nothing
+  charged, nothing sent. There is no card field anywhere: the payment step is a designed panel that says where a secure
+  payment form would sit on a real site.
+- **Gift certificates** (the second flow). Amount ($50, $85, $150 or another amount from $25 to $300), to, from, a short
+  message, print it or email it on a date; a live preview of the printed certificate; a review; a confirmation with a
+  demo code. Nothing charged, nothing sent.
+- **Photo slots.** `workshops/hero-ink` (inking a brayer, 4:3), `workshops/linocut`, `workshops/letterpress`,
+  `workshops/screen`, `workshops/zine` (one per class ticket, 4:3), `workshops/studio` (the room, 16:9). Placeholders are
+  two-ink illustrations in the palette (halftone dots, the overlap in violet), finished artwork rather than empty boxes.
+- **Motion.** The hero headline prints in two passes on load: the pink layer, then the blue. Moving between booker steps
+  slides the new step in by 12 px (it answers the visitor). Buttons press like a platen: the pink offset shadow closes
+  under them. Nothing loops; reduced motion shows every end state.
+- **Signature moment.** On the confirmation screen the ticket's pink layer slides into register with the blue, once: the
+  booking is "in register". Under reduced motion it is simply in register.
+
+### Navel & Rye Bakehouse (`bakery`): a cafe and bakery in Fullerton
+
+- **Who it is for.** A neighbor on the sidewalk at 7:40 deciding whether to stop: is it open, what is out of the oven,
+  what does a coffee and a morning bun cost. And the person who needs three dozen pastries for Friday's meeting. Phone
+  first, one hand, in a hurry.
+- **The one memorable thing.** Today's bake is a kitchen ticket rail: a steel rail across the page with paper order
+  tickets clipped to it, one per bake, each with its oven time. After the page loads, the tickets whose time has passed
+  get an "Out of the oven" stamp and the rest say when they come out (the visitor's clock, made-up bake times).
+- **Type.** Playfair Display (roman, 700 to 900) for the name, headlines and menu section names, heavy like a painted
+  shop sign or an old citrus crate label. Inter for menu items, prices (tabular figures, dotted leaders) and body.
+  FLAGGED: Playfair Display is a common "elegant" pick. Alternative: Lora 700, warmer and more hand-lettered. Playfair is
+  kept because at 900 it reads as sign painting, not stationery.
+- **Palette.** Butter `#f7e3a3` (page); bag white `#fffdf7` (tickets, the menu card, the form); rye crust `#2e1c12`
+  (text); soft rye `#5e4636` (secondary text); grove green `#1f5a3d` (buttons, links, the hours band); navel orange
+  `#ee7d22` (the orange in the mark and art; never text); tomato `#c2361f` (the oven stamp); steel `#8a8f93` (the rail;
+  decoration).
+- **Shapes.** Tickets have a punched hole, a slight tilt and a torn bottom edge. The menu is one paper card with dotted
+  leaders. Buttons are 10 px rounded rectangles. Nothing else is boxed.
+- **Rhythm.** A shop-sign first screen: the name huge, an "open now" line, today's hours and two actions (see today's
+  bake, order ahead), with one photo. Then the rail, then the menu (coffee, pastry, bread, lunch) with prices, then a
+  green band with the week's hours (today marked) and where to find it (Fullerton only), then the order-ahead form,
+  questions, footer.
+- **The order-ahead form** (the working demo). Pickup pre-order or catering for a group. Pre-order: quantity steppers on a
+  short list with a running total, a pickup day (the next seven days as chips) and time, name and phone. Catering:
+  head count, date, what kind of spread, details, name, email and phone. Every control is designed (steppers, chips,
+  checkboxes, the select). On submit it shows the real success state and "Demo form. Nothing was sent."
+- **Photo slots.** `bakery/hero-case` (pastries in a case, 4:3), `bakery/rye-loaves` (4:5), `bakery/morning-bun` (1:1),
+  `bakery/espresso` (1:1), `bakery/pastry-box` (catering, 3:2), `bakery/bench` (flour on the bench, 16:9). Placeholders
+  are flat crate-label illustrations in butter, green, orange and rye.
+- **Motion.** The "open now" line and the oven stamps appear after load without movement (a fact, not a show). Steppers
+  and chips answer presses. Nothing loops; reduced motion shows every end state.
+- **Signature moment.** When the rail comes into view, the tickets drop onto it one after another and settle at their
+  tilt (transform and opacity only, once).
