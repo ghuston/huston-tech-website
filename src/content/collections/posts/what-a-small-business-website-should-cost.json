@@ -1,7 +1,7 @@
 {
   "status": "live",
   "title": "What a small business website should cost in 2026",
-  "description": "What a small business website should cost in 2026: the three ways to pay for one, my own price, and what you should get for the money, whoever builds it.",
+  "description": "The three ways to pay for a small business website in 2026, what I charge, and what you should get for the money, whoever builds it.",
   "date": "2026-12-20",
   "body": [
     {
@@ -182,14 +182,7 @@
     },
     {
       "type": "paragraph",
-      "text": [
-        "If you have the time, enjoy the work and need a simple site, a builder can be the right call. Where it gets expensive is the time: every page, photo and update is yours to do. I wrote more about choosing in \"Wix, Squarespace or a site built for you\", on ",
-        {
-          "text": "the blog",
-          "href": "/blog"
-        },
-        "."
-      ]
+      "text": "If you have the time, enjoy the work and need a simple site, a builder can be the right call. Where it gets expensive is the time: every page, photo and update is yours to do. I wrote more about choosing in another post on this blog, \"Wix, Squarespace or a site built for you\"."
     },
     {
       "type": "heading",

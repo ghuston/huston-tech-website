@@ -149,27 +149,43 @@
       "items": [
         "**Ask an AI tool about businesses like yours.** Use the question a customer would ask, with your town in it, a few times over a week. Note who gets named.",
         "**Say the basics in plain words on your website:** what you do, where you work, your hours and how to reach you. Put them in the text of the page, not only in a picture.",
-        "**Claim your Google Business Profile and keep it active.** BrightLocal's 2026 owner survey found that 85% of owners have one, but only 35% keep it active.",
-        "**Make your details match everywhere you're listed:** name, address, phone and hours. In BrightLocal's 2025 research, 56% of people said they often or always check that a business's details match up across the web.",
-        "**Keep asking for reviews.** The 2026 review survey found that 47% of people won't use a business with fewer than 20 reviews.",
-        "**Answer the questions customers ask, in your own words:** the area you cover, how pricing works, what happens after they get in touch. Google's guide puts unique, useful content ahead of any other advice it gives."
+        [
+          "**Claim your Google Business Profile and keep it active.** The ",
+          {
+            "text": "BrightLocal Small Business Marketing Report 2026",
+            "href": "https://www.brightlocal.com/research/smb-report-confident-visibility/"
+          },
+          " found that 85% of owners have one, but only 35% keep it active."
+        ],
+        [
+          "**Make your details match everywhere you're listed:** name, address, phone and hours. In ",
+          {
+            "text": "BrightLocal's 2025 consumer search research",
+            "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
+          },
+          ", 56% of people said they often or always check that a business's details match up across the web."
+        ],
+        [
+          "**Keep asking for reviews.** ",
+          {
+            "text": "The 2026 review survey",
+            "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"
+          },
+          " found that 47% of people won't use a business with fewer than 20 reviews."
+        ],
+        [
+          "**Answer the questions customers ask, in your own words:** the area you cover, how pricing works, what happens after they get in touch. ",
+          {
+            "text": "Google's guide",
+            "href": "https://developers.google.com/search/docs/appearance/ai-features"
+          },
+          " puts unique, useful content ahead of any other advice it gives."
+        ]
       ]
     },
     {
       "type": "paragraph",
-      "text": [
-        "The owner figures are from the ",
-        {
-          "text": "BrightLocal Small Business Marketing Report 2026",
-          "href": "https://www.brightlocal.com/research/smb-report-confident-visibility/"
-        },
-        ", and the matching details figure from ",
-        {
-          "text": "BrightLocal's consumer search research",
-          "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
-        },
-        ". The same owner report found that 46% of owners haven't checked, or don't know, whether their business appears in AI answers. Checking puts you ahead."
-      ]
+      "text": "The same owner report found that **46%** of owners haven't checked, or don't know, whether their business appears in AI answers. Checking puts you ahead."
     },
     {
       "type": "photo",
