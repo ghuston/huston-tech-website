@@ -1,0 +1,122 @@
+import { expect, test, type Page, type Route } from "@playwright/test";
+import { siteConfig } from "../../site.config";
+import { activate, axeClean, expectShortened, headline, isTouch, openSheet, webkitHeaders } from "./edit-sheet-support";
+
+// Try-it mode with the demo AI on (2026-12-20): the line is live with a note that says what the demo is; once this visitor's or the
+// site's asks are used up, or the demo's AI does not answer, the line greys out and says so, and the sample asks still play in the tab.
+// The editor script is the production one with the ask on (`tryItEditorJs({ ai: true })`), and the route's answers are fixed here, so
+// this proves the browser side only; worker/try-it-ask.test.ts covers the route, Turnstile and the meter.
+const TURNSTILE_STUB = `(() => {
+  let count = 0;
+  window.turnstile = { render(el, o) { setTimeout(() => o.callback("test-token-" + ++count), 0); return "w1"; }, reset() {}, remove() {} };
+})();`;
+
+const NOTE = "This is a sample. It runs on a smaller, faster AI than I set up for your own site, and it has a daily limit, so it may not be available. Your own site's editor does more.";
+
+interface EditorJs {
+  tryItEditorJs(opts: { colors: Record<string, string>; photoBytes: number; ai: boolean; turnstileSiteKey: string | null }): string;
+}
+const EDITOR_JS_PATH = "../../worker/editor/edit-mode/try-it/editor-js";
+const editorJs = (): Promise<EditorJs> => import(EDITOR_JS_PATH) as Promise<EditorJs>;
+
+type Status = { status: number; body?: Record<string, unknown> };
+
+/** The production editor script with the demo AI on, a stubbed Turnstile, and the route answering `status` to GET. Returns the POSTs it gets. */
+async function aiOn(page: Page, status: Status, answer?: Record<string, unknown>): Promise<Record<string, unknown>[]> {
+  const { tryItEditorJs } = await editorJs();
+  const script = tryItEditorJs({ colors: siteConfig.editor.pageColors, photoBytes: 20_000_000, ai: true, turnstileSiteKey: "1x00000000000000000000AA" });
+  await page.route("**/_try-it/editor.js", (route: Route) => route.fulfill({ status: 200, contentType: "application/javascript", body: script }));
+  await page.route("https://challenges.cloudflare.com/**", (route: Route) => route.fulfill({ status: 200, contentType: "text/javascript", body: TURNSTILE_STUB }));
+  const posts: Record<string, unknown>[] = [];
+  await page.route("**/api/try-it/ask", async (route: Route) => {
+    if (route.request().method() === "POST") {
+      posts.push(route.request().postDataJSON() as Record<string, unknown>);
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(answer ?? { ok: false, outcome: "bad", message: "No." }) });
+      return;
+    }
+    await route.fulfill({ status: status.status, contentType: "application/json", body: JSON.stringify(status.body ?? { error: "not_found" }) });
+  });
+  return posts;
+}
+
+/** A sample still plays: it changes the headline in this tab and sends nothing to the demo's route. */
+async function samplePlays(page: Page, posts: Record<string, unknown>[], touch: boolean, before: number): Promise<void> {
+  const hero = headline(page);
+  const original = await hero.innerText();
+  const dlg = await openSheet(page, hero, touch);
+  await activate(page, dlg.getByRole("button", { name: /^Make this headline shorter/ }), touch);
+  await expect(page.locator("dialog.sheet")).toBeHidden();
+  await expectShortened(hero, original);
+  expect(posts).toHaveLength(before);
+}
+
+test.describe("the demo AI's line: what it is, and its limit", () => {
+  test.beforeEach(async ({ page, browserName }, testInfo) => {
+    if (isTouch(testInfo)) await page.setViewportSize({ width: 390, height: 844 });
+    await webkitHeaders(page, browserName);
+  });
+
+  test("the live line carries the note; after the visitor's last ask it greys out, says so, and the samples still play", async ({ page }, testInfo) => {
+    const touch = isTouch(testInfo);
+    const posts = await aiOn(page, { status: 200, body: { ok: true, visitorLeft: 1, visitorAsks: 3, siteLeft: true, maxAskChars: 500 } }, {
+      ok: true,
+      outcome: "done",
+      message: "Done. Nothing is saved: it is only in this tab.",
+      status: { visitorLeft: 0, siteLeft: true },
+      changes: [],
+    });
+    await page.goto("/?try-it");
+    const bar = page.getByRole("region", { name: "Edit mode demo" });
+    await expect(bar.getByText("No changes yet")).toBeVisible();
+    const dlg = await openSheet(page, headline(page), touch);
+    const box = dlg.getByLabel("Ask for a change");
+    await expect(dlg.getByText(NOTE, { exact: true })).toBeVisible();
+    await expect(box).toBeEnabled();
+    await expect(box).toHaveAccessibleDescription(new RegExp(NOTE.replace(/[.?]/g, "\\$&")));
+    await expect(dlg.getByRole("group", { name: "Try a sample:" })).toBeVisible();
+    await axeClean(page);
+
+    await box.fill("Make the headline different");
+    await activate(page, dlg.getByRole("button", { name: "Send", exact: true }), touch);
+    await expect.poll(() => posts.length).toBe(1);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+
+    const again = await openSheet(page, headline(page), touch);
+    await expect(again.getByText("You've used your demo asks for today. You can still try the samples.", { exact: true })).toBeVisible();
+    await expect(again.getByText(NOTE, { exact: true })).toHaveCount(0);
+    await expect(again.getByLabel("Ask for a change")).toBeDisabled();
+    await expect(again.getByRole("button", { name: "Send", exact: true })).toHaveAttribute("aria-disabled", "true");
+    await axeClean(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+    await samplePlays(page, posts, touch, 1);
+  });
+
+  test("the site's asks used up for today: the line says so, and the samples still play", async ({ page }, testInfo) => {
+    const touch = isTouch(testInfo);
+    const posts = await aiOn(page, { status: 200, body: { ok: true, visitorLeft: 3, visitorAsks: 3, siteLeft: false, maxAskChars: 500 } });
+    await page.goto("/?try-it");
+    await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
+    const dlg = await openSheet(page, headline(page), touch);
+    await expect(dlg.getByText("The demo's asks are used up for today. You can still try the samples.", { exact: true })).toBeVisible();
+    await expect(dlg.getByLabel("Ask for a change")).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+    await samplePlays(page, posts, touch, 0);
+  });
+
+  test("the demo's AI not answering (no key yet, or switched off): the line says so, and the samples still play", async ({ page }, testInfo) => {
+    const touch = isTouch(testInfo);
+    const posts = await aiOn(page, { status: 404 });
+    await page.goto("/?try-it");
+    await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
+    const dlg = await openSheet(page, headline(page), touch);
+    await expect(dlg.getByText("The demo's AI isn't available right now. You can still try the samples.", { exact: true })).toBeVisible();
+    await expect(dlg.getByLabel("Ask for a change")).toBeDisabled();
+    await axeClean(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+    await samplePlays(page, posts, touch, 0);
+  });
+});
