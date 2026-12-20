@@ -179,7 +179,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Text section**: A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.
 - **Text section, several paragraphs**: A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.
 - **Dotted list section**: A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.
-- **About, the short version**: The founder's headshot in the logo ring beside a heading and a paragraph.
+- **About, the short version**: A wide photo of the people behind the business beside a heading and a paragraph.
 - **Text beside a drawing**: A heading and a paragraph with one of the site's line drawings beside it (under it on a phone), drawn once as it comes into view.
 - **The three steps in full**: The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 - **Numbered list section**: A heading and a numbered list, each item starting with a bold lead-in.
@@ -256,6 +256,8 @@ Each section below is one block you can place on a page. The list says what each
 - **Bakery who bakes**: Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).
 - **Bakery questions**: Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
 - **Bakery footer**: The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+- **Who does what**: A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.
+- **Outside of work**: A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built
