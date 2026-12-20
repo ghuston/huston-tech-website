@@ -260,9 +260,9 @@ export function OrderForm({ content }: { content: Content }) {
     );
   }
 
-  const textInput = (key: "name" | "phone" | "email", label: string, labelPointer: string, extra: { type: "text" | "tel" | "email"; autoComplete: string; inputMode?: "tel" | "email" | "text" }) => (
+  const textInput = (key: "name" | "phone" | "email", label: string, labelPointer: string | null, extra: { type: "text" | "tel" | "email"; autoComplete: string; inputMode?: "tel" | "email" | "text" }) => (
     <div className="nr-field">
-      <label htmlFor={`${uid}-${key}`} {...field(labelPointer)}>
+      <label htmlFor={`${uid}-${key}`} {...(labelPointer === null ? {} : field(labelPointer))}>
         {label}
       </label>
       <input
@@ -435,10 +435,10 @@ export function OrderForm({ content }: { content: Content }) {
         <>
           <div className="nr-pair">
             <div className="nr-field">
-              <label htmlFor={`${uid}-count`} {...field("/countLabel")}>
+              <label htmlFor={`${uid}-count`}>
                 {content.countLabel}
               </label>
-              <p className="nr-help" id={`${uid}-count-help`} {...field("/countHelp")}>
+              <p className="nr-help" id={`${uid}-count-help`}>
                 {content.countHelp}
               </p>
               <input
@@ -456,10 +456,10 @@ export function OrderForm({ content }: { content: Content }) {
               {error("count")}
             </div>
             <div className="nr-field">
-              <label htmlFor={`${uid}-date`} {...field("/dateLabel")}>
+              <label htmlFor={`${uid}-date`}>
                 {content.dateLabel}
               </label>
-              <p className="nr-help" id={`${uid}-date-help`} {...field("/dateHelp")}>
+              <p className="nr-help" id={`${uid}-date-help`}>
                 {content.dateHelp}
               </p>
               <input id={`${uid}-date`} className="nr-input nr-date" type="date" min={minDate === "" ? undefined : minDate} value={values.date} aria-invalid={invalid("date")} aria-describedby={describe("date", true)} onChange={(event) => pickDate(event.target.value)} />
@@ -467,7 +467,7 @@ export function OrderForm({ content }: { content: Content }) {
             </div>
           </div>
           <div className="nr-field">
-            <label htmlFor={`${uid}-time`} {...field("/cateringTimeLabel")}>
+            <label htmlFor={`${uid}-time`}>
               {content.cateringTimeLabel}
             </label>
             <select id={`${uid}-time`} className="nr-input nr-select" value={values.cateringTime} disabled={cateringSlots.length === 0} aria-invalid={invalid("time")} aria-describedby={describe("time")} onChange={(event) => change("cateringTime", event.target.value, "time")}>
@@ -481,7 +481,7 @@ export function OrderForm({ content }: { content: Content }) {
             {error("time")}
           </div>
           <fieldset className="nr-fieldset" id={`${uid}-kinds`}>
-            <legend className="nr-legend" {...field("/kindsLegend")}>
+            <legend className="nr-legend">
               {content.kindsLegend}
             </legend>
             <div className="nr-kinds">
@@ -494,22 +494,22 @@ export function OrderForm({ content }: { content: Content }) {
                     onChange={(event) => change("kinds", values.kinds.map((on, i) => (i === index ? event.target.checked : on)), "kinds")}
                   />
                   <span className="nr-kind-box" aria-hidden="true" />
-                  <span {...field(`/kinds/${index}/text`)}>{item.text}</span>
+                  <span>{item.text}</span>
                 </label>
               ))}
             </div>
             {error("kinds")}
           </fieldset>
           <div className="nr-field">
-            <label htmlFor={`${uid}-details`} {...field("/detailsLabel")}>
+            <label htmlFor={`${uid}-details`}>
               {content.detailsLabel}
             </label>
             <textarea id={`${uid}-details`} className="nr-input nr-textarea" rows={4} value={values.details} onChange={(event) => change("details", event.target.value)} />
           </div>
           {textInput("name", content.nameLabel, "/nameLabel", { type: "text", autoComplete: "name" })}
-          {textInput("email", content.emailLabel, "/emailLabel", { type: "email", autoComplete: "email", inputMode: "email" })}
+          {textInput("email", content.emailLabel, null, { type: "email", autoComplete: "email", inputMode: "email" })}
           {textInput("phone", content.phoneLabel, "/phoneLabel", { type: "tel", autoComplete: "tel", inputMode: "tel" })}
-          <button type="submit" className="nr-button nr-submit demo-press" disabled={!ready} {...field("/submitCatering")}>
+          <button type="submit" className="nr-button nr-submit demo-press" disabled={!ready}>
             {content.submitCatering}
           </button>
         </>
