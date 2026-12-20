@@ -25,7 +25,7 @@ export default function CardPage() {
   const { phone } = card;
   const email = getBusiness().email.trim();
   return (
-    <main id="main" tabIndex={-1} className="flex flex-1 flex-col overflow-x-clip outline-none">
+    <main id="main" tabIndex={-1} className="isolate flex flex-1 flex-col overflow-x-clip outline-none">
       <MarkSprite />
       <div className="relative mx-auto flex w-full max-w-[440px] flex-1 flex-col px-5 pb-8 pt-6">
         {/* Behind the headshot, the way the hero glow sits behind the card stack (§2). */}

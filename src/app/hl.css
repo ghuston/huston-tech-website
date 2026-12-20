@@ -124,7 +124,6 @@
   --leading-compact: 1.45;
   --leading-head: 1.1;
   --leading-hero: 1.08;
-  --leading-pill: 1.2;
   --leading-fine: 1.3;
   --leading-blurb: 1.4;
   --leading-copy: 1.5;
@@ -164,10 +163,9 @@
   --aspect-photo-4-3: 4 / 3;
   --aspect-photo-4-5: 4 / 5;
 
-  /* Breakpoints: split (two columns), track (the check track runs sideways), hero-wide (the hero headline stays on one line). */
+  /* Breakpoints: split (two columns), track (the check track runs sideways). */
   --breakpoint-split: 900px;
   --breakpoint-track: 1200px;
-  --breakpoint-hero-wide: 1101px;
 
   /* Offsets in em and %: mt-dot (the bullet), mt-hero-nudge, -left-quote-x and -top-quote-y (the quote mark),
      inset-headshot-gap and size-headshot (the About ring). */
@@ -433,10 +431,12 @@
   }
 
   /* §2 glows: radial gradients on a positioned, non-interactive element. No images, no blur filter. Place one
-     per seam by giving it absolute offsets; scale is 55% on phones. */
+     per seam by giving it absolute offsets; scale is 55% on phones. A glow always paints behind the words and pictures of
+     every section (z-index -1 inside the stacking context of the page's main, SiteChrome and BlockRenderer), so one that
+     reaches into the section above never dims it. */
   .hl-glow {
     position: absolute;
-    z-index: 0;
+    z-index: -1;
     border-radius: 50%;
     pointer-events: none;
   }
@@ -474,6 +474,32 @@
     margin-left: -650px;
   }
 
+  /* A glow drawn inside a box that paints its own background (the dark video and audio frames) stays above that background. */
+  [class*="bg-"] > .hl-glow {
+    z-index: 0;
+  }
+
+  /* The closing call's glow layer (ClosingCta): it starts on the seam above the section, ends where the section ends and fades
+     out over its last stretch, so the glow never meets the footer in a straight line. */
+  .hl-closing-glow {
+    position: absolute;
+    z-index: -1;
+    top: -260px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 160px), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 160px), transparent);
+  }
+
+  @media (min-width: 768px) {
+    .hl-closing-glow {
+      top: -450px;
+    }
+  }
+
   /* §4 fading dividers: how lists of ideas are separated (no boxes). */
   .hl-divider-v {
     width: 1px;
@@ -498,43 +524,10 @@
     font-weight: 600;
   }
 
-  /* ---- §5 the Home first screen ---- */
-  .hl-hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-    padding-top: 64px;
-    padding-bottom: 72px;
-  }
-
-  .hl-hero-text {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* The stage is a fixed 477 × 600 box, so nothing shifts when the cards animate (CLS 0). */
-  .hl-stage {
-    position: relative;
-    height: 600px;
-    perspective: 1300px;
-  }
-
-  .hl-stack {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-
+  /* The logo's ring behind the Home photo (home-hero): where it sits and how big is set on `.hl-duo .hl-ringbg` below. */
   .hl-ringbg {
     position: absolute;
     z-index: -1;
-    width: 640px;
-    height: 640px;
-    left: 50%;
-    top: 50%;
-    margin: -320px 0 0 -320px;
     pointer-events: none;
   }
 
@@ -547,6 +540,7 @@
     fill: var(--hl-rust);
   }
 
+  /* A catalog card (CatalogCard) keeps this base look; its own utilities set the position. */
   .hl-card {
     position: absolute;
     background: var(--hl-white);
@@ -560,158 +554,6 @@
 
   .hl-card b {
     font-weight: 600;
-  }
-
-  .hl-tag {
-    display: inline-block;
-    margin-bottom: 9px;
-    padding: 5px 9px;
-    border-radius: 999px;
-    background: var(--hl-tint);
-    color: var(--hl-green);
-    font: 600 12px/1 var(--font-ui);
-  }
-
-  .hl-row {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .hl-row span {
-    white-space: nowrap;
-  }
-
-  .hl-muted {
-    color: var(--hl-ink-2);
-  }
-
-  /* The Revision 8 cards (docs/website-rev8.md B1 §1): the spoken note, the brief and the rule behind; the owner's
-     board in front. Positions are in the 477 × 600 stage, from the desktop mockup. */
-  .hl-c-say {
-    left: -20px;
-    top: 6px;
-    width: 270px;
-    padding: 14px 14px 16px;
-    transform: translateZ(-30px) rotate(-4deg);
-  }
-
-  .hl-say-bubble {
-    padding: 11px 13px;
-    border-radius: 14px 14px 4px 14px;
-    background: var(--hl-ink);
-    color: var(--hl-silver);
-    font-size: 14px;
-  }
-
-  .hl-c-brief {
-    left: 200px;
-    top: 400px;
-    width: 270px;
-    padding: 14px 14px 12px;
-    transform: translateZ(-10px) rotate(3deg);
-  }
-
-  .hl-c-rule {
-    left: -26px;
-    top: 478px;
-    width: 290px;
-    padding: 14px 14px 12px;
-    transform: translateZ(-20px) rotate(-2.5deg);
-  }
-
-  .hl-c-board {
-    left: 88px;
-    top: 132px;
-    z-index: 2;
-    width: 300px;
-    padding: 14px;
-    border-radius: var(--radius-panel);
-    transform: translateZ(30px);
-  }
-
-  .hl-board-h {
-    padding: 2px 4px 10px;
-    font: 600 15px/1 var(--font-ui);
-  }
-
-  .hl-board-rows {
-    overflow: hidden;
-    border: 1px solid var(--hl-line);
-    border-radius: 12px;
-  }
-
-  .hl-board-rows li {
-    position: relative;
-    display: flex;
-    gap: 10px;
-    justify-content: space-between;
-    padding: 10px 12px;
-    color: var(--hl-ink-2);
-  }
-
-  .hl-board-rows li + li {
-    border-top: 1px solid var(--hl-line);
-  }
-
-  .hl-board-rows b {
-    color: var(--hl-ink);
-  }
-
-  .hl-board-status {
-    white-space: nowrap;
-  }
-
-  /* The new follow-up: its tint sits on a pseudo-element so it can fade in on its own (§9.4). */
-  .hl-board-rows .hl-row-new {
-    color: var(--hl-ink);
-  }
-
-  .hl-row-new::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--hl-tint);
-  }
-
-  .hl-row-new .hl-board-status {
-    color: var(--hl-green);
-    font-weight: 600;
-  }
-
-  .hl-chip {
-    position: absolute;
-    left: -34px;
-    top: 340px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 1px solid rgba(41, 51, 45, 0.1);
-    border-radius: 12px;
-    background: var(--hl-white);
-    box-shadow: var(--shadow-chip);
-    color: var(--hl-ink-2);
-    font: 400 12px/1.3 var(--font-text);
-    white-space: nowrap;
-    transform: translateZ(60px);
-  }
-
-  .hl-chip b {
-    display: block;
-    color: var(--hl-ink);
-    font: 600 14px/1.2 var(--font-ui);
-  }
-
-  .hl-chip i {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--hl-green);
   }
 
   /* The message bubble in "What I'm installing now": what the owner says, on the right. */
@@ -913,18 +755,79 @@
     transition: transform var(--duration-feedback) var(--hl-ease);
   }
 
-  .hl-sample:is(:hover, :focus-visible) .hl-sample-pic {
+  .hl-sample:is(:hover, :has(.hl-sample-link:focus-visible)) .hl-sample-pic {
     transform: translateY(-2px);
   }
 
-  /* ---- Home first screen, direction C: the headline, the photo of both owners in the logo's ring, the pitch ----
-     Phone and tablet: headline, photo, pitch in one column. From 1101px: the photo spans both rows on the right. */
+  /* The name's link covers the whole card, so the card is the tap target. Its focus ring is drawn around the card. */
+  .hl-sample-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .hl-sample-link:focus-visible {
+    outline: none;
+  }
+
+  .hl-sample-link:focus-visible::after {
+    outline: 2px solid var(--hl-rust);
+    outline-offset: 4px;
+  }
+
+  /* The editing demo with its before-and-after picture (EditExample): the picture follows the heading on a phone; from 768px
+     it sits beside the line and the steps under the videos. The areas only move the boxes; the HTML order is the phone order. */
+  .hl-ex-bubble {
+    border-radius: var(--radius-card) var(--radius-card) 4px var(--radius-card);
+  }
+
+  @media (min-width: 768px) {
+    .hl-try-ex {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      grid-template-areas: "head head" "vids vids" "text pic";
+      column-gap: 40px;
+    }
+
+    .hl-try-ex > .hl-try-head {
+      grid-area: head;
+    }
+
+    .hl-try-ex > .hl-try-vids {
+      grid-area: vids;
+      min-width: 0;
+    }
+
+    .hl-try-ex > .hl-try-text {
+      grid-area: text;
+      align-self: center;
+    }
+
+    .hl-try-ex > .hl-try-pic {
+      grid-area: pic;
+      align-self: center;
+      margin-top: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hl-try-ex {
+      grid-template-columns: minmax(0, 1fr) 23rem;
+      column-gap: 64px;
+    }
+  }
+
+  /* ---- Home first screen, direction C: the headline, the photo of both owners in the logo's ring, the buttons, the pitch ----
+     One column on a phone and tablet, in the order a phone shows (and the HTML follows): headline, photo, buttons, pitch and
+     price. The first screen of a phone (390 x 664 visible) holds the top line, the headline, the photo and its caption and
+     the whole main button. From 1101px the text is on the left (headline, pitch, buttons) and the photo spans all three rows. */
   .hl-duo-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "photo" "body";
-    row-gap: 12px;
-    padding-top: 12px;
+    grid-template-areas: "head" "photo" "act" "body";
+    row-gap: 0;
+    padding-top: 32px;
     padding-bottom: 56px;
   }
 
@@ -934,28 +837,42 @@
     z-index: 2;
   }
 
+  .hl-duo-act {
+    grid-area: act;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 2px;
+    margin-top: 14px;
+  }
+
   .hl-duo-body {
     grid-area: body;
     position: relative;
     z-index: 2;
-    margin-top: 6px;
+    margin-top: 18px;
   }
 
   .hl-duo {
     grid-area: photo;
     position: relative;
-    margin: 0;
+    margin: 12px 0 0;
     width: 100%;
     max-width: 560px;
+    /* The ring is sized and placed in the figure's own width (cqw), so it scales with the photo. */
+    container-type: inline-size;
+    --hl-ring-k: 1;
+    --hl-ring-dot-x: 94cqw;
+    --hl-ring-dot-gap: 10px;
   }
 
-  .hl-duo .hl-ringbg {
-    z-index: -1;
-  }
-
+  /* The photo's box is a fixed shape (2:1 below 1101px, the square from 1101px), so nothing shifts as the picture loads. */
   .hl-duo-photo {
     position: relative;
-    aspect-ratio: 7 / 4;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
     border-radius: var(--radius-card);
     background: var(--hl-tint);
@@ -971,43 +888,57 @@
 
   .hl-duo-caption {
     position: relative;
-    margin-top: 8px;
+    margin-top: 6px;
+  }
+
+  /* The ring peeks out behind the photo's top-right corner. It is placed by its dot: the dot (where it comes to rest, at
+     76.2% across and 15.2% down the drawing, with a radius of 3% of the drawing's width) sits --hl-ring-dot-x across the
+     figure and --hl-ring-dot-gap clear above the photo, so it is never half behind the photo's corner. */
+  .hl-duo .hl-ringbg {
+    --ring: calc(var(--hl-ring-k) * 100cqw);
+    width: var(--ring);
+    height: var(--ring);
+    left: calc(var(--hl-ring-dot-x) - 0.762 * var(--ring));
+    top: calc(0px - var(--hl-ring-dot-gap) - 0.0301 * var(--ring) - 0.152 * var(--ring));
+  }
+
+  /* From 600px the headline's second line runs the width of the photo, so the photo sits lower: the ring's dot then rests
+     clear below the headline and never reads as a second full stop. */
+  @media (min-width: 600px) {
+    .hl-duo {
+      margin-top: 60px;
+    }
   }
 
   @media (min-width: 768px) {
     .hl-duo-grid {
-      row-gap: 28px;
-      padding-top: 40px;
+      padding-top: 48px;
       padding-bottom: 72px;
     }
 
+    /* One column still, with the photo centred under the left-aligned words (STYLE-GUIDE §5: below 1101px the picture sits centred). */
     .hl-duo {
-      justify-self: center;
+      margin-inline: auto;
     }
 
-    .hl-duo-photo {
-      aspect-ratio: 3 / 2;
+    .hl-duo-act {
+      margin-top: 24px;
     }
 
-    .hl-duo .hl-ringbg {
-      left: auto;
-      right: -90px;
-      top: -70px;
-      width: 440px;
-      height: 440px;
-      margin: 0;
+    .hl-duo-body {
+      margin-top: 24px;
     }
+
   }
 
   @media (min-width: 1101px) {
     .hl-duo-grid {
-      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-      grid-template-areas: "head photo" "body photo";
-      grid-template-rows: auto auto;
-      column-gap: 48px;
-      row-gap: 0;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas: "head photo" "body photo" "act photo";
+      column-gap: 56px;
       align-content: center;
-      padding-top: 64px;
+      /* Room above the photo for the ring: its top runs under the header as a clear arc, not a stub beside the dot. */
+      padding-top: 104px;
       padding-bottom: 72px;
     }
 
@@ -1020,27 +951,28 @@
       margin-top: 26px;
     }
 
+    .hl-duo-act {
+      align-self: start;
+      margin-top: 28px;
+      row-gap: 8px;
+    }
+
     .hl-duo {
       align-self: center;
       justify-self: stretch;
       max-width: none;
+      margin: 0;
     }
 
     .hl-duo-photo {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
     }
 
-    .hl-duo-photo img {
-      object-position: 40% 50%;
-    }
-
-    .hl-duo .hl-ringbg {
-      left: 50%;
-      right: auto;
-      top: 50%;
-      width: 780px;
-      height: 780px;
-      margin: -410px 0 0 -390px;
+    /* A big ring around the photo, its dot above the photo's top-right corner. */
+    .hl-duo {
+      --hl-ring-k: 1.9;
+      --hl-ring-dot-x: 92cqw;
+      --hl-ring-dot-gap: 12px;
     }
   }
 }
@@ -1076,36 +1008,6 @@
   }
 }
 
-/* Rotation lives inside `transform` (not the separate `rotate` property): the build's CSS optimizer drops `rotate`
-   when it sits beside `transform`. */
-@keyframes hl-fan1 {
-  from {
-    opacity: 0;
-    transform: translate3d(110px, 150px, -30px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-fan2 {
-  from {
-    opacity: 0;
-    transform: translate3d(140px, -220px, -20px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-fan3 {
-  from {
-    opacity: 0;
-    transform: translate3d(-60px, -160px, -10px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-pop {
-  from {
-    opacity: 0;
-    transform: translateZ(60px) scale(0.9);
-  }
-}
-
 @keyframes hl-orbit {
   from {
     transform: rotate(-250deg);
@@ -1126,44 +1028,8 @@
   }
 }
 
-/* The order (§9.4): the "You say" card, the highlighted row, the brief, the rule, the chip. */
-.hl-c-say {
-  animation: hl-fan1 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-say) both;
-}
-
-.hl-row-new::before {
-  animation: hl-fade var(--duration-fade-in) ease-out var(--delay-row) both;
-}
-
-.hl-c-brief {
-  animation: hl-fan3 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-brief) both;
-}
-
-.hl-c-rule {
-  animation: hl-fan2 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-rule) both;
-}
-
-.hl-chip {
-  animation: hl-pop var(--duration-pop) ease-out var(--delay-chip) both;
-}
-
 .hl-orbit {
   animation: hl-orbit var(--duration-orbit) cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay-orbit) both;
-}
-
-/* Hover drift: the back cards move apart a little. Mouse only; the tilt itself is StackTilt. */
-@media (hover: hover) and (pointer: fine) {
-  .hl-stage:hover .hl-c-say {
-    translate: -8px -8px;
-  }
-
-  .hl-stage:hover .hl-c-brief {
-    translate: 10px 8px;
-  }
-
-  .hl-stage:hover .hl-c-rule {
-    translate: -8px 10px;
-  }
 }
 
 /* ---- Revision 8 section motion (§9.4): one moment per section, played once ----
@@ -1213,6 +1079,13 @@
 @keyframes hl-tick-draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hl-ex-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
@@ -1305,6 +1178,46 @@
   .hl-about-ring[data-played] .hl-about-dot {
     animation: hl-orbit var(--duration-orbit) cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay-about-orbit) both;
   }
+
+  /* The before-and-after picture (EditExample): said, then the page after, then each check drawn, then the Live chip. The page
+     before never moves. Only transform, opacity and stroke-dashoffset animate. */
+  html.js .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"]) {
+    opacity: 0;
+  }
+
+  .hl-ex[data-played] [data-ex="say"] {
+    animation: hl-ex-in var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-say) both;
+  }
+
+  .hl-ex[data-played] [data-ex="after"] {
+    animation: hl-ex-in var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-ex-after) both;
+  }
+
+  .hl-ex [data-ex="check"]:nth-of-type(1) {
+    --hl-ex-delay: var(--delay-ex-check-1);
+  }
+
+  .hl-ex [data-ex="check"]:nth-of-type(2) {
+    --hl-ex-delay: var(--delay-ex-check-2);
+  }
+
+  .hl-ex[data-played] [data-ex="check"] {
+    animation: hl-fade var(--duration-fade-in) ease-out var(--hl-ex-delay) both;
+  }
+
+  .hl-ex[data-played] [data-ex="check"] [data-tick] {
+    stroke-dasharray: 1;
+    animation: hl-tick-draw var(--duration-tick-pairs) ease-out calc(var(--hl-ex-delay) + var(--duration-pop)) both;
+  }
+
+  html.js .hl-ex:not([data-played]) [data-ex="check"] [data-tick] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .hl-ex[data-played] [data-ex="live"] {
+    animation: hl-chip-in var(--duration-pop) ease-out var(--delay-ex-live) both;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 1200px) {
@@ -1328,6 +1241,12 @@
   }
 }
 
+@keyframes hl-failsafe-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes hl-failsafe-rest {
   to {
     transform: none;
@@ -1338,8 +1257,13 @@
   html.js:not(.hl-live) .hl-pairs:not([data-played]) :is(.hl-bubble, [data-tick]),
   html.js:not(.hl-live) .hl-track:not([data-played]) [data-tick],
   html.js:not(.hl-live) .hl-chips:not([data-played]) [data-chip],
+  html.js:not(.hl-live) .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"]),
   html.js:not(.hl-live) .hl-art-draw:not([data-played]) [data-draw] {
     animation: hl-failsafe-fade 0s var(--delay-failsafe) forwards;
+  }
+
+  html.js:not(.hl-live) .hl-ex:not([data-played]) [data-ex="check"] [data-tick] {
+    animation: hl-failsafe-tick 0s var(--delay-failsafe) forwards;
   }
 
   html.js:not(.hl-live) .hl-track:not([data-played]) .hl-track-run,
@@ -1353,6 +1277,7 @@
   html.js .hl-pairs:not([data-played]) :is(.hl-bubble, [data-tick]),
   html.js .hl-track:not([data-played]) [data-tick],
   html.js .hl-chips:not([data-played]) [data-chip],
+  html.js .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"], [data-tick]),
   html.js .hl-art-draw:not([data-played]) [data-draw] {
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
@@ -1411,113 +1336,6 @@
 
   .hl-art-draw[data-played] [data-draw="fill"] {
     animation: hl-art-fade var(--duration-fade-in) ease-out var(--delay-art-fill) both;
-  }
-}
-
-/* ---- Home responsive (§10) ---- */
-@media (max-width: 1100px) {
-  .hl-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 40px;
-  }
-
-  .hl-stage {
-    width: 478px;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-}
-
-/* Phones (§9.4): the stack stays overlapped, in a fixed 350 × 580 stage (CLS 0), with the fan-out but no tilt and no
-   3D. Positions from the phone mockup. Below 390px the whole stack scales down in steps (--hl-stack-scale) and the
-   stage shrinks with it, so every card fits from 320px up and the stage's size is still fixed per width. StackTilt
-   never attaches on touch; `!important` also beats its inline style in a narrow desktop window. */
-@media (max-width: 767px) {
-  .hl-stage {
-    --hl-stack-scale: 1;
-    width: calc(350px * var(--hl-stack-scale));
-    height: calc(580px * var(--hl-stack-scale));
-    perspective: none;
-  }
-
-  .hl-stack {
-    right: auto;
-    bottom: auto;
-    width: 350px;
-    height: 580px;
-    transform: scale(var(--hl-stack-scale)) !important;
-    transform-origin: 0 0;
-    transform-style: flat;
-  }
-
-  .hl-c-say {
-    left: 0;
-    top: 0;
-    width: 250px;
-  }
-
-  .hl-c-board {
-    left: 36px;
-    top: 112px;
-    width: 290px;
-  }
-
-  .hl-chip {
-    left: 0;
-    top: 318px;
-  }
-
-  .hl-c-brief {
-    left: 106px;
-    top: 384px;
-    width: 244px;
-  }
-
-  /* 20px lower than the phone mockup, so the brief's two-line note no longer covers this card's tag. */
-  .hl-c-rule {
-    left: 0;
-    top: 494px;
-    width: 256px;
-  }
-
-  .hl-ringbg {
-    left: auto;
-    right: -110px;
-    top: -50px;
-    width: 440px;
-    height: 440px;
-    margin: 0;
-  }
-}
-
-/* Phones, first screen: the ring peeks out behind the photo's top-right corner (the stage rule above is for the old stack). */
-@media (max-width: 767px) {
-  .hl-duo .hl-ringbg {
-    right: -64px;
-    top: -52px;
-    width: 340px;
-    height: 340px;
-  }
-}
-
-/* Each step fits the stage inside the 20px gutters: 350 × 0.94 = 329 (from 369px), × 0.88 = 308 (from 348px),
-   × 0.8 = 280 (from 320px). */
-@media (max-width: 389px) {
-  .hl-stage {
-    --hl-stack-scale: 0.94;
-  }
-}
-
-@media (max-width: 368px) {
-  .hl-stage {
-    --hl-stack-scale: 0.88;
-  }
-}
-
-@media (max-width: 347px) {
-  .hl-stage {
-    --hl-stack-scale: 0.8;
   }
 }
 

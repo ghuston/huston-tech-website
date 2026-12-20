@@ -404,7 +404,7 @@ The colors, fonts and logo. src/app/palette.css and src/lib/fonts.ts are generat
 - **accent:** `rust`. The accent color is `rust`.
 - **neutrals:** `silver`, `silver2`, `white`, `ink`, `ink2`, `line`. Text and background colors that Huston Logic sets; they are not changed by chat.
 
-**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 16 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
+**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
 
 **Fonts** (`fonts`). Each role takes one of its listed fonts, by id. The first of each role is the template default.
 
@@ -1603,13 +1603,13 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 
 ## The editing demo videos (`try-showcase`)
 
-A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
+A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.
+- `default` (default): The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.
 
 **Fields** (inside `content`):
 
@@ -1628,8 +1628,21 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `steps` | The steps to try | yes | 1 to 5 items |
 | `steps[].link` | Step (a link into the demo). An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `readLabel` | Words that open the text version of the videos' words | yes | up to 40 characters |
+| `example` | The before-and-after picture. One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in "Sentence that reads the whole picture". | no | a group of fields |
+| `example.ariaLabel` | Sentence that reads the whole picture, for screen readers | yes | up to 400 characters |
+| `example.shop` | Name of the made-up shop | yes | up to 40 characters |
+| `example.beforeLabel` | Label on the first page | yes | up to 20 characters |
+| `example.beforeLine` | Line on the first page | yes | up to 60 characters |
+| `example.sayLabel` | Label over what the owner says | yes | up to 20 characters |
+| `example.said` | What the owner says | yes | up to 80 characters |
+| `example.afterLabel` | Label on the second page | yes | up to 20 characters |
+| `example.afterLine` | Line on the second page | yes | up to 60 characters |
+| `example.accessibilityCheck` | First check | yes | up to 40 characters |
+| `example.securityCheck` | Second check | yes | up to 40 characters |
+| `example.liveChip` | Chip when the change is live | yes | up to 20 characters |
+| `example.note` | Small line under the picture | yes | up to 80 characters |
 
-**Motion:** No entrance motion. A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.
+**Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.
 
 **Example:**
 
@@ -1673,7 +1686,21 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
       }
     }
   ],
-  "readLabel": "Read what happens"
+  "readLabel": "Read what happens",
+  "example": {
+    "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
+    "shop": "Corner Loaf",
+    "beforeLabel": "Before",
+    "beforeLine": "Open Saturday 8 to 12",
+    "sayLabel": "You say",
+    "said": "Change Saturday to 9 to 2.",
+    "afterLabel": "After",
+    "afterLine": "Open Saturday 9 to 2",
+    "accessibilityCheck": "Accessibility checked",
+    "securityCheck": "Security checked",
+    "liveChip": "Live",
+    "note": "Corner Loaf is a made-up shop."
+  }
 }
 ```
 

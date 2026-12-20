@@ -12,7 +12,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     <>
       <Notice />
       <Header />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} className="isolate flex-1 outline-none">
         {children}
       </main>
       <Footer />

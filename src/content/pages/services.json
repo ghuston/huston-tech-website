@@ -96,7 +96,21 @@
             }
           }
         ],
-        "readLabel": "Read what happens"
+        "readLabel": "Read what happens",
+        "example": {
+          "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
+          "shop": "Corner Loaf",
+          "beforeLabel": "Before",
+          "beforeLine": "Open Saturday 8 to 12",
+          "sayLabel": "You say",
+          "said": "Change Saturday to 9 to 2.",
+          "afterLabel": "After",
+          "afterLine": "Open Saturday 9 to 2",
+          "accessibilityCheck": "Accessibility checked",
+          "securityCheck": "Security checked",
+          "liveChip": "Live",
+          "note": "Corner Loaf is a made-up shop."
+        }
       }
     },
     {

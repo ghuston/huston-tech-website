@@ -11,11 +11,12 @@ import type { ContentOf } from "@/blocks/schema";
 import type { homeHeroDefinition } from "./definition";
 
 /**
- * Home's first screen, direction C "The two of us": the headline and pitch on the left, and a real photo of both owners
- * on the right inside the logo's ring (the dot travels into its gap once on load). On a phone the photo sits between the
- * headline and the pitch, wide, so both faces and the main button fit in the first 844px. The photo is the largest paint:
- * it is cut to its displayed size (a 700px copy for phones, a 960px copy for wide screens), has explicit dimensions, loads
- * at high priority and sits in a fixed-ratio box, so nothing shifts. The h1 id is `hero-title` (anchor "hero").
+ * Home's first screen, direction C "The two of us": the headline, pitch, price and buttons on the left, and a real photo of
+ * both owners on the right with the logo's ring behind it (the dot travels into its gap once on load). Below 1101px it is one
+ * column in the order written here (headline, photo, buttons, pitch and price), so on a phone both faces and the whole main
+ * button fit in the first 664px a browser shows; hl.css moves the boxes for wide screens. The photo is the largest paint: it is
+ * cut to its displayed size (a 700px copy for phones, a 960px copy for wide screens), has explicit dimensions, loads at high
+ * priority and sits in a fixed-ratio box, so nothing shifts. The h1 id is `hero-title` (anchor "hero").
  * Without try-it mode the booking link is the main button and the second link is left out.
  */
 export function HomeHeroBlock({ content, primary }: BlockProps<ContentOf<typeof homeHeroDefinition.fields>>) {
@@ -33,7 +34,7 @@ export function HomeHeroBlock({ content, primary }: BlockProps<ContentOf<typeof 
             <span className="hl-rise block" {...field("/line1")}>
               {content.line1}
             </span>{" "}
-            <span className="hl-rise hl-rise-2 mt-hero-nudge block font-voice text-hero-em font-normal italic leading-hero tracking-title text-rust hero-wide:whitespace-nowrap" {...field("/line2")}>
+            <span className="hl-rise hl-rise-2 mt-hero-nudge block font-voice text-hero-em font-normal italic leading-hero tracking-title text-rust" {...field("/line2")}>
               {content.line2}
             </span>
           </Heading>
@@ -60,13 +61,13 @@ export function HomeHeroBlock({ content, primary }: BlockProps<ContentOf<typeof 
             <span className="mt-0.5 block text-small leading-copy md:text-control" {...field("/captionLine")}>{content.captionLine}</span>
           </figcaption>
         </figure>
+        <div className="hl-duo-act">
+          <ActionLink action={main} fallback="button" fullWidthOnMobile mark={field(TRY_IT ? "/tryButton/label" : "/bookButton/label")} />
+          {TRY_IT ? <ActionLink action={content.bookButton} fallback="link" mark={field("/bookButton/label")} /> : null}
+        </div>
         <div className="hl-duo-body">
           <p className="max-w-hero-copy text-lede" {...field("/subhead")}>{content.subhead}</p>
-          <p className="mt-3 max-w-hero-copy font-ui md:mt-4 text-control font-medium" {...field("/priceLine")}>{content.priceLine}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-1.5 md:mt-7.5 md:gap-y-2">
-            <ActionLink action={main} fallback="button" fullWidthOnMobile mark={field(TRY_IT ? "/tryButton/label" : "/bookButton/label")} />
-            {TRY_IT ? <ActionLink action={content.bookButton} fallback="link" mark={field("/bookButton/label")} /> : null}
-          </div>
+          <p className="mt-3 max-w-hero-copy font-ui text-control font-semibold md:mt-4" {...field("/priceLine")}>{content.priceLine}</p>
         </div>
       </Container>
     </section>

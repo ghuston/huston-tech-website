@@ -17,7 +17,7 @@ function demoId(href: string): string {
 }
 
 /**
- * Home's sample sites: each card is one link (the picture is decoration, the name and trade are the link's words). The pictures are
+ * Home's sample sites: each card is one link, held by the name (an h3) and stretched over the picture and the name; the picture is decoration and the trade is plain text under them. The pictures are
  * the top of each sample's page, made by `npm run demos:previews`; they load lazily, the phone copy first.
  */
 export function HomeSamplesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeSamplesDefinition.fields>>) {
@@ -41,8 +41,9 @@ export function HomeSamplesBlock({ content, anchor, headingId }: BlockProps<Cont
           {content.items.map((item, index) => {
             const preview = PREVIEWS[demoId(item.href)];
             return (
-              <li key={item.href}>
-                <HlLink href={item.href} className="hl-sample group block">
+              <li key={item.href} className="hl-sample">
+                {/* The link covers the picture and the name. The trade sits under it, outside the link, so it stays its own tap target in Edit mode. */}
+                <div className="relative">
                   {preview ? (
                     <span className="hl-sample-pic block overflow-hidden rounded-card border border-ink/10 bg-white shadow-lift">
                       <picture>
@@ -51,13 +52,15 @@ export function HomeSamplesBlock({ content, anchor, headingId }: BlockProps<Cont
                       </picture>
                     </span>
                   ) : null}
-                  <span className="mt-3 block font-ui text-control font-semibold leading-tight md:text-item" {...field(`/items/${index}/name`)}>
-                    {item.name}
-                  </span>
-                  <span className="mt-1 block text-small text-ink-2" {...field(`/items/${index}/trade`)}>
-                    {item.trade}
-                  </span>
-                </HlLink>
+                  <h3 className="mt-3 font-ui text-control font-semibold leading-tight md:text-item" {...field(`/items/${index}/name`)}>
+                    <HlLink href={item.href} className="hl-sample-link">
+                      {item.name}
+                    </HlLink>
+                  </h3>
+                </div>
+                <p className="mt-1 text-small text-ink-2" {...field(`/items/${index}/trade`)}>
+                  {item.trade}
+                </p>
               </li>
             );
           })}

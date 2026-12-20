@@ -2502,12 +2502,12 @@
     {
       "type": "try-showcase",
       "title": "The editing demo videos",
-      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.",
+      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.",
+          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.",
           "default": true
         }
       ],
@@ -2519,7 +2519,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.",
+        "reason": "The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2640,6 +2640,99 @@
           "label": "Words that open the text version of the videos' words",
           "required": true,
           "max": 40
+        },
+        {
+          "name": "example",
+          "kind": "object",
+          "label": "The before-and-after picture",
+          "help": "One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in \"Sentence that reads the whole picture\".",
+          "required": false,
+          "fields": [
+            {
+              "name": "ariaLabel",
+              "kind": "text",
+              "label": "Sentence that reads the whole picture, for screen readers",
+              "required": true,
+              "max": 400
+            },
+            {
+              "name": "shop",
+              "kind": "text",
+              "label": "Name of the made-up shop",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "beforeLabel",
+              "kind": "text",
+              "label": "Label on the first page",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "beforeLine",
+              "kind": "text",
+              "label": "Line on the first page",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "sayLabel",
+              "kind": "text",
+              "label": "Label over what the owner says",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "said",
+              "kind": "text",
+              "label": "What the owner says",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "afterLabel",
+              "kind": "text",
+              "label": "Label on the second page",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "afterLine",
+              "kind": "text",
+              "label": "Line on the second page",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "accessibilityCheck",
+              "kind": "text",
+              "label": "First check",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "securityCheck",
+              "kind": "text",
+              "label": "Second check",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "liveChip",
+              "kind": "text",
+              "label": "Chip when the change is live",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "note",
+              "kind": "text",
+              "label": "Small line under the picture",
+              "required": true,
+              "max": 80
+            }
+          ]
         }
       ],
       "example": {
@@ -2681,7 +2774,21 @@
             }
           }
         ],
-        "readLabel": "Read what happens"
+        "readLabel": "Read what happens",
+        "example": {
+          "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
+          "shop": "Corner Loaf",
+          "beforeLabel": "Before",
+          "beforeLine": "Open Saturday 8 to 12",
+          "sayLabel": "You say",
+          "said": "Change Saturday to 9 to 2.",
+          "afterLabel": "After",
+          "afterLine": "Open Saturday 9 to 2",
+          "accessibilityCheck": "Accessibility checked",
+          "securityCheck": "Security checked",
+          "liveChip": "Live",
+          "note": "Corner Loaf is a made-up shop."
+        }
       }
     },
     {
@@ -14792,7 +14899,7 @@
         }
       ],
       "colorFormat": "#rrggbb",
-      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 16 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
+      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
       "fonts": {
         "display": [
           {

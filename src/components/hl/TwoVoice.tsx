@@ -3,7 +3,7 @@ import type { FieldMark } from "@/edit-mode/markers";
 type TwoVoiceProps = {
   line1: string;
   line2: string;
-  /** The heading level. The Home H1 is drawn in Hero.tsx; this serves the two-voice H2s. */
+  /** The heading level. The Home H1 is drawn by the home-hero block; this serves the two-voice H2s. */
   as?: "h2" | "h3";
   id?: string;
   className?: string;

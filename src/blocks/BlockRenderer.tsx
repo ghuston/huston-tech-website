@@ -89,7 +89,7 @@ export function BlockRenderer({ blocks, page, path }: { blocks: readonly BlockIn
   const gone = EDIT_MARKERS ? blocks.flatMap((block, fileIndex) => (block.hidden === true ? [{ fileIndex, name: definitions.get(block.type)?.title ?? block.type }] : [])) : [];
   const sequence = [...shown.map((entry) => ({ at: entry.fileIndex, entry })), ...gone.map((entry) => ({ at: entry.fileIndex, gone: entry }))].sort((a, b) => a.at - b.at);
   return (
-    <div className="relative overflow-x-clip" {...(path === undefined ? {} : pageMark(path))}>
+    <div className="relative isolate overflow-x-clip" {...(path === undefined ? {} : pageMark(path))}>
       {sequence.map((slot, at) => {
         if ("gone" in slot) return <div key={`gone-${slot.gone.fileIndex}`} {...goneMark(slot.gone.fileIndex, slot.gone.name)} />;
         const { block, items, fileIndex } = slot.entry;

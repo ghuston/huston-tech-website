@@ -34,7 +34,7 @@ export function PageHeroInner({ eyebrow, title, intro, children, dotOut = false,
   const ringClass = ringOnTop ? "pointer-events-none absolute -right-65 -top-65 size-130 z-1" : "pointer-events-none absolute -right-65 -top-65 size-130";
   return (
     <>
-      <Glow variant="green" className={ringOnTop ? "-right-65 -top-65 size-130 z-1" : "-right-65 -top-65 size-130"} />
+      <Glow variant="green" className="-right-65 -top-65 size-130" />
       {dotOut ? (
         <RingWithDot className={ringClass} ringColor="var(--hl-white)" dotColor="var(--hl-rust)" dotRotate={148} />
       ) : (
