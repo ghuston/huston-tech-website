@@ -144,7 +144,7 @@ An autonomous live-site run, one pull request. Opus led and reviewed; Haiku wrot
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 1 hour 10 minutes (07:35 to about 08:45 UTC) |
-| Commits | 4 on the branch |
-| Time in checks | about 15 minutes (2 builds, `check:fast`, `check`, about 170 local browser tests) |
+| Wall-clock time | about 1 hour 5 minutes of work (07:35 to 08:10 and 08:35 to 09:00 UTC; paused 25 minutes at Grant's ask) |
+| Commits | 5 on the branch, plus one merge of `main` |
+| Time in checks | about 22 minutes (3 builds, `check:fast`, `check` twice, about 330 local browser test runs) |
 | Time waiting on CI | none in the run: auto-merge queued behind the required checks |
