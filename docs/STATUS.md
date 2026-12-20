@@ -17,10 +17,10 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
   list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
   logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
-  photo PR (editor off). Its three CI failures all fell between 00:58 and 01:40 UTC on 20 December (the snapshot: the last tap
-  never reached "Use my business name instead"); it passed in the 2 runs before and all 11 since. Not the browser: with CI's own
-  Chromium (build 1255) it passed 20 of 20 here, and the double-tap idea did not reproduce. Read as a passing CI fault; no
-  code changed. The gift card and catalog failures were real races, fixed in #109 and #112.
+  photo PR (editor off). It fails now and then in CI only: 4 of 17 runs on 20 December (00:58, 01:11, 01:40, 06:12 UTC); the
+  snapshot shows the last tap never reached "Use my business name instead". It never fails here (about 170 runs, 20 of them
+  with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
+  card and catalog failures were real races, fixed in #109 and #112.
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
@@ -109,8 +109,8 @@ In order:
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
-    editor on fails without it), and the catalog and gift card waits from #112 and #109. If the logo-then-name Style test fails
-    again, re-run once; if it repeats, a run can keep a Playwright trace of the failure (a CI change, yours to allow).
+    editor on fails without it), and the catalog and gift card waits from #112 and #109. The logo-then-name Style test needs a
+    Playwright trace from a failing CI run to find its cause (a CI change, yours to allow); until then, re-run it once.
 
 17. **The three new posts (20 December):** read them on the preview or live (copy is yours to approve). Place their six photos by hand: `docs/demo-photos.md`, rows `blog/quote-on-the-desk`, `checking-a-site-on-a-phone`, `asking-a-question`, `hours-on-the-door`, `two-paths-on-the-desk`, `sketching-the-pages` (no candidate yet: each row says what picture is wanted). Then `npm run place:photos` and a PR.
 18. **First post's figures:** opened on 20 December, BrightLocal's Consumer Search Behavior page (the post's link) does not say 73% started on a phone, 19% on a computer, 72% look at three or fewer businesses, or the chart's 32/30/29%. The 72% sentence is on BrightLocal's `smb-report-confident-visibility` page (Small Business Marketing Report 2026). Decide whether to relink, replace or drop them (a change to copy, so yours).
