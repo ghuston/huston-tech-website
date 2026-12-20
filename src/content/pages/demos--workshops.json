@@ -1,0 +1,440 @@
+{
+  "path": "/demos/workshops",
+  "title": "Overprint Studio, Laguna Beach (sample site)",
+  "description": "A sample website for a made-up print workshop in Laguna Beach, with a working demo booking and gift certificate flow. Built by Huston Logic to show the work. Not a real business.",
+  "status": "live",
+  "demo": {
+    "id": "workshops"
+  },
+  "blocks": [
+    {
+      "type": "demo-ribbon",
+      "content": {
+        "name": "Overprint Studio"
+      }
+    },
+    {
+      "type": "workshops-header",
+      "anchor": "top",
+      "content": {
+        "name": "Overprint Studio",
+        "place": "Print workshops in Laguna Beach",
+        "book": {
+          "label": "Book a class",
+          "href": "/demos/workshops#book"
+        },
+        "gift": {
+          "label": "Gift certificates",
+          "href": "/demos/workshops#gift"
+        },
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        }
+      }
+    },
+    {
+      "type": "workshops-hero",
+      "content": {
+        "title": "Two hours, two inks, one thing you made.",
+        "intro": "Overprint is a small print studio in Laguna Beach. Pick a class, bring a friend, and leave with what you printed. You don't need any experience.",
+        "book": {
+          "label": "Book a class",
+          "href": "/demos/workshops#book"
+        },
+        "gift": {
+          "label": "Buy a gift certificate",
+          "href": "/demos/workshops#gift"
+        },
+        "facts": [
+          {
+            "text": "Six people in a class, at most"
+          },
+          {
+            "text": "Ink, paper and aprons are included"
+          },
+          {
+            "text": "Ages 12 and up, with an adult under 16"
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-classes",
+      "content": {
+        "heading": "Four classes, four things to take home",
+        "intro": "Every class ends with something you made yourself. Pick one and the booking opens right below.",
+        "lengthLabel": "How long",
+        "levelLabel": "Good for",
+        "runsLabel": "Runs",
+        "perPerson": "a person",
+        "bookLabel": "Book this class",
+        "tickets": [
+          {
+            "name": "Linocut Basics",
+            "make": "Carve a block and print an edition of ten cards.",
+            "length": "2.5 hours",
+            "level": "First-timers",
+            "runs": "Sat 10:00 am, 1:30 pm, Sun 10:00 am",
+            "price": 68
+          },
+          {
+            "name": "Letterpress Cards",
+            "make": "Set type by hand and print a dozen two-color cards.",
+            "length": "3 hours",
+            "level": "Anyone who likes detail",
+            "runs": "Fri 6:30 pm, Sun 1:30 pm",
+            "price": 85
+          },
+          {
+            "name": "Screen-Print a Tote",
+            "make": "Print a two-color tote bag and take it home.",
+            "length": "2 hours",
+            "level": "First-timers",
+            "runs": "Wed 6:30 pm, Sat 1:30 pm",
+            "price": 55
+          },
+          {
+            "name": "Riso Zine Night",
+            "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
+            "length": "3 hours",
+            "level": "Writers and drawers",
+            "runs": "Thu 6:30 pm",
+            "price": 48
+          }
+        ],
+        "groups": "Groups of 7 to 12 can book the whole studio. Call us:",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        }
+      }
+    },
+    {
+      "type": "workshops-book",
+      "content": {
+        "heading": "Book a class",
+        "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
+        "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        },
+        "classes": [
+          {
+            "name": "Linocut Basics",
+            "length": "2.5 hours",
+            "price": 68,
+            "seats": 6,
+            "make": "Carve a block and print an edition of ten cards.",
+            "sessions": [
+              {
+                "day": "Sat",
+                "time": "10:00 am"
+              },
+              {
+                "day": "Sat",
+                "time": "1:30 pm"
+              },
+              {
+                "day": "Sun",
+                "time": "10:00 am"
+              }
+            ]
+          },
+          {
+            "name": "Letterpress Cards",
+            "length": "3 hours",
+            "price": 85,
+            "seats": 6,
+            "make": "Set type by hand and print a dozen two-color cards.",
+            "sessions": [
+              {
+                "day": "Fri",
+                "time": "6:30 pm"
+              },
+              {
+                "day": "Sun",
+                "time": "1:30 pm"
+              }
+            ]
+          },
+          {
+            "name": "Screen-Print a Tote",
+            "length": "2 hours",
+            "price": 55,
+            "seats": 6,
+            "make": "Print a two-color tote bag and take it home.",
+            "sessions": [
+              {
+                "day": "Wed",
+                "time": "6:30 pm"
+              },
+              {
+                "day": "Sat",
+                "time": "1:30 pm"
+              }
+            ]
+          },
+          {
+            "name": "Riso Zine Night",
+            "length": "3 hours",
+            "price": 48,
+            "seats": 6,
+            "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
+            "sessions": [
+              {
+                "day": "Thu",
+                "time": "6:30 pm"
+              }
+            ]
+          }
+        ],
+        "words": {
+          "stepClass": "Class",
+          "stepWhen": "Day and time",
+          "stepParty": "People",
+          "stepDetails": "Your details",
+          "stepReview": "Review",
+          "railLabel": "Booking steps",
+          "headClass": "Which class?",
+          "headWhen": "Which day and time?",
+          "headParty": "How many people?",
+          "headDetails": "Your details",
+          "headReview": "Check it over",
+          "seatsPerClass": "seats in each class",
+          "perPerson": "a person",
+          "dayLegend": "Day, over the next two weeks",
+          "stripHint": "Days with no class are greyed out.",
+          "timesLegend": "Time",
+          "timesEmpty": "Pick a day to see the times.",
+          "partyHint": "Everyone makes their own, so everyone gets a seat.",
+          "fewer": "One fewer person",
+          "more": "One more person",
+          "personWord": "person",
+          "peopleWord": "people",
+          "nameLabel": "Your name",
+          "nameError": "Please tell us your name.",
+          "emailLabel": "Email",
+          "emailError": "Please enter an email address, like name@example.com.",
+          "noteLabel": "Anything we should know? (optional)",
+          "noteHelp": "A birthday, an ink allergy, a seat near the door.",
+          "rowClass": "Class",
+          "rowDay": "Day",
+          "rowTime": "Time",
+          "rowParty": "People",
+          "rowName": "Name",
+          "rowEmail": "Email",
+          "rowNote": "Note",
+          "change": "Change",
+          "codeLabel": "Gift certificate code (optional)",
+          "codeHelp": "Bought one in the section below? Type its code here.",
+          "codeApply": "Apply",
+          "codeRemove": "Remove",
+          "codeApplied": "applied",
+          "codeEmpty": "Type the code from the gift certificate first.",
+          "codeUnknown": "That isn't a code this demo made. Make a gift certificate in the section below, then use its code here.",
+          "codeUsed": "That certificate has been used up in this demo.",
+          "subtotalLabel": "Subtotal",
+          "certificateLabel": "Gift certificate",
+          "totalLabel": "Total",
+          "payHeading": "Payment",
+          "summaryTitle": "Your booking",
+          "notChosen": "Not chosen yet",
+          "back": "Back",
+          "toWhen": "Choose a day and time",
+          "toParty": "Choose how many",
+          "toDetails": "Add your details",
+          "toReview": "Review your booking",
+          "confirmButton": "Confirm booking",
+          "seatsLeft": "seats left",
+          "oneSeatLeft": "1 seat left",
+          "soldOut": "Sold out",
+          "noClass": "no class",
+          "confirmHeading": "You're in.",
+          "confirmLead": "Your seats are held. Here is your ticket.",
+          "ticketNumber": "Booking number",
+          "address": "On a real site the street address and parking notes would arrive with your confirmation.",
+          "another": "Book another class",
+          "gift": "Buy a gift certificate"
+        }
+      }
+    },
+    {
+      "type": "workshops-gift",
+      "content": {
+        "heading": "Gift certificates",
+        "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
+        "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        },
+        "amounts": [
+          {
+            "amount": 50
+          },
+          {
+            "amount": 85
+          },
+          {
+            "amount": 150
+          }
+        ],
+        "words": {
+          "headMake": "Make a certificate",
+          "amountLegend": "Amount",
+          "otherLabel": "Other",
+          "otherInputLabel": "Amount, in dollars",
+          "otherHelp": "Anything from $25 to $300, in whole dollars.",
+          "amountError": "Choose an amount from $25 to $300.",
+          "toLabel": "To",
+          "toError": "Who is it for?",
+          "fromLabel": "From",
+          "fromError": "Who is it from?",
+          "messageLabel": "Message (optional)",
+          "messageHelp": "A line or two, up to 140 characters.",
+          "countLeft": "left",
+          "deliveryLegend": "How should it get there?",
+          "deliveryPrint": "Print it at home",
+          "deliveryEmail": "Email it on a date",
+          "dateLabel": "Send it on",
+          "dateError": "Pick a day between tomorrow and a year from now.",
+          "recipientLabel": "Their email",
+          "recipientError": "Please enter an email address, like name@example.com.",
+          "previewHeading": "Your certificate",
+          "certTitle": "Gift certificate",
+          "certGood": "Good for any class at Overprint Studio.",
+          "certTo": "To",
+          "certFrom": "From",
+          "certToEmpty": "Someone lucky",
+          "certFromEmpty": "Someone fond of them",
+          "certCode": "Code",
+          "certCodePending": "Made when you confirm",
+          "toReview": "Review the certificate",
+          "headReview": "Check it over",
+          "rowAmount": "Amount",
+          "rowTo": "To",
+          "rowFrom": "From",
+          "rowMessage": "Message",
+          "rowDelivery": "Delivery",
+          "change": "Change",
+          "totalLabel": "Total",
+          "payHeading": "Payment",
+          "back": "Back",
+          "confirmButton": "Confirm certificate",
+          "deliveryPrintSummary": "Print it at home",
+          "deliveryEmailSummary": "Email on",
+          "doneHeading": "Your certificate is ready.",
+          "doneLead": "Here it is, with its code.",
+          "useIt": "Use it in the booking above",
+          "another": "Make another certificate",
+          "printNote": "On a real site you would print this page, or the email would arrive on the day you chose."
+        }
+      }
+    },
+    {
+      "type": "workshops-steps",
+      "content": {
+        "heading": "How a class goes",
+        "intro": "Nobody is graded. You are shown each step once, then you do it.",
+        "steps": [
+          {
+            "title": "Arrive",
+            "body": "Come ten minutes early, pick an apron and find your spot at the big table."
+          },
+          {
+            "title": "Learn",
+            "body": "One of us shows the whole process on a demo piece, start to finish, in about fifteen minutes."
+          },
+          {
+            "title": "Make",
+            "body": "You carve, set, pull or print your own, with a printer next to you whenever you want a hand."
+          },
+          {
+            "title": "Take it home",
+            "body": "Prints go on the drying rack and come home with you, still smelling a little of ink."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-studio",
+      "content": {
+        "heading": "A bright room with one long table",
+        "intro": "The studio is one open room in Laguna Beach: a long worktable, two presses, a screen-printing bench, a risograph and a drying rack that is usually full.",
+        "teachersHeading": "Who teaches",
+        "teachers": [
+          {
+            "initials": "M. A.",
+            "role": "Linocut and letterpress",
+            "about": "Runs the presses, and will tell you which of your mistakes look best."
+          },
+          {
+            "initials": "J. R.",
+            "role": "Screen printing and riso",
+            "about": "Runs the screen bench and the risograph, and the zine night."
+          }
+        ],
+        "notes": [
+          {
+            "title": "What to wear",
+            "text": "Clothes that can get ink on them, and closed shoes. We have aprons, but ink finds sleeves."
+          },
+          {
+            "title": "Who can come",
+            "text": "Ages 12 and up. Anyone under 16 comes with an adult who has a seat too."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-questions",
+      "content": {
+        "heading": "Questions people ask",
+        "items": [
+          {
+            "question": "What if I've never done any printmaking?",
+            "answer": "That's who the classes are for. Each one starts with a short demonstration, and a printer stays on the floor the whole time."
+          },
+          {
+            "question": "Can I cancel?",
+            "answer": "Yes, up to 48 hours before the class, for a full refund. After that we can usually move you to another date."
+          },
+          {
+            "question": "What's included?",
+            "answer": "Everything: ink, paper, tools, an apron and the thing you make. Bring only yourself."
+          },
+          {
+            "question": "Can we book the studio for a group?",
+            "answer": "Groups of 7 to 12 can book the whole studio for a team outing, a birthday or a bachelorette. Call the front desk and we'll set a date."
+          },
+          {
+            "question": "Where do I park?",
+            "answer": "Parking in Laguna Beach is tight on weekends, so give yourself fifteen extra minutes. The address and parking notes come with your booking."
+          }
+        ]
+      }
+    },
+    {
+      "type": "workshops-footer",
+      "content": {
+        "name": "Overprint Studio",
+        "place": "Laguna Beach, California",
+        "phone": {
+          "label": "(949) 555-0124",
+          "href": "tel:+19495550124"
+        },
+        "email": {
+          "label": "hello@overprint.example",
+          "href": "mailto:hello@overprint.example"
+        },
+        "hours": "Front desk: Wednesday to Sunday, 10 am to 6 pm.",
+        "top": {
+          "label": "Back to the top",
+          "href": "/demos/workshops#top"
+        }
+      }
+    }
+  ]
+}

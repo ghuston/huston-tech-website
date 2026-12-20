@@ -1,0 +1,2126 @@
+/*
+ * Overprint Studio (a made-up print workshop in Laguna Beach; docs/demos.md). Two inks, slightly out of register.
+ * Palette: paper #ffffff (page), pink stock #fde7f1 (alternate bands), ink blue #1f2f72 (all text, buttons, rules),
+ * soft ink #4b5791 (secondary text, resting borders), fluorescent pink #ff48b0 (fills, the offset layer, the hero field; never
+ * small text), overprint violet #5a2f87 (the overlap in art, offsets on the pink field), error raspberry #a3115c, disabled
+ * wash #eceef8, soft text on ink #d6dcf5.
+ * Contrast (WCAG 2.2, measured): ink on paper 12.3; ink on stock 10.5; soft on paper 6.8; soft on stock 5.8; soft on the
+ * disabled wash 5.9; paper on ink 12.3 (buttons, footer, studio band); soft-on-ink #d6dcf5 on ink 9.0; paper on violet 9.6;
+ * error on paper 7.5, on stock 6.4. Ink on fluorescent pink is 4.0: it carries only large type (the hero headline from 48 px,
+ * initials and the booking number from 24 px, bold) and never a sentence, so the hero's small words sit on a paper card. Pink
+ * on ink 4.0 and pink on paper 3.1 are used only as graphics (offsets, fills), above the 3:1 a graphic needs. Focus rings
+ * are ink on paper (12.3) and on the pink field (4.0), paper on the ink bands (12.3); every one is at least 3:1.
+ * Type: DM Sans (optical-size axis) 900 for headlines with tight tracking, 700 for class names, prices and buttons; Inter for
+ * everything else, tabular figures for prices and totals.
+ * Motion: the hero headline prints in two passes (white layer, then blue); a booking step slides in by 12 px; buttons press
+ * like a platen (the pink offset closes); the confirmation ticket's pink layer slides into register once. Start frames are
+ * keyframes inside no-preference motion only, so reduced motion and a failed script show every end state.
+ */
+[data-demo="workshops"] {
+  --op-dur-120: 120ms;
+  --op-dur-240: 240ms;
+  --op-dur-420: 420ms;
+  --op-dur-900: 900ms;
+  --op-dur-1200: 1200ms;
+  --demo-bg: #ffffff;
+  --demo-ink: #1f2f72;
+  --demo-ink-soft: #4b5791;
+  --demo-accent: #1f2f72;
+  --demo-accent-deep: #2c3f93;
+  --demo-accent-ink: #ffffff;
+  --demo-field-bg: #ffffff;
+  --demo-photo-bg: #fde7f1;
+  --demo-ribbon-bg: #1f2f72;
+  --demo-ribbon-ink: #ffffff;
+  --demo-focus: #1f2f72;
+  --demo-display: var(--demo-font-workshops), system-ui, sans-serif;
+  --demo-sans: var(--font-inter), system-ui, sans-serif;
+  --demo-radius: 8px;
+  --demo-control-radius: 8px;
+  --demo-choice-radius: 999px;
+  --demo-control-border: #4b5791;
+  --demo-choice-checked-bg: #1f2f72;
+  --demo-choice-checked-ink: #ffffff;
+  --demo-error: #a3115c;
+  --demo-arrive-duration: 560ms;
+  --demo-arrive-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --demo-arrive-stagger: 70ms;
+  --demo-arrive-distance: 18px;
+  --demo-lift-shadow: 5px 6px 0 #ff48b0;
+  --op-paper: #ffffff;
+  --op-stock: #fde7f1;
+  --op-ink: #1f2f72;
+  --op-soft: #4b5791;
+  --op-pink: #ff48b0;
+  --op-violet: #5a2f87;
+  --op-err: #a3115c;
+  --op-dis: #eceef8;
+  --op-on-ink-soft: #d6dcf5;
+  --op-btn-shadow: #ff48b0;
+  --op-focus: #1f2f72;
+  --op-stub: 7.75rem;
+  font-variant-numeric: normal;
+}
+body:has([data-demo="workshops"]) {
+  background: #1f2f72;
+}
+body:has([data-demo="workshops"]) > a[href="#main"] {
+  background: #1f2f72;
+  color: #ffffff;
+}
+html:has([data-demo="workshops"]) {
+  scroll-padding-bottom: 8rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-demo="workshops"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+[data-demo="workshops"] .op-wide {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+[data-demo="workshops"] .op-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[data-demo="workshops"] :is(.op-h1, .op-h2, .op-h3, .op-wordmark, .op-button, .op-price-n, .op-step-num, .op-initials, .op-pick-name, .op-day-n, .op-count-n, .op-formula, .op-step-title, .op-aside-title, .op-sum-big, .op-totals-sum, .op-cert-amount, .op-cert-title, .op-ticket-no, .op-ticket-class, .op-faq summary, .op-rail-n, .op-pay-title) {
+  font-family: var(--demo-display);
+}
+[data-demo="workshops"] :is(.op-price-n, .op-pick-price, .op-formula, .op-sum-big, .op-totals, .op-sum, .op-bar-total, .op-ticket-total, .op-cert-amount, .op-review-list, .op-time-s, .op-count-n, .op-day-n) {
+  font-variant-numeric: tabular-nums;
+}
+[data-demo="workshops"] .op-soft {
+  color: var(--op-soft);
+}
+[data-demo="workshops"] dd .op-soft {
+  font-weight: 400;
+}
+
+/* Headlines: ink blue over an offset pink copy, the way a risograph print comes off the drum. The copy is a hard text-shadow,
+   so it follows the words when they are edited. */
+[data-demo="workshops"] .op-h1,
+[data-demo="workshops"] .op-h2 {
+  margin: 0;
+  font-weight: 900;
+  color: var(--op-ink);
+  text-wrap: balance;
+}
+[data-demo="workshops"] .op-h1 {
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  text-shadow: 0.04em 0.05em 0 var(--op-paper);
+}
+[data-demo="workshops"] .op-h2 {
+  font-size: clamp(2.25rem, 5.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  word-spacing: 0.04em;
+  text-shadow: 0.045em 0.055em 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+[data-demo="workshops"] .op-p {
+  margin: 0;
+  max-width: 38rem;
+}
+[data-demo="workshops"] .op-section {
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+}
+[data-demo="workshops"] .op-stock {
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-head {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+[data-demo="workshops"] [id] {
+  scroll-margin-top: 0.75rem;
+}
+
+/* Buttons: ink with a pink offset that closes under the press, like a platen coming down. */
+[data-demo="workshops"] .op-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 8px;
+  background: var(--op-ink);
+  color: var(--op-paper);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 5px 0 var(--op-btn-shadow);
+  transition:
+    transform var(--duration-feedback) var(--ease-site),
+    box-shadow var(--duration-feedback) var(--ease-site),
+    background-color var(--duration-feedback) var(--ease-site);
+}
+[data-demo="workshops"] .op-button-small {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  box-shadow: 3px 4px 0 var(--op-btn-shadow);
+}
+[data-demo="workshops"] .op-button:hover {
+  background: var(--demo-accent-deep);
+  box-shadow: 5px 6px 0 var(--op-btn-shadow);
+}
+[data-demo="workshops"] .op-button:active {
+  transform: translate(3px, 4px);
+  box-shadow: 1px 1px 0 var(--op-btn-shadow);
+}
+[data-demo="workshops"] .op-button-ghost {
+  background: var(--op-paper);
+  color: var(--op-ink);
+}
+[data-demo="workshops"] .op-button-ghost:hover {
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-button:disabled {
+  border-style: dashed;
+  border-color: var(--op-soft);
+  background: var(--op-dis);
+  color: var(--op-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+[data-demo="workshops"] .op-button:focus-visible {
+  outline: 3px solid var(--op-focus);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+[data-demo="workshops"] .op-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-linkbutton {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--op-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+[data-demo="workshops"] .op-linkbutton:focus-visible,
+[data-demo="workshops"] .op-change:focus-visible {
+  border-radius: 6px;
+}
+
+/* Header. */
+[data-demo="workshops"] .op-header {
+  background: var(--op-paper);
+  border-bottom: 2px solid var(--op-ink);
+}
+[data-demo="workshops"] .op-header-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 0;
+}
+[data-demo="workshops"] .op-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+[data-demo="workshops"] .op-wordmark {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--op-ink);
+}
+[data-demo="workshops"] .op-wm-a {
+  font-weight: 900;
+  text-shadow: 0.06em 0.07em 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-wm-b {
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-place {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin-left: auto;
+}
+[data-demo="workshops"] .op-nav-link,
+[data-demo="workshops"] .op-phone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--op-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--op-pink);
+  text-underline-offset: 0.25em;
+}
+[data-demo="workshops"] .op-nav-link:hover,
+[data-demo="workshops"] .op-phone-link:hover {
+  text-decoration-color: var(--op-ink);
+}
+@media (max-width: 40rem) {
+  [data-demo="workshops"] .op-nav {
+    display: contents;
+  }
+  [data-demo="workshops"] .op-header-in {
+    gap: 0.25rem 0.5rem;
+  }
+  [data-demo="workshops"] .op-wordmark {
+    font-size: 1.5rem;
+  }
+  [data-demo="workshops"] .op-place {
+    display: none;
+  }
+  [data-demo="workshops"] .op-brand {
+    order: 1;
+    margin-right: auto;
+  }
+  [data-demo="workshops"] .op-nav .op-button {
+    order: 2;
+  }
+  [data-demo="workshops"] .op-nav-link,
+  [data-demo="workshops"] .op-phone-link {
+    order: 3;
+    flex: 1 1 30%;
+  }
+  [data-demo="workshops"] .op-phone-link {
+    justify-content: flex-end;
+  }
+}
+
+/* The first screen: a big pink field, the headline overprinted on it, a paper card with the words, one photo set in like a print. */
+[data-demo="workshops"] .op-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--op-pink);
+  --op-btn-shadow: #5a2f87;
+  --op-focus: #1f2f72;
+  padding: clamp(2.25rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem);
+}
+[data-demo="workshops"] .op-hero-dots {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(42rem, 90%);
+  height: 24rem;
+  background-image: radial-gradient(circle, var(--op-violet) 0 2.3px, transparent 2.9px);
+  background-size: 15px 15px;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to top right, #000, transparent 62%);
+  mask-image: linear-gradient(to top right, #000, transparent 62%);
+}
+[data-demo="workshops"] .op-hero-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+}
+[data-demo="workshops"] .op-hero-words {
+  display: contents;
+}
+[data-demo="workshops"] .op-hero .op-h1 {
+  order: 1;
+}
+[data-demo="workshops"] .op-print {
+  order: 2;
+  align-self: center;
+  width: min(100%, 30rem);
+}
+[data-demo="workshops"] .op-sheet {
+  order: 3;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 2px solid var(--op-ink);
+  border-radius: 14px;
+  background: var(--op-paper);
+  box-shadow: 7px 8px 0 var(--op-violet);
+}
+[data-demo="workshops"] .op-lede {
+  margin: 0;
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
+  line-height: 1.5;
+}
+[data-demo="workshops"] .op-facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+[data-demo="workshops"] .op-facts li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+[data-demo="workshops"] .op-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 3px;
+  background: var(--op-pink);
+}
+[data-demo="workshops"] .op-print-in {
+  padding: 0.7rem 0.7rem 2.2rem;
+  background: var(--op-paper);
+  box-shadow: 10px 11px 0 var(--op-violet);
+  transform: rotate(-1.8deg);
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  [data-demo="workshops"] .op-hero-words {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    align-content: start;
+  }
+  [data-demo="workshops"] .op-hero .op-h1,
+  [data-demo="workshops"] .op-sheet {
+    order: 0;
+  }
+  [data-demo="workshops"] .op-print {
+    order: 0;
+    align-self: center;
+    width: 100%;
+  }
+}
+
+/* Photo slots. */
+[data-demo="workshops"] .op-photo {
+  position: relative;
+  width: 100%;
+}
+[data-demo="workshops"] .op-photo-43 {
+  aspect-ratio: 4 / 3;
+}
+[data-demo="workshops"] .op-photo-169 {
+  aspect-ratio: 16 / 9;
+}
+[data-demo="workshops"] .op-art {
+  display: block;
+}
+[data-demo="workshops"] .op-a-paper {
+  fill: var(--op-paper);
+}
+[data-demo="workshops"] .op-a-stock {
+  fill: var(--op-stock);
+}
+[data-demo="workshops"] .op-a-pink {
+  fill: var(--op-pink);
+}
+[data-demo="workshops"] .op-a-ink {
+  fill: var(--op-ink);
+}
+[data-demo="workshops"] .op-a-soft-fill {
+  fill: var(--op-soft);
+}
+[data-demo="workshops"] .op-a-violet {
+  fill: var(--op-violet);
+}
+[data-demo="workshops"] .op-a-floor {
+  fill: var(--op-paper);
+}
+[data-demo="workshops"] .op-a-light {
+  fill: var(--op-paper);
+  opacity: 0.7;
+}
+[data-demo="workshops"] .op-a-shine {
+  fill: var(--op-paper);
+  opacity: 0.35;
+}
+[data-demo="workshops"] .op-a-none {
+  fill: none;
+}
+[data-demo="workshops"] .op-a-line {
+  stroke: var(--op-ink);
+  stroke-width: 6;
+}
+[data-demo="workshops"] .op-a-frame {
+  stroke: var(--op-ink);
+  stroke-width: 18;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-mesh {
+  stroke: var(--op-soft);
+  stroke-width: 1.2;
+  fill: none;
+  opacity: 0.55;
+}
+[data-demo="workshops"] .op-a-arm {
+  stroke: var(--op-ink);
+  stroke-width: 20;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-stroke-ink {
+  stroke: var(--op-ink);
+  stroke-width: 22;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-stroke-pink {
+  stroke: var(--op-pink);
+  stroke-width: 18;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-stroke-violet {
+  stroke: var(--op-violet);
+  stroke-width: 14;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-carve {
+  stroke: var(--op-paper);
+  stroke-width: 26;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-glyph {
+  stroke: var(--op-paper);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-print-ink {
+  stroke: var(--op-ink);
+  stroke-width: 26;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-print-ink path {
+  stroke-width: 22;
+}
+[data-demo="workshops"] .op-a-print-pink {
+  stroke: var(--op-pink);
+  stroke-width: 26;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-demo="workshops"] .op-a-print-pink path {
+  stroke-width: 22;
+}
+
+/* The class tickets: notched sides, a perforation above the price stub, a pink offset copy that follows the notches. */
+[data-demo="workshops"] .op-classes .op-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+[data-demo="workshops"] .op-tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem) 1.75rem;
+  margin: 0;
+  padding: 0 0.4rem 0.4rem 0;
+  list-style: none;
+}
+[data-demo="workshops"] .op-ticket-wrap {
+  display: flex;
+  filter: drop-shadow(6px 7px 0 var(--op-pink));
+  transition: transform var(--duration-feedback) var(--ease-site);
+}
+@media (hover: hover) {
+  [data-demo="workshops"] .op-ticket-wrap:hover,
+  [data-demo="workshops"] .op-ticket-wrap:focus-within {
+    transform: translate(-2px, -3px);
+  }
+}
+[data-demo="workshops"] .op-class {
+  --op-notch: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--op-paper);
+  -webkit-mask:
+    radial-gradient(circle var(--op-notch) at 0 calc(100% - var(--op-stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--op-notch) at 100% calc(100% - var(--op-stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--op-notch) at 0 calc(100% - var(--op-stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--op-notch) at 100% calc(100% - var(--op-stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+}
+[data-demo="workshops"] .op-class .op-photo {
+  flex: none;
+}
+[data-demo="workshops"] .op-class-body {
+  flex: 1 1 auto;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+[data-demo="workshops"] .op-class-body .op-h3 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+[data-demo="workshops"] .op-make {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+[data-demo="workshops"] .op-facts-dl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-facts-dl > div {
+  display: flex;
+  gap: 0.75rem;
+}
+[data-demo="workshops"] .op-facts-dl dt {
+  flex: none;
+  min-width: 4.6rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-facts-dl dd {
+  margin: 0;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-stub {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  height: var(--op-stub);
+  padding: 0.9rem 1.25rem;
+  border-top: 2px dashed var(--op-soft);
+  background: var(--op-paper);
+}
+[data-demo="workshops"] .op-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-price-n {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+[data-demo="workshops"] .op-cur {
+  font-size: 0.6em;
+  vertical-align: 0.38em;
+  margin-right: 0.04em;
+}
+[data-demo="workshops"] .op-price-per {
+  color: var(--op-soft);
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-stub .op-button {
+  flex: 1 1 100%;
+}
+[data-demo="workshops"] .op-groups {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-groups a {
+  color: var(--op-ink);
+  text-decoration-color: var(--op-pink);
+  text-decoration-thickness: 2px;
+}
+
+/* The booking and the gift certificates: a paper panel with a pink offset, one step at a time. */
+[data-demo="workshops"] .op-panel {
+  position: relative;
+  border: 2px solid var(--op-ink);
+  border-radius: 18px;
+  background: var(--op-paper);
+  box-shadow: 8px 10px 0 var(--op-pink);
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+}
+[data-demo="workshops"] .op-book .op-head,
+[data-demo="workshops"] .op-giftsec .op-head {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+html:not(.js) [data-demo="workshops"] .op-ui {
+  display: none;
+}
+html.js [data-demo="workshops"] .op-nojs {
+  display: none;
+}
+[data-demo="workshops"] .op-nojs {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px dashed var(--op-soft);
+  border-radius: 14px;
+}
+[data-demo="workshops"] .op-nojs-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+[data-demo="workshops"] .op-bk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+[data-demo="workshops"] .op-bk-main {
+  min-width: 0;
+}
+@media (min-width: 62rem) {
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) {
+    grid-template-columns: minmax(0, 1fr) 19.5rem;
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+}
+
+/* The progress list. On a phone only the current step shows its name; the others are numbers (their names stay for a screen reader). */
+[data-demo="workshops"] .op-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+[data-demo="workshops"] .op-rail-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.85rem 0 0.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--op-soft);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+[data-demo="workshops"] button.op-rail-btn {
+  cursor: pointer;
+  color: var(--op-ink);
+}
+[data-demo="workshops"] button.op-rail-btn:hover {
+  background: var(--op-stock);
+}
+[data-demo="workshops"] button.op-rail-btn:focus-visible {
+  border-radius: 999px;
+}
+[data-demo="workshops"] .op-rail-n {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--op-soft);
+  border-radius: 50%;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-rail li[data-state="done"] .op-rail-n {
+  border-color: var(--op-ink);
+  background: var(--op-stock);
+  color: var(--op-ink);
+}
+[data-demo="workshops"] .op-rail li[data-state="now"] .op-rail-btn {
+  border-color: var(--op-ink);
+  background: var(--op-paper);
+  color: var(--op-ink);
+  box-shadow: 3px 4px 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-rail li[data-state="now"] .op-rail-n {
+  border-color: var(--op-ink);
+  background: var(--op-ink);
+  color: var(--op-paper);
+}
+@media (max-width: 40rem) {
+  [data-demo="workshops"] .op-rail {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  [data-demo="workshops"] .op-rail-btn {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding: 0 0.3rem;
+  }
+  [data-demo="workshops"] .op-rail li[data-state="now"] .op-rail-btn {
+    box-shadow: 3px 4px 0 var(--op-pink);
+    padding: 0 0.15rem;
+  }
+  [data-demo="workshops"] .op-rail-l {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A step. */
+[data-demo="workshops"] .op-step-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  outline: none;
+}
+[data-demo="workshops"] .op-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-demo="workshops"] .op-label {
+  float: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-hint {
+  margin: 0.55rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+[data-demo="workshops"] .op-count-left[data-low] {
+  color: var(--op-err);
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-when {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* Choice cards, day chips, time pills: the chosen one is marked with the offset pink block. */
+[data-demo="workshops"] .op-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1.1rem;
+  padding: 0 0.5rem 0.5rem 0;
+}
+[data-demo="workshops"] :is(.op-pick, .op-day, .op-time, .op-chip) {
+  position: relative;
+  box-sizing: border-box;
+  cursor: pointer;
+  border: 2px solid var(--op-soft);
+  background: var(--op-paper);
+  color: var(--op-ink);
+  transition:
+    box-shadow var(--duration-feedback) var(--ease-site),
+    border-color var(--duration-feedback) var(--ease-site),
+    background-color var(--duration-feedback) var(--ease-site),
+    transform var(--duration-feedback) var(--ease-site);
+}
+[data-demo="workshops"] :is(.op-pick, .op-day, .op-time, .op-chip) input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-demo="workshops"] :is(.op-pick, .op-day, .op-time, .op-chip):hover {
+  border-color: var(--op-ink);
+  background: var(--op-stock);
+}
+[data-demo="workshops"] :is(.op-pick, .op-day, .op-time, .op-chip):has(input:focus-visible) {
+  outline: 3px solid var(--op-focus);
+  outline-offset: 3px;
+}
+[data-demo="workshops"] :is(.op-pick, .op-day, .op-time, .op-chip)[data-on] {
+  border-color: var(--op-ink);
+  background: var(--op-paper);
+  box-shadow: 4px 5px 0 var(--op-pink);
+  transform: translate(-1px, -1px);
+}
+[data-demo="workshops"] :is(.op-day, .op-time)[data-off] {
+  border-style: dashed;
+  background: var(--op-dis);
+  color: var(--op-soft);
+  cursor: not-allowed;
+}
+[data-demo="workshops"] :is(.op-day, .op-time)[data-off]:hover {
+  border-color: var(--op-soft);
+  background: var(--op-dis);
+}
+[data-demo="workshops"] .op-pick {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem 1.1rem;
+  border-radius: 14px;
+}
+[data-demo="workshops"] .op-pick-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.75rem;
+  padding-right: 1.8rem;
+}
+[data-demo="workshops"] .op-pick-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+[data-demo="workshops"] .op-pick-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+[data-demo="workshops"] .op-pick-per {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-pick-make {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+[data-demo="workshops"] .op-pick-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  font-size: 0.875rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-pick[data-on]::after,
+[data-demo="workshops"] .op-chip[data-on]::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--op-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+[data-demo="workshops"] .op-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 4.6rem;
+  gap: 0.6rem;
+  margin: -0.4rem -0.5rem 0;
+  padding: 0.4rem 0.75rem 0.9rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+[data-demo="workshops"] .op-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  min-height: 5.5rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  text-align: center;
+}
+[data-demo="workshops"] .op-day-wk {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-day-n {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+[data-demo="workshops"] .op-day-sub {
+  font-size: 0.75rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-day[data-on] .op-day-wk,
+[data-demo="workshops"] .op-day[data-on] .op-day-sub {
+  color: var(--op-ink);
+}
+@media (min-width: 48rem) {
+  [data-demo="workshops"] .op-strip {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow: visible;
+    margin: -0.4rem 0 0;
+    padding: 0.4rem 0.6rem 0.6rem 0;
+  }
+}
+[data-demo="workshops"] .op-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 0.5rem 0.5rem 0;
+}
+[data-demo="workshops"] .op-time {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  min-height: 3.1rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  align-content: center;
+}
+[data-demo="workshops"] .op-time-t {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+[data-demo="workshops"] .op-time-s {
+  font-size: 0.875rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-time-s[data-low] {
+  color: var(--op-violet);
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-time[data-off] .op-time-t {
+  text-decoration: line-through;
+}
+
+/* The people counter. */
+[data-demo="workshops"] .op-party {
+  display: grid;
+  gap: 1.1rem;
+}
+[data-demo="workshops"] .op-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+[data-demo="workshops"] .op-stepper-btn {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid var(--op-ink);
+  border-radius: 50%;
+  background: var(--op-paper);
+  color: var(--op-ink);
+  font-family: var(--demo-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 var(--op-pink);
+  transition:
+    transform var(--duration-feedback) var(--ease-site),
+    box-shadow var(--duration-feedback) var(--ease-site),
+    background-color var(--duration-feedback) var(--ease-site);
+}
+[data-demo="workshops"] .op-stepper-btn:hover {
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-stepper-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-stepper-btn:disabled {
+  border-style: dashed;
+  border-color: var(--op-soft);
+  background: var(--op-dis);
+  color: var(--op-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+[data-demo="workshops"] .op-stepper-btn:focus-visible {
+  outline: 3px solid var(--op-focus);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+[data-demo="workshops"] .op-count {
+  min-width: 6.5rem;
+  text-align: center;
+}
+[data-demo="workshops"] .op-count-n {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0.05em 0.06em 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-count-w {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-formula {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+[data-demo="workshops"] .op-formula strong {
+  font-weight: 800;
+  box-shadow: inset 0 -0.38em 0 var(--op-pink);
+  padding: 0 0.15em;
+}
+
+/* Fields: designed, 8 px radius, a pink offset on focus. */
+[data-demo="workshops"] .op-details,
+[data-demo="workshops"] .op-gift-fields,
+[data-demo="workshops"] .op-gift-email {
+  display: grid;
+  gap: 1.35rem;
+}
+[data-demo="workshops"] .op-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+[data-demo="workshops"] .op-field > label {
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-field .op-hint,
+[data-demo="workshops"] .op-code .op-hint {
+  margin: 0;
+}
+[data-demo="workshops"] :is(.op-field, .op-code) :is(input[type="text"], input[type="email"], input[type="date"], textarea) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--op-soft);
+  border-radius: 8px;
+  background: var(--op-paper);
+  color: var(--op-ink);
+  font: inherit;
+  appearance: none;
+  transition:
+    border-color var(--duration-feedback) var(--ease-site),
+    box-shadow var(--duration-feedback) var(--ease-site);
+}
+[data-demo="workshops"] .op-field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+[data-demo="workshops"] :is(.op-field, .op-code) :is(input, textarea):hover {
+  border-color: var(--op-ink);
+}
+[data-demo="workshops"] :is(.op-field, .op-code) :is(input, textarea):focus-visible {
+  outline: 3px solid var(--op-focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+  border-color: var(--op-ink);
+  box-shadow: 4px 5px 0 var(--op-pink);
+}
+[data-demo="workshops"] :is(.op-field, .op-code) :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--op-err);
+  box-shadow: inset 0 0 0 1px var(--op-err);
+}
+[data-demo="workshops"] .op-err {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.15rem 0 0;
+  color: var(--op-err);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-err::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--op-err);
+  color: var(--op-paper);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+[data-demo="workshops"] .op-honest {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: var(--op-stock);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-honest-tag {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.38rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 50%;
+  background: var(--op-pink);
+}
+
+/* The review. */
+[data-demo="workshops"] .op-review {
+  display: grid;
+  gap: 1.5rem;
+}
+[data-demo="workshops"] .op-review-list {
+  margin: 0;
+}
+[data-demo="workshops"] .op-review-list > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--op-soft);
+}
+@media (max-width: 40rem) {
+  [data-demo="workshops"] .op-review-list > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.5rem;
+  }
+  [data-demo="workshops"] .op-review-list .op-change {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  [data-demo="workshops"] .op-review-list dd {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-bottom: 0.5rem;
+    overflow-wrap: break-word;
+  }
+}
+[data-demo="workshops"] .op-review-list dt {
+  color: var(--op-soft);
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-review-list dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-change {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--op-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--op-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+[data-demo="workshops"] .op-code {
+  display: grid;
+  gap: 0.45rem;
+}
+[data-demo="workshops"] .op-code > label {
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-code-row {
+  display: flex;
+  gap: 0.75rem;
+}
+[data-demo="workshops"] .op-code-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+[data-demo="workshops"] .op-code-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+[data-demo="workshops"] .op-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-stock);
+  font-weight: 600;
+  box-shadow: 3px 4px 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-code-no {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+[data-demo="workshops"] .op-totals {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  max-width: 24rem;
+}
+[data-demo="workshops"] .op-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+[data-demo="workshops"] .op-totals dd {
+  margin: 0;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-totals-sum {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--op-ink);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+[data-demo="workshops"] .op-totals-sum dd {
+  font-weight: 800;
+}
+[data-demo="workshops"] .op-pay-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-pay-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 2px dashed var(--op-soft);
+  border-radius: 12px;
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-pay-box p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+[data-demo="workshops"] .op-pay-icon {
+  flex: none;
+  fill: none;
+  stroke: var(--op-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-demo="workshops"] .op-pay-icon rect {
+  fill: var(--op-pink);
+}
+
+/* The step buttons. On a phone they are a bar that stays at the bottom of the booking while it is on screen. */
+[data-demo="workshops"] .op-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.25rem calc(-1 * clamp(1.1rem, 3vw, 2.25rem)) calc(-1 * clamp(1.1rem, 3vw, 2.25rem));
+  padding: 0.7rem clamp(1.1rem, 3vw, 2.25rem) 0.9rem;
+  border-top: 2px solid var(--op-ink);
+  border-radius: 0 0 16px 16px;
+  background: var(--op-paper);
+  box-shadow: 0 -6px 0 var(--op-stock);
+}
+[data-demo="workshops"] .op-actions-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+[data-demo="workshops"] .op-bar-line {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--op-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-demo="workshops"] .op-bar-total {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+[data-demo="workshops"] .op-bar-total strong {
+  font-family: var(--demo-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+[data-demo="workshops"] .op-actions-btns {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.6rem;
+  width: 100%;
+}
+[data-demo="workshops"] .op-actions-btns .op-button[type="submit"] {
+  flex: 1 1 auto;
+}
+[data-demo="workshops"] .op-actions-info .op-actions-btns {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+[data-demo="workshops"] .op-actions .op-button {
+  padding: 0 1.1rem;
+  font-size: 0.9375rem;
+}
+@media (max-width: 30rem) {
+  [data-demo="workshops"] .op-actions .op-back {
+    padding: 0 0.85rem;
+  }
+}
+@media (min-width: 62rem) {
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) .op-actions {
+    position: static;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) .op-actions-info {
+    display: flex;
+  }
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) .op-actions-btns {
+    flex: none;
+    width: auto;
+    margin-left: auto;
+  }
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) .op-actions-btns .op-button[type="submit"] {
+    flex: none;
+  }
+  [data-demo="workshops"] .op-bk:not(.op-bk-done) :is(.op-bar-line, .op-bar-total) {
+    display: none;
+  }
+}
+[data-demo="workshops"] .op-bk-aside {
+  display: none;
+}
+@media (min-width: 62rem) {
+  [data-demo="workshops"] .op-bk-aside {
+    position: sticky;
+    top: 1.25rem;
+    display: block;
+    align-self: start;
+    padding: 1.35rem 1.35rem 1.5rem;
+    border: 2px solid var(--op-ink);
+    border-radius: 14px;
+    background: var(--op-stock);
+  }
+}
+[data-demo="workshops"] .op-aside-title {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-sum {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-sum dt {
+  font-size: 0.875rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-sum dd {
+  margin: 0;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-sum-total {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--op-ink);
+}
+[data-demo="workshops"] .op-sum-line,
+[data-demo="workshops"] .op-sum-big {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-sum-big {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+[data-demo="workshops"] .op-sum-big strong {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* Step motion: the new step slides in by 12 px. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-demo="workshops"] .op-step-slide {
+    animation: op-slide-in var(--op-dur-240) var(--demo-arrive-ease) backwards;
+  }
+}
+@keyframes op-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The confirmation: a printed ticket whose pink layer slides into register with the blue, once. */
+[data-demo="workshops"] .op-done {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+[data-demo="workshops"] .op-done-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  text-shadow: 0.045em 0.055em 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-ticket-stage {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 3rem);
+  border-radius: 16px;
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-ticket {
+  position: relative;
+  max-width: 30rem;
+  margin-inline: auto;
+  border: 2px solid var(--op-ink);
+  border-radius: 16px;
+  background: var(--op-paper);
+}
+[data-demo="workshops"] .op-ticket-spot {
+  position: relative;
+  padding: 1rem 1.4rem 1.1rem;
+  border-radius: 14px 14px 0 0;
+}
+[data-demo="workshops"] .op-ticket-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--op-pink);
+}
+[data-demo="workshops"] .op-ticket-spot > * {
+  position: relative;
+  z-index: 1;
+}
+[data-demo="workshops"] .op-ticket-label {
+  margin: 0;
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--op-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-ticket-no {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2.4rem, 9vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+[data-demo="workshops"] .op-ticket-main {
+  padding: 1.1rem 1.4rem 1.25rem;
+}
+[data-demo="workshops"] .op-ticket-class {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+[data-demo="workshops"] .op-ticket-rows {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-ticket-rows > div {
+  display: flex;
+  gap: 1rem;
+}
+[data-demo="workshops"] .op-ticket-rows dt {
+  min-width: 4.5rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-ticket-rows dd {
+  margin: 0;
+  font-weight: 600;
+}
+[data-demo="workshops"] .op-ticket-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem 1.25rem;
+  border-top: 2px dashed var(--op-soft);
+}
+[data-demo="workshops"] .op-ticket-stub::before,
+[data-demo="workshops"] .op-ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -1.05rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-ticket-stub::before {
+  left: -1.15rem;
+}
+[data-demo="workshops"] .op-ticket-stub::after {
+  right: -1.15rem;
+}
+[data-demo="workshops"] .op-ticket-bars {
+  width: 7rem;
+  height: 2.4rem;
+  background: repeating-linear-gradient(90deg, var(--op-ink) 0 2px, transparent 2px 5px, var(--op-ink) 5px 8px, transparent 8px 10px, var(--op-ink) 10px 11px, transparent 11px 15px);
+}
+[data-demo="workshops"] .op-ticket-total {
+  margin: 0;
+  text-align: right;
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-ticket-total strong {
+  display: block;
+  font-family: var(--demo-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-demo="workshops"] .op-ticket-spot::before {
+    animation: op-register var(--op-dur-900) var(--demo-arrive-ease) 280ms backwards;
+  }
+}
+@keyframes op-register {
+  from {
+    transform: translate(0.9rem, 0.7rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The gift certificate: the form on one side, the printed certificate on the other. */
+[data-demo="workshops"] .op-gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+[data-demo="workshops"] .op-gift-main {
+  min-width: 0;
+}
+[data-demo="workshops"] .op-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0 0.5rem 0.5rem 0;
+}
+[data-demo="workshops"] .op-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  min-width: 4.5rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+[data-demo="workshops"] .op-chip[data-on] {
+  padding-right: 2.7rem;
+}
+[data-demo="workshops"] .op-chip[data-on]::after {
+  top: 50%;
+  right: 0.7rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: -0.65rem;
+}
+[data-demo="workshops"] .op-other {
+  max-width: 14rem;
+  margin-top: 0.75rem;
+}
+[data-demo="workshops"] .op-gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 62rem) {
+  [data-demo="workshops"] .op-gift:not(.op-gift-done) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    grid-template-areas:
+      "main preview"
+      "actions preview";
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  [data-demo="workshops"] .op-gift-main {
+    grid-area: main;
+  }
+  [data-demo="workshops"] .op-gift-preview {
+    grid-area: preview;
+    position: sticky;
+    top: 1.25rem;
+  }
+  [data-demo="workshops"] .op-gift-actions {
+    grid-area: actions;
+  }
+}
+[data-demo="workshops"] .op-cert {
+  position: relative;
+  padding: 0 0.9rem 0.8rem 0;
+}
+[data-demo="workshops"] .op-cert-layer {
+  position: absolute;
+  inset: 0.8rem 0 0 0.9rem;
+  border-radius: 14px;
+  background: var(--op-pink);
+}
+[data-demo="workshops"] .op-cert-face {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.3rem 1.4rem 1.2rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 14px;
+  background: var(--op-paper);
+}
+[data-demo="workshops"] .op-cert-face::before {
+  content: "";
+  position: absolute;
+  top: -1.2rem;
+  right: -1.2rem;
+  width: 9rem;
+  height: 9rem;
+  background-image: radial-gradient(circle, var(--op-violet) 0 2px, transparent 2.6px);
+  background-size: 11px 11px;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+}
+[data-demo="workshops"] .op-cert-face > * {
+  position: relative;
+}
+[data-demo="workshops"] .op-cert-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-demo="workshops"] .op-cert-amount {
+  margin: 0;
+  font-size: clamp(3.4rem, 9vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-shadow: 0.05em 0.06em 0 var(--op-pink);
+}
+[data-demo="workshops"] .op-cert-good {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-cert-who {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+[data-demo="workshops"] .op-cert-who > div {
+  display: flex;
+  gap: 0.75rem;
+}
+[data-demo="workshops"] .op-cert-who dt {
+  min-width: 3rem;
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-cert-who dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+[data-demo="workshops"] .op-cert-note {
+  margin: 0.4rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--op-pink);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+[data-demo="workshops"] .op-cert-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 2px dashed var(--op-soft);
+  font-size: 0.9375rem;
+}
+[data-demo="workshops"] .op-cert-code > span:first-child {
+  color: var(--op-soft);
+}
+[data-demo="workshops"] .op-cert-code strong {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+[data-demo="workshops"] .op-cert-blank {
+  color: var(--op-soft);
+  font-weight: 500;
+}
+[data-demo="workshops"] .op-cert-stage {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--op-stock);
+}
+[data-demo="workshops"] .op-cert-stage .op-cert {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-demo="workshops"] .op-cert-settled .op-cert-layer {
+    animation: op-register-cert var(--op-dur-900) var(--demo-arrive-ease) 200ms backwards;
+  }
+}
+@keyframes op-register-cert {
+  from {
+    transform: translate(0.8rem, 0.6rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* How a class goes. */
+[data-demo="workshops"] .op-step-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-demo="workshops"] .op-step-list li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--op-ink);
+}
+[data-demo="workshops"] .op-step-list p {
+  margin: 0;
+}
+[data-demo="workshops"] .op-step-num {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--op-ink);
+  text-shadow: 0.05em 0.06em 0 var(--op-pink);
+}
+
+/* The studio: an ink band. */
+[data-demo="workshops"] .op-ink-band {
+  background: var(--op-ink);
+  color: var(--op-paper);
+  --op-focus: #ffffff;
+  --op-btn-shadow: #ff48b0;
+}
+[data-demo="workshops"] .op-ink-band :focus-visible {
+  outline-color: #ffffff;
+}
+[data-demo="workshops"] .op-ink-band .op-h2 {
+  color: var(--op-paper);
+}
+[data-demo="workshops"] .op-ink-band .op-h3 {
+  color: var(--op-paper);
+}
+[data-demo="workshops"] .op-studio-top {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+[data-demo="workshops"] .op-studio-top .op-head {
+  align-content: start;
+  margin-bottom: 0;
+}
+[data-demo="workshops"] .op-room {
+  padding: 0 0.7rem 0.7rem 0;
+}
+[data-demo="workshops"] .op-room .op-photo {
+  border: 2px solid var(--op-paper);
+  border-radius: 10px;
+  box-shadow: 10px 11px 0 var(--op-pink);
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-studio-top {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+}
+[data-demo="workshops"] .op-studio-grid {
+  display: grid;
+  gap: 2.25rem 3rem;
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-studio-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+[data-demo="workshops"] .op-teachers {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-demo="workshops"] .op-teachers li {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+[data-demo="workshops"] .op-teachers p {
+  margin: 0;
+}
+[data-demo="workshops"] .op-initials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 14px;
+  background: var(--op-pink);
+  color: var(--op-ink);
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  box-shadow: 4px 5px 0 var(--op-violet);
+}
+[data-demo="workshops"] .op-teacher-role {
+  font-weight: 700;
+  color: var(--op-paper);
+}
+[data-demo="workshops"] .op-notes {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-demo="workshops"] .op-notes p {
+  margin: 0;
+  color: var(--op-on-ink-soft);
+}
+[data-demo="workshops"] .op-ink-band .op-p,
+[data-demo="workshops"] .op-teachers li p {
+  color: var(--op-on-ink-soft);
+}
+[data-demo="workshops"] .op-teachers li p.op-teacher-role {
+  color: var(--op-paper);
+}
+
+/* Questions. */
+[data-demo="workshops"] .op-faq-grid {
+  display: grid;
+  gap: 2rem 4rem;
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-faq-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+[data-demo="workshops"] .op-faq details {
+  border-top: 2px solid var(--op-ink);
+}
+[data-demo="workshops"] .op-faq details:last-child {
+  border-bottom: 2px solid var(--op-ink);
+}
+[data-demo="workshops"] .op-faq summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 0.7rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  list-style: none;
+}
+[data-demo="workshops"] .op-faq summary::-webkit-details-marker {
+  display: none;
+}
+[data-demo="workshops"] .op-faq summary::after {
+  content: "+";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid var(--op-ink);
+  border-radius: 50%;
+  background: var(--op-pink);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+[data-demo="workshops"] .op-faq details[open] summary::after {
+  content: "\2212";
+}
+[data-demo="workshops"] .op-faq summary:hover {
+  color: var(--op-violet);
+}
+[data-demo="workshops"] .op-faq summary:focus-visible {
+  border-radius: 8px;
+}
+[data-demo="workshops"] .op-faq details p {
+  margin: 0 0 1.2rem;
+  max-width: 38rem;
+}
+
+/* Footer. */
+[data-demo="workshops"] .op-footer {
+  background: var(--op-ink);
+  color: var(--op-paper);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  --op-focus: #ffffff;
+}
+[data-demo="workshops"] .op-footer :focus-visible {
+  outline-color: #ffffff;
+}
+[data-demo="workshops"] .op-footer-in {
+  display: grid;
+  gap: 1.75rem 3rem;
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-footer-in {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+[data-demo="workshops"] .op-footer .op-wordmark {
+  color: var(--op-paper);
+}
+[data-demo="workshops"] .op-wordmark-big {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.05em;
+}
+[data-demo="workshops"] .op-footer-place {
+  margin: 0.5rem 0 0;
+  color: var(--op-on-ink-soft);
+}
+[data-demo="workshops"] .op-footer-contact {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--op-on-ink-soft);
+}
+[data-demo="workshops"] .op-footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--op-paper);
+  font-weight: 600;
+  text-decoration-color: var(--op-pink);
+  text-decoration-thickness: 2px;
+}
+
+/* The headline prints in two passes: the white layer first, then the blue lands on it. Only with motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-demo="workshops"] .op-hero .op-h1 {
+    animation: op-print var(--op-dur-1200) var(--demo-arrive-ease) backwards;
+  }
+}
+@keyframes op-print {
+  from {
+    color: transparent;
+    text-shadow: 0 0 0 var(--op-paper);
+  }
+  45% {
+    color: transparent;
+    text-shadow: 0.04em 0.05em 0 var(--op-paper);
+  }
+  to {
+    color: var(--op-ink);
+    text-shadow: 0.04em 0.05em 0 var(--op-paper);
+  }
+}

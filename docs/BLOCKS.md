@@ -4851,3 +4851,754 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
   "note": "Sample site. No real firm."
 }
 ```
+
+## Print studio header (`workshops-header`)
+
+The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): White bar with the name in heavy blue type over a pink offset copy, the two links and the phone on the right.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Studio name | yes | up to 40 characters |
+| `place` | City line | yes | up to 60 characters |
+| `book` | Booking link | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Gift certificate link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Studio",
+  "place": "Print workshops, Laguna Beach",
+  "book": {
+    "label": "Book a class",
+    "href": "/demos/workshops#book"
+  },
+  "gift": {
+    "label": "Gift certificates",
+    "href": "/demos/workshops#gift"
+  },
+  "phone": {
+    "label": "(949) 555-0100",
+    "href": "tel:+19495550100"
+  }
+}
+```
+
+## Print studio opening (`workshops-hero`)
+
+The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Fluorescent pink field, the headline in heavy blue type with a white offset copy that prints in two passes on load, the photo as a tilted print with a violet offset.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `title` | Headline | yes | up to 80 characters |
+| `intro` | Sentence under the headline | yes | up to 240 characters |
+| `book` | Booking action | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Gift certificate action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `facts` | Plain facts | yes | 2 to 4 items |
+| `facts[].text` | Fact | yes | up to 60 characters |
+| `image` | Photo set into the pink field | no | a picture under /images/ with real alt text, shape 4:3 |
+
+**Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
+
+**Example:**
+
+```json
+{
+  "title": "Two hours, two inks, one thing you made.",
+  "intro": "A small print studio.",
+  "book": {
+    "label": "Book a class",
+    "href": "/demos/workshops#book"
+  },
+  "gift": {
+    "label": "Buy a gift certificate",
+    "href": "/demos/workshops#gift"
+  },
+  "facts": [
+    {
+      "text": "Six people in a class, at most"
+    },
+    {
+      "text": "Everything is included"
+    }
+  ]
+}
+```
+
+## Print studio classes (`workshops-classes`)
+
+The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Four tickets with notched sides on pink stock, each with a pink offset copy behind it and a dashed perforation above the price stub.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 40 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `lengthLabel` | Label: how long | yes | up to 16 characters |
+| `levelLabel` | Label: who it suits | yes | up to 16 characters |
+| `runsLabel` | Label: when it runs | yes | up to 16 characters |
+| `perPerson` | Words after the price | yes | up to 20 characters |
+| `bookLabel` | Ticket link | yes | up to 30 characters |
+| `tickets` | Class tickets (the same four, in the same order, as the booking's classes) | yes | 2 to 4 items |
+| `tickets[].name` | Class name | yes | up to 40 characters |
+| `tickets[].make` | What you make | yes | up to 120 characters |
+| `tickets[].length` | How long | yes | up to 20 characters |
+| `tickets[].level` | Who it suits | yes | up to 50 characters |
+| `tickets[].runs` | When it runs | yes | up to 60 characters |
+| `tickets[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
+| `tickets[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
+| `groups` | Line about groups | yes | up to 200 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. The tickets only react to a hover or a press.
+
+**Example:**
+
+```json
+{
+  "heading": "Four classes",
+  "intro": "Each one ends with something you made.",
+  "lengthLabel": "How long",
+  "levelLabel": "Good for",
+  "runsLabel": "Runs",
+  "perPerson": "a person",
+  "bookLabel": "Book this class",
+  "tickets": [
+    {
+      "name": "Example class",
+      "make": "Make a thing.",
+      "length": "2 hours",
+      "level": "Anyone",
+      "runs": "Saturdays, 10:00 am",
+      "price": 60
+    },
+    {
+      "name": "Another class",
+      "make": "Make another thing.",
+      "length": "3 hours",
+      "level": "Anyone",
+      "runs": "Sundays, 1:30 pm",
+      "price": 70
+    }
+  ],
+  "groups": "Groups can book the whole studio.",
+  "phone": {
+    "label": "(949) 555-0100",
+    "href": "tel:+19495550100"
+  }
+}
+```
+
+## Print workshop booking (`workshops-book`)
+
+The page's working center: the visitor picks a class, a day and a time (the next two weeks, made-up seats), a party size with the price worked out, then gives a name and email, reviews, and gets a printed confirmation ticket. A gift certificate made in the same tab can be applied at the review. Nothing is charged and nothing is sent.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Fixed anchor:** `#book` (links can point to it; it cannot be changed).
+
+**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A white sheet with a progress list, one step at a time, and a running summary: beside the steps on a computer, a bar at the bottom of the screen on a phone.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 40 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `noScript` | Words when JavaScript is off | yes | up to 200 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `classes` | Classes you can book | yes | 2 to 6 items |
+| `classes[].name` | Name | yes | up to 40 characters |
+| `classes[].length` | How long it runs | yes | up to 20 characters |
+| `classes[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
+| `classes[].seats` | Seats in each class | yes | a whole number from 1 to 6 |
+| `classes[].make` | What you make | yes | up to 120 characters |
+| `classes[].sessions` | When it runs | yes | 1 to 6 items |
+| `classes[].sessions[].day` | Day of the week | yes | one of "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" |
+| `classes[].sessions[].time` | Start time, written like 6:30 pm | yes | up to 10 characters |
+| `words` | Words on the booking screens | yes | a group of fields |
+| `words.stepClass` | Progress list: step 1 | yes | up to 20 characters |
+| `words.stepWhen` | Progress list: step 2 | yes | up to 20 characters |
+| `words.stepParty` | Progress list: step 3 | yes | up to 20 characters |
+| `words.stepDetails` | Progress list: step 4 | yes | up to 20 characters |
+| `words.stepReview` | Progress list: step 5 | yes | up to 20 characters |
+| `words.railLabel` | Progress list name (read aloud) | yes | up to 30 characters |
+| `words.headClass` | Step 1 heading | yes | up to 50 characters |
+| `words.headWhen` | Step 2 heading | yes | up to 50 characters |
+| `words.headParty` | Step 3 heading | yes | up to 50 characters |
+| `words.headDetails` | Step 4 heading | yes | up to 50 characters |
+| `words.headReview` | Step 5 heading | yes | up to 50 characters |
+| `words.seatsPerClass` | After the seat count on a class card | yes | up to 24 characters |
+| `words.perPerson` | After the price on a class card | yes | up to 20 characters |
+| `words.dayLegend` | Label over the days | yes | up to 60 characters |
+| `words.stripHint` | Line under the days | yes | up to 100 characters |
+| `words.timesLegend` | Label over the times | yes | up to 40 characters |
+| `words.timesEmpty` | Words before a day is chosen | yes | up to 60 characters |
+| `words.partyHint` | Line under the people counter | yes | up to 120 characters |
+| `words.fewer` | Counter button, minus (read aloud) | yes | up to 30 characters |
+| `words.more` | Counter button, plus (read aloud) | yes | up to 30 characters |
+| `words.personWord` | One person | yes | up to 16 characters |
+| `words.peopleWord` | More than one person | yes | up to 16 characters |
+| `words.nameLabel` | Name field | yes | up to 40 characters |
+| `words.nameError` | Name error | yes | up to 80 characters |
+| `words.emailLabel` | Email field | yes | up to 40 characters |
+| `words.emailError` | Email error | yes | up to 100 characters |
+| `words.noteLabel` | Note field | yes | up to 60 characters |
+| `words.noteHelp` | Words under the note field | yes | up to 140 characters |
+| `words.rowClass` | Review row: class | yes | up to 20 characters |
+| `words.rowDay` | Review row: day | yes | up to 20 characters |
+| `words.rowTime` | Review row: time | yes | up to 20 characters |
+| `words.rowParty` | Review row: people | yes | up to 20 characters |
+| `words.rowName` | Review row: name | yes | up to 20 characters |
+| `words.rowEmail` | Review row: email | yes | up to 20 characters |
+| `words.rowNote` | Review row: note | yes | up to 20 characters |
+| `words.change` | Change button | yes | up to 20 characters |
+| `words.codeLabel` | Gift certificate field | yes | up to 40 characters |
+| `words.codeHelp` | Words under the gift certificate field | yes | up to 140 characters |
+| `words.codeApply` | Apply button | yes | up to 20 characters |
+| `words.codeRemove` | Remove button | yes | up to 20 characters |
+| `words.codeApplied` | After an applied code | yes | up to 30 characters |
+| `words.codeEmpty` | Gift code error: empty | yes | up to 100 characters |
+| `words.codeUnknown` | Gift code error: not a demo code | yes | up to 220 characters |
+| `words.codeUsed` | Gift code error: used up | yes | up to 120 characters |
+| `words.subtotalLabel` | Total lines: subtotal | yes | up to 20 characters |
+| `words.certificateLabel` | Total lines: gift certificate | yes | up to 30 characters |
+| `words.totalLabel` | Total lines: total | yes | up to 20 characters |
+| `words.payHeading` | Payment box heading | yes | up to 30 characters |
+| `words.summaryTitle` | Summary heading | yes | up to 30 characters |
+| `words.notChosen` | Summary: nothing chosen yet | yes | up to 30 characters |
+| `words.back` | Back button | yes | up to 16 characters |
+| `words.toWhen` | Step 1 button | yes | up to 40 characters |
+| `words.toParty` | Step 2 button | yes | up to 40 characters |
+| `words.toDetails` | Step 3 button | yes | up to 40 characters |
+| `words.toReview` | Step 4 button | yes | up to 40 characters |
+| `words.confirmButton` | Step 5 button | yes | up to 40 characters |
+| `words.seatsLeft` | After a seat count | yes | up to 20 characters |
+| `words.oneSeatLeft` | One seat left | yes | up to 20 characters |
+| `words.soldOut` | Sold out | yes | up to 20 characters |
+| `words.noClass` | No class that day | yes | up to 20 characters |
+| `words.confirmHeading` | Confirmation heading | yes | up to 50 characters |
+| `words.confirmLead` | Confirmation words | yes | up to 160 characters |
+| `words.ticketNumber` | Ticket: booking number | yes | up to 30 characters |
+| `words.address` | Confirmation: where to find us | yes | up to 200 characters |
+| `words.another` | Confirmation button: another class | yes | up to 40 characters |
+| `words.gift` | Confirmation button: gift certificate | yes | up to 40 characters |
+
+**Motion:** No entrance motion. A step slides in by 12 px when the visitor moves on, and the confirmation ticket's pink layer settles into register once.
+
+**Example:**
+
+```json
+{
+  "heading": "Book a class",
+  "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
+  "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
+  "phone": {
+    "label": "(949) 555-0124",
+    "href": "tel:+19495550124"
+  },
+  "classes": [
+    {
+      "name": "Linocut Basics",
+      "length": "2.5 hours",
+      "price": 68,
+      "seats": 6,
+      "make": "Carve a block and print an edition of ten cards.",
+      "sessions": [
+        {
+          "day": "Sat",
+          "time": "10:00 am"
+        },
+        {
+          "day": "Sat",
+          "time": "1:30 pm"
+        },
+        {
+          "day": "Sun",
+          "time": "10:00 am"
+        }
+      ]
+    },
+    {
+      "name": "Letterpress Cards",
+      "length": "3 hours",
+      "price": 85,
+      "seats": 6,
+      "make": "Set type by hand and print a dozen two-color cards.",
+      "sessions": [
+        {
+          "day": "Fri",
+          "time": "6:30 pm"
+        },
+        {
+          "day": "Sun",
+          "time": "1:30 pm"
+        }
+      ]
+    },
+    {
+      "name": "Screen-Print a Tote",
+      "length": "2 hours",
+      "price": 55,
+      "seats": 6,
+      "make": "Print a two-color tote bag and take it home.",
+      "sessions": [
+        {
+          "day": "Wed",
+          "time": "6:30 pm"
+        },
+        {
+          "day": "Sat",
+          "time": "1:30 pm"
+        }
+      ]
+    },
+    {
+      "name": "Riso Zine Night",
+      "length": "3 hours",
+      "price": 48,
+      "seats": 6,
+      "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
+      "sessions": [
+        {
+          "day": "Thu",
+          "time": "6:30 pm"
+        }
+      ]
+    }
+  ],
+  "words": {
+    "stepClass": "Class",
+    "stepWhen": "Day and time",
+    "stepParty": "People",
+    "stepDetails": "Your details",
+    "stepReview": "Review",
+    "railLabel": "Booking steps",
+    "headClass": "Which class?",
+    "headWhen": "Which day and time?",
+    "headParty": "How many people?",
+    "headDetails": "Your details",
+    "headReview": "Check it over",
+    "seatsPerClass": "seats in each class",
+    "perPerson": "a person",
+    "dayLegend": "Day, over the next two weeks",
+    "stripHint": "Days with no class are greyed out.",
+    "timesLegend": "Time",
+    "timesEmpty": "Pick a day to see the times.",
+    "partyHint": "Everyone makes their own, so everyone gets a seat.",
+    "fewer": "One fewer person",
+    "more": "One more person",
+    "personWord": "person",
+    "peopleWord": "people",
+    "nameLabel": "Your name",
+    "nameError": "Please tell us your name.",
+    "emailLabel": "Email",
+    "emailError": "Please enter an email address, like name@example.com.",
+    "noteLabel": "Anything we should know? (optional)",
+    "noteHelp": "A birthday, an ink allergy, a seat near the door.",
+    "rowClass": "Class",
+    "rowDay": "Day",
+    "rowTime": "Time",
+    "rowParty": "People",
+    "rowName": "Name",
+    "rowEmail": "Email",
+    "rowNote": "Note",
+    "change": "Change",
+    "codeLabel": "Gift certificate code (optional)",
+    "codeHelp": "Bought one in the section below? Type its code here.",
+    "codeApply": "Apply",
+    "codeRemove": "Remove",
+    "codeApplied": "applied",
+    "codeEmpty": "Type the code from the gift certificate first.",
+    "codeUnknown": "That isn't a code this demo made. Make a gift certificate in the section below, then use its code here.",
+    "codeUsed": "That certificate has been used up in this demo.",
+    "subtotalLabel": "Subtotal",
+    "certificateLabel": "Gift certificate",
+    "totalLabel": "Total",
+    "payHeading": "Payment",
+    "summaryTitle": "Your booking",
+    "notChosen": "Not chosen yet",
+    "back": "Back",
+    "toWhen": "Choose a day and time",
+    "toParty": "Choose how many",
+    "toDetails": "Add your details",
+    "toReview": "Review your booking",
+    "confirmButton": "Confirm booking",
+    "seatsLeft": "seats left",
+    "oneSeatLeft": "1 seat left",
+    "soldOut": "Sold out",
+    "noClass": "no class",
+    "confirmHeading": "You're in.",
+    "confirmLead": "Your seats are held. Here is your ticket.",
+    "ticketNumber": "Booking number",
+    "address": "On a real site the street address and parking notes would arrive with your confirmation.",
+    "another": "Book another class",
+    "gift": "Buy a gift certificate"
+  }
+}
+```
+
+## Print workshop gift certificates (`workshops-gift`)
+
+The second working flow: an amount (three chips or another amount from $25 to $300), to, from, a message of up to 140 characters, print or email on a date, a live preview of the printed certificate in two inks, a review, and a confirmation with a demo code that works in the booking section in the same tab. Nothing is charged and nothing is sent.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Fixed anchor:** `#gift` (links can point to it; it cannot be changed).
+
+**Needs JavaScript:** The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): The form on one side and the certificate preview on the other (stacked on a phone), on pink stock.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 40 characters |
+| `intro` | Words under the heading | yes | up to 220 characters |
+| `noScript` | Words when JavaScript is off | yes | up to 200 characters |
+| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `amounts` | Amount choices (the Other chip comes after them) | yes | 3 to 3 items |
+| `amounts[].amount` | Dollars | yes | a whole number from 25 to 300 |
+| `words` | Words on the gift certificate screens | yes | a group of fields |
+| `words.headMake` | Heading over the form | yes | up to 40 characters |
+| `words.amountLegend` | Amount label | yes | up to 30 characters |
+| `words.otherLabel` | Other-amount chip | yes | up to 16 characters |
+| `words.otherInputLabel` | Other-amount field | yes | up to 40 characters |
+| `words.otherHelp` | Words under the other-amount field | yes | up to 80 characters |
+| `words.amountError` | Amount error | yes | up to 100 characters |
+| `words.toLabel` | To field | yes | up to 20 characters |
+| `words.toError` | To error | yes | up to 60 characters |
+| `words.fromLabel` | From field | yes | up to 20 characters |
+| `words.fromError` | From error | yes | up to 60 characters |
+| `words.messageLabel` | Message field | yes | up to 40 characters |
+| `words.messageHelp` | Words under the message field | yes | up to 80 characters |
+| `words.countLeft` | After the characters-left count | yes | up to 20 characters |
+| `words.deliveryLegend` | Delivery label | yes | up to 60 characters |
+| `words.deliveryPrint` | Delivery choice: print | yes | up to 30 characters |
+| `words.deliveryEmail` | Delivery choice: email | yes | up to 30 characters |
+| `words.dateLabel` | Send-on date field | yes | up to 30 characters |
+| `words.dateError` | Send-on date error | yes | up to 100 characters |
+| `words.recipientLabel` | Recipient email field | yes | up to 40 characters |
+| `words.recipientError` | Recipient email error | yes | up to 100 characters |
+| `words.previewHeading` | Heading over the preview | yes | up to 40 characters |
+| `words.certTitle` | On the certificate: title | yes | up to 30 characters |
+| `words.certGood` | On the certificate: what it is good for | yes | up to 80 characters |
+| `words.certTo` | On the certificate: to | yes | up to 12 characters |
+| `words.certFrom` | On the certificate: from | yes | up to 12 characters |
+| `words.certToEmpty` | On the certificate: to, before it is filled in | yes | up to 30 characters |
+| `words.certFromEmpty` | On the certificate: from, before it is filled in | yes | up to 30 characters |
+| `words.certCode` | On the certificate: code | yes | up to 12 characters |
+| `words.certCodePending` | On the certificate: code, before it is made | yes | up to 40 characters |
+| `words.toReview` | Make-step button | yes | up to 40 characters |
+| `words.headReview` | Review heading | yes | up to 40 characters |
+| `words.rowAmount` | Review row: amount | yes | up to 20 characters |
+| `words.rowTo` | Review row: to | yes | up to 20 characters |
+| `words.rowFrom` | Review row: from | yes | up to 20 characters |
+| `words.rowMessage` | Review row: message | yes | up to 20 characters |
+| `words.rowDelivery` | Review row: delivery | yes | up to 20 characters |
+| `words.change` | Change button | yes | up to 20 characters |
+| `words.totalLabel` | Total line | yes | up to 20 characters |
+| `words.payHeading` | Payment box heading | yes | up to 30 characters |
+| `words.back` | Back button | yes | up to 16 characters |
+| `words.confirmButton` | Review-step button | yes | up to 40 characters |
+| `words.deliveryPrintSummary` | Review: delivery by print | yes | up to 40 characters |
+| `words.deliveryEmailSummary` | Review: delivery by email | yes | up to 40 characters |
+| `words.doneHeading` | Confirmation heading | yes | up to 50 characters |
+| `words.doneLead` | Confirmation words | yes | up to 160 characters |
+| `words.useIt` | Confirmation button: use it in the booking | yes | up to 40 characters |
+| `words.another` | Confirmation button: another certificate | yes | up to 40 characters |
+| `words.printNote` | Confirmation: how it would arrive | yes | up to 200 characters |
+
+**Motion:** No entrance motion. The sections only move when the visitor moves between steps; the certificate settles into register once.
+
+**Example:**
+
+```json
+{
+  "heading": "Gift certificates",
+  "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
+  "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
+  "phone": {
+    "label": "(949) 555-0124",
+    "href": "tel:+19495550124"
+  },
+  "amounts": [
+    {
+      "amount": 50
+    },
+    {
+      "amount": 85
+    },
+    {
+      "amount": 150
+    }
+  ],
+  "words": {
+    "headMake": "Make a certificate",
+    "amountLegend": "Amount",
+    "otherLabel": "Other",
+    "otherInputLabel": "Amount, in dollars",
+    "otherHelp": "Anything from $25 to $300, in whole dollars.",
+    "amountError": "Choose an amount from $25 to $300.",
+    "toLabel": "To",
+    "toError": "Who is it for?",
+    "fromLabel": "From",
+    "fromError": "Who is it from?",
+    "messageLabel": "Message (optional)",
+    "messageHelp": "A line or two, up to 140 characters.",
+    "countLeft": "left",
+    "deliveryLegend": "How should it get there?",
+    "deliveryPrint": "Print it at home",
+    "deliveryEmail": "Email it on a date",
+    "dateLabel": "Send it on",
+    "dateError": "Pick a day between tomorrow and a year from now.",
+    "recipientLabel": "Their email",
+    "recipientError": "Please enter an email address, like name@example.com.",
+    "previewHeading": "Your certificate",
+    "certTitle": "Gift certificate",
+    "certGood": "Good for any class at Overprint Studio.",
+    "certTo": "To",
+    "certFrom": "From",
+    "certToEmpty": "Someone lucky",
+    "certFromEmpty": "Someone fond of them",
+    "certCode": "Code",
+    "certCodePending": "Made when you confirm",
+    "toReview": "Review the certificate",
+    "headReview": "Check it over",
+    "rowAmount": "Amount",
+    "rowTo": "To",
+    "rowFrom": "From",
+    "rowMessage": "Message",
+    "rowDelivery": "Delivery",
+    "change": "Change",
+    "totalLabel": "Total",
+    "payHeading": "Payment",
+    "back": "Back",
+    "confirmButton": "Confirm certificate",
+    "deliveryPrintSummary": "Print it at home",
+    "deliveryEmailSummary": "Email on",
+    "doneHeading": "Your certificate is ready.",
+    "doneLead": "Here it is, with its code.",
+    "useIt": "Use it in the booking above",
+    "another": "Make another certificate",
+    "printNote": "On a real site you would print this page, or the email would arrive on the day you chose."
+  }
+}
+```
+
+## Print studio: how a class goes (`workshops-steps`)
+
+How a class goes, as four numbered steps (a real sequence), each with a short line.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Four columns on a computer, a single column on a phone, with large blue numerals over a pink offset copy.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `steps` | Steps | yes | 3 to 5 items |
+| `steps[].title` | Step name | yes | up to 40 characters |
+| `steps[].body` | What happens | yes | up to 240 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "How a class goes",
+  "intro": "A short line.",
+  "steps": [
+    {
+      "title": "Arrive",
+      "body": "Come a few minutes early."
+    },
+    {
+      "title": "Make",
+      "body": "We print together."
+    },
+    {
+      "title": "Leave",
+      "body": "Take it home."
+    }
+  ]
+}
+```
+
+## Print studio: the room and the people (`workshops-studio`)
+
+The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): A deep-blue band: the room photo framed with a pink offset, the teachers as pink initials blocks, the notes in two columns.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `intro` | Words under the heading | yes | up to 260 characters |
+| `image` | Photo of the room | no | a picture under /images/ with real alt text, shape 16:9 |
+| `teachersHeading` | Heading over the teachers | yes | up to 40 characters |
+| `teachers` | Teachers | yes | 1 to 3 items |
+| `teachers[].initials` | Initials | yes | up to 8 characters |
+| `teachers[].role` | What they teach | yes | up to 60 characters |
+| `teachers[].about` | A line about them | yes | up to 200 characters |
+| `notes` | Practical notes | yes | 1 to 3 items |
+| `notes[].title` | Title | yes | up to 40 characters |
+| `notes[].text` | Words | yes | up to 220 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "The studio",
+  "intro": "A bright room with a big table.",
+  "teachersHeading": "Who teaches",
+  "teachers": [
+    {
+      "initials": "A. B.",
+      "role": "Teaches printing",
+      "about": "Likes ink."
+    }
+  ],
+  "notes": [
+    {
+      "title": "What to wear",
+      "text": "Clothes that can get ink on them."
+    }
+  ]
+}
+```
+
+## Print studio questions (`workshops-questions`)
+
+The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Questions in bold blue between thin rules; each opens in place.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Heading | yes | up to 60 characters |
+| `items` | Questions | yes | 3 to 8 items |
+| `items[].question` | Question | yes | up to 100 characters |
+| `items[].answer` | Answer | yes | up to 420 characters |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "heading": "Questions",
+  "items": [
+    {
+      "question": "A sample question?",
+      "answer": "A sample answer."
+    },
+    {
+      "question": "Another sample question?",
+      "answer": "Another sample answer."
+    },
+    {
+      "question": "A third sample question?",
+      "answer": "A third sample answer."
+    }
+  ]
+}
+```
+
+## Print studio footer (`workshops-footer`)
+
+The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
+
+**Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `default` (default): Deep blue band with the name in heavy white type over a pink offset copy, the contact lines beside it and the link to the top.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | Studio name | yes | up to 40 characters |
+| `place` | City | yes | up to 60 characters |
+| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `hours` | When the front desk is open | yes | up to 120 characters |
+| `top` | Link back to the top | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+
+**Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
+
+**Example:**
+
+```json
+{
+  "name": "Example Studio",
+  "place": "Laguna Beach, California",
+  "phone": {
+    "label": "(949) 555-0100",
+    "href": "tel:+19495550100"
+  },
+  "email": {
+    "label": "hello@example.example",
+    "href": "mailto:hello@example.example"
+  },
+  "hours": "Front desk open weekdays, 10 am to 6 pm.",
+  "top": {
+    "label": "Back to the top",
+    "href": "/demos/workshops#top"
+  }
+}
+```
