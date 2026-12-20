@@ -116,21 +116,21 @@ export const siteConfig = {
    * file: a chat change can never add an owner.
    */
   editor: {
-    enabled: false,
+    enabled: true,
     /** Who may sign in. Lower-cased when compared. Removing someone takes effect at the next deploy. */
-    ownerEmails: [] as string[],
+    ownerEmails: ["granthuston7@gmail.com", "grant@hustonlogic.com"] as string[],
     /** Cloudflare Access: the team name only (for <team>.cloudflareaccess.com) and the Access app's AUD tag. Not secrets. */
-    access: { teamDomain: null as string | null, aud: null as string | null },
+    access: { teamDomain: "bitter-resonance-9fec" as string | null, aud: "090660e7c59c32dd9f34b602f7b1f5515eb8a2a04cfd375cc43251ca8a50206e" as string | null },
     /** The GitHub App installed on this site's repo only. appId and installationId are digits written as strings. */
     github: {
-      owner: null as string | null,
-      repo: null as string | null,
-      appId: null as string | null,
-      installationId: null as string | null,
-      botLogin: null as string | null,
+      owner: "ghuston" as string | null,
+      repo: "huston-tech-website" as string | null,
+      appId: "6305570" as string | null,
+      installationId: "195052962" as string | null,
+      botLogin: "huston-logic-editor[bot]" as string | null,
     },
     /** The account's workers.dev subdomain, used to compute preview links. */
-    workersSubdomain: null as string | null,
+    workersSubdomain: "granthuston7" as string | null,
     dailyChangeLimit: 10,
     /**
      * A small footer link "Site owner? Sign in" to /owner (docs/superpowers/specs/2026-12-13-edit-mode-build-9-design.md, S1).
@@ -198,7 +198,7 @@ export const siteConfig = {
       },
     },
     /** KV namespace ids (32 hex characters): OAuth tokens, and drafts with change times. */
-    kv: { oauth: null as string | null, editor: null as string | null },
+    kv: { oauth: "9f63b40c72244b4898de603362eea7e6" as string | null, editor: "61ffdf7981324364bfe8d662239759a1" as string | null },
     /** Pull request checks that never count when judging whether a change is stuck. */
     ignoredChecks: ["change-report", "change-scope", "Workers Builds"] as string[],
     /**

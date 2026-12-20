@@ -540,7 +540,9 @@ test("copyEditFonts copies only woff2 files", () => {
 
 test("a build with the editor off writes no _owner folder", () => {
   const outDir = fakeOut();
-  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig });
+  // Says "off" itself, so the test holds on a site whose own editor is on.
+  const config = { ...siteConfig, editor: { ...siteConfig.editor, enabled: false } };
+  const result = finishBuild({ outDir, env: {}, productionBranch: "main", siteConfig: config });
   assert.equal(result.ownerGuideWritten, false);
   assert.equal(existsSync(join(outDir, "_owner")), false);
 });
