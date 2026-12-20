@@ -17,10 +17,10 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
   list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
   logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
-  photo PR (editor off). It passed in CI until about 00:20 UTC on 20 December, then failed 3 of the next 6 runs on faster
-  runners; the CI snapshot shows the tap on "Use my business name instead" never reached its button (no save, no error). It
-  never fails here (about 150 local runs; this machine is slower than CI). Likely cause, unproven: CI's newer Chrome reads
-  the last two taps, both at the screen's centre well under 300 ms apart, as one double tap. Not changed yet (Needs Grant 16).
+  photo PR (editor off). It fails now and then in CI only: 6 of 20 runs on 20 December (the first at 00:58 UTC); the
+  snapshot shows the last tap never reached "Use my business name instead". It never fails here (about 170 runs, 20 of them
+  with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
+  card and catalog failures were real races, fixed in #109 and #112.
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
 - **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
@@ -100,9 +100,11 @@ In order:
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
-    editor on fails without it). The Style test (`edit-mode-style.spec.ts:272`, mobile) is still flaky on CI and unfixed. Tried on
-    20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled out a double tap (the last two taps are 180 px
-    apart) and a late save redrawing the reopened Logo screen; a late logo preview pushing the button was not confirmed. Re-run once.
+    editor on fails without it), and the catalog and gift card waits (#112, #109). The Style test (`edit-mode-style.spec.ts:272`,
+    mobile) is still flaky on CI and unfixed. Tried on 20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled
+    out a double tap (the last two taps are 180 px apart) and a late save redrawing the reopened Logo screen; a late logo preview
+    pushing the button was not confirmed. CI now keeps a trace of a failing test (#116): read the next failure's from the a11y
+    report. Re-run once.
 
 17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
 18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
