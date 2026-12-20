@@ -6,14 +6,15 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
+Updated 2026-12-20 (the demo AI run; #117 is merged).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
   its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
   `/services`, `/insights` redirected to `/blog`. #95 to #102 and #105 are superseded by it.
 - **The editor is on (19 December):** `editor.enabled` true with Grant's own values (GitHub App, two KV namespaces, the Access
-  application, two owner emails); `/owner` and `/mcp` answer on the live site. Uploads, Edit mode and the ask box are still off.
+  application, two owner emails); `/owner` and `/mcp` answer on the live site. Edit mode, its ask box and uploads went on in #117
+  (19 December: Grant made the bucket and set `ANTHROPIC_API_KEY`).
   Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
   list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
   logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
@@ -22,13 +23,13 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
   card and catalog failures were real races, fixed in #109 and #112.
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
-- **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
-  edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
+- **What is in the code and off:** collections and forms (since #73), the try-it demo's own AI (ready, caps 20 asks a day and
+  3 per visitor: Needs Grant 6.14), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 30 slots are placed (2026-12-19: the four blog posts and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass, in a chat at Grant's Mac.
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
-- **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
+- **Stop queue:** the demo AI's account, key and switch (Needs Grant 6.14), and its privacy sentence. No dependency added.
 
 ## Needs Grant
 
@@ -65,21 +66,26 @@ In order:
      connector `https://hustonlogic.com/mcp` (Settings, Connectors, Add custom connector), ask for one small text change
      and say yes, ask "is it live yet?"; `https://hustonlogic.com/site-version.json` should name the merge; try a preview
      and an undo; `https://hustonlogic.com/blocks` must be a 404.
-   - 6.10 **Photos.** `npx wrangler r2 bucket create huston-site-uploads` (private);
-     `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; Cloudflare dashboard,
-     Images: confirm it is available. `editor.uploads.bucket` `huston-site-uploads`, `enabled: true`, sync, check, PR,
-     merge. From the phone at `/owner`: an iPhone portrait photo shows upright, a PDF downloads, a video is refused.
-   - 6.11 **Edit mode (PR).** `editor.editMode.enabled: true`, `npm run check:config`, PR, merge.
-   - 6.12 **The real AI.** Anthropic console, API keys: make a key in a workspace with a **monthly spend limit**.
-     `npx wrangler secret put ANTHROPIC_API_KEY` and paste when asked (production only). `editor.editMode.ai.enabled:
-     true` (defaults: Haiku reads, Sonnet plans, 100 asks a month, 30 a day), sync, check, PR, merge. The try-it demo's
-     own AI (`TRY_IT_ANTHROPIC_API_KEY`) stays off until you decide on it and the privacy wording.
+   - 6.10 to 6.12 are done (uploads, Edit mode and its ask box went on in #117); their steps moved to the history file.
    - 6.13 **Sign in and test.** On your phone open `https://hustonlogic.com/owner` (or the footer link once 6.8 is
      live), then **Edit this site**; add it to your home screen from the tip shown. **Small ask:** tap the headline,
      Text, Rewrite it for me, type "make this shorter", Send: it says Done, marked unpublished; press Drop last ask.
      **Medium ask:** from the same screen type "Make the whole page friendlier": it shows "Here is what I think you
      want", then **Build** (5 credits); check the changes, then Undo; Publish only if you want it live. Credits show on
      `/owner`; the spend limit is the backstop.
+   - 6.14 **The try-it demo's own AI: at most about $1.70 a month at its caps.** The code is ready and off. In order; the key
+     goes only into the `wrangler` prompt, never into chat, a PR or a log. Check the console's screen names as you go.
+     1. Anthropic console (console.anthropic.com): Settings, Workspaces, **Create workspace** `hustonlogic-try-it-demo`.
+     2. That workspace's Limits: set a **monthly spend limit of $3** (the code's caps keep it under $1.70; this is the backstop).
+     3. API keys, **Create key** in `hustonlogic-try-it-demo`, name `try-it demo`; copy it once.
+     4. In the repo folder: `npx wrangler secret put TRY_IT_ANTHROPIC_API_KEY`, paste when asked. You see "Success! Uploaded
+        secret". Production only, never the preview `base-config` command.
+     5. Approve a privacy sentence (the demo sends a visitor's typed words and that page's words to Anthropic). Proposed:
+        "If you try the editor demo and type an ask, your words and that page's words go to Anthropic, the company that
+        makes the AI, to write the change. I don't keep them."
+     6. The switch, only after step 4 (on with no secret fails the deploy): `site.config.ts`, `tryIt`, `ai`,
+        `enabled: false as boolean,` becomes `enabled: true as boolean,`; then `npm run sync:config`, `npm run check`, PR,
+        merge. Or ask a run: "turn on the demo AI". Then the 5-step phone check in the demo AI PR.
 7. **Before the first owner-built form saves to the Sheet:** add tabs `Forms` and `Forms preview` to the contact Sheet,
    each with the header row `Received (UTC) | Form | Name | Email | Answers | Mode`. No new secret.
 8. **Fill in `docs/VOICE-GUIDE.md`** (it still has the template's `[[...]]` items): the editor's AI reads it for new text.
@@ -115,7 +121,7 @@ In order:
 - The site has two offers, Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty), and it shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
-- The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
+- The site editor, Edit mode with its ask box, and photo uploads are on for hustonlogic.com; the try-it demo's own AI is ready but off (20 asks a day, at most about $1.70 a month).
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
@@ -125,19 +131,20 @@ In order:
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: photos placed (2026-12-19)
+## Last run: the demo AI made ready (2026-12-20)
 
-A chat session with Grant at his Mac, one pull request.
-- All 30 photo slots are placed: 9 across the four blog posts and 21 across the four sample sites. Each photo page was opened in
-  Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
-- Of the first 24, seven have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
-  three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).
-- Alt text on thirteen slots now says what the photo shows. `docs/photo-log.md` holds each source and photographer.
-- Not done here: `npm run demos:previews` (this session cannot build), so the /demos cards still show the old previews.
+An autonomous live-site run, one pull request. Opus led and reviewed; Haiku wrote the EDITING.md lines.
+- `editor.editMode.tryIt.ai`: still off, `dailyAsks` 20, `visitorAsks` 3. Worst case at the caps: 620 asks a month, each at most
+  about 12,000 input and 3,000 output tokens on Haiku 5.5 ($0.10 and $0.50 a million), so about $1.68 (the PR has the arithmetic).
+- The demo's line with the AI on: a note in Grant's voice (three versions in the PR); used up or unreachable, it greys out and says
+  so, and the sample asks still play (before, they existed only with the AI off). New spec `tests/a11y/try-it-ai-limit.spec.ts`.
+- Safeguards tested: no Origin refused; rate limit, Turnstile and the meter all before the one AI call; nothing written.
+- Reviews: code (fixed a strict-mode scope slip, a missing key now reads as unavailable, the line waits for its count),
+  a11y (fixed focus loss and an announcement over the ask screen), security (nothing flagged).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 25 minutes |
-| Commits | 1 |
-| Time in checks | about 2 minutes (check:fast; the build runs in CI) |
-| Time waiting on CI | in the pull request (auto-merge queued) |
+| Wall-clock time | about 1 hour 10 minutes (07:35 to about 08:45 UTC) |
+| Commits | 4 on the branch |
+| Time in checks | about 15 minutes (2 builds, `check:fast`, `check`, about 170 local browser tests) |
+| Time waiting on CI | none in the run: auto-merge queued behind the required checks |

@@ -5,6 +5,35 @@ after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs 
 PR numbers here are the numbers they had when written.
 
 
+## Last run: photos placed (2026-12-19)
+
+A chat session with Grant at his Mac, one pull request.
+- All 30 photo slots are placed: 9 across the four blog posts and 21 across the four sample sites. Each photo page was opened in
+  Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
+- Of the first 24, seven have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
+  three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).
+- Alt text on thirteen slots now says what the photo shows. `docs/photo-log.md` holds each source and photographer.
+- Not done here: `npm run demos:previews` (this session cannot build), so the /demos cards still show the old previews.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 25 minutes |
+| Commits | 1 |
+| Time in checks | about 2 minutes (check:fast; the build runs in CI) |
+| Time waiting on CI | in the pull request (auto-merge queued) |
+
+## Needs Grant 6.10 to 6.12, done in #117 (moved 2026-12-20)
+
+   - 6.10 **Photos.** `npx wrangler r2 bucket create huston-site-uploads` (private);
+     `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; Cloudflare dashboard,
+     Images: confirm it is available. `editor.uploads.bucket` `huston-site-uploads`, `enabled: true`, sync, check, PR,
+     merge. From the phone at `/owner`: an iPhone portrait photo shows upright, a PDF downloads, a video is refused.
+   - 6.11 **Edit mode (PR).** `editor.editMode.enabled: true`, `npm run check:config`, PR, merge.
+   - 6.12 **The real AI.** Anthropic console, API keys: make a key in a workspace with a **monthly spend limit**.
+     `npx wrangler secret put ANTHROPIC_API_KEY` and paste when asked (production only). `editor.editMode.ai.enabled:
+     true` (defaults: Haiku reads, Sonnet plans, 100 asks a month, 30 a day), sync, check, PR, merge. The try-it demo's
+     own AI (`TRY_IT_ANTHROPIC_API_KEY`) stays off until you decide on it and the privacy wording.
+
 ## Last run: the photo run (2026-12-20)
 
 An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.
