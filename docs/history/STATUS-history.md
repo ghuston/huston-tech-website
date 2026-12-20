@@ -473,3 +473,39 @@ Cloud process run from 05:59 UTC, stacked on #98 (nothing merges before #95). Op
 | Commits | about 45 on this repo across #99, #100, #101 |
 | Time in checks | about 1.5 hours (full checks, builds, the a11y suite three times, Lighthouse medians) |
 | Time waiting on CI | in parallel with other work; #100 green, #99 and #101 a11y need the owner-only shard fix |
+
+## The photo run (2026-12-20), moved from STATUS.md on 2026-12-19
+
+An autonomous process run (Opus lead, Sonnet implementer, Haiku search and docs), one pull request.
+- **Blocked:** the environment did not allow unsplash.com and pexels.com as briefed, so a personal environment that does
+  was made. Both sites refused automated clients (a browser check). No workaround: no photo downloaded, all 24 slots in
+  Needs Grant 14. A web search for the 5 empty slots found one unverified lead (fitness/room-plates).
+- **Design critique** (screenshots at 390 and 1440: /demos, the four sample sites, the blog post) and fixes: the blog post
+  drops abstract art and a missing-photo caption (an empty slot renders nothing until placed); engineering figure labels
+  read FIG. 01 to 04; fitness hero and dawn shades darkened for WCAG AA text over any photo (worst case, a pure-white
+  photo: headline 4.08 where 3 is needed). /demos previews refreshed.
+- **Photo tools:** `place:photos` records a per-slot license; the shopping list says why nothing is placed.
+- Reviews: review-code, review-a11y and review-security found nothing. Local a11y on these pages: 36 passed.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 25 minutes to the pull request |
+| Commits | 4 |
+| Time in checks | about 4 minutes (two builds 17 s each, check:fast 78 s, check 82 s, a11y 34 s) |
+| Time waiting on CI | in the pull request (auto-merge queued) |
+
+## Three blog posts (2026-12-20), moved from STATUS.md on 2026-12-19
+
+An autonomous process run (Opus lead and writer, Haiku docs), one pull request.
+- **Research:** the session's network refused every source site; Grant allowed nine hosts on his Default environment (an approval card). Opened and read: Pew Research Center (July 2025), BrightLocal's Local Consumer Review Survey 2026, Consumer Search Behavior (2025), Local AI Visibility Study (September 2026) and Small Business Marketing Report 2026, Google's guide for site owners on AI features (updated 2 December 2026), and HTTP Archive's Web Almanac 2025 CMS chapter (January 2026). Not used: Clutch and GoodFirms (a bot check), BrightLocal's ChatGPT sources study (2024), Wix's and Squarespace's prices (served for another region, or mixed with a promotion).
+- **Posts:** three, each with a figures block, one chart, bold key points, two empty photo slots and a 'Try this this week' ending. No AI app named; no price but the Websites page's.
+- **Checks:** titles and descriptions unique on all 14 indexable pages, no vague link text; search checks D1 to D4 pass on a local build; axe clean on the five blog pages at 1280 and 375 (run with this machine's Chromium; the repo's Playwright wants a browser not installed here). Reviews: review-security clean; review-a11y and review-code raised the 'the blog' link text and one wording, both fixed.
+- STATUS.md was 162 lines on main (check:process failed); the photo run's section moved to history unchanged.
+- **CI:** `a11y` shard 3 failed twice (one re-run) on the known Style test `edit-mode-style.spec.ts:272`, mobile; nothing in this PR touches it (Needs Grant 16).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 25 minutes to the pull request |
+| Commits | 4 |
+| Time in checks | about 6 minutes (three check:fast 83 s each, four builds about 16 s, axe 30 s, check 108 s) |
+| Time waiting on CI | in the pull request (auto-merge queued) |

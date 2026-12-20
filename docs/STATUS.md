@@ -26,7 +26,7 @@ Updated 2026-12-20 (the three-posts run; #108 and #109 are merged).
   edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
-- **Photos:** none placed yet. Unsplash and Pexels refuse automated downloads with a browser check, so every photo slot still shows its placeholder: the sample sites their own drawings, and the blog post leaves the photo out. #108 made the pages look finished meanwhile (Needs Grant 14).
+- **Photos:** all 30 slots are placed (2026-12-19: the four blog posts and the four sample sites), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot (a new post or sample site) needs the same pass, in a chat at Grant's Mac.
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
@@ -93,16 +93,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos, by hand in a browser (20 December):** this session's network now allows unsplash.com and pexels.com (a new
-    personal environment, "huston-tech-website"), but both sites answer automated clients with a browser check, so nothing
-    could be downloaded. Open `docs/demo-photos.md` (24 slots, 5 with no candidate yet). For each row: open the photo page,
-    check Unsplash License (not Unsplash+), no face, no logo, no real business; download the largest size as the exact file
-    name into the folder given. A Pexels photo is the fallback: add `"license": "Pexels License"` to the slot's `candidate`.
-    Then `npm run place:photos`, update the header in `scripts/photo-list.mjs` and the note in
-    `docs/stock-photos-approved.json` (both say no photo is placed), `npm run photos:list`, `npm run build`,
-    `npm run demos:previews`, `npm run check`, look at /demos, the four sample sites and the blog post at phone and
-    computer width, commit, PR. Or give a run an Unsplash API key (an account step) and it can do this through the
-    official API.
+14. **Photos:** done on 2026-12-19. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos.
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
@@ -113,7 +104,7 @@ In order:
     20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled out a double tap (the last two taps are 180 px
     apart) and a late save redrawing the reopened Logo screen; a late logo preview pushing the button was not confirmed. Re-run once.
 
-17. **Photos for the three new posts (in progress, Grant):** the six `blog/` rows in `docs/demo-photos.md`, then `npm run place:photos` and a PR. The posts' copy is approved for now (Grant, 20 December).
+17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
 18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
 
@@ -132,18 +123,19 @@ In order:
 - The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: three blog posts (2026-12-20)
+## Last run: photos placed (2026-12-19)
 
-An autonomous process run (Opus lead and writer, Haiku docs), one pull request.
-- **Research:** the session's network refused every source site; Grant allowed nine hosts on his Default environment (an approval card). Opened and read: Pew Research Center (July 2025), BrightLocal's Local Consumer Review Survey 2026, Consumer Search Behavior (2025), Local AI Visibility Study (September 2026) and Small Business Marketing Report 2026, Google's guide for site owners on AI features (updated 2 December 2026), and HTTP Archive's Web Almanac 2025 CMS chapter (January 2026). Not used: Clutch and GoodFirms (a bot check), BrightLocal's ChatGPT sources study (2024), Wix's and Squarespace's prices (served for another region, or mixed with a promotion).
-- **Posts:** three, each with a figures block, one chart, bold key points, two empty photo slots and a 'Try this this week' ending. No AI app named; no price but the Websites page's.
-- **Checks:** titles and descriptions unique on all 14 indexable pages, no vague link text; search checks D1 to D4 pass on a local build; axe clean on the five blog pages at 1280 and 375 (run with this machine's Chromium; the repo's Playwright wants a browser not installed here). Reviews: review-security clean; review-a11y and review-code raised the 'the blog' link text and one wording, both fixed.
-- STATUS.md was 162 lines on main (check:process failed); the photo run's section moved to history unchanged.
-- **CI:** `a11y` shard 3 failed twice (one re-run) on the known Style test `edit-mode-style.spec.ts:272`, mobile; nothing in this PR touches it (Needs Grant 16).
+A chat session with Grant at his Mac, one pull request.
+- All 30 photo slots are placed: 9 across the four blog posts and 21 across the four sample sites. Each photo page was opened in
+  Grant's browser and showed "Free Photo on Unsplash"; one first pick was a paid Unsplash+ photo and was replaced.
+- Of the first 24, seven have a different photo from the first list (five had none; the fitness dawn photo was exercise bikes), and
+  three more were swapped after seeing them cropped (therapy hero, fitness hero, the floor detail).
+- Alt text on thirteen slots now says what the photo shows. `docs/photo-log.md` holds each source and photographer.
+- Not done here: `npm run demos:previews` (this session cannot build), so the /demos cards still show the old previews.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 25 minutes to the pull request |
-| Commits | 4 |
-| Time in checks | about 6 minutes (three check:fast 83 s each, four builds about 16 s, axe 30 s, check 108 s) |
+| Wall-clock time | about 25 minutes |
+| Commits | 1 |
+| Time in checks | about 2 minutes (check:fast; the build runs in CI) |
 | Time waiting on CI | in the pull request (auto-merge queued) |

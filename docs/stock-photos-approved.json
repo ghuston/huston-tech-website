@@ -1,4 +1,4 @@
 {
-  "note": "The approved stock photos for the sample sites (docs/demos.md). Empty on purpose: Unsplash and Pexels refuse automated downloads (a browser check on each site), so no photo has been downloaded yet. Each photo slot shows a designed placeholder until a real file is added under public/images/demos/<demo>/ and named in the page file. Add each photo here with its source page, photographer and license when it is approved.",
+  "note": "Superseded by docs/photo-log.md, which `npm run place:photos` writes: one row per placed photo with its Unsplash page, photographer and license. All 24 slots in src/content/photo-slots.json were placed on 2026-12-19. This file is kept so older links still resolve.",
   "photos": []
 }
