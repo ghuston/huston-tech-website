@@ -5517,10 +5517,16 @@ const RAW_SCRIPT = String.raw`"use strict";
     removeMarkHosts();
     if (!pageEl || !st || !st.layout) { drawMarks(); return; }
     var list = entries();
+    /* A section sits in the page itself or, on a sample site (docs/demos.md), in the page's <main>: the ribbon and header come
+       before <main> and the footer after it, so each section is put back in the box it came from. */
+    var boxes = [pageEl];
+    Array.prototype.forEach.call(pageEl.children, function (n) { if (n.tagName === "MAIN") boxes.push(n); });
     var existing = {};
-    Array.prototype.forEach.call(pageEl.children, function (n) {
-      var k = n.getAttribute("data-hl-b");
-      if (k !== null && k.charAt(0) !== "@") existing[k] = n;
+    boxes.forEach(function (box) {
+      Array.prototype.forEach.call(box.children, function (n) {
+        var k = n.getAttribute("data-hl-b");
+        if (k !== null && k.charAt(0) !== "@") existing[k] = n;
+      });
     });
     var seq = [];
     var prev = null;
@@ -5551,16 +5557,29 @@ const RAW_SCRIPT = String.raw`"use strict";
     Object.keys(lay.wraps).forEach(function (id) {
       if (!wanted[id]) { lay.wraps[id].remove(); delete lay.wraps[id]; }
     });
-    var cursor = null;
-    var put = function (node) {
-      var want = cursor ? cursor.nextSibling : pageEl.firstChild;
-      if (want !== node) pageEl.insertBefore(node, want);
-      cursor = node;
+    /* One cursor per box. Leaving <main> for the page moves the page's cursor past <main>, so a footer lands after it. A new
+       section has no box yet: it joins the box of the section before it. */
+    var cursors = [];
+    var cursorIn = function (box) {
+      for (var i = 0; i < cursors.length; i += 1) if (cursors[i].box === box) return cursors[i];
+      var c = { box: box, at: null };
+      cursors.push(c);
+      return c;
+    };
+    var lastBox = null;
+    var put = function (node, box) {
+      var c = cursorIn(box);
+      if (lastBox !== null && lastBox !== box && lastBox.parentNode === box) c.at = lastBox;
+      var want = c.at ? c.at.nextSibling : box.firstChild;
+      if (want !== node) box.insertBefore(node, want);
+      c.at = node;
+      lastBox = box;
     };
     seq.forEach(function (item) {
       if (!item.wrap) return;
-      if (item.strip) put(item.strip.host);
-      put(item.wrap);
+      var box = boxes.indexOf(item.wrap.parentNode) >= 0 ? item.wrap.parentNode : lastBox || pageEl;
+      if (item.strip) put(item.strip.host, box);
+      put(item.wrap, box);
     });
     drawMarks();
   }
