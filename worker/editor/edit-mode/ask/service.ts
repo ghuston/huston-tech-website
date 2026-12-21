@@ -262,6 +262,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
       if (result.kind === "no-answer") {
         await meter.refund(taken.charged);
         log("ask_no_answer", { status: result.status, reason: result.reason });
+        if (result.reason === "limit") log("platform_call_limit", { where: "assistant" });
         return reply(502, { ok: false, outcome: "unavailable", message: UNAVAILABLE });
       }
       answered = true;
@@ -330,6 +331,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
       if (result.kind === "no-answer") {
         await meter.refund(taken.charged);
         log("suggest_no_answer", { status: result.status, reason: result.reason });
+        if (result.reason === "limit") log("platform_call_limit", { where: "assistant" });
         return answer(502, { ok: false, outcome: "unavailable", message: UNAVAILABLE });
       }
       answered = true;
@@ -600,6 +602,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
         await giveBack();
         await failed(false);
         log("plan_no_answer", { status: result.status, reason: result.reason });
+        if (result.reason === "limit") log("platform_call_limit", { where: "assistant" });
         return reply(502, { ok: false, outcome: "unavailable", message: `${UNAVAILABLE_BUILD}${retry}` });
       }
       await meter.addUsage(settings.planModel, result.usage);

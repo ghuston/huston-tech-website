@@ -392,10 +392,17 @@ export interface EditReviewData {
   brand: boolean;
   /** The same rows as the change list in the sheet (build 9, F2). */
   changes: ChangeRow[];
+  /** Only for a brand change: its preview, made by the review (a link, or null with the reason in `text`). */
+  preview?: ReviewPreview;
+}
+
+export interface ReviewPreview {
+  link: string | null;
+  text: string;
 }
 
 /** What the editor's build says: fine (and how to store it) or the problems in plain words. */
-export type BuildOutcome = { ok: true; store: () => Promise<ToolResult> } | { ok: false; problems: string[] };
+export type BuildOutcome = { ok: true; store: (options?: { preview?: boolean }) => Promise<ToolResult> } | { ok: false; problems: string[] };
 
 /** The three KV calls drafts use (a real namespace has more). */
 export type DraftKv = Pick<KVNamespace, "get" | "put" | "delete">;
@@ -2247,20 +2254,30 @@ function build(deps: DraftDeps): Built {
         if (stale.length > 0) return problemsOf(stale);
         const operations = operationsFor(draft, firstMenuOrder(snapshot));
         if (operations.length === 0) return fail(NO_DRAFT, null);
-        await dropReview(draft);
-        await write(owner, draft);
         const summary = summaryFor(draft);
-        const outcome = await deps.build(summary, operations, owner, snapshot);
-        if (!outcome.ok) return problemsOf(outcome.problems);
-        const stored = await outcome.store();
-        const data = isObject(stored.data) ? stored.data : {};
-        if (stored.isError || typeof data.proposal_id !== "string" || typeof data.change_list !== "string") return fail(stored.text, null);
-        draft.review = data.proposal_id;
-        await write(owner, draft);
+        // A brand change is published only once its preview exists, so the review makes it, inside the one write of the proposal.
         const brand = operations.some((op) => isObject(op) && (op.op === "set_brand_color" || op.op === "set_font" || (op.op === "set" && op.settings === "brand")));
+        let done: { text: string; proposal: string; changeList: string; preview?: ReviewPreview } | undefined;
+        try {
+          const outcome = await deps.build(summary, operations, owner, snapshot);
+          if (!outcome.ok) return problemsOf(outcome.problems);
+          const stored = await outcome.store(brand ? { preview: true } : {});
+          const data = isObject(stored.data) ? stored.data : {};
+          if (stored.isError || typeof data.proposal_id !== "string" || typeof data.change_list !== "string") return fail(stored.text, null);
+          const preview = isObject(data.preview) && typeof data.preview.text === "string" ? { link: typeof data.preview.link === "string" ? data.preview.link : null, text: data.preview.text } : undefined;
+          done = { text: stored.text, proposal: data.proposal_id, changeList: data.change_list, ...(preview ? { preview } : {}) };
+        } finally {
+          // The old review goes only now, once the new one is stored (or the build failed), so a request cut short leaves at worst
+          // a spare proposal that expires. Then the one write of the draft in this request (Workers KV allows one write per key per
+          // second): naming the new review, or none, never a proposal that is gone.
+          await dropReview(draft);
+          if (done !== undefined) draft.review = done.proposal;
+          await write(owner, draft);
+        }
+        if (done === undefined) return fail(NO_DRAFT, null);
         const tried = coveredBy(draft.look, draft.edits).length > 0 ? draft.look : undefined;
-        const changeList = tried ? `New look: ${tried.name}\n${data.change_list}` : data.change_list;
-        return { text: stored.text, data: { proposal: data.proposal_id, changeList, summary, brand, changes: rowsOf(snapshot, draft) } };
+        const changeList = tried ? `New look: ${tried.name}\n${done.changeList}` : done.changeList;
+        return { text: done.text, data: { proposal: done.proposal, changeList, summary, brand, changes: rowsOf(snapshot, draft), ...(done.preview ? { preview: done.preview } : {}) } };
       }, null);
     },
 
