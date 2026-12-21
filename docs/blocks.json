@@ -2109,12 +2109,12 @@
     {
       "type": "home-hero",
       "title": "The top of Home",
-      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, and a photo of the two owners with a caption.",
+      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Text on the left, the photo on the right inside the logo's ring (under the headline on phones), with a green glow behind it.",
+          "description": "Words on the left, the picture on the right (below the words on phones), with the logo's ring behind the picture.",
           "default": true
         }
       ],
@@ -2126,7 +2126,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "Keeps this site's own headline rise and the ring's dot travelling once on load (STYLE-GUIDE §5, §9); the first block never waits on scroll.",
+        "reason": "Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2137,7 +2137,7 @@
           "kind": "text",
           "label": "Small line above the headline",
           "required": true,
-          "max": 120
+          "max": 80
         },
         {
           "name": "line1",
@@ -2158,7 +2158,7 @@
           "kind": "text",
           "label": "Pitch under the headline",
           "required": true,
-          "max": 320
+          "max": 240
         },
         {
           "name": "priceLine",
@@ -2168,42 +2168,116 @@
           "max": 100
         },
         {
-          "name": "tryButton",
+          "name": "cta",
           "kind": "action",
-          "label": "Main button (opens the editor)",
-          "help": "Shows only in a build that carries try-it mode; otherwise the booking button takes its place.",
+          "label": "Main button",
+          "help": "Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button.",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "link",
+          "kind": "action",
+          "label": "Link beside the button",
+          "help": "@booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it.",
           "required": true,
           "labelMax": 60
         },
         {
-          "name": "bookButton",
-          "kind": "action",
-          "label": "Booking link",
-          "help": "@booking is the site's booking link. Without try-it mode it becomes the main button.",
-          "required": true,
-          "labelMax": 60
-        },
-        {
-          "name": "photo",
-          "kind": "image",
-          "label": "Photo of the two of you",
-          "help": "Drawn square on a wide screen and wide on a phone. The site keeps a smaller copy of each size (src/site-blocks/photos.ts).",
-          "required": true,
-          "shape": "1:1"
-        },
-        {
-          "name": "caption",
+          "name": "credit",
           "kind": "text",
-          "label": "Caption under the photo",
+          "label": "Small credit",
           "required": true,
           "max": 60
         },
         {
-          "name": "captionLine",
-          "kind": "text",
-          "label": "Line under the caption",
+          "name": "picture",
+          "kind": "object",
+          "label": "The picture of the editor at work",
+          "help": "All words in it are invented stand-ins for a made-up shop; never a real business.",
           "required": true,
-          "max": 100
+          "fields": [
+            {
+              "name": "ariaLabel",
+              "kind": "text",
+              "label": "What the picture shows, for screen readers",
+              "required": true,
+              "max": 300
+            },
+            {
+              "name": "shop",
+              "kind": "text",
+              "label": "The stand-in shop's name",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "shopHeadline",
+              "kind": "text",
+              "label": "The shop's headline, before the edit",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "tapLabel",
+              "kind": "text",
+              "label": "Label on the tapped headline",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "tiles",
+              "kind": "list",
+              "label": "Tiles on the editor's sheet",
+              "required": true,
+              "items": {
+                "min": 3,
+                "max": 3
+              },
+              "of": {
+                "kind": "object",
+                "label": "Tile",
+                "required": true,
+                "fields": [
+                  {
+                    "name": "label",
+                    "kind": "text",
+                    "label": "Tile name",
+                    "required": true,
+                    "max": 20
+                  }
+                ]
+              }
+            },
+            {
+              "name": "typed",
+              "kind": "text",
+              "label": "The typed line (a visitor can type over it)",
+              "required": true,
+              "max": 32
+            },
+            {
+              "name": "inputLabel",
+              "kind": "text",
+              "label": "Name of the field a visitor types in, for screen readers",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "chipFigure",
+              "kind": "text",
+              "label": "Chip, first line",
+              "required": true,
+              "max": 30
+            },
+            {
+              "name": "chipText",
+              "kind": "text",
+              "label": "Chip, second line",
+              "required": true,
+              "max": 40
+            }
+          ]
         }
       ],
       "example": {
@@ -2211,21 +2285,37 @@
         "line1": "A first line in the heading voice",
         "line2": "and a second in the other.",
         "subhead": "Two sentences that say what you build and how it works for the client.",
-        "priceLine": "One line about the price.",
-        "tryButton": {
+        "priceLine": "One line about what it costs.",
+        "cta": {
           "label": "Try editing this site →",
           "href": "/?try-it"
         },
-        "bookButton": {
+        "link": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
         },
-        "photo": {
-          "src": "/images/people/grant-and-anaise-beach-square.webp",
-          "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
-        },
-        "caption": "Grant and Anaise Huston",
-        "captionLine": "Grant builds it. Anaise designs it and checks it."
+        "credit": "Your names here",
+        "picture": {
+          "ariaLabel": "A shop's page with its headline tapped, the editor's sheet open and a new line typed in, then a chip that says it was checked.",
+          "shop": "Corner Loaf",
+          "shopHeadline": "Fresh bread, baked at dawn",
+          "tapLabel": "Tap",
+          "tiles": [
+            {
+              "label": "Text"
+            },
+            {
+              "label": "Image"
+            },
+            {
+              "label": "Style"
+            }
+          ],
+          "typed": "Open Saturdays now, 8 to 2",
+          "inputLabel": "Type a new line for the shop's page",
+          "chipFigure": "Checked",
+          "chipText": "Then it's live"
+        }
       }
     },
     {

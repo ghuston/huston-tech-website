@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, openSheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, openSheet, tile, watch, webkitHeaders, sampleHeadline } from "./edit-sheet-support";
 
 // Ask from anywhere (Edit mode, build 11) in the demo, with the demo AI off: the ask line is there but greyed out, the sample asks sit
 // right under it on the first sheet, and a sample plays in the tab. At 390 wide on a phone and 1280 wide on a desktop.
@@ -90,7 +90,7 @@ test.describe("the demo's ask line", () => {
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const hero = headline(page);
+    const hero = sampleHeadline(page);
     const original = await hero.innerText();
     const dlg = await openSheet(page, hero, touch);
     await activate(page, dlg.getByRole("button", { name: /^Make this headline shorter/ }), touch);

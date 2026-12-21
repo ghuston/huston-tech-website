@@ -235,15 +235,26 @@ const homeFirst = homeFile.blocks?.[0]?.type;
 if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json has no first block.");
 /**
  * The words the owner taps first, read the way the demo's "Make this headline shorter" sample reads them: the first required text
- * field named title, heading or headline in a Home section (the template's hero title). A site whose first section writes its
+ * field named title, heading or headline in a Home section (the template's hero title) whose words no other page repeats. A site whose first section writes its
  * headline in other fields (two lines in an h1, say) has its first heading-named field a section down; one with none falls back to
  * the first required text field of the first section.
  */
 /** The type of Home's first section (the template's hero). */
 export const FIRST_BLOCK: string = homeFirst;
 const HEADING_NAME = /^(title|heading|headline)$/;
+/**
+ * Words another page file also holds: a section shared with another page (this site's editor videos are on Home and Websites)
+ * makes the editor ask "Change it everywhere?", which the specs aim at on purpose (edit-mode-build10-same), never by accident.
+ */
+const otherPagesText: string = readdirSync("src/content/pages")
+  .filter((name) => name.endsWith(".json") && name !== "home.json")
+  .map((name) => readFileSync(`src/content/pages/${name}`, "utf8"))
+  .join("\n");
+const sharedWords = (words: unknown): boolean => typeof words === "string" && otherPagesText.includes(JSON.stringify(words));
 export const HEADLINE_AT: number = (() => {
-  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
+  const index = (homeFile.blocks ?? []).findIndex(
+    (block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false && !sharedWords(block.content?.[name])),
+  );
   return index >= 0 ? index : 0;
 })();
 const headlineBlock = homeFile.blocks?.[HEADLINE_AT]?.type;
@@ -262,6 +273,20 @@ export const HEADLINE_SHEET = HEADLINE_LABEL;
 export const HEADLINE_RAW: string = String(homeFile.blocks?.[HEADLINE_AT]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
 /** The headline's words in the Home page file, without placeholder brackets. */
 export const HEADLINE_WORDS: string = HEADLINE_RAW.replace(/\[\[|\]\]/g, "");
+/**
+ * The heading the demo's prepared samples change (sampleHeading in worker/editor/edit-mode/try-it/script.ts): the first
+ * heading-named field on Home in page order, whether or not another page repeats its words. On the template it is the headline;
+ * on this site the first one (the editor videos' heading) is shared with Websites, so the headline above is a later one.
+ */
+const SAMPLE_AT: number = (() => {
+  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
+  return index >= 0 ? index : HEADLINE_AT;
+})();
+const sampleBlock = String(homeFile.blocks?.[SAMPLE_AT]?.type);
+const sampleField = textFieldsOf(sampleBlock).find(([name, f]) => HEADING_NAME.test(name) && f.required !== false);
+export const SAMPLE_HEADLINE: TappableText = sampleField ? tappable(sampleBlock, `/${sampleField[0]}`, sampleField[1].label) : HEADLINE;
+/** That heading's words exactly as the Home page file holds them. */
+export const SAMPLE_RAW: string = String(homeFile.blocks?.[SAMPLE_AT]?.content?.[SAMPLE_HEADLINE.pointer.slice(1)] ?? "");
 /** Home's page file with its headline set to `words`: the Worker's copy of the page when a spec needs real words where the template has a [[placeholder]]. */
 export function withHeadline(files: Record<string, string>, words: string): Record<string, string> {
   const home = JSON.parse(files["src/content/pages/home.json"]!) as { blocks: { content: Record<string, unknown> }[] };
@@ -289,9 +314,16 @@ export const OPTIONAL_LINE: TappableText | null = (() => {
   return null;
 })();
 
-/** The next thing on Home with words of its own: the first later section's first required text field (the template's highlights heading). */
-const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string }[];
-const secondBlock = homeBlocks.find((b, i) => i > 0 && i !== HEADLINE_AT && textFieldsOf(b.type).some(([, f]) => f.required !== false));
+/**
+ * The next thing on Home with words of its own: the first later section's first required text field (the template's highlights
+ * heading), skipping one whose words another page repeats (the specs change it as words that stand in one place).
+ */
+const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string; content?: Record<string, unknown> }[];
+const secondBlock = homeBlocks.find((b, i) => {
+  if (i === 0 || i === HEADLINE_AT) return false;
+  const first = textFieldsOf(b.type).find(([, f]) => f.required !== false);
+  return !!first && !sharedWords(b.content?.[first[0]]);
+});
 if (!secondBlock) throw new Error("src/content/pages/home.json needs a second section with a required text field for the specs to tap.");
 export const SECOND_TEXT: TappableText = firstTextOf(secondBlock.type);
 export const SECOND_LABEL = SECOND_TEXT.label;
@@ -363,6 +395,8 @@ export const NEW_PAGE_HEADLINE: TappableText = firstTextOf(newPageFirst ? newPag
 
 /** The Home page's first section is the first thing on the page: the headline the specs tap, wherever the site puts it. */
 export const headline = (page: Page): Locator => page.locator(HEADLINE.selector).first();
+/** The heading the demo's prepared samples change (SAMPLE_HEADLINE). */
+export const sampleHeadline = (page: Page): Locator => page.locator(SAMPLE_HEADLINE.selector).first();
 
 /**
  * The demo's "Make this headline shorter" sample: a placeholder headline gets the prepared words; real words are cut at a word to

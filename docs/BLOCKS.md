@@ -1438,30 +1438,39 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 
 ## The top of Home (`home-hero`)
 
-The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, and a photo of the two owners with a caption.
+The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Text on the left, the photo on the right inside the logo's ring (under the headline on phones), with a green glow behind it.
+- `default` (default): Words on the left, the picture on the right (below the words on phones), with the logo's ring behind the picture.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small line above the headline | yes | up to 120 characters |
+| `eyebrow` | Small line above the headline | yes | up to 80 characters |
 | `line1` | Headline, line 1 (first voice) | yes | up to 60 characters |
 | `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
-| `subhead` | Pitch under the headline | yes | up to 320 characters |
+| `subhead` | Pitch under the headline | yes | up to 240 characters |
 | `priceLine` | Price line | yes | up to 100 characters |
-| `tryButton` | Main button (opens the editor). Shows only in a build that carries try-it mode; otherwise the booking button takes its place. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `bookButton` | Booking link. @booking is the site's booking link. Without try-it mode it becomes the main button. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `photo` | Photo of the two of you. Drawn square on a wide screen and wide on a phone. The site keeps a smaller copy of each size (src/site-blocks/photos.ts). | yes | a picture under /images/ with real alt text, shape 1:1 |
-| `caption` | Caption under the photo | yes | up to 60 characters |
-| `captionLine` | Line under the caption | yes | up to 100 characters |
+| `cta` | Main button. Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `link` | Link beside the button. @booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `credit` | Small credit | yes | up to 60 characters |
+| `picture` | The picture of the editor at work. All words in it are invented stand-ins for a made-up shop; never a real business. | yes | a group of fields |
+| `picture.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
+| `picture.shop` | The stand-in shop's name | yes | up to 30 characters |
+| `picture.shopHeadline` | The shop's headline, before the edit | yes | up to 60 characters |
+| `picture.tapLabel` | Label on the tapped headline | yes | up to 20 characters |
+| `picture.tiles` | Tiles on the editor's sheet | yes | 3 to 3 items |
+| `picture.tiles[].label` | Tile name | yes | up to 20 characters |
+| `picture.typed` | The typed line (a visitor can type over it) | yes | up to 32 characters |
+| `picture.inputLabel` | Name of the field a visitor types in, for screen readers | yes | up to 80 characters |
+| `picture.chipFigure` | Chip, first line | yes | up to 30 characters |
+| `picture.chipText` | Chip, second line | yes | up to 40 characters |
 
-**Motion:** No entrance motion. Keeps this site's own headline rise and the ring's dot travelling once on load (STYLE-GUIDE §5, §9); the first block never waits on scroll.
+**Motion:** No entrance motion. Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.
 
 **Example:**
 
@@ -1471,21 +1480,37 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
   "line1": "A first line in the heading voice",
   "line2": "and a second in the other.",
   "subhead": "Two sentences that say what you build and how it works for the client.",
-  "priceLine": "One line about the price.",
-  "tryButton": {
+  "priceLine": "One line about what it costs.",
+  "cta": {
     "label": "Try editing this site →",
     "href": "/?try-it"
   },
-  "bookButton": {
+  "link": {
     "label": "Book a free 20-minute call →",
     "href": "@booking"
   },
-  "photo": {
-    "src": "/images/people/grant-and-anaise-beach-square.webp",
-    "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
-  },
-  "caption": "Grant and Anaise Huston",
-  "captionLine": "Grant builds it. Anaise designs it and checks it."
+  "credit": "Your names here",
+  "picture": {
+    "ariaLabel": "A shop's page with its headline tapped, the editor's sheet open and a new line typed in, then a chip that says it was checked.",
+    "shop": "Corner Loaf",
+    "shopHeadline": "Fresh bread, baked at dawn",
+    "tapLabel": "Tap",
+    "tiles": [
+      {
+        "label": "Text"
+      },
+      {
+        "label": "Image"
+      },
+      {
+        "label": "Style"
+      }
+    ],
+    "typed": "Open Saturdays now, 8 to 2",
+    "inputLabel": "Type a new line for the shop's page",
+    "chipFigure": "Checked",
+    "chipText": "Then it's live"
+  }
 }
 ```
 

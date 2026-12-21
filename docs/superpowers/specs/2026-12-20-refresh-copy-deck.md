@@ -28,17 +28,37 @@ and looked after by two real people. A website is $750 right now, plus hosting f
 
 In a build without try-it mode the main button is the booking button and the link is left out.
 
-### The first-screen photo (direction C won; see the judgement beside this file)
+Under the buttons, a small credit: "Grant and Anaise Huston".
 
-The photo of both, with the caption "Grant and Anaise Huston" and under it "Grant builds it. Anaise designs it and
-checks it." Alt text: "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them".
+### The first-screen picture (direction A, at Grant's request on 2026-12-20; it replaced C's photo of both)
 
-### Section order on Home
+The judge picked direction C; Grant chose direction A's layout and hero for Home, because a photo of the two of us at the
+very top says nothing about what we sell. The picture is a drawn phone showing the editor at work on a made-up shop
+(made-up stand-ins, never a real business):
 
-First screen · Sample sites · The editor videos · The two doors · The checks · What clients said · The two of us ·
+| Part | Words |
+|---|---|
+| Shop name | Corner Loaf |
+| Shop headline | Fresh bread, baked at dawn |
+| Label on the tapped headline | Tap |
+| Tiles | Text · Image · Style |
+| Typed line (shown on the phone's page too) | Open Saturdays now, 8 to 2 |
+| Chip | Checked · Then it's live |
+| Read to screen readers | The editor at work on a made-up shop called Corner Loaf: its headline, "Fresh bread, baked at dawn", is tapped, the editor's sheet opens with Text, Image and Style, a new line is typed in, and a chip says it was checked and then it's live. |
+| Name of the field a visitor can type in, for screen readers (new, written in the run) | Type a new line for Corner Loaf's page |
+
+The sheet's text field is a toy a visitor can type in: the line on the drawn phone changes as they type. Nothing is
+saved or sent, and a reload puts the words back. "Try editing this site" stays the way into the real demo.
+
+### Section order on Home (direction A's order)
+
+First screen · The editor videos · The two doors · Sample sites · The two of us · The checks · What clients said ·
 From the blog · The closing call.
 
-### The before-and-after picture in the editor section (from direction B; made-up stand-ins, never a real business)
+### The before-and-after picture (from direction B; on the Websites page only)
+
+It was in Home's editor section under direction C. On direction A's Home the first-screen picture already tells the
+Corner Loaf story, so Home's editor section has no picture and the before-and-after stays on the Websites page.
 
 | Part | Words |
 |---|---|
@@ -62,6 +82,8 @@ The same picture is on the Websites page, in its editor section.
 | 2 | Business apps set up for you | Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them. | See business apps → (`/business-apps`) |
 
 Link under the doors, kept: Try editing this site →
+
+The doors come before the sample sites (direction A's order).
 
 ### The editor videos (all words kept, one typed line changed)
 
@@ -96,14 +118,14 @@ The first of the three points changes, because the work is now shared by two peo
 | Heading | Hi, I'm Grant. This is Anaise. |
 | Body | I do the building, the software and the business apps. Anaise, my wife, does the design, the ads and the quality checks. We're a couple using our skills to help small businesses. |
 | Link | More about Grant and Anaise → (`/about`) |
-| Photos | Two small portraits, because the first screen already shows the photo of both. Alt texts: "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him" and "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA" |
+| Photos | Two small portraits, side by side (direction C's section, kept at Grant's request on 2026-12-20, in the place of A's one photo of both). Alt texts: "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him" and "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA" |
 
 The last sentence of the body is Home's one "we" sentence.
 
 ### From the blog (new, small, near the end)
 
-Heading: "From the blog". Button: "Read the blog →" (`/blog`). The three newest posts show their own titles, dates and
-summaries, as the Blog page does.
+Heading: "From the blog". The three newest posts show their own titles, dates and summaries, as the Blog page does.
+(Direction A's section: no "Read the blog →" link; the menus link the Blog.)
 
 ### The closing call (all words kept)
 
@@ -209,8 +231,8 @@ connected to what you already use.
 
 ### What I set up
 
-Intro: "Most of this work is in Zoho CRM and the apps around it. I know Zoho deeply: before Huston Logic I led
-delivery for 21 client accounts at a Zoho consulting partner."
+Intro: "Most of this work is in Zoho CRM and the apps around it. I know Zoho deeply." (Grant, 2026-12-20: the clause about
+the former agency, "before Huston Logic I led delivery for 21 client accounts at a Zoho consulting partner", is removed.)
 
 | Item | Words |
 |---|---|
@@ -256,7 +278,7 @@ everything over whenever you ask."
 
 ### Past work (new section; the two cards' words are Home's, kept)
 
-Heading: "Past work". Line: "Two custom systems projects, in the clients' own words." Cards: Hideout Fitness ("An
+Heading: "Past work". Line: "Two custom systems projects." (Grant, 2026-12-20: "in the clients' own words" removed; the section shows no quote.) Cards: Hideout Fitness ("An
 owner dashboard for retention, revenue and profit by coach and client.") and Irvine Family Counseling ("A staff app,
 payroll submissions and dashboards for a 10-practitioner practice."), each with "Read the project →". Link: "See past
 work →" (`/past-work`).

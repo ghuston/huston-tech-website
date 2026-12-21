@@ -94,3 +94,12 @@ Left for Grant to decide, and why:
 - **Fix 6, two portraits in the lower section.** The first screen already shows the photo of both, and a page should
   not show the same photo twice. The spine and the copy deck now say two portraits there.
 - **Fix 8, dates and summaries on the blog rows.** They are the posts' own words, already on the Blog page.
+
+## 9. Grant's decision (2026-12-20)
+
+Grant chose direction A's layout and hero for Home instead of C: a photo of the two of us at the very top says nothing
+about what we sell. So Home now has A's first screen (headline, words, the try-it button and the drawn phone of the
+editor at work), A's section order and A's words, with C's introduction section ("Hi, I'm Grant. This is Anaise.", the two
+portraits side by side and the link to About) in the place of A's own "two of us" section, after the two offers. The
+drawn phone's text field is now a toy a visitor can type in. B's before-and-after picture stays on the Websites page
+only, and Home's blog section has A's words (no "Read the blog" link). Everything outside Home stays as built for C.

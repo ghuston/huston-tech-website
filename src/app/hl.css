@@ -524,11 +524,27 @@
     font-weight: 600;
   }
 
-  /* The logo's ring behind the Home photo (home-hero): where it sits and how big is set on `.hl-duo .hl-ringbg` below. */
-  .hl-ringbg {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
+  /* ---- §5 the Home first screen ---- */
+  .hl-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding-top: 64px;
+    padding-bottom: 72px;
+  }
+
+  .hl-hero-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 1100px) {
+    .hl-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 40px;
+    }
   }
 
   .hl-ring-r {
@@ -818,163 +834,6 @@
     }
   }
 
-  /* ---- Home first screen, direction C: the headline, the photo of both owners in the logo's ring, the buttons, the pitch ----
-     One column on a phone and tablet, in the order a phone shows (and the HTML follows): headline, photo, buttons, pitch and
-     price. The first screen of a phone (390 x 664 visible) holds the top line, the headline, the photo and its caption and
-     the whole main button. From 1101px the text is on the left (headline, pitch, buttons) and the photo spans all three rows. */
-  .hl-duo-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "photo" "act" "body";
-    row-gap: 0;
-    padding-top: 32px;
-    padding-bottom: 56px;
-  }
-
-  .hl-duo-head {
-    grid-area: head;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hl-duo-act {
-    grid-area: act;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 28px;
-    row-gap: 2px;
-    margin-top: 14px;
-  }
-
-  .hl-duo-body {
-    grid-area: body;
-    position: relative;
-    z-index: 2;
-    margin-top: 18px;
-  }
-
-  .hl-duo {
-    grid-area: photo;
-    position: relative;
-    margin: 12px 0 0;
-    width: 100%;
-    max-width: 560px;
-    /* The ring is sized and placed in the figure's own width (cqw), so it scales with the photo. */
-    container-type: inline-size;
-    --hl-ring-k: 1;
-    --hl-ring-dot-x: 94cqw;
-    --hl-ring-dot-gap: 10px;
-  }
-
-  /* The photo's box is a fixed shape (2:1 below 1101px, the square from 1101px), so nothing shifts as the picture loads. */
-  .hl-duo-photo {
-    position: relative;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    border-radius: var(--radius-card);
-    background: var(--hl-tint);
-    box-shadow: var(--shadow-card);
-  }
-
-  .hl-duo-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hl-duo-caption {
-    position: relative;
-    margin-top: 6px;
-  }
-
-  /* The ring peeks out behind the photo's top-right corner. It is placed by its dot: the dot (where it comes to rest, at
-     76.2% across and 15.2% down the drawing, with a radius of 3% of the drawing's width) sits --hl-ring-dot-x across the
-     figure and --hl-ring-dot-gap clear above the photo, so it is never half behind the photo's corner. */
-  .hl-duo .hl-ringbg {
-    --ring: calc(var(--hl-ring-k) * 100cqw);
-    width: var(--ring);
-    height: var(--ring);
-    left: calc(var(--hl-ring-dot-x) - 0.762 * var(--ring));
-    top: calc(0px - var(--hl-ring-dot-gap) - 0.0301 * var(--ring) - 0.152 * var(--ring));
-  }
-
-  /* From 600px the headline's second line runs the width of the photo, so the photo sits lower: the ring's dot then rests
-     clear below the headline and never reads as a second full stop. */
-  @media (min-width: 600px) {
-    .hl-duo {
-      margin-top: 60px;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .hl-duo-grid {
-      padding-top: 48px;
-      padding-bottom: 72px;
-    }
-
-    /* One column still, with the photo centred under the left-aligned words (STYLE-GUIDE §5: below 1101px the picture sits centred). */
-    .hl-duo {
-      margin-inline: auto;
-    }
-
-    .hl-duo-act {
-      margin-top: 24px;
-    }
-
-    .hl-duo-body {
-      margin-top: 24px;
-    }
-
-  }
-
-  @media (min-width: 1101px) {
-    .hl-duo-grid {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      grid-template-areas: "head photo" "body photo" "act photo";
-      column-gap: 56px;
-      align-content: center;
-      /* Room above the photo for the ring: its top runs under the header as a clear arc, not a stub beside the dot. */
-      padding-top: 104px;
-      padding-bottom: 72px;
-    }
-
-    .hl-duo-head {
-      align-self: end;
-    }
-
-    .hl-duo-body {
-      align-self: start;
-      margin-top: 26px;
-    }
-
-    .hl-duo-act {
-      align-self: start;
-      margin-top: 28px;
-      row-gap: 8px;
-    }
-
-    .hl-duo {
-      align-self: center;
-      justify-self: stretch;
-      max-width: none;
-      margin: 0;
-    }
-
-    .hl-duo-photo {
-      aspect-ratio: 1 / 1;
-    }
-
-    /* A big ring around the photo, its dot above the photo's top-right corner. */
-    .hl-duo {
-      --hl-ring-k: 1.9;
-      --hl-ring-dot-x: 92cqw;
-      --hl-ring-dot-gap: 12px;
-    }
-  }
 }
 
 /* Phones: the doors stack and do not swing (§7.8, §10). */
@@ -1537,4 +1396,396 @@
 main:has([data-block="demos-index"]) [data-block="text-section"] {
   position: relative;
   z-index: 1;
+}
+
+/* ---- Home first screen, December refresh: the editor at work on a stand-in shop ("Try it here") ----
+   A fixed 340 × 520 drawing, scaled by --s (so the stage's size is fixed per width, CLS 0). It plays once on load, in
+   order: the page, the ring around the tapped headline, "Tap", the sheet, the typed line, the line on the page, the chip.
+   CSS only, `both` fill, so no script can leave it hidden; reduced motion switches every animation off and the end state
+   (everything shown) is the resting design. Only transform, opacity and stroke-dashoffset move. */
+.hl-hero-grid > .hl-try-stage {
+  justify-self: center;
+}
+
+.hl-try-stage {
+  --s: 1;
+  position: relative;
+  width: calc(340px * var(--s));
+  height: calc(520px * var(--s));
+}
+
+.hl-try-ring {
+  position: absolute;
+  z-index: -1;
+  right: -110px;
+  top: -50px;
+  width: 440px;
+  height: 440px;
+  pointer-events: none;
+}
+
+.hl-try-stack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 520px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  font: 400 13px/1.4 var(--font-text);
+  color: var(--hl-ink);
+}
+
+.hl-try-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 388px;
+  padding: 12px 16px;
+  background: var(--hl-white);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.hl-try-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.hl-try-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-rust);
+}
+
+.hl-try-bar b {
+  font: 600 14px/1 var(--font-ui);
+}
+
+.hl-try-art {
+  display: block;
+  width: 100%;
+  height: 84px;
+  border-radius: var(--radius-btn);
+}
+
+.hl-try-art-bg {
+  fill: var(--hl-tint);
+}
+
+.hl-try-loaf {
+  fill: var(--hl-rust);
+  opacity: 0.85;
+}
+
+.hl-try-loaf-2 {
+  fill: var(--hl-green);
+  opacity: 0.8;
+}
+
+.hl-try-headline {
+  position: relative;
+  margin: 14px -4px 0;
+  padding: 8px 8px 9px;
+}
+
+.hl-try-headline p {
+  font: 700 24px/1.08 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+
+.hl-try-tapring {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--hl-rust);
+  border-radius: var(--radius-card);
+}
+
+.hl-try-tap {
+  position: absolute;
+  right: -2px;
+  bottom: -15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 999px;
+  background: var(--hl-ink);
+  color: var(--hl-silver);
+  font: 600 13px/1 var(--font-ui);
+}
+
+.hl-try-tap i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-silver);
+}
+
+.hl-try-hours {
+  margin-top: 26px;
+  font: 500 13px/1.3 var(--font-text);
+  color: var(--hl-green);
+}
+
+.hl-try-lines {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.hl-try-lines span {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--hl-tint);
+}
+
+.hl-try-lines span + span {
+  width: 62%;
+}
+
+.hl-try-sheet {
+  position: absolute;
+  left: 66px;
+  top: 316px;
+  z-index: 2;
+  width: 274px;
+  padding: 12px;
+  background: var(--hl-white);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.hl-try-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hl-try-tile {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 4px 8px;
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-btn);
+  color: var(--hl-ink-2);
+  font: 600 12px/1 var(--font-ui);
+}
+
+.hl-try-tile-on {
+  border-color: var(--hl-green);
+  background: var(--hl-tint);
+  color: var(--hl-ink);
+}
+
+.hl-try-glyph {
+  width: 20px;
+  height: 20px;
+}
+
+.hl-try-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--hl-green);
+  border-radius: var(--radius-btn);
+  font: 500 13px/1.2 var(--font-text);
+}
+
+/* A hidden copy of the typed words: it gives the typing cover and the caret their width, and draws nothing itself (the
+   input below shows the words). Above the input so the cover hides the input's words while the line is typed; taps go
+   through it to the input. */
+.hl-try-typed {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The real field (TryToy), drawn where the typed words were: its words sit exactly on the hidden copy's. It reaches 10px
+   above and below the drawn box, so it stays a 44px target at the smallest scale (0.8). Its font is 16px, shrunk to the
+   drawing's 13px, so a phone does not zoom in when it is tapped. */
+.hl-try-entry {
+  --try-entry-k: 0.8125;
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: calc(100% / var(--try-entry-k));
+  height: calc((100% + 20px) / var(--try-entry-k));
+  margin: 0;
+  padding: 0 calc(12px / var(--try-entry-k));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 16px/1.2 var(--font-text);
+  caret-color: var(--hl-rust);
+  transform: scale(var(--try-entry-k));
+  transform-origin: 0 0;
+  appearance: none;
+}
+
+/* The focus ring goes on the drawn box, not on the taller field. */
+@supports selector(:has(*)) {
+  .hl-try-entry:focus-visible {
+    outline: none;
+  }
+
+  .hl-try-input:has(.hl-try-entry:focus-visible) {
+    outline: 2px solid var(--hl-rust);
+    outline-offset: 3px;
+  }
+}
+
+.hl-try-input:focus-within .hl-try-caret {
+  visibility: hidden;
+}
+
+.hl-try-cover {
+  position: absolute;
+  inset: -2px -3px;
+  background: var(--hl-white);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+.hl-try-caret {
+  flex: none;
+  pointer-events: none;
+  width: 2px;
+  height: 16px;
+  margin-left: 2px;
+  background: var(--hl-rust);
+}
+
+.hl-try-chip {
+  position: absolute;
+  left: 4px;
+  top: 458px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--hl-line);
+  border-radius: 12px;
+  background: var(--hl-white);
+  box-shadow: var(--shadow-chip);
+  color: var(--hl-ink-2);
+  font: 400 12px/1.3 var(--font-text);
+  white-space: nowrap;
+}
+
+.hl-try-chip b {
+  display: block;
+  color: var(--hl-ink);
+  font: 600 14px/1.2 var(--font-ui);
+}
+
+.hl-try-chip i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-green);
+}
+
+@keyframes hl-try-tap {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes hl-try-ring {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hl-try-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes hl-try-cover-in {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+.hl-try-page {
+  animation: hl-rise var(--duration-rise) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay-try-page) both;
+}
+
+.hl-try-tapring {
+  animation: hl-try-ring var(--duration-try-ring) ease-out var(--delay-try-ring) both;
+}
+
+.hl-try-tap {
+  animation: hl-try-tap var(--duration-pop) ease-out var(--delay-try-tap) both;
+}
+
+.hl-try-sheet {
+  animation: hl-try-sheet var(--duration-slide) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-try-sheet) both;
+}
+
+.hl-try-cover {
+  animation: hl-try-cover-in var(--duration-try-type) steps(26, end) var(--delay-try-type) backwards;
+}
+
+.hl-try-hours {
+  animation: hl-fade var(--duration-fade-in) ease-out var(--delay-try-hours) both;
+}
+
+.hl-try-chip {
+  animation: hl-fade var(--duration-pop) ease-out var(--delay-try-chip) both;
+}
+
+@media (min-width: 768px) {
+  .hl-try-stage {
+    --s: 1.2;
+  }
+
+  .hl-try-ring {
+    right: auto;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    margin: -320px 0 0 -320px;
+  }
+}
+
+@media (max-width: 389px) {
+  .hl-try-stage {
+    --s: 0.94;
+  }
+}
+
+@media (max-width: 368px) {
+  .hl-try-stage {
+    --s: 0.88;
+  }
+}
+
+@media (max-width: 347px) {
+  .hl-try-stage {
+    --s: 0.8;
+  }
 }

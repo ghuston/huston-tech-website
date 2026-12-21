@@ -3,7 +3,7 @@ import { axeClean, changeWords, expectNoWrites, isTouch, openScreen, openSheet, 
 import { HOME_HEADLINE, HOME_HEADLINE_SHEET } from "./site-home";
 
 // This site's own parts in the tile sheet (Edit mode build 6), in try-it mode at 390 wide with no sign-in: the call button's words and
-// where it goes, the first screen's photo caption, a dotted list's items, the business email in a section (it shows on every page), and a
+// where it goes, the first screen's credit line, a dotted list's items, the business email in a section (it shows on every page), and a
 // section moved from its own screen. The template's specs cover the rest on this site's pages (try-it-tiles.spec.ts).
 const EVERY = "This shows on every page. A change here changes them all.";
 
@@ -19,8 +19,8 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const label = page.locator('[data-block="home-hero"] a [data-hl-f="/bookButton/label"]');
-    const link = page.locator('[data-block="home-hero"] a:has([data-hl-f="/bookButton/label"])');
+    const label = page.locator('[data-block="home-hero"] a [data-hl-f="/link/label"]');
+    const link = page.locator('[data-block="home-hero"] a:has([data-hl-f="/link/label"])');
     const before = await link.getAttribute("href");
     await changeWords(page, label, touch, "Book a call");
     await expect(label).toHaveText("Book a call");
@@ -39,13 +39,13 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     expectNoWrites(seen);
   });
 
-  test("the first screen's photo caption is tapped and changed, and its second line opens from the keyboard", async ({ page }, testInfo) => {
+  test("the first screen's credit line is tapped and changed, and the price line opens from the keyboard", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const seen = watch(page);
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const caption = page.locator('[data-block="home-hero"] [data-hl-f="/caption"]');
+    const caption = page.locator('[data-block="home-hero"] [data-hl-f="/credit"]');
     await expect(caption).toHaveText("Grant and Anaise Huston");
     const dlg = await openSheet(page, caption, touch);
     await expect(tile(dlg, "Text")).toBeVisible();
@@ -55,7 +55,7 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     await expect(caption).toHaveText("Grant and Anaise");
     await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
     // Keyboard: the words are reachable with Tab and open their sheet with Enter.
-    const line = page.locator('[data-block="home-hero"] [data-hl-f="/captionLine"]');
+    const line = page.locator('[data-block="home-hero"] [data-hl-f="/priceLine"]');
     await line.focus();
     await page.keyboard.press("Enter");
     await expect(sheet(page)).toBeVisible();
@@ -103,7 +103,7 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const before = await order(page);
-    // The second section (the sample sites) can go down.
+    // The sample sites section can go down.
     const heading = page.locator('[data-block="home-samples"] [data-hl-f="/heading"]');
     const dlg = await openSheet(page, heading, touch, "Headline");
     const screen = await openScreen(page, dlg, "Section", touch);

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, openSheet, press, sheet, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, openSheet, press, sheet, watch, webkitHeaders, sampleHeadline } from "./edit-sheet-support";
 
 // Try-it mode, build 9 (A9) at 390 wide, no sign-in, with the demo AI off: the ask box offers three prepared "Sample" answers.
 // They play in the tab; nothing is sent, nothing is saved, and none of them claims to be a live answer.
@@ -23,7 +23,7 @@ test.describe("the demo's sample asks, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     // The editor script builds the bar after load: tap nothing before it says it is ready.
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const hero = headline(page);
+    const hero = sampleHeadline(page);
     const original = await hero.innerText();
     const ask = await openAsk(page, touch);
     await expect(ask.getByRole("textbox")).toBeDisabled();
@@ -67,7 +67,7 @@ test.describe("the demo's sample asks, at 390 wide", () => {
     const lines = await say.getByRole("listitem").count();
     await activate(page, say.getByRole("button", { name: "Build", exact: true }), touch);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    await expect(headline(page)).toHaveText("Welcome. Glad you're here.");
+    await expect(sampleHeadline(page)).toHaveText("Welcome. Glad you're here.");
     await expect(bar.getByText(lines + " changes, only in this tab")).toBeVisible();
     // One ask, one Undo step.
     await activate(page, bar.getByRole("button", { name: /^Undo: your ask: Make the whole page friendlier/ }), touch);

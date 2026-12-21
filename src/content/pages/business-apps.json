@@ -29,7 +29,7 @@
       "anchor": "setup",
       "content": {
         "heading": "What I set up",
-        "intro": "Most of this work is in Zoho CRM and the apps around it. I know Zoho deeply: before Huston Logic I led delivery for 21 client accounts at a Zoho consulting partner.",
+        "intro": "Most of this work is in Zoho CRM and the apps around it. I know Zoho deeply.",
         "items": [
           {
             "title": "A CRM that fits how you sell",
@@ -205,7 +205,7 @@
       "anchor": "past-work",
       "content": {
         "heading": "Past work",
-        "intro": "Two custom systems projects, in the clients' own words.",
+        "intro": "Two custom systems projects.",
         "cards": [
           {
             "name": "Hideout Fitness",

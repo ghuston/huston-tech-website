@@ -48,8 +48,8 @@ One plain line on the Websites page only: "We can set up and run your ads." No r
 
 | Place | What shows |
 |---|---|
-| Home, first screen | The headline's second line ("two real people") and, right under it, the photo of both with their names and who does what (direction C won). |
-| Home, lower | One section with a small portrait of each, both names and who does what. It holds Home's single "we" sentence. (It shows two portraits, not the photo of both, so the page never shows the same photo twice.) |
+| Home, first screen | The headline's second line ("two real people") and the small credit "Grant and Anaise Huston" under the buttons. The picture is the editor at work (direction A, Grant's choice on 2026-12-20: a photo of us at the very top says nothing about what we sell). |
+| Home, lower | Straight after the sample sites (after the two offers): one section with a small portrait of each, side by side, both names and who does what. It holds Home's single "we" sentence. |
 | About | Both, by name, with photos. Anaise's portrait is the one under the letters "ANA". Her title, word for word: "Graphic designer, ads specialist, head of QA, Swiss army knife". What each does. The wider idea: the technical side of your business, handled by people you can actually reach. An "outside of work" part with the guitar photos. |
 | Websites | The ads line ("we"), and who answers when something breaks. |
 | Footer | The brand line names both: "Grant and Anaise Huston". |

@@ -8,11 +8,4 @@
 //   },
 import type { Copy } from "../lib/image-size.ts";
 
-export const photoCopies: Record<string, { small?: Copy; phone?: Copy }> = {
-  // Home's first screen: the content names the 1200 square; `small` is the 960 copy a wide screen draws, `phone` the 700 × 350 copy (2:1, the whole scene) that a phone and a tablet draw.
-  "/images/people/grant-and-anaise-beach-square.webp": {
-    small: { src: "/images/people/grant-and-anaise-beach-960.webp", width: 960, height: 960 },
-    phone: { src: "/images/people/grant-and-anaise-beach-phone.webp", width: 700, height: 350 },
-  },
-};
-
+export const photoCopies: Record<string, { small?: Copy; phone?: Copy }> = {};
