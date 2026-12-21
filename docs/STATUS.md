@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-20 (the sample-sites run: #118 and #119 are merged; the bakery pull request is open with auto-merge queued).
+Updated 2026-12-20 (the refresh run: one pull request, open for Grant's approval, no auto-merge; see Last run).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
@@ -27,8 +27,9 @@ Updated 2026-12-20 (the sample-sites run: #118 and #119 are merged; the bakery p
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
-- **Sample sites:** six at `/demos`: the first four, Overprint Studio (print workshops in Laguna Beach; a class booking and a gift certificate purchase run in the browser to a confirmation, nothing charged or sent) and Navel & Rye Bakehouse (a cafe and bakery in Fullerton; today's bake on a ticket rail, the menu with prices, an order-ahead form that sends nothing). Each has its design direction in `docs/demos.md`. Try-it mode now keeps a sample's footer at the bottom (#119).
+
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
+- **The refresh (open PR):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, a new Home (direction C of three), `/systems` now `/business-apps` (redirect), a new header menu. Rules in AGENTS.md updated. Judge's write-up: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
@@ -94,12 +95,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-14. **Photos for the two new sample sites:** done on 2026-12-20. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos. Still yours: approve the two sites' words (written in the run, made-up businesses).
-
-15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
-    `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
-    busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
-    Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
+15. **The ask line and videos (15 December):** moved unchanged to `docs/history/STATUS-history.md` (copy still yours to approve).
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
     editor on fails without it), and the catalog and gift card waits (#112, #109). The Style test (`edit-mode-style.spec.ts:272`,
     mobile) is still flaky on CI and unfixed. Tried on 20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled
@@ -107,38 +103,47 @@ In order:
     pushing the button was not confirmed. CI now keeps a trace of a failing test (#116): read the next failure's from the a11y
     report. Re-run once.
 
-17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
-18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
 20. **Optional, Harbor & Oak sample:** its hero headline fades in from invisible, so local Lighthouse scores its performance 0.84 (the page is not in the CI audit). The bakery had the same and now rises without fading (1.00); the same small CSS change would fix it.
 
+## Needs Grant: the refresh pull request
+
+R1. **Read and approve the copy** listed page by page in the PR (it changes the meaning of copy, so it waits for you).
+R2. **Decide:** the lower Home section shows two portraits (not the photo of both); the client quotes stay a swipe row on phones; the blog rows keep dates and summaries; the drawn follow-up board is retired.
+R3. **Words outside the deck that still say one person or the old offers:** How I work's "Site Care ... care plan" paragraph (`how-i-work.json:89`), "I design every page..." in two blog posts, and the Websites page's client quote, which has no "Custom systems" label.
+R4. **Business apps "Past work" line** says "in the clients' own words" but shows no quote: shorten it, or approve Business apps as a placement for the two testimonials.
+R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand holding a phone at a shop counter, no face). It is off the page until placed; add `photoSlot` back to the care section of `services.json` then.
+R6. **Photos that would help:** each of you at work (at a laptop, on a call, a client's site on a phone), and one of Anaise designing.
+
 ## For the master
 
-- The site has two offers, Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty), and it shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
+- The site's two offers are Websites you can change yourself and Business apps set up for you (Zoho CRM and the apps around it; Pipeline is one item); a website is $750 right now, plus hosting from $17 a month.
+- Huston Logic is presented as two people, Grant and Anaise Huston; Anaise does design, ads and quality checks.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
-- hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
 - hustonlogic.com has a blog and six sample sites for made-up businesses at /demos (not indexed, nothing sent or charged), including a class-booking studio and a bakery; Insights is retired and its address goes to the blog.
-- The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: two new sample sites (2026-12-20)
+## Last run: the two-offers, two-of-us refresh (2026-12-20)
 
-An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
-- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
-- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
-- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
-- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
-- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
+An autonomous run with ultracode: Opus led, Sonnet built in parallel lanes, Haiku mapped blocks. One pull request, not merged.
+- Research (visitor walk at 390 and 1440, five competitors, proof audit), then the spine and copy deck in `docs/superpowers/specs/`.
+- Three Home directions, each pushed with a preview: A "Try it here", B "One edit, start to finish", C "The two of us". A judge
+  panel that built none scored them (A 27, B 27, C 31 of 40) and C won, with the bold price, editor-first order and one link
+  per sample card from A, and the before-and-after picture of one edit from B.
+- One review (code, accessibility, security, copy, and a design critique per page, each checked by a skeptic); confirmed
+  findings fixed or listed in Needs Grant. The editor videos re-recorded on the new Home; /demos previews refreshed.
+- Local Lighthouse 95 to 100 on every audited page; local axe clean. The full a11y suite runs in CI (this Mac lacks the
+  pinned Chromium; installing it needs Grant's OK).
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
-| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
-| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
-| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
+| Wall-clock time | about 6 hours 45 minutes, with a 40 minute pause for the usage reset |
+| Commits | 17 |
+| Time in checks | about 45 minutes (commit hooks, builds, axe, Lighthouse, one a11y run) |
+| Time waiting on CI | in the pull request |

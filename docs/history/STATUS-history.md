@@ -5,6 +5,31 @@ after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs 
 PR numbers here are the numbers they had when written.
 
 
+
+
+## Moved from Needs Grant on 2026-12-20
+
+15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
+    `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
+    busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
+    Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
+
+## Last run: two new sample sites (2026-12-20)
+
+An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
+- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
+- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
+- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
+- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
+- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
+| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
+| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
+| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
+
 ## Last run: photos placed (2026-12-19)
 
 A chat session with Grant at his Mac, one pull request.
