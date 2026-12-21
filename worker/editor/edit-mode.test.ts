@@ -193,6 +193,45 @@ test("review stores an ordinary proposal naming each change; a later save discar
   assert.equal((await state(t, "/")).draft.review, null);
 });
 
+test("review writes the draft once per request, as Workers KV allows (one write per key per second)", async () => {
+  const t = site();
+  await save(t, "/", "/blocks/0/content/title", "A new headline");
+  t.kv.strict = true;
+  t.kv.resetRequest();
+  const first = await t.editor.editReview(owner);
+  assert.equal(first.isError, undefined, first.text);
+  const proposal = (first.data as { proposal: string }).proposal;
+  assert.equal((await state(t, "/")).draft.review, proposal);
+
+  // A second review of a reviewed draft drops the old proposal and stores a new one, still with one write of the draft.
+  t.kv.resetRequest();
+  const second = await t.editor.editReview(owner);
+  assert.equal(second.isError, undefined, second.text);
+  const next = (second.data as { proposal: string }).proposal;
+  assert.notEqual(next, proposal);
+  assert.equal((await state(t, "/")).draft.review, next);
+  assert.deepEqual((await t.editor.waiting()).data.map((p) => p.id), [next]);
+});
+
+test("a review that cannot be built after dropping the old proposal leaves a draft that names no proposal", async () => {
+  const t = site();
+  await save(t, "/", "/blocks/0/content/title", "A new headline");
+  const first = await t.editor.editReview(owner);
+  assert.equal(first.isError, undefined, first.text);
+  // The stored words now hold a [[placeholder]], which a build refuses, so the next review drops the old proposal and then fails.
+  const key = `editdraft:${await ownerKey(OWNER)}`;
+  const stored = JSON.parse(t.kv.store.get(key)?.value ?? "{}") as { edits: { value: unknown }[] };
+  stored.edits[0].value = "A [[new]] headline";
+  await t.kv.put(key, JSON.stringify(stored));
+  t.kv.strict = true;
+  t.kv.resetRequest();
+  const failed = await t.editor.editReview(owner);
+  assert.equal(failed.isError, true);
+  assert.match(failed.text, /placeholder|\[\[/i, failed.text);
+  assert.equal((await t.editor.waiting()).data.length, 0, "the old proposal is gone");
+  assert.equal((await state(t, "/")).draft.review, null, "and the draft no longer names it");
+});
+
 test("revert removes one edit; discard deletes the draft and its reviewed proposal", async () => {
   const t = site();
   await save(t, "/", "/blocks/0/content/title", "A new headline");

@@ -2248,19 +2248,25 @@ function build(deps: DraftDeps): Built {
         const operations = operationsFor(draft, firstMenuOrder(snapshot));
         if (operations.length === 0) return fail(NO_DRAFT, null);
         await dropReview(draft);
-        await write(owner, draft);
         const summary = summaryFor(draft);
-        const outcome = await deps.build(summary, operations, owner, snapshot);
-        if (!outcome.ok) return problemsOf(outcome.problems);
-        const stored = await outcome.store();
-        const data = isObject(stored.data) ? stored.data : {};
-        if (stored.isError || typeof data.proposal_id !== "string" || typeof data.change_list !== "string") return fail(stored.text, null);
-        draft.review = data.proposal_id;
-        await write(owner, draft);
+        let done: { text: string; proposal: string; changeList: string };
+        try {
+          const outcome = await deps.build(summary, operations, owner, snapshot);
+          if (!outcome.ok) return problemsOf(outcome.problems);
+          const stored = await outcome.store();
+          const data = isObject(stored.data) ? stored.data : {};
+          if (stored.isError || typeof data.proposal_id !== "string" || typeof data.change_list !== "string") return fail(stored.text, null);
+          draft.review = data.proposal_id;
+          done = { text: stored.text, proposal: data.proposal_id, changeList: data.change_list };
+        } finally {
+          // The one write of the draft in this request (Workers KV allows one write per key per second): with the new review, or,
+          // when the build failed or threw, without the dropped one, so the draft never names a proposal that is gone.
+          await write(owner, draft);
+        }
         const brand = operations.some((op) => isObject(op) && (op.op === "set_brand_color" || op.op === "set_font" || (op.op === "set" && op.settings === "brand")));
         const tried = coveredBy(draft.look, draft.edits).length > 0 ? draft.look : undefined;
-        const changeList = tried ? `New look: ${tried.name}\n${data.change_list}` : data.change_list;
-        return { text: stored.text, data: { proposal: data.proposal_id, changeList, summary, brand, changes: rowsOf(snapshot, draft) } };
+        const changeList = tried ? `New look: ${tried.name}\n${done.changeList}` : done.changeList;
+        return { text: done.text, data: { proposal: done.proposal, changeList, summary, brand, changes: rowsOf(snapshot, draft) } };
       }, null);
     },
 

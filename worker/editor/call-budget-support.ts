@@ -477,7 +477,8 @@ export class World {
     this.github = new FakeGitHub(this.files);
     this.github.useClock(() => this.now.value.getTime());
     this.kv = new CountingKv(this.counter);
-    // Not strict: Edit mode's review writes the draft twice in one request, which real KV can refuse within a second; that is not what is measured here.
+    // Strict, as real KV is: a second write to one key in one request throws (Edit mode's review now writes its draft once).
+    this.kv.strict = true;
     this.assets = new CountingAssets(this.counter);
     const r2 = createFakeR2();
     const images = createFakeImages({ webpSizes: [100 * 1024] });
