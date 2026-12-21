@@ -3,6 +3,9 @@
 import { isObject } from "../../json.ts";
 import { ANTHROPIC_URL, ANTHROPIC_VERSION, ASK_LIMITS, ASK_SECTION_TOOLS, ASK_TOOLS, REACHES, SIZE_TOOL, SIZES, type AskModel } from "./contract.ts";
 import type { TokenCounts } from "./meter.ts";
+import { thrownReason } from "../../fail-reason.ts";
+
+export { thrownReason };
 
 /** The sections the ask may add (the pieces the editor offers): the enums of the section tools. */
 export interface SectionTools {
@@ -36,8 +39,9 @@ export interface ProviderInput {
 
 /**
  * No answer at all (network, timeout, a non-200 reply): the credit is given back. `reason` is one fixed word for the log:
- * "timeout", "request" (the request could not be built or sent as written, such as a key that cannot be a header),
- * "network", the API's own error type ("authentication_error", "invalid_request_error", ...) or "http".
+ * "timeout", "limit" (the platform's call limit), "request" (the request could not be built or sent as written, such as a
+ * key that cannot be a header), "network", the API's own error type ("authentication_error", "invalid_request_error", ...)
+ * or "http".
  */
 export type ProviderResult =
   | { kind: "no-answer"; status: number; reason: string }
@@ -180,14 +184,7 @@ export function parseAnswer(body: unknown): Exclude<ProviderResult, { kind: "no-
   return { kind: "tool", name: call.name, input: call.input, usage };
 }
 
-/** Why a call that never got a reply failed, as one fixed word: never the error's own text, which could hold a key. */
-function thrownReason(caught: unknown): string {
-  const name = caught instanceof Error ? caught.name : "";
-  if (name === "TimeoutError" || name === "AbortError") return "timeout";
-  return name === "TypeError" || name === "RangeError" || name === "SyntaxError" ? "request" : "network";
-}
-
-/** The API's error type from a refused reply, only when it is one lower-case word; its message is never read. */
+/** The API's own error type when it is a short word, else "http". The message is never read. */
 async function refusedReason(response: Response): Promise<string> {
   try {
     const body: unknown = await response.json();
