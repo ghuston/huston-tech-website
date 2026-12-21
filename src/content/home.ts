@@ -4,6 +4,6 @@ import { siteConfig } from "./site";
 // the page title and description (root layout, JSON-LD).
 
 export const homeMeta = {
-  title: "Huston Logic | Personal Software and Websites for Small Businesses",
+  title: "Huston Logic | Small Business Websites You Can Change Yourself",
   description: siteConfig.oneLiner,
 };

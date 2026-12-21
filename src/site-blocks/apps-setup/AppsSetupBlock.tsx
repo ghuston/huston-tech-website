@@ -22,7 +22,7 @@ export function AppsSetupBlock({ content, anchor, headingId }: BlockProps<Conten
           {content.items.map((item, index) => (
             <div key={item.title}>
               {index > 0 ? <FadingDivider className="my-8" /> : null}
-              <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/items/${index}/title`)}>
+              <h3 className="font-ui text-item font-semibold" {...field(`/items/${index}/title`)}>
                 {item.title}
               </h3>
               <p className="mt-3 max-w-measure text-control leading-list" {...field(`/items/${index}/body`)}>

@@ -471,7 +471,7 @@
   .hl-glow-closing {
     top: -260px;
     left: 50%;
-    margin-left: -650px;
+    margin-left: calc(-650px * var(--hl-glow-scale));
   }
 
   /* A glow drawn inside a box that paints its own background (the dark video and audio frames) stays above that background. */

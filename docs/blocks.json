@@ -3238,7 +3238,7 @@
         {
           "name": "heading",
           "kind": "text",
-          "label": "Heading",
+          "label": "Headline",
           "required": true,
           "max": 80
         },
@@ -3889,13 +3889,18 @@
     {
       "type": "about-intro",
       "title": "About, the short version",
-      "description": "A wide photo of the people behind the business beside a heading and a paragraph.",
+      "description": "A photo of the people behind the business beside a heading and a paragraph: a wide photo, or one person's round photo in the logo's ring.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The photo on the left, the words on the right; the photo above the words on a phone.",
+          "description": "A wide photo on the left, the words on the right; the photo above the words on a phone.",
           "default": true
+        },
+        {
+          "name": "ring",
+          "description": "One person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone.",
+          "default": false
         }
       ],
       "placement": {
@@ -3916,7 +3921,7 @@
           "name": "photo",
           "kind": "image",
           "label": "Photo",
-          "help": "A wide photo, cropped to 3:2.",
+          "help": "A wide photo, cropped to 3:2. In the ring design, a square photo of one person, shown round.",
           "required": true,
           "shape": "3:2"
         },
@@ -13779,7 +13784,7 @@
       "placement": {
         "position": "any",
         "maxPerPage": 2,
-        "rhythm": "proof",
+        "rhythm": "section",
         "joinsHero": false
       },
       "motion": {

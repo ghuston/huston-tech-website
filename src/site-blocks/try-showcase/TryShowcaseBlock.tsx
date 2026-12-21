@@ -11,7 +11,7 @@ import { ShowcaseVideo } from "./ShowcaseVideo";
 import type { tryShowcaseDefinition } from "./definition";
 
 /** The same look as the phone screens on Work: a swipe row on phones (the next slide peeks), side by side from 768px at one shared height. */
-const ROW = "-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-8 -mb-6 md:mx-0 md:px-0";
+const ROW = "-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-14 -mb-12 md:-mx-6 md:px-6 md:scroll-px-6";
 const CARD = "rounded-panel border border-ink/10 bg-white p-1.5 shadow-card";
 const SLIDE = {
   phone: "w-60 md:w-auto",

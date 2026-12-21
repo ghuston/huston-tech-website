@@ -1884,7 +1884,7 @@ A heading, a line, a link to all the sample sites and, for each sample, its pict
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `heading` | Heading | yes | up to 80 characters |
+| `heading` | Headline | yes | up to 80 characters |
 | `line` | Line under the heading | yes | up to 200 characters |
 | `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `items` | Sample sites. The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews). | yes | 2 to 6 items |
@@ -2178,19 +2178,20 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 
 ## About, the short version (`about-intro`)
 
-A wide photo of the people behind the business beside a heading and a paragraph.
+A photo of the people behind the business beside a heading and a paragraph: a wide photo, or one person's round photo in the logo's ring.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The photo on the left, the words on the right; the photo above the words on a phone.
+- `default` (default): A wide photo on the left, the words on the right; the photo above the words on a phone.
+- `ring`: One person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `photo` | Photo. A wide photo, cropped to 3:2. | yes | a picture under /images/ with real alt text, shape 3:2 |
+| `photo` | Photo. A wide photo, cropped to 3:2. In the ring design, a square photo of one person, shown round. | yes | a picture under /images/ with real alt text, shape 3:2 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 500 characters |
 

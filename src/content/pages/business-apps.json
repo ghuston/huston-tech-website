@@ -56,11 +56,12 @@
     },
     {
       "type": "about-intro",
+      "variant": "ring",
       "anchor": "you-work-with-me",
       "content": {
         "photo": {
           "src": "/images/people/grant-huston-patio-square.webp",
-          "alt": "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him"
+          "alt": "Grant Huston smiling, sitting in a wicker chair on a patio"
         },
         "heading": "You work with me.",
         "body": "The person on the call is the person doing the work."

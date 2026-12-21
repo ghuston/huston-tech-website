@@ -23,7 +23,7 @@ export function PeoplePairBlock({ content, anchor, headingId }: BlockProps<Conte
         </h2>
         <ul className={`mt-8 grid list-none gap-12 p-0 md:mt-12 md:gap-x-10 lg:gap-x-12 ${COLUMNS[count] ?? COLUMNS[2]}`}>
           {content.people.map((person, index) => (
-            <li key={index} className={`grid content-start gap-5 ${count <= 2 ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-8" : ""}`}>
+            <li key={index} className={`grid content-start gap-5 ${count <= 2 ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-8" : ""}`}>
               <Photo
                 image={person.photo}
                 shape="4:5"
@@ -32,7 +32,7 @@ export function PeoplePairBlock({ content, anchor, headingId }: BlockProps<Conte
                 mark={field(`/people/${index}/photo`)}
               />
               <div>
-                <h3 className="font-ui text-step font-bold" {...field(`/people/${index}/name`)}>
+                <h3 className="font-ui text-subhead font-bold md:text-card-title" {...field(`/people/${index}/name`)}>
                   {person.name}
                 </h3>
                 <p className="mt-2 max-w-narrow font-ui text-blurb font-medium text-green" {...field(`/people/${index}/title`)}>

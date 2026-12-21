@@ -6,7 +6,7 @@ export const homeSamplesDefinition = defineBlock({
   description: "A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.",
   source: "site",
   fields: {
-    heading: { kind: "text", label: "Heading", max: 80 },
+    heading: { kind: "text", label: "Headline", max: 80 },
     line: { kind: "text", label: "Line under the heading", max: 200 },
     link: { kind: "action", label: "Link to all the samples", labelMax: 40 },
     items: {

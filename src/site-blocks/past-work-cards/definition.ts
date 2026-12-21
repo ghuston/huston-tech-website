@@ -27,7 +27,7 @@ export const pastWorkCardsDefinition = defineBlock({
     more: { kind: "action", label: "Link under the cards", labelMax: 40 },
   },
   variants: [{ name: "default", description: "Heading and line, the cards side by side, then the link." }],
-  placement: { position: "any", maxPerPage: 2, rhythm: "proof" },
+  placement: { position: "any", maxPerPage: 2, rhythm: "section" },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none." },
   example: {
     heading: "Past work",

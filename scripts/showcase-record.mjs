@@ -741,7 +741,7 @@ async function record({ name, spec, beats, args, baseUrl, tmp, browser }) {
         await box.waitFor();
         await settle(700);
         await shoot({ zoomOn: box }, async () => {
-          await page.keyboard.press("Control+A");
+          await page.keyboard.press("ControlOrMeta+A");
           await page.keyboard.type(beat.typed, { delay: TYPE_DELAY_MS });
           await pause(700);
         });

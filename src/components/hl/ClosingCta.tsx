@@ -32,7 +32,7 @@ export function ClosingCtaInner({ heading, body, children, note, art, bodyMark }
     <>
       {/* The glow sits on the seam above this section. Its layer ends with the section and fades out before it, so the footer never cuts it in a straight line. */}
       <div aria-hidden="true" className="hl-closing-glow">
-        <Glow variant="seam" className="left-1/2 top-0 -ml-162.5" />
+        <Glow variant="seam" className="left-1/2 top-0 -translate-x-1/2" />
       </div>
       <Container className="relative z-10">
         {art ? (

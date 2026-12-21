@@ -13,7 +13,7 @@ export function OutsideWorkBlock({ content, anchor, headingId }: BlockProps<Cont
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         <FadingDivider className="mb-12 md:mb-16" />
-        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-16">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-16">
           <div>
             <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
               {content.heading}

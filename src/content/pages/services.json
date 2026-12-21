@@ -36,12 +36,12 @@
         "roomBelow": true,
         "items": [
           {
-            "label": "What you get",
-            "href": "#websites"
-          },
-          {
             "label": "Changing it",
             "href": "#change"
+          },
+          {
+            "label": "What you get",
+            "href": "#websites"
           },
           {
             "label": "Looked after",
@@ -188,8 +188,7 @@
           {
             "text": "**It stays yours.** Your domain and email stay in your name, and I hand everything over whenever you ask."
           }
-        ],
-        "photoSlot": "websites/phone-at-the-counter"
+        ]
       }
     },
     {

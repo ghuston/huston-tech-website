@@ -180,7 +180,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Text section**: A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.
 - **Text section, several paragraphs**: A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.
 - **Dotted list section**: A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.
-- **About, the short version**: A wide photo of the people behind the business beside a heading and a paragraph.
+- **About, the short version**: A photo of the people behind the business beside a heading and a paragraph: a wide photo, or one person's round photo in the logo's ring. (You can choose a look: **default**, a wide photo on the left, the words on the right; the photo above the words on a phone; **ring**, one person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone.)
 - **Text beside a drawing**: A heading and a paragraph with one of the site's line drawings beside it (under it on a phone), drawn once as it comes into view.
 - **The three steps in full**: The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 - **Numbered list section**: A heading and a numbered list, each item starting with a bold lead-in.
