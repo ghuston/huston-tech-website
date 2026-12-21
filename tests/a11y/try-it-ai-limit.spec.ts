@@ -72,7 +72,7 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     const box = dlg.getByLabel("Ask for a change");
     await expect(dlg.getByText(NOTE, { exact: true })).toBeVisible();
     await expect(box).toBeEnabled();
-    await expect(box).toHaveAccessibleDescription(new RegExp(NOTE.replace(/[.?]/g, "\\$&")));
+    await expect(box).toHaveAccessibleDescription(new RegExp(NOTE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     await expect(dlg.getByRole("group", { name: "Try a sample:" })).toBeVisible();
     await axeClean(page);
 
