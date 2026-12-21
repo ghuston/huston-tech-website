@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-21 (two runs: the editor call budget port, auto-merge queued; then the Home direction A run on the refresh pull request #125, open for Grant's approval, no auto-merge; see Last run).
+Updated 2026-12-21 (three runs: the editor call budget port and the try-it demo's AI, each auto-merge queued; then the Home direction A run on the refresh pull request #125, which Grant approved and queued for auto-merge; see Last run).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
   its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
@@ -20,7 +20,7 @@ Updated 2026-12-21 (two runs: the editor call budget port, auto-merge queued; th
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs: `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
-- **The refresh (open PR #125):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, `/systems` now `/business-apps` (redirect), a new header menu. Home is direction A ("Try it here", Grant's pick over the judge's C): the drawn phone in the first screen takes typing, and C's two-portrait introduction sits after the two offers. Rules in AGENTS.md updated. Judge's write-up and Grant's decision: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
+- **The refresh (#125, approved by Grant, auto-merge queued):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, `/systems` now `/business-apps` (redirect), a new header menu. Home is direction A ("Try it here", Grant's pick over the judge's C): the drawn phone in the first screen takes typing, and C's two-portrait introduction sits after the two offers. Rules in AGENTS.md updated. Judge's write-up and Grant's decision: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
 - **Stop queue:** the demo AI's account, key and switch (Needs Grant 6.14) and its privacy sentence; nothing new from the port. Needs Grant 6 holds the earlier steps.
 - **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places (3 photos: 16 calls, the worst route). More than 12 photos in one publish would pass the 25-call budget, and more than 37 the Free plan's 50.
 
@@ -135,7 +135,7 @@ R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand
 
 ## Last run: Home direction A on the refresh pull request (2026-12-21)
 
-An autonomous live-site change on #125 (no new pull request, no auto-merge; `main` merged in). Opus led, built and reviewed.
+An autonomous live-site change on #125 (no new pull request; `main` merged in; Grant approved it and auto-merge was queued). Opus led, built and reviewed.
 - Home: direction A's hero, words and order; C's two portraits in A's "two of us" place; B's before-and-after on Websites only.
   The drawn phone's field takes typing (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
 - a11y causes: (1) a Home link to `/blog`, which the test rig's site lacks, failed every Home save there; (2) the specs' headline
