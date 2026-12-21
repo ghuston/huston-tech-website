@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { axeClean } from "./edit-sheet-support";
+import { axeClean, expectNoWrites, watch } from "./edit-sheet-support";
 
 // Home's first screen: the drawn phone's text field is a real input, and what a visitor types is drawn on the phone's page
 // as they type (src/components/hl/TryToy.tsx). A toy: nothing is saved or sent, and a reload puts the words back.
@@ -15,7 +15,6 @@ test.describe("the typing phone on Home", () => {
   for (const width of [390, 1440]) {
     test(`typing in the drawn phone's field changes the line on its page, at ${width} wide`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      const requests: string[] = [];
       await page.goto("/");
       const field = page.getByRole("textbox", { name: picture.inputLabel, exact: true });
       const line = page.locator(".hl-try-page [data-try-line]");
@@ -29,7 +28,7 @@ test.describe("the typing phone on Home", () => {
       expect(box!.height).toBeGreaterThanOrEqual(44);
       expect(box!.width).toBeGreaterThanOrEqual(44);
 
-      page.on("request", (request) => requests.push(request.url()));
+      const seen = watch(page);
       await field.fill("");
       await field.pressSequentially(TYPED);
       await expect(line).toHaveText(TYPED);
@@ -43,8 +42,10 @@ test.describe("the typing phone on Home", () => {
       await field.pressSequentially(LONG);
       await expect(field).toHaveValue(LONG.slice(0, CAP));
       await expect(line).toHaveText(LONG.slice(0, CAP));
-      // Nothing is sent while typing.
-      expect(requests).toEqual([]);
+      // Nothing is sent while typing: no write, nothing to the Worker, and the typed words in no address. (A photo further down
+      // the page may load meanwhile: that is a plain GET of a site file.)
+      expectNoWrites(seen);
+      expect(seen.map((request) => request.url()).filter((url) => new URL(url).pathname.startsWith("/api/") || url.includes("Closed"))).toEqual([]);
 
       await axeClean(page);
       await page.reload();
