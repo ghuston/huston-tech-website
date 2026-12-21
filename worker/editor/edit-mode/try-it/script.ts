@@ -1585,7 +1585,8 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
     if (method === "POST" && name === "revert" && body && body.page === BRAND_PAGE && body.pointer === "/look") return Promise.resolve(tryLookBack());
     if (method === "POST" && name === "revert" && body && typeof body.page === "string" && typeof body.pointer === "string") { delete T.edits[tryEditKey(body.pointer, body.page)]; return Promise.resolve({ ok: true, count: tryCount() }); }
     if (method === "POST" && (name === "review" || name === "publish" || name === "undo" || name === "revert" || name === "ask/send")) return Promise.resolve(tryDemo());
-    if (method === "POST" && name === "ask") return BOOT.ask ? tryAskSend(body) : body && body.sampleEvents === true ? trySampleEvents() : body && Array.isArray(body.sample) ? trySampleApply(body) : Promise.resolve(tryDemo());
+    /* A sample plays in this tab whether the demo AI is on or not: it never reaches the AI or the meter. */
+    if (method === "POST" && name === "ask") return body && body.sampleEvents === true ? trySampleEvents() : body && Array.isArray(body.sample) ? trySampleApply(body) : BOOT.ask ? tryAskSend(body) : Promise.resolve(tryDemo());
     if (method === "POST" && name === "ask/suggest") return BOOT.ask ? tryAskSuggest(body) : Promise.resolve(tryDemo());
     if (method === "POST" && name === "ask/drop") return Promise.resolve(tryDrop());
     return Promise.reject(new Error("demo"));
@@ -1761,16 +1762,23 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
   }
   /* The ask box shows only once the Worker answers that the demo ask is on; a 404 or anything else keeps it hidden. */
   function tryAskStatus() {
-    if (!TRY.ai || !tryKey()) return;
+    if (!TRY.ai) return;
+    if (!tryKey()) { tryAskDown(); return; }
     fetch(TRY_ASK_URL, { credentials: "same-origin", headers: { accept: "application/json" } }).then(function (response) {
       return response.ok ? response.json() : null;
     }).then(function (answer) {
-      if (!answer || answer.ok !== true || typeof answer.visitorLeft !== "number" || T.noEdit || noAskHere) return;
+      if (!answer || answer.ok !== true || typeof answer.visitorLeft !== "number") { tryAskDown(); return; }
+      if (T.noEdit || noAskHere) return;
       tryTake(answer);
       ask.credits = tryCredits();
       ui.slot.hidden = false;
       askRender();
-    }).catch(function () { /* stays hidden */ });
+    }).catch(function () { tryAskDown(); });
+  }
+  /* The demo AI did not answer its status (switched off, no key, a network error): the ask box stays hidden and the line says so; the samples still play. */
+  function tryAskDown() {
+    T.askDown = true;
+    tryLinePaint();
   }
   function tryTake(status) {
     var old = T.status || {};
@@ -1779,6 +1787,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       visitorAsks: typeof status.visitorAsks === "number" ? status.visitorAsks : old.visitorAsks || 0,
       siteLeft: typeof status.siteLeft === "boolean" ? status.siteLeft : old.siteLeft !== false
     };
+    tryLinePaint();
   }
   function tryScript() {
     if (window.turnstile) return Promise.resolve();
@@ -2014,9 +2023,12 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       { label: "Drop it", run: function () { tourUndo(); } }
     ];
   };
-  /* Set below (without the demo ask) to the function that plays the first sample; ?try-it=sample runs it. */
+  /* Set below to the function that plays the first sample; ?try-it=sample runs it. */
   var trySample = null;
-  if (!BOOT.ask) {
+  /* With the demo AI on, the line is live with TRY_AI_NOTE under it until the asks run out; then it greys out and says so (TRY_LIMIT_*). Set below. */
+  var tryLinePaint = function () {};
+  /* The sample asks (build 9, A9): always built, so they still play once the demo AI's daily asks are used up. */
+  {
     var SAMPLE_CONNECT = /\s+(?:a|an|the|and|or|of|to|for|with|in|on|at|by|your|our|my|that|is|are)$/i;
     var SAMPLE_SHORT = "Short and clear";
     var SAMPLE_CREDITS = 5;
@@ -2226,6 +2238,59 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       return wrap;
     }
     SAMPLES = samplesNode;
+    trySample = function () {
+      var small = sampleSmall() || sampleMedium();
+      if (small) samplePlay(small, false);
+    };
+  /* The branches stay inside this block: the script is strict, so the sample functions above are visible only here. */
+  if (BOOT.ask) {
+    /* What the demo is, in Grant's words: shown under the live line. */
+    var TRY_AI_NOTE = "This is a sample. It runs on a smaller, faster AI than I set up for your own site, and it has a daily limit, so it may not be available. Your own site's editor does more.";
+    var TRY_LIMIT_VISITOR = "You've used your demo asks for today. You can still try the samples.";
+    var TRY_LIMIT_SITE = "The demo's asks are used up for today. You can still try the samples.";
+    var TRY_LIMIT_DOWN = "The demo's AI isn't available right now. You can still try the samples.";
+    var TRY_WAIT = "One moment: the demo is checking how many asks it has left.";
+    var aiBaseBuildUi = buildUi;
+    buildUi = function () {
+      aiBaseBuildUi();
+      var note = el("p", "linenote", TRY_AI_NOTE);
+      note.id = "hl-line-demo";
+      line.status.parentNode.insertBefore(note, line.status);
+      line.demo = note;
+      line.box.setAttribute("aria-describedby", "hl-line-chip hl-line-hint hl-line-demo hl-line-status");
+      tryLinePaint();
+    };
+    /* Used up (this visitor's asks or the site's) or not answering: the line greys out like the demo without an AI, and its note says why in plain words. */
+    tryLinePaint = function () {
+      if (!line.box || !line.demo) return;
+      var s = T.status;
+      var why = T.askDown ? TRY_LIMIT_DOWN : !s ? "" : !s.siteLeft ? TRY_LIMIT_SITE : s.visitorLeft === 0 ? TRY_LIMIT_VISITOR : "";
+      var was = line.offWords;
+      /* Until the status answers, the line waits with the note in place: Send says it is checking, nothing is sent. */
+      line.off = why !== "" || !s;
+      line.offWords = why || (s ? "" : TRY_WAIT);
+      /* Read-only and aria-disabled rather than disabled, so a visitor typing when the limit arrives keeps focus (and their words). */
+      line.box.readOnly = line.off || line.locked;
+      if (line.off) line.box.setAttribute("aria-disabled", "true"); else line.box.removeAttribute("aria-disabled");
+      if (line.off) {
+        lineStopMic();
+        line.mic.setAttribute("aria-disabled", "true");
+        line.mic.setAttribute("aria-describedby", "hl-line-demo");
+      } else {
+        line.mic.removeAttribute("aria-disabled");
+        line.mic.removeAttribute("aria-describedby");
+      }
+      line.demo.textContent = why || TRY_AI_NOTE;
+      linePaintSend();
+      /* Said once, and only on the first sheet: on the ask screen its own status is speaking the answer. */
+      if (why && why !== was && sh.open && sh.view === "main") announce(why);
+    };
+    /* Closing the sheet and ending a say-back give the box back its typing: keep it greyed while the asks are used up. */
+    var aiBaseLineReset = lineReset;
+    lineReset = function () { aiBaseLineReset(); tryLinePaint(); };
+    var aiBaseLineLock = lineLock;
+    lineLock = function (on) { aiBaseLineLock(on); tryLinePaint(); };
+  } else {
     /* The line is greyed out (a disabled box, a microphone that says it is off) with what it will do on the owner's own site. */
     var sampleBaseBuildUi = buildUi;
     buildUi = function () {
@@ -2242,10 +2307,6 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       line.status.parentNode.insertBefore(note, line.status);
       line.box.setAttribute("aria-describedby", "hl-line-chip hl-line-hint hl-line-demo");
     };
-    trySample = function () {
-      var small = sampleSmall() || sampleMedium();
-      if (small) samplePlay(small, false);
-    };
     askRowsOk = function () { return !!st && !!st.page && !noAskHere && !T.noEdit; };
     suggestOk = function () { return false; };
     /* "Rewrite it for me" and the ask rows lead to the samples: back to the tiles, with the cursor on the first sample. */
@@ -2254,6 +2315,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       sh.keepFocus = sampleSmall() ? "sample-small" : sampleMedium() ? "sample-medium" : "sample-us";
       renderMain();
     };
+  }
   }
 
   EXTRA.ownerHome = false;
