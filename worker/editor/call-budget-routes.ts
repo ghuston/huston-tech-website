@@ -183,6 +183,13 @@ export const scenarios: Scenario[] = [
   },
   { name: "POST /owner/edit/request", run: (w) => w.owner("POST", "/owner/edit/request", { words: "Please add a map of the shop.", page: PAGE, what: "the headline" }), ok: jsonOk },
   { name: "POST /owner/edit/review", prep: withDraft, run: (w) => w.owner("POST", "/owner/edit/review", {}), ok: jsonOk },
+  // A brand change is reviewed with its preview made in the same request (the editor publishes a brand change only after one).
+  {
+    name: "POST /owner/edit/review (brand change, with its preview)",
+    prep: async (w) => void (await w.quietly(() => draft(w, "settings:brand", "/fonts/display", "manrope"))),
+    run: (w) => w.owner("POST", "/owner/edit/review", {}),
+    ok: (a) => jsonOk(a) && typeof ((a.body as { preview?: { link?: unknown } }).preview?.link) === "string",
+  },
   {
     name: "POST /owner/edit/publish",
     prep: async (w) => {

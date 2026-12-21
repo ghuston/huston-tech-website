@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { registry } from "../../src/blocks/definitions.ts";
+import { editableFields, valueAt } from "../../src/edit-mode/fields.ts";
 import { BUDGET, countOf, World, type Settled } from "./call-budget-support.ts";
 import { FakeGitHub } from "./fake-github.ts";
 import { readSite, validateSet } from "./site-reader.ts";
@@ -22,14 +23,31 @@ function realSiteFiles(): Record<string, string> {
 }
 
 const PAGE = "/";
-// The Home "about" section's heading: plain words the owner taps.
-const POINTER = "/blocks/6/content/heading";
+
+/**
+ * The first plain words on the real Home page that Edit mode may change, found at run time (never a fixed block number), so an
+ * owner's own edit of Home can never make this test fail. Its new words differ from what is there and fit the field's limit.
+ */
+function homeField(): { pointer: string; value: string } {
+  const home = JSON.parse(readFileSync("src/content/pages/home.json", "utf8")) as { blocks: { type: string; content?: unknown }[] };
+  for (const [index, block] of home.blocks.entries()) {
+    const definition = registry.find((entry) => entry.type === block.type);
+    if (!definition) continue;
+    for (const field of editableFields(definition.fields, block.content)) {
+      if (field.kind !== "text" || field.label.includes("button text") || (field.max ?? 0) < 20) continue;
+      const current = valueAt(block.content, field.pointer);
+      return { pointer: `/blocks/${index}/content${field.pointer}`, value: current === "A short new line" ? "Another short line" : "A short new line" };
+    }
+  }
+  throw new Error("Home has no plain words Edit mode can change");
+}
+const { pointer: POINTER, value: VALUE } = homeField();
 
 const mcpOk = (answer: Settled): boolean => answer.status === 200 && !(answer.body as { isError: boolean }).isError;
 const jsonOk = (answer: Settled): boolean => answer.status === 200 && (answer.body as { ok?: boolean }).ok === true;
 const httpOk = (answer: Settled): boolean => answer.status === 200;
 
-const draft = (w: World) => w.owner("POST", "/owner/edit/draft", { page: PAGE, pointer: POINTER, value: "A little about me" });
+const draft = (w: World) => w.owner("POST", "/owner/edit/draft", { page: PAGE, pointer: POINTER, value: VALUE });
 const withDraft = async (w: World) => void (await w.quietly(() => draft(w)));
 const proposal = async (w: World): Promise<string> => {
   await withDraft(w);
@@ -37,7 +55,7 @@ const proposal = async (w: World): Promise<string> => {
   return String((answer.body as Record<string, unknown>).proposal);
 };
 const proposeVia = async (w: World): Promise<string> => {
-  const made = await w.quietly(() => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: "A proposed heading" }] }));
+  const made = await w.quietly(() => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: VALUE }] }));
   if (!mcpOk(made)) throw new Error(`prep: propose failed: ${(made.body as { text: string }).text}`);
   return /Proposal ([a-z0-9]{8}|p\d+)/.exec((made.body as { text: string }).text)?.[1] ?? "";
 };
@@ -59,12 +77,18 @@ interface SiteScenario {
 const scenarios: SiteScenario[] = [
   { name: "mcp get_site", run: (w) => w.mcp("get_site"), ok: mcpOk },
   { name: "mcp get_page", run: (w) => w.mcp("get_page", { path: PAGE }), ok: mcpOk },
-  { name: "mcp propose_change", run: (w) => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: "A proposed heading" }] }), ok: mcpOk },
+  { name: "mcp propose_change", run: (w) => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: VALUE }] }), ok: mcpOk },
   { name: "mcp publish_change", prep: proposeVia, run: (w, id) => w.mcp("publish_change", { proposal_id: id, owner_confirmation: "Yes, publish it." }), ok: mcpOk },
   { name: "GET /owner", run: (w) => w.owner("GET", "/owner"), ok: httpOk },
   { name: "GET /owner/edit/state", prep: withDraft, run: (w) => w.owner("GET", `/owner/edit/state?path=${PAGE}`), ok: jsonOk },
   { name: "POST /owner/edit/draft", run: (w) => draft(w), ok: jsonOk },
   { name: "POST /owner/edit/review", prep: withDraft, run: (w) => w.owner("POST", "/owner/edit/review", {}), ok: jsonOk },
+  {
+    name: "POST /owner/edit/review (brand change, with its preview)",
+    prep: (w) => w.quietly(() => w.owner("POST", "/owner/edit/draft", { page: "settings:brand", pointer: "/fonts/display", value: "manrope" })),
+    run: (w) => w.owner("POST", "/owner/edit/review", {}),
+    ok: (a) => jsonOk(a) && typeof (a.body as { preview?: { link?: unknown } }).preview?.link === "string",
+  },
   { name: "POST /owner/edit/publish", prep: proposal, run: (w, id) => w.owner("POST", "/owner/edit/publish", { proposal: id }), ok: jsonOk },
   { name: "POST /owner/edit/undo", prep: merged, run: (w) => w.owner("POST", "/owner/edit/undo", {}), ok: jsonOk },
   { name: "POST /owner/edit/ask", run: (w) => ask(w, "Please change the headline."), ok: jsonOk },

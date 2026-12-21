@@ -48,7 +48,7 @@ Cloudflare dashboard (Billing), by Grant. It costs money, so no script or run ev
 
 ## Upload storage and Images
 
-Only a site with `editor.uploads.enabled` true has these (setup in [docs/EDITING.md](EDITING.md), steps h to l). This site has it off.
+Only a site with `editor.uploads.enabled` true has these (setup in [docs/EDITING.md](EDITING.md), steps h to l). This site has it on (bucket `huston-site-uploads`).
 
 - **One private R2 bucket per site**, named `<workerName>-uploads` (`editor.uploads.bucket` in `site.config.ts`). Nothing
   is shared between sites, so one site's bug cannot reach another's files. Create it with `npx wrangler r2 bucket create`.

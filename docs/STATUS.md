@@ -33,12 +33,12 @@ Updated 2026-12-21 (the editor call budget port: one pull request, auto-merge qu
 
 In order:
 
-00. **Test one AI ask on your phone** once the call budget pull request is merged (wait about 3 minutes for Cloudflare): open
+- **A. Test one AI ask on your phone** once the call budget pull request is merged (wait about 3 minutes for Cloudflare): open
     `https://hustonlogic.com/owner`, sign in, **Edit this site**, tap the Home headline, **Text**, type "make this shorter" in the
     ask line, **Send**. Expect new words marked unpublished, then tap **Undo**. If it says "could not be reached": Cloudflare,
     Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line (`reason`).
-01. **Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan").** An ask now fits the Free plan (16 of
-    50 calls), but Free allows 1,000 KV writes a day and the editor caches each file it reads in KV. Cloudflare dashboard, Billing.
+- **B. Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan"), recommended.** An ask now fits the Free
+    plan's 50-call limit (16), but Free's CPU time and 1,000 KV writes a day are not measured here. Cloudflare dashboard, Billing.
 
 0. **glob alert (moderate, Lighthouse test tool only):** the fix is `@lhci/cli` 0.17.0 (2026-12-09; it also moves
    Lighthouse 13.6 to 13.8), allowed from 2026-12-16 under the 7-day rule; then a PR with all checks. No visitor risk.
@@ -118,7 +118,7 @@ In order:
 - The site has two offers, Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty), and it shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
-- The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, so it fits the Workers Free plan's limit, and every failure says why in the log.
+- The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, under the Workers Free plan's 50-call limit (Paid still recommended), and every failure says why in the log.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
@@ -130,20 +130,21 @@ In order:
 
 ## Last run: the editor call budget port (2026-12-21)
 
-A live-site change, one pull request: Opus led, ported and reviewed (the port was a three-way merge of the template's files, too
-coupled to split across implementers); Haiku's docs part was this page.
+A live-site change, one pull request. Opus did all of it, docs included: the port was a three-way merge too coupled to hand off.
 - Ported from the template: #123's GitHub half (one fixed reason word in every `github_error` log, and `platform_call_limit`
   when the platform's call cap is hit), #124 (the site's files read in batched GraphQL calls and cached by blob sha in `EDITOR_KV`;
   undo reads a change's files in a fixed number of calls; the 25-call budget test on a 40-page fixture site) and #122's
   docs/HOSTING.md section on Workers Paid. Kept here: no catalog editing, this site's thank-you links, the fixture examples.
 - New here: the budget test also runs on this site's real files (17 pages, 10 items, 3 forms): the ask makes 16 calls (about 220
-  on the old code). Edit mode's review now writes its draft once per request (it wrote twice, which Workers KV can refuse);
-  tests use the strict fake KV, and the budget test now runs every route with it.
-- Reviews: review-code, review-a11y and review-security found nothing to fix; no screen changed, so no design critique.
+  on the old code). Edit mode's review writes its draft once per request (it wrote it twice; Workers KV allows one write per key
+  per second); tests use the strict fake KV, and the budget test now runs every route with it.
+- Reviews: review-code, review-a11y and review-security found nothing to fix; the whole-branch review found that a brand change's
+  review also wrote its proposal twice (fixed the same way, the preview made before the one write) and that the real-site test
+  named a fixed Home block (it now finds its field). No screen changed, so no design critique.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 1 hour 30 minutes |
-| Commits | 4 |
-| Time in checks | about 15 minutes (three `check:fast`, one full `check`, the worker suite) |
+| Wall-clock time | about 2 hours |
+| Commits | 5 |
+| Time in checks | about 25 minutes (five `check:fast`, two full `check`, the worker suite) |
 | Time waiting on CI | in the pull request's CI when this was written |

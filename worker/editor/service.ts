@@ -36,6 +36,7 @@ const KINDS = ["change", "undo", "withdraw"];
 const PREVIEW_COUNT_TTL = 172_800;
 /** A safety stop so a bug cannot build hundreds of previews; it costs no AI money and is not the publish limit. */
 export const PREVIEW_SAFETY_CAP = 50;
+const NO_PREVIEWS = "Preview links are not set up for this site yet.";
 const PREVIEW_PAUSED = "Previews are paused for today as a safety stop, because this site has made far more than anyone needs. Try again tomorrow, or send this to Huston Logic so they can look into it.";
 const SWEEP_LIMIT = 10;
 const NO_UPLOADS = "Uploads aren't set up on this site yet.";
@@ -260,12 +261,49 @@ export function createEditor(deps: EditorDeps): Editor {
 
   const previewsKey = (): string => `previews:${now().toISOString().slice(0, 10)}`;
 
-  async function store(input: Omit<Proposal, "id" | "createdAt">): Promise<ToolResult> {
+  /**
+   * Stores a new proposal. With `preview` (Edit mode's review of a brand change) the preview branch is made first, so the
+   * proposal is written once in the request: Workers KV allows one write per key per second.
+   */
+  async function store(input: Omit<Proposal, "id" | "createdAt">, options: { preview?: boolean } = {}): Promise<ToolResult> {
     const proposal: Proposal = { ...input, id: makeId(), createdAt: now().toISOString() };
+    let previewed: { link: string | null; text: string } | undefined;
+    if (options.preview) {
+      if (config.workersSubdomain === null) previewed = { link: null, text: NO_PREVIEWS };
+      else {
+        try {
+          const made = await makePreview(proposal);
+          if ("branch" in made) {
+            proposal.preview = made;
+            const link = previewLink(proposal.id) as string;
+            previewed = { link, text: buildingText(link) };
+          } else previewed = { link: null, text: made.text };
+        } catch (caught) {
+          if (!(caught instanceof GitHubError)) throw caught;
+          previewed = { link: null, text: GITHUB_DOWN };
+        }
+      }
+    }
     await save(proposal);
     const text = `Proposal ${proposal.id}: ${proposal.summary}\n\n${proposal.changeList}\n\nNothing has changed yet. Show this list to the owner exactly as written. Publish only after they say yes to it.`;
-    return { text, data: { proposal_id: proposal.id, summary: proposal.summary, change_list: proposal.changeList } };
+    return { text, data: { proposal_id: proposal.id, summary: proposal.summary, change_list: proposal.changeList, ...(previewed ? { preview: previewed } : {}) } };
   }
+
+  /** Makes a proposal's preview commit and branch and counts it; the caller saves the proposal. An error result when it cannot. */
+  async function makePreview(proposal: Proposal): Promise<{ branch: string; commit: string } | ToolResult> {
+    const used = Number(await kv.get(previewsKey())) || 0;
+    if (used >= PREVIEW_SAFETY_CAP) return error(PREVIEW_PAUSED);
+    await sweep();
+    const branch = `${BRANCH_PREFIX}${proposal.id}`;
+    const files = await filesToCommit(proposal);
+    if (!Array.isArray(files)) return files;
+    const commit = await github.createCommit({ baseCommit: proposal.baseCommit, files, message: `preview: ${proposal.summary}` });
+    await github.setBranch(branch, commit);
+    await kv.put(previewsKey(), String(used + 1), { expirationTtl: PREVIEW_COUNT_TTL });
+    return { branch, commit };
+  }
+
+  const buildingText = (link: string): string => `The preview is being built (usually 1 to 2 minutes): ${link}. It may not open until then.`;
 
   function checkSummary(summary: unknown): string | null {
     if (typeof summary !== "string" || summary.trim().length < 1 || summary.length > 100) return "The summary must be 1 to 100 characters.";
@@ -547,7 +585,7 @@ export function createEditor(deps: EditorDeps): Editor {
   /** Edit mode's view of `build`: fine (with its store) or the problems in plain words. */
   async function buildForDrafts(summary: string, operations: unknown, owner: Owner, snapshot: Snapshot): Promise<BuildOutcome> {
     const built = await build(summary, operations, owner, snapshot);
-    if ("input" in built) return { ok: true, store: () => store(built.input) };
+    if ("input" in built) return { ok: true, store: (options) => store(built.input, options) };
     const problems = isObject(built.refused.data) && Array.isArray(built.refused.data.problems) ? built.refused.data.problems.map(String) : [built.refused.text];
     return { ok: false, problems };
   }
@@ -664,7 +702,7 @@ export function createEditor(deps: EditorDeps): Editor {
     },
 
     async preview(id) {
-      if (config.workersSubdomain === null) return { text: "Preview links are not set up for this site yet.", data: { link: null, ready: false } };
+      if (config.workersSubdomain === null) return { text: NO_PREVIEWS, data: { link: null, ready: false } };
       const proposal = await load(id);
       if (!proposal) return error(EXPIRED);
       if (proposal.kind === "withdraw") return { text: "A withdrawal has nothing to preview.", data: { link: null, ready: false } };
@@ -672,16 +710,9 @@ export function createEditor(deps: EditorDeps): Editor {
         let preview = proposal.preview;
         if (!preview) {
           if (documentsMoved(await site.read([]), proposal)) return error("The site changed since this was proposed. Propose it again.");
-          const used = Number(await kv.get(previewsKey())) || 0;
-          if (used >= PREVIEW_SAFETY_CAP) return error(PREVIEW_PAUSED);
-          await sweep();
-          const branch = `${BRANCH_PREFIX}${proposal.id}`;
-          const files = await filesToCommit(proposal);
-          if (!Array.isArray(files)) return files;
-          const commit = await github.createCommit({ baseCommit: proposal.baseCommit, files, message: `preview: ${proposal.summary}` });
-          await github.setBranch(branch, commit);
-          preview = { branch, commit };
-          await kv.put(previewsKey(), String(used + 1), { expirationTtl: PREVIEW_COUNT_TTL });
+          const made = await makePreview(proposal);
+          if (!("branch" in made)) return made;
+          preview = made;
           await save({ ...proposal, preview });
         }
         const link = previewLink(proposal.id) as string;
@@ -693,7 +724,7 @@ export function createEditor(deps: EditorDeps): Editor {
         } catch {
           ready = false;
         }
-        const text = ready ? `The preview is ready: ${link}` : `The preview is being built (usually 1 to 2 minutes): ${link}. It may not open until then.`;
+        const text = ready ? `The preview is ready: ${link}` : buildingText(link);
         return { text, data: { link, ready } };
       });
     },
