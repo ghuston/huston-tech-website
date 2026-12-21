@@ -1,0 +1,109 @@
+// This site's own call budget run: the same counting World as call-budget.test.ts, but on hustonlogic.com's real files (every
+// tracked path, with the real text of src/content, src/forms and docs), so the count is for this site's real pages, items and
+// forms, not only the template's 40-page fixture. It drives the routes an owner meets on a normal edit of the real Home page.
+// CALL_TABLE=1 prints the table.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { registry } from "../../src/blocks/definitions.ts";
+import { BUDGET, countOf, World, type Settled } from "./call-budget-support.ts";
+import { FakeGitHub } from "./fake-github.ts";
+import { readSite, validateSet } from "./site-reader.ts";
+
+const TEXT = /^(src\/content\/|src\/forms\/|docs\/[^/]+\.md$)/;
+
+/** Every tracked file, as GitHub would list it; the files the editor reads keep their real text. */
+function realSiteFiles(): Record<string, string> {
+  const files: Record<string, string> = {};
+  const paths = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean);
+  for (const path of paths) files[path] = TEXT.test(path) ? readFileSync(path, "utf8") : "bytes";
+  return files;
+}
+
+const PAGE = "/";
+// The Home "about" section's heading: plain words the owner taps.
+const POINTER = "/blocks/6/content/heading";
+
+const mcpOk = (answer: Settled): boolean => answer.status === 200 && !(answer.body as { isError: boolean }).isError;
+const jsonOk = (answer: Settled): boolean => answer.status === 200 && (answer.body as { ok?: boolean }).ok === true;
+const httpOk = (answer: Settled): boolean => answer.status === 200;
+
+const draft = (w: World) => w.owner("POST", "/owner/edit/draft", { page: PAGE, pointer: POINTER, value: "A little about me" });
+const withDraft = async (w: World) => void (await w.quietly(() => draft(w)));
+const proposal = async (w: World): Promise<string> => {
+  await withDraft(w);
+  const answer = await w.quietly(() => w.owner("POST", "/owner/edit/review", {}));
+  return String((answer.body as Record<string, unknown>).proposal);
+};
+const proposeVia = async (w: World): Promise<string> => {
+  const made = await w.quietly(() => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: "A proposed heading" }] }));
+  if (!mcpOk(made)) throw new Error(`prep: propose failed: ${(made.body as { text: string }).text}`);
+  return /Proposal ([a-z0-9]{8}|p\d+)/.exec((made.body as { text: string }).text)?.[1] ?? "";
+};
+const merged = async (w: World): Promise<void> => {
+  await w.quietly(async () => w.owner("POST", "/owner/edit/publish", { proposal: await proposal(w) }));
+  const number = w.github.pulls[w.github.pulls.length - 1]?.number ?? 0;
+  w.github.merge(number);
+  w.assets.commit = w.github.pulls.find((pull) => pull.number === number)?.mergeCommitSha ?? null;
+};
+const ask = (w: World, words: string) => w.owner("POST", "/owner/edit/ask", { page: PAGE, block: null, ask: words });
+
+interface SiteScenario {
+  name: string;
+  prep?: (w: World) => Promise<unknown>;
+  run: (w: World, prepared: unknown) => Promise<Settled>;
+  ok: (answer: Settled) => boolean;
+}
+
+const scenarios: SiteScenario[] = [
+  { name: "mcp get_site", run: (w) => w.mcp("get_site"), ok: mcpOk },
+  { name: "mcp get_page", run: (w) => w.mcp("get_page", { path: PAGE }), ok: mcpOk },
+  { name: "mcp propose_change", run: (w) => w.mcp("propose_change", { summary: "New words for the about heading", operations: [{ op: "set", page: PAGE, pointer: POINTER, value: "A proposed heading" }] }), ok: mcpOk },
+  { name: "mcp publish_change", prep: proposeVia, run: (w, id) => w.mcp("publish_change", { proposal_id: id, owner_confirmation: "Yes, publish it." }), ok: mcpOk },
+  { name: "GET /owner", run: (w) => w.owner("GET", "/owner"), ok: httpOk },
+  { name: "GET /owner/edit/state", prep: withDraft, run: (w) => w.owner("GET", `/owner/edit/state?path=${PAGE}`), ok: jsonOk },
+  { name: "POST /owner/edit/draft", run: (w) => draft(w), ok: jsonOk },
+  { name: "POST /owner/edit/review", prep: withDraft, run: (w) => w.owner("POST", "/owner/edit/review", {}), ok: jsonOk },
+  { name: "POST /owner/edit/publish", prep: proposal, run: (w, id) => w.owner("POST", "/owner/edit/publish", { proposal: id }), ok: jsonOk },
+  { name: "POST /owner/edit/undo", prep: merged, run: (w) => w.owner("POST", "/owner/edit/undo", {}), ok: jsonOk },
+  { name: "POST /owner/edit/ask", run: (w) => ask(w, "Please change the headline."), ok: jsonOk },
+  { name: "POST /owner/edit/ask/build", prep: (w) => w.quietly(() => ask(w, "Make over the home page for me.")), run: (w) => w.owner("POST", "/owner/edit/ask/build", {}), ok: jsonOk },
+  { name: "POST /owner/edit/ask/suggest", run: (w) => w.owner("POST", "/owner/edit/ask/suggest", { page: PAGE, pointer: POINTER, style: "shorter" }), ok: jsonOk },
+];
+
+test("this site's real files are read whole and pass the editor's own validation", async () => {
+  const files = realSiteFiles();
+  const snapshot = await readSite(new FakeGitHub(files));
+  assert.equal(snapshot.pages.size, countOf(files, "src/content/pages/"));
+  assert.equal(snapshot.forms.size, countOf(files, "src/content/forms/"));
+  assert.deepEqual(snapshot.settingsErrors, {});
+  assert.deepEqual(validateSet(snapshot, snapshot.pages, registry, []), []);
+});
+
+test(`on this site's real pages, no measured editor request makes more than ${BUDGET} outgoing calls`, { timeout: 120_000 }, async () => {
+  const files = realSiteFiles();
+  const rows: { route: string; cold: number; hosts: Record<string, number> }[] = [];
+  const log = console.log;
+  console.log = () => {};
+  try {
+    for (const scenario of scenarios) {
+      const world = new World({ files });
+      const prepared = scenario.prep ? await scenario.prep(world) : undefined;
+      await world.cold();
+      const answer = await scenario.run(world, prepared);
+      assert.deepEqual(world.problems, [], `${scenario.name} made a call the fake internet does not serve`);
+      assert.ok(scenario.ok(answer), `${scenario.name} did not do what it was meant to measure: ${answer.status} ${JSON.stringify(answer.body).slice(0, 300)}`);
+      rows.push({ route: scenario.name, cold: world.counter.externalTotal, hosts: world.counter.byHost() });
+    }
+  } finally {
+    console.log = log;
+  }
+  if (process.env.CALL_TABLE === "1") {
+    console.log(`\nThis site: ${countOf(files, "src/content/pages/")} pages, ${countOf(files, "src/content/collections/")} items, ${countOf(files, "src/content/forms/")} forms, ${Object.keys(files).length} files in the tree.`);
+    console.log("| Route | Outgoing calls (cold) | By host |\n|---|---|---|");
+    for (const row of rows) console.log(`| ${row.route} | ${row.cold} | ${Object.entries(row.hosts).map(([host, n]) => `${host} ${n}`).join(", ")} |`);
+  }
+  const over = rows.filter((row) => row.cold > BUDGET);
+  assert.equal(over.length, 0, over.map((row) => `${row.route}: ${row.cold} (budget ${BUDGET})`).join("\n"));
+});
