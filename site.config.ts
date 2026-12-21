@@ -192,8 +192,9 @@ export const siteConfig = {
         ai: {
           enabled: false as boolean,
           model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
-          dailyAsks: 50,
-          visitorAsks: 5,
+          /** Kept low on purpose: at most 20 asks a day for the whole site and 3 per visitor (Grant, 2026-12-20; worst-case cost in docs/STATUS.md). */
+          dailyAsks: 20,
+          visitorAsks: 3,
         },
       },
     },

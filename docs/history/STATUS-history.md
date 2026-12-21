@@ -6,6 +6,20 @@ PR numbers here are the numbers they had when written.
 
 
 
+## The demo AI made ready (2026-12-20), moved from STATUS.md on 2026-12-21
+
+An autonomous live-site run, one pull request (#121, auto-merge queued). Opus led and reviewed; Haiku wrote the EDITING.md lines.
+- `editor.editMode.tryIt.ai`: still off, `dailyAsks` 20, `visitorAsks` 3. Worst case at the caps: 620 asks a month, each at most about 12,000 input and 3,000 output tokens on Haiku 5.5 ($0.10 and $0.50 a million), so about $1.68 (the PR has the arithmetic).
+- The demo's line with the AI on: a note in Grant's voice (three versions in the PR); used up or unreachable, it greys out and says so, and the sample asks still play (before, they existed only with the AI off). New spec `tests/a11y/try-it-ai-limit.spec.ts`.
+- Safeguards tested: no Origin refused; rate limit, Turnstile and the meter all before the one AI call; nothing written.
+- Reviews: code (fixed a strict-mode scope slip, a missing key now reads as unavailable, the line waits for its count), a11y (fixed focus loss and an announcement over the ask screen), security (nothing flagged).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 1 hour 5 minutes of work (07:35 to 08:10 and 08:35 to 09:00 UTC; paused 25 minutes at Grant's ask) |
+| Commits | 5 on the branch, plus one merge of `main` |
+| Time in checks | about 22 minutes (3 builds, `check:fast`, `check` twice, about 330 local browser test runs) |
+| Time waiting on CI | none in the run: auto-merge queued behind the required checks |
 
 ## Last run: the editor call budget port (2026-12-21)
 
@@ -102,6 +116,34 @@ A chat session with Grant at his Mac, one pull request.
 | Commits | 1 |
 | Time in checks | about 2 minutes (check:fast; the build runs in CI) |
 | Time waiting on CI | in the pull request (auto-merge queued) |
+
+## Needs Grant 6.10 to 6.12, done in #117 (moved 2026-12-20)
+
+   - 6.10 **Photos.** `npx wrangler r2 bucket create huston-site-uploads` (private);
+     `npx wrangler r2 bucket lifecycle add huston-site-uploads expire-inbox --expire-days 31`; Cloudflare dashboard,
+     Images: confirm it is available. `editor.uploads.bucket` `huston-site-uploads`, `enabled: true`, sync, check, PR,
+     merge. From the phone at `/owner`: an iPhone portrait photo shows upright, a PDF downloads, a video is refused.
+   - 6.11 **Edit mode (PR).** `editor.editMode.enabled: true`, `npm run check:config`, PR, merge.
+   - 6.12 **The real AI.** Anthropic console, API keys: make a key in a workspace with a **monthly spend limit**.
+     `npx wrangler secret put ANTHROPIC_API_KEY` and paste when asked (production only). `editor.editMode.ai.enabled:
+     true` (defaults: Haiku reads, Sonnet plans, 100 asks a month, 30 a day), sync, check, PR, merge. The try-it demo's
+     own AI (`TRY_IT_ANTHROPIC_API_KEY`) stays off until you decide on it and the privacy wording.
+
+## Two new sample sites (2026-12-20), moved from STATUS.md on 2026-12-20
+
+An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
+- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
+- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
+- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
+- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
+- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
+| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
+| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
+| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
 
 ## Last run: the photo run (2026-12-20)
 
