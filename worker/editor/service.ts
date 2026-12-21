@@ -15,7 +15,7 @@ import { GitHubError, toBase64, type CommitFile, type Pull } from "./github.ts";
 import { isObject } from "./json.ts";
 import { applyOperations, deepEqual, type BlockIds } from "./operations.ts";
 import { catalogResult, collectionResult, collectionsResult, formResult, formsResult, guideResult, itemResult, overviewResult, pageResult, settingsResult } from "./read-tools.ts";
-import { filesFor, formFilesFor, formKeyOf, isCommittablePath, isPageFile, itemFilesFor, itemKeyOf, readSite, settingNameOf, settingsFilesFor, validateSet, type Pending, type Snapshot } from "./site-reader.ts";
+import { filesFor, formFilesFor, formKeyOf, isCommittablePath, isPageFile, itemFilesFor, itemKeyOf, createSiteReader, settingNameOf, settingsFilesFor, validateSet, type Pending, type Snapshot } from "./site-reader.ts";
 import { BRANCH_PREFIX, changeTitle, createStatusReader, deployedReader, editorPulls, isEditorPull, statusLine, type ChangeStatus } from "./status.ts";
 import { GITHUB_DOWN, type ChangeView, type Editor, type EditorDeps, type Owner, type ProposalView, type ToolResult, type UploadView } from "./types.ts";
 import { cardRepoPath, hasUploadRef, markCardUploads, MISSING_CARD, resolveUploads, type ProposalUpload } from "./uploads.ts";
@@ -36,6 +36,7 @@ const KINDS = ["change", "undo", "withdraw"];
 const PREVIEW_COUNT_TTL = 172_800;
 /** A safety stop so a bug cannot build hundreds of previews; it costs no AI money and is not the publish limit. */
 export const PREVIEW_SAFETY_CAP = 50;
+const NO_PREVIEWS = "Preview links are not set up for this site yet.";
 const PREVIEW_PAUSED = "Previews are paused for today as a safety stop, because this site has made far more than anyone needs. Try again tomorrow, or send this to Huston Logic so they can look into it.";
 const SWEEP_LIMIT = 10;
 const NO_UPLOADS = "Uploads aren't set up on this site yet.";
@@ -165,6 +166,8 @@ export function createEditor(deps: EditorDeps): Editor {
   const statuses = createStatusReader({ config, github, kv, now });
   const deployed = () => deployedReader(assets, config.siteUrl);
   const inbox = deps.uploads;
+  /** One reader per editor, so every read in a request shares its trees and file texts (and KV, by blob sha). */
+  const site = createSiteReader(github, kv);
   const cardReader = deps.cardReader;
 
   /** The files a proposal commits: its pages, then each upload's bytes read from the inbox and checked against the proposal. */
@@ -258,12 +261,49 @@ export function createEditor(deps: EditorDeps): Editor {
 
   const previewsKey = (): string => `previews:${now().toISOString().slice(0, 10)}`;
 
-  async function store(input: Omit<Proposal, "id" | "createdAt">): Promise<ToolResult> {
+  /**
+   * Stores a new proposal. With `preview` (Edit mode's review of a brand change) the preview branch is made first, so the
+   * proposal is written once in the request: Workers KV allows one write per key per second.
+   */
+  async function store(input: Omit<Proposal, "id" | "createdAt">, options: { preview?: boolean } = {}): Promise<ToolResult> {
     const proposal: Proposal = { ...input, id: makeId(), createdAt: now().toISOString() };
+    let previewed: { link: string | null; text: string } | undefined;
+    if (options.preview) {
+      if (config.workersSubdomain === null) previewed = { link: null, text: NO_PREVIEWS };
+      else {
+        try {
+          const made = await makePreview(proposal);
+          if ("branch" in made) {
+            proposal.preview = made;
+            const link = previewLink(proposal.id) as string;
+            previewed = { link, text: buildingText(link) };
+          } else previewed = { link: null, text: made.text };
+        } catch (caught) {
+          if (!(caught instanceof GitHubError)) throw caught;
+          previewed = { link: null, text: GITHUB_DOWN };
+        }
+      }
+    }
     await save(proposal);
     const text = `Proposal ${proposal.id}: ${proposal.summary}\n\n${proposal.changeList}\n\nNothing has changed yet. Show this list to the owner exactly as written. Publish only after they say yes to it.`;
-    return { text, data: { proposal_id: proposal.id, summary: proposal.summary, change_list: proposal.changeList } };
+    return { text, data: { proposal_id: proposal.id, summary: proposal.summary, change_list: proposal.changeList, ...(previewed ? { preview: previewed } : {}) } };
   }
+
+  /** Makes a proposal's preview commit and branch and counts it; the caller saves the proposal. An error result when it cannot. */
+  async function makePreview(proposal: Proposal): Promise<{ branch: string; commit: string } | ToolResult> {
+    const used = Number(await kv.get(previewsKey())) || 0;
+    if (used >= PREVIEW_SAFETY_CAP) return error(PREVIEW_PAUSED);
+    await sweep();
+    const branch = `${BRANCH_PREFIX}${proposal.id}`;
+    const files = await filesToCommit(proposal);
+    if (!Array.isArray(files)) return files;
+    const commit = await github.createCommit({ baseCommit: proposal.baseCommit, files, message: `preview: ${proposal.summary}` });
+    await github.setBranch(branch, commit);
+    await kv.put(previewsKey(), String(used + 1), { expirationTtl: PREVIEW_COUNT_TTL });
+    return { branch, commit };
+  }
+
+  const buildingText = (link: string): string => `The preview is being built (usually 1 to 2 minutes): ${link}. It may not open until then.`;
 
   function checkSummary(summary: unknown): string | null {
     if (typeof summary !== "string" || summary.trim().length < 1 || summary.length > 100) return "The summary must be 1 to 100 characters.";
@@ -322,7 +362,7 @@ export function createEditor(deps: EditorDeps): Editor {
   async function undoMerged(pull: Pull, owner: Owner): Promise<ToolResult> {
     const merge = pull.mergeCommitSha;
     if (merge === null) return error(`I can't find where change ${pull.number} landed on the site, so I can't undo it. Ask ${AGENCY_NAME}.`);
-    const snapshot = await readSite(github);
+    const snapshot = await site.read();
     const changed = (await github.pullFiles(pull.number)).map((file) => file.path);
     const parent = await github.commitParent(merge);
     const after = new Map(snapshot.pages);
@@ -330,13 +370,18 @@ export function createEditor(deps: EditorDeps): Editor {
     const settings = new Map(snapshot.settings);
     const forms = new Map(snapshot.forms);
     const problems: string[] = [];
+    // Every file's text now, at the merge and before it, in a few calls however many files the change touched.
+    const relevant = changed.filter((path) => isPageFile(path) || itemKeyOf(path) !== null || settingNameOf(path) !== null || formKeyOf(path) !== null);
+    const texts = await site.filesAt(relevant.flatMap((path) => [{ commit: snapshot.commit, path, tree: snapshot.tree }, { commit: merge, path }, { commit: parent, path }]));
+    let at = 0;
     for (const path of changed) {
       const item = itemKeyOf(path);
       const setting = settingNameOf(path);
       const form = formKeyOf(path);
       if (!isPageFile(path) && item === null && setting === null && form === null) continue;
       const name = form !== null ? `the form ${form}` : (item ?? setting ?? pathForFile(path));
-      const [current, atMerge, before] = await Promise.all([github.fileAt(snapshot.commit, path), github.fileAt(merge, path), github.fileAt(parent, path)]);
+      const [current, atMerge, before] = [texts[at], texts[at + 1], texts[at + 2]];
+      at += 3;
       if (current === null) continue;
       if (current !== atMerge) {
         problems.push(`A later change touched ${name} after change ${pull.number}. Undo the later change first.`);
@@ -412,7 +457,7 @@ export function createEditor(deps: EditorDeps): Editor {
       );
     }
 
-    const snapshot = await readSite(github);
+    const snapshot = await site.read([]);
     if (
       snapshot.pagesTree !== proposal.pagesTree ||
       snapshot.imagesTree !== proposal.imagesTree ||
@@ -477,7 +522,7 @@ export function createEditor(deps: EditorDeps): Editor {
   async function build(summary: unknown, operations: unknown, owner: Owner, given?: Snapshot): Promise<Built> {
     const bad = checkSummary(summary);
     if (bad || typeof summary !== "string") return refused(error(bad ?? "The summary must be 1 to 100 characters."));
-    const snapshot = given ?? (await readSite(github));
+    const snapshot = given ?? (await site.read());
     const applied = applyOperations(snapshot.pages, operations, snapshot, config.fixedBrand, config.fixedMenu);
     if (!applied.ok) return refused(refusal(applied.problems));
     const touched = { pages: applied.touched, items: applied.touchedItems, settings: applied.touchedSettings, forms: applied.touchedForms };
@@ -540,7 +585,7 @@ export function createEditor(deps: EditorDeps): Editor {
   /** Edit mode's view of `build`: fine (with its store) or the problems in plain words. */
   async function buildForDrafts(summary: string, operations: unknown, owner: Owner, snapshot: Snapshot): Promise<BuildOutcome> {
     const built = await build(summary, operations, owner, snapshot);
-    if ("input" in built) return { ok: true, store: () => store(built.input) };
+    if ("input" in built) return { ok: true, store: (options) => store(built.input, options) };
     const problems = isObject(built.refused.data) && Array.isArray(built.refused.data.problems) ? built.refused.data.problems.map(String) : [built.refused.text];
     return { ok: false, problems };
   }
@@ -576,7 +621,7 @@ export function createEditor(deps: EditorDeps): Editor {
     fixedMenu: config.fixedMenu,
     photoBytes: config.uploads.maxPhotoBytes,
     today,
-    readSite: () => readSite(github),
+    readSite: () => site.read(),
     build: buildForDrafts,
     discardProposal: (id) => editor.discard(id),
     changes,
@@ -600,7 +645,7 @@ export function createEditor(deps: EditorDeps): Editor {
     ...drafts,
     async overview() {
       return guarded(async () => {
-        const [snapshot, pulls] = await Promise.all([readSite(github), editorPulls(github, config, "all")]);
+        const [snapshot, pulls] = await Promise.all([site.read(["pages", "items", "settings"]), editorPulls(github, config, "all")]);
         const open = pulls.find((pull) => pull.state === "open");
         const inFlight = open ? { change: open.number, state: (await statuses.read(open, deployed())).state } : null;
         const changesLeftToday = Math.max(0, config.dailyChangeLimit - madeToday(pulls));
@@ -610,7 +655,7 @@ export function createEditor(deps: EditorDeps): Editor {
     },
 
     async page(path) {
-      return guarded(async () => pageResult(String(path), await readSite(github), registry), () => "GitHub could not be reached right now, so I can't read the page. Try again in a minute.");
+      return guarded(async () => pageResult(String(path), await site.read(["pages"]), registry), () => "GitHub could not be reached right now, so I can't read the page. Try again in a minute.");
     },
 
     async catalog() {
@@ -618,27 +663,27 @@ export function createEditor(deps: EditorDeps): Editor {
     },
 
     async collections() {
-      return guarded(async () => collectionsResult(await readSite(github)), () => "GitHub could not be reached right now, so I can't read the collections. Try again in a minute.");
+      return guarded(async () => collectionsResult(await site.read(["items", "settings"])), () => "GitHub could not be reached right now, so I can't read the collections. Try again in a minute.");
     },
 
     async collection(kind) {
-      return guarded(async () => collectionResult(String(kind), await readSite(github)), () => "GitHub could not be reached right now, so I can't read the collection. Try again in a minute.");
+      return guarded(async () => collectionResult(String(kind), await site.read(["items", "settings"])), () => "GitHub could not be reached right now, so I can't read the collection. Try again in a minute.");
     },
 
     async item(kind, slug) {
-      return guarded(async () => itemResult(String(kind), String(slug), await readSite(github)), () => "GitHub could not be reached right now, so I can't read the item. Try again in a minute.");
+      return guarded(async () => itemResult(String(kind), String(slug), await site.read(["items", "settings"])), () => "GitHub could not be reached right now, so I can't read the item. Try again in a minute.");
     },
 
     async forms() {
-      return guarded(async () => formsResult(await readSite(github), registry), () => "GitHub could not be reached right now, so I can't read the forms. Try again in a minute.");
+      return guarded(async () => formsResult(await site.read(["forms", "pages"]), registry), () => "GitHub could not be reached right now, so I can't read the forms. Try again in a minute.");
     },
 
     async form(id) {
-      return guarded(async () => formResult(String(id), await readSite(github), registry), () => "GitHub could not be reached right now, so I can't read the form. Try again in a minute.");
+      return guarded(async () => formResult(String(id), await site.read(["forms", "pages"]), registry), () => "GitHub could not be reached right now, so I can't read the form. Try again in a minute.");
     },
 
     async settings(name) {
-      return guarded(async () => settingsResult(String(name), await readSite(github), config.fixedBrand), () => "GitHub could not be reached right now, so I can't read the settings. Try again in a minute.");
+      return guarded(async () => settingsResult(String(name), await site.read(["settings"]), config.fixedBrand), () => "GitHub could not be reached right now, so I can't read the settings. Try again in a minute.");
     },
 
     async guide() {
@@ -657,24 +702,17 @@ export function createEditor(deps: EditorDeps): Editor {
     },
 
     async preview(id) {
-      if (config.workersSubdomain === null) return { text: "Preview links are not set up for this site yet.", data: { link: null, ready: false } };
+      if (config.workersSubdomain === null) return { text: NO_PREVIEWS, data: { link: null, ready: false } };
       const proposal = await load(id);
       if (!proposal) return error(EXPIRED);
       if (proposal.kind === "withdraw") return { text: "A withdrawal has nothing to preview.", data: { link: null, ready: false } };
       return guarded(async () => {
         let preview = proposal.preview;
         if (!preview) {
-          if (documentsMoved(await readSite(github), proposal)) return error("The site changed since this was proposed. Propose it again.");
-          const used = Number(await kv.get(previewsKey())) || 0;
-          if (used >= PREVIEW_SAFETY_CAP) return error(PREVIEW_PAUSED);
-          await sweep();
-          const branch = `${BRANCH_PREFIX}${proposal.id}`;
-          const files = await filesToCommit(proposal);
-          if (!Array.isArray(files)) return files;
-          const commit = await github.createCommit({ baseCommit: proposal.baseCommit, files, message: `preview: ${proposal.summary}` });
-          await github.setBranch(branch, commit);
-          preview = { branch, commit };
-          await kv.put(previewsKey(), String(used + 1), { expirationTtl: PREVIEW_COUNT_TTL });
+          if (documentsMoved(await site.read([]), proposal)) return error("The site changed since this was proposed. Propose it again.");
+          const made = await makePreview(proposal);
+          if (!("branch" in made)) return made;
+          preview = made;
           await save({ ...proposal, preview });
         }
         const link = previewLink(proposal.id) as string;
@@ -686,7 +724,7 @@ export function createEditor(deps: EditorDeps): Editor {
         } catch {
           ready = false;
         }
-        const text = ready ? `The preview is ready: ${link}` : `The preview is being built (usually 1 to 2 minutes): ${link}. It may not open until then.`;
+        const text = ready ? `The preview is ready: ${link}` : buildingText(link);
         return { text, data: { link, ready } };
       });
     },
@@ -815,7 +853,7 @@ export function createEditor(deps: EditorDeps): Editor {
       const records = await inbox.list();
       let onSite = new Set<string>();
       try {
-        const snapshot = await readSite(github);
+        const snapshot = await site.read([]);
         onSite = new Set([...snapshot.images, ...snapshot.files]);
       } catch (caught) {
         if (!(caught instanceof GitHubError)) throw caught;

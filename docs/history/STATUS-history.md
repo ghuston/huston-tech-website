@@ -5,6 +5,38 @@ after the Revision 8 run). `docs/STATUS.md` keeps only the current state, Needs 
 PR numbers here are the numbers they had when written.
 
 
+## The two a11y failures of 20 December (moved from Current state 2026-12-21)
+
+Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
+  list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
+  logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
+  photo PR (editor off). It fails now and then in CI only: 6 of 20 runs on 20 December (the first at 00:58 UTC); the
+  snapshot shows the last tap never reached "Use my business name instead". It never fails here (about 170 runs, 20 of them
+  with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
+  card and catalog failures were real races, fixed in #109 and #112.
+
+## Needs Grant 14, 17 and 18, done (moved 2026-12-21)
+
+14. **Photos for the two new sample sites:** done on 2026-12-20. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos. Still yours: approve the two sites' words (written in the run, made-up businesses).
+17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
+18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
+
+## Last run: two new sample sites (2026-12-20)
+
+An autonomous process run: Opus led and reviewed, two Sonnet implementers built the sites in parallel, Haiku wrote this page.
+- #118 (merged): Overprint Studio at `/demos/workshops`, its design direction (with a one-line table of the first four) in `docs/demos.md`, and every /demos preview refreshed, so the first four cards show their real photos. Its first CI run failed `a11y` on the `/blocks` showcase (an anchor id shared with another block, and Edit mode marks on later-step words and number fields); fixed and green.
+- #119 (merged): Try-it and Edit mode put a sample site's footer after `<main>` again (it had jumped under the header on every sample); Grant asked for it during the run.
+- Bakery pull request (open, auto-merge queued): Navel & Rye Bakehouse at `/demos/bakery` and its /demos preview.
+- Reviews: review-code, review-a11y and review-security once per site, plus a design critique from 390 and 1440 screenshots; everything they flagged was fixed (focus kept at stepper limits, announced errors, one live total, state bugs, markup).
+- Local Lighthouse for the two noindex pages: 1.00 performance, accessibility and best practices on each.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours 30 minutes, plus a 30 minute pause |
+| Commits | 13 (5 in #118, 1 in #119, 7 in the bakery branch including 2 merges of main) |
+| Time in checks | about 35 minutes (commit hooks, full checks, local axe specs and Lighthouse) |
+| Time waiting on CI | about 31 minutes for #118 and #119; the bakery PR is in CI |
+
 ## Last run: photos placed (2026-12-19)
 
 A chat session with Grant at his Mac, one pull request.

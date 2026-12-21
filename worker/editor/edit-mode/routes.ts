@@ -170,10 +170,8 @@ async function postRoute(name: string, body: Record<string, unknown>, ctx: EditR
       const reviewed = await editor.editReview(owner);
       const data = reviewed.isError || reviewed.data === null || !("proposal" in reviewed.data) ? null : reviewed.data;
       if (!data || !data.brand) return answer(reviewed);
-      // A brand change publishes only once its preview exists (the editor's own rule), so the review makes that preview.
-      const preview = await editor.preview(data.proposal);
-      const link = isObject(preview.data) && typeof preview.data.link === "string" ? preview.data.link : null;
-      return answer(reviewed, { preview: { link, text: preview.text } });
+      // A brand change publishes only once its preview exists (the editor's own rule): the review made it, in the same write.
+      return answer(reviewed, { preview: data.preview });
     }
     case "publish": {
       const proposal = typeof body.proposal === "string" ? body.proposal : "";
