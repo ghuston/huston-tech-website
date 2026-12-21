@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-20 (the refresh run: one pull request, open for Grant's approval, no auto-merge; see Last run).
+Updated 2026-12-21 (the Home direction A run on the refresh pull request #125, open for Grant's approval, no auto-merge; see Last run).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
@@ -29,7 +29,7 @@ Updated 2026-12-20 (the refresh run: one pull request, open for Grant's approval
 - **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
 
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
-- **The refresh (open PR):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, a new Home (direction C of three), `/systems` now `/business-apps` (redirect), a new header menu. Rules in AGENTS.md updated. Judge's write-up: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
+- **The refresh (open PR #125):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, `/systems` now `/business-apps` (redirect), a new header menu. Home is direction A ("Try it here", Grant's pick over the judge's C): the drawn phone in the first screen takes typing, and C's two-portrait introduction sits after the two offers. Rules in AGENTS.md updated. Judge's write-up and Grant's decision: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
 - **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
 
 ## Needs Grant
@@ -108,10 +108,10 @@ In order:
 
 ## Needs Grant: the refresh pull request
 
-R1. **Read and approve the copy** listed page by page in the PR (it changes the meaning of copy, so it waits for you).
-R2. **Decide:** the lower Home section shows two portraits (not the photo of both); the client quotes stay a swipe row on phones; the blog rows keep dates and summaries; the drawn follow-up board is retired.
+R1. **Read and approve the copy** listed page by page in the PR (it changes the meaning of copy, so it waits for you). New in this run: the typing field's name for screen readers, "Type a new line for Corner Loaf's page".
+R2. **Decide:** the client quotes stay a swipe row on phones; the blog rows keep dates and summaries; Home's blog section has no "Read the blog" link (A's words; adding it back also needs the blog page in the a11y test rig, `pageFiles` in `tests/a11y/edit-sheet-support.ts`); A's desktop headline runs to four lines.
 R3. **Words outside the deck that still say one person or the old offers:** How I work's "Site Care ... care plan" paragraph (`how-i-work.json:89`), "I design every page..." in two blog posts, and the Websites page's client quote, which has no "Custom systems" label.
-R4. **Business apps "Past work" line** says "in the clients' own words" but shows no quote: shorten it, or approve Business apps as a placement for the two testimonials.
+R4. **Done:** Business apps "Past work" now reads "Two custom systems projects."; the former-agency clause is gone from "What I set up". Past work and About still describe the agency work (unchanged, as on the live site): say if those should change too.
 R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand holding a phone at a shop counter, no face). It is off the page until placed; add `photoSlot` back to the care section of `services.json` then.
 R6. **Photos that would help:** each of you at work (at a laptop, on a call, a client's site on a phone), and one of Anaise designing.
 
@@ -119,6 +119,7 @@ R6. **Photos that would help:** each of you at work (at a laptop, on a call, a c
 
 - The site's two offers are Websites you can change yourself and Business apps set up for you (Zoho CRM and the apps around it; Pipeline is one item); a website is $750 right now, plus hosting from $17 a month.
 - Huston Logic is presented as two people, Grant and Anaise Huston; Anaise does design, ads and quality checks.
+- The new Home leads with the editor: a drawn phone visitors can type into, then the editor videos, the two offers, the sample sites and the two of us.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
@@ -129,21 +130,20 @@ R6. **Photos that would help:** each of you at work (at a laptop, on a call, a c
 - hustonlogic.com has a blog and six sample sites for made-up businesses at /demos (not indexed, nothing sent or charged), including a class-booking studio and a bakery; Insights is retired and its address goes to the blog.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: the two-offers, two-of-us refresh (2026-12-20)
+## Last run: Home direction A on the refresh pull request (2026-12-21)
 
-An autonomous run with ultracode: Opus led, Sonnet built in parallel lanes, Haiku mapped blocks. One pull request, not merged.
-- Research (visitor walk at 390 and 1440, five competitors, proof audit), then the spine and copy deck in `docs/superpowers/specs/`.
-- Three Home directions, each pushed with a preview: A "Try it here", B "One edit, start to finish", C "The two of us". A judge
-  panel that built none scored them (A 27, B 27, C 31 of 40) and C won, with the bold price, editor-first order and one link
-  per sample card from A, and the before-and-after picture of one edit from B.
-- One review (code, accessibility, security, copy, and a design critique per page, each checked by a skeptic); confirmed
-  findings fixed or listed in Needs Grant. The editor videos re-recorded on the new Home; /demos previews refreshed.
-- Local Lighthouse 95 to 100 on every audited page; local axe clean. The full a11y suite runs in CI (this Mac lacks the
-  pinned Chromium; installing it needs Grant's OK).
+An autonomous live-site change on #125 (no new pull request, no auto-merge): Opus led, built and reviewed; Haiku-level docs inline.
+- Home: direction A's hero, words and order from `feat/home-a-try-it`; C's two-portrait introduction in A's "two of us" place; B's
+  before-and-after picture left on Websites only; C's photo copies and hero rules removed.
+- The drawn phone's field is a real input (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
+- a11y failures, by cause: (1) a Home link to `/blog`, which the test rig's site does not have, made every Home save fail there;
+  (2) the specs' "headline" was the editor videos' heading, shared with Websites. The specs now edit Home's first heading
+  that no other page repeats, and check the demo's samples on the heading they change. Local full suite: 718 passed.
+- One review (code, accessibility, security, design from screenshots): unused CSS and an unclamped start value fixed.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 6 hours 45 minutes, with a 40 minute pause for the usage reset |
-| Commits | 17 |
-| Time in checks | about 45 minutes (commit hooks, builds, axe, Lighthouse, one a11y run) |
+| Wall-clock time | about 3 hours |
+| Commits | 3 |
+| Time in checks | about 1 hour (three local a11y runs of 13 minutes, builds, check:fast) |
 | Time waiting on CI | in the pull request |

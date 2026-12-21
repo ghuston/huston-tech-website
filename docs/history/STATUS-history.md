@@ -7,6 +7,25 @@ PR numbers here are the numbers they had when written.
 
 
 
+## Last run: the two-offers, two-of-us refresh (2026-12-20)
+
+An autonomous run with ultracode: Opus led, Sonnet built in parallel lanes, Haiku mapped blocks. One pull request, not merged.
+- Research (visitor walk at 390 and 1440, five competitors, proof audit), then the spine and copy deck in `docs/superpowers/specs/`.
+- Three Home directions, each pushed with a preview: A "Try it here", B "One edit, start to finish", C "The two of us". A judge
+  panel that built none scored them (A 27, B 27, C 31 of 40) and C won, with the bold price, editor-first order and one link
+  per sample card from A, and the before-and-after picture of one edit from B.
+- One review (code, accessibility, security, copy, and a design critique per page, each checked by a skeptic); confirmed
+  findings fixed or listed in Needs Grant. The editor videos re-recorded on the new Home; /demos previews refreshed.
+- Local Lighthouse 95 to 100 on every audited page; local axe clean. The full a11y suite runs in CI (this Mac lacks the
+  pinned Chromium; installing it needs Grant's OK).
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 6 hours 45 minutes, with a 40 minute pause for the usage reset |
+| Commits | 17 |
+| Time in checks | about 45 minutes (commit hooks, builds, axe, Lighthouse, one a11y run) |
+| Time waiting on CI | in the pull request |
+
 ## Moved from Needs Grant on 2026-12-20
 
 15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
