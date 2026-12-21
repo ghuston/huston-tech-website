@@ -12,4 +12,5 @@ export const FormView = dynamic(() => import("./FormView").then((m) => m.FormVie
 export const QuoteBuilder = dynamic(() => import("./QuoteBuilder").then((m) => m.QuoteBuilder));
 export const CatalogFilters = dynamic(() => import("@/blocks/library/catalog/CatalogFilters").then((m) => m.CatalogFilters));
 export const VideoFacade = dynamic(() => import("@/blocks/library/video/VideoFacade").then((m) => m.VideoFacade));
+export const TryToy = dynamic(() => import("./TryToy").then((m) => m.TryToy));
 export const AudioFacade = dynamic(() => import("@/blocks/library/episode-list/AudioFacade").then((m) => m.AudioFacade));

@@ -9,6 +9,7 @@ import { TryShowcaseBlock } from "./try-showcase/TryShowcaseBlock";
 import { HomeWhyBlock } from "./home-why/HomeWhyBlock";
 import { HomeProofBlock } from "./home-proof/HomeProofBlock";
 import { HomeAboutBlock } from "./home-about/HomeAboutBlock";
+import { HomeSamplesBlock } from "./home-samples/HomeSamplesBlock";
 import { ContactPanelBlock } from "./contact-panel/ContactPanelBlock";
 import { ContactNextBlock } from "./contact-next/ContactNextBlock";
 import { PrivacyTextBlock } from "./privacy-text/PrivacyTextBlock";
@@ -30,6 +31,11 @@ import { FaqListBlock } from "./faq-list/FaqListBlock";
 import { CaseStudiesBlock } from "./case-studies/CaseStudiesBlock";
 import { AgencySnapshotsBlock } from "./agency-snapshots/AgencySnapshotsBlock";
 import { DemosIndexBlock } from "./demos-index/DemosIndexBlock";
+import { AppsSetupBlock } from "./apps-setup/AppsSetupBlock";
+import { PastWorkCardsBlock } from "./past-work-cards/PastWorkCardsBlock";
+import { TextColumnsBlock } from "./text-columns/TextColumnsBlock";
+import { PeoplePairBlock } from "./people-pair/PeoplePairBlock";
+import { OutsideWorkBlock } from "./outside-work/OutsideWorkBlock";
 import { demoBlockComponents } from "./demos/components";
 
 export const siteBlockComponents: Record<string, BlockComponent> = {
@@ -42,6 +48,7 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "home-why": HomeWhyBlock,
   "home-proof": HomeProofBlock,
   "home-about": HomeAboutBlock,
+  "home-samples": HomeSamplesBlock,
   "contact-panel": ContactPanelBlock,
   "contact-next": ContactNextBlock,
   "privacy-text": PrivacyTextBlock,
@@ -64,4 +71,9 @@ export const siteBlockComponents: Record<string, BlockComponent> = {
   "agency-snapshots": AgencySnapshotsBlock,
   "demos-index": DemosIndexBlock,
   ...demoBlockComponents,
+  "apps-setup": AppsSetupBlock,
+  "past-work-cards": PastWorkCardsBlock,
+  "text-columns": TextColumnsBlock,
+  "people-pair": PeoplePairBlock,
+  "outside-work": OutsideWorkBlock,
 };

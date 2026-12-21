@@ -545,6 +545,19 @@
         "photographer": "Ian Talmacs"
       },
       "note": "Checked on its Unsplash page on 2026-12-20: free under the Unsplash License."
+    },
+    "websites/phone-at-the-counter": {
+      "file": "/images/websites/phone-at-the-counter.webp",
+      "width": 1600,
+      "height": 1200,
+      "shape": "4:3",
+      "alt": "A hand holding a phone at a shop counter",
+      "page": "/services",
+      "candidate": {
+        "url": "",
+        "photographer": ""
+      },
+      "note": "Stock photo for atmosphere, no face. Search words: phone in hand, shop counter, small business, card reader or till in the background, no face."
     }
   }
 }

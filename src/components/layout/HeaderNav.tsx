@@ -43,7 +43,7 @@ export function HeaderNav({ items }: { items: readonly MenuItem[] }) {
 
   return (
     <>
-      <nav aria-label="Main" className="hidden items-center justify-end gap-[30px] md:flex">
+      <nav aria-label="Main" className="hidden items-center justify-end gap-5 md:flex lg:gap-[30px]">
         {items.map((item) => (
           <HlLink
             key={item.href}

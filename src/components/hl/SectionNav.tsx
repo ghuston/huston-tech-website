@@ -8,6 +8,8 @@ type SectionNavProps = {
   items: readonly { label: string; href: string }[];
   /** The Services sub-nav sticks under the header (§7.28); the Past Work section nav does not (§7.30). */
   sticky?: boolean;
+  /** Extra classes on the nav (for example space below it). */
+  className?: string;
   /** Edit mode marks for each link's text, in order (pass with `clientMarks`). */
   marks?: { items: readonly FieldMark[] };
 };
@@ -16,7 +18,7 @@ type SectionNavProps = {
  * In-page section links. An IntersectionObserver keeps the current section's underline drawn (`aria-current`);
  * without JS no link is marked and every link still jumps to its section. Native scrolling is never touched.
  */
-export function SectionNav({ label, items, sticky = false, marks }: SectionNavProps) {
+export function SectionNav({ label, items, sticky = false, className = "", marks }: SectionNavProps) {
   const [current, setCurrent] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export function SectionNav({ label, items, sticky = false, marks }: SectionNavPr
   const position = sticky ? "sticky top-15 z-30 bg-silver/[.97] md:top-18" : "";
 
   return (
-    <nav aria-label={label} className={`hl-secnav ${position}`}>
+    <nav aria-label={label} className={`hl-secnav ${position} ${className}`}>
       <div className="mx-auto w-full max-w-page px-5 md:px-10">
         <ul className="-mx-5 flex gap-7 overflow-x-auto px-5 md:mx-0 md:px-0">
           {items.map((item, index) => (

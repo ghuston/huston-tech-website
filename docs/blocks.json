@@ -1987,9 +1987,32 @@
           "name": "cta",
           "kind": "action",
           "label": "Call button",
-          "help": "A button; @booking is the site's booking link.",
+          "help": "A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode.",
           "required": false,
           "labelMax": 60
+        },
+        {
+          "name": "fallbackCta",
+          "kind": "object",
+          "label": "Button when try-it is not in the build",
+          "required": false,
+          "fields": [
+            {
+              "name": "label",
+              "kind": "text",
+              "label": "Button label",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "href",
+              "kind": "text",
+              "label": "Address",
+              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "required": true,
+              "max": 80
+            }
+          ]
         }
       ],
       "example": {
@@ -2086,12 +2109,12 @@
     {
       "type": "home-hero",
       "title": "The top of Home",
-      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.",
+      "description": "The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Text on the left, the card stack on the right (below it on phones), with a green glow behind the stack.",
+          "description": "Words on the left, the picture on the right (below the words on phones), with the logo's ring behind the picture.",
           "default": true
         }
       ],
@@ -2103,7 +2126,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "Keeps this site's own headline rise and stack motion (STYLE-GUIDE §5, §9); the first block never waits on scroll.",
+        "reason": "Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2114,7 +2137,7 @@
           "kind": "text",
           "label": "Small line above the headline",
           "required": true,
-          "max": 120
+          "max": 80
         },
         {
           "name": "line1",
@@ -2135,36 +2158,43 @@
           "kind": "text",
           "label": "Pitch under the headline",
           "required": true,
-          "max": 320
+          "max": 240
         },
         {
-          "name": "supportingLine",
+          "name": "priceLine",
           "kind": "text",
-          "label": "One line of reassurance",
+          "label": "Price line",
           "required": true,
-          "max": 60
+          "max": 100
         },
         {
           "name": "cta",
           "kind": "action",
-          "label": "Call button",
-          "help": "@booking is the site's booking link.",
+          "label": "Main button",
+          "help": "Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button.",
           "required": true,
-          "labelMax": 60
+          "labelMax": 40
         },
         {
-          "name": "installLink",
+          "name": "link",
           "kind": "action",
           "label": "Link beside the button",
-          "help": "Usually jumps to a section of Home, written #name.",
+          "help": "@booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it.",
           "required": true,
           "labelMax": 60
         },
         {
-          "name": "stack",
+          "name": "credit",
+          "kind": "text",
+          "label": "Small credit",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "picture",
           "kind": "object",
-          "label": "The card stack",
-          "help": "All names on the cards are invented stand-ins; no real person's data.",
+          "label": "The picture of the editor at work",
+          "help": "All words in it are invented stand-ins for a made-up shop; never a real business.",
           "required": true,
           "fields": [
             {
@@ -2175,172 +2205,77 @@
               "max": 300
             },
             {
-              "name": "board",
-              "kind": "object",
-              "label": "The owner's board",
+              "name": "shop",
+              "kind": "text",
+              "label": "The stand-in shop's name",
               "required": true,
-              "fields": [
-                {
-                  "name": "heading",
-                  "kind": "text",
-                  "label": "Board heading",
-                  "required": true,
-                  "max": 30
-                },
-                {
-                  "name": "rows",
-                  "kind": "list",
-                  "label": "Board rows",
-                  "required": true,
-                  "items": {
-                    "min": 1,
-                    "max": 4
-                  },
-                  "of": {
-                    "kind": "object",
-                    "label": "Row",
+              "max": 30
+            },
+            {
+              "name": "shopHeadline",
+              "kind": "text",
+              "label": "The shop's headline, before the edit",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "tapLabel",
+              "kind": "text",
+              "label": "Label on the tapped headline",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "tiles",
+              "kind": "list",
+              "label": "Tiles on the editor's sheet",
+              "required": true,
+              "items": {
+                "min": 3,
+                "max": 3
+              },
+              "of": {
+                "kind": "object",
+                "label": "Tile",
+                "required": true,
+                "fields": [
+                  {
+                    "name": "label",
+                    "kind": "text",
+                    "label": "Tile name",
                     "required": true,
-                    "fields": [
-                      {
-                        "name": "name",
-                        "kind": "text",
-                        "label": "Name",
-                        "required": true,
-                        "max": 40
-                      },
-                      {
-                        "name": "detail",
-                        "kind": "text",
-                        "label": "Detail",
-                        "required": true,
-                        "max": 60
-                      },
-                      {
-                        "name": "status",
-                        "kind": "text",
-                        "label": "Status",
-                        "required": true,
-                        "max": 20
-                      },
-                      {
-                        "name": "highlighted",
-                        "kind": "boolean",
-                        "label": "Highlighted row",
-                        "required": true
-                      }
-                    ]
+                    "max": 20
                   }
-                }
-              ]
+                ]
+              }
             },
             {
-              "name": "say",
-              "kind": "object",
-              "label": "The spoken note",
+              "name": "typed",
+              "kind": "text",
+              "label": "The typed line (a visitor can type over it)",
               "required": true,
-              "fields": [
-                {
-                  "name": "tag",
-                  "kind": "text",
-                  "label": "Label",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "said",
-                  "kind": "text",
-                  "label": "What is said",
-                  "required": true,
-                  "max": 160
-                }
-              ]
+              "max": 32
             },
             {
-              "name": "brief",
-              "kind": "object",
-              "label": "The brief before the next call",
+              "name": "inputLabel",
+              "kind": "text",
+              "label": "Name of the field a visitor types in, for screen readers",
               "required": true,
-              "fields": [
-                {
-                  "name": "tag",
-                  "kind": "text",
-                  "label": "Label",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "name",
-                  "kind": "text",
-                  "label": "Name",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "time",
-                  "kind": "text",
-                  "label": "Time",
-                  "required": true,
-                  "max": 20
-                },
-                {
-                  "name": "line",
-                  "kind": "text",
-                  "label": "Line",
-                  "required": true,
-                  "max": 80
-                }
-              ]
+              "max": 80
             },
             {
-              "name": "rule",
-              "kind": "object",
-              "label": "The rule added by asking",
+              "name": "chipFigure",
+              "kind": "text",
+              "label": "Chip, first line",
               "required": true,
-              "fields": [
-                {
-                  "name": "tag",
-                  "kind": "text",
-                  "label": "Label",
-                  "required": true,
-                  "max": 40
-                },
-                {
-                  "name": "rule",
-                  "kind": "text",
-                  "label": "The rule",
-                  "required": true,
-                  "max": 120
-                },
-                {
-                  "name": "undo",
-                  "kind": "text",
-                  "label": "The undo line",
-                  "required": true,
-                  "max": 80
-                }
-              ]
+              "max": 30
             },
             {
-              "name": "chip",
-              "kind": "object",
-              "label": "The chip",
+              "name": "chipText",
+              "kind": "text",
+              "label": "Chip, second line",
               "required": true,
-              "fields": [
-                {
-                  "name": "figure",
-                  "kind": "text",
-                  "label": "Figure",
-                  "required": true,
-                  "max": 30
-                },
-                {
-                  "name": "text",
-                  "kind": "text",
-                  "label": "Words after the figure",
-                  "required": true,
-                  "max": 60
-                }
-              ]
+              "max": 40
             }
           ]
         }
@@ -2350,47 +2285,36 @@
         "line1": "A first line in the heading voice",
         "line2": "and a second in the other.",
         "subhead": "Two sentences that say what you build and how it works for the client.",
-        "supportingLine": "One short line of reassurance.",
+        "priceLine": "One line about what it costs.",
         "cta": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "link": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
         },
-        "installLink": {
-          "label": "See what I'm working on ↘",
-          "href": "/#installing"
-        },
-        "stack": {
-          "ariaLabel": "A board of today's follow-ups, with a spoken note, a brief and a rule around it.",
-          "board": {
-            "heading": "Today",
-            "rows": [
-              {
-                "name": "Dana Ortiz",
-                "detail": "Quote, three units",
-                "status": "Due Fri",
-                "highlighted": true
-              }
-            ]
-          },
-          "say": {
-            "tag": "You say",
-            "said": "Just talked to Dana. She wants a quote by Friday."
-          },
-          "brief": {
-            "tag": "Before your next call",
-            "name": "Dana Ortiz",
-            "time": "2:00 pm",
-            "line": "Wants three units."
-          },
-          "rule": {
-            "tag": "A rule you added",
-            "rule": "Nudge me three days after any proposal.",
-            "undo": "Don't like it? “Undo that.”"
-          },
-          "chip": {
-            "figure": "Notes saved",
-            "text": "Follow-up set for Friday"
-          }
+        "credit": "Your names here",
+        "picture": {
+          "ariaLabel": "A shop's page with its headline tapped, the editor's sheet open and a new line typed in, then a chip that says it was checked.",
+          "shop": "Corner Loaf",
+          "shopHeadline": "Fresh bread, baked at dawn",
+          "tapLabel": "Tap",
+          "tiles": [
+            {
+              "label": "Text"
+            },
+            {
+              "label": "Image"
+            },
+            {
+              "label": "Style"
+            }
+          ],
+          "typed": "Open Saturdays now, 8 to 2",
+          "inputLabel": "Type a new line for the shop's page",
+          "chipFigure": "Checked",
+          "chipText": "Then it's live"
         }
       }
     },
@@ -2668,12 +2592,12 @@
     {
       "type": "try-showcase",
       "title": "The editing demo videos",
-      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.",
+      "description": "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps.",
+          "description": "The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.",
           "default": true
         }
       ],
@@ -2685,7 +2609,7 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "A video is the section's one moment (STYLE-GUIDE §9.4) and starts only when the visitor presses Play.",
+        "reason": "The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.",
         "signature": null
       },
       "fixedAnchor": null,
@@ -2806,6 +2730,99 @@
           "label": "Words that open the text version of the videos' words",
           "required": true,
           "max": 40
+        },
+        {
+          "name": "example",
+          "kind": "object",
+          "label": "The before-and-after picture",
+          "help": "One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in \"Sentence that reads the whole picture\".",
+          "required": false,
+          "fields": [
+            {
+              "name": "ariaLabel",
+              "kind": "text",
+              "label": "Sentence that reads the whole picture, for screen readers",
+              "required": true,
+              "max": 400
+            },
+            {
+              "name": "shop",
+              "kind": "text",
+              "label": "Name of the made-up shop",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "beforeLabel",
+              "kind": "text",
+              "label": "Label on the first page",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "beforeLine",
+              "kind": "text",
+              "label": "Line on the first page",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "sayLabel",
+              "kind": "text",
+              "label": "Label over what the owner says",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "said",
+              "kind": "text",
+              "label": "What the owner says",
+              "required": true,
+              "max": 80
+            },
+            {
+              "name": "afterLabel",
+              "kind": "text",
+              "label": "Label on the second page",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "afterLine",
+              "kind": "text",
+              "label": "Line on the second page",
+              "required": true,
+              "max": 60
+            },
+            {
+              "name": "accessibilityCheck",
+              "kind": "text",
+              "label": "First check",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "securityCheck",
+              "kind": "text",
+              "label": "Second check",
+              "required": true,
+              "max": 40
+            },
+            {
+              "name": "liveChip",
+              "kind": "text",
+              "label": "Chip when the change is live",
+              "required": true,
+              "max": 20
+            },
+            {
+              "name": "note",
+              "kind": "text",
+              "label": "Small line under the picture",
+              "required": true,
+              "max": 80
+            }
+          ]
         }
       ],
       "example": {
@@ -2847,7 +2864,21 @@
             }
           }
         ],
-        "readLabel": "Read what happens"
+        "readLabel": "Read what happens",
+        "example": {
+          "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
+          "shop": "Corner Loaf",
+          "beforeLabel": "Before",
+          "beforeLine": "Open Saturday 8 to 12",
+          "sayLabel": "You say",
+          "said": "Change Saturday to 9 to 2.",
+          "afterLabel": "After",
+          "afterLine": "Open Saturday 9 to 2",
+          "accessibilityCheck": "Accessibility checked",
+          "securityCheck": "Security checked",
+          "liveChip": "Live",
+          "note": "Corner Loaf is a made-up shop."
+        }
       }
     },
     {
@@ -3160,13 +3191,13 @@
     },
     {
       "type": "home-about",
-      "title": "About me, in short",
-      "description": "The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.",
+      "title": "The two of us",
+      "description": "Two portraits side by side, a heading, one paragraph and a link to the About page.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Headshot on the left, words on the right (stacked on phones); the rust dot travels the ring once in view.",
+          "description": "The portraits on the left, words on the right (portraits first on phones).",
           "default": true
         }
       ],
@@ -3178,19 +3209,36 @@
       },
       "motion": {
         "entrance": "none",
-        "reason": "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the ring's dot travels once in view.",
+        "reason": "No motion here: the first screen holds this page's one moment of the two of us.",
         "signature": null
       },
       "fixedAnchor": null,
       "interactive": null,
       "fields": [
         {
-          "name": "photo",
-          "kind": "image",
-          "label": "Photo",
-          "help": "Cropped to a circle inside the logo ring.",
+          "name": "portraits",
+          "kind": "list",
+          "label": "Portraits",
+          "help": "Shown side by side, the second one a little lower.",
           "required": true,
-          "shape": "1:1"
+          "items": {
+            "min": 1,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Portrait",
+            "required": true,
+            "fields": [
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Portrait",
+                "required": true,
+                "shape": "4:5"
+              }
+            ]
+          }
         },
         {
           "name": "heading",
@@ -3229,16 +3277,133 @@
         }
       ],
       "example": {
-        "photo": {
-          "src": "/images/examples/window-light.jpg",
-          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
-        },
+        "portraits": [
+          {
+            "image": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            }
+          }
+        ],
         "heading": "Hi, I'm Grant.",
         "body": "Two sentences about who I am and why I started the business.",
         "link": {
           "label": "More about me →",
           "href": "/about"
         }
+      }
+    },
+    {
+      "type": "home-samples",
+      "title": "Sample sites on Home",
+      "description": "A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "A grid of sample pages, two across on a phone and three across on a wide screen; the whole card is one link.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "samples",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "This section has no motion of its own (STYLE-GUIDE §9.4); the cards lift a little on hover and focus.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "line",
+          "kind": "text",
+          "label": "Line under the heading",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "link",
+          "kind": "action",
+          "label": "Link to all the samples",
+          "required": true,
+          "labelMax": 40
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Sample sites",
+          "help": "The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews).",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Sample site",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Business name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "trade",
+                "kind": "text",
+                "label": "What it is, in a few words",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "href",
+                "kind": "link",
+                "label": "Sample site",
+                "required": true
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Sample sites, each with its own look.",
+        "line": "One line that says what the samples are.",
+        "link": {
+          "label": "See the sample sites →",
+          "href": "/demos"
+        },
+        "items": [
+          {
+            "name": "Example Business",
+            "trade": "A made-up trade",
+            "href": "/demos/therapy"
+          },
+          {
+            "name": "Another Business",
+            "trade": "Another made-up trade",
+            "href": "/demos/fitness"
+          }
+        ]
       }
     },
     {
@@ -3569,6 +3734,7 @@
           "name": "body",
           "kind": "text",
           "label": "Paragraph",
+          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
           "required": true,
           "max": 800
         },
@@ -3779,6 +3945,14 @@
           }
         },
         {
+          "name": "photoSlot",
+          "kind": "text",
+          "label": "Photo slot beside the list",
+          "help": "The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows.",
+          "required": false,
+          "max": 60
+        },
+        {
           "name": "quote",
           "kind": "choice",
           "label": "Client quote under the list",
@@ -3805,13 +3979,18 @@
     {
       "type": "about-intro",
       "title": "About, the short version",
-      "description": "The founder's headshot in the logo ring beside a heading and a paragraph.",
+      "description": "A photo of the people behind the business beside a heading and a paragraph: a wide photo, or one person's round photo in the logo's ring.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "The headshot on the left, the words on the right; stacked on a phone.",
+          "description": "A wide photo on the left, the words on the right; the photo above the words on a phone.",
           "default": true
+        },
+        {
+          "name": "ring",
+          "description": "One person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone.",
+          "default": false
         }
       ],
       "placement": {
@@ -3832,9 +4011,9 @@
           "name": "photo",
           "kind": "image",
           "label": "Photo",
-          "help": "Cropped to a circle inside the logo ring.",
+          "help": "A wide photo, cropped to 3:2. In the ring design, a square photo of one person, shown round.",
           "required": true,
-          "shape": "1:1"
+          "shape": "3:2"
         },
         {
           "name": "heading",
@@ -4295,6 +4474,12 @@
           "max": 60
         },
         {
+          "name": "sideBySide",
+          "kind": "boolean",
+          "label": "Screens beside the words on wide screens",
+          "required": false
+        },
+        {
           "name": "screensNote",
           "kind": "text",
           "label": "Line under the screens",
@@ -4361,6 +4546,13 @@
           "name": "sticky",
           "kind": "boolean",
           "label": "Stays under the header while scrolling",
+          "required": false
+        },
+        {
+          "name": "roomBelow",
+          "kind": "boolean",
+          "label": "Space below the links",
+          "help": "Adds breathing room before the next section, for a section that starts right under the links.",
           "required": false
         },
         {
@@ -13579,6 +13771,551 @@
         "hours": "Open every day but Tuesday.",
         "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
       }
+    },
+    {
+      "type": "apps-setup",
+      "title": "What I set up",
+      "description": "A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heading and sentence beside the list on wide screens; stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Sentence under the heading",
+          "required": true,
+          "max": 300
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Things set up",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Small heading",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "One or two sentences",
+                "required": true,
+                "max": 400
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "What I set up",
+        "intro": "One sentence on where the work happens and what the owner can expect.",
+        "items": [
+          {
+            "title": "A tool that fits how you sell",
+            "body": "What it is, in one or two plain sentences."
+          },
+          {
+            "title": "A second tool",
+            "body": "What it does for the owner, in a sentence."
+          }
+        ]
+      }
+    },
+    {
+      "type": "past-work-cards",
+      "title": "Past work cards",
+      "description": "A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Heading and line, the cards side by side, then the link.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "One line under the heading",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "cards",
+          "kind": "list",
+          "label": "Project cards",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Card",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Project",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "One sentence",
+                "required": true,
+                "max": 200
+              },
+              {
+                "name": "link",
+                "kind": "action",
+                "label": "Link",
+                "help": "Usually a project on Past work, written /past-work#name.",
+                "required": true,
+                "labelMax": 40
+              },
+              {
+                "name": "image",
+                "kind": "image",
+                "label": "Screenshot",
+                "help": "Shown at its own shape, never cropped.",
+                "required": true,
+                "shape": "16:9"
+              }
+            ]
+          }
+        },
+        {
+          "name": "more",
+          "kind": "action",
+          "label": "Link under the cards",
+          "required": true,
+          "labelMax": 40
+        }
+      ],
+      "example": {
+        "heading": "Past work",
+        "intro": "Projects I have built, in a line.",
+        "cards": [
+          {
+            "name": "A project",
+            "body": "What it does for its owner, in one sentence.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work"
+            },
+            "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            }
+          }
+        ],
+        "more": {
+          "label": "See past work →",
+          "href": "/past-work"
+        }
+      }
+    },
+    {
+      "type": "text-columns",
+      "title": "Short text columns",
+      "description": "Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Parts side by side from a tablet up, stacked on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 4,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "columns",
+          "kind": "list",
+          "label": "Parts",
+          "required": true,
+          "items": {
+            "min": 2,
+            "max": 3
+          },
+          "of": {
+            "kind": "object",
+            "label": "Part",
+            "required": true,
+            "fields": [
+              {
+                "name": "heading",
+                "kind": "text",
+                "label": "Heading",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "Paragraph",
+                "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+                "required": false,
+                "max": 400
+              },
+              {
+                "name": "inlineLink",
+                "kind": "action",
+                "label": "Link inside the paragraph",
+                "help": "Sits right after the paragraph text; anything that follows it goes in 'After the link'.",
+                "required": false,
+                "labelMax": 60
+              },
+              {
+                "name": "afterLink",
+                "kind": "text",
+                "label": "After the link",
+                "required": false,
+                "max": 40
+              },
+              {
+                "name": "steps",
+                "kind": "list",
+                "label": "Numbered items",
+                "required": false,
+                "items": {
+                  "min": 0,
+                  "max": 6
+                },
+                "of": {
+                  "kind": "object",
+                  "label": "Item",
+                  "required": true,
+                  "fields": [
+                    {
+                      "name": "lead",
+                      "kind": "text",
+                      "label": "Bold lead-in",
+                      "required": true,
+                      "max": 80
+                    },
+                    {
+                      "name": "rest",
+                      "kind": "text",
+                      "label": "Rest of the item",
+                      "required": true,
+                      "max": 200
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "more",
+                "kind": "action",
+                "label": "Link under the part",
+                "required": false,
+                "labelMax": 40
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "columns": [
+          {
+            "heading": "A first short part",
+            "body": "One or two sentences that say it plainly."
+          },
+          {
+            "heading": "A second short part",
+            "body": "One or two sentences that say it plainly.",
+            "more": {
+              "label": "See the about page →",
+              "href": "/about"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "people-pair",
+      "title": "Who does what",
+      "description": "A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Two people side by side on wide screens (up to four across), stacked on a phone; photo above name, title and words.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "people",
+          "kind": "list",
+          "label": "People",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 4
+          },
+          "of": {
+            "kind": "object",
+            "label": "Person",
+            "required": true,
+            "fields": [
+              {
+                "name": "photo",
+                "kind": "image",
+                "label": "Photo",
+                "help": "A portrait, cropped to 4:5.",
+                "required": true,
+                "shape": "4:5"
+              },
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Title",
+                "help": "It may wrap onto a second line.",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "body",
+                "kind": "text",
+                "label": "A few words",
+                "required": true,
+                "max": 400
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "Who does what",
+        "people": [
+          {
+            "photo": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "name": "First person",
+            "title": "Founder and builder",
+            "body": "A few words about what this person does and how they work with clients."
+          },
+          {
+            "photo": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "name": "Second person",
+            "title": "Designer and checker",
+            "body": "A few words about the other half of the business and what they take care of."
+          }
+        ]
+      }
+    },
+    {
+      "type": "outside-work",
+      "title": "Outside of work",
+      "description": "A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.",
+      "source": "site",
+      "variants": [
+        {
+          "name": "default",
+          "description": "Words on the left, the photo cluster on the right; the words first and the photos below on a phone.",
+          "default": true
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "compact",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "none",
+        "reason": "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.",
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Heading",
+          "required": true,
+          "max": 60
+        },
+        {
+          "name": "body",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": true,
+          "max": 800
+        },
+        {
+          "name": "cta",
+          "kind": "action",
+          "label": "Button",
+          "help": "@booking is the site's booking link.",
+          "required": false,
+          "labelMax": 60
+        },
+        {
+          "name": "wideLarge",
+          "kind": "image",
+          "label": "Wide photo, large",
+          "help": "Spans the top of the cluster.",
+          "required": true,
+          "shape": "3:2"
+        },
+        {
+          "name": "tallLarge",
+          "kind": "image",
+          "label": "Tall photo, large",
+          "help": "Bottom left of the cluster; a mood photo works well here.",
+          "required": true,
+          "shape": "4:5"
+        },
+        {
+          "name": "wideSmall",
+          "kind": "image",
+          "label": "Wide photo, small",
+          "help": "Shown small, so a small file is fine.",
+          "required": true,
+          "shape": "3:2"
+        },
+        {
+          "name": "tallSmall",
+          "kind": "image",
+          "label": "Tall photo, small",
+          "help": "Shown small, so a small file is fine.",
+          "required": true,
+          "shape": "4:5"
+        }
+      ],
+      "example": {
+        "heading": "Outside of work",
+        "body": "A short paragraph about what you do when you are not working, in your own words.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
+        "wideLarge": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "tallLarge": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "wideSmall": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        },
+        "tallSmall": {
+          "src": "/images/examples/window-light.jpg",
+          "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+        }
+      }
     }
   ],
   "collections": [
@@ -14257,7 +14994,7 @@
         }
       ],
       "colorFormat": "#rrggbb",
-      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 16 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
+      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
       "fonts": {
         "display": [
           {

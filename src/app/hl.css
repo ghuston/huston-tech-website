@@ -124,7 +124,6 @@
   --leading-compact: 1.45;
   --leading-head: 1.1;
   --leading-hero: 1.08;
-  --leading-pill: 1.2;
   --leading-fine: 1.3;
   --leading-blurb: 1.4;
   --leading-copy: 1.5;
@@ -164,10 +163,9 @@
   --aspect-photo-4-3: 4 / 3;
   --aspect-photo-4-5: 4 / 5;
 
-  /* Breakpoints: split (two columns), track (the check track runs sideways), hero-wide (the hero headline stays on one line). */
+  /* Breakpoints: split (two columns), track (the check track runs sideways). */
   --breakpoint-split: 900px;
   --breakpoint-track: 1200px;
-  --breakpoint-hero-wide: 1101px;
 
   /* Offsets in em and %: mt-dot (the bullet), mt-hero-nudge, -left-quote-x and -top-quote-y (the quote mark),
      inset-headshot-gap and size-headshot (the About ring). */
@@ -433,10 +431,12 @@
   }
 
   /* §2 glows: radial gradients on a positioned, non-interactive element. No images, no blur filter. Place one
-     per seam by giving it absolute offsets; scale is 55% on phones. */
+     per seam by giving it absolute offsets; scale is 55% on phones. A glow always paints behind the words and pictures of
+     every section (z-index -1 inside the stacking context of the page's main, SiteChrome and BlockRenderer), so one that
+     reaches into the section above never dims it. */
   .hl-glow {
     position: absolute;
-    z-index: 0;
+    z-index: -1;
     border-radius: 50%;
     pointer-events: none;
   }
@@ -471,7 +471,33 @@
   .hl-glow-closing {
     top: -260px;
     left: 50%;
-    margin-left: -650px;
+    margin-left: calc(-650px * var(--hl-glow-scale));
+  }
+
+  /* A glow drawn inside a box that paints its own background (the dark video and audio frames) stays above that background. */
+  [class*="bg-"] > .hl-glow {
+    z-index: 0;
+  }
+
+  /* The closing call's glow layer (ClosingCta): it starts on the seam above the section, ends where the section ends and fades
+     out over its last stretch, so the glow never meets the footer in a straight line. */
+  .hl-closing-glow {
+    position: absolute;
+    z-index: -1;
+    top: -260px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 160px), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 160px), transparent);
+  }
+
+  @media (min-width: 768px) {
+    .hl-closing-glow {
+      top: -450px;
+    }
   }
 
   /* §4 fading dividers: how lists of ideas are separated (no boxes). */
@@ -513,29 +539,12 @@
     z-index: 2;
   }
 
-  /* The stage is a fixed 477 × 600 box, so nothing shifts when the cards animate (CLS 0). */
-  .hl-stage {
-    position: relative;
-    height: 600px;
-    perspective: 1300px;
-  }
-
-  .hl-stack {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-
-  .hl-ringbg {
-    position: absolute;
-    z-index: -1;
-    width: 640px;
-    height: 640px;
-    left: 50%;
-    top: 50%;
-    margin: -320px 0 0 -320px;
-    pointer-events: none;
+  @media (max-width: 1100px) {
+    .hl-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 40px;
+    }
   }
 
   .hl-ring-r {
@@ -547,6 +556,7 @@
     fill: var(--hl-rust);
   }
 
+  /* A catalog card (CatalogCard) keeps this base look; its own utilities set the position. */
   .hl-card {
     position: absolute;
     background: var(--hl-white);
@@ -560,158 +570,6 @@
 
   .hl-card b {
     font-weight: 600;
-  }
-
-  .hl-tag {
-    display: inline-block;
-    margin-bottom: 9px;
-    padding: 5px 9px;
-    border-radius: 999px;
-    background: var(--hl-tint);
-    color: var(--hl-green);
-    font: 600 12px/1 var(--font-ui);
-  }
-
-  .hl-row {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .hl-row span {
-    white-space: nowrap;
-  }
-
-  .hl-muted {
-    color: var(--hl-ink-2);
-  }
-
-  /* The Revision 8 cards (docs/website-rev8.md B1 §1): the spoken note, the brief and the rule behind; the owner's
-     board in front. Positions are in the 477 × 600 stage, from the desktop mockup. */
-  .hl-c-say {
-    left: -20px;
-    top: 6px;
-    width: 270px;
-    padding: 14px 14px 16px;
-    transform: translateZ(-30px) rotate(-4deg);
-  }
-
-  .hl-say-bubble {
-    padding: 11px 13px;
-    border-radius: 14px 14px 4px 14px;
-    background: var(--hl-ink);
-    color: var(--hl-silver);
-    font-size: 14px;
-  }
-
-  .hl-c-brief {
-    left: 200px;
-    top: 400px;
-    width: 270px;
-    padding: 14px 14px 12px;
-    transform: translateZ(-10px) rotate(3deg);
-  }
-
-  .hl-c-rule {
-    left: -26px;
-    top: 478px;
-    width: 290px;
-    padding: 14px 14px 12px;
-    transform: translateZ(-20px) rotate(-2.5deg);
-  }
-
-  .hl-c-board {
-    left: 88px;
-    top: 132px;
-    z-index: 2;
-    width: 300px;
-    padding: 14px;
-    border-radius: var(--radius-panel);
-    transform: translateZ(30px);
-  }
-
-  .hl-board-h {
-    padding: 2px 4px 10px;
-    font: 600 15px/1 var(--font-ui);
-  }
-
-  .hl-board-rows {
-    overflow: hidden;
-    border: 1px solid var(--hl-line);
-    border-radius: 12px;
-  }
-
-  .hl-board-rows li {
-    position: relative;
-    display: flex;
-    gap: 10px;
-    justify-content: space-between;
-    padding: 10px 12px;
-    color: var(--hl-ink-2);
-  }
-
-  .hl-board-rows li + li {
-    border-top: 1px solid var(--hl-line);
-  }
-
-  .hl-board-rows b {
-    color: var(--hl-ink);
-  }
-
-  .hl-board-status {
-    white-space: nowrap;
-  }
-
-  /* The new follow-up: its tint sits on a pseudo-element so it can fade in on its own (§9.4). */
-  .hl-board-rows .hl-row-new {
-    color: var(--hl-ink);
-  }
-
-  .hl-row-new::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--hl-tint);
-  }
-
-  .hl-row-new .hl-board-status {
-    color: var(--hl-green);
-    font-weight: 600;
-  }
-
-  .hl-chip {
-    position: absolute;
-    left: -34px;
-    top: 340px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 1px solid rgba(41, 51, 45, 0.1);
-    border-radius: 12px;
-    background: var(--hl-white);
-    box-shadow: var(--shadow-chip);
-    color: var(--hl-ink-2);
-    font: 400 12px/1.3 var(--font-text);
-    white-space: nowrap;
-    transform: translateZ(60px);
-  }
-
-  .hl-chip b {
-    display: block;
-    color: var(--hl-ink);
-    font: 600 14px/1.2 var(--font-ui);
-  }
-
-  .hl-chip i {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--hl-green);
   }
 
   /* The message bubble in "What I'm installing now": what the owner says, on the right. */
@@ -907,6 +765,75 @@
     font-style: normal;
     overflow-wrap: anywhere;
   }
+
+  /* Home sample cards: the picture lifts 2px on hover and focus (the compact-door lift, §9.1 #8). */
+  .hl-sample-pic {
+    transition: transform var(--duration-feedback) var(--hl-ease);
+  }
+
+  .hl-sample:is(:hover, :has(.hl-sample-link:focus-visible)) .hl-sample-pic {
+    transform: translateY(-2px);
+  }
+
+  /* The name's link covers the whole card, so the card is the tap target. Its focus ring is drawn around the card. */
+  .hl-sample-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .hl-sample-link:focus-visible {
+    outline: none;
+  }
+
+  .hl-sample-link:focus-visible::after {
+    outline: 2px solid var(--hl-rust);
+    outline-offset: 4px;
+  }
+
+  /* The editing demo with its before-and-after picture (EditExample): the picture follows the heading on a phone; from 768px
+     it sits beside the line and the steps under the videos. The areas only move the boxes; the HTML order is the phone order. */
+  .hl-ex-bubble {
+    border-radius: var(--radius-card) var(--radius-card) 4px var(--radius-card);
+  }
+
+  @media (min-width: 768px) {
+    .hl-try-ex {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      grid-template-areas: "head head" "vids vids" "text pic";
+      column-gap: 40px;
+    }
+
+    .hl-try-ex > .hl-try-head {
+      grid-area: head;
+    }
+
+    .hl-try-ex > .hl-try-vids {
+      grid-area: vids;
+      min-width: 0;
+    }
+
+    .hl-try-ex > .hl-try-text {
+      grid-area: text;
+      align-self: center;
+    }
+
+    .hl-try-ex > .hl-try-pic {
+      grid-area: pic;
+      align-self: center;
+      margin-top: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hl-try-ex {
+      grid-template-columns: minmax(0, 1fr) 23rem;
+      column-gap: 64px;
+    }
+  }
+
 }
 
 /* Phones: the doors stack and do not swing (§7.8, §10). */
@@ -940,36 +867,6 @@
   }
 }
 
-/* Rotation lives inside `transform` (not the separate `rotate` property): the build's CSS optimizer drops `rotate`
-   when it sits beside `transform`. */
-@keyframes hl-fan1 {
-  from {
-    opacity: 0;
-    transform: translate3d(110px, 150px, -30px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-fan2 {
-  from {
-    opacity: 0;
-    transform: translate3d(140px, -220px, -20px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-fan3 {
-  from {
-    opacity: 0;
-    transform: translate3d(-60px, -160px, -10px) scale(0.9) rotate(0deg);
-  }
-}
-
-@keyframes hl-pop {
-  from {
-    opacity: 0;
-    transform: translateZ(60px) scale(0.9);
-  }
-}
-
 @keyframes hl-orbit {
   from {
     transform: rotate(-250deg);
@@ -990,44 +887,8 @@
   }
 }
 
-/* The order (§9.4): the "You say" card, the highlighted row, the brief, the rule, the chip. */
-.hl-c-say {
-  animation: hl-fan1 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-say) both;
-}
-
-.hl-row-new::before {
-  animation: hl-fade var(--duration-fade-in) ease-out var(--delay-row) both;
-}
-
-.hl-c-brief {
-  animation: hl-fan3 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-brief) both;
-}
-
-.hl-c-rule {
-  animation: hl-fan2 var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-rule) both;
-}
-
-.hl-chip {
-  animation: hl-pop var(--duration-pop) ease-out var(--delay-chip) both;
-}
-
 .hl-orbit {
   animation: hl-orbit var(--duration-orbit) cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay-orbit) both;
-}
-
-/* Hover drift: the back cards move apart a little. Mouse only; the tilt itself is StackTilt. */
-@media (hover: hover) and (pointer: fine) {
-  .hl-stage:hover .hl-c-say {
-    translate: -8px -8px;
-  }
-
-  .hl-stage:hover .hl-c-brief {
-    translate: 10px 8px;
-  }
-
-  .hl-stage:hover .hl-c-rule {
-    translate: -8px 10px;
-  }
 }
 
 /* ---- Revision 8 section motion (§9.4): one moment per section, played once ----
@@ -1077,6 +938,13 @@
 @keyframes hl-tick-draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hl-ex-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
@@ -1169,6 +1037,46 @@
   .hl-about-ring[data-played] .hl-about-dot {
     animation: hl-orbit var(--duration-orbit) cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay-about-orbit) both;
   }
+
+  /* The before-and-after picture (EditExample): said, then the page after, then each check drawn, then the Live chip. The page
+     before never moves. Only transform, opacity and stroke-dashoffset animate. */
+  html.js .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"]) {
+    opacity: 0;
+  }
+
+  .hl-ex[data-played] [data-ex="say"] {
+    animation: hl-ex-in var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-say) both;
+  }
+
+  .hl-ex[data-played] [data-ex="after"] {
+    animation: hl-ex-in var(--duration-fan) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-ex-after) both;
+  }
+
+  .hl-ex [data-ex="check"]:nth-of-type(1) {
+    --hl-ex-delay: var(--delay-ex-check-1);
+  }
+
+  .hl-ex [data-ex="check"]:nth-of-type(2) {
+    --hl-ex-delay: var(--delay-ex-check-2);
+  }
+
+  .hl-ex[data-played] [data-ex="check"] {
+    animation: hl-fade var(--duration-fade-in) ease-out var(--hl-ex-delay) both;
+  }
+
+  .hl-ex[data-played] [data-ex="check"] [data-tick] {
+    stroke-dasharray: 1;
+    animation: hl-tick-draw var(--duration-tick-pairs) ease-out calc(var(--hl-ex-delay) + var(--duration-pop)) both;
+  }
+
+  html.js .hl-ex:not([data-played]) [data-ex="check"] [data-tick] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .hl-ex[data-played] [data-ex="live"] {
+    animation: hl-chip-in var(--duration-pop) ease-out var(--delay-ex-live) both;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 1200px) {
@@ -1192,6 +1100,12 @@
   }
 }
 
+@keyframes hl-failsafe-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes hl-failsafe-rest {
   to {
     transform: none;
@@ -1202,8 +1116,13 @@
   html.js:not(.hl-live) .hl-pairs:not([data-played]) :is(.hl-bubble, [data-tick]),
   html.js:not(.hl-live) .hl-track:not([data-played]) [data-tick],
   html.js:not(.hl-live) .hl-chips:not([data-played]) [data-chip],
+  html.js:not(.hl-live) .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"]),
   html.js:not(.hl-live) .hl-art-draw:not([data-played]) [data-draw] {
     animation: hl-failsafe-fade 0s var(--delay-failsafe) forwards;
+  }
+
+  html.js:not(.hl-live) .hl-ex:not([data-played]) [data-ex="check"] [data-tick] {
+    animation: hl-failsafe-tick 0s var(--delay-failsafe) forwards;
   }
 
   html.js:not(.hl-live) .hl-track:not([data-played]) .hl-track-run,
@@ -1217,6 +1136,7 @@
   html.js .hl-pairs:not([data-played]) :is(.hl-bubble, [data-tick]),
   html.js .hl-track:not([data-played]) [data-tick],
   html.js .hl-chips:not([data-played]) [data-chip],
+  html.js .hl-ex:not([data-played]) :is([data-ex="say"], [data-ex="after"], [data-ex="check"], [data-ex="live"], [data-tick]),
   html.js .hl-art-draw:not([data-played]) [data-draw] {
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
@@ -1275,103 +1195,6 @@
 
   .hl-art-draw[data-played] [data-draw="fill"] {
     animation: hl-art-fade var(--duration-fade-in) ease-out var(--delay-art-fill) both;
-  }
-}
-
-/* ---- Home responsive (§10) ---- */
-@media (max-width: 1100px) {
-  .hl-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 40px;
-  }
-
-  .hl-stage {
-    width: 478px;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-}
-
-/* Phones (§9.4): the stack stays overlapped, in a fixed 350 × 580 stage (CLS 0), with the fan-out but no tilt and no
-   3D. Positions from the phone mockup. Below 390px the whole stack scales down in steps (--hl-stack-scale) and the
-   stage shrinks with it, so every card fits from 320px up and the stage's size is still fixed per width. StackTilt
-   never attaches on touch; `!important` also beats its inline style in a narrow desktop window. */
-@media (max-width: 767px) {
-  .hl-stage {
-    --hl-stack-scale: 1;
-    width: calc(350px * var(--hl-stack-scale));
-    height: calc(580px * var(--hl-stack-scale));
-    perspective: none;
-  }
-
-  .hl-stack {
-    right: auto;
-    bottom: auto;
-    width: 350px;
-    height: 580px;
-    transform: scale(var(--hl-stack-scale)) !important;
-    transform-origin: 0 0;
-    transform-style: flat;
-  }
-
-  .hl-c-say {
-    left: 0;
-    top: 0;
-    width: 250px;
-  }
-
-  .hl-c-board {
-    left: 36px;
-    top: 112px;
-    width: 290px;
-  }
-
-  .hl-chip {
-    left: 0;
-    top: 318px;
-  }
-
-  .hl-c-brief {
-    left: 106px;
-    top: 384px;
-    width: 244px;
-  }
-
-  /* 20px lower than the phone mockup, so the brief's two-line note no longer covers this card's tag. */
-  .hl-c-rule {
-    left: 0;
-    top: 494px;
-    width: 256px;
-  }
-
-  .hl-ringbg {
-    left: auto;
-    right: -110px;
-    top: -50px;
-    width: 440px;
-    height: 440px;
-    margin: 0;
-  }
-}
-
-/* Each step fits the stage inside the 20px gutters: 350 × 0.94 = 329 (from 369px), × 0.88 = 308 (from 348px),
-   × 0.8 = 280 (from 320px). */
-@media (max-width: 389px) {
-  .hl-stage {
-    --hl-stack-scale: 0.94;
-  }
-}
-
-@media (max-width: 368px) {
-  .hl-stage {
-    --hl-stack-scale: 0.88;
-  }
-}
-
-@media (max-width: 347px) {
-  .hl-stage {
-    --hl-stack-scale: 0.8;
   }
 }
 
@@ -1573,4 +1396,396 @@
 main:has([data-block="demos-index"]) [data-block="text-section"] {
   position: relative;
   z-index: 1;
+}
+
+/* ---- Home first screen, December refresh: the editor at work on a stand-in shop ("Try it here") ----
+   A fixed 340 × 520 drawing, scaled by --s (so the stage's size is fixed per width, CLS 0). It plays once on load, in
+   order: the page, the ring around the tapped headline, "Tap", the sheet, the typed line, the line on the page, the chip.
+   CSS only, `both` fill, so no script can leave it hidden; reduced motion switches every animation off and the end state
+   (everything shown) is the resting design. Only transform, opacity and stroke-dashoffset move. */
+.hl-hero-grid > .hl-try-stage {
+  justify-self: center;
+}
+
+.hl-try-stage {
+  --s: 1;
+  position: relative;
+  width: calc(340px * var(--s));
+  height: calc(520px * var(--s));
+}
+
+.hl-try-ring {
+  position: absolute;
+  z-index: -1;
+  right: -110px;
+  top: -50px;
+  width: 440px;
+  height: 440px;
+  pointer-events: none;
+}
+
+.hl-try-stack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 520px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  font: 400 13px/1.4 var(--font-text);
+  color: var(--hl-ink);
+}
+
+.hl-try-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 388px;
+  padding: 12px 16px;
+  background: var(--hl-white);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.hl-try-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.hl-try-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-rust);
+}
+
+.hl-try-bar b {
+  font: 600 14px/1 var(--font-ui);
+}
+
+.hl-try-art {
+  display: block;
+  width: 100%;
+  height: 84px;
+  border-radius: var(--radius-btn);
+}
+
+.hl-try-art-bg {
+  fill: var(--hl-tint);
+}
+
+.hl-try-loaf {
+  fill: var(--hl-rust);
+  opacity: 0.85;
+}
+
+.hl-try-loaf-2 {
+  fill: var(--hl-green);
+  opacity: 0.8;
+}
+
+.hl-try-headline {
+  position: relative;
+  margin: 14px -4px 0;
+  padding: 8px 8px 9px;
+}
+
+.hl-try-headline p {
+  font: 700 24px/1.08 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+
+.hl-try-tapring {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--hl-rust);
+  border-radius: var(--radius-card);
+}
+
+.hl-try-tap {
+  position: absolute;
+  right: -2px;
+  bottom: -15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 999px;
+  background: var(--hl-ink);
+  color: var(--hl-silver);
+  font: 600 13px/1 var(--font-ui);
+}
+
+.hl-try-tap i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-silver);
+}
+
+.hl-try-hours {
+  margin-top: 26px;
+  font: 500 13px/1.3 var(--font-text);
+  color: var(--hl-green);
+}
+
+.hl-try-lines {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.hl-try-lines span {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--hl-tint);
+}
+
+.hl-try-lines span + span {
+  width: 62%;
+}
+
+.hl-try-sheet {
+  position: absolute;
+  left: 66px;
+  top: 316px;
+  z-index: 2;
+  width: 274px;
+  padding: 12px;
+  background: var(--hl-white);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.hl-try-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hl-try-tile {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 4px 8px;
+  border: 1px solid var(--hl-line);
+  border-radius: var(--radius-btn);
+  color: var(--hl-ink-2);
+  font: 600 12px/1 var(--font-ui);
+}
+
+.hl-try-tile-on {
+  border-color: var(--hl-green);
+  background: var(--hl-tint);
+  color: var(--hl-ink);
+}
+
+.hl-try-glyph {
+  width: 20px;
+  height: 20px;
+}
+
+.hl-try-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--hl-green);
+  border-radius: var(--radius-btn);
+  font: 500 13px/1.2 var(--font-text);
+}
+
+/* A hidden copy of the typed words: it gives the typing cover and the caret their width, and draws nothing itself (the
+   input below shows the words). Above the input so the cover hides the input's words while the line is typed; taps go
+   through it to the input. */
+.hl-try-typed {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The real field (TryToy), drawn where the typed words were: its words sit exactly on the hidden copy's. It reaches 10px
+   above and below the drawn box, so it stays a 44px target at the smallest scale (0.8). Its font is 16px, shrunk to the
+   drawing's 13px, so a phone does not zoom in when it is tapped. */
+.hl-try-entry {
+  --try-entry-k: 0.8125;
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: calc(100% / var(--try-entry-k));
+  height: calc((100% + 20px) / var(--try-entry-k));
+  margin: 0;
+  padding: 0 calc(12px / var(--try-entry-k));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 16px/1.2 var(--font-text);
+  caret-color: var(--hl-rust);
+  transform: scale(var(--try-entry-k));
+  transform-origin: 0 0;
+  appearance: none;
+}
+
+/* The focus ring goes on the drawn box, not on the taller field. */
+@supports selector(:has(*)) {
+  .hl-try-entry:focus-visible {
+    outline: none;
+  }
+
+  .hl-try-input:has(.hl-try-entry:focus-visible) {
+    outline: 2px solid var(--hl-rust);
+    outline-offset: 3px;
+  }
+}
+
+.hl-try-input:focus-within .hl-try-caret {
+  visibility: hidden;
+}
+
+.hl-try-cover {
+  position: absolute;
+  inset: -2px -3px;
+  background: var(--hl-white);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+.hl-try-caret {
+  flex: none;
+  pointer-events: none;
+  width: 2px;
+  height: 16px;
+  margin-left: 2px;
+  background: var(--hl-rust);
+}
+
+.hl-try-chip {
+  position: absolute;
+  left: 4px;
+  top: 458px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--hl-line);
+  border-radius: 12px;
+  background: var(--hl-white);
+  box-shadow: var(--shadow-chip);
+  color: var(--hl-ink-2);
+  font: 400 12px/1.3 var(--font-text);
+  white-space: nowrap;
+}
+
+.hl-try-chip b {
+  display: block;
+  color: var(--hl-ink);
+  font: 600 14px/1.2 var(--font-ui);
+}
+
+.hl-try-chip i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hl-green);
+}
+
+@keyframes hl-try-tap {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes hl-try-ring {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hl-try-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes hl-try-cover-in {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+.hl-try-page {
+  animation: hl-rise var(--duration-rise) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay-try-page) both;
+}
+
+.hl-try-tapring {
+  animation: hl-try-ring var(--duration-try-ring) ease-out var(--delay-try-ring) both;
+}
+
+.hl-try-tap {
+  animation: hl-try-tap var(--duration-pop) ease-out var(--delay-try-tap) both;
+}
+
+.hl-try-sheet {
+  animation: hl-try-sheet var(--duration-slide) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay-try-sheet) both;
+}
+
+.hl-try-cover {
+  animation: hl-try-cover-in var(--duration-try-type) steps(26, end) var(--delay-try-type) backwards;
+}
+
+.hl-try-hours {
+  animation: hl-fade var(--duration-fade-in) ease-out var(--delay-try-hours) both;
+}
+
+.hl-try-chip {
+  animation: hl-fade var(--duration-pop) ease-out var(--delay-try-chip) both;
+}
+
+@media (min-width: 768px) {
+  .hl-try-stage {
+    --s: 1.2;
+  }
+
+  .hl-try-ring {
+    right: auto;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    margin: -320px 0 0 -320px;
+  }
+}
+
+@media (max-width: 389px) {
+  .hl-try-stage {
+    --s: 0.94;
+  }
+}
+
+@media (max-width: 368px) {
+  .hl-try-stage {
+    --s: 0.88;
+  }
+}
+
+@media (max-width: 347px) {
+  .hl-try-stage {
+    --s: 0.8;
+  }
 }

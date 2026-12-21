@@ -165,13 +165,14 @@ Each section below is one block you can place on a page. The list says what each
 - **Events**: The upcoming events from your Events collection, soonest first, each with its day, time, place and a short description. Events that have passed leave the list when the site is next published. Add events in the collection; this block shows them. (You can choose a look: **list**, one row per event, divided by soft lines, with its day and time above its name, place and description; **cards**, the events are cards in a grid, each with its day and time, name, place and description.)
 - **The top of the page**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
-- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, one line of reassurance, the call button with a link beside it, and the card stack on the right.
+- **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.
 - **What I'm installing now**: A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.
 - **The two doors**: Two ways to start, one card each: the offer's name, a line and a button. "Say hello" in the menu lands here.
-- **The editing demo videos**: A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script.
+- **The editing demo videos**: A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.
 - **Why hire me**: A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.
 - **Client proof**: A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
-- **About me, in short**: The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.
+- **The two of us**: Two portraits side by side, a heading, one paragraph and a link to the About page.
+- **Sample sites on Home**: A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.
 - **The contact form and booking**: The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.
 - **What happens next**: A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.
 - **The privacy statement**: The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
@@ -179,7 +180,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Text section**: A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.
 - **Text section, several paragraphs**: A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.
 - **Dotted list section**: A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.
-- **About, the short version**: The founder's headshot in the logo ring beside a heading and a paragraph.
+- **About, the short version**: A photo of the people behind the business beside a heading and a paragraph: a wide photo, or one person's round photo in the logo's ring. (You can choose a look: **default**, a wide photo on the left, the words on the right; the photo above the words on a phone; **ring**, one person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone.)
 - **Text beside a drawing**: A heading and a paragraph with one of the site's line drawings beside it (under it on a phone), drawn once as it comes into view.
 - **The three steps in full**: The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 - **Numbered list section**: A heading and a numbered list, each item starting with a bold lead-in.
@@ -256,6 +257,11 @@ Each section below is one block you can place on a page. The list says what each
 - **Bakery who bakes**: Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).
 - **Bakery questions**: Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
 - **Bakery footer**: The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+- **What I set up**: A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.
+- **Past work cards**: A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.
+- **Short text columns**: Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.
+- **Who does what**: A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.
+- **Outside of work**: A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.
 <!-- blocks:end -->
 
 ## Lane 2: Do it yourself once it is built

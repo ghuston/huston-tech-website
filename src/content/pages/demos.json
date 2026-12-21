@@ -3,6 +3,14 @@
   "title": "Sample Websites for Small Businesses | Huston Logic",
   "description": "Sample websites for made-up businesses, each with its own look and words, and each one editable in the demo. Built by Huston Logic to show how I work.",
   "status": "live",
+  "menu": {
+    "label": "Sample sites",
+    "order": 3,
+    "places": [
+      "header",
+      "footer"
+    ]
+  },
   "blocks": [
     {
       "type": "page-hero",

@@ -49,6 +49,7 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   { fg: "ink2", bg: "tint", min: 4.5, where: "a team member's initials on the tint panel (no photo)" },
   { fg: "ink", bg: "tint", min: 4.5, where: "text on the tint panels of the booking flow (the session picker, the gift certificate field, the summary)" },
   { fg: "white", bg: "ink", min: 4.5, where: "skip link text" },
+  { fg: "white", bg: "green", min: 4.5, where: "the After label and the Live chip in the editing demo's before-and-after picture" },
   { fg: "rust", bg: "silver", min: 4.5, where: "error message text on the page background" },
   { fg: "rust", bg: "white", min: 4.5, where: "error message text inside the white contact form panel" },
   { fg: "rust", bg: "silver", min: 3, where: "keyboard focus ring on the page background" },

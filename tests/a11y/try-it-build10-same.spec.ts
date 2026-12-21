@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, headline, HEADLINE_RAW, isTouch, OTHER_PAGE, openSheet, sheet, startWords, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, headline, HEADLINE_RAW, isTouch, OTHER_PAGE, openSheet, sheet, startWords, watch, webkitHeaders, sampleHeadline } from "./edit-sheet-support";
 
 // Try-it mode, build 10 (PR C) at 390 wide, no sign-in: "just this one, or everywhere" reads the build's own page files in the browser,
 // the medium sample says its reach and switches it, and the request step has the optional note. Nothing is sent or saved.
@@ -102,7 +102,7 @@ test.describe("the demo's everywhere, reach and note, at 390 wide", () => {
     await axeClean(page);
     await activate(page, say.getByRole("button", { name: "Build", exact: true }), touch);
     await expect(page.locator("dialog.sheet")).toBeHidden();
-    await expect(headline(page)).toHaveText("Welcome. Glad you're here.");
+    await expect(sampleHeadline(page)).toHaveText("Welcome. Glad you're here.");
     expectNoWrites(seen);
   });
 

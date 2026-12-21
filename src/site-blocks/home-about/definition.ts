@@ -2,11 +2,18 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeAboutDefinition = defineBlock({
   type: "home-about",
-  title: "About me, in short",
-  description: "The owner's headshot inside the logo ring, a heading, one paragraph and a link to the About page.",
+  title: "The two of us",
+  description: "Two portraits side by side, a heading, one paragraph and a link to the About page.",
   source: "site",
   fields: {
-    photo: { kind: "image", shape: "1:1", label: "Photo", help: "Cropped to a circle inside the logo ring." },
+    portraits: {
+      kind: "list",
+      label: "Portraits",
+      min: 1,
+      max: 2,
+      help: "Shown side by side, the second one a little lower.",
+      of: { kind: "object", label: "Portrait", fields: { image: { kind: "image", shape: "4:5", label: "Portrait" } } },
+    },
     heading: { kind: "text", label: "Heading", max: 60 },
     body: { kind: "text", label: "Paragraph", max: 400 },
     link: {
@@ -18,11 +25,14 @@ export const homeAboutDefinition = defineBlock({
       },
     },
   },
-  variants: [{ name: "default", description: "Headshot on the left, words on the right (stacked on phones); the rust dot travels the ring once in view." }],
+  variants: [{ name: "default", description: "The portraits on the left, words on the right (portraits first on phones)." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "teaser", plainWrapper: true },
-  motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the ring's dot travels once in view." },
+  motion: { entrance: "none", reason: "No motion here: the first screen holds this page's one moment of the two of us." },
   example: {
-    photo: { src: "/images/examples/window-light.jpg", alt: "Abstract still life: a round stool and a plant pot beneath a bright window" },
+    portraits: [
+      { image: { src: "/images/examples/window-light.jpg", alt: "Abstract still life: a round stool and a plant pot beneath a bright window" } },
+      { image: { src: "/images/examples/window-light.jpg", alt: "Abstract still life: a round stool and a plant pot beneath a bright window" } },
+    ],
     heading: "Hi, I'm Grant.",
     body: "Two sentences about who I am and why I started the business.",
     link: { label: "More about me →", href: "/about" },

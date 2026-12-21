@@ -8,6 +8,7 @@ export const sectionNavDefinition = defineBlock({
   fields: {
     label: { kind: "text", label: "Name of the navigation, for screen readers", max: 40, editInPlace: false },
     sticky: { kind: "boolean", label: "Stays under the header while scrolling", required: false },
+    roomBelow: { kind: "boolean", label: "Space below the links", required: false, help: "Adds breathing room before the next section, for a section that starts right under the links." },
     items: {
       kind: "list",
       label: "Links",

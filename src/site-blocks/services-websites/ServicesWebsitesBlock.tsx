@@ -24,25 +24,31 @@ export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps
             ))}
           </div>
         </ArtAside>
-        <h3 className="font-ui text-head font-bold leading-tight tracking-head mt-10" {...field("/includesHeading")}>
-          <Text>{content.includesHeading}</Text>
-        </h3>
-        <DotList items={content.includes.map((item) => item.text)} pointer="/includes" itemField="/text" className="mt-5 max-w-measure" />
-        <div className="mt-8 max-w-measure space-y-4 text-control leading-list">
-          {content.details.map((detail, index) => (
-            <p key={index} {...field(`/details/${index}/text`)}>
-              <Text>{detail.text}</Text>
-            </p>
-          ))}
+        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
+          <div>
+            <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field("/includesHeading")}>
+              <Text>{content.includesHeading}</Text>
+            </h3>
+            <DotList items={content.includes.map((item) => item.text)} pointer="/includes" itemField="/text" className="mt-5 max-w-measure" />
+          </div>
+          <div className="max-w-measure md:pt-1">
+            <div className="space-y-4 text-control leading-list">
+              {content.details.map((detail, index) => (
+                <p key={index} {...field(`/details/${index}/text`)}>
+                  <Text>{detail.text}</Text>
+                </p>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Button href={content.cta.href} mark={field("/cta/label")}>{content.cta.label}</Button>
+            </div>
+            {content.samples ? (
+              <p className="mt-5">
+                <ActionLink action={content.samples} fallback="link" mark={field("/samples/label")} />
+              </p>
+            ) : null}
+          </div>
         </div>
-        <div className="mt-8">
-          <Button href={content.cta.href} mark={field("/cta/label")}>{content.cta.label}</Button>
-        </div>
-        {content.samples ? (
-          <p className="mt-5">
-            <ActionLink action={content.samples} fallback="link" mark={field("/samples/label")} />
-          </p>
-        ) : null}
       </Container>
     </section>
   );

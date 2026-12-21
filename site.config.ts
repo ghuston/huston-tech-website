@@ -17,7 +17,7 @@ export const siteConfig = {
     tagline: "Personal websites and software.",
     /** The positioning line. Feeds the JSON-LD description. */
     oneLiner:
-      "I build websites and AI-run systems for small businesses, starting with sales follow-up you run by talking. Checked the way a big software team would. Handed over whenever you ask.",
+      "I build your website fast with AI, and you change it yourself by tapping or talking. Hosted and looked after by two real people.",
     copyrightYear: 2026,
     // The site notice's last day (src/content/notice.json) is judged in this IANA time zone at build time. The business's
     // other details (email, socials) are in src/content/business.json.

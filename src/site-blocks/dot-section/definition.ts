@@ -10,6 +10,7 @@ export const dotSectionDefinition = defineBlock({
     divider: { kind: "boolean", label: "Fading line above the heading", required: false },
     intro: { kind: "text", label: "Sentence above the list", max: 300, required: false, help: "Framework words ({stepsList} and the like) are filled in from the site settings." },
     items: { kind: "list", label: "List items", min: 1, max: 12, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Words", max: 700 } } } },
+    photoSlot: { kind: "text", label: "Photo slot beside the list", max: 60, required: false, editInPlace: false, help: "The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows." },
     quote: { kind: "choice", label: "Client quote under the list", options: ["home", "past-work", "services", "about"], required: false, help: "The first approved testimonial placed on that page." },
   },
   variants: [{ name: "default", description: "Heading, the sentence, the dotted list and the quote." }],

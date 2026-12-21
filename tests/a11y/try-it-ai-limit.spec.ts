@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
-import { activate, axeClean, expectShortened, headline, isTouch, openSheet, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectShortened, headline, isTouch, openSheet, sampleHeadline, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode with the demo AI on (2026-12-20): the line is live with a note that says what the demo is; once this visitor's or the
 // site's asks are used up, or the demo's AI does not answer, the line greys out and says so, and the sample asks still play in the tab.
@@ -39,9 +39,9 @@ async function aiOn(page: Page, status: Status, answer?: Record<string, unknown>
   return posts;
 }
 
-/** A sample still plays: it changes the headline in this tab and sends nothing to the demo's route. */
+/** A sample still plays: it changes the heading the demo's samples change (SAMPLE_HEADLINE) in this tab and sends nothing to the demo's route. */
 async function samplePlays(page: Page, posts: Record<string, unknown>[], touch: boolean, before: number): Promise<void> {
-  const hero = headline(page);
+  const hero = sampleHeadline(page);
   const original = await hero.innerText();
   const dlg = await openSheet(page, hero, touch);
   await activate(page, dlg.getByRole("button", { name: /^Make this headline shorter/ }), touch);

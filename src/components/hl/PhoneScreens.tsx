@@ -32,7 +32,7 @@ export function PhoneScreens({
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0"
+        className="-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-12 -mb-10 md:mx-0 md:overflow-visible md:px-0"
       >
         <ul
           className={`flex w-max gap-3.5 md:gap-4 ${fluid ? "xl:grid xl:w-full xl:auto-cols-fr xl:grid-flow-col" : ""}`}

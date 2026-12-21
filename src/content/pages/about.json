@@ -1,11 +1,11 @@
 {
   "path": "/about",
-  "title": "About Grant Huston | Huston Logic",
-  "description": "Grant Huston builds websites and AI-run systems for small businesses, checked the way a big software team would. One person, from the first call to the handoff.",
+  "title": "About Grant and Anaise Huston | Huston Logic",
+  "description": "Huston Logic is two people. Grant Huston builds the websites, the software and the business apps. Anaise Huston does design, ads and quality checks. A couple helping small businesses.",
   "status": "live",
   "menu": {
     "label": "About",
-    "order": 5,
+    "order": 7,
     "places": [
       "header",
       "footer"
@@ -16,8 +16,8 @@
       "type": "page-hero",
       "content": {
         "eyebrow": "About",
-        "title": "Hi, I'm Grant. I like messy problems.",
-        "intro": "Specifically, the kind that live between your website, your inbox and your spreadsheet."
+        "title": "Hi, we're Grant and Anaise.",
+        "intro": "The technical side of your business, handled by people you can actually reach."
       }
     },
     {
@@ -25,11 +25,38 @@
       "anchor": "short",
       "content": {
         "photo": {
-          "src": "/images/grant-huston.webp",
-          "alt": "Grant Huston"
+          "src": "/images/people/grant-and-anaise-beach-1200.webp",
+          "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
         },
         "heading": "The short version",
-        "body": "I'm the founder of Huston Logic and, for now, the whole team. I build websites and AI-run systems for small businesses, and I check them the way a big software team would."
+        "body": "Huston Logic is the two of us. We're a married couple using our skills to help small businesses, and that is the difference we want to make."
+      }
+    },
+    {
+      "type": "people-pair",
+      "anchor": "who",
+      "content": {
+        "heading": "Who does what",
+        "people": [
+          {
+            "photo": {
+              "src": "/images/people/grant-huston-patio.webp",
+              "alt": "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him"
+            },
+            "name": "Grant Huston",
+            "title": "Founder and builder",
+            "body": "I do the building, the software and the business apps. I've spent my career where software meets business, as an application developer, business analyst and software consultant."
+          },
+          {
+            "photo": {
+              "src": "/images/people/anaise-huston.webp",
+              "alt": "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA"
+            },
+            "name": "Anaise Huston",
+            "title": "Graphic designer, ads specialist, head of QA, Swiss army knife",
+            "body": "Anaise is my wife and the other half of Huston Logic. She does the design, the ads and the quality checks."
+          }
+        ]
       }
     },
     {
@@ -73,10 +100,10 @@
       "type": "text-section",
       "anchor": "why",
       "content": {
-        "heading": "Why websites too",
+        "heading": "Why websites",
         "divider": true,
         "width": "measure",
-        "body": "A website is where most of my clients' inquiries start, and the contact form is the first system a business has. So I build those too, starting with this site. AI does the slow parts of the build, so the price doesn't have to cover them. I design every page and check it myself before you see it. I've spent my career where software meets business, as an application developer, business analyst and software consultant. Checking what AI builds is the same work, done faster."
+        "body": "A website is where most of my clients' inquiries start, and the contact form is the first system a business has. AI does the slow parts of the build, so the price doesn't have to cover them. Anaise designs every page, and both of us check it before you see it."
       }
     },
     {
@@ -141,15 +168,30 @@
       }
     },
     {
-      "type": "text-section",
+      "type": "outside-work",
       "anchor": "off",
       "content": {
-        "heading": "Off the clock",
-        "width": "measure",
-        "body": "I was born and raised in Southern California, and I'm recently married (September 2026). My wife and I like going on adventures, and my cat likes to supervise from a distance. I also play blues guitar and write songs, which turns out to be decent training for this work: listen first, keep time, and make the parts fit together. The rest of the time it's horror movies, video games, concerts, comedy shows and hunting down the best restaurants in town. I like building for people I'd want to work with anyway.",
+        "heading": "Outside of work",
+        "body": "I was born and raised in Southern California, and I'm recently married (September 2026). Anaise and I like going on adventures, and my cat likes to supervise from a distance. I also play blues guitar and write songs, which turns out to be decent training for this work: listen first, keep time, and make the parts fit together. The rest of the time it's horror movies, video games, concerts, comedy shows and hunting down the best restaurants in town. I like building for people I'd want to work with anyway.",
         "cta": {
           "label": "Book a free 20-minute call →",
           "href": "@booking"
+        },
+        "wideLarge": {
+          "src": "/images/people/grant-guitar-wall-1200.webp",
+          "alt": "Grant playing an electric guitar at home, under a wall of hung guitars"
+        },
+        "tallLarge": {
+          "src": "/images/people/grant-and-anaise-coast.webp",
+          "alt": "Grant and Anaise standing on a bluff above the ocean, the sun behind them"
+        },
+        "wideSmall": {
+          "src": "/images/people/grant-guitar-stage.webp",
+          "alt": "Grant playing guitar on stage under purple and orange lights"
+        },
+        "tallSmall": {
+          "src": "/images/people/grant-and-anaise-waterfall.webp",
+          "alt": "Grant and Anaise hugging on a beach in front of a large waterfall"
         }
       }
     }

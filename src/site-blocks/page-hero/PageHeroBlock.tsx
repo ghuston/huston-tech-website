@@ -1,6 +1,7 @@
 import { ActionLink } from "@/components/hl/ActionLink";
 import { PageHeroInner } from "@/components/hl/PageHero";
 import { TextLink } from "@/components/hl/TextLink";
+import { TRY_IT } from "@/edit-mode/try-it-build";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
@@ -20,6 +21,10 @@ export function PageHeroBlock({ content, primary }: BlockProps<ContentOf<typeof 
   ) : (
     content.intro
   );
+  const opensTryIt = content.cta?.href.startsWith("/?try-it") === true;
+  const useFallback = opensTryIt && !TRY_IT;
+  const action = useFallback ? content.fallbackCta : content.cta;
+  const actionPointer = useFallback ? "/fallbackCta/label" : "/cta/label";
   return (
     <section>
       <PageHeroInner
@@ -30,7 +35,7 @@ export function PageHeroBlock({ content, primary }: BlockProps<ContentOf<typeof 
         intro={intro}
         marks={{ eyebrow: field("/eyebrow"), title: field("/title"), intro: content.introLink ? undefined : field("/intro") }}
       >
-        {content.cta ? <ActionLink action={content.cta} fallback="button" mark={field("/cta/label")} /> : null}
+        {action ? <ActionLink action={action} fallback="button" mark={field(actionPointer)} /> : null}
       </PageHeroInner>
     </section>
   );

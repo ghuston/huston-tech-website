@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-21 (the editor call budget port: one pull request, auto-merge queued once its review passed).
+Updated 2026-12-21 (three runs: the editor call budget port and the try-it demo's AI, each auto-merge queued; then the Home direction A run on the refresh pull request #125, which Grant approved and queued for auto-merge; see Last run).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
   its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
@@ -19,8 +19,8 @@ Updated 2026-12-21 (the editor call budget port: one pull request, auto-merge qu
 - **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards, booking, big asks and the try-it demo's own AI.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs: `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
-- **Sample sites:** six at `/demos`: the first four, Overprint Studio (print workshops in Laguna Beach; a class booking and a gift certificate purchase run in the browser to a confirmation, nothing charged or sent) and Navel & Rye Bakehouse (a cafe and bakery in Fullerton; today's bake on a ticket rail, the menu with prices, an order-ahead form that sends nothing). Each has its design direction in `docs/demos.md`. Try-it mode now keeps a sample's footer at the bottom (#119).
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
+- **The refresh (#125, approved by Grant, auto-merge queued):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, `/systems` now `/business-apps` (redirect), a new header menu. Home is direction A ("Try it here", Grant's pick over the judge's C): the drawn phone in the first screen takes typing, and C's two-portrait introduction sits after the two offers. Rules in AGENTS.md updated. Judge's write-up and Grant's decision: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
 - **Stop queue:** the demo AI's account, key and switch (Needs Grant 6.14) and its privacy sentence; nothing new from the port. Needs Grant 6 holds the earlier steps.
 - **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places (3 photos: 16 calls, the worst route). More than 12 photos in one publish would pass the 25-call budget, and more than 37 the Free plan's 50.
 
@@ -99,10 +99,7 @@ In order:
     links once (checked only through search). `/demos` has no `X-Robots-Tag`, `/demos/therapy` does. `handoff.json`
     (`plan`, `fee`) is blank for you.
 
-15. **The ask line and videos (15 December):** copy to approve: the ask line's words (listed in #102), the showcase's
-    `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
-    busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
-    Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
+15. **The ask line and videos (15 December):** moved unchanged to `docs/history/STATUS-history.md` (copy still yours to approve).
 16. **Template repo (huston-logic/site-template):** port the `/_owner/guide` fix to `src/lib/routes.ts` there (any site with the
     editor on fails without it), and the catalog and gift card waits (#112, #109). The Style test (`edit-mode-style.spec.ts:272`,
     mobile) is still flaky on CI and unfixed. Tried on 20 December with CI's Chromium 1255 installed: 20 of 20 local passes; ruled
@@ -113,35 +110,40 @@ In order:
 19. **Template follow-up:** the shared link check (`src/blocks/validate.ts`, `buildPageIndex`) does not know post addresses, so a post cannot link to another post (`/blog/<slug>`). Change it in the template first, then port; then the new posts can link each other by title.
 20. **Optional, Harbor & Oak sample:** its hero headline fades in from invisible, so local Lighthouse scores its performance 0.84 (the page is not in the CI audit). The bakery had the same and now rises without fading (1.00); the same small CSS change would fix it.
 
+## Needs Grant: the refresh pull request
+
+R1. **Read and approve the copy** listed page by page in the PR (it changes the meaning of copy, so it waits for you). New in this run: the typing field's name for screen readers, "Type a new line for Corner Loaf's page".
+R2. **Decide:** the client quotes stay a swipe row on phones; the blog rows keep dates and summaries; Home's blog section has no "Read the blog" link (A's words; adding it back also needs the blog page in the a11y test rig, `pageFiles` in `tests/a11y/edit-sheet-support.ts`); A's desktop headline runs to four lines.
+R3. **Words outside the deck that still say one person or the old offers:** How I work's "Site Care ... care plan" paragraph (`how-i-work.json:89`), "I design every page..." in two blog posts, and the Websites page's client quote, which has no "Custom systems" label.
+R4. **Done:** Business apps "Past work" now reads "Two custom systems projects."; the former-agency clause is gone from "What I set up". Past work and About still describe the agency work (unchanged, as on the live site): say if those should change too.
+R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand holding a phone at a shop counter, no face). It is off the page until placed; add `photoSlot` back to the care section of `services.json` then. **Photos that would help (R6):** each of you at work (at a laptop, on a call, a client's site on a phone), and one of Anaise designing.
+
 ## For the master
 
-- The site has two offers, Accelerated Websites and AI-Centric System Redesign (no Workflow Review, no Zoho specialty), and it shows prices: a website is $750 right now, plus hosting from $17 a month (Grant, 2026-12-14).
+- The site's two offers are Websites you can change yourself and Business apps set up for you (Zoho CRM and the apps around it; Pipeline is one item); a website is $750 right now, plus hosting from $17 a month.
+- Huston Logic is presented as two people, Grant and Anaise Huston; Anaise does design, ads and quality checks.
+- The new Home leads with the editor: a drawn phone visitors can type into, then the editor videos, the two offers, the sample sites and the two of us.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
 - The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, under the Workers Free plan's 50-call limit (Paid still recommended), and every failure says why in the log. The try-it demo's own AI is ready but off: 20 asks a day, 3 per visitor, at most about $1.70 a month at those caps.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
-- hustonlogic.com keeps its own brand settings editable (not a fixed brand); Style changes show a warning that they change every page.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
 - hustonlogic.com has a blog and six sample sites for made-up businesses at /demos (not indexed, nothing sent or charged), including a class-booking studio and a bakery; Insights is retired and its address goes to the blog.
-- The voice guide now welcomes an exclamation point where the excitement is real: at most one per section, never two in a row.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: the editor call budget port (2026-12-21)
+## Last run: Home direction A on the refresh pull request (2026-12-21)
 
-A live-site change, one pull request. Opus did all of it, docs included: the port was a three-way merge too coupled to hand off.
-- Ported from the template: #123's GitHub half (one fixed reason word in every `github_error` log, and `platform_call_limit` when the platform's call cap is hit), #124 (the site's files read in batched GraphQL calls and cached by blob sha in `EDITOR_KV`;
-  undo reads a change's files in a fixed number of calls; the 25-call budget test on a 40-page fixture site) and #122's
-  docs/HOSTING.md section on Workers Paid. Kept here: no catalog editing, this site's thank-you links, the fixture examples.
-- New here: the budget test also runs on this site's real files (17 pages, 10 items, 3 forms): the ask makes 16 calls (about 220 on the old code). Edit mode's review writes its draft once per request (it wrote it twice; Workers KV allows one write per key
-  per second); tests use the strict fake KV, and the budget test now runs every route with it.
-- Reviews: review-code, review-a11y and review-security found nothing to fix; the whole-branch review found that a brand change's review also wrote its proposal twice (fixed the same way, the preview made before the one write) and that the real-site test
-  named a fixed Home block (it now finds its field). No screen changed, so no design critique.
+An autonomous live-site change on #125 (no new pull request; `main` merged in; Grant approved it and auto-merge was queued). Opus led, built and reviewed.
+- Home: direction A's hero, words and order; C's two portraits in A's "two of us" place; B's before-and-after on Websites only.
+  The drawn phone's field takes typing (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
+- a11y causes: (1) a Home link to `/blog`, which the test rig's site lacks, failed every Home save there; (2) the specs' headline
+  was a heading shared with Websites. They now edit Home's first unshared heading; samples are checked on theirs. Local: 718 passed. One review (code, a11y, security, design): two small fixes.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 2 hours |
-| Commits | 5 |
-| Time in checks | about 25 minutes (five `check:fast`, two full `check`, the worker suite) |
-| Time waiting on CI | in the pull request's CI when this was written |
+| Wall-clock time | about 3 hours |
+| Commits | 3 |
+| Time in checks | about 1 hour (three local a11y runs of 13 minutes, builds, check:fast) |
+| Time waiting on CI | in the pull request |

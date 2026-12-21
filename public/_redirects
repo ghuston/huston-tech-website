@@ -31,3 +31,7 @@
 # Insights became the blog (Grant, 2026-12-14). insights.json is archived, so no page answers /insights.
 /insights /blog 301
 /insights/ /blog 301
+
+# Systems became Business apps (Grant, 2026-12-20). systems.json is archived, so no page answers /systems.
+/systems /business-apps 301
+/systems/ /business-apps 301

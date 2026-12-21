@@ -12,7 +12,8 @@ export const siteConfig = {
   headshotAlt: "Grant Huston",
   /** Footer and bios (docs/website-rev8.md, Section A). */
   tagline: base.business.tagline,
-  footerBrandLine: `${base.owner.name} · ${base.owner.regionLine}`,
+  /** Both owners by name (Grant, 2026-12-20: Huston Logic is two people). */
+  footerBrandLine: `${base.owner.givenName} and Anaise ${base.owner.familyName} · ${base.owner.regionLine}`,
   /** Provider-dependent values, set in `providers.ts`. */
   email: providers.email,
   schedulerUrl: providers.schedulerUrl,
@@ -21,19 +22,19 @@ export const siteConfig = {
 
 export type Offer = { name: string; line: string; button: string; href: string };
 
-/** The two offers (docs/website-rev8.md, Section A; door copy from B1 section 3). The Home doors show these words from the `home-doors` block in src/content/pages/home.json, where the owner can change them. */
+/** The two offers (Grant, 2026-12-20; docs/superpowers/specs/2026-12-20-refresh-copy-deck.md). The Home doors show these words from the `home-doors` block in src/content/pages/home.json, where the owner can change them. */
 export const offers = {
   website: {
-    name: "Accelerated Websites",
-    line: "Custom-designed, AI-accelerated, owned by you. Want something changed? Say it in a sentence. It's checked before it goes live.",
+    name: "Websites you can change yourself",
+    line: "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
     button: "Start a website →",
     href: "/contact?topic=website",
   },
   system: {
-    name: "AI-Centric System Redesign",
-    line: "A system you run through your AI app. Big companies are rebuilding around AI. I do the same for a business your size, starting with sales follow-up.",
-    button: "See the system →",
-    href: "/systems",
+    name: "Business apps set up for you",
+    line: "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
+    button: "See business apps →",
+    href: "/business-apps",
   },
 } as const satisfies Record<string, Offer>;
 
