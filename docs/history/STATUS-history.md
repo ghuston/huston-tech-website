@@ -7,6 +7,27 @@ PR numbers here are the numbers they had when written.
 
 
 
+## Last run: the editor call budget port (2026-12-21)
+
+A live-site change, one pull request. Opus did all of it, docs included: the port was a three-way merge too coupled to hand off.
+- Ported from the template: #123's GitHub half (one fixed reason word in every `github_error` log, and `platform_call_limit`
+  when the platform's call cap is hit), #124 (the site's files read in batched GraphQL calls and cached by blob sha in `EDITOR_KV`;
+  undo reads a change's files in a fixed number of calls; the 25-call budget test on a 40-page fixture site) and #122's
+  docs/HOSTING.md section on Workers Paid. Kept here: no catalog editing, this site's thank-you links, the fixture examples.
+- New here: the budget test also runs on this site's real files (17 pages, 10 items, 3 forms): the ask makes 16 calls (about 220
+  on the old code). Edit mode's review writes its draft once per request (it wrote it twice; Workers KV allows one write per key
+  per second); tests use the strict fake KV, and the budget test now runs every route with it.
+- Reviews: review-code, review-a11y and review-security found nothing to fix; the whole-branch review found that a brand change's
+  review also wrote its proposal twice (fixed the same way, the preview made before the one write) and that the real-site test
+  named a fixed Home block (it now finds its field). No screen changed, so no design critique.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | about 2 hours |
+| Commits | 5 |
+| Time in checks | about 25 minutes (five `check:fast`, two full `check`, the worker suite) |
+| Time waiting on CI | in the pull request's CI when this was written |
+
 ## Last run: the two-offers, two-of-us refresh (2026-12-20)
 
 An autonomous run with ultracode: Opus led, Sonnet built in parallel lanes, Haiku mapped blocks. One pull request, not merged.
@@ -32,6 +53,22 @@ An autonomous run with ultracode: Opus led, Sonnet built in parallel lanes, Haik
     `stillAlt` and `typedLabel`, and the videos' words in `src/content/showcase-script.json` (yours; this site types "For the
     busywork"). Decide: whether "Stuck? Send it to Grant." should name Huston Logic, as the button does. Privacy wording before
     Edit mode is on: spoken words go to the browser's maker (Google, Microsoft or Apple) unless the device does it. Phone check: #102.
+
+## The two a11y failures of 20 December (moved from Current state 2026-12-21)
+
+Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
+  list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
+  logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
+  photo PR (editor off). It fails now and then in CI only: 6 of 20 runs on 20 December (the first at 00:58 UTC); the
+  snapshot shows the last tap never reached "Use my business name instead". It never fails here (about 170 runs, 20 of them
+  with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
+  card and catalog failures were real races, fixed in #109 and #112.
+
+## Needs Grant 14, 17 and 18, done (moved 2026-12-21)
+
+14. **Photos for the two new sample sites:** done on 2026-12-20. Left for a run that can build: `npm run demos:previews`, so the /demos cards show the photos. Still yours: approve the two sites' words (written in the run, made-up businesses).
+17. **Photos for the three new posts:** done on 2026-12-19 (see 14). The posts' copy is approved for now (Grant, 20 December).
+18. **First post's figures:** decided (Grant, 20 December): leave them as they are, although BrightLocal's linked page no longer shows them.
 
 ## Last run: two new sample sites (2026-12-20)
 

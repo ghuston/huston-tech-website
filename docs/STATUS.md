@@ -6,35 +6,39 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-21 (the Home direction A run on the refresh pull request #125, open for Grant's approval, no auto-merge; see Last run).
+Updated 2026-12-21 (two runs: the editor call budget port, auto-merge queued; then the Home direction A run on the refresh pull request #125, open for Grant's approval, no auto-merge; see Last run).
 
 - **Live (merged as #106):** everything that was stacked in #95 to #102, as one pull request: the
   template's Edit mode builds 7 to 11 (still off here; try-it mode on), the Home showcase with two videos, the blog and
   its first post, four sample sites at `/demos`, the owner home, guide and note (off with the editor), prices on
   `/services`, `/insights` redirected to `/blog`. #95 to #102 and #105 are superseded by it.
 - **The editor is on (19 December):** `editor.enabled` true with Grant's own values (GitHub App, two KV namespaces, the Access
-  application, two owner emails); `/owner` and `/mcp` answer on the live site. Uploads, Edit mode and the ask box are still off.
-  Two `a11y` failures came with it (20 December). (1) Cause: the build now writes the owner's guide (`/_owner/guide`), and no route
-  list named it; fix: `noindexRoutes` lists it when the build has it, so it is scanned (clean) but never indexed. (2) The
-  logo-then-name Style test (`edit-mode-style.spec.ts:272`, mobile) is not caused by the editor: it fails the same way on the
-  photo PR (editor off). It fails now and then in CI only: 6 of 20 runs on 20 December (the first at 00:58 UTC); the
-  snapshot shows the last tap never reached "Use my business name instead". It never fails here (about 170 runs, 20 of them
-  with CI's own Chromium, build 1255), and the double-tap idea did not reproduce. Cause unknown; no code changed. The gift
-  card and catalog failures were real races, fixed in #109 and #112.
+  application, two owner emails); `/owner` and `/mcp` answer on the live site. Uploads, Edit mode and the ask box went on the same
+  day (AGENTS.md). Every AI ask then failed with "could not be reached": one ask made about 220 outgoing calls (Workers Free allows 50
+  per request). The call budget port brings it to 16 (worst editor route on this site: 16), measured on this site's real files.
+  The two `a11y` failures of 20 December: the `/_owner/guide` route is fixed; the Style test is item 16 (details in history).
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check (Grant's "do the split", 19 December).
-- **What is in the code and off:** the editor, uploads, collections and forms (since #73), Edit mode for the owner (tap to
-  edit, the ask box), tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards and booking.
+- **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards,
+  booking, big asks and the try-it demo's own AI.
 - **Process:** `docs/PROCESS.md` follows the template at 1296279 (rules 1 to 19; unchanged at 1b28293). Cloud runs:
   `docs/CLOUD-RUNS.md` (now says: run the build command Cloudflare really runs, `npm run build:launch`).
 - **Photos:** all 42 slots are placed (30 on 2026-12-19, the two newer sample sites' 12 on 2026-12-20), each checked on its Unsplash page in Grant's browser: free under the Unsplash License. Sources and photographers: `docs/photo-log.md`. A new slot needs the same pass (the place-site-photos skill, in a chat at Grant's Mac).
-
 - **Blog:** four posts. The three from this run (what a website should cost, showing up when customers ask AI, Wix or Squarespace or a built site) are live (#110, copy approved by Grant for now); each figure is from a 2025 or 2026 source opened and read in the run. Six new photo slots, all empty (an empty slot shows nothing).
 - **The refresh (open PR #125):** two offers (Websites you can change yourself; Business apps set up for you), Huston Logic as two people with real photos, `/systems` now `/business-apps` (redirect), a new header menu. Home is direction A ("Try it here", Grant's pick over the judge's C): the drawn phone in the first screen takes typing, and C's two-portrait introduction sits after the two offers. Rules in AGENTS.md updated. Judge's write-up and Grant's decision: `docs/superpowers/specs/2026-12-20-home-directions-judgement.md`.
-- **Stop queue:** uploads, Edit mode and the real AI (accounts, secrets: Needs Grant 6). No dependency added.
+- **Stop queue:** nothing new from this run (no account, secret or dependency touched). Needs Grant 6 holds the earlier steps.
+- **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places (3 photos: 16 calls,
+  the worst route). More than 12 photos in one publish would pass the 25-call budget, and more than 37 the Free plan's 50.
 
 ## Needs Grant
 
 In order:
+
+- **A. Test one AI ask on your phone** once the call budget pull request is merged (wait about 3 minutes for Cloudflare): open
+    `https://hustonlogic.com/owner`, sign in, **Edit this site**, tap the Home headline, **Text**, type "make this shorter" in the
+    ask line, **Send**. Expect new words marked unpublished, then tap **Undo**. If it says "could not be reached": Cloudflare,
+    Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line (`reason`).
+- **B. Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan"), recommended.** An ask now fits the Free
+    plan's 50-call limit (16), but Free's CPU time and 1,000 KV writes a day are not measured here. Cloudflare dashboard, Billing.
 
 0. **glob alert (moderate, Lighthouse test tool only):** the fix is `@lhci/cli` 0.17.0 (2026-12-09; it also moves
    Lighthouse 13.6 to 13.8), allowed from 2026-12-16 under the 7-day rule; then a PR with all checks. No visitor risk.
@@ -112,8 +116,7 @@ R1. **Read and approve the copy** listed page by page in the PR (it changes the 
 R2. **Decide:** the client quotes stay a swipe row on phones; the blog rows keep dates and summaries; Home's blog section has no "Read the blog" link (A's words; adding it back also needs the blog page in the a11y test rig, `pageFiles` in `tests/a11y/edit-sheet-support.ts`); A's desktop headline runs to four lines.
 R3. **Words outside the deck that still say one person or the old offers:** How I work's "Site Care ... care plan" paragraph (`how-i-work.json:89`), "I design every page..." in two blog posts, and the Websites page's client quote, which has no "Custom systems" label.
 R4. **Done:** Business apps "Past work" now reads "Two custom systems projects."; the former-agency clause is gone from "What I set up". Past work and About still describe the agency work (unchanged, as on the live site): say if those should change too.
-R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand holding a phone at a shop counter, no face). It is off the page until placed; add `photoSlot` back to the care section of `services.json` then.
-R6. **Photos that would help:** each of you at work (at a laptop, on a call, a client's site on a phone), and one of Anaise designing.
+R5. **Photo slot waiting:** `websites/phone-at-the-counter` (1600 x 1200, a hand holding a phone at a shop counter, no face). It is off the page until placed; add `photoSlot` back to the care section of `services.json` then. **Photos that would help (R6):** each of you at work (at a laptop, on a call, a client's site on a phone), and one of Anaise designing.
 
 ## For the master
 
@@ -122,7 +125,7 @@ R6. **Photos that would help:** each of you at work (at a laptop, on a call, a c
 - The new Home leads with the editor: a drawn phone visitors can type into, then the editor videos, the two offers, the sample sites and the two of us.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
-- The site editor is on for hustonlogic.com (Grant signs in at /owner); photo uploads, Edit mode, collections and owner-built forms are still off.
+- The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, under the Workers Free plan's 50-call limit (Paid still recommended), and every failure says why in the log.
 - Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
@@ -132,14 +135,11 @@ R6. **Photos that would help:** each of you at work (at a laptop, on a call, a c
 
 ## Last run: Home direction A on the refresh pull request (2026-12-21)
 
-An autonomous live-site change on #125 (no new pull request, no auto-merge): Opus led, built and reviewed; Haiku-level docs inline.
-- Home: direction A's hero, words and order from `feat/home-a-try-it`; C's two-portrait introduction in A's "two of us" place; B's
-  before-and-after picture left on Websites only; C's photo copies and hero rules removed.
-- The drawn phone's field is a real input (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
-- a11y failures, by cause: (1) a Home link to `/blog`, which the test rig's site does not have, made every Home save fail there;
-  (2) the specs' "headline" was the editor videos' heading, shared with Websites. The specs now edit Home's first heading
-  that no other page repeats, and check the demo's samples on the heading they change. Local full suite: 718 passed.
-- One review (code, accessibility, security, design from screenshots): unused CSS and an unclamped start value fixed.
+An autonomous live-site change on #125 (no new pull request, no auto-merge; `main` merged in). Opus led, built and reviewed.
+- Home: direction A's hero, words and order; C's two portraits in A's "two of us" place; B's before-and-after on Websites only.
+  The drawn phone's field takes typing (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
+- a11y causes: (1) a Home link to `/blog`, which the test rig's site lacks, failed every Home save there; (2) the specs' headline
+  was a heading shared with Websites. They now edit Home's first unshared heading; samples are checked on theirs. Local: 718 passed. One review (code, a11y, security, design): two small fixes.
 
 | Measure | Value |
 |---|---|
