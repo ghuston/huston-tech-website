@@ -56,7 +56,6 @@ export const giftFields = {
   heading: t("Heading", 40),
   intro: t("Words under the heading", 220),
   noScript: t("Words when JavaScript is off", 200),
-  phone: { kind: "action", label: "Phone number (label is the number as written, link is tel:)", labelMax: 24 },
   amounts: {
     kind: "list",
     label: "Amount choices (the Other chip comes after them)",

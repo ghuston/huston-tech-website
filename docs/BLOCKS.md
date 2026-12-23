@@ -5059,7 +5059,7 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 ## Print studio header (`workshops-header`)
 
-The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5071,11 +5071,9 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `book` | Booking link | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `book` | Booking button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `gift` | Gift certificate link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5083,7 +5081,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 ```json
 {
-  "name": "Example Studio",
   "place": "Print workshops, Laguna Beach",
   "book": {
     "label": "Book a class",
@@ -5092,10 +5089,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
   "gift": {
     "label": "Gift certificates",
     "href": "/demos/workshops#gift-certificates"
-  },
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
   }
 }
 ```
@@ -5115,12 +5108,12 @@ The sample print studio's first screen: a big pink field with the headline overp
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 80 characters |
-| `intro` | Sentence under the headline | yes | up to 240 characters |
-| `book` | Booking action | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `gift` | Gift certificate action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `facts` | Plain facts | yes | 2 to 4 items |
+| `intro` | Words under the heading | yes | up to 240 characters |
+| `book` | First button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `facts` | Short facts | yes | 2 to 4 items |
 | `facts[].text` | Fact | yes | up to 60 characters |
-| `image` | Photo set into the pink field | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
 
@@ -5165,21 +5158,20 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `lengthLabel` | Label: how long | yes | up to 16 characters |
-| `levelLabel` | Label: who it suits | yes | up to 16 characters |
-| `runsLabel` | Label: when it runs | yes | up to 16 characters |
+| `lengthLabel` | Words before how long | yes | up to 16 characters |
+| `levelLabel` | Words before who it suits | yes | up to 16 characters |
+| `runsLabel` | Words before when it runs | yes | up to 16 characters |
 | `perPerson` | Words after the price | yes | up to 20 characters |
-| `bookLabel` | Ticket link | yes | up to 30 characters |
-| `tickets` | Class tickets (the same four, in the same order, as the booking's classes) | yes | 2 to 4 items |
-| `tickets[].name` | Class name | yes | up to 40 characters |
-| `tickets[].make` | What you make | yes | up to 120 characters |
-| `tickets[].length` | How long | yes | up to 20 characters |
-| `tickets[].level` | Who it suits | yes | up to 50 characters |
+| `bookLabel` | Button on each class | yes | up to 30 characters |
+| `tickets` | Classes | yes | 2 to 6 items |
+| `tickets[].name` | Name | yes | up to 40 characters |
+| `tickets[].make` | Description | yes | up to 120 characters |
+| `tickets[].length` | How long it runs | yes | up to 20 characters |
+| `tickets[].level` | Who it is for | yes | up to 50 characters |
 | `tickets[].runs` | When it runs | yes | up to 60 characters |
-| `tickets[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
+| `tickets[].price` | Price. For one person. The booking adds it up. | yes | up to 12 characters |
 | `tickets[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
-| `groups` | Line about groups | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `groups` | Words about groups | yes | up to 200 characters |
 
 **Motion:** No entrance motion. The tickets only react to a hover or a press.
 
@@ -5201,7 +5193,7 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "2 hours",
       "level": "Anyone",
       "runs": "Saturdays, 10:00 am",
-      "price": 60
+      "price": "$60"
     },
     {
       "name": "Another class",
@@ -5209,14 +5201,10 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "3 hours",
       "level": "Anyone",
       "runs": "Sundays, 1:30 pm",
-      "price": 70
+      "price": "$70"
     }
   ],
-  "groups": "Groups can book the whole studio.",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  }
+  "groups": "Groups can book the whole studio."
 }
 ```
 
@@ -5228,7 +5216,7 @@ The page's working center: the visitor picks a class, a day and a time (the next
 
 **Fixed anchor:** `#book-a-class` (links can point to it; it cannot be changed).
 
-**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.
+**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5241,11 +5229,9 @@ The page's working center: the visitor picks a class, a day and a time (the next
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `classes` | Classes you can book | yes | 2 to 6 items |
 | `classes[].name` | Name | yes | up to 40 characters |
 | `classes[].length` | How long it runs | yes | up to 20 characters |
-| `classes[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
 | `classes[].seats` | Seats in each class | yes | a whole number from 1 to 6 |
 | `classes[].make` | What you make | yes | up to 120 characters |
 | `classes[].sessions` | When it runs | yes | 1 to 6 items |
@@ -5331,15 +5317,10 @@ The page's working center: the visitor picks a class, a day and a time (the next
   "heading": "Book a class",
   "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
   "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "classes": [
     {
       "name": "Linocut Basics",
       "length": "2.5 hours",
-      "price": 68,
       "seats": 6,
       "make": "Carve a block and print an edition of ten cards.",
       "sessions": [
@@ -5360,7 +5341,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Letterpress Cards",
       "length": "3 hours",
-      "price": 85,
       "seats": 6,
       "make": "Set type by hand and print a dozen two-color cards.",
       "sessions": [
@@ -5377,7 +5357,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Screen-Print a Tote",
       "length": "2 hours",
-      "price": 55,
       "seats": 6,
       "make": "Print a two-color tote bag and take it home.",
       "sessions": [
@@ -5394,7 +5373,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Riso Zine Night",
       "length": "3 hours",
-      "price": 48,
       "seats": 6,
       "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
       "sessions": [
@@ -5500,7 +5478,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 220 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `amounts` | Amount choices (the Other chip comes after them) | yes | 3 to 3 items |
 | `amounts[].amount` | Dollars | yes | a whole number from 25 to 300 |
 | `words` | Words on the gift certificate screens | yes | a group of fields |
@@ -5562,10 +5539,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
   "heading": "Gift certificates",
   "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
   "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "amounts": [
     {
       "amount": 50
@@ -5600,7 +5573,7 @@ The second working flow: an amount (three chips or another amount from $25 to $3
     "recipientError": "Please enter an email address, like name@example.com.",
     "previewHeading": "Your certificate",
     "certTitle": "Gift certificate",
-    "certGood": "Good for any class at Overprint Studio.",
+    "certGood": "Good for any class at our studio.",
     "certTo": "To",
     "certFrom": "From",
     "certToEmpty": "Someone lucky",
@@ -5647,8 +5620,8 @@ How a class goes, as four numbered steps (a real sequence), each with a short li
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `steps` | Steps | yes | 3 to 5 items |
-| `steps[].title` | Step name | yes | up to 40 characters |
-| `steps[].body` | What happens | yes | up to 240 characters |
+| `steps[].title` | Title | yes | up to 40 characters |
+| `steps[].body` | Description | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5695,9 +5668,9 @@ The studio: a wide photo of the room, a few lines about it, the two printers who
 | `teachersHeading` | Heading over the teachers | yes | up to 40 characters |
 | `teachers` | Teachers | yes | 1 to 3 items |
 | `teachers[].initials` | Initials | yes | up to 8 characters |
-| `teachers[].role` | What they teach | yes | up to 60 characters |
-| `teachers[].about` | A line about them | yes | up to 200 characters |
-| `notes` | Practical notes | yes | 1 to 3 items |
+| `teachers[].role` | Role | yes | up to 60 characters |
+| `teachers[].about` | Bio | yes | up to 200 characters |
+| `notes` | Good to know | yes | 1 to 3 items |
 | `notes[].title` | Title | yes | up to 40 characters |
 | `notes[].text` | Words | yes | up to 220 characters |
 
@@ -5771,7 +5744,7 @@ The questions people ask before they book (cancelling, groups, parking, what is 
 
 ## Print studio footer (`workshops-footer`)
 
-The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
+The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5783,11 +5756,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `hours` | When the front desk is open | yes | up to 120 characters |
 | `top` | Link back to the top | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -5796,17 +5764,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 ```json
 {
-  "name": "Example Studio",
-  "place": "Laguna Beach, California",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
-  "hours": "Front desk open weekdays, 10 am to 6 pm.",
   "top": {
     "label": "Back to the top",
     "href": "/demos/workshops#top"
@@ -5816,7 +5773,7 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 ## Bakery header (`bakery-header`)
 
-The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
+The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5828,10 +5785,8 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Bakery name | yes | up to 40 characters |
 | `descriptor` | Words under the name | yes | up to 60 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `action` | Order-ahead link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `action` | Order button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5839,12 +5794,7 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 ```json
 {
-  "name": "Example Bakery",
   "descriptor": "Bakehouse and cafe, Fullerton",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "action": {
     "label": "Order ahead",
     "href": "/demos/bakery#order"
@@ -5854,11 +5804,11 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 ## Bakery opening (`bakery-hero`)
 
-The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.
+The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours on the page, two actions (today's bake and order ahead) and one photo of the pastry case.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
-**Needs JavaScript:** The open-now line is worked out in the browser from the hours table. Without JavaScript the hours sentence shows instead.
+**Needs JavaScript:** The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5869,12 +5819,11 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `openText` | Open-now line; {close} becomes the closing time | yes | up to 60 characters |
-| `closedText` | Closed line; {day} becomes today, tomorrow or a weekday, {time} the opening time | yes | up to 80 characters |
-| `hours` | The hours in a sentence (shown before the page loads and under the open-now line) | yes | up to 140 characters |
-| `bakeAction` | First action (today's bake) | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `orderAction` | Second action (order ahead) | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `openText` | Words while open. {close} becomes the closing time. | yes | up to 60 characters |
+| `closedText` | Words while closed. {day} becomes today, tomorrow or a weekday, and {time} the opening time. | yes | up to 80 characters |
+| `bakeAction` | First button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `orderAction` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. The hero plays a short entrance in the demo stylesheet; the open-now line appears after load without movement.
@@ -5887,7 +5836,6 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
   "intro": "Rye, morning buns and good coffee.",
   "openText": "Open now, until {close}",
   "closedText": "Closed now. Opens {day} at {time}",
-  "hours": "Open every day but Tuesday.",
   "bakeAction": {
     "label": "See today's bake",
     "href": "/demos/bakery#bake"
@@ -5918,17 +5866,17 @@ Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `intro` | Sentence under the heading | yes | up to 200 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
-| `railLabel` | Name of the sideways-scrolling region (read aloud only) | yes | up to 80 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `hint` | Words shown on a phone | yes | up to 60 characters |
+| `railLabel` | Words read aloud for the tickets | yes | up to 80 characters |
 | `laterLabel` | Words before the oven time | yes | up to 16 characters |
-| `outLabel` | Stamp on a bake that is out | yes | up to 24 characters |
-| `tickets` | Tickets, in oven order | yes | 3 to 8 items |
-| `tickets[].time` | Oven time, such as 10:30 am | yes | up to 10 characters |
-| `tickets[].name` | What it is | yes | up to 40 characters |
-| `tickets[].note` | A few words about it | yes | up to 60 characters |
-| `tickets[].amount` | How much | yes | up to 24 characters |
-| `note` | Words under the rail | yes | up to 200 characters |
+| `outLabel` | Words stamped on a finished bake | yes | up to 24 characters |
+| `tickets` | Bakes, earliest first | yes | 3 to 12 items |
+| `tickets[].time` | Time out of the oven | yes | up to 10 characters |
+| `tickets[].name` | Title | yes | up to 40 characters |
+| `tickets[].note` | Description | yes | up to 60 characters |
+| `tickets[].amount` | Details | yes | up to 24 characters |
+| `note` | Words under the tickets | yes | up to 200 characters |
 
 **Motion:** No entrance motion. The rail plays its own one-time moment in the demo stylesheet: the tickets drop on and settle.
 
@@ -5981,17 +5929,17 @@ The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, eac
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `intro` | Sentence under the heading | yes | up to 200 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
 | `bunImage` | Photo of a morning bun | no | a picture under /images/ with real alt text, shape 1:1 |
 | `loavesImage` | Photo of rye loaves | no | a picture under /images/ with real alt text, shape 4:5 |
 | `espressoImage` | Photo of an espresso | no | a picture under /images/ with real alt text, shape 1:1 |
-| `sections` | Menu sections | yes | 2 to 6 items |
-| `sections[].name` | Section name | yes | up to 24 characters |
-| `sections[].note` | A few words about the section, such as when it is served | no | up to 60 characters |
+| `sections` | Parts of the menu | yes | 2 to 6 items |
+| `sections[].name` | Name | yes | up to 24 characters |
+| `sections[].note` | Words about this part | no | up to 60 characters |
 | `sections[].items` | Items | yes | 1 to 10 items |
 | `sections[].items[].name` | Item | yes | up to 50 characters |
-| `sections[].items[].price` | Price, such as $4.75 | yes | up to 8 characters |
-| `sections[].items[].description` | A short line about it | no | up to 100 characters |
+| `sections[].items[].price` | Price | yes | up to 8 characters |
+| `sections[].items[].description` | Description | no | up to 100 characters |
 | `note` | Words under the menu | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -6034,32 +5982,26 @@ The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, eac
 
 ## Bakery hours and where to find it (`bakery-hours`)
 
-A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.
+A green band with the business's opening hours, a row for each run of days, today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number and email. Other parts of the page read these hours: the open-now line and the order form's pickup days.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Fixed anchor:** `#hours` (links can point to it; it cannot be changed).
 
-**Needs JavaScript:** Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.
+**Needs JavaScript:** Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Grove-green band; the week's table on the left with today's row lit, the place and phone on the right.
+- `default` (default): Grove-green band; the week's hours on the left with today's row lit, the place and phone on the right.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `todayLabel` | Tag on today's row | yes | up to 12 characters |
-| `days` | The seven days, Monday first. Write the hours as "6:30 am to 2 pm", or "Closed". | yes | 7 to 7 items |
-| `days[].day` | Day | yes | up to 12 characters |
-| `days[].hours` | Hours | yes | up to 24 characters |
-| `hoursNote` | Words under the table | yes | up to 160 characters |
-| `findHeading` | Heading for where to find us | yes | up to 60 characters |
-| `findText` | Where to find us (the city and parking, no street address) | yes | up to 240 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `todayLabel` | Word on today's hours | yes | up to 12 characters |
+| `findHeading` | Heading beside the hours | yes | up to 60 characters |
+| `findText` | Words about finding you. The city and parking, no street address. | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -6069,53 +6011,14 @@ A green band with the week's hours as a real table (Monday first), today's row m
 {
   "heading": "Hours",
   "todayLabel": "Today",
-  "days": [
-    {
-      "day": "Monday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Tuesday",
-      "hours": "Closed"
-    },
-    {
-      "day": "Wednesday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Thursday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Friday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Saturday",
-      "hours": "7 am to 3 pm"
-    },
-    {
-      "day": "Sunday",
-      "hours": "7 am to 3 pm"
-    }
-  ],
-  "hoursNote": "Bread sells out some days.",
   "findHeading": "Find us",
-  "findText": "We're in Fullerton, with parking nearby.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  }
+  "findText": "We're in Fullerton, with parking nearby."
 }
 ```
 
 ## Bakery order-ahead form (`bakery-order`)
 
-The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
+The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -6133,49 +6036,48 @@ The order-ahead form that sends nothing: a pickup pre-order (items with quantity
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 240 characters |
-| `rules` | The rules, plainly | yes | 2 to 4 items |
+| `rules` | Ordering rules | yes | 2 to 4 items |
 | `rules[].text` | Rule | yes | up to 100 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `image` | Photo of a box of pastries | no | a picture under /images/ with real alt text, shape 3:2 |
-| `cutoffHour` | Pre-order cutoff: the hour of the day before, on a 24-hour clock (14 is 2 pm) | yes | a whole number from 8 to 20 |
+| `cutoffHour` | Latest hour to order for the next day. On a 24-hour clock: 14 is 2 pm. | yes | a whole number from 8 to 20 |
 | `typeLegend` | Question above the two kinds of order | yes | up to 60 characters |
-| `preorderName` | Pickup pre-order, name | yes | up to 40 characters |
-| `preorderHint` | Pickup pre-order, one line | yes | up to 90 characters |
-| `cateringName` | Catering, name | yes | up to 40 characters |
-| `cateringHint` | Catering, one line | yes | up to 90 characters |
+| `preorderName` | Name of the pickup order | yes | up to 40 characters |
+| `preorderHint` | Words about the pickup order | yes | up to 90 characters |
+| `cateringName` | Name of the catering request | yes | up to 40 characters |
+| `cateringHint` | Words about catering | yes | up to 90 characters |
 | `itemsLegend` | Heading above the items | yes | up to 60 characters |
-| `items` | Items to order ahead | yes | 4 to 6 items |
+| `items` | Things to order ahead | yes | 4 to 10 items |
 | `items[].name` | Item | yes | up to 40 characters |
-| `items[].price` | Price, such as $4.75 | yes | up to 8 characters |
+| `items[].price` | Price | yes | up to 8 characters |
 | `totalLabel` | Word before the total | yes | up to 16 characters |
-| `dayLegend` | Pickup day, heading | yes | up to 40 characters |
-| `dayHint` | Pickup day, words under the heading | yes | up to 120 characters |
-| `closedTag` | Tag on a day we are closed | yes | up to 12 characters |
-| `lateTag` | Tag on a day past the cutoff | yes | up to 16 characters |
-| `timeLabel` | Pickup time, label | yes | up to 40 characters |
-| `timeChoose` | Time list, first choice | yes | up to 30 characters |
+| `dayLegend` | Heading above the pickup days | yes | up to 40 characters |
+| `dayHint` | Words under the pickup day heading | yes | up to 120 characters |
+| `closedTag` | Word on a closed day | yes | up to 12 characters |
+| `lateTag` | Word on a day that is too late | yes | up to 16 characters |
+| `timeLabel` | Words above the pickup time | yes | up to 40 characters |
+| `timeChoose` | First choice in the time list | yes | up to 30 characters |
 | `timeWait` | Time list before a day is picked | yes | up to 30 characters |
-| `nameLabel` | Name, label | yes | up to 40 characters |
-| `phoneLabel` | Phone, label | yes | up to 40 characters |
-| `noteLabel` | Note, label | yes | up to 60 characters |
-| `submitPreorder` | Pickup order, button | yes | up to 40 characters |
-| `countLabel` | Head count, label | yes | up to 40 characters |
-| `countHelp` | Head count, help | yes | up to 60 characters |
-| `dateLabel` | Catering date, label | yes | up to 40 characters |
-| `dateHelp` | Catering date, help | yes | up to 80 characters |
-| `cateringTimeLabel` | Catering time, label | yes | up to 40 characters |
-| `kindsLegend` | Kind of spread, heading | yes | up to 60 characters |
+| `nameLabel` | Words above the name box | yes | up to 40 characters |
+| `phoneLabel` | Words above the phone box | yes | up to 40 characters |
+| `noteLabel` | Words above the note box | yes | up to 60 characters |
+| `submitPreorder` | Pickup order button | yes | up to 40 characters |
+| `countLabel` | Words above the head count | yes | up to 40 characters |
+| `countHelp` | Words about the head count | yes | up to 60 characters |
+| `dateLabel` | Words above the catering date | yes | up to 40 characters |
+| `dateHelp` | Words about the catering date | yes | up to 80 characters |
+| `cateringTimeLabel` | Words above the catering time | yes | up to 40 characters |
+| `kindsLegend` | Heading above the kinds of spread | yes | up to 60 characters |
 | `kinds` | Kinds of spread | yes | 2 to 6 items |
 | `kinds[].text` | Kind | yes | up to 30 characters |
-| `detailsLabel` | Details, label | yes | up to 60 characters |
-| `emailLabel` | Email, label | yes | up to 40 characters |
-| `submitCatering` | Catering request, button | yes | up to 40 characters |
-| `preorderDoneTitle` | Pickup order, success heading | yes | up to 120 characters |
-| `cateringDoneTitle` | Catering request, success heading | yes | up to 120 characters |
+| `detailsLabel` | Words above the details box | yes | up to 60 characters |
+| `emailLabel` | Words above the email box | yes | up to 40 characters |
+| `submitCatering` | Catering request button | yes | up to 40 characters |
+| `preorderDoneTitle` | Heading after a pickup order | yes | up to 120 characters |
+| `cateringDoneTitle` | Heading after a catering request | yes | up to 120 characters |
 | `summaryHeading` | Heading above the summary | yes | up to 40 characters |
-| `newOrder` | Start again, button | yes | up to 30 characters |
-| `stepperFewer` | Read aloud on the minus button; {item} is the item | yes | up to 40 characters |
-| `stepperMore` | Read aloud on the plus button; {item} is the item | yes | up to 40 characters |
+| `newOrder` | Button to start again | yes | up to 30 characters |
+| `stepperFewer` | Words read aloud on the minus button. {item} becomes the item. | yes | up to 40 characters |
+| `stepperMore` | Words read aloud on the plus button. {item} becomes the item. | yes | up to 40 characters |
 | `errors` | Error messages | yes | a group of fields |
 | `errors.items` | No items | yes | up to 80 characters |
 | `errors.day` | No pickup day | yes | up to 80 characters |
@@ -6204,10 +6106,6 @@ The order-ahead form that sends nothing: a pickup pre-order (items with quantity
       "text": "Catering needs three days' notice."
     }
   ],
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "cutoffHour": 14,
   "typeLegend": "What are you ordering?",
   "preorderName": "Pickup pre-order",
@@ -6299,9 +6197,9 @@ Who is behind the counter: a wide photo of flour on the bench, a short paragraph
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 420 characters |
-| `people` | People, by initials | yes | 1 to 3 items |
+| `people` | People | yes | 1 to 3 items |
 | `people[].initials` | Initials | yes | up to 6 characters |
-| `people[].role` | What they do | yes | up to 80 characters |
+| `people[].role` | Role | yes | up to 80 characters |
 | `image` | Photo of flour and dough on the bench | no | a picture under /images/ with real alt text, shape 16:9 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -6366,7 +6264,7 @@ Four or five questions a neighbor asks (allergies, gluten, when the bread sells 
 
 ## Bakery footer (`bakery-footer`)
 
-The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+The sample bakery's footer: the business's name, city, phone, email and opening hours, and a plain allergy line.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -6378,11 +6276,6 @@ The sample bakery's footer: the name, the city, the phone and email, the hours i
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Bakery name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `hours` | Hours in a sentence | yes | up to 140 characters |
 | `allergy` | Allergy line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -6391,17 +6284,6 @@ The sample bakery's footer: the name, the city, the phone and email, the hours i
 
 ```json
 {
-  "name": "Example Bakery",
-  "place": "Fullerton, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
-  "hours": "Open every day but Tuesday.",
   "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
 }
 ```

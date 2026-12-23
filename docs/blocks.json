@@ -10484,7 +10484,7 @@
     {
       "type": "workshops-header",
       "title": "Print studio header",
-      "description": "The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
+      "description": "The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
       "source": "site",
       "variants": [
         {
@@ -10508,23 +10508,16 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "City line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking link",
+          "label": "Booking button",
           "required": true,
           "labelMax": 24
         },
@@ -10534,17 +10527,9 @@
           "label": "Gift certificate link",
           "required": true,
           "labelMax": 30
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
-        "name": "Example Studio",
         "place": "Print workshops, Laguna Beach",
         "book": {
           "label": "Book a class",
@@ -10553,10 +10538,6 @@
         "gift": {
           "label": "Gift certificates",
           "href": "/demos/workshops#gift-certificates"
-        },
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
         }
       }
     },
@@ -10596,28 +10577,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the heading",
           "required": true,
           "max": 240
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking action",
+          "label": "First button",
           "required": true,
           "labelMax": 24
         },
         {
           "name": "gift",
           "kind": "action",
-          "label": "Gift certificate action",
+          "label": "Second button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "facts",
           "kind": "list",
-          "label": "Plain facts",
+          "label": "Short facts",
           "required": true,
           "items": {
             "min": 2,
@@ -10641,7 +10622,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo set into the pink field",
+          "label": "Photo",
           "required": false,
           "shape": "4:3"
         }
@@ -10710,21 +10691,21 @@
         {
           "name": "lengthLabel",
           "kind": "text",
-          "label": "Label: how long",
+          "label": "Words before how long",
           "required": true,
           "max": 16
         },
         {
           "name": "levelLabel",
           "kind": "text",
-          "label": "Label: who it suits",
+          "label": "Words before who it suits",
           "required": true,
           "max": 16
         },
         {
           "name": "runsLabel",
           "kind": "text",
-          "label": "Label: when it runs",
+          "label": "Words before when it runs",
           "required": true,
           "max": 16
         },
@@ -10738,49 +10719,49 @@
         {
           "name": "bookLabel",
           "kind": "text",
-          "label": "Ticket link",
+          "label": "Button on each class",
           "required": true,
           "max": 30
         },
         {
           "name": "tickets",
           "kind": "list",
-          "label": "Class tickets (the same four, in the same order, as the booking's classes)",
+          "label": "Classes",
           "required": true,
           "items": {
             "min": 2,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
-            "label": "Ticket",
+            "label": "Class",
             "required": true,
             "fields": [
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Class name",
+                "label": "Name",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "make",
                 "kind": "text",
-                "label": "What you make",
+                "label": "Description",
                 "required": true,
                 "max": 120
               },
               {
                 "name": "length",
                 "kind": "text",
-                "label": "How long",
+                "label": "How long it runs",
                 "required": true,
                 "max": 20
               },
               {
                 "name": "level",
                 "kind": "text",
-                "label": "Who it suits",
+                "label": "Who it is for",
                 "required": true,
                 "max": 50
               },
@@ -10793,11 +10774,11 @@
               },
               {
                 "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
+                "kind": "text",
+                "label": "Price",
+                "help": "For one person. The booking adds it up.",
                 "required": true,
-                "min": 1,
-                "max": 500
+                "max": 12
               },
               {
                 "name": "image",
@@ -10812,16 +10793,9 @@
         {
           "name": "groups",
           "kind": "text",
-          "label": "Line about groups",
+          "label": "Words about groups",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
@@ -10839,7 +10813,7 @@
             "length": "2 hours",
             "level": "Anyone",
             "runs": "Saturdays, 10:00 am",
-            "price": 60
+            "price": "$60"
           },
           {
             "name": "Another class",
@@ -10847,14 +10821,10 @@
             "length": "3 hours",
             "level": "Anyone",
             "runs": "Sundays, 1:30 pm",
-            "price": 70
+            "price": "$70"
           }
         ],
-        "groups": "Groups can book the whole studio.",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        }
+        "groups": "Groups can book the whole studio."
       }
     },
     {
@@ -10881,7 +10851,7 @@
         "signature": null
       },
       "fixedAnchor": "book-a-class",
-      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.",
+      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.",
       "fields": [
         {
           "name": "heading",
@@ -10903,13 +10873,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "classes",
@@ -10938,14 +10901,6 @@
                 "label": "How long it runs",
                 "required": true,
                 "max": 20
-              },
-              {
-                "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
-                "required": true,
-                "min": 1,
-                "max": 500
               },
               {
                 "name": "seats",
@@ -11500,15 +11455,10 @@
         "heading": "Book a class",
         "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
         "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "classes": [
           {
             "name": "Linocut Basics",
             "length": "2.5 hours",
-            "price": 68,
             "seats": 6,
             "make": "Carve a block and print an edition of ten cards.",
             "sessions": [
@@ -11529,7 +11479,6 @@
           {
             "name": "Letterpress Cards",
             "length": "3 hours",
-            "price": 85,
             "seats": 6,
             "make": "Set type by hand and print a dozen two-color cards.",
             "sessions": [
@@ -11546,7 +11495,6 @@
           {
             "name": "Screen-Print a Tote",
             "length": "2 hours",
-            "price": 55,
             "seats": 6,
             "make": "Print a two-color tote bag and take it home.",
             "sessions": [
@@ -11563,7 +11511,6 @@
           {
             "name": "Riso Zine Night",
             "length": "3 hours",
-            "price": 48,
             "seats": 6,
             "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
             "sessions": [
@@ -11693,13 +11640,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "amounts",
@@ -12075,10 +12015,6 @@
         "heading": "Gift certificates",
         "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
         "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "amounts": [
           {
             "amount": 50
@@ -12113,7 +12049,7 @@
           "recipientError": "Please enter an email address, like name@example.com.",
           "previewHeading": "Your certificate",
           "certTitle": "Gift certificate",
-          "certGood": "Good for any class at Overprint Studio.",
+          "certGood": "Good for any class at our studio.",
           "certTo": "To",
           "certFrom": "From",
           "certToEmpty": "Someone lucky",
@@ -12199,14 +12135,14 @@
               {
                 "name": "title",
                 "kind": "text",
-                "label": "Step name",
+                "label": "Title",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "body",
                 "kind": "text",
-                "label": "What happens",
+                "label": "Description",
                 "required": true,
                 "max": 240
               }
@@ -12298,7 +12234,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Teacher",
+            "label": "Team member",
             "required": true,
             "fields": [
               {
@@ -12311,14 +12247,14 @@
               {
                 "name": "role",
                 "kind": "text",
-                "label": "What they teach",
+                "label": "Role",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "about",
                 "kind": "text",
-                "label": "A line about them",
+                "label": "Bio",
                 "required": true,
                 "max": 200
               }
@@ -12328,7 +12264,7 @@
         {
           "name": "notes",
           "kind": "list",
-          "label": "Practical notes",
+          "label": "Good to know",
           "required": true,
           "items": {
             "min": 1,
@@ -12462,7 +12398,7 @@
     {
       "type": "workshops-footer",
       "title": "Print studio footer",
-      "description": "The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.",
+      "description": "The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.",
       "source": "site",
       "variants": [
         {
@@ -12486,41 +12422,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "hours",
-          "kind": "text",
-          "label": "When the front desk is open",
-          "required": true,
-          "max": 120
-        },
-        {
           "name": "top",
           "kind": "action",
           "label": "Link back to the top",
@@ -12529,17 +12430,6 @@
         }
       ],
       "example": {
-        "name": "Example Studio",
-        "place": "Laguna Beach, California",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
-        "hours": "Front desk open weekdays, 10 am to 6 pm.",
         "top": {
           "label": "Back to the top",
           "href": "/demos/workshops#top"
@@ -12549,7 +12439,7 @@
     {
       "type": "bakery-header",
       "title": "Bakery header",
-      "description": "The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
+      "description": "The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
       "source": "site",
       "variants": [
         {
@@ -12573,13 +12463,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Bakery name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "descriptor",
           "kind": "text",
           "label": "Words under the name",
@@ -12587,27 +12470,15 @@
           "max": 60
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "action",
           "kind": "action",
-          "label": "Order-ahead link",
+          "label": "Order button",
           "required": true,
           "labelMax": 30
         }
       ],
       "example": {
-        "name": "Example Bakery",
         "descriptor": "Bakehouse and cafe, Fullerton",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "action": {
           "label": "Order ahead",
           "href": "/demos/bakery#order"
@@ -12617,7 +12488,7 @@
     {
       "type": "bakery-hero",
       "title": "Bakery opening",
-      "description": "The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.",
+      "description": "The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours on the page, two actions (today's bake and order ahead) and one photo of the pastry case.",
       "source": "site",
       "variants": [
         {
@@ -12638,7 +12509,7 @@
         "signature": null
       },
       "fixedAnchor": null,
-      "interactive": "The open-now line is worked out in the browser from the hours table. Without JavaScript the hours sentence shows instead.",
+      "interactive": "The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.",
       "fields": [
         {
           "name": "title",
@@ -12650,42 +12521,37 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
         {
           "name": "openText",
           "kind": "text",
-          "label": "Open-now line; {close} becomes the closing time",
+          "label": "Words while open",
+          "help": "{close} becomes the closing time.",
           "required": true,
           "max": 60
         },
         {
           "name": "closedText",
           "kind": "text",
-          "label": "Closed line; {day} becomes today, tomorrow or a weekday, {time} the opening time",
+          "label": "Words while closed",
+          "help": "{day} becomes today, tomorrow or a weekday, and {time} the opening time.",
           "required": true,
           "max": 80
         },
         {
-          "name": "hours",
-          "kind": "text",
-          "label": "The hours in a sentence (shown before the page loads and under the open-now line)",
-          "required": true,
-          "max": 140
-        },
-        {
           "name": "bakeAction",
           "kind": "action",
-          "label": "First action (today's bake)",
+          "label": "First button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "orderAction",
           "kind": "action",
-          "label": "Second action (order ahead)",
+          "label": "Second button",
           "required": true,
           "labelMax": 30
         },
@@ -12702,7 +12568,6 @@
         "intro": "Rye, morning buns and good coffee.",
         "openText": "Open now, until {close}",
         "closedText": "Closed now. Opens {day} at {time}",
-        "hours": "Open every day but Tuesday.",
         "bakeAction": {
           "label": "See today's bake",
           "href": "/demos/bakery#bake"
@@ -12749,21 +12614,21 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the heading",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
         {
           "name": "hint",
           "kind": "text",
-          "label": "Hint for small screens",
+          "label": "Words shown on a phone",
           "required": true,
           "max": 60
         },
         {
           "name": "railLabel",
           "kind": "text",
-          "label": "Name of the sideways-scrolling region (read aloud only)",
+          "label": "Words read aloud for the tickets",
           "required": true,
           "max": 80
         },
@@ -12777,49 +12642,49 @@
         {
           "name": "outLabel",
           "kind": "text",
-          "label": "Stamp on a bake that is out",
+          "label": "Words stamped on a finished bake",
           "required": true,
           "max": 24
         },
         {
           "name": "tickets",
           "kind": "list",
-          "label": "Tickets, in oven order",
+          "label": "Bakes, earliest first",
           "required": true,
           "items": {
             "min": 3,
-            "max": 8
+            "max": 12
           },
           "of": {
             "kind": "object",
-            "label": "Ticket",
+            "label": "Bake",
             "required": true,
             "fields": [
               {
                 "name": "time",
                 "kind": "text",
-                "label": "Oven time, such as 10:30 am",
+                "label": "Time out of the oven",
                 "required": true,
                 "max": 10
               },
               {
                 "name": "name",
                 "kind": "text",
-                "label": "What it is",
+                "label": "Title",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "note",
                 "kind": "text",
-                "label": "A few words about it",
+                "label": "Description",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "amount",
                 "kind": "text",
-                "label": "How much",
+                "label": "Details",
                 "required": true,
                 "max": 24
               }
@@ -12829,7 +12694,7 @@
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the rail",
+          "label": "Words under the tickets",
           "required": true,
           "max": 200
         }
@@ -12900,7 +12765,7 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the heading",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
@@ -12928,7 +12793,7 @@
         {
           "name": "sections",
           "kind": "list",
-          "label": "Menu sections",
+          "label": "Parts of the menu",
           "required": true,
           "items": {
             "min": 2,
@@ -12936,20 +12801,20 @@
           },
           "of": {
             "kind": "object",
-            "label": "Section",
+            "label": "Part of the menu",
             "required": true,
             "fields": [
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Section name",
+                "label": "Name",
                 "required": true,
                 "max": 24
               },
               {
                 "name": "note",
                 "kind": "text",
-                "label": "A few words about the section, such as when it is served",
+                "label": "Words about this part",
                 "required": false,
                 "max": 60
               },
@@ -12977,14 +12842,14 @@
                     {
                       "name": "price",
                       "kind": "text",
-                      "label": "Price, such as $4.75",
+                      "label": "Price",
                       "required": true,
                       "max": 8
                     },
                     {
                       "name": "description",
                       "kind": "text",
-                      "label": "A short line about it",
+                      "label": "Description",
                       "required": false,
                       "max": 100
                     }
@@ -13037,12 +12902,12 @@
     {
       "type": "bakery-hours",
       "title": "Bakery hours and where to find it",
-      "description": "A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.",
+      "description": "A green band with the business's opening hours, a row for each run of days, today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number and email. Other parts of the page read these hours: the open-now line and the order form's pickup days.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Grove-green band; the week's table on the left with today's row lit, the place and phone on the right.",
+          "description": "Grove-green band; the week's hours on the left with today's row lit, the place and phone on the right.",
           "default": true
         }
       ],
@@ -13058,7 +12923,7 @@
         "signature": null
       },
       "fixedAnchor": "hours",
-      "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.",
+      "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.",
       "fields": [
         {
           "name": "heading",
@@ -13070,127 +12935,37 @@
         {
           "name": "todayLabel",
           "kind": "text",
-          "label": "Tag on today's row",
+          "label": "Word on today's hours",
           "required": true,
           "max": 12
         },
         {
-          "name": "days",
-          "kind": "list",
-          "label": "The seven days, Monday first. Write the hours as \"6:30 am to 2 pm\", or \"Closed\".",
-          "required": true,
-          "items": {
-            "min": 7,
-            "max": 7
-          },
-          "of": {
-            "kind": "object",
-            "label": "Day",
-            "required": true,
-            "fields": [
-              {
-                "name": "day",
-                "kind": "text",
-                "label": "Day",
-                "required": true,
-                "max": 12
-              },
-              {
-                "name": "hours",
-                "kind": "text",
-                "label": "Hours",
-                "required": true,
-                "max": 24
-              }
-            ]
-          }
-        },
-        {
-          "name": "hoursNote",
-          "kind": "text",
-          "label": "Words under the table",
-          "required": true,
-          "max": 160
-        },
-        {
           "name": "findHeading",
           "kind": "text",
-          "label": "Heading for where to find us",
+          "label": "Heading beside the hours",
           "required": true,
           "max": 60
         },
         {
           "name": "findText",
           "kind": "text",
-          "label": "Where to find us (the city and parking, no street address)",
+          "label": "Words about finding you",
+          "help": "The city and parking, no street address.",
           "required": true,
           "max": 240
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         }
       ],
       "example": {
         "heading": "Hours",
         "todayLabel": "Today",
-        "days": [
-          {
-            "day": "Monday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Tuesday",
-            "hours": "Closed"
-          },
-          {
-            "day": "Wednesday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Thursday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Friday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Saturday",
-            "hours": "7 am to 3 pm"
-          },
-          {
-            "day": "Sunday",
-            "hours": "7 am to 3 pm"
-          }
-        ],
-        "hoursNote": "Bread sells out some days.",
         "findHeading": "Find us",
-        "findText": "We're in Fullerton, with parking nearby.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        }
+        "findText": "We're in Fullerton, with parking nearby."
       }
     },
     {
       "type": "bakery-order",
       "title": "Bakery order-ahead form",
-      "description": "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
+      "description": "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
       "source": "site",
       "variants": [
         {
@@ -13230,7 +13005,7 @@
         {
           "name": "rules",
           "kind": "list",
-          "label": "The rules, plainly",
+          "label": "Ordering rules",
           "required": true,
           "items": {
             "min": 2,
@@ -13252,13 +13027,6 @@
           }
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "image",
           "kind": "image",
           "label": "Photo of a box of pastries",
@@ -13268,7 +13036,8 @@
         {
           "name": "cutoffHour",
           "kind": "number",
-          "label": "Pre-order cutoff: the hour of the day before, on a 24-hour clock (14 is 2 pm)",
+          "label": "Latest hour to order for the next day",
+          "help": "On a 24-hour clock: 14 is 2 pm.",
           "required": true,
           "min": 8,
           "max": 20
@@ -13283,28 +13052,28 @@
         {
           "name": "preorderName",
           "kind": "text",
-          "label": "Pickup pre-order, name",
+          "label": "Name of the pickup order",
           "required": true,
           "max": 40
         },
         {
           "name": "preorderHint",
           "kind": "text",
-          "label": "Pickup pre-order, one line",
+          "label": "Words about the pickup order",
           "required": true,
           "max": 90
         },
         {
           "name": "cateringName",
           "kind": "text",
-          "label": "Catering, name",
+          "label": "Name of the catering request",
           "required": true,
           "max": 40
         },
         {
           "name": "cateringHint",
           "kind": "text",
-          "label": "Catering, one line",
+          "label": "Words about catering",
           "required": true,
           "max": 90
         },
@@ -13318,11 +13087,11 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Items to order ahead",
+          "label": "Things to order ahead",
           "required": true,
           "items": {
             "min": 4,
-            "max": 6
+            "max": 10
           },
           "of": {
             "kind": "object",
@@ -13339,7 +13108,7 @@
               {
                 "name": "price",
                 "kind": "text",
-                "label": "Price, such as $4.75",
+                "label": "Price",
                 "required": true,
                 "max": 8
               }
@@ -13356,42 +13125,42 @@
         {
           "name": "dayLegend",
           "kind": "text",
-          "label": "Pickup day, heading",
+          "label": "Heading above the pickup days",
           "required": true,
           "max": 40
         },
         {
           "name": "dayHint",
           "kind": "text",
-          "label": "Pickup day, words under the heading",
+          "label": "Words under the pickup day heading",
           "required": true,
           "max": 120
         },
         {
           "name": "closedTag",
           "kind": "text",
-          "label": "Tag on a day we are closed",
+          "label": "Word on a closed day",
           "required": true,
           "max": 12
         },
         {
           "name": "lateTag",
           "kind": "text",
-          "label": "Tag on a day past the cutoff",
+          "label": "Word on a day that is too late",
           "required": true,
           "max": 16
         },
         {
           "name": "timeLabel",
           "kind": "text",
-          "label": "Pickup time, label",
+          "label": "Words above the pickup time",
           "required": true,
           "max": 40
         },
         {
           "name": "timeChoose",
           "kind": "text",
-          "label": "Time list, first choice",
+          "label": "First choice in the time list",
           "required": true,
           "max": 30
         },
@@ -13405,70 +13174,70 @@
         {
           "name": "nameLabel",
           "kind": "text",
-          "label": "Name, label",
+          "label": "Words above the name box",
           "required": true,
           "max": 40
         },
         {
           "name": "phoneLabel",
           "kind": "text",
-          "label": "Phone, label",
+          "label": "Words above the phone box",
           "required": true,
           "max": 40
         },
         {
           "name": "noteLabel",
           "kind": "text",
-          "label": "Note, label",
+          "label": "Words above the note box",
           "required": true,
           "max": 60
         },
         {
           "name": "submitPreorder",
           "kind": "text",
-          "label": "Pickup order, button",
+          "label": "Pickup order button",
           "required": true,
           "max": 40
         },
         {
           "name": "countLabel",
           "kind": "text",
-          "label": "Head count, label",
+          "label": "Words above the head count",
           "required": true,
           "max": 40
         },
         {
           "name": "countHelp",
           "kind": "text",
-          "label": "Head count, help",
+          "label": "Words about the head count",
           "required": true,
           "max": 60
         },
         {
           "name": "dateLabel",
           "kind": "text",
-          "label": "Catering date, label",
+          "label": "Words above the catering date",
           "required": true,
           "max": 40
         },
         {
           "name": "dateHelp",
           "kind": "text",
-          "label": "Catering date, help",
+          "label": "Words about the catering date",
           "required": true,
           "max": 80
         },
         {
           "name": "cateringTimeLabel",
           "kind": "text",
-          "label": "Catering time, label",
+          "label": "Words above the catering time",
           "required": true,
           "max": 40
         },
         {
           "name": "kindsLegend",
           "kind": "text",
-          "label": "Kind of spread, heading",
+          "label": "Heading above the kinds of spread",
           "required": true,
           "max": 60
         },
@@ -13499,35 +13268,35 @@
         {
           "name": "detailsLabel",
           "kind": "text",
-          "label": "Details, label",
+          "label": "Words above the details box",
           "required": true,
           "max": 60
         },
         {
           "name": "emailLabel",
           "kind": "text",
-          "label": "Email, label",
+          "label": "Words above the email box",
           "required": true,
           "max": 40
         },
         {
           "name": "submitCatering",
           "kind": "text",
-          "label": "Catering request, button",
+          "label": "Catering request button",
           "required": true,
           "max": 40
         },
         {
           "name": "preorderDoneTitle",
           "kind": "text",
-          "label": "Pickup order, success heading",
+          "label": "Heading after a pickup order",
           "required": true,
           "max": 120
         },
         {
           "name": "cateringDoneTitle",
           "kind": "text",
-          "label": "Catering request, success heading",
+          "label": "Heading after a catering request",
           "required": true,
           "max": 120
         },
@@ -13541,21 +13310,23 @@
         {
           "name": "newOrder",
           "kind": "text",
-          "label": "Start again, button",
+          "label": "Button to start again",
           "required": true,
           "max": 30
         },
         {
           "name": "stepperFewer",
           "kind": "text",
-          "label": "Read aloud on the minus button; {item} is the item",
+          "label": "Words read aloud on the minus button",
+          "help": "{item} becomes the item.",
           "required": true,
           "max": 40
         },
         {
           "name": "stepperMore",
           "kind": "text",
-          "label": "Read aloud on the plus button; {item} is the item",
+          "label": "Words read aloud on the plus button",
+          "help": "{item} becomes the item.",
           "required": true,
           "max": 40
         },
@@ -13649,10 +13420,6 @@
             "text": "Catering needs three days' notice."
           }
         ],
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "cutoffHour": 14,
         "typeLegend": "What are you ordering?",
         "preorderName": "Pickup pre-order",
@@ -13770,7 +13537,7 @@
         {
           "name": "people",
           "kind": "list",
-          "label": "People, by initials",
+          "label": "People",
           "required": true,
           "items": {
             "min": 1,
@@ -13778,7 +13545,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Person",
+            "label": "Team member",
             "required": true,
             "fields": [
               {
@@ -13791,7 +13558,7 @@
               {
                 "name": "role",
                 "kind": "text",
-                "label": "What they do",
+                "label": "Role",
                 "required": true,
                 "max": 80
               }
@@ -13903,7 +13670,7 @@
     {
       "type": "bakery-footer",
       "title": "Bakery footer",
-      "description": "The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.",
+      "description": "The sample bakery's footer: the business's name, city, phone, email and opening hours, and a plain allergy line.",
       "source": "site",
       "variants": [
         {
@@ -13927,41 +13694,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Bakery name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City line",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "hours",
-          "kind": "text",
-          "label": "Hours in a sentence",
-          "required": true,
-          "max": 140
-        },
-        {
           "name": "allergy",
           "kind": "text",
           "label": "Allergy line",
@@ -13970,17 +13702,6 @@
         }
       ],
       "example": {
-        "name": "Example Bakery",
-        "place": "Fullerton, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
-        "hours": "Open every day but Tuesday.",
         "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
       }
     },

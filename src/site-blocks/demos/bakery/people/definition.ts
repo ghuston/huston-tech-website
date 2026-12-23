@@ -5,20 +5,22 @@ export const bakeryPeopleDefinition = defineBlock({
   title: "Bakery who bakes",
   description: "Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).",
   source: "site",
+  serves: ["team"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     body: { kind: "text", label: "Paragraph", max: 420 },
     people: {
       kind: "list",
-      label: "People, by initials",
+      label: "People",
       min: 1,
       max: 3,
+      itemWord: "Team member",
       of: {
         kind: "object",
-        label: "Person",
+        label: "Team member",
         fields: {
           initials: { kind: "text", label: "Initials", max: 6 },
-          role: { kind: "text", label: "What they do", max: 80 },
+          role: { kind: "text", label: "Role", max: 80 },
         },
       },
     },

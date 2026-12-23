@@ -13,12 +13,13 @@ export const workshopsStepsDefinition = defineBlock({
       label: "Steps",
       min: 3,
       max: 5,
+      itemWord: "Step",
       of: {
         kind: "object",
         label: "Step",
         fields: {
-          title: { kind: "text", label: "Step name", max: 40 },
-          body: { kind: "text", label: "What happens", max: 240 },
+          title: { kind: "text", label: "Title", max: 40 },
+          body: { kind: "text", label: "Description", max: 240 },
         },
       },
     },

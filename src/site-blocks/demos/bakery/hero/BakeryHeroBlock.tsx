@@ -22,9 +22,6 @@ export function BakeryHeroBlock({ content, anchor, headingId, primary }: BlockPr
           </p>
           <div className="nr-open nr-in" data-i="2">
             <OpenNow openText={content.openText} closedText={content.closedText} />
-            <p className="nr-hours-line" {...field("/hours")}>
-              {content.hours}
-            </p>
           </div>
           <p className="nr-action-row nr-in" data-i="3">
             <a className="nr-button demo-press" href={content.bakeAction.href} {...linkProps(content.bakeAction.href)}>

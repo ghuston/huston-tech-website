@@ -5,6 +5,7 @@ export const bakeryQuestionsDefinition = defineBlock({
   title: "Bakery questions",
   description: "Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.",
   source: "site",
+  serves: ["faq"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     items: {
@@ -12,6 +13,7 @@ export const bakeryQuestionsDefinition = defineBlock({
       label: "Questions",
       min: 3,
       max: 8,
+      itemWord: "Question",
       of: {
         kind: "object",
         label: "Question",

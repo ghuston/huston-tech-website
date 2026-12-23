@@ -78,7 +78,6 @@ export const bookFields = {
   heading: t("Heading", 40),
   intro: t("Words under the heading", 200),
   noScript: t("Words when JavaScript is off", 200),
-  phone: { kind: "action", label: "Phone number (label is the number as written, link is tel:)", labelMax: 24 },
   classes: {
     kind: "list",
     label: "Classes you can book",
@@ -90,7 +89,6 @@ export const bookFields = {
       fields: {
         name: t("Name", 40),
         length: t("How long it runs", 20),
-        price: { kind: "number", label: "Price per person, in dollars", min: 1, max: 500 },
         seats: { kind: "number", label: "Seats in each class", min: 1, max: 6 },
         make: t("What you make", 120),
         sessions: {

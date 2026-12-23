@@ -32,10 +32,11 @@
     },
     "social": [],
     "listings": [],
-    "staffedLocation": false
+    "staffedLocation": false,
+    "hoursNote": "These are the front desk hours."
   },
   "notice": {
-    "text": "",
+    "text": "Gift certificates print at home, ready the same day you buy them.",
     "endsOn": null
   },
   "quick": [

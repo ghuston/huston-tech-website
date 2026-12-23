@@ -4,17 +4,15 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { workshopsHeaderDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
+import { DemoContact } from "../../shared/DemoFacts";
+import { Wordmark } from "../Wordmark";
 
-export function WorkshopsHeaderBlock({ content, anchor }: BlockProps<ContentOf<typeof workshopsHeaderDefinition.fields>>) {
-  const [first = "", ...rest] = content.name.split(" ");
+export function WorkshopsHeaderBlock({ content, anchor, business, marked }: BlockProps<ContentOf<typeof workshopsHeaderDefinition.fields>>) {
   return (
     <header id={anchor} className="op-header">
       <div className="op-wide op-header-in">
         <div className="op-brand">
-          <p className="op-wordmark" {...field("/name")}>
-            <span className="op-wm-a">{first}</span>
-            {rest.length > 0 ? <span className="op-wm-b"> {rest.join(" ")}</span> : null}
-          </p>
+          <Wordmark className="op-wordmark" business={business} marked={marked} />
           <p className="op-place" {...field("/place")}>
             {content.place}
           </p>
@@ -23,9 +21,7 @@ export function WorkshopsHeaderBlock({ content, anchor }: BlockProps<ContentOf<t
           <a className="op-nav-link" href={content.gift.href} {...linkProps(content.gift.href)}>
             <Marked mark={field("/gift/label")}>{content.gift.label}</Marked>
           </a>
-          <a className="op-phone-link" href={content.phone.href} {...linkProps(content.phone.href)}>
-            <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-          </a>
+          <DemoContact by="phone" className="op-phone-link" business={business} marked={marked} />
           <a className="op-button op-button-small demo-press" href={content.book.href} {...linkProps(content.book.href)}>
             <Marked mark={field("/book/label")}>{content.book.label}</Marked>
           </a>

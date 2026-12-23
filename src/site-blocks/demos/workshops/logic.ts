@@ -7,7 +7,7 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
 
 export type Session = { day: (typeof WEEKDAYS)[number]; time: string };
-export type ClassItem = { name: string; length: string; price: number; seats: number; make: string; sessions: readonly Session[] };
+export type ClassItem = { name: string; length: string; seats: number; make: string; sessions: readonly Session[] };
 
 /** One calendar day in the strip. `iso` is YYYY-MM-DD. */
 export type Day = { iso: string; weekday: number; dom: number; month: number; year: number };
@@ -87,7 +87,10 @@ export function partyLimit(left: number): number {
   return Math.min(6, left);
 }
 
-export const money = (n: number) => `$${n}`;
+export function money(amount: number): string {
+  const cents = Math.round(amount * 100);
+  return `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
+}
 
 /** "Saturday, December 19". */
 export function longDate(day: Day): string {
@@ -120,4 +123,10 @@ export function normalizeCode(text: string): string {
 /** Loose address check for the demo's own inline message (the browser's type="email" rules are the first line). */
 export function looksLikeEmail(text: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text.trim());
+}
+
+/** The number in a price the owner typed ("$68", "$1,200.50"), or 0 when it holds none. */
+export function priceAmount(text: string): number {
+  const found = /\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/.exec(text);
+  return found === null ? 0 : Number(found[0].replaceAll(",", ""));
 }

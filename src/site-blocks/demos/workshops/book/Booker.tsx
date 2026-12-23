@@ -5,8 +5,9 @@ import type { FormEvent, KeyboardEvent } from "react";
 import { field } from "@/edit-mode/markers";
 import type { ContentOf } from "@/blocks/schema";
 import { bookFields } from "./fields";
-import { dayFromIso, longDate, looksLikeEmail, makeBookingNumber, money, normalizeCode, partyLimit, seatsLeft, shortDate, timesOn, upcomingDays, WEEKDAYS, MONTHS } from "../logic";
+import { dayFromIso, longDate, looksLikeEmail, makeBookingNumber, money, normalizeCode, partyLimit, priceAmount, seatsLeft, shortDate, timesOn, upcomingDays, WEEKDAYS, MONTHS } from "../logic";
 import { useToday } from "../useToday";
+import { PriceText } from "../PriceText";
 import { getServerShelf, getShelf, spend, subscribe } from "../store";
 
 type Content = ContentOf<typeof bookFields>;
@@ -15,6 +16,18 @@ type Booking = { number: string; className: string; day: string; time: string; p
 
 const NEXT = [null, "toWhen", "toParty", "toDetails", "toReview", "confirmButton"] as const satisfies readonly (keyof Content["words"] | null)[];
 const RAIL = ["stepClass", "stepWhen", "stepParty", "stepDetails", "stepReview"] as const;
+
+/** Each class ticket's name and price as the classes section shows them now: the one home of a price. */
+function readPrices(): string {
+  return JSON.stringify([...document.querySelectorAll("[data-op-price]")].map((node) => [node.getAttribute("data-op-price"), node.textContent]));
+}
+function watchPrices(onChange: () => void): () => void {
+  const section = document.querySelector(".op-classes");
+  if (section === null) return () => undefined;
+  const observer = new MutationObserver(onChange);
+  observer.observe(section, { childList: true, subtree: true, characterData: true });
+  return () => observer.disconnect();
+}
 
 /**
  * The working booking (docs/demos.md). Five steps and a confirmation, all in the browser: a class, a day and time from
@@ -56,13 +69,19 @@ export function Booker({ content }: { content: Content }) {
   const codeFocus = useRef<"remove" | "input" | null>(null);
   const removeRef = useRef<HTMLButtonElement>(null);
 
+  const priceKey = useSyncExternalStore(watchPrices, readPrices, () => "[]");
+  const prices = useMemo(() => JSON.parse(priceKey) as [string, string][], [priceKey]);
+  // By the class's name, or by its place in the list when the two sections' names differ.
+  const priceText = (name: string, index: number) => (prices.find(([ticket]) => ticket === name) ?? prices[index])?.[1] ?? "";
+
   const item = cls === null ? null : (classes[cls] ?? null);
+  const price = item === null || cls === null ? 0 : priceAmount(priceText(item.name, cls));
   const days = useMemo(() => (stamp === null ? [] : upcomingDays(stamp)), [stamp]);
   const day = iso === null ? null : dayFromIso(iso);
   const times = item !== null && day !== null ? timesOn(item, day.weekday) : [];
   const left = item !== null && iso !== null && time !== null ? seatsLeft(item, iso, time) : 0;
   const limit = partyLimit(left);
-  const subtotal = item === null ? 0 : item.price * party;
+  const subtotal = price * party;
   const certificate = applied === null ? undefined : shelf.certificates.find((c) => c.code === applied);
   const discount = certificate === undefined ? 0 : Math.min(certificate.remaining, subtotal);
   const total = subtotal - discount;
@@ -352,8 +371,7 @@ export function Booker({ content }: { content: Content }) {
                       {c.name}
                     </span>
                     <span className="op-pick-price">
-                      <span className="op-cur">$</span>
-                      <span>{c.price}</span> <span className="op-pick-per" {...w("perPerson")}>{words.perPerson}</span>
+                      <PriceText text={priceText(c.name, index)} /> <span className="op-pick-per" {...w("perPerson")}>{words.perPerson}</span>
                     </span>
                   </span>
                   <span className="op-pick-make" {...field(`/classes/${index}/make`)}>
@@ -453,7 +471,7 @@ export function Booker({ content }: { content: Content }) {
                 </button>
               </div>
               <p className="op-formula" aria-live="polite" aria-atomic="true">
-                {party} &times; {money(item.price)} = <strong>{money(subtotal)}</strong>
+                {party} &times; {money(price)} = <strong>{money(subtotal)}</strong>
               </p>
               {limitHit ? (
                 <p className="op-err" role="alert">
@@ -674,7 +692,7 @@ export function Booker({ content }: { content: Content }) {
                   </>
                 ) : (
                   <>
-                    <strong>{money(item.price)}</strong> <span>{words.perPerson}</span>
+                    <strong>{money(price)}</strong> <span>{words.perPerson}</span>
                   </>
                 )}
               </p>

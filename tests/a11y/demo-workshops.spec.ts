@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { money, priceAmount } from "../../src/site-blocks/demos/workshops/logic";
+import { changeFooterPhone, isTouch, webkitHeaders } from "./edit-sheet-support";
 
 // Overprint Studio (/demos/workshops): the booking from class to confirmation, the gift certificate flow, and the certificate's
 // code used in a second booking. Axe runs on every step; no request may leave for another origin (the flows send nothing).
@@ -101,4 +103,38 @@ test.describe("Overprint Studio demo", () => {
 
     expect(foreign, `requests that were not a plain read of the page's own files: ${foreign.join(", ")}`).toEqual([]);
   });
+});
+
+test("a class price is read from its text", () => {
+  expect([priceAmount("$68"), priceAmount("$1,200"), priceAmount("$12.50 a seat"), priceAmount("ask us")]).toEqual([68, 1200, 12.5, 0]);
+  expect([money(68), money(12.5), money(12.1 * 3)]).toEqual(["$68", "$12.50", "$36.30"]);
+});
+
+test("the booking takes each class's price from its ticket, also after the editor changes it", async ({ page }) => {
+  await page.goto("/demos/workshops", { waitUntil: "networkidle" });
+  await ready(page);
+  const pick = page.locator("#book-a-class .op-pick-price").first();
+  await expect(pick).toContainText("$68");
+  // What the editor does when the owner saves a new price: the ticket's words change in place.
+  await page.locator('[data-op-price="Linocut Basics"]').evaluate((node) => (node.textContent = "$72"));
+  await expect(pick).toContainText("$72");
+});
+
+test("in try-it mode one phone number is the whole site's, and hours, a price, a photo and the lists can be changed", async ({ page, browserName }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await webkitHeaders(page, browserName);
+  await page.goto("/demos/workshops?try-it");
+  await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
+
+  await expect(page.locator('.op-footer [data-hl-f="/hours"]')).toHaveCount(1);
+  await expect(page.locator('.op-classes [data-hl-f="/tickets/0/price"]')).toHaveText("$68");
+  await expect(page.locator('.op-hero [data-hl-f="/image"]')).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Add a service/ })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Add a question/ })).toHaveCount(1);
+
+  const phones = page.locator('[data-demo] a[href^="tel:"]');
+  await expect(phones).toHaveCount(5);
+  await changeFooterPhone(page, page.locator('.op-footer [data-hl-f="/phone"]'), isTouch(testInfo), "(949) 555-0199");
+  await expect(phones).toHaveText(Array<string>(5).fill("(949) 555-0199"));
+  await expect(page.locator("[data-demo]")).not.toContainText("555-0124");
 });

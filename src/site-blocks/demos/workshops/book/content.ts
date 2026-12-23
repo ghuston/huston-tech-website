@@ -6,12 +6,10 @@ export const bookContent: ContentOf<typeof bookFields> = {
   heading: "Book a class",
   intro: "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
   noScript: "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-  phone: { label: "(949) 555-0124", href: "tel:+19495550124" },
   classes: [
     {
       name: "Linocut Basics",
       length: "2.5 hours",
-      price: 68,
       seats: 6,
       make: "Carve a block and print an edition of ten cards.",
       sessions: [
@@ -23,7 +21,6 @@ export const bookContent: ContentOf<typeof bookFields> = {
     {
       name: "Letterpress Cards",
       length: "3 hours",
-      price: 85,
       seats: 6,
       make: "Set type by hand and print a dozen two-color cards.",
       sessions: [
@@ -34,7 +31,6 @@ export const bookContent: ContentOf<typeof bookFields> = {
     {
       name: "Screen-Print a Tote",
       length: "2 hours",
-      price: 55,
       seats: 6,
       make: "Print a two-color tote bag and take it home.",
       sessions: [
@@ -45,7 +41,6 @@ export const bookContent: ContentOf<typeof bookFields> = {
     {
       name: "Riso Zine Night",
       length: "3 hours",
-      price: 48,
       seats: 6,
       make: "Write, lay out and print an eight-page zine on the studio's risograph.",
       sessions: [{ day: "Thu", time: "6:30 pm" }],
