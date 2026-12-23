@@ -1,12 +1,11 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import type { fitnessBookDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
+import { DemoContact } from "../../shared/DemoFacts";
 
-export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessBookDefinition.fields>>) {
+export function FitnessBookBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof fitnessBookDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-book">
       <div className="lh-wide lh-book-grid">
@@ -18,14 +17,10 @@ export function FitnessBookBlock({ content, anchor, headingId }: BlockProps<Cont
             {content.intro}
           </p>
           <p className="lh-phone" data-arrive="rise" data-arrive-step="1">
-            <a href={content.phone.href} {...linkProps(content.phone.href)}>
-              <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-            </a>
+            <DemoContact by="phone" business={business} marked={marked} />
           </p>
           <p>
-            <a className="lh-mail" href={content.email.href} {...linkProps(content.email.href)}>
-              <Marked mark={field("/email/label")}>{content.email.label}</Marked>
-            </a>
+            <DemoContact by="email" business={business} marked={marked} className="lh-mail" />
           </p>
           <div className="lh-stripe" aria-hidden="true" />
         </div>

@@ -226,11 +226,11 @@ Each section below is one block you can place on a page. The list says what each
 - **Strength studio floor photo**: A wide full-width photo of the empty training floor in early light, with one line set over it.
 - **Strength studio first session**: What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
 - **Strength studio coaches**: The coaches as initials blocks (never faces), each with a name and one line in their own words.
-- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
-- **Strength studio what to bring and parking**: Two plain columns: what to bring to a first session, and where to park and how to find the door.
-- **Strength studio questions**: Five questions a nervous first-timer asks, each opening to a short plain answer.
-- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
-- **Strength studio footer**: The sample studio's footer: the name, the city, the phone number and one health line.
+- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
+- **Strength studio what to bring, parking and hours**: Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
+- **Strength studio questions**: Questions a nervous first-timer asks, each opening to a short plain answer.
+- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.
+- **Strength studio footer**: The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.
 - **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 - **Home services hero**: The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 - **Home services cost chooser**: What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.

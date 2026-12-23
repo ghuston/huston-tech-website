@@ -13,6 +13,7 @@ export const fitnessStepsDefinition = defineBlock({
       label: "Steps",
       min: 2,
       max: 6,
+      itemWord: "Step",
       of: {
         kind: "object",
         label: "Step",

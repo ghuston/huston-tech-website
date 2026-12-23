@@ -17,8 +17,8 @@ export function FitnessPricesBlock({ content, anchor, headingId }: BlockProps<Co
                 {plan.name}
               </h3>
               <p className="lh-plan-price">
-                <span className="lh-amount" {...field(`/plans/${index}/amount`)}>
-                  {plan.amount}
+                <span className="lh-amount" {...field(`/plans/${index}/price`)}>
+                  {plan.price}
                 </span>{" "}
                 <span className="lh-per" {...field(`/plans/${index}/per`)}>
                   {plan.per}

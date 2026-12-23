@@ -4,14 +4,15 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { fitnessHeaderDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
+import { DemoFact } from "../../shared/DemoFacts";
 
-export function FitnessHeaderBlock({ content }: BlockProps<ContentOf<typeof fitnessHeaderDefinition.fields>>) {
+export function FitnessHeaderBlock({ content, business, marked }: BlockProps<ContentOf<typeof fitnessHeaderDefinition.fields>>) {
   return (
     <header className="lh-header">
       <div className="lh-header-in">
         <div>
-          <p className="lh-name" {...field("/name")}>
-            {content.name}
+          <p className="lh-name">
+            <DemoFact fact="name" business={business} marked={marked} />
           </p>
           <p className="lh-place" {...field("/place")}>
             {content.place}

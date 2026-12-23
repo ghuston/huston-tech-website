@@ -3572,9 +3572,8 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `action` | Booking link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `action` | Booking button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3582,7 +3581,6 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 ```json
 {
-  "name": "Example Strength",
   "place": "Small-group strength, Costa Mesa",
   "action": {
     "label": "Book a free first session",
@@ -3606,9 +3604,9 @@ The sample studio's opening: a full-width photo of the barbell with the headline
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 100 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 120 characters |
+| `intro` | Words under the headline | yes | up to 200 characters |
+| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 120 characters |
 | `image` | Photo behind the headline | no | a picture under /images/ with real alt text, shape 16:9 |
 | `facts` | Big numbers | yes | 2 to 3 items |
 | `facts[].number` | Number | yes | up to 6 characters |
@@ -3656,12 +3654,12 @@ The week's class times as a real table (days across, times down) drawn as a whit
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `legendLabel` | Words above the key | yes | up to 80 characters |
-| `legend` | Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body | yes | 4 to 4 items |
+| `legend` | Class types. Keep this order: Foundations, Squat, Press and Hinge and Pull, Full body. | yes | 4 to 4 items |
 | `legend[].text` | Name in the key | yes | up to 24 characters |
-| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
+| `caption` | Words above the table | yes | up to 120 characters |
+| `hint` | Hint for phones | yes | up to 60 characters |
 | `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 7 items |
+| `days` | Day columns | yes | 2 to 6 items |
 | `days[].text` | Day | yes | up to 12 characters |
 | `rows` | Time rows | yes | 1 to 8 items |
 | `rows[].time` | Start time | yes | up to 12 characters |
@@ -3727,14 +3725,14 @@ Photo slots of the room, in this order: the racks, the chalk, the stacked plates
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.
+- `default` (default): Tall photos in a hard-edged grid on a wide screen, stacked on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `photos` | Photos | yes | 3 to 3 items |
+| `photos` | Photos | yes | 3 to 6 items |
 | `photos[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:5 |
 | `photos[].caption` | Caption | yes | up to 80 characters |
 
@@ -3842,10 +3840,10 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `coaches` | Coaches | yes | 1 to 4 items |
+| `coaches` | Coaches | yes | 1 to 6 items |
 | `coaches[].initials` | Initials | yes | up to 3 characters |
 | `coaches[].name` | Name | yes | up to 40 characters |
-| `coaches[].line` | One line, in their words | yes | up to 200 characters |
+| `coaches[].line` | In their words | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3866,7 +3864,7 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 
 ## Strength studio prices (`fitness-prices`)
 
-What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
+What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3879,11 +3877,11 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `plans` | Plans | yes | 1 to 3 items |
+| `plans` | Plans | yes | 1 to 6 items |
 | `plans[].name` | Plan name | yes | up to 40 characters |
-| `plans[].amount` | Amount (such as $99) | yes | up to 8 characters |
+| `plans[].price` | Price. Such as $99. | yes | up to 8 characters |
 | `plans[].per` | Per what | yes | up to 24 characters |
-| `plans[].detail` | Detail | yes | up to 160 characters |
+| `plans[].detail` | Details | yes | up to 160 characters |
 | `note` | Words under the prices | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3896,7 +3894,7 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
   "plans": [
     {
       "name": "A sample plan",
-      "amount": "$100",
+      "price": "$100",
       "per": "a month",
       "detail": "Made up."
     }
@@ -3905,9 +3903,9 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
 }
 ```
 
-## Strength studio what to bring and parking (`fitness-visit`)
+## Strength studio what to bring, parking and hours (`fitness-visit`)
 
-Two plain columns: what to bring to a first session, and where to park and how to find the door.
+Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3925,6 +3923,7 @@ Two plain columns: what to bring to a first session, and where to park and how t
 | `parkHeading` | Heading for parking | yes | up to 40 characters |
 | `parking` | Parking and finding us | yes | 1 to 5 items |
 | `parking[].text` | Line | yes | up to 200 characters |
+| `hoursHeading` | Heading for the hours | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3946,13 +3945,14 @@ Two plain columns: what to bring to a first session, and where to park and how t
     {
       "text": "Free lot behind the building."
     }
-  ]
+  ],
+  "hoursHeading": "Hours"
 }
 ```
 
 ## Strength studio questions (`fitness-questions`)
 
-Five questions a nervous first-timer asks, each opening to a short plain answer.
+Questions a nervous first-timer asks, each opening to a short plain answer.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3995,7 +3995,7 @@ Five questions a nervous first-timer asks, each opening to a short plain answer.
 
 ## Strength studio booking (`fitness-book`)
 
-The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
+The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4013,8 +4013,6 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `formHeading` | Form heading | yes | up to 60 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
@@ -4033,14 +4031,6 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 {
   "heading": "Book a free first session",
   "intro": "Tell us when.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
   "formHeading": "Pick a time",
   "fields": [
     {
@@ -4062,7 +4052,7 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 
 ## Strength studio footer (`fitness-footer`)
 
-The sample studio's footer: the name, the city, the phone number and one health line.
+The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4074,9 +4064,6 @@ The sample studio's footer: the name, the city, the phone number and one health 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `health` | Health line | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4085,12 +4072,6 @@ The sample studio's footer: the name, the city, the phone number and one health 
 
 ```json
 {
-  "name": "Example Strength",
-  "place": "Costa Mesa, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "health": "Check with your doctor before you start something new."
 }
 ```
