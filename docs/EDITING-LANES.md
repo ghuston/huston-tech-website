@@ -234,7 +234,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 - **Home services hero**: The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 - **Home services cost chooser**: What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
-- **Home services detail mosaic**: A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
+- **Home services detail mosaic**: A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 - **Home services job steps**: How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
 - **Home services showroom**: The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
 - **Home services license band**: A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.

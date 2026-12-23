@@ -1,17 +1,16 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoContact, DemoFact } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesFooterDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
 
-export function HomeServicesFooterBlock({ content }: BlockProps<ContentOf<typeof homeServicesFooterDefinition.fields>>) {
+export function HomeServicesFooterBlock({ content, business, marked }: BlockProps<ContentOf<typeof homeServicesFooterDefinition.fields>>) {
   return (
     <footer className="hs-footer">
       <div className="hs-wide hs-footer-in">
         <div>
-          <p className="hs-footer-name" {...field("/name")}>
-            {content.name}
+          <p className="hs-footer-name">
+            <DemoFact fact="name" business={business} marked={marked} />
           </p>
           <p className="hs-footer-small" {...field("/license")}>
             {content.license}
@@ -22,9 +21,7 @@ export function HomeServicesFooterBlock({ content }: BlockProps<ContentOf<typeof
         </div>
         <p className="hs-footer-contact">
           <span {...field("/place")}>{content.place}</span>
-          <a href={content.phone.href} {...linkProps(content.phone.href)}>
-            <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-          </a>
+          <DemoContact by="phone" business={business} marked={marked} />
         </p>
       </div>
     </footer>

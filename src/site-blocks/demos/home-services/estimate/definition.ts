@@ -9,18 +9,10 @@ export const homeServicesEstimateDefinition = defineBlock({
   fields: {
     heading: { kind: "text", label: "Heading", max: 80 },
     intro: { kind: "text", label: "Words under the heading", max: 300 },
-    phone: {
-      kind: "object",
-      label: "Phone number",
-      fields: {
-        label: { kind: "text", label: "Number as shown", max: 24 },
-        href: { kind: "text", label: "Phone link (tel:)", max: 32, editInPlace: false },
-      },
-    },
     fields: demoFormFieldList,
     ...demoFormWords,
-    nextHeading: { kind: "text", label: "Heading for what happens next", max: 60 },
-    next: { kind: "list", label: "What happens next", min: 2, max: 4, of: { kind: "object", label: "Step", fields: { text: { kind: "text", label: "Step", max: 200 } } } },
+    nextHeading: { kind: "text", label: "Heading over the next steps", max: 60 },
+    next: { kind: "list", label: "What happens next", min: 2, max: 4, itemWord: "Step", of: { kind: "object", label: "Step", fields: { text: { kind: "text", label: "Words", max: 200, word: "Words" } } } },
   },
   variants: [{ name: "default", description: "A slate green rounded panel: the form in a cream card on the left, the phone and the next steps on the right." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
@@ -29,7 +21,6 @@ export const homeServicesEstimateDefinition = defineBlock({
   example: {
     heading: "Book a free in-home estimate",
     intro: "Tell us a little and we'll call to set a time.",
-    phone: { label: "(714) 555-0100", href: "tel:+17145550100" },
     fields: [
       { label: "Your name", type: "name", required: true },
       { label: "Phone", type: "tel", required: true },

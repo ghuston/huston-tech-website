@@ -21,8 +21,9 @@ export function HomeServicesGalleryBlock({ content, anchor, headingId }: BlockPr
             return (
               <li key={index} className={`hs-mosaic-item hs-mosaic-${index + 1}`} data-arrive="rise" data-arrive-step={String(index + 1)}>
                 <DemoPhoto
-                  slot={SLOTS[index] ?? SLOTS[0]}
-                  slotId={SLOTS[index] ?? SLOTS[0]}
+                  // A photo added after the first four has no placeholder file of its own.
+                  slot={SLOTS[index] ?? "home-services/detail-more"}
+                  slotId={SLOTS[index]}
                   image={item.image}
                   mark={field(`/items/${index}/image`)}
                   sizes="(max-width: 48rem) 50vw, 420px"

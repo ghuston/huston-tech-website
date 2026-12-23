@@ -8363,56 +8363,22 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Business name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "Estimate button",
+          "label": "Button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Floors and Remodeling",
         "place": "Showroom in Example City",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "action": {
           "label": "Book a free in-home estimate",
           "href": "/demos/home-services#estimate"
@@ -8462,21 +8428,21 @@
         {
           "name": "action",
           "kind": "action",
-          "label": "Estimate button",
+          "label": "Button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Small line by the button",
+          "label": "Words by the button",
           "required": true,
           "max": 120
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Kitchen photo",
+          "label": "Photo of a kitchen",
           "required": false,
           "shape": "3:2"
         }
@@ -8520,7 +8486,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8583,14 +8549,14 @@
               {
                 "name": "rowsHeading",
                 "kind": "text",
-                "label": "Table label",
+                "label": "Heading over the prices",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "rows",
                 "kind": "list",
-                "label": "Price ranges",
+                "label": "Prices",
                 "required": true,
                 "items": {
                   "min": 2,
@@ -8598,7 +8564,7 @@
                 },
                 "of": {
                   "kind": "object",
-                  "label": "Range",
+                  "label": "Price",
                   "required": true,
                   "fields": [
                     {
@@ -8609,9 +8575,9 @@
                       "max": 70
                     },
                     {
-                      "name": "range",
+                      "name": "price",
                       "kind": "text",
-                      "label": "Typical range",
+                      "label": "Price",
                       "required": true,
                       "max": 40
                     },
@@ -8628,14 +8594,14 @@
               {
                 "name": "footnote",
                 "kind": "text",
-                "label": "Line under the table",
+                "label": "Words under the prices",
                 "required": true,
                 "max": 220
               },
               {
                 "name": "action",
                 "kind": "action",
-                "label": "Estimate link",
+                "label": "Button",
                 "required": true,
                 "labelMax": 40
               },
@@ -8664,12 +8630,12 @@
             "rows": [
               {
                 "item": "Vinyl plank",
-                "range": "$5 to $9 per sq ft",
+                "price": "$5 to $9 per sq ft",
                 "time": "2 to 3 days"
               },
               {
                 "item": "Hardwood",
-                "range": "$9 to $16 per sq ft",
+                "price": "$9 to $16 per sq ft",
                 "time": "3 to 5 days"
               }
             ],
@@ -8687,12 +8653,12 @@
             "rows": [
               {
                 "item": "Refresh",
-                "range": "$15,000 to $35,000",
+                "price": "$15,000 to $35,000",
                 "time": "2 to 4 weeks"
               },
               {
                 "item": "Full remodel",
-                "range": "$90,000 to $150,000",
+                "price": "$90,000 to $150,000",
                 "time": "10 to 16 weeks"
               }
             ],
@@ -8710,12 +8676,12 @@
             "rows": [
               {
                 "item": "Tub to shower",
-                "range": "$8,000 to $16,000",
+                "price": "$8,000 to $16,000",
                 "time": "1 to 2 weeks"
               },
               {
                 "item": "Primary bath",
-                "range": "$30,000 to $60,000",
+                "price": "$30,000 to $60,000",
                 "time": "4 to 8 weeks"
               }
             ],
@@ -8731,7 +8697,7 @@
     {
       "type": "home-services-gallery",
       "title": "Home services detail mosaic",
-      "description": "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
+      "description": "A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
       "source": "site",
       "variants": [
         {
@@ -8764,15 +8730,15 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Details",
+          "label": "Photos",
           "required": true,
           "items": {
             "min": 4,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
-            "label": "Detail",
+            "label": "Photo",
             "required": true,
             "fields": [
               {
@@ -8840,7 +8806,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8941,7 +8907,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8962,59 +8928,28 @@
         {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Where the showroom is",
           "required": true,
           "max": 80
         },
         {
           "name": "hoursHeading",
           "kind": "text",
-          "label": "Hours label",
+          "label": "Heading over the hours",
           "required": true,
           "max": 40
         },
         {
-          "name": "hours",
-          "kind": "list",
-          "label": "Hours",
-          "required": true,
-          "items": {
-            "min": 2,
-            "max": 7
-          },
-          "of": {
-            "kind": "object",
-            "label": "Hours line",
-            "required": true,
-            "fields": [
-              {
-                "name": "days",
-                "kind": "text",
-                "label": "Days",
-                "required": true,
-                "max": 30
-              },
-              {
-                "name": "times",
-                "kind": "text",
-                "label": "Times",
-                "required": true,
-                "max": 30
-              }
-            ]
-          }
-        },
-        {
           "name": "note",
           "kind": "text",
-          "label": "Line under the hours",
+          "label": "Words under the hours",
           "required": true,
           "max": 200
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: the sample board",
+          "label": "Photo of the sample board",
           "required": false,
           "shape": "16:9"
         }
@@ -9025,16 +8960,6 @@
         "text": "Walk the floor and bring a photo of your room.",
         "place": "In Example City, California",
         "hoursHeading": "Showroom hours",
-        "hours": [
-          {
-            "days": "Monday to Friday",
-            "times": "9 am to 5:30 pm"
-          },
-          {
-            "days": "Saturday",
-            "times": "10 am to 3 pm"
-          }
-        ],
         "note": "Estimates happen at your home, not here."
       }
     },
@@ -9067,7 +8992,7 @@
         {
           "name": "line",
           "kind": "text",
-          "label": "License and insurance line",
+          "label": "License and insurance",
           "required": true,
           "max": 90
         },
@@ -9113,7 +9038,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -9165,7 +9090,7 @@
               {
                 "name": "figure",
                 "kind": "text",
-                "label": "Short figure",
+                "label": "Figure",
                 "required": true,
                 "max": 20
               },
@@ -9320,28 +9245,6 @@
           "max": 300
         },
         {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
-        },
-        {
           "name": "fields",
           "kind": "list",
           "label": "Form fields",
@@ -9416,7 +9319,7 @@
         {
           "name": "nextHeading",
           "kind": "text",
-          "label": "Heading for what happens next",
+          "label": "Heading over the next steps",
           "required": true,
           "max": 60
         },
@@ -9437,7 +9340,7 @@
               {
                 "name": "text",
                 "kind": "text",
-                "label": "Step",
+                "label": "Words",
                 "required": true,
                 "max": 200
               }
@@ -9448,10 +9351,6 @@
       "example": {
         "heading": "Book a free in-home estimate",
         "intro": "Tell us a little and we'll call to set a time.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "fields": [
           {
             "label": "Your name",
@@ -9505,63 +9404,29 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Business name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Where the showroom is",
           "required": true,
           "max": 80
         },
         {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
-        },
-        {
           "name": "license",
           "kind": "text",
-          "label": "License line",
+          "label": "License",
           "required": true,
           "max": 90
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Note",
+          "label": "Words at the bottom",
           "required": true,
           "max": 200
         }
       ],
       "example": {
-        "name": "Example Floors and Remodeling",
         "place": "Showroom in Example City, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "license": "Licensed and insured, CSLB 000000 (sample)",
         "note": "Written quotes. No surprises."
       }

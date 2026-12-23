@@ -76,8 +76,8 @@ export function HomeServicesChooserBlock({ content, anchor, headingId }: BlockPr
                               {row.item}
                             </th>
                             <td>
-                              <span className="hs-range" {...field(`/panels/${index}/rows/${rowIndex}/range`)}>
-                                {row.range}
+                              <span className="hs-range" {...field(`/panels/${index}/rows/${rowIndex}/price`)}>
+                                {row.price}
                               </span>
                               <span className="hs-time" {...field(`/panels/${index}/rows/${rowIndex}/time`)}>
                                 {row.time}

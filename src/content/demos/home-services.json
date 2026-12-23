@@ -38,12 +38,11 @@
     "staffedLocation": false
   },
   "notice": {
-    "text": "",
+    "text": "Free in-home estimates, including some evenings.",
     "endsOn": null
   },
   "quick": [
     "gallery-photos",
-    "services",
     "change-price",
     "closed-day",
     "swap-photo",

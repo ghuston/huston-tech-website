@@ -5,6 +5,7 @@ export const homeServicesFaqDefinition = defineBlock({
   title: "Home services questions",
   description: "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
   source: "site",
+  serves: ["faq"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     items: {
@@ -12,6 +13,7 @@ export const homeServicesFaqDefinition = defineBlock({
       label: "Questions",
       min: 1,
       max: 8,
+      itemWord: "Question",
       of: {
         kind: "object",
         label: "Question",

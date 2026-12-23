@@ -34,6 +34,9 @@
   --demo-ribbon-bg: #1e332b;
   --demo-ribbon-ink: #f4efe6;
   --demo-focus: #7c5322;
+  /* The announcement: deep slate on pale gold, 8.0. */
+  --demo-notice-bg: #e3c48b;
+  --demo-notice-ink: #1e332b;
   --demo-display: var(--demo-font-home-services), Georgia, "Times New Roman", serif;
   --demo-sans: var(--demo-font-home-services-body), ui-sans-serif, system-ui, sans-serif;
   --demo-radius: 20px;
@@ -526,6 +529,13 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
 .hs-mosaic-photo {
   aspect-ratio: 1;
 }
+/* Photos the owner adds after the first four: a lone last one takes the whole row. */
+.hs-mosaic-5:last-child {
+  grid-column: 1 / -1;
+}
+.hs-mosaic-5:last-child .hs-mosaic-photo {
+  aspect-ratio: 2;
+}
 .hs-mosaic-photo :is(.demo-photo-art, .demo-photo-img) {
   transition: transform var(--hs-dur-900) var(--hs-ease);
 }
@@ -550,6 +560,7 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   .hs-mosaic {
     grid-template-columns: 1.1fr 1.2fr 0.9fr;
     grid-template-rows: repeat(2, minmax(0, 17rem));
+    grid-auto-rows: 17rem;
     gap: 1rem;
   }
   .hs-mosaic-photo {
@@ -566,6 +577,12 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   .hs-mosaic-3 {
     grid-column: 2;
     grid-row: 2;
+  }
+  .hs-mosaic-6 {
+    grid-column: 2 / -1;
+  }
+  .hs-mosaic-5:last-child .hs-mosaic-photo {
+    aspect-ratio: auto;
   }
 }
 
@@ -650,7 +667,7 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
 .hs-hours {
   margin: 0.5rem 0 0;
 }
-.hs-hours div {
+.hs-hours dl > div {
   display: flex;
   justify-content: space-between;
   gap: 1rem;

@@ -4109,12 +4109,8 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Business name | yes | up to 60 characters |
-| `place` | Place line | yes | up to 60 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4122,12 +4118,7 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 
 ```json
 {
-  "name": "Example Floors and Remodeling",
   "place": "Showroom in Example City",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "action": {
     "label": "Book a free in-home estimate",
     "href": "/demos/home-services#estimate"
@@ -4151,9 +4142,9 @@ The top of the page: the headline, a short promise, the one button and a large p
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 110 characters |
 | `intro` | Words under the headline | yes | up to 300 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Small line by the button | yes | up to 120 characters |
-| `image` | Kitchen photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words by the button | yes | up to 120 characters |
+| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
@@ -4185,7 +4176,7 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `text` | Words under the heading | yes | up to 420 characters |
 | `legend` | Question above the choices | yes | up to 80 characters |
@@ -4193,13 +4184,13 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 | `panels[].label` | Name of the work | yes | up to 20 characters |
 | `panels[].blurb` | One line about the work | yes | up to 110 characters |
 | `panels[].text` | Words about how it is priced | yes | up to 300 characters |
-| `panels[].rowsHeading` | Table label | yes | up to 60 characters |
-| `panels[].rows` | Price ranges | yes | 2 to 6 items |
+| `panels[].rowsHeading` | Heading over the prices | yes | up to 60 characters |
+| `panels[].rows` | Prices | yes | 2 to 6 items |
 | `panels[].rows[].item` | What it is | yes | up to 70 characters |
-| `panels[].rows[].range` | Typical range | yes | up to 40 characters |
+| `panels[].rows[].price` | Price | yes | up to 40 characters |
 | `panels[].rows[].time` | Typical time | yes | up to 40 characters |
-| `panels[].footnote` | Line under the table | yes | up to 220 characters |
-| `panels[].action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `panels[].footnote` | Words under the prices | yes | up to 220 characters |
+| `panels[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `panels[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. A sample site plays its own CSS motion; the swap runs only when the visitor chooses.
@@ -4221,12 +4212,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Vinyl plank",
-          "range": "$5 to $9 per sq ft",
+          "price": "$5 to $9 per sq ft",
           "time": "2 to 3 days"
         },
         {
           "item": "Hardwood",
-          "range": "$9 to $16 per sq ft",
+          "price": "$9 to $16 per sq ft",
           "time": "3 to 5 days"
         }
       ],
@@ -4244,12 +4235,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Refresh",
-          "range": "$15,000 to $35,000",
+          "price": "$15,000 to $35,000",
           "time": "2 to 4 weeks"
         },
         {
           "item": "Full remodel",
-          "range": "$90,000 to $150,000",
+          "price": "$90,000 to $150,000",
           "time": "10 to 16 weeks"
         }
       ],
@@ -4267,12 +4258,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Tub to shower",
-          "range": "$8,000 to $16,000",
+          "price": "$8,000 to $16,000",
           "time": "1 to 2 weeks"
         },
         {
           "item": "Primary bath",
-          "range": "$30,000 to $60,000",
+          "price": "$30,000 to $60,000",
           "time": "4 to 8 weeks"
         }
       ],
@@ -4288,7 +4279,7 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 
 ## Home services detail mosaic (`home-services-gallery`)
 
-A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
+A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4301,7 +4292,7 @@ A close-up mosaic of four photographed details (hardware, tile, a floor, a vanit
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `items` | Details | yes | 4 to 4 items |
+| `items` | Photos | yes | 4 to 6 items |
 | `items[].caption` | Caption | yes | up to 50 characters |
 | `items[].image` | Photo | no | a picture under /images/ with real alt text, shape 1:1 |
 
@@ -4343,7 +4334,7 @@ How a job goes, in order, from the estimate to the final walkthrough: numbered s
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `steps` | Steps | yes | 3 to 7 items |
 | `steps[].title` | Title | yes | up to 50 characters |
@@ -4392,16 +4383,13 @@ The showroom: a wide photo of the sample board, the place and the weekly hours a
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `text` | Words | yes | up to 400 characters |
-| `place` | Place line | yes | up to 80 characters |
-| `hoursHeading` | Hours label | yes | up to 40 characters |
-| `hours` | Hours | yes | 2 to 7 items |
-| `hours[].days` | Days | yes | up to 30 characters |
-| `hours[].times` | Times | yes | up to 30 characters |
-| `note` | Line under the hours | yes | up to 200 characters |
-| `image` | Photo: the sample board | no | a picture under /images/ with real alt text, shape 16:9 |
+| `place` | Where the showroom is | yes | up to 80 characters |
+| `hoursHeading` | Heading over the hours | yes | up to 40 characters |
+| `note` | Words under the hours | yes | up to 200 characters |
+| `image` | Photo of the sample board | no | a picture under /images/ with real alt text, shape 16:9 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4414,16 +4402,6 @@ The showroom: a wide photo of the sample board, the place and the weekly hours a
   "text": "Walk the floor and bring a photo of your room.",
   "place": "In Example City, California",
   "hoursHeading": "Showroom hours",
-  "hours": [
-    {
-      "days": "Monday to Friday",
-      "times": "9 am to 5:30 pm"
-    },
-    {
-      "days": "Saturday",
-      "times": "10 am to 3 pm"
-    }
-  ],
   "note": "Estimates happen at your home, not here."
 }
 ```
@@ -4442,7 +4420,7 @@ A slim band that states the license and insurance line in full, with one plain s
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `line` | License and insurance line | yes | up to 90 characters |
+| `line` | License and insurance | yes | up to 90 characters |
 | `text` | Words | yes | up to 260 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4470,12 +4448,12 @@ The warranty in plain words: a heading, a few short paragraphs and a row of thre
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `paragraphs` | Paragraphs | yes | 1 to 3 items |
 | `paragraphs[].text` | Paragraph | yes | up to 360 characters |
 | `facts` | Facts | yes | 3 to 3 items |
-| `facts[].figure` | Short figure | yes | up to 20 characters |
+| `facts[].figure` | Figure | yes | up to 20 characters |
 | `facts[].label` | What it covers | yes | up to 70 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4559,9 +4537,6 @@ The one action: a heading, a few words and a short estimate form that sends noth
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `intro` | Words under the heading | yes | up to 300 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
 | `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
@@ -4570,9 +4545,9 @@ The one action: a heading, a few words and a short estimate form that sends noth
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `nextHeading` | Heading for what happens next | yes | up to 60 characters |
+| `nextHeading` | Heading over the next steps | yes | up to 60 characters |
 | `next` | What happens next | yes | 2 to 4 items |
-| `next[].text` | Step | yes | up to 200 characters |
+| `next[].text` | Words | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4582,10 +4557,6 @@ The one action: a heading, a few words and a short estimate form that sends noth
 {
   "heading": "Book a free in-home estimate",
   "intro": "Tell us a little and we'll call to set a time.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "fields": [
     {
       "label": "Your name",
@@ -4627,13 +4598,9 @@ The sample showroom's footer: the name, the place, the phone number, the license
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Business name | yes | up to 60 characters |
-| `place` | Place line | yes | up to 80 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
-| `license` | License line | yes | up to 90 characters |
-| `note` | Note | yes | up to 200 characters |
+| `place` | Where the showroom is | yes | up to 80 characters |
+| `license` | License | yes | up to 90 characters |
+| `note` | Words at the bottom | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4641,12 +4608,7 @@ The sample showroom's footer: the name, the place, the phone number, the license
 
 ```json
 {
-  "name": "Example Floors and Remodeling",
   "place": "Showroom in Example City, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "license": "Licensed and insured, CSLB 000000 (sample)",
   "note": "Written quotes. No surprises."
 }
