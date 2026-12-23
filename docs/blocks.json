@@ -6307,13 +6307,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
@@ -6323,13 +6316,12 @@
         {
           "name": "action",
           "kind": "action",
-          "label": "Call link",
+          "label": "Call button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
         "action": {
           "label": "Book a free 15-minute call",
@@ -6373,28 +6365,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 160
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Main button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 120
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a chair by a window",
+          "label": "Photo of a chair by a window",
           "required": false,
           "shape": "3:2"
         }
@@ -6452,10 +6444,18 @@
             "max": 6
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Moment",
             "required": true,
-            "max": 140
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Moment",
+                "required": true,
+                "max": 140
+              }
+            ]
           }
         },
         {
@@ -6469,9 +6469,15 @@
       "example": {
         "heading": "Sound familiar?",
         "items": [
-          "It starts with the dishwasher.",
-          "It ends with one of you leaving the room.",
-          "Nobody wins."
+          {
+            "text": "It starts with the dishwasher."
+          },
+          {
+            "text": "It ends with one of you leaving the room."
+          },
+          {
+            "text": "Nobody wins."
+          }
         ],
         "closing": "You have had this fight enough times to know all the lines."
       }
@@ -6519,16 +6525,24 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a plant on a sunlit sill",
+          "label": "Photo beside the letter",
           "required": false,
           "shape": "4:5"
         }
@@ -6536,7 +6550,9 @@
       "example": {
         "heading": "If you're the one who got sent this link",
         "paragraphs": [
-          "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          {
+            "text": "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          }
         ]
       }
     },
@@ -6590,7 +6606,8 @@
               {
                 "name": "length",
                 "kind": "text",
-                "label": "Length (such as 15 min)",
+                "label": "Length",
+                "help": "Such as 15 min.",
                 "required": true,
                 "max": 16
               },
@@ -6614,7 +6631,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: two cups",
+          "label": "Photo of cups",
           "required": false,
           "shape": "3:2"
         }
@@ -6671,7 +6688,7 @@
         {
           "name": "initials",
           "kind": "text",
-          "label": "Initials in the portrait block",
+          "label": "Initials",
           "required": true,
           "max": 3
         },
@@ -6685,10 +6702,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 460
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 460
+              }
+            ]
           }
         },
         {
@@ -6703,7 +6728,9 @@
         "heading": "Hi, I'm a sample therapist.",
         "initials": "ST",
         "paragraphs": [
-          "I work with couples only."
+          {
+            "text": "I work with couples only."
+          }
         ],
         "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
       }
@@ -6711,7 +6738,7 @@
     {
       "type": "therapy-fees",
       "title": "Couples therapy fees",
-      "description": "What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
+      "description": "What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
       "source": "site",
       "variants": [
         {
@@ -6756,9 +6783,10 @@
             "required": true,
             "fields": [
               {
-                "name": "amount",
+                "name": "price",
                 "kind": "text",
-                "label": "Amount (such as $340)",
+                "label": "Price",
+                "help": "Such as $340.",
                 "required": true,
                 "max": 12
               },
@@ -6772,7 +6800,7 @@
               {
                 "name": "detail",
                 "kind": "text",
-                "label": "Detail",
+                "label": "Details",
                 "required": true,
                 "max": 80
               }
@@ -6789,10 +6817,18 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         }
       ],
@@ -6800,13 +6836,15 @@
         "heading": "What it costs",
         "rows": [
           {
-            "amount": "$100",
+            "price": "$100",
             "label": "A sample session",
             "detail": "50 minutes"
           }
         ],
         "paragraphs": [
-          "These numbers are made up."
+          {
+            "text": "These numbers are made up."
+          }
         ]
       }
     },
@@ -6888,7 +6926,7 @@
     {
       "type": "therapy-contact",
       "title": "Couples therapy contact",
-      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
       "source": "site",
       "variants": [
         {
@@ -6926,11 +6964,11 @@
           "max": 160
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Words above the office hours",
           "required": true,
-          "labelMax": 24
+          "max": 40
         },
         {
           "name": "formHeading",
@@ -7014,7 +7052,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a quiet path through trees",
+          "label": "Photo of a path through trees",
           "required": false,
           "shape": "16:9"
         },
@@ -7035,20 +7073,25 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Step",
             "required": true,
-            "max": 240
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 240
+              }
+            ]
           }
         }
       ],
       "example": {
         "heading": "Book a free 15-minute call",
         "intro": "Either of you can book.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
+        "hoursHeading": "Office hours",
         "formHeading": "Or ask me to call you",
         "fields": [
           {
@@ -7067,15 +7110,19 @@
         "successBody": "Within one business day.",
         "nextHeading": "What happens next",
         "next": [
-          "I call you.",
-          "We talk for fifteen minutes."
+          {
+            "text": "I call you."
+          },
+          {
+            "text": "We talk for fifteen minutes."
+          }
         ]
       }
     },
     {
       "type": "therapy-footer",
       "title": "Couples therapy footer",
-      "description": "The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.",
+      "description": "The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.",
       "source": "site",
       "variants": [
         {
@@ -7099,32 +7146,11 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
           "required": true,
           "max": 120
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "emergency",
@@ -7135,13 +7161,7 @@
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
     },
@@ -7172,29 +7192,21 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "City line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "Booking link",
+          "label": "Booking button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Strength",
         "place": "Small-group strength, Costa Mesa",
         "action": {
           "label": "Book a free first session",
@@ -7238,21 +7250,21 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 200
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Main button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 120
         },
@@ -7358,7 +7370,8 @@
         {
           "name": "legend",
           "kind": "list",
-          "label": "Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body",
+          "label": "Class types",
+          "help": "Keep this order: Foundations, Squat, Press and Hinge and Pull, Full body.",
           "required": true,
           "items": {
             "min": 4,
@@ -7382,14 +7395,14 @@
         {
           "name": "caption",
           "kind": "text",
-          "label": "Table caption (read aloud, shown above the table)",
+          "label": "Words above the table",
           "required": true,
           "max": 120
         },
         {
           "name": "hint",
           "kind": "text",
-          "label": "Hint for small screens",
+          "label": "Hint for phones",
           "required": true,
           "max": 60
         },
@@ -7407,7 +7420,7 @@
           "required": true,
           "items": {
             "min": 2,
-            "max": 7
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7532,7 +7545,7 @@
       "variants": [
         {
           "name": "default",
-          "description": "Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
+          "description": "Tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
           "default": true
         }
       ],
@@ -7564,7 +7577,7 @@
           "required": true,
           "items": {
             "min": 3,
-            "max": 3
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7776,7 +7789,7 @@
           "required": true,
           "items": {
             "min": 1,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7800,7 +7813,7 @@
               {
                 "name": "line",
                 "kind": "text",
-                "label": "One line, in their words",
+                "label": "In their words",
                 "required": true,
                 "max": 200
               }
@@ -7822,7 +7835,7 @@
     {
       "type": "fitness-prices",
       "title": "Strength studio prices",
-      "description": "What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.",
+      "description": "What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.",
       "source": "site",
       "variants": [
         {
@@ -7859,7 +7872,7 @@
           "required": true,
           "items": {
             "min": 1,
-            "max": 3
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7874,9 +7887,10 @@
                 "max": 40
               },
               {
-                "name": "amount",
+                "name": "price",
                 "kind": "text",
-                "label": "Amount (such as $99)",
+                "label": "Price",
+                "help": "Such as $99.",
                 "required": true,
                 "max": 8
               },
@@ -7890,7 +7904,7 @@
               {
                 "name": "detail",
                 "kind": "text",
-                "label": "Detail",
+                "label": "Details",
                 "required": true,
                 "max": 160
               }
@@ -7910,7 +7924,7 @@
         "plans": [
           {
             "name": "A sample plan",
-            "amount": "$100",
+            "price": "$100",
             "per": "a month",
             "detail": "Made up."
           }
@@ -7920,8 +7934,8 @@
     },
     {
       "type": "fitness-visit",
-      "title": "Strength studio what to bring and parking",
-      "description": "Two plain columns: what to bring to a first session, and where to park and how to find the door.",
+      "title": "Strength studio what to bring, parking and hours",
+      "description": "Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.",
       "source": "site",
       "variants": [
         {
@@ -8005,6 +8019,13 @@
               }
             ]
           }
+        },
+        {
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Heading for the hours",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
@@ -8022,13 +8043,14 @@
           {
             "text": "Free lot behind the building."
           }
-        ]
+        ],
+        "hoursHeading": "Hours"
       }
     },
     {
       "type": "fitness-questions",
       "title": "Strength studio questions",
-      "description": "Five questions a nervous first-timer asks, each opening to a short plain answer.",
+      "description": "Questions a nervous first-timer asks, each opening to a short plain answer.",
       "source": "site",
       "variants": [
         {
@@ -8111,7 +8133,7 @@
     {
       "type": "fitness-book",
       "title": "Strength studio booking",
-      "description": "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
+      "description": "The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.",
       "source": "site",
       "variants": [
         {
@@ -8147,20 +8169,6 @@
           "label": "Words under the heading",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         },
         {
           "name": "formHeading",
@@ -8245,14 +8253,6 @@
       "example": {
         "heading": "Book a free first session",
         "intro": "Tell us when.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
         "formHeading": "Pick a time",
         "fields": [
           {
@@ -8274,7 +8274,7 @@
     {
       "type": "fitness-footer",
       "title": "Strength studio footer",
-      "description": "The sample studio's footer: the name, the city, the phone number and one health line.",
+      "description": "The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.",
       "source": "site",
       "variants": [
         {
@@ -8298,27 +8298,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "health",
           "kind": "text",
           "label": "Health line",
@@ -8327,12 +8306,6 @@
         }
       ],
       "example": {
-        "name": "Example Strength",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "health": "Check with your doctor before you start something new."
       }
     },

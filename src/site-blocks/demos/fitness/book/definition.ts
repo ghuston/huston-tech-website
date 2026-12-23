@@ -4,14 +4,12 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 export const fitnessBookDefinition = defineBlock({
   type: "fitness-book",
   title: "Strength studio booking",
-  description: "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
+  description: "The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.",
   source: "site",
   fixedAnchor: "first-session",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Words under the heading", max: 200 },
-    phone: { kind: "action", label: "Phone number (label is the number as written, link is tel:)", labelMax: 24 },
-    email: { kind: "action", label: "Email (label is the address, link is mailto:)", labelMax: 40 },
     formHeading: { kind: "text", label: "Form heading", max: 60 },
     fields: demoFormFieldList,
     ...demoFormWords,
@@ -24,8 +22,6 @@ export const fitnessBookDefinition = defineBlock({
   example: {
     heading: "Book a free first session",
     intro: "Tell us when.",
-    phone: { label: "(714) 555-0100", href: "tel:+17145550100" },
-    email: { label: "hello@example.example", href: "mailto:hello@example.example" },
     formHeading: "Pick a time",
     fields: [{ label: "First name", type: "name", required: true }, { label: "Phone or email", type: "text", required: true }],
     submitLabel: "Ask for a spot",

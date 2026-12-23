@@ -1,4 +1,3 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -7,9 +6,9 @@ import { DemoForm } from "../../shared/on-demand";
 import { QuietPathArt } from "../art/Art";
 import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyContactDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
+import { DemoContact, DemoHours } from "../../shared/DemoFacts";
 
-export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyContactDefinition.fields>>) {
+export function TherapyContactBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof therapyContactDefinition.fields>>) {
   return (
     <>
       <div className="ss-break ss-break-before" data-arrive="fade">
@@ -29,10 +28,14 @@ export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<C
               {content.intro}
             </p>
             <p className="ss-phone">
-              <a href={content.phone.href} {...linkProps(content.phone.href)}>
-                <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-              </a>
+              <DemoContact by="phone" business={business} marked={marked} />
             </p>
+            <div className="ss-hours">
+              <p className="ss-hours-head" {...field("/hoursHeading")}>
+                {content.hoursHeading}
+              </p>
+              <DemoHours business={business} marked={marked} />
+            </div>
             <h3 className="ss-h3 ss-form-heading" {...field("/formHeading")}>
               {content.formHeading}
             </h3>
@@ -44,8 +47,8 @@ export function TherapyContactBlock({ content, anchor, headingId }: BlockProps<C
             </h3>
             <ol>
               {content.next.map((step, index) => (
-                <li key={index} {...field(`/next/${index}`)}>
-                  {step}
+                <li key={index} {...field(`/next/${index}/text`)}>
+                  {step.text}
                 </li>
               ))}
             </ol>

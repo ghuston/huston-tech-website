@@ -215,10 +215,10 @@ Each section below is one block you can place on a page. The list says what each
 - **Couples therapy letter**: A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.
 - **Couples therapy steps**: How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
 - **Couples therapy about**: A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
-- **Couples therapy fees**: What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+- **Couples therapy fees**: What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 - **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
-- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
-- **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+- **Couples therapy footer**: The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.
 - **Strength studio header**: The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
 - **Strength studio opening and schedule**: The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 - **Strength studio class board**: The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.
@@ -226,11 +226,11 @@ Each section below is one block you can place on a page. The list says what each
 - **Strength studio floor photo**: A wide full-width photo of the empty training floor in early light, with one line set over it.
 - **Strength studio first session**: What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
 - **Strength studio coaches**: The coaches as initials blocks (never faces), each with a name and one line in their own words.
-- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
-- **Strength studio what to bring and parking**: Two plain columns: what to bring to a first session, and where to park and how to find the door.
-- **Strength studio questions**: Five questions a nervous first-timer asks, each opening to a short plain answer.
-- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
-- **Strength studio footer**: The sample studio's footer: the name, the city, the phone number and one health line.
+- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
+- **Strength studio what to bring, parking and hours**: Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
+- **Strength studio questions**: Questions a nervous first-timer asks, each opening to a short plain answer.
+- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.
+- **Strength studio footer**: The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.
 - **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 - **Home services hero**: The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 - **Home services cost chooser**: What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.

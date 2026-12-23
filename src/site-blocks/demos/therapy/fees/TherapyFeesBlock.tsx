@@ -23,13 +23,13 @@ export function TherapyFeesBlock({ content, anchor, headingId }: BlockProps<Cont
                   {row.detail}
                 </span>
               </dt>
-              <dd {...field(`/rows/${index}/amount`)}>{row.amount}</dd>
+              <dd {...field(`/rows/${index}/price`)}>{row.price}</dd>
             </div>
           ))}
         </dl>
-        {content.paragraphs.map((text, index) => (
-          <p key={index} className="ss-p" {...field(`/paragraphs/${index}`)}>
-            <Text>{text}</Text>
+        {content.paragraphs.map((paragraph, index) => (
+          <p key={index} className="ss-p" {...field(`/paragraphs/${index}/text`)}>
+            <Text>{paragraph.text}</Text>
           </p>
         ))}
       </div>

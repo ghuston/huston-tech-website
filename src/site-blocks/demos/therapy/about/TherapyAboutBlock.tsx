@@ -17,9 +17,9 @@ export function TherapyAboutBlock({ content, anchor, headingId }: BlockProps<Con
               {content.heading}
             </h2>
           </MarkedHeading>
-          {content.paragraphs.map((text, index) => (
-            <p key={index} className="ss-p" {...field(`/paragraphs/${index}`)}>
-              {text}
+          {content.paragraphs.map((paragraph, index) => (
+            <p key={index} className="ss-p" {...field(`/paragraphs/${index}/text`)}>
+              {paragraph.text}
             </p>
           ))}
           <p className="ss-credential" {...field("/credential")}>

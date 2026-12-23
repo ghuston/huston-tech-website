@@ -21,7 +21,7 @@ export function FitnessRoomBlock({ content, anchor, headingId }: BlockProps<Cont
         </h2>
         <div className="lh-room-grid">
           {content.photos.map((photo, index) => {
-            const { slot, Art } = SLOTS[index] ?? SLOTS[0]!;
+            const { slot, Art } = SLOTS[index % SLOTS.length]!;
             return (
               <figure key={index} data-arrive="rise" data-arrive-step={index + 1}>
                 <DemoPhoto slot={slot} slotId={slot} image={photo.image} mark={field(`/photos/${index}/image`)} sizes={sizes} className="lh-photo">
