@@ -1,6 +1,6 @@
 {
   "business": {
-    "name": "Navel & Rye Bakehouse",
+    "name": "Navel & Rye",
     "phone": "(714) 555-0186",
     "email": "hello@navelandrye.example",
     "address": [
@@ -35,10 +35,11 @@
     },
     "social": [],
     "listings": [],
-    "staffedLocation": false
+    "staffedLocation": false,
+    "hoursNote": "Some days the bread sells out, so come early or order ahead."
   },
   "notice": {
-    "text": "",
+    "text": "Order ahead and we'll set a loaf aside with your name on it.",
     "endsOn": null
   },
   "quick": [

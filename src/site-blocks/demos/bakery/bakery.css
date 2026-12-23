@@ -39,6 +39,8 @@
   --demo-arrive-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --demo-arrive-stagger: 70ms;
   --demo-arrive-distance: 22px;
+  --demo-notice-bg: #1f5a3d;
+  --demo-notice-ink: #fffdf7;
   --nr-butter: #f7e3a3;
   --nr-butter-2: #efd98c;
   --nr-butter-dim: #d9c68a;
@@ -301,12 +303,6 @@ body:has([data-demo="bakery"]) > a[href="#main"] {
 }
 .nr-status[data-state="closed"] .nr-dot {
   background: var(--nr-tomato);
-}
-.nr-hours-line {
-  margin: 0.7rem 0 0;
-  max-width: 34rem;
-  font-size: 0.9375rem;
-  color: var(--nr-soft);
 }
 .nr-action-row {
   display: flex;
@@ -765,45 +761,30 @@ body:has([data-demo="bakery"]) > a[href="#main"] {
   }
 }
 .nr-week {
-  width: 100%;
   max-width: 34rem;
-  border-collapse: collapse;
   font-size: 1.0625rem;
 }
-.nr-week th,
-.nr-week td {
+.nr-week dl > div {
+  align-items: center;
   padding: 0.8rem 0.9rem;
   border-bottom: 1px solid rgb(247 227 163 / 0.35);
-  text-align: left;
 }
-.nr-week th {
-  font-weight: 600;
-}
-.nr-week td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.nr-week tr:last-child th,
-.nr-week tr:last-child td {
+.nr-week dl > div:last-child {
   border-bottom: 0;
 }
-.nr-week tr[data-today] {
+.nr-week dd {
+  font-variant-numeric: tabular-nums;
+}
+.nr-week dl > div[data-today] {
+  border-bottom-color: transparent;
+  border-radius: 10px;
   background: var(--nr-butter);
   color: var(--nr-rye);
-}
-.nr-week tr[data-today] th,
-.nr-week tr[data-today] td {
-  border-bottom-color: transparent;
   font-weight: 700;
 }
-.nr-week tr[data-today] th {
-  border-radius: 10px 0 0 10px;
-}
-.nr-week tr[data-today] td {
-  border-radius: 0 10px 10px 0;
-}
-.nr-today-tag {
-  display: none;
+.nr-week dt[data-today-tag]::after {
+  content: attr(data-today-tag);
+  display: inline-block;
   margin-left: 0.6rem;
   padding: 0.05rem 0.6rem;
   border-radius: 999px;
@@ -812,12 +793,12 @@ body:has([data-demo="bakery"]) > a[href="#main"] {
   font-size: 0.8125rem;
   font-weight: 600;
 }
-.nr-week tr[data-today] .nr-today-tag {
-  display: inline-block;
+.nr-week .demo-hours-special {
+  padding-top: 0.75rem;
+  border-top: 2px dotted rgb(247 227 163 / 0.35);
 }
-.nr-hours-note {
-  margin: 1rem 0 0;
-  max-width: 34rem;
+.nr-week .demo-hours-note {
+  margin-top: 1rem;
   font-size: 0.9375rem;
 }
 .nr-find .nr-p {
@@ -1550,7 +1531,14 @@ body:has([data-demo="bakery"]) > a[href="#main"] {
   font-weight: 600;
 }
 .nr-footer-hours {
+  max-width: 22rem;
   color: var(--nr-butter-dim);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+/* The note is said once, in the hours section. */
+.nr-footer-hours .demo-hours-note {
+  display: none;
 }
 .nr-allergy {
   margin-top: 1.75rem;
