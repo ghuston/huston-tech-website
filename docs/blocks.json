@@ -2415,21 +2415,21 @@
         {
           "name": "cta",
           "kind": "action",
-          "label": "Call button",
-          "help": "A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode.",
+          "label": "Button",
+          "help": "The address @booking means your booking link. A button that opens the editor to try shows only while that is turned on.",
           "required": false,
           "labelMax": 60
         },
         {
           "name": "fallbackCta",
           "kind": "object",
-          "label": "Button when try-it is not in the build",
+          "label": "Button when trying the editor is off",
           "required": false,
           "fields": [
             {
               "name": "label",
               "kind": "text",
-              "label": "Button label",
+              "label": "Button words",
               "required": true,
               "max": 60
             },
@@ -2437,7 +2437,7 @@
               "name": "href",
               "kind": "text",
               "label": "Address",
-              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
               "required": true,
               "max": 80
             }
@@ -2479,22 +2479,22 @@
         {
           "name": "heading",
           "kind": "text",
-          "label": "Heading (single voice)",
-          "help": "Use this, or line 1 and line 2 for the two-voice heading.",
+          "label": "Headline, one line",
+          "help": "Use this, or the first and second lines below.",
           "required": false,
           "max": 90
         },
         {
           "name": "line1",
           "kind": "text",
-          "label": "Heading, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": false,
           "max": 60
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Heading, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": false,
           "max": 80
         },
@@ -2509,7 +2509,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Button",
-          "help": "@booking is the site's booking link.",
+          "help": "The address @booking means your booking link.",
           "required": true,
           "labelMax": 60
         },
@@ -2571,14 +2571,14 @@
         {
           "name": "line1",
           "kind": "text",
-          "label": "Headline, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": true,
           "max": 60
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Headline, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": true,
           "max": 60
         },
@@ -2600,7 +2600,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Main button",
-          "help": "Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button.",
+          "help": "Opens the page so a visitor can try editing it. While that is turned off, the link beside it is the main button.",
           "required": true,
           "labelMax": 40
         },
@@ -2608,7 +2608,7 @@
           "name": "link",
           "kind": "action",
           "label": "Link beside the button",
-          "help": "@booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it.",
+          "help": "The address @booking means your booking link. While trying the editor is off, this is the main button.",
           "required": true,
           "labelMax": 60
         },
@@ -2657,7 +2657,7 @@
             {
               "name": "tiles",
               "kind": "list",
-              "label": "Tiles on the editor's sheet",
+              "label": "Buttons drawn in the picture",
               "required": true,
               "items": {
                 "min": 3,
@@ -2671,7 +2671,7 @@
                   {
                     "name": "label",
                     "kind": "text",
-                    "label": "Tile name",
+                    "label": "Button name",
                     "required": true,
                     "max": 20
                   }
@@ -2695,14 +2695,14 @@
             {
               "name": "chipFigure",
               "kind": "text",
-              "label": "Chip, first line",
+              "label": "Small tag, first line",
               "required": true,
               "max": 30
             },
             {
               "name": "chipText",
               "kind": "text",
-              "label": "Chip, second line",
+              "label": "Small tag, second line",
               "required": true,
               "max": 40
             }
@@ -2935,8 +2935,8 @@
         {
           "name": "label",
           "kind": "text",
-          "label": "Name of the band, for screen readers",
-          "help": "The band has no visible heading; each door's own title carries the structure.",
+          "label": "Name of this part, for screen readers",
+          "help": "This part shows no heading of its own.",
           "required": true,
           "max": 60
         },
@@ -2972,7 +2972,7 @@
               {
                 "name": "button",
                 "kind": "text",
-                "label": "Button label",
+                "label": "Button words",
                 "required": true,
                 "max": 40
               },
@@ -2980,7 +2980,7 @@
                 "name": "href",
                 "kind": "text",
                 "label": "Button address",
-                "help": "Written as /contact?topic=website; the contact form reads the topic.",
+                "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
                 "required": true,
                 "max": 80
               }
@@ -2991,7 +2991,7 @@
           "name": "tryLink",
           "kind": "action",
           "label": "Link under the doors",
-          "help": "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off.",
+          "help": "Optional. It opens the page so a visitor can try editing it, and shows only while that is turned on.",
           "required": false,
           "labelMax": 40
         }
@@ -3069,7 +3069,7 @@
                 "name": "which",
                 "kind": "choice",
                 "label": "Which video",
-                "help": "The recording this entry shows. Huston Logic records them again when the demo changes.",
+                "help": "Which recording this shows. Huston Logic records them again when the editor changes.",
                 "required": true,
                 "options": [
                   "phone",
@@ -3086,7 +3086,7 @@
               {
                 "name": "posterAlt",
                 "kind": "text",
-                "label": "What the picture before Play shows (alt text)",
+                "label": "What the picture before Play shows",
                 "required": true,
                 "max": 200
               }
@@ -3103,14 +3103,16 @@
         {
           "name": "stillAlt",
           "kind": "text",
-          "label": "Alt text of each still, with {video}, {n}, {total} and {words}",
+          "label": "What each still picture says, for screen readers",
+          "help": "{video}, {n}, {total} and {words} fill in by themselves.",
           "required": true,
           "max": 120
         },
         {
           "name": "typedLabel",
           "kind": "text",
-          "label": "Words before what a video types in the text version, with {typed}",
+          "label": "Words before what a video types",
+          "help": "{typed} fills in by itself.",
           "required": true,
           "max": 40
         },
@@ -3145,8 +3147,8 @@
               {
                 "name": "link",
                 "kind": "action",
-                "label": "Step (a link into the demo)",
-                "help": "An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words.",
+                "label": "Step to try",
+                "help": "An address like /?try-it=headline opens the editor to try at that screen. While that is turned off, the step is plain words.",
                 "required": true,
                 "labelMax": 60
               }
@@ -3240,7 +3242,7 @@
             {
               "name": "liveChip",
               "kind": "text",
-              "label": "Chip when the change is live",
+              "label": "Tag when the change is live",
               "required": true,
               "max": 20
             },
@@ -3346,14 +3348,14 @@
         {
           "name": "line1",
           "kind": "text",
-          "label": "Heading, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": true,
           "max": 80
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Heading, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": true,
           "max": 80
         },
@@ -3368,7 +3370,7 @@
           "name": "stops",
           "kind": "list",
           "label": "The checks, in order",
-          "help": "The last stop usually has no line: the rust dot rests there.",
+          "help": "The last one usually has no line under it: the dot rests there.",
           "required": true,
           "items": {
             "min": 2,
@@ -3778,12 +3780,12 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Sample sites",
-          "help": "The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews).",
+          "label": "Samples",
+          "help": "Each picture goes with the sample's address. Huston Logic makes the pictures.",
           "required": true,
           "items": {
             "min": 2,
-            "max": 6
+            "max": 8
           },
           "of": {
             "kind": "object",
@@ -3793,7 +3795,7 @@
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Business name",
+                "label": "Name",
                 "required": true,
                 "max": 60
               },
@@ -3878,7 +3880,7 @@
         {
           "name": "buttonLabel",
           "kind": "text",
-          "label": "Booking button label",
+          "label": "Booking button words",
           "required": true,
           "max": 40
         },
@@ -3886,7 +3888,7 @@
           "name": "unsetNote",
           "kind": "text",
           "label": "Note shown until a booking link is set",
-          "help": "Only ever seen while the site has no scheduler link; it fails the launch check on purpose.",
+          "help": "Seen only while there is no booking link yet.",
           "required": true,
           "max": 80
         }
@@ -4018,7 +4020,7 @@
         {
           "name": "lastUpdated",
           "kind": "text",
-          "label": "Last-updated line",
+          "label": "Last updated line",
           "required": true,
           "max": 60
         }
@@ -4163,7 +4165,7 @@
           "name": "body",
           "kind": "text",
           "label": "Paragraph",
-          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+          "help": "The step names fill in by themselves.",
           "required": true,
           "max": 800
         },
@@ -4192,8 +4194,8 @@
         {
           "name": "cta",
           "kind": "action",
-          "label": "Call button",
-          "help": "A button under the paragraph; @booking is the site's booking link.",
+          "label": "Button",
+          "help": "A button under the paragraph; the address @booking means your booking link.",
           "required": false,
           "labelMax": 60
         }
@@ -4345,7 +4347,7 @@
           "name": "intro",
           "kind": "text",
           "label": "Sentence above the list",
-          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+          "help": "The step names fill in by themselves.",
           "required": false,
           "max": 300
         },
@@ -4376,8 +4378,8 @@
         {
           "name": "photoSlot",
           "kind": "text",
-          "label": "Photo slot beside the list",
-          "help": "The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows.",
+          "label": "Photo beside the list",
+          "help": "A short code Huston Logic sets to choose the photo. It sits beside the list on a wide screen and above it on a phone.",
           "required": false,
           "max": 60
         },
@@ -4967,7 +4969,7 @@
         {
           "name": "label",
           "kind": "text",
-          "label": "Name of the navigation, for screen readers",
+          "label": "Name of these links, for screen readers",
           "required": true,
           "max": 40
         },
@@ -5009,7 +5011,7 @@
                 "name": "href",
                 "kind": "text",
                 "label": "Section address",
-                "help": "A # and the anchor of a block further down this page, such as #websites.",
+                "help": "A # and the short name of a part further down this page, such as #websites.",
                 "required": true,
                 "max": 40
               }
@@ -5219,7 +5221,7 @@
             {
               "name": "label",
               "kind": "text",
-              "label": "Button label",
+              "label": "Button words",
               "required": true,
               "max": 40
             },
@@ -5227,7 +5229,7 @@
               "name": "href",
               "kind": "text",
               "label": "Address",
-              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
               "required": true,
               "max": 80
             }
@@ -5416,7 +5418,7 @@
                 "name": "label",
                 "kind": "text",
                 "label": "Column heading",
-                "help": "Framework words ({scope}, {shape}, {ship}) are filled in from the site settings.",
+                "help": "The step names fill in by themselves.",
                 "required": true,
                 "max": 40
               },
@@ -5592,7 +5594,8 @@
         {
           "name": "phasesHeading",
           "kind": "text",
-          "label": "Heading over each Scoped, Shaped, Shipped strip (the step names fill in)",
+          "label": "Heading over the three steps",
+          "help": "The step names fill in by themselves.",
           "required": true,
           "max": 60
         },
@@ -5613,7 +5616,7 @@
               {
                 "name": "id",
                 "kind": "choice",
-                "label": "Which project (its address on the page and the Home links)",
+                "label": "Which project",
                 "required": true,
                 "options": [
                   "hideout-fitness",
@@ -5661,7 +5664,7 @@
               {
                 "name": "testimonialId",
                 "kind": "text",
-                "label": "The client's quote (its file name in the testimonials collection)",
+                "label": "Which client quote",
                 "required": true,
                 "max": 40
               },
@@ -5807,7 +5810,7 @@
             {
               "name": "id",
               "kind": "text",
-              "label": "Its address on the page",
+              "label": "Short name in the page address",
               "required": true,
               "max": 40
             },
@@ -6016,7 +6019,7 @@
     },
     {
       "type": "demos-index",
-      "title": "Sample sites",
+      "title": "The list of sample sites",
       "description": "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
       "source": "site",
       "variants": [
@@ -6050,7 +6053,7 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Sample sites",
+          "label": "Samples",
           "required": true,
           "items": {
             "min": 1,
@@ -6064,7 +6067,7 @@
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Business name",
+                "label": "Name",
                 "required": true,
                 "max": 60
               },
@@ -14447,7 +14450,7 @@
                 "name": "body",
                 "kind": "text",
                 "label": "Paragraph",
-                "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+                "help": "The step names fill in by themselves.",
                 "required": false,
                 "max": 400
               },
@@ -14674,7 +14677,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Button",
-          "help": "@booking is the site's booking link.",
+          "help": "The address @booking means your booking link.",
           "required": false,
           "labelMax": 60
         },

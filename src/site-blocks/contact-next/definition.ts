@@ -10,6 +10,7 @@ export const contactNextDefinition = defineBlock({
     steps: {
       kind: "list",
       label: "Steps",
+      itemWord: "Step",
       min: 1,
       max: 5,
       of: {

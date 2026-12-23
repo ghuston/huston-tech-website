@@ -19,6 +19,7 @@ export const processStepsDefinition = defineBlock({
     steps: {
       kind: "list",
       label: "Steps, in order",
+      itemWord: "Step",
       min: 3,
       max: 3,
       of: {

@@ -5,11 +5,13 @@ export const peoplePairDefinition = defineBlock({
   title: "Who does what",
   description: "A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.",
   source: "site",
+  serves: ["team"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     people: {
       kind: "list",
       label: "People",
+      itemWord: "Team member",
       min: 1,
       max: 4,
       of: {
@@ -18,8 +20,8 @@ export const peoplePairDefinition = defineBlock({
         fields: {
           photo: { kind: "image", shape: "4:5", label: "Photo", help: "A portrait, cropped to 4:5." },
           name: { kind: "text", label: "Name", max: 80 },
-          title: { kind: "text", label: "Title", max: 80, help: "It may wrap onto a second line." },
-          body: { kind: "text", label: "A few words", max: 400 },
+          title: { kind: "text", label: "Title", word: "Role", max: 80, help: "It may wrap onto a second line." },
+          body: { kind: "text", label: "A few words", word: "About", max: 400 },
         },
       },
     },

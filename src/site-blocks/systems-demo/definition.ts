@@ -11,6 +11,7 @@ export const systemsDemoDefinition = defineBlock({
     pairs: {
       kind: "list",
       label: "What is said, and what happens",
+      itemWord: "Pair",
       min: 1,
       max: 5,
       of: {
@@ -25,6 +26,7 @@ export const systemsDemoDefinition = defineBlock({
     screens: {
       kind: "list",
       label: "Phone screens",
+      itemWord: "Photo",
       min: 1,
       max: 4,
       of: {

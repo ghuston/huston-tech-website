@@ -1586,10 +1586,10 @@ The top of an inner page: a small line above, the page headline and a short intr
 | `intro` | Introduction | no | up to 400 characters |
 | `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, a link, and optionally its look (button or link) |
 | `introAfter` | After the link | no | up to 120 characters |
-| `cta` | Call button. A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `fallbackCta` | Button when try-it is not in the build | no | a group of fields |
-| `fallbackCta.label` | Button label | yes | up to 60 characters |
-| `fallbackCta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `cta` | Button. The address @booking means your booking link. A button that opens the editor to try shows only while that is turned on. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `fallbackCta` | Button when trying the editor is off | no | a group of fields |
+| `fallbackCta.label` | Button words | yes | up to 60 characters |
+| `fallbackCta.href` | Address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
 
 **Motion:** No entrance motion. The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25).
 
@@ -1617,11 +1617,11 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `heading` | Heading (single voice). Use this, or line 1 and line 2 for the two-voice heading. | no | up to 90 characters |
-| `line1` | Heading, line 1 (first voice) | no | up to 60 characters |
-| `line2` | Heading, line 2 (second voice) | no | up to 80 characters |
+| `heading` | Headline, one line. Use this, or the first and second lines below. | no | up to 90 characters |
+| `line1` | Headline, first line | no | up to 60 characters |
+| `line2` | Headline, second line | no | up to 80 characters |
 | `body` | Sentence under the heading | no | up to 240 characters |
-| `cta` | Button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. The address @booking means your booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `secondary` | Second link | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4); this section has none.
@@ -1659,24 +1659,24 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the headline | yes | up to 80 characters |
-| `line1` | Headline, line 1 (first voice) | yes | up to 60 characters |
-| `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
+| `line1` | Headline, first line | yes | up to 60 characters |
+| `line2` | Headline, second line | yes | up to 60 characters |
 | `subhead` | Pitch under the headline | yes | up to 240 characters |
 | `priceLine` | Price line | yes | up to 100 characters |
-| `cta` | Main button. Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `link` | Link beside the button. @booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Main button. Opens the page so a visitor can try editing it. While that is turned off, the link beside it is the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `link` | Link beside the button. The address @booking means your booking link. While trying the editor is off, this is the main button. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `credit` | Small credit | yes | up to 60 characters |
 | `picture` | The picture of the editor at work. All words in it are invented stand-ins for a made-up shop; never a real business. | yes | a group of fields |
 | `picture.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
 | `picture.shop` | The stand-in shop's name | yes | up to 30 characters |
 | `picture.shopHeadline` | The shop's headline, before the edit | yes | up to 60 characters |
 | `picture.tapLabel` | Label on the tapped headline | yes | up to 20 characters |
-| `picture.tiles` | Tiles on the editor's sheet | yes | 3 to 3 items |
-| `picture.tiles[].label` | Tile name | yes | up to 20 characters |
+| `picture.tiles` | Buttons drawn in the picture | yes | 3 to 3 items |
+| `picture.tiles[].label` | Button name | yes | up to 20 characters |
 | `picture.typed` | The typed line (a visitor can type over it) | yes | up to 32 characters |
 | `picture.inputLabel` | Name of the field a visitor types in, for screen readers | yes | up to 80 characters |
-| `picture.chipFigure` | Chip, first line | yes | up to 30 characters |
-| `picture.chipText` | Chip, second line | yes | up to 40 characters |
+| `picture.chipFigure` | Small tag, first line | yes | up to 30 characters |
+| `picture.chipText` | Small tag, second line | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.
 
@@ -1798,13 +1798,13 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `label` | Name of the band, for screen readers. The band has no visible heading; each door's own title carries the structure. | yes | up to 60 characters |
+| `label` | Name of this part, for screen readers. This part shows no heading of its own. | yes | up to 60 characters |
 | `doors` | Doors. One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones). | yes | 1 to 4 items |
 | `doors[].name` | Offer name | yes | up to 60 characters |
 | `doors[].line` | Line under the name | yes | up to 260 characters |
-| `doors[].button` | Button label | yes | up to 40 characters |
-| `doors[].href` | Button address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
-| `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `doors[].button` | Button words | yes | up to 40 characters |
+| `doors[].href` | Button address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
+| `tryLink` | Link under the doors. Optional. It opens the page so a visitor can try editing it, and shows only while that is turned on. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4).
 
@@ -1850,16 +1850,16 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `videos` | The two videos | yes | 2 to 2 items |
-| `videos[].which` | Which video. The recording this entry shows. Huston Logic records them again when the demo changes. | yes | one of "phone", "computer" |
+| `videos[].which` | Which video. Which recording this shows. Huston Logic records them again when the editor changes. | yes | one of "phone", "computer" |
 | `videos[].videoLabel` | Name of the video, for screen readers | yes | up to 80 characters |
-| `videos[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
+| `videos[].posterAlt` | What the picture before Play shows | yes | up to 200 characters |
 | `rowLabel` | Name of the sliding row, for screen readers | yes | up to 60 characters |
-| `stillAlt` | Alt text of each still, with {video}, {n}, {total} and {words} | yes | up to 120 characters |
-| `typedLabel` | Words before what a video types in the text version, with {typed} | yes | up to 40 characters |
+| `stillAlt` | What each still picture says, for screen readers. {video}, {n}, {total} and {words} fill in by themselves. | yes | up to 120 characters |
+| `typedLabel` | Words before what a video types. {typed} fills in by itself. | yes | up to 40 characters |
 | `line` | One line under both videos | yes | up to 160 characters |
 | `tryHeading` | Words over the steps | yes | up to 40 characters |
 | `steps` | The steps to try | yes | 1 to 5 items |
-| `steps[].link` | Step (a link into the demo). An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `steps[].link` | Step to try. An address like /?try-it=headline opens the editor to try at that screen. While that is turned off, the step is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `readLabel` | Words that open the text version of the videos' words | yes | up to 40 characters |
 | `example` | The before-and-after picture. One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in "Sentence that reads the whole picture". | no | a group of fields |
 | `example.ariaLabel` | Sentence that reads the whole picture, for screen readers | yes | up to 400 characters |
@@ -1872,7 +1872,7 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `example.afterLine` | Line on the second page | yes | up to 60 characters |
 | `example.accessibilityCheck` | First check | yes | up to 40 characters |
 | `example.securityCheck` | Second check | yes | up to 40 characters |
-| `example.liveChip` | Chip when the change is live | yes | up to 20 characters |
+| `example.liveChip` | Tag when the change is live | yes | up to 20 characters |
 | `example.note` | Small line under the picture | yes | up to 80 characters |
 
 **Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.
@@ -1952,10 +1952,10 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the heading | yes | up to 60 characters |
-| `line1` | Heading, line 1 (first voice) | yes | up to 80 characters |
-| `line2` | Heading, line 2 (second voice) | yes | up to 80 characters |
+| `line1` | Headline, first line | yes | up to 80 characters |
+| `line2` | Headline, second line | yes | up to 80 characters |
 | `body` | Paragraph | yes | up to 600 characters |
-| `stops` | The checks, in order. The last stop usually has no line: the rust dot rests there. | yes | 2 to 10 items |
+| `stops` | The checks, in order. The last one usually has no line under it: the dot rests there. | yes | 2 to 10 items |
 | `stops[].title` | Title | yes | up to 60 characters |
 | `stops[].line` | Line under the title | no | up to 100 characters |
 | `callout` | Callout | yes | up to 200 characters |
@@ -2120,8 +2120,8 @@ A heading, a line, a link to all the sample sites and, for each sample, its pict
 | `heading` | Headline | yes | up to 80 characters |
 | `line` | Line under the heading | yes | up to 200 characters |
 | `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `items` | Sample sites. The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews). | yes | 2 to 6 items |
-| `items[].name` | Business name | yes | up to 60 characters |
+| `items` | Samples. Each picture goes with the sample's address. Huston Logic makes the pictures. | yes | 2 to 8 items |
+| `items[].name` | Name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
 | `items[].href` | Sample site | yes | a link (see Page rules) |
 
@@ -2170,8 +2170,8 @@ The booking column (the scheduler button, with a drawing of the note's path besi
 | --- | --- | --- | --- |
 | `heading` | Booking heading | yes | up to 60 characters |
 | `body` | Booking sentence | yes | up to 240 characters |
-| `buttonLabel` | Booking button label | yes | up to 40 characters |
-| `unsetNote` | Note shown until a booking link is set. Only ever seen while the site has no scheduler link; it fails the launch check on purpose. | yes | up to 80 characters |
+| `buttonLabel` | Booking button words | yes | up to 40 characters |
+| `unsetNote` | Note shown until a booking link is set. Seen only while there is no booking link yet. | yes | up to 80 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4): the form has no entrance, the path drawing plays once.
 
@@ -2238,7 +2238,7 @@ The privacy statement: one paragraph that ends with the site's email address, th
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `body` | Statement. It runs on into the site's email address, so end it with the words that lead there. | yes | up to 1600 characters |
-| `lastUpdated` | Last-updated line | yes | up to 60 characters |
+| `lastUpdated` | Last updated line | yes | up to 60 characters |
 
 **Motion:** No entrance motion. Plain text with no motion of its own (STYLE-GUIDE §9.4); it shows at once.
 
@@ -2309,11 +2309,11 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `width` | Line length of the paragraph | yes | one of "intro", "measure" |
-| `body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | yes | up to 800 characters |
+| `body` | Paragraph. The step names fill in by themselves. | yes | up to 800 characters |
 | `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `afterLink` | After the link | no | up to 40 characters |
 | `more` | Link under the paragraph | no | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `cta` | Call button. A button under the paragraph; @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. A button under the paragraph; the address @booking means your booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2387,10 +2387,10 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
-| `intro` | Sentence above the list. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 300 characters |
+| `intro` | Sentence above the list. The step names fill in by themselves. | no | up to 300 characters |
 | `items` | List items | yes | 1 to 12 items |
 | `items[].text` | Words | yes | up to 700 characters |
-| `photoSlot` | Photo slot beside the list. The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows. | no | up to 60 characters |
+| `photoSlot` | Photo beside the list. A short code Huston Logic sets to choose the photo. It sits beside the list on a wide screen and above it on a phone. | no | up to 60 characters |
 | `quote` | Client quote under the list. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -2656,12 +2656,12 @@ A row of links to the sections further down the page, with the current one under
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `label` | Name of the navigation, for screen readers | yes | up to 40 characters |
+| `label` | Name of these links, for screen readers | yes | up to 40 characters |
 | `sticky` | Stays under the header while scrolling | no | yes or no |
 | `roomBelow` | Space below the links. Adds breathing room before the next section, for a section that starts right under the links. | no | yes or no |
 | `items` | Links | yes | 2 to 6 items |
 | `items[].label` | Link text | yes | up to 30 characters |
-| `items[].href` | Section address. A # and the anchor of a block further down this page, such as #websites. | yes | up to 40 characters |
+| `items[].href` | Section address. A # and the short name of a part further down this page, such as #websites. | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); native scrolling is never touched.
 
@@ -2739,8 +2739,8 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | `details` | Details under the list | yes | 1 to 4 items |
 | `details[].text` | Paragraph | yes | up to 600 characters |
 | `cta` | Button | yes | a group of fields |
-| `cta.label` | Button label | yes | up to 40 characters |
-| `cta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `cta.label` | Button words | yes | up to 40 characters |
+| `cta.href` | Address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
 | `samples` | Link under the button. Optional: a text link under the button, such as the sample sites. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the drawing is drawn once in view.
@@ -2832,7 +2832,7 @@ A heading and three columns, one per step of the framework, each with a dotted l
 | `heading` | Heading | yes | up to 60 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `groups` | Columns | yes | 1 to 3 items |
-| `groups[].label` | Column heading. Framework words ({scope}, {shape}, {ship}) are filled in from the site settings. | yes | up to 40 characters |
+| `groups[].label` | Column heading. The step names fill in by themselves. | yes | up to 40 characters |
 | `groups[].items` | Items | yes | 1 to 4 items |
 | `groups[].items[].text` | Item | yes | up to 200 characters |
 | `quote` | Client quote under the columns. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
@@ -2908,14 +2908,14 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Section heading | yes | up to 60 characters |
-| `phasesHeading` | Heading over each Scoped, Shaped, Shipped strip (the step names fill in) | yes | up to 60 characters |
+| `phasesHeading` | Heading over the three steps. The step names fill in by themselves. | yes | up to 60 characters |
 | `studies` | Case studies | yes | 1 to 4 items |
-| `studies[].id` | Which project (its address on the page and the Home links) | yes | one of "hideout-fitness", "irvine-family-counseling" |
+| `studies[].id` | Which project | yes | one of "hideout-fitness", "irvine-family-counseling" |
 | `studies[].heading` | Title | yes | up to 120 characters |
 | `studies[].client` | Client name | yes | up to 60 characters |
 | `studies[].meta` | Tags under the client name | yes | 1 to 5 items |
 | `studies[].meta[].text` | Tag | yes | up to 60 characters |
-| `studies[].testimonialId` | The client's quote (its file name in the testimonials collection) | yes | up to 40 characters |
+| `studies[].testimonialId` | Which client quote | yes | up to 40 characters |
 | `studies[].quoteHeading` | Heading above the quote | yes | up to 40 characters |
 | `studies[].screenshots` | Screenshots | yes | 1 to 2 items |
 | `studies[].screenshots[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
@@ -2931,7 +2931,7 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `studies[].results` | Results | yes | 1 to 6 items |
 | `studies[].results[].text` | Result | yes | up to 300 characters |
 | `small` | The short project under the case studies | yes | a group of fields |
-| `small.id` | Its address on the page | yes | up to 40 characters |
+| `small.id` | Short name in the page address | yes | up to 40 characters |
 | `small.heading` | Title | yes | up to 80 characters |
 | `small.tag` | Tag | yes | up to 60 characters |
 | `small.description` | Description | yes | up to 300 characters |
@@ -3041,7 +3041,7 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 }
 ```
 
-## Sample sites (`demos-index`)
+## The list of sample sites (`demos-index`)
 
 A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 
@@ -3056,8 +3056,8 @@ A heading and, for each sample site (docs/demos.md): its name, the trade it is m
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `items` | Sample sites | yes | 1 to 8 items |
-| `items[].name` | Business name | yes | up to 60 characters |
+| `items` | Samples | yes | 1 to 8 items |
+| `items[].name` | Name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
 | `items[].blurb` | One sentence | yes | up to 200 characters |
 | `items[].see` | See the site | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
@@ -6586,7 +6586,7 @@ Two or three short parts side by side on wide screens and one under the other on
 | --- | --- | --- | --- |
 | `columns` | Parts | yes | 2 to 3 items |
 | `columns[].heading` | Heading | yes | up to 60 characters |
-| `columns[].body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 400 characters |
+| `columns[].body` | Paragraph. The step names fill in by themselves. | no | up to 400 characters |
 | `columns[].inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `columns[].afterLink` | After the link | no | up to 40 characters |
 | `columns[].steps` | Numbered items | no | 0 to 6 items |
@@ -6684,7 +6684,7 @@ A heading, a paragraph and an optional button beside a small cluster of four pho
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 800 characters |
-| `cta` | Button. @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. The address @booking means your booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `wideLarge` | Wide photo, large. Spans the top of the cluster. | yes | a picture under /images/ with real alt text, shape 3:2 |
 | `tallLarge` | Tall photo, large. Bottom left of the cluster; a mood photo works well here. | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `wideSmall` | Wide photo, small. Shown small, so a small file is fine. | yes | a picture under /images/ with real alt text, shape 3:2 |

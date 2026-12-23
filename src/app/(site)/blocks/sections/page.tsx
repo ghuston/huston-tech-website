@@ -30,7 +30,8 @@ export default function SectionPiecesPage() {
   return (
     <div>
       {registry
-        .filter((def) => pickable(def, liveKinds) || def.placement.position === "first")
+        // A sample site's own sections (placement.demo) are never offered on this site, and draw nothing without that sample's business.
+        .filter((def) => def.placement.demo === undefined && (pickable(def, liveKinds) || def.placement.position === "first"))
         .flatMap((def) =>
           def.variants.map((variant) => {
             const first = def.placement.position === "first";

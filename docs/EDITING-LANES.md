@@ -206,7 +206,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Questions people ask**: A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.
 - **Custom systems case studies**: A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.
 - **Agency experience**: A heading and a sentence, a list of short snapshots of earlier work with a fading line between them, and small print.
-- **Sample sites**: A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+- **The list of sample sites**: A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 - **Sample-site ribbon**: The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page and, where the demo is on, to editing this page. The name comes from the sample site's own details (src/content/demos/). Every sample site opens with it.
 - **Sample form**: A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.
 - **Couples therapy header**: The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.

@@ -8,7 +8,7 @@ export const outsideWorkDefinition = defineBlock({
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     body: { kind: "text", label: "Paragraph", max: 800 },
-    cta: { kind: "action", label: "Button", labelMax: 60, required: false, help: "@booking is the site's booking link." },
+    cta: { kind: "action", label: "Button", labelMax: 60, required: false, help: "The address @booking means your booking link." },
     wideLarge: { kind: "image", shape: "3:2", label: "Wide photo, large", help: "Spans the top of the cluster." },
     tallLarge: { kind: "image", shape: "4:5", label: "Tall photo, large", help: "Bottom left of the cluster; a mood photo works well here." },
     wideSmall: { kind: "image", shape: "3:2", label: "Wide photo, small", help: "Shown small, so a small file is fine." },
