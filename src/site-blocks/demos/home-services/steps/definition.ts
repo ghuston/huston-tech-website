@@ -6,20 +6,21 @@ export const homeServicesStepsDefinition = defineBlock({
   description: "How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.",
   source: "site",
   fields: {
-    eyebrow: { kind: "text", label: "Small label", max: 40 },
+    eyebrow: { kind: "text", label: "Small heading", max: 40 },
     heading: { kind: "text", label: "Heading", max: 80 },
     steps: {
       kind: "list",
       label: "Steps",
       min: 3,
       max: 7,
+      itemWord: "Step",
       of: {
         kind: "object",
         label: "Step",
         fields: {
-          title: { kind: "text", label: "Title", max: 50 },
-          who: { kind: "text", label: "Who shows up", max: 60 },
-          text: { kind: "text", label: "Words", max: 320 },
+          title: { kind: "text", label: "Title", max: 50, word: "Title" },
+          who: { kind: "text", label: "Who shows up", max: 60, word: "Details" },
+          text: { kind: "text", label: "Words", max: 320, word: "Description" },
         },
       },
     },

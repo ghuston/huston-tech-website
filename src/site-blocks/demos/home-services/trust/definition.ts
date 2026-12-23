@@ -6,7 +6,7 @@ export const homeServicesTrustDefinition = defineBlock({
   description: "A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.",
   source: "site",
   fields: {
-    line: { kind: "text", label: "License and insurance line", max: 90 },
+    line: { kind: "text", label: "License and insurance", max: 90 },
     text: { kind: "text", label: "Words", max: 260 },
   },
   variants: [{ name: "default", description: "A slate green rounded band with the line in large type and the words beside it." }],

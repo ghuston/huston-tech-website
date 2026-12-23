@@ -1,12 +1,11 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoContact } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import type { homeServicesEstimateDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
 
-export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
+export function HomeServicesEstimateBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-estimate-section">
       <div className="hs-wide">
@@ -19,9 +18,7 @@ export function HomeServicesEstimateBlock({ content, anchor, headingId }: BlockP
               {content.intro}
             </p>
             <p className="hs-bigphone">
-              <a href={content.phone.href} {...linkProps(content.phone.href)}>
-                <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-              </a>
+              <DemoContact by="phone" business={business} marked={marked} />
             </p>
             <h3 className="hs-h3" {...field("/nextHeading")}>
               {content.nextHeading}

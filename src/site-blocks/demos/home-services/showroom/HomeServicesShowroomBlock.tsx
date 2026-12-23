@@ -1,11 +1,12 @@
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoHours } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoPhoto } from "../../shared/DemoPhoto";
 import { SampleBoard } from "../art/Art";
 import type { homeServicesShowroomDefinition } from "./definition";
 
-export function HomeServicesShowroomBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesShowroomDefinition.fields>>) {
+export function HomeServicesShowroomBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof homeServicesShowroomDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="hs-section hs-showroom">
       <div className="hs-wide">
@@ -31,14 +32,7 @@ export function HomeServicesShowroomBlock({ content, anchor, headingId }: BlockP
             <h3 className="hs-h3" {...field("/hoursHeading")}>
               {content.hoursHeading}
             </h3>
-            <dl className="hs-hours">
-              {content.hours.map((line, index) => (
-                <div key={index}>
-                  <dt {...field(`/hours/${index}/days`)}>{line.days}</dt>
-                  <dd {...field(`/hours/${index}/times`)}>{line.times}</dd>
-                </div>
-              ))}
-            </dl>
+            <DemoHours business={business} marked={marked} className="hs-hours" />
             <p className="hs-foot" {...field("/note")}>
               {content.note}
             </p>

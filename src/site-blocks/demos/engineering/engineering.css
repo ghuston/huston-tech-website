@@ -30,6 +30,9 @@
   --demo-ribbon-bg: #2b2f33;
   --demo-ribbon-ink: #f7f8f5;
   --demo-focus: #1e4e8c;
+  /* The announcement: white on blueprint, 8.4. */
+  --demo-notice-bg: #1e4e8c;
+  --demo-notice-ink: #ffffff;
   --demo-display:
     var(--demo-font-engineering), "Work Sans", system-ui, sans-serif;
   --demo-sans: var(--demo-font-engineering), "Work Sans", system-ui, sans-serif;
@@ -1056,6 +1059,45 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
 .fc-phone a {
   color: var(--demo-accent);
 }
+/* Office hours: a small ruled schedule, like a table in a sheet's title block. */
+.fc-office {
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--fc-rule);
+  background: var(--fc-sheet);
+}
+.fc-office-title {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--fc-rule);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--demo-accent);
+}
+.fc-office-hours dl > div {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+}
+.fc-office-hours dl > div + div {
+  border-top: 1px solid var(--fc-grid);
+}
+.fc-office-hours dt {
+  font-weight: 500;
+}
+.fc-office-hours dd {
+  font-family: var(--fc-mono);
+}
+.fc-office-hours .demo-hours-special {
+  margin: 0;
+  border-top: 1px solid var(--fc-rule);
+}
+.fc-office-hours .demo-hours-note {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-top: 1px solid var(--fc-grid);
+  font-size: 0.875rem;
+}
 .fc-next ol {
   margin: 0;
   padding-left: 1.4rem;
@@ -1116,8 +1158,11 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   align-self: flex-start;
   min-height: 2.5rem;
 }
-.fc-footer-contact span {
+.fc-footer-place {
   margin-bottom: 0.25rem;
+}
+.fc-footer-contact .demo-contact {
+  display: flex;
 }
 .fc-footer a {
   color: var(--demo-ribbon-ink);

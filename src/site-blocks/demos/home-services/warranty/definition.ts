@@ -6,9 +6,9 @@ export const homeServicesWarrantyDefinition = defineBlock({
   description: "The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.",
   source: "site",
   fields: {
-    eyebrow: { kind: "text", label: "Small label", max: 40 },
+    eyebrow: { kind: "text", label: "Small heading", max: 40 },
     heading: { kind: "text", label: "Heading", max: 80 },
-    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 3, of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 360 } } } },
+    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 3, itemWord: "Paragraph", of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", max: 360 } } } },
     facts: {
       kind: "list",
       label: "Facts",
@@ -18,8 +18,8 @@ export const homeServicesWarrantyDefinition = defineBlock({
         kind: "object",
         label: "Fact",
         fields: {
-          figure: { kind: "text", label: "Short figure", max: 20 },
-          label: { kind: "text", label: "What it covers", max: 70 },
+          figure: { kind: "text", label: "Figure", max: 20, word: "Title" },
+          label: { kind: "text", label: "What it covers", max: 70, word: "Description" },
         },
       },
     },

@@ -35,18 +35,17 @@
     "staffedLocation": false
   },
   "notice": {
-    "text": "",
+    "text": "Proposals come back in writing within 2 to 3 business days.",
     "endsOn": null
   },
   "quick": [
-    "gallery-photos",
     "services",
     "swap-photo",
     "contact-details",
-    "fix-words",
     "closed-day",
-    "regular-hours",
     "announcement",
+    "fix-words",
+    "regular-hours",
     "about-story",
     "button-words",
     "hide-and-show"

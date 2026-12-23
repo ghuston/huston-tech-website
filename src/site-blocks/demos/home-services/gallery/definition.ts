@@ -3,20 +3,22 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 export const homeServicesGalleryDefinition = defineBlock({
   type: "home-services-gallery",
   title: "Home services detail mosaic",
-  description: "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
+  description: "A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
   source: "site",
+  serves: ["gallery"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 80 },
     items: {
       kind: "list",
-      label: "Details",
+      label: "Photos",
       min: 4,
-      max: 4,
+      max: 6,
+      itemWord: "Photo",
       of: {
         kind: "object",
-        label: "Detail",
+        label: "Photo",
         fields: {
-          caption: { kind: "text", label: "Caption", max: 50 },
+          caption: { kind: "text", label: "Caption", max: 50, word: "Caption" },
           image: { kind: "image", label: "Photo", shape: "1:1", required: false },
         },
       },

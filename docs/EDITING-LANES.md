@@ -234,7 +234,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 - **Home services hero**: The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 - **Home services cost chooser**: What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
-- **Home services detail mosaic**: A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
+- **Home services detail mosaic**: A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 - **Home services job steps**: How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
 - **Home services showroom**: The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
 - **Home services license band**: A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.
@@ -250,7 +250,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Civil engineering sample projects**: A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 - **Civil engineering engineer**: About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
 - **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
-- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
 - **Print studio header**: The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 - **Print studio opening**: The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.
