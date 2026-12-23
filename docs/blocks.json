@@ -9593,36 +9593,28 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Firm name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "line",
           "kind": "text",
-          "label": "Line under the name",
+          "label": "Words under the name",
           "required": true,
           "max": 80
         },
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet note",
+          "label": "Note on the sheet",
           "required": true,
           "max": 40
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Button",
           "required": true,
           "labelMax": 30
         }
       ],
       "example": {
-        "name": "Example Civil",
         "line": "Civil engineering for small sites",
         "sheet": "SHEET C-0 / INDEX",
         "action": {
@@ -9667,77 +9659,84 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 200
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 140
         },
         {
           "name": "planTitle",
           "kind": "text",
-          "label": "Drawing title (on the plan)",
+          "label": "Drawing title on the plan",
           "required": true,
           "max": 24
         },
         {
           "name": "planPad",
           "kind": "text",
-          "label": "Pad note (on the plan)",
+          "label": "Height note on the plan",
           "required": true,
           "max": 24
         },
         {
           "name": "planLength",
           "kind": "text",
-          "label": "Dimension (on the plan)",
+          "label": "Length on the plan",
           "required": true,
           "max": 16
         },
         {
           "name": "planRevision",
           "kind": "text",
-          "label": "Revision note (the redline)",
+          "label": "Red note on the plan",
           "required": true,
           "max": 16
         },
         {
+          "name": "preparedLabel",
+          "kind": "text",
+          "label": "Words over the firm's name",
+          "required": true,
+          "max": 24
+        },
+        {
           "name": "titleBlock",
           "kind": "list",
-          "label": "Title block cells",
+          "label": "Facts in the drawing's corner",
           "required": true,
           "items": {
-            "min": 2,
-            "max": 6
+            "min": 1,
+            "max": 5
           },
           "of": {
             "kind": "object",
-            "label": "Cell",
+            "label": "Fact",
             "required": true,
             "fields": [
               {
                 "name": "label",
                 "kind": "text",
-                "label": "Small label",
+                "label": "Small heading",
                 "required": true,
                 "max": 24
               },
               {
                 "name": "value",
                 "kind": "text",
-                "label": "Value",
+                "label": "Words",
                 "required": true,
                 "max": 48
               }
@@ -9757,11 +9756,8 @@
         "planPad": "PAD EL 112.0",
         "planLength": "182.40 ft",
         "planRevision": "REV 1",
+        "preparedLabel": "Prepared by",
         "titleBlock": [
-          {
-            "label": "Prepared by",
-            "value": "Example Civil"
-          },
           {
             "label": "Stamped by",
             "value": "PE, C 00000 (sample)"
@@ -9798,14 +9794,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: graded lots from above",
+          "label": "Photo of graded lots from above",
           "required": false,
           "shape": "16:9"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -9843,7 +9839,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9857,7 +9853,7 @@
         {
           "name": "caption",
           "kind": "text",
-          "label": "Table caption (what the timelines mean)",
+          "label": "Words under the table",
           "required": true,
           "max": 260
         },
@@ -9885,7 +9881,7 @@
         {
           "name": "rows",
           "kind": "list",
-          "label": "Deliverables",
+          "label": "Services",
           "required": true,
           "items": {
             "min": 2,
@@ -9893,20 +9889,20 @@
           },
           "of": {
             "kind": "object",
-            "label": "Deliverable",
+            "label": "Service",
             "required": true,
             "fields": [
               {
                 "name": "code",
                 "kind": "text",
-                "label": "Sheet code",
+                "label": "Sheet number",
                 "required": true,
                 "max": 8
               },
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Deliverable",
+                "label": "Service",
                 "required": true,
                 "max": 60
               },
@@ -9980,7 +9976,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10001,7 +9997,7 @@
         {
           "name": "steps",
           "kind": "list",
-          "label": "Sheets",
+          "label": "Steps",
           "required": true,
           "items": {
             "min": 2,
@@ -10009,7 +10005,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Sheet",
+            "label": "Step",
             "required": true,
             "fields": [
               {
@@ -10046,14 +10042,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: survey stakes",
+          "label": "Photo of survey stakes",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -10108,7 +10104,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10129,14 +10125,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a drainage channel",
+          "label": "Photo of a drainage channel",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         },
@@ -10236,7 +10232,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10335,7 +10331,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10370,7 +10366,7 @@
               {
                 "name": "text",
                 "kind": "text",
-                "label": "Item",
+                "label": "Words",
                 "required": true,
                 "max": 140
               }
@@ -10387,14 +10383,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: drawings on a table",
+          "label": "Photo of drawings on a table",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -10418,7 +10414,7 @@
     {
       "type": "engineering-proposal",
       "title": "Civil engineering proposal request",
-      "description": "The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.",
+      "description": "The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.",
       "source": "site",
       "variants": [
         {
@@ -10444,7 +10440,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10463,11 +10459,11 @@
           "max": 200
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Heading over the office hours",
           "required": true,
-          "labelMax": 24
+          "max": 40
         },
         {
           "name": "fields",
@@ -10544,7 +10540,7 @@
         {
           "name": "nextHeading",
           "kind": "text",
-          "label": "Heading for what happens next",
+          "label": "Heading over the next steps",
           "required": true,
           "max": 40
         },
@@ -10577,10 +10573,7 @@
         "sheet": "C-6",
         "heading": "Request a proposal",
         "intro": "Tell me about the project.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
+        "hoursHeading": "Office hours",
         "fields": [
           {
             "label": "Name",
@@ -10631,39 +10624,11 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Firm name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "License line",
           "required": true,
           "max": 100
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         },
         {
           "name": "note",
@@ -10674,17 +10639,7 @@
         }
       ],
       "example": {
-        "name": "Example Civil",
         "license": "Sample Engineer, PE, C 00000 (sample)",
-        "place": "Santa Ana, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
         "note": "Sample site. No real firm."
       }
     },

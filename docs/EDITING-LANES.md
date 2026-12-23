@@ -250,7 +250,7 @@ Each section below is one block you can place on a page. The list says what each
 - **Civil engineering sample projects**: A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 - **Civil engineering engineer**: About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
 - **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
-- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
 - **Print studio header**: The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 - **Print studio opening**: The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.

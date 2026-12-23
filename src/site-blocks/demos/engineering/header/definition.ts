@@ -7,10 +7,9 @@ export const engineeringHeaderDefinition = defineBlock({
     "The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.",
   source: "site",
   fields: {
-    name: { kind: "text", label: "Firm name", max: 40 },
-    line: { kind: "text", label: "Line under the name", max: 80 },
-    sheet: { kind: "text", label: "Sheet note", max: 40 },
-    action: { kind: "action", label: "The one action", labelMax: 30 },
+    line: { kind: "text", label: "Words under the name", max: 80 },
+    sheet: { kind: "text", label: "Note on the sheet", max: 40, word: "Small heading" },
+    action: { kind: "action", label: "Button", labelMax: 30 },
   },
   variants: [
     {
@@ -26,7 +25,6 @@ export const engineeringHeaderDefinition = defineBlock({
   },
   notInPicker: "It belongs only to the sample civil engineering site.",
   example: {
-    name: "Example Civil",
     line: "Civil engineering for small sites",
     sheet: "SHEET C-0 / INDEX",
     action: {

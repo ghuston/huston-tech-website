@@ -1,16 +1,17 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoContact, DemoHours } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import { Tab } from "../Tab";
 import type { engineeringProposalDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
 
 export function EngineeringProposalBlock({
   content,
   anchor,
   headingId,
+  business,
+  marked,
 }: BlockProps<ContentOf<typeof engineeringProposalDefinition.fields>>) {
   return (
     <section
@@ -38,12 +39,14 @@ export function EngineeringProposalBlock({
           </div>
           <div className="fc-next">
             <p className="fc-phone">
-              <a href={content.phone.href} {...linkProps(content.phone.href)}>
-                <Marked mark={field("/phone/label")}>
-                  {content.phone.label}
-                </Marked>
-              </a>
+              <DemoContact by="phone" business={business} marked={marked} />
             </p>
+            <div className="fc-office">
+              <h3 className="fc-office-title fc-mono" {...field("/hoursHeading")}>
+                {content.hoursHeading}
+              </h3>
+              <DemoHours business={business} marked={marked} className="fc-office-hours" />
+            </div>
             <h3 className="fc-h3" {...field("/nextHeading")}>
               {content.nextHeading}
             </h3>

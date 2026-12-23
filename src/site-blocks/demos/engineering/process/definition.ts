@@ -7,32 +7,33 @@ export const engineeringProcessDefinition = defineBlock({
     "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.",
   source: "site",
   fields: {
-    sheet: { kind: "text", label: "Sheet code", max: 8 },
+    sheet: { kind: "text", label: "Sheet number", max: 8, word: "Small heading" },
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Words under the heading", max: 200 },
     steps: {
       kind: "list",
-      label: "Sheets",
+      label: "Steps",
       min: 2,
       max: 6,
+      itemWord: "Step",
       of: {
         kind: "object",
-        label: "Sheet",
+        label: "Step",
         fields: {
-          code: { kind: "text", label: "Sheet number", max: 8 },
-          title: { kind: "text", label: "Title", max: 50 },
-          text: { kind: "text", label: "Words", max: 260 },
-          timing: { kind: "text", label: "Typical time", max: 40 },
+          code: { kind: "text", label: "Sheet number", max: 8, word: "Small heading" },
+          title: { kind: "text", label: "Title", max: 50, word: "Title" },
+          text: { kind: "text", label: "Words", max: 260, word: "Description" },
+          timing: { kind: "text", label: "Typical time", max: 40, word: "Details" },
         },
       },
     },
     image: {
       kind: "image",
-      label: "Photo: survey stakes",
+      label: "Photo of survey stakes",
       shape: "4:3",
       required: false,
     },
-    photoLog: { kind: "text", label: "Photo-log label", max: 40 },
+    photoLog: { kind: "text", label: "Caption under the photo", max: 40, word: "Caption" },
   },
   variants: [
     {

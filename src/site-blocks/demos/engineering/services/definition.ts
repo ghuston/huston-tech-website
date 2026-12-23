@@ -6,12 +6,13 @@ export const engineeringServicesDefinition = defineBlock({
   description:
     "A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.",
   source: "site",
+  serves: ["services"],
   fields: {
-    sheet: { kind: "text", label: "Sheet code", max: 8 },
+    sheet: { kind: "text", label: "Sheet number", max: 8, word: "Small heading" },
     heading: { kind: "text", label: "Heading", max: 60 },
     caption: {
       kind: "text",
-      label: "Table caption (what the timelines mean)",
+      label: "Words under the table",
       max: 260,
     },
     deliverableHead: { kind: "text", label: "First column title", max: 24 },
@@ -19,17 +20,18 @@ export const engineeringServicesDefinition = defineBlock({
     timelineHead: { kind: "text", label: "Third column title", max: 24 },
     rows: {
       kind: "list",
-      label: "Deliverables",
+      label: "Services",
       min: 2,
       max: 8,
+      itemWord: "Service",
       of: {
         kind: "object",
-        label: "Deliverable",
+        label: "Service",
         fields: {
-          code: { kind: "text", label: "Sheet code", max: 8 },
-          name: { kind: "text", label: "Deliverable", max: 60 },
-          covers: { kind: "text", label: "What it covers", max: 160 },
-          timeline: { kind: "text", label: "Typical timeline", max: 28 },
+          code: { kind: "text", label: "Sheet number", max: 8, word: "Small heading" },
+          name: { kind: "text", label: "Service", max: 60, word: "Service" },
+          covers: { kind: "text", label: "What it covers", max: 160, word: "Description" },
+          timeline: { kind: "text", label: "Typical timeline", max: 28, word: "Details" },
         },
       },
     },

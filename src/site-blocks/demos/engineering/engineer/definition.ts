@@ -7,7 +7,7 @@ export const engineeringEngineerDefinition = defineBlock({
     "About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.",
   source: "site",
   fields: {
-    sheet: { kind: "text", label: "Sheet code", max: 8 },
+    sheet: { kind: "text", label: "Sheet number", max: 8, word: "Small heading" },
     heading: { kind: "text", label: "Heading", max: 60 },
     initials: { kind: "text", label: "Initials in the block", max: 3 },
     name: { kind: "text", label: "Engineer's name", max: 60 },
@@ -17,6 +17,7 @@ export const engineeringEngineerDefinition = defineBlock({
       label: "Paragraphs",
       min: 1,
       max: 4,
+      itemWord: "Paragraph",
       of: {
         kind: "object",
         label: "Paragraph",

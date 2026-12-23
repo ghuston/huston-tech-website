@@ -1,6 +1,7 @@
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoFact } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import { SitePlanLayers } from "../art/Art";
 import type { engineeringHeroDefinition } from "./definition";
@@ -11,6 +12,8 @@ export function EngineeringHeroBlock({
   anchor,
   headingId,
   primary,
+  business,
+  marked,
 }: BlockProps<ContentOf<typeof engineeringHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
@@ -68,6 +71,14 @@ export function EngineeringHeroBlock({
               </p>
             </div>
             <dl className="fc-titleblock">
+              <div className="fc-titleblock-cell">
+                <dt className="fc-mono" {...field("/preparedLabel")}>
+                  {content.preparedLabel}
+                </dt>
+                <dd>
+                  <DemoFact fact="name" business={business} marked={marked} />
+                </dd>
+              </div>
               {content.titleBlock.map((cell, index) => (
                 <div key={index} className="fc-titleblock-cell">
                   <dt

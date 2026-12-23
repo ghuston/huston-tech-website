@@ -4666,10 +4666,9 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Firm name | yes | up to 40 characters |
-| `line` | Line under the name | yes | up to 80 characters |
-| `sheet` | Sheet note | yes | up to 40 characters |
-| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `line` | Words under the name | yes | up to 80 characters |
+| `sheet` | Note on the sheet | yes | up to 40 characters |
+| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4677,7 +4676,6 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 ```json
 {
-  "name": "Example Civil",
   "line": "Civil engineering for small sites",
   "sheet": "SHEET C-0 / INDEX",
   "action": {
@@ -4702,16 +4700,17 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 140 characters |
-| `planTitle` | Drawing title (on the plan) | yes | up to 24 characters |
-| `planPad` | Pad note (on the plan) | yes | up to 24 characters |
-| `planLength` | Dimension (on the plan) | yes | up to 16 characters |
-| `planRevision` | Revision note (the redline) | yes | up to 16 characters |
-| `titleBlock` | Title block cells | yes | 2 to 6 items |
-| `titleBlock[].label` | Small label | yes | up to 24 characters |
-| `titleBlock[].value` | Value | yes | up to 48 characters |
+| `intro` | Words under the headline | yes | up to 200 characters |
+| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 140 characters |
+| `planTitle` | Drawing title on the plan | yes | up to 24 characters |
+| `planPad` | Height note on the plan | yes | up to 24 characters |
+| `planLength` | Length on the plan | yes | up to 16 characters |
+| `planRevision` | Red note on the plan | yes | up to 16 characters |
+| `preparedLabel` | Words over the firm's name | yes | up to 24 characters |
+| `titleBlock` | Facts in the drawing's corner | yes | 1 to 5 items |
+| `titleBlock[].label` | Small heading | yes | up to 24 characters |
+| `titleBlock[].value` | Words | yes | up to 48 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4730,11 +4729,8 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
   "planPad": "PAD EL 112.0",
   "planLength": "182.40 ft",
   "planRevision": "REV 1",
+  "preparedLabel": "Prepared by",
   "titleBlock": [
-    {
-      "label": "Prepared by",
-      "value": "Example Civil"
-    },
     {
       "label": "Stamped by",
       "value": "PE, C 00000 (sample)"
@@ -4757,8 +4753,8 @@ A full-width photo of a graded site between the opening and the first section, f
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `image` | Photo: graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4784,15 +4780,15 @@ A real table of what the sample engineer delivers: each deliverable with a sheet
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
-| `caption` | Table caption (what the timelines mean) | yes | up to 260 characters |
+| `caption` | Words under the table | yes | up to 260 characters |
 | `deliverableHead` | First column title | yes | up to 24 characters |
 | `coversHead` | Second column title | yes | up to 24 characters |
 | `timelineHead` | Third column title | yes | up to 24 characters |
-| `rows` | Deliverables | yes | 2 to 8 items |
-| `rows[].code` | Sheet code | yes | up to 8 characters |
-| `rows[].name` | Deliverable | yes | up to 60 characters |
+| `rows` | Services | yes | 2 to 8 items |
+| `rows[].code` | Sheet number | yes | up to 8 characters |
+| `rows[].name` | Service | yes | up to 60 characters |
 | `rows[].covers` | What it covers | yes | up to 160 characters |
 | `rows[].timeline` | Typical timeline | yes | up to 28 characters |
 
@@ -4839,16 +4835,16 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `steps` | Sheets | yes | 2 to 6 items |
+| `steps` | Steps | yes | 2 to 6 items |
 | `steps[].code` | Sheet number | yes | up to 8 characters |
 | `steps[].title` | Title | yes | up to 50 characters |
 | `steps[].text` | Words | yes | up to 260 characters |
 | `steps[].timing` | Typical time | yes | up to 40 characters |
-| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4891,11 +4887,11 @@ A short list of made-up sample projects as ruled rows: the size, the type, the c
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
-| `image` | Photo: a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 | `projects` | Projects | yes | 2 to 6 items |
 | `projects[].type` | Type of project | yes | up to 60 characters |
 | `projects[].size` | Size | yes | up to 24 characters |
@@ -4943,7 +4939,7 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `initials` | Initials in the block | yes | up to 3 characters |
 | `name` | Engineer's name | yes | up to 60 characters |
@@ -4984,14 +4980,14 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `items` | Things to send | yes | 2 to 10 items |
-| `items[].text` | Item | yes | up to 140 characters |
+| `items[].text` | Words | yes | up to 140 characters |
 | `note` | Closing note | yes | up to 220 characters |
-| `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5017,7 +5013,7 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 
 ## Civil engineering proposal request (`engineering-proposal`)
 
-The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5033,10 +5029,10 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `hoursHeading` | Heading over the office hours | yes | up to 40 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
 | `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
@@ -5045,7 +5041,7 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `nextHeading` | Heading for what happens next | yes | up to 40 characters |
+| `nextHeading` | Heading over the next steps | yes | up to 40 characters |
 | `next` | What happens next | yes | 1 to 4 items |
 | `next[].text` | Step | yes | up to 200 characters |
 
@@ -5058,10 +5054,7 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
   "sheet": "C-6",
   "heading": "Request a proposal",
   "intro": "Tell me about the project.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
+  "hoursHeading": "Office hours",
   "fields": [
     {
       "label": "Name",
@@ -5100,11 +5093,7 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Firm name | yes | up to 40 characters |
 | `license` | License line | yes | up to 100 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Closing line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -5113,17 +5102,7 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 ```json
 {
-  "name": "Example Civil",
   "license": "Sample Engineer, PE, C 00000 (sample)",
-  "place": "Santa Ana, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
   "note": "Sample site. No real firm."
 }
 ```
