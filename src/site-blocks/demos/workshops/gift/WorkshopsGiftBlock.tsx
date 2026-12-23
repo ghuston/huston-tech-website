@@ -1,12 +1,11 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { Gifter } from "../on-demand";
 import type { workshopsGiftDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
+import { DemoContact } from "../../shared/DemoFacts";
 
-export function WorkshopsGiftBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof workshopsGiftDefinition.fields>>) {
+export function WorkshopsGiftBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsGiftDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="op-section op-stock op-giftsec">
       <div className="op-wide">
@@ -26,9 +25,7 @@ export function WorkshopsGiftBlock({ content, anchor, headingId }: BlockProps<Co
             {content.noScript}
           </p>
           <p>
-            <a className="op-button demo-press" href={content.phone.href} {...linkProps(content.phone.href)}>
-              <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-            </a>
+            <DemoContact by="phone" className="op-button demo-press" business={business} marked={marked} />
           </p>
         </div>
       </div>

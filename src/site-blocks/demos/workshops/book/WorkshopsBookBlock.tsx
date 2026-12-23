@@ -1,12 +1,11 @@
-import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { Booker } from "../on-demand";
 import type { workshopsBookDefinition } from "./definition";
-import { linkProps } from "../../shared/link-props";
+import { DemoContact } from "../../shared/DemoFacts";
 
-export function WorkshopsBookBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof workshopsBookDefinition.fields>>) {
+export function WorkshopsBookBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsBookDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="op-section op-book">
       <div className="op-wide">
@@ -28,8 +27,7 @@ export function WorkshopsBookBlock({ content, anchor, headingId }: BlockProps<Co
           <ul className="op-nojs-list">
             {content.classes.map((c, index) => (
               <li key={index}>
-                <strong {...field(`/classes/${index}/name`)}>{c.name}</strong>, <span {...field(`/classes/${index}/length`)}>{c.length}</span>, $
-                <span>{c.price}</span>.{" "}
+                <strong {...field(`/classes/${index}/name`)}>{c.name}</strong>, <span {...field(`/classes/${index}/length`)}>{c.length}</span>.{" "}
                 {c.sessions.map((s, i) => (
                   <span key={i}>
                     {i > 0 ? ", " : ""}
@@ -40,9 +38,7 @@ export function WorkshopsBookBlock({ content, anchor, headingId }: BlockProps<Co
             ))}
           </ul>
           <p>
-            <a className="op-button demo-press" href={content.phone.href} {...linkProps(content.phone.href)}>
-              <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-            </a>
+            <DemoContact by="phone" className="op-button demo-press" business={business} marked={marked} />
           </p>
         </div>
       </div>

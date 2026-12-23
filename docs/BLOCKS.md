@@ -5130,7 +5130,7 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 ## Print studio header (`workshops-header`)
 
-The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5142,11 +5142,9 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `book` | Booking link | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `book` | Booking button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `gift` | Gift certificate link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5154,7 +5152,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 ```json
 {
-  "name": "Example Studio",
   "place": "Print workshops, Laguna Beach",
   "book": {
     "label": "Book a class",
@@ -5163,10 +5160,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
   "gift": {
     "label": "Gift certificates",
     "href": "/demos/workshops#gift-certificates"
-  },
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
   }
 }
 ```
@@ -5186,12 +5179,12 @@ The sample print studio's first screen: a big pink field with the headline overp
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 80 characters |
-| `intro` | Sentence under the headline | yes | up to 240 characters |
-| `book` | Booking action | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `gift` | Gift certificate action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `facts` | Plain facts | yes | 2 to 4 items |
+| `intro` | Words under the heading | yes | up to 240 characters |
+| `book` | First button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `facts` | Short facts | yes | 2 to 4 items |
 | `facts[].text` | Fact | yes | up to 60 characters |
-| `image` | Photo set into the pink field | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
 
@@ -5236,21 +5229,20 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `lengthLabel` | Label: how long | yes | up to 16 characters |
-| `levelLabel` | Label: who it suits | yes | up to 16 characters |
-| `runsLabel` | Label: when it runs | yes | up to 16 characters |
+| `lengthLabel` | Words before how long | yes | up to 16 characters |
+| `levelLabel` | Words before who it suits | yes | up to 16 characters |
+| `runsLabel` | Words before when it runs | yes | up to 16 characters |
 | `perPerson` | Words after the price | yes | up to 20 characters |
-| `bookLabel` | Ticket link | yes | up to 30 characters |
-| `tickets` | Class tickets (the same four, in the same order, as the booking's classes) | yes | 2 to 4 items |
-| `tickets[].name` | Class name | yes | up to 40 characters |
-| `tickets[].make` | What you make | yes | up to 120 characters |
-| `tickets[].length` | How long | yes | up to 20 characters |
-| `tickets[].level` | Who it suits | yes | up to 50 characters |
+| `bookLabel` | Button on each class | yes | up to 30 characters |
+| `tickets` | Classes | yes | 2 to 6 items |
+| `tickets[].name` | Name | yes | up to 40 characters |
+| `tickets[].make` | Description | yes | up to 120 characters |
+| `tickets[].length` | How long it runs | yes | up to 20 characters |
+| `tickets[].level` | Who it is for | yes | up to 50 characters |
 | `tickets[].runs` | When it runs | yes | up to 60 characters |
-| `tickets[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
+| `tickets[].price` | Price. For one person. The booking adds it up. | yes | up to 12 characters |
 | `tickets[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
-| `groups` | Line about groups | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `groups` | Words about groups | yes | up to 200 characters |
 
 **Motion:** No entrance motion. The tickets only react to a hover or a press.
 
@@ -5272,7 +5264,7 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "2 hours",
       "level": "Anyone",
       "runs": "Saturdays, 10:00 am",
-      "price": 60
+      "price": "$60"
     },
     {
       "name": "Another class",
@@ -5280,14 +5272,10 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "3 hours",
       "level": "Anyone",
       "runs": "Sundays, 1:30 pm",
-      "price": 70
+      "price": "$70"
     }
   ],
-  "groups": "Groups can book the whole studio.",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  }
+  "groups": "Groups can book the whole studio."
 }
 ```
 
@@ -5299,7 +5287,7 @@ The page's working center: the visitor picks a class, a day and a time (the next
 
 **Fixed anchor:** `#book-a-class` (links can point to it; it cannot be changed).
 
-**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.
+**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5312,11 +5300,9 @@ The page's working center: the visitor picks a class, a day and a time (the next
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `classes` | Classes you can book | yes | 2 to 6 items |
 | `classes[].name` | Name | yes | up to 40 characters |
 | `classes[].length` | How long it runs | yes | up to 20 characters |
-| `classes[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
 | `classes[].seats` | Seats in each class | yes | a whole number from 1 to 6 |
 | `classes[].make` | What you make | yes | up to 120 characters |
 | `classes[].sessions` | When it runs | yes | 1 to 6 items |
@@ -5402,15 +5388,10 @@ The page's working center: the visitor picks a class, a day and a time (the next
   "heading": "Book a class",
   "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
   "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "classes": [
     {
       "name": "Linocut Basics",
       "length": "2.5 hours",
-      "price": 68,
       "seats": 6,
       "make": "Carve a block and print an edition of ten cards.",
       "sessions": [
@@ -5431,7 +5412,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Letterpress Cards",
       "length": "3 hours",
-      "price": 85,
       "seats": 6,
       "make": "Set type by hand and print a dozen two-color cards.",
       "sessions": [
@@ -5448,7 +5428,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Screen-Print a Tote",
       "length": "2 hours",
-      "price": 55,
       "seats": 6,
       "make": "Print a two-color tote bag and take it home.",
       "sessions": [
@@ -5465,7 +5444,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Riso Zine Night",
       "length": "3 hours",
-      "price": 48,
       "seats": 6,
       "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
       "sessions": [
@@ -5571,7 +5549,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 220 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `amounts` | Amount choices (the Other chip comes after them) | yes | 3 to 3 items |
 | `amounts[].amount` | Dollars | yes | a whole number from 25 to 300 |
 | `words` | Words on the gift certificate screens | yes | a group of fields |
@@ -5633,10 +5610,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
   "heading": "Gift certificates",
   "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
   "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "amounts": [
     {
       "amount": 50
@@ -5671,7 +5644,7 @@ The second working flow: an amount (three chips or another amount from $25 to $3
     "recipientError": "Please enter an email address, like name@example.com.",
     "previewHeading": "Your certificate",
     "certTitle": "Gift certificate",
-    "certGood": "Good for any class at Overprint Studio.",
+    "certGood": "Good for any class at our studio.",
     "certTo": "To",
     "certFrom": "From",
     "certToEmpty": "Someone lucky",
@@ -5718,8 +5691,8 @@ How a class goes, as four numbered steps (a real sequence), each with a short li
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `steps` | Steps | yes | 3 to 5 items |
-| `steps[].title` | Step name | yes | up to 40 characters |
-| `steps[].body` | What happens | yes | up to 240 characters |
+| `steps[].title` | Title | yes | up to 40 characters |
+| `steps[].body` | Description | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5766,9 +5739,9 @@ The studio: a wide photo of the room, a few lines about it, the two printers who
 | `teachersHeading` | Heading over the teachers | yes | up to 40 characters |
 | `teachers` | Teachers | yes | 1 to 3 items |
 | `teachers[].initials` | Initials | yes | up to 8 characters |
-| `teachers[].role` | What they teach | yes | up to 60 characters |
-| `teachers[].about` | A line about them | yes | up to 200 characters |
-| `notes` | Practical notes | yes | 1 to 3 items |
+| `teachers[].role` | Role | yes | up to 60 characters |
+| `teachers[].about` | Bio | yes | up to 200 characters |
+| `notes` | Good to know | yes | 1 to 3 items |
 | `notes[].title` | Title | yes | up to 40 characters |
 | `notes[].text` | Words | yes | up to 220 characters |
 
@@ -5842,7 +5815,7 @@ The questions people ask before they book (cancelling, groups, parking, what is 
 
 ## Print studio footer (`workshops-footer`)
 
-The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
+The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5854,11 +5827,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `hours` | When the front desk is open | yes | up to 120 characters |
 | `top` | Link back to the top | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -5867,17 +5835,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 ```json
 {
-  "name": "Example Studio",
-  "place": "Laguna Beach, California",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
-  "hours": "Front desk open weekdays, 10 am to 6 pm.",
   "top": {
     "label": "Back to the top",
     "href": "/demos/workshops#top"

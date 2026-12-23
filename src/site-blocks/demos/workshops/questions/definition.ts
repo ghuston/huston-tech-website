@@ -5,6 +5,7 @@ export const workshopsQuestionsDefinition = defineBlock({
   title: "Print studio questions",
   description: "The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.",
   source: "site",
+  serves: ["faq"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     items: {
@@ -12,6 +13,7 @@ export const workshopsQuestionsDefinition = defineBlock({
       label: "Questions",
       min: 3,
       max: 8,
+      itemWord: "Question",
       of: {
         kind: "object",
         label: "Question",

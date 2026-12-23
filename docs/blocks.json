@@ -10691,7 +10691,7 @@
     {
       "type": "workshops-header",
       "title": "Print studio header",
-      "description": "The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
+      "description": "The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
       "source": "site",
       "variants": [
         {
@@ -10715,23 +10715,16 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "City line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking link",
+          "label": "Booking button",
           "required": true,
           "labelMax": 24
         },
@@ -10741,17 +10734,9 @@
           "label": "Gift certificate link",
           "required": true,
           "labelMax": 30
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
-        "name": "Example Studio",
         "place": "Print workshops, Laguna Beach",
         "book": {
           "label": "Book a class",
@@ -10760,10 +10745,6 @@
         "gift": {
           "label": "Gift certificates",
           "href": "/demos/workshops#gift-certificates"
-        },
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
         }
       }
     },
@@ -10803,28 +10784,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the heading",
           "required": true,
           "max": 240
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking action",
+          "label": "First button",
           "required": true,
           "labelMax": 24
         },
         {
           "name": "gift",
           "kind": "action",
-          "label": "Gift certificate action",
+          "label": "Second button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "facts",
           "kind": "list",
-          "label": "Plain facts",
+          "label": "Short facts",
           "required": true,
           "items": {
             "min": 2,
@@ -10848,7 +10829,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo set into the pink field",
+          "label": "Photo",
           "required": false,
           "shape": "4:3"
         }
@@ -10917,21 +10898,21 @@
         {
           "name": "lengthLabel",
           "kind": "text",
-          "label": "Label: how long",
+          "label": "Words before how long",
           "required": true,
           "max": 16
         },
         {
           "name": "levelLabel",
           "kind": "text",
-          "label": "Label: who it suits",
+          "label": "Words before who it suits",
           "required": true,
           "max": 16
         },
         {
           "name": "runsLabel",
           "kind": "text",
-          "label": "Label: when it runs",
+          "label": "Words before when it runs",
           "required": true,
           "max": 16
         },
@@ -10945,49 +10926,49 @@
         {
           "name": "bookLabel",
           "kind": "text",
-          "label": "Ticket link",
+          "label": "Button on each class",
           "required": true,
           "max": 30
         },
         {
           "name": "tickets",
           "kind": "list",
-          "label": "Class tickets (the same four, in the same order, as the booking's classes)",
+          "label": "Classes",
           "required": true,
           "items": {
             "min": 2,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
-            "label": "Ticket",
+            "label": "Class",
             "required": true,
             "fields": [
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Class name",
+                "label": "Name",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "make",
                 "kind": "text",
-                "label": "What you make",
+                "label": "Description",
                 "required": true,
                 "max": 120
               },
               {
                 "name": "length",
                 "kind": "text",
-                "label": "How long",
+                "label": "How long it runs",
                 "required": true,
                 "max": 20
               },
               {
                 "name": "level",
                 "kind": "text",
-                "label": "Who it suits",
+                "label": "Who it is for",
                 "required": true,
                 "max": 50
               },
@@ -11000,11 +10981,11 @@
               },
               {
                 "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
+                "kind": "text",
+                "label": "Price",
+                "help": "For one person. The booking adds it up.",
                 "required": true,
-                "min": 1,
-                "max": 500
+                "max": 12
               },
               {
                 "name": "image",
@@ -11019,16 +11000,9 @@
         {
           "name": "groups",
           "kind": "text",
-          "label": "Line about groups",
+          "label": "Words about groups",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
@@ -11046,7 +11020,7 @@
             "length": "2 hours",
             "level": "Anyone",
             "runs": "Saturdays, 10:00 am",
-            "price": 60
+            "price": "$60"
           },
           {
             "name": "Another class",
@@ -11054,14 +11028,10 @@
             "length": "3 hours",
             "level": "Anyone",
             "runs": "Sundays, 1:30 pm",
-            "price": 70
+            "price": "$70"
           }
         ],
-        "groups": "Groups can book the whole studio.",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        }
+        "groups": "Groups can book the whole studio."
       }
     },
     {
@@ -11088,7 +11058,7 @@
         "signature": null
       },
       "fixedAnchor": "book-a-class",
-      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.",
+      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.",
       "fields": [
         {
           "name": "heading",
@@ -11110,13 +11080,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "classes",
@@ -11145,14 +11108,6 @@
                 "label": "How long it runs",
                 "required": true,
                 "max": 20
-              },
-              {
-                "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
-                "required": true,
-                "min": 1,
-                "max": 500
               },
               {
                 "name": "seats",
@@ -11707,15 +11662,10 @@
         "heading": "Book a class",
         "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
         "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "classes": [
           {
             "name": "Linocut Basics",
             "length": "2.5 hours",
-            "price": 68,
             "seats": 6,
             "make": "Carve a block and print an edition of ten cards.",
             "sessions": [
@@ -11736,7 +11686,6 @@
           {
             "name": "Letterpress Cards",
             "length": "3 hours",
-            "price": 85,
             "seats": 6,
             "make": "Set type by hand and print a dozen two-color cards.",
             "sessions": [
@@ -11753,7 +11702,6 @@
           {
             "name": "Screen-Print a Tote",
             "length": "2 hours",
-            "price": 55,
             "seats": 6,
             "make": "Print a two-color tote bag and take it home.",
             "sessions": [
@@ -11770,7 +11718,6 @@
           {
             "name": "Riso Zine Night",
             "length": "3 hours",
-            "price": 48,
             "seats": 6,
             "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
             "sessions": [
@@ -11900,13 +11847,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "amounts",
@@ -12282,10 +12222,6 @@
         "heading": "Gift certificates",
         "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
         "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "amounts": [
           {
             "amount": 50
@@ -12320,7 +12256,7 @@
           "recipientError": "Please enter an email address, like name@example.com.",
           "previewHeading": "Your certificate",
           "certTitle": "Gift certificate",
-          "certGood": "Good for any class at Overprint Studio.",
+          "certGood": "Good for any class at our studio.",
           "certTo": "To",
           "certFrom": "From",
           "certToEmpty": "Someone lucky",
@@ -12406,14 +12342,14 @@
               {
                 "name": "title",
                 "kind": "text",
-                "label": "Step name",
+                "label": "Title",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "body",
                 "kind": "text",
-                "label": "What happens",
+                "label": "Description",
                 "required": true,
                 "max": 240
               }
@@ -12505,7 +12441,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Teacher",
+            "label": "Team member",
             "required": true,
             "fields": [
               {
@@ -12518,14 +12454,14 @@
               {
                 "name": "role",
                 "kind": "text",
-                "label": "What they teach",
+                "label": "Role",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "about",
                 "kind": "text",
-                "label": "A line about them",
+                "label": "Bio",
                 "required": true,
                 "max": 200
               }
@@ -12535,7 +12471,7 @@
         {
           "name": "notes",
           "kind": "list",
-          "label": "Practical notes",
+          "label": "Good to know",
           "required": true,
           "items": {
             "min": 1,
@@ -12669,7 +12605,7 @@
     {
       "type": "workshops-footer",
       "title": "Print studio footer",
-      "description": "The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.",
+      "description": "The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.",
       "source": "site",
       "variants": [
         {
@@ -12693,41 +12629,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "hours",
-          "kind": "text",
-          "label": "When the front desk is open",
-          "required": true,
-          "max": 120
-        },
-        {
           "name": "top",
           "kind": "action",
           "label": "Link back to the top",
@@ -12736,17 +12637,6 @@
         }
       ],
       "example": {
-        "name": "Example Studio",
-        "place": "Laguna Beach, California",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
-        "hours": "Front desk open weekdays, 10 am to 6 pm.",
         "top": {
           "label": "Back to the top",
           "href": "/demos/workshops#top"
