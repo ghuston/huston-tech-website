@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { axeClean, headline, HEADLINE_LABEL, isTouch, openScreen, sheet, openSheet, press, watch, webkitHeaders, HEADLINE_SHEET } from "./edit-sheet-support";
+import { axeClean, headline, isTouch, openScreen, sheet, openSheet, press, watch, webkitHeaders, HEADLINE_SHEET } from "./edit-sheet-support";
 
 // Edit mode build 8, PR 2 in try-it mode (the demo), at 390 wide with no sign-in: the Business screen answered in the tab, hours drawn on
 // the page, the voice kept in the tab, and nothing sent to /api/** or /owner/**.

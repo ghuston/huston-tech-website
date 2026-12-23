@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, HEADLINE_RAW, OTHER_PAGE, isTouch, ownerSession, pageFiles, sheet, startWords, openAsk, HOME_NAME, HEADLINE_SHEET, SECOND_TEXT, openScreen, openSheet } from "./edit-sheet-support";
+import { activate, assets, axeClean, headline, HEADLINE_LABEL, HEADLINE_RAW, OTHER_PAGE, isTouch, ownerSession, pageFiles, sheet, startWords, openAsk } from "./edit-sheet-support";
 
 // Edit mode, build 10 (PR C) in a real browser at 390 wide, signed in as the owner, over the Worker's real routes and the editor's fakes:
 // the same words elsewhere (E1, an offer after the save since build 12), a medium ask's reach (E2) and the optional note before a request goes (B1).

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, HEADLINE_RAW, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders, fromChanges, closeChanges, OTHER_RAW, HEADLINE_SHEET } from "./edit-sheet-support";
+import { assets, axeClean, brandFixedRefusal, expectNoWrites, expectShortened, headline, OTHER_PAGE, otherPageUrl, ownerSession, SECOND_TEXT, sheet, tile, watch, webkitHeaders, fromChanges, closeChanges, OTHER_RAW } from "./edit-sheet-support";
 
 // Edit mode build 10, add-on C: the editor on a computer, at 1280 wide with a mouse and a keyboard (no touch). The sheet is a side
 // panel on the right (24rem, full height), the page keeps its width minus the panel, a hover outlines what a click would pick, and

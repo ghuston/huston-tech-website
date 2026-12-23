@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, ownerSession, sheet, openAsk, HEADLINE_SHEET, openScreen, openSheet } from "./edit-sheet-support";
+import { activate, assets, axeClean, headline, HEADLINE_LABEL, ownerSession, sheet, openAsk } from "./edit-sheet-support";
 
 // Asks in three sizes (build 9, PR 2) in a real browser at 390 wide, signed in as the owner, with the rig's scripted fake AI: "make over"
 // is a medium ask (said back, then Build), "calculator" is big and "payments" needs Huston Logic, "partial" makes the plan hold a step

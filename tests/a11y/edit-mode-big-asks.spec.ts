@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, ownerSession, sheet, openAsk, HEADLINE_SHEET, openScreen, openSheet } from "./edit-sheet-support";
+import { activate, assets, axeClean, headline, HEADLINE_LABEL, ownerSession, sheet, openAsk } from "./edit-sheet-support";
 
 // Big builds (design 2026-12-13-edit-mode-big-asks-design.md, B9), off by default, in a real browser at 390 wide, signed in as the owner.
 // The Worker runs with the rig's scripted fake AI ("calculator" is a big ask) and a mock build runner: no real build exists yet.

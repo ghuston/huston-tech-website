@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { axeClean, exampleItems, expectNoWrites, fillNewItem, HEADLINE, isTouch, openScreen, openSheet, openTryDemo, press, watch, libraryHeroTitle } from "./edit-sheet-support";
+import { axeClean, exampleItems, expectNoWrites, fillNewItem, isTouch, openScreen, openSheet, openTryDemo, press, watch, libraryHeroTitle } from "./edit-sheet-support";
 
 // Edit mode build 10 (PR B, L2 and L3) in try-it mode, at 390 wide with no sign-in: add a step, take one out, move an item, hide a
 // section and an item (a thin bar with Show again), and Undo. Everything stays in the tab; nothing is sent.

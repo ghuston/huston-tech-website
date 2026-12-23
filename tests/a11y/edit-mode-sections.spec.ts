@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import { partHeading } from "../../src/edit-mode/owner-words";
-import { activate, ADD, assets, axeClean, changeWords, HEADLINE, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, sheet, type OwnerRig, openMore, SECOND_PART, asText, fromChanges, toReview, pageFiles, FIRST_BLOCK, firstTextOf, SECOND_TITLE, SITE } from "./edit-sheet-support";
+import { activate, ADD, assets, axeClean, changeWords, isTouch, NEW_PAGE_HEADLINE, openScreen, order, ownerSession, press, SECOND_INDEX, SECOND_TEXT, sheet, type OwnerRig, openMore, SECOND_PART, asText, fromChanges, toReview, pageFiles, FIRST_BLOCK, firstTextOf, SITE } from "./edit-sheet-support";
 import { MAX_HEADER_LINKS } from "../../src/blocks/validate";
 
 // Edit mode's sections and new pages in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-4-design.md, S9), at

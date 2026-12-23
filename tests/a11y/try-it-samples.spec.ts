@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, press, sheet, watch, webkitHeaders, openAsk, fromChanges, closeChanges, openSheet, sampleHeadline } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, press, sheet, watch, webkitHeaders, openAsk, fromChanges, closeChanges, sampleHeadline } from "./edit-sheet-support";
 
 // Try-it mode, build 9 (A9) at 390 wide, no sign-in, with the demo AI off: the ask box offers three prepared "Sample" answers.
 // They play in the tab; nothing is sent, nothing is saved, and none of them claims to be a live answer.

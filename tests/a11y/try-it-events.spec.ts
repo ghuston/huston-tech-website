@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, expectShortened, headline, HEADLINE, HEADLINE_RAW, sheet, watch, webkitHeaders, openAsk, openSheet, sampleHeadline, SAMPLE_RAW, SAMPLE_HEADLINE } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, expectShortened, headline, sheet, watch, webkitHeaders, openAsk, sampleHeadline, SAMPLE_RAW, SAMPLE_HEADLINE } from "./edit-sheet-support";
 
 // Try-it mode, build 10 (V2, A1) at 390 wide, no sign-in, with the demo AI off: the fourth sample ask builds a new Events page with three
 // sample events in the tab, then offers three choices; every sample's first change is scrolled to and outlined before it changes, and a
