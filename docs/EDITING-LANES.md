@@ -215,10 +215,10 @@ Each section below is one block you can place on a page. The list says what each
 - **Couples therapy letter**: A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.
 - **Couples therapy steps**: How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
 - **Couples therapy about**: A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
-- **Couples therapy fees**: What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+- **Couples therapy fees**: What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 - **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
-- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
-- **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+- **Couples therapy footer**: The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.
 - **Strength studio header**: The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
 - **Strength studio opening and schedule**: The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 - **Strength studio class board**: The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.

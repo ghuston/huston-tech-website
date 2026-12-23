@@ -15,8 +15,8 @@ export function TherapyMomentsBlock({ content, anchor, headingId }: BlockProps<C
         </MarkedHeading>
         <ul className="ss-moments">
           {content.items.map((item, index) => (
-            <li key={index} {...field(`/items/${index}`)}>
-              {item}
+            <li key={index} {...field(`/items/${index}/text`)}>
+              {item.text}
             </li>
           ))}
         </ul>

@@ -6307,13 +6307,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
@@ -6323,13 +6316,12 @@
         {
           "name": "action",
           "kind": "action",
-          "label": "Call link",
+          "label": "Call button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
         "action": {
           "label": "Book a free 15-minute call",
@@ -6373,28 +6365,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 160
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Main button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 120
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a chair by a window",
+          "label": "Photo of a chair by a window",
           "required": false,
           "shape": "3:2"
         }
@@ -6452,10 +6444,18 @@
             "max": 6
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Moment",
             "required": true,
-            "max": 140
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Moment",
+                "required": true,
+                "max": 140
+              }
+            ]
           }
         },
         {
@@ -6469,9 +6469,15 @@
       "example": {
         "heading": "Sound familiar?",
         "items": [
-          "It starts with the dishwasher.",
-          "It ends with one of you leaving the room.",
-          "Nobody wins."
+          {
+            "text": "It starts with the dishwasher."
+          },
+          {
+            "text": "It ends with one of you leaving the room."
+          },
+          {
+            "text": "Nobody wins."
+          }
         ],
         "closing": "You have had this fight enough times to know all the lines."
       }
@@ -6519,16 +6525,24 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a plant on a sunlit sill",
+          "label": "Photo beside the letter",
           "required": false,
           "shape": "4:5"
         }
@@ -6536,7 +6550,9 @@
       "example": {
         "heading": "If you're the one who got sent this link",
         "paragraphs": [
-          "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          {
+            "text": "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          }
         ]
       }
     },
@@ -6590,7 +6606,8 @@
               {
                 "name": "length",
                 "kind": "text",
-                "label": "Length (such as 15 min)",
+                "label": "Length",
+                "help": "Such as 15 min.",
                 "required": true,
                 "max": 16
               },
@@ -6614,7 +6631,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: two cups",
+          "label": "Photo of cups",
           "required": false,
           "shape": "3:2"
         }
@@ -6671,7 +6688,7 @@
         {
           "name": "initials",
           "kind": "text",
-          "label": "Initials in the portrait block",
+          "label": "Initials",
           "required": true,
           "max": 3
         },
@@ -6685,10 +6702,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 460
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 460
+              }
+            ]
           }
         },
         {
@@ -6703,7 +6728,9 @@
         "heading": "Hi, I'm a sample therapist.",
         "initials": "ST",
         "paragraphs": [
-          "I work with couples only."
+          {
+            "text": "I work with couples only."
+          }
         ],
         "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
       }
@@ -6711,7 +6738,7 @@
     {
       "type": "therapy-fees",
       "title": "Couples therapy fees",
-      "description": "What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
+      "description": "What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
       "source": "site",
       "variants": [
         {
@@ -6756,9 +6783,10 @@
             "required": true,
             "fields": [
               {
-                "name": "amount",
+                "name": "price",
                 "kind": "text",
-                "label": "Amount (such as $340)",
+                "label": "Price",
+                "help": "Such as $340.",
                 "required": true,
                 "max": 12
               },
@@ -6772,7 +6800,7 @@
               {
                 "name": "detail",
                 "kind": "text",
-                "label": "Detail",
+                "label": "Details",
                 "required": true,
                 "max": 80
               }
@@ -6789,10 +6817,18 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         }
       ],
@@ -6800,13 +6836,15 @@
         "heading": "What it costs",
         "rows": [
           {
-            "amount": "$100",
+            "price": "$100",
             "label": "A sample session",
             "detail": "50 minutes"
           }
         ],
         "paragraphs": [
-          "These numbers are made up."
+          {
+            "text": "These numbers are made up."
+          }
         ]
       }
     },
@@ -6888,7 +6926,7 @@
     {
       "type": "therapy-contact",
       "title": "Couples therapy contact",
-      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
       "source": "site",
       "variants": [
         {
@@ -6926,11 +6964,11 @@
           "max": 160
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Words above the office hours",
           "required": true,
-          "labelMax": 24
+          "max": 40
         },
         {
           "name": "formHeading",
@@ -7014,7 +7052,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a quiet path through trees",
+          "label": "Photo of a path through trees",
           "required": false,
           "shape": "16:9"
         },
@@ -7035,20 +7073,25 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Step",
             "required": true,
-            "max": 240
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 240
+              }
+            ]
           }
         }
       ],
       "example": {
         "heading": "Book a free 15-minute call",
         "intro": "Either of you can book.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
+        "hoursHeading": "Office hours",
         "formHeading": "Or ask me to call you",
         "fields": [
           {
@@ -7067,15 +7110,19 @@
         "successBody": "Within one business day.",
         "nextHeading": "What happens next",
         "next": [
-          "I call you.",
-          "We talk for fifteen minutes."
+          {
+            "text": "I call you."
+          },
+          {
+            "text": "We talk for fifteen minutes."
+          }
         ]
       }
     },
     {
       "type": "therapy-footer",
       "title": "Couples therapy footer",
-      "description": "The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.",
+      "description": "The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.",
       "source": "site",
       "variants": [
         {
@@ -7099,32 +7146,11 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
           "required": true,
           "max": 120
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "emergency",
@@ -7135,13 +7161,7 @@
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
     },

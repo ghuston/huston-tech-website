@@ -3178,9 +3178,8 @@ The sample therapist's header: the practice name, the full license line and one 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `action` | Call link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Call button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3188,7 +3187,6 @@ The sample therapist's header: the practice name, the full license line and one 
 
 ```json
 {
-  "name": "Example Couples Therapy",
   "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
   "action": {
     "label": "Book a free 15-minute call",
@@ -3212,10 +3210,10 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 160 characters |
-| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 120 characters |
-| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
+| `intro` | Words under the headline | yes | up to 160 characters |
+| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 120 characters |
+| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3248,7 +3246,8 @@ A heading and four or five short moments couples will recognize, set as lines be
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `items` | Moments | yes | 3 to 6 items, each up to 140 characters |
+| `items` | Moments | yes | 3 to 6 items |
+| `items[].text` | Moment | yes | up to 140 characters |
 | `closing` | Closing line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3259,9 +3258,15 @@ A heading and four or five short moments couples will recognize, set as lines be
 {
   "heading": "Sound familiar?",
   "items": [
-    "It starts with the dishwasher.",
-    "It ends with one of you leaving the room.",
-    "Nobody wins."
+    {
+      "text": "It starts with the dishwasher."
+    },
+    {
+      "text": "It ends with one of you leaving the room."
+    },
+    {
+      "text": "Nobody wins."
+    }
   ],
   "closing": "You have had this fight enough times to know all the lines."
 }
@@ -3282,8 +3287,9 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
-| `image` | Photo: a plant on a sunlit sill | no | a picture under /images/ with real alt text, shape 4:5 |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items |
+| `paragraphs[].text` | Paragraph | yes | up to 420 characters |
+| `image` | Photo beside the letter | no | a picture under /images/ with real alt text, shape 4:5 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3293,7 +3299,9 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 {
   "heading": "If you're the one who got sent this link",
   "paragraphs": [
-    "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+    {
+      "text": "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+    }
   ]
 }
 ```
@@ -3314,10 +3322,10 @@ How it works as three steps in order, each with its length in oversized serif fi
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `steps` | Steps | yes | 2 to 4 items |
-| `steps[].length` | Length (such as 15 min) | yes | up to 16 characters |
+| `steps[].length` | Length. Such as 15 min. | yes | up to 16 characters |
 | `steps[].title` | Title | yes | up to 60 characters |
 | `steps[].text` | Words | yes | up to 360 characters |
-| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of cups | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3356,8 +3364,9 @@ A short first-person introduction by the therapist beside a designed initials bl
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `initials` | Initials in the portrait block | yes | up to 3 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 460 characters |
+| `initials` | Initials | yes | up to 3 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items |
+| `paragraphs[].text` | Paragraph | yes | up to 460 characters |
 | `credential` | License line | yes | up to 120 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3369,7 +3378,9 @@ A short first-person introduction by the therapist beside a designed initials bl
   "heading": "Hi, I'm a sample therapist.",
   "initials": "ST",
   "paragraphs": [
-    "I work with couples only."
+    {
+      "text": "I work with couples only."
+    }
   ],
   "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
 }
@@ -3377,7 +3388,7 @@ A short first-person introduction by the therapist beside a designed initials bl
 
 ## Couples therapy fees (`therapy-fees`)
 
-What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3391,10 +3402,11 @@ What sessions cost, as a few oversized numbers with their labels, followed by pl
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `rows` | Fees | yes | 1 to 4 items |
-| `rows[].amount` | Amount (such as $340) | yes | up to 12 characters |
+| `rows[].price` | Price. Such as $340. | yes | up to 12 characters |
 | `rows[].label` | What it is for | yes | up to 60 characters |
-| `rows[].detail` | Detail | yes | up to 80 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+| `rows[].detail` | Details | yes | up to 80 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items |
+| `paragraphs[].text` | Paragraph | yes | up to 420 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3405,13 +3417,15 @@ What sessions cost, as a few oversized numbers with their labels, followed by pl
   "heading": "What it costs",
   "rows": [
     {
-      "amount": "$100",
+      "price": "$100",
       "label": "A sample session",
       "detail": "50 minutes"
     }
   ],
   "paragraphs": [
-    "These numbers are made up."
+    {
+      "text": "These numbers are made up."
+    }
   ]
 }
 ```
@@ -3453,7 +3467,7 @@ A heading and a handful of questions that open to show their answers. Works with
 
 ## Couples therapy contact (`therapy-contact`)
 
-The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3471,7 +3485,7 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `hoursHeading` | Words above the office hours | yes | up to 40 characters |
 | `formHeading` | Form heading | yes | up to 60 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
@@ -3481,9 +3495,10 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `image` | Photo: a quiet path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo of a path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
 | `nextHeading` | Heading for the next steps | yes | up to 40 characters |
-| `next` | What happens next | yes | 2 to 5 items, each up to 240 characters |
+| `next` | What happens next | yes | 2 to 5 items |
+| `next[].text` | Step | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3493,10 +3508,7 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 {
   "heading": "Book a free 15-minute call",
   "intro": "Either of you can book.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
+  "hoursHeading": "Office hours",
   "formHeading": "Or ask me to call you",
   "fields": [
     {
@@ -3515,15 +3527,19 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
   "successBody": "Within one business day.",
   "nextHeading": "What happens next",
   "next": [
-    "I call you.",
-    "We talk for fifteen minutes."
+    {
+      "text": "I call you."
+    },
+    {
+      "text": "We talk for fifteen minutes."
+    }
   ]
 }
 ```
 
 ## Couples therapy footer (`therapy-footer`)
 
-The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3535,10 +3551,7 @@ The sample therapist's footer: the practice name, the license line, the city, th
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `emergency` | Emergency notice | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3547,13 +3560,7 @@ The sample therapist's footer: the practice name, the license line, the city, th
 
 ```json
 {
-  "name": "Example Couples Therapy",
   "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-  "place": "Costa Mesa, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
 }
 ```

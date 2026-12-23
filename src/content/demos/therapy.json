@@ -30,12 +30,13 @@
       "saturday": "closed",
       "sunday": "closed"
     },
+    "hoursNote": "Sessions are by appointment.",
     "social": [],
     "listings": [],
     "staffedLocation": false
   },
   "notice": {
-    "text": "",
+    "text": "Either of you can book a free 15-minute call.",
     "endsOn": null
   },
   "quick": [

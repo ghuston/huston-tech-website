@@ -28,6 +28,8 @@
   --demo-photo-bg: #d9e0e6;
   --demo-ribbon-bg: #1f2a3a;
   --demo-ribbon-ink: #f5f1e8;
+  --demo-notice-bg: #f5f1e8;
+  --demo-notice-ink: #1f2a3a;
   --demo-focus: #1f2a3a;
   --demo-display: var(--demo-font-therapy), Georgia, "Times New Roman", serif;
   --demo-sans: var(--font-inter), system-ui, sans-serif;
@@ -614,7 +616,7 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
   gap: 3.5rem 5rem;
 }
 .ss-phone {
-  margin: 0.25rem 0 2.5rem;
+  margin: 0.25rem 0 0.75rem;
   font-size: clamp(2.25rem, 7vw, 3rem);
   line-height: 1.1;
 }
@@ -628,6 +630,20 @@ body:has([data-demo="therapy"]) > a[href="#main"] {
 }
 .ss-phone a:hover {
   text-decoration-color: var(--demo-ink);
+}
+/* Office hours: quiet, under the phone number. */
+.ss-hours {
+  max-width: 20rem;
+  margin: 0 0 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--demo-ink-soft);
+}
+.ss-hours-head {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+.ss-hours dt {
+  font-weight: 400;
 }
 .ss-form-heading {
   margin-top: 0;

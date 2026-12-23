@@ -7,7 +7,7 @@ export const therapyMomentsDefinition = defineBlock({
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
-    items: { kind: "list", label: "Moments", min: 3, max: 6, of: { kind: "text", label: "Moment", max: 140 } },
+    items: { kind: "list", label: "Moments", min: 3, max: 6, itemWord: "Item", of: { kind: "object", label: "Moment", fields: { text: { kind: "text", label: "Moment", word: "Item", max: 140 } } } },
     closing: { kind: "text", label: "Closing line", max: 200 },
   },
   variants: [{ name: "default", description: "Moments in italic serif between thin clay rules, in the reading column." }],
@@ -16,7 +16,7 @@ export const therapyMomentsDefinition = defineBlock({
   notInPicker: "It belongs only to the sample therapy site.",
   example: {
     heading: "Sound familiar?",
-    items: ["It starts with the dishwasher.", "It ends with one of you leaving the room.", "Nobody wins."],
+    items: [{ text: "It starts with the dishwasher." }, { text: "It ends with one of you leaving the room." }, { text: "Nobody wins." }],
     closing: "You have had this fight enough times to know all the lines.",
   },
 });

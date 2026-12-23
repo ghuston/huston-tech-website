@@ -16,9 +16,9 @@ export function TherapyLetterBlock({ content, anchor, headingId }: BlockProps<Co
               {content.heading}
             </h2>
           </MarkedHeading>
-          {content.paragraphs.map((text, index) => (
-            <p key={index} className="ss-p" {...field(`/paragraphs/${index}`)}>
-              {text}
+          {content.paragraphs.map((paragraph, index) => (
+            <p key={index} className="ss-p" {...field(`/paragraphs/${index}/text`)}>
+              {paragraph.text}
             </p>
           ))}
         </div>
