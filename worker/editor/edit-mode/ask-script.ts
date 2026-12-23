@@ -25,8 +25,8 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
   };
   var askBaseUpdate = update;
   update = function () {
+    if (ASK && ui.drop) ui.drop.hidden = !ask.last;
     askBaseUpdate();
-    if (ASK) askRender();
   };
   var askBaseNoEdit = noEdit;
   noEdit = function () {
@@ -37,6 +37,8 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
     ASKHOOK = {
       on: function () { return !noAskHere; },
       credits: function () { return ask.credits; },
+      describe: function (ids) { return askOnce("describe", { uploads: ids }); },
+      tidy: function (title, notes) { return askOnce("tidy", { title: title, notes: notes }); },
       view: askView,
       suggest: askSuggest,
       live: function () { return !!ask.cur && !!ask.go && sh.view === "ask"; },
@@ -46,19 +48,25 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
 
   /* The bar keeps only Drop last ask; asking itself is in the sheet. */
   function askBuildUi() {
-    ui.drop = button("Drop last ask", "", dropLast);
+    ui.drop = button("Drop last ask", "act", dropLast);
     ui.drop.hidden = true;
     ui.slot.appendChild(ui.drop);
   }
   function askRender() {
     if (!ui.drop) return;
-    ui.drop.hidden = !ask.last;
-    fitBody();
+    update();
   }
 
+  /* The two asks with a button of their own (build 12): a few words for each new photo, and notes made into a post. */
+  function askOnce(name, body) {
+    return api("POST", "/owner/edit/ask/" + name, body).then(function (res) {
+      if (res && res.credits) { ask.credits = res.credits; askRender(); }
+      return res;
+    });
+  }
   /* One suggestion: the AI offers options for one field; nothing is saved until the owner picks one. */
-  function askSuggest(slot, style) {
-    return api("POST", "/owner/edit/ask/suggest", { page: pagePath, pointer: slot.full, style: style }).then(function (res) {
+  function askSuggest(slot, style, typed) {
+    return api("POST", "/owner/edit/ask/suggest", typeof typed === "string" ? { page: pagePath, pointer: slot.full, style: style, typed: typed } : { page: pagePath, pointer: slot.full, style: style }).then(function (res) {
       if (res && res.credits) { ask.credits = res.credits; askRender(); }
       return res;
     });
@@ -131,8 +139,21 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
       h.setAttribute("tabindex", "-1");
       sayBox.appendChild(h);
       var ul = el("ul", "");
-      (lines || []).forEach(function (line) { ul.appendChild(el("li", "", line)); });
+      var warning = null;
+      /* A bulk price ask's last line (the Worker's, for 10 or more prices) stands out as a warning; the rest are plain lines. */
+      (lines || []).forEach(function (line) {
+        if (String(line).indexOf("That's a lot of prices.") === 0) warning = line;
+        else ul.appendChild(el("li", "", line));
+      });
       sayBox.appendChild(ul);
+      if (warning) {
+        var warn = el("div", "warnbox");
+        warn.appendChild(icon("warn"));
+        warn.appendChild(el("p", "", warning));
+        sayBox.appendChild(warn);
+        /* A live region inserted already holding text is skipped, so the warning is spoken once through the editor's own announcer. */
+        setTimeout(function () { announce(warning); }, 0);
+      }
       return h;
     }
     function showActs() {
@@ -497,7 +518,7 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
       });
     }
     ask.go = send;
-    var title = aim.block === null && aim.text.indexOf("whole page") >= 0 ? "Change this page" : aim.text === "About: this section" ? "Change this section" : "Something else";
+    var title = aim.block === null && aim.text.indexOf("whole page") >= 0 ? "Change this page" : aim.section ? PART : "Something else";
     return {
       id: "ask",
       title: title,
@@ -562,6 +583,7 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
   }
   function dropLast() {
     if (ask.dropping) return;
+    closeSheet({ noFocus: true });
     say("");
     ask.dropping = true;
     ui.drop.setAttribute("aria-disabled", "true");
@@ -569,7 +591,7 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
       ask.dropping = false;
       ui.drop.removeAttribute("aria-disabled");
       if (!res.ok) { say(res.message); return; }
-      ui.heading.focus();
+      toBar();
       ask.last = null;
       askRender();
       askRefresh(function () { say(res.message, true); });

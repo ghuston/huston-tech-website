@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { resetAccessKeyCache } from "./access.ts";
 import { ownerKey } from "./owner-id.ts";
-import { handleOwner, type OAuthHelpersLike, type OwnerContext } from "./owner-routes.ts";
+import { handleOwner, sameOriginPost, type OAuthHelpersLike, type OwnerContext } from "./owner-routes.ts";
 import type { ChangeView, ProposalView, ThemeColors } from "./owner-page.ts";
 import { makeTestEditor, testEditorConfig } from "./test-support.ts";
 import type { Editor, ToolResult } from "./types.ts";
@@ -49,9 +49,11 @@ function fakeEditor(): Fake {
     waiting: async () => (note("waiting"), state.waiting),
     recent: async () => (note("recent"), state.recent),
     uploads: async () => (note("uploads"), result("Uploads aren't set up on this site yet.", [], true)),
+    quickJobs: async () => result("Quick changes.", { list: [], doable: [] }),
     publish: async (id: string, words: string) => (note(`publish:${id}:${words}`), result("Change 13 was opened.", {})),
     discard: async (id: string) => (note(`discard:${id}`), result("Proposal discarded.", {})),
     undo: async (n: number) => (note(`undo:${n}`), state.undo),
+    renameUpload: async (id: string, name: string) => (note(`rename:${id}:${name}`), result("Renamed.", {})),
   } as unknown as Editor;
   return state;
 }
@@ -172,6 +174,25 @@ test("home page with nothing shows the empty states (real editor)", async () => 
   assert.match(page, /No changes yet\./);
 });
 
+test("past the limit, a request from the editor's script gets JSON saying how long to wait; a page keeps its page", async () => {
+  const limited = (at: string) => context(fakeEditor().editor, fakeOAuth().oauth, { now: () => new Date(at), rateLimit: { limit: async () => ({ success: false }) } });
+  for (const [at, wait] of [["2026-01-01T12:00:00.000Z", 60], ["2026-01-01T12:00:18.200Z", 42], ["2026-01-01T12:00:59.999Z", 1]] as const) {
+    for (const path of ["/owner/edit/status", "/owner/uploads"]) {
+      const response = await call(limited(at), path, { headers: { accept: "application/json" } });
+      assert.equal(response.status, 429);
+      assert.match(response.headers.get("content-type") ?? "", /^application\/json/);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      assert.equal(response.headers.get("retry-after"), String(wait));
+      assert.deepEqual(await response.json(), { ok: false, wait, message: "Slow down for a minute, then try again." });
+    }
+  }
+  const page = await call(limited("2026-01-01T12:00:00.000Z"), "/owner", { headers: { accept: "text/html,*/*" } });
+  assert.equal(page.status, 429);
+  assert.match(page.headers.get("content-type") ?? "", /^text\/html/);
+  assert.equal(page.headers.get("retry-after"), null);
+  assert.equal((await call(limited("2026-01-01T12:00:00.000Z"), "/owner/edit/status", { headers: { accept: "application/json" }, email: null })).status, 401, "the sign-in comes first");
+});
+
 test("rate limit: keyed by the owner hash, and a refusal is 429", async () => {
   const keys: string[] = [];
   const ok = context(fakeEditor().editor, fakeOAuth().oauth, { rateLimit: { limit: async ({ key }) => (keys.push(key), { success: true }) } });
@@ -189,7 +210,7 @@ test("unknown path is 404 and a wrong method is 405", async () => {
   assert.equal((await call(ctx, "/owner/discard", { method: "DELETE" })).status, 405);
 });
 
-test("a POST needs the site's own Origin, a same-origin fetch, a form body and at most 8 KB", async () => {
+test("a POST needs the site's own Origin, or null with the browser's same-origin mark, a form body and at most 8 KB", async () => {
   const fake = fakeEditor();
   const ctx = context(fake.editor, fakeOAuth().oauth);
   const form = { proposal: "p1" };
@@ -209,6 +230,53 @@ test("a POST needs the site's own Origin, a same-origin fetch, a form body and a
   assert.equal(noOrigin.status, 403);
   assert.deepEqual(fake.calls, []);
   assert.equal((await call(ctx, "/owner/publish", { form, headers: { "sec-fetch-site": "same-origin" } })).status, 200);
+});
+
+test("sameOriginPost: the site's own Origin, or the null a no-referrer form post sends with the browser's same-origin mark", () => {
+  const cases: [origin: string | null, site: string | null, accepted: boolean][] = [
+    [SITE, "same-origin", true],
+    [SITE, null, true],
+    [SITE, "cross-site", false],
+    [SITE, "same-site", false],
+    [SITE, "none", false],
+    ["null", "same-origin", true],
+    ["null", null, false],
+    ["null", "cross-site", false],
+    ["null", "same-site", false],
+    ["null", "none", false],
+    ["null", "", false],
+    ["null", "Same-Origin", false],
+    [null, "same-origin", false],
+    [null, null, false],
+    ["", "same-origin", false],
+    ["NULL", "same-origin", false],
+    ["https://evil.test", "same-origin", false],
+    ["https://evil.test", null, false],
+    [`${SITE}.evil.test`, "same-origin", false],
+    ["http://example.test", "same-origin", false],
+  ];
+  for (const [origin, site, accepted] of cases) assert.equal(sameOriginPost({ origin, site }, SITE), accepted, `origin ${origin}, site ${site}`);
+});
+
+test("a plain form post from the owner page (Origin null, same-origin) is accepted", async () => {
+  const fake = fakeEditor();
+  const ctx = context(fake.editor, fakeOAuth().oauth);
+  const headers = { origin: "null", "sec-fetch-site": "same-origin" };
+  assert.equal((await call(ctx, "/owner/publish", { form: { proposal: "p1" }, headers })).status, 200);
+  assert.equal((await call(ctx, "/owner/uploads/rename", { form: { id: "up000001", name: "Front" }, headers })).status, 200);
+  assert.deepEqual(fake.calls.map((c) => c.split(":").slice(0, 2).join(":")), ["publish:p1", "rename:up000001"]);
+});
+
+test("Origin null is refused without the browser's same-origin mark", async () => {
+  const fake = fakeEditor();
+  const ctx = context(fake.editor, fakeOAuth().oauth);
+  for (const site of [undefined, "cross-site", "same-site", "none"]) {
+    const headers = { origin: "null", ...(site ? { "sec-fetch-site": site } : {}) };
+    for (const [path, form] of [["/owner/publish", { proposal: "p1" }], ["/owner/uploads/rename", { id: "up000001", name: "Front" }]] as const) {
+      assert.equal((await call(ctx, path, { form, headers })).status, 403, `${path}, ${site ?? "no Sec-Fetch-Site"}`);
+    }
+  }
+  assert.deepEqual(fake.calls, []);
 });
 
 test("Publish and Undo go through a confirm page: GETs never act, the confirm page shows the list and two forms", async () => {

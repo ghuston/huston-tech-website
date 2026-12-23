@@ -25,9 +25,9 @@ test.describe("the Home doors in the demo, at 390 wide", () => {
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     for (const [pointer, label] of [
-      ["/doors/0/name", /^Headline$/],
-      ["/doors/0/line", /^Paragraph$/],
-      ["/doors/1/name", /^Headline$/],
+      ["/doors/0/name", "Headline"],
+      ["/doors/0/line", "Paragraph"],
+      ["/doors/1/name", "Headline"],
     ] as const) {
       const dlg = await openSheet(page, doorPart(page, pointer), touch, label);
       await expect(tile(dlg, "Text")).toBeVisible();
@@ -55,8 +55,8 @@ test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
     await page.goto("/");
     await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
     for (const [pointer, label] of [
-      ["/doors/0/name", /^Headline$/],
-      ["/doors/0/line", /^Paragraph$/],
+      ["/doors/0/name", "Headline"],
+      ["/doors/0/line", "Paragraph"],
     ] as const) {
       const dlg = await openSheet(page, page.locator(`[data-block="home-doors"] [data-hl-f="${pointer}"]`).first(), touch, label);
       await expect(tile(dlg, "Text")).toBeVisible();
