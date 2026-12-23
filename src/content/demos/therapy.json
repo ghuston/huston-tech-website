@@ -1,0 +1,54 @@
+{
+  "business": {
+    "name": "Same Side Couples Therapy",
+    "phone": "(714) 555-0142",
+    "email": "",
+    "address": [
+      "Costa Mesa, California"
+    ],
+    "hours": {
+      "monday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "tuesday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "wednesday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "thursday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "friday": {
+        "opens": "10:00",
+        "closes": "14:00"
+      },
+      "saturday": "closed",
+      "sunday": "closed"
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false
+  },
+  "notice": {
+    "text": "",
+    "endsOn": null
+  },
+  "quick": [
+    "closed-day",
+    "fix-words",
+    "contact-details",
+    "question-answer",
+    "change-price",
+    "regular-hours",
+    "swap-photo",
+    "about-story",
+    "announcement",
+    "button-words",
+    "hide-and-show"
+  ]
+}

@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Harbor & Oak Floors and Remodeling"
-      }
+      "content": {}
     },
     {
       "type": "home-services-header",

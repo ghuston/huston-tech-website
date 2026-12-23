@@ -1044,6 +1044,9 @@ function withDraftEdits(root: unknown, target: string, edits: Edit[]): unknown {
   return out;
 }
 
+/** A sample site (a page file with a `demo` key, docs/demos.md): a business of its own, so its sections say nothing about this one. */
+const isSampleSite = (page: unknown): boolean => isObject(page) && page.demo !== undefined;
+
 /** What a change in flight holds, then the draft on top: the values a document will have once the change is live. */
 function heldAndDraft(draft: Draft): Edit[] {
   return [...(draft.published?.edits ?? []), ...draft.edits];
@@ -2367,6 +2370,7 @@ function build(deps: DraftDeps): Built {
     if (!isObject(valueAt(withDraftEdits(rootOf(snapshot, BUSINESS_KEY), BUSINESS_KEY, edits), "/hours"))) return false;
     if (Object.values(draft.layouts).some((entries) => entries.some((entry) => isNewEntry(entry) && entry.removed !== true && drawsHours(entry.type, deps.registry)))) return true;
     for (const path of snapshot.pages.keys()) {
+      if (isSampleSite(snapshot.pages.get(path))) continue;
       const blocks = livePage(snapshot, path)?.blocks ?? [];
       if (!blocks.some((block) => isObject(block) && drawsHours(block.type, deps.registry))) continue;
       const gone = new Set((own(draft.layouts, path) ?? []).flatMap((entry) => (!isNewEntry(entry) && entry.removed === true ? [entry.from] : [])));
@@ -2600,7 +2604,7 @@ function build(deps: DraftDeps): Built {
   /** The first page that shows each type of section once the draft is live: nothing hidden or taken out, sections the owner added included. */
   function sectionsShown(snapshot: Snapshot, draft: Draft): ShownAt {
     const edits = heldAndDraft(draft);
-    const paths = [...listPages(snapshot.pages.values()).map((entry) => entry.path), ...Object.keys(draft.pages)];
+    const paths = [...listPages(snapshot.pages.values()).map((entry) => entry.path).filter((path) => !isSampleSite(snapshot.pages.get(path))), ...Object.keys(draft.pages)];
     return shownAt(
       paths.map((path) => {
         const blocks = livePage(snapshot, path)?.blocks ?? [];

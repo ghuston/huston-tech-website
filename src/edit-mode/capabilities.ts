@@ -21,7 +21,7 @@ export type SiteFlags = Omit<SiteView["settings"], "blog">;
 export type Where = { page: string; block: number };
 /** `asks`: whether a job that only fills in the ask line can be carried out. */
 export type Capabilities = { can: Record<Need, boolean>; where: Partial<Record<Need, Where>>; asks: boolean };
-/** One job as the screen gets it. `part` is the type of a site's own section that a pointing job looks inside, in place of the library's. */
+/** One job as the screen gets it. `part` is the type of a site's own section that a pointing job looks inside, in place of the library's (the first one, when several serve the job). */
 export type QuickJob = { id: string; words: string; go: Go; where?: Where; adds?: string; part?: string };
 
 /** The reviews switch: an owner may add one only while Edit mode is on too (the editor's own rule, worker/config.ts). */
@@ -77,7 +77,8 @@ const answers = (block: SiteView["pages"][number]["blocks"][number], need: Need)
 export function siteViewOf(site: { pages: Iterable<unknown>; business: unknown; notice: unknown; settings: SiteFlags; sections?: readonly { type: string; serves?: readonly Need[] }[] }): SiteView {
   const serves = new Map((site.sections ?? []).flatMap((section) => (section.serves === undefined ? [] : [[section.type, section.serves] as const])));
   const files = new Map<string, Record<string, unknown>>();
-  for (const page of site.pages) if (isRecord(page) && typeof page.path === "string") files.set(page.path, page);
+  // A sample site (docs/demos.md) is a business of its own: its sections are not things this site has.
+  for (const page of site.pages) if (isRecord(page) && typeof page.path === "string" && page.demo === undefined) files.set(page.path, page);
   const pages = listPages(files.values()).map(({ path }) => {
     const blocks = files.get(path)?.blocks;
     const shown = (Array.isArray(blocks) ? blocks : []).flatMap((block, index) =>
@@ -131,7 +132,7 @@ export function capabilities(view: SiteView): Capabilities {
     faq: section("faq"),
     events: section("events"),
     // A video list can take one more video; a single video's section cannot, so it is the second choice.
-    video: first("video", (block) => block.type === "video-list") || section("video"),
+    video: first("video", (block) => block.type === "video-list" || block.serves?.includes("video") === true) || section("video"),
     priceList: section("priceList"),
     offer: section("offer"),
     hiring: section("hiring"),

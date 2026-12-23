@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Fieldnote Civil"
-      }
+      "content": {}
     },
     {
       "type": "engineering-header",

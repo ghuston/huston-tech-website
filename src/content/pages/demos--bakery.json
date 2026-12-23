@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Navel & Rye Bakehouse"
-      }
+      "content": {}
     },
     {
       "type": "bakery-header",

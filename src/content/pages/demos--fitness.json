@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Longhand Strength"
-      }
+      "content": {}
     },
     {
       "type": "fitness-header",

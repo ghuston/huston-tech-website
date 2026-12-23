@@ -47,6 +47,64 @@
   outline-color: var(--demo-ribbon-ink);
 }
 
+/* The way into the demo: a button in the ribbon's own two colors, turned round. */
+.demo-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+.demo-ribbon .demo-try {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--demo-ribbon-ink);
+  color: var(--demo-ribbon-bg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.demo-ribbon .demo-try:hover {
+  text-decoration: underline;
+}
+
+/* The sample site's own announcement, under the ribbon. A demo picks the two colors; they start as its text and page colors. */
+.demo-notice {
+  background: var(--demo-notice-bg, var(--demo-ink));
+  color: var(--demo-notice-ink, var(--demo-bg));
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+.demo-notice p {
+  margin: 0;
+}
+
+/* The opening hours: one row for each run of days (DemoHours). A demo sets its own look on top. */
+.demo-hours dl {
+  margin: 0;
+}
+.demo-hours dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.demo-hours dt {
+  font-weight: 600;
+}
+.demo-hours dd {
+  margin: 0;
+}
+.demo-hours-special {
+  margin-top: 0.75rem;
+}
+.demo-hours-note {
+  margin: 0.75rem 0 0;
+}
+
 /* The photo slot: a box that holds its shape; the placeholder art or the real photo fills it. */
 .demo-photo {
   position: relative;

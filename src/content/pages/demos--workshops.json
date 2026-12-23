@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Overprint Studio"
-      }
+      "content": {}
     },
     {
       "type": "workshops-header",

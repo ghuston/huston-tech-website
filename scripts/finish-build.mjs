@@ -88,7 +88,8 @@ export function writeTryItFiles(outDir, siteConfig, production, pagesDir = PAGES
   const blockTypes = new Set();
   for (const [name, file] of files) {
     if (file?.status === "live" && Array.isArray(file.blocks)) for (const block of file.blocks) if (typeof block?.type === "string") blockTypes.add(block.type);
-    const page = tryItPage(file, registry, context);
+    const base = tryItPage(file, registry, context);
+    const page = base !== null && file.demo !== undefined ? { ...base, ...tryDemoSite(file, siteConfig, registry, contentDir) } : base;
     if (page !== null) writeFileSync(join(target, "pages", name), `${JSON.stringify(page)}\n`);
   }
   const items = [];
@@ -104,10 +105,11 @@ export function writeTryItFiles(outDir, siteConfig, production, pagesDir = PAGES
   const business = existsSync(businessFile) ? JSON.parse(readFileSync(businessFile, "utf8")) : null;
   const voiceFile = join(contentDir, "voice.json");
   const voice = existsSync(voiceFile) ? JSON.parse(readFileSync(voiceFile, "utf8")) : {};
-  const pages = files.map(([, file]) => file);
+  // The sample sites (docs/demos.md) are sites of their own: this site's lists leave them out.
+  const pages = files.map(([, file]) => file).filter((file) => file?.demo === undefined);
   const noticeFile = join(contentDir, "notice.json");
   const notice = existsSync(noticeFile) ? JSON.parse(readFileSync(noticeFile, "utf8")) : { text: "", endsOn: null };
-  const hours = { notice, today: todayIn(siteConfig.business?.timeZone ?? "UTC", new Date()), hoursOnPage: files.some(([, file]) => file?.status === "live" && blocksShowHours(file.blocks, registry)), timedAuto: siteConfig.timed?.rebuild === true };
+  const hours = { notice, today: todayIn(siteConfig.business?.timeZone ?? "UTC", new Date()), hoursOnPage: pages.some((file) => file?.status === "live" && blocksShowHours(file.blocks, registry)), timedAuto: siteConfig.timed?.rebuild === true };
   writeFileSync(join(target, "docs.json"), `${JSON.stringify(tryItDocs(items, business, { blockTypes }, voice, hours))}\n`);
   const orderFile = join(contentDir, basename(QUICK_CHANGES_PATH));
   const order = existsSync(orderFile) ? quickOrder(JSON.parse(readFileSync(orderFile, "utf8"))) : undefined;
@@ -143,6 +145,29 @@ export function trySamplePage(siteConfig, registry) {
     ...tryItPage(file, registry, { contactPath: siteConfig.contact?.pagePath ?? "/contact", catalogPath: null }),
     docs: tryItDocs(shown, business, { blockTypes: new Set(blocks.map((block) => block.type)) }, {}, { notice, today, hoursOnPage: blocksShowHours(blocks, registry), timedAuto: siteConfig.timed?.rebuild === true }),
     site: { ...tryItSite([file], quickJobs(view), registry), can: { reviews: true } },
+    ...tryItNudges(siteConfig),
+  };
+}
+
+/**
+ * What a sample site's file adds for the demo (docs/demos.md, "A business of its own"): `docs` (its own business and announcement), `site`
+ * (its one page and the jobs that fit its business, src/content/demos/<id>.json) and `brand` (fixed: its look is its own stylesheet, which
+ * the Style screen's colors and fonts do not reach), used in place of this site's.
+ */
+export function tryDemoSite(file, siteConfig, registry, contentDir = CONTENT_DIR) {
+  const own = JSON.parse(readFileSync(join(contentDir, "demos", `${file.demo.id}.json`), "utf8"));
+  const { business, notice } = own;
+  const today = todayIn(siteConfig.business?.timeZone ?? "UTC", new Date());
+  // As a site of its own, with its name in place of the page title made for search results.
+  const { demo: _demo, ...page } = file;
+  const named = { ...page, menu: { label: business.name, order: 1, places: ["header"] } };
+  const view = siteViewOf({ pages: [named], business, notice, sections: registry, settings: { ...tryItFlags(siteConfig), fixedMenu: true, fixedBrand: true, reviews: false, booking: false, giftCards: false, catalog: false } });
+  const brandFile = join(contentDir, "brand.json");
+  return {
+    // Its page shows its address, phone, email and hours, all from this one file, so all of them can change.
+    docs: tryItDocs([], business, { blockTypes: new Set(["business-details"]) }, {}, { notice, today, hoursOnPage: blocksShowHours(file.blocks, registry), timedAuto: siteConfig.timed?.rebuild === true }),
+    site: { ...tryItSite([named], quickJobs(view, own.quick), registry), can: { reviews: false } },
+    ...(existsSync(brandFile) ? { brand: tryItBrand(JSON.parse(readFileSync(brandFile, "utf8")), true) } : {}),
     ...tryItNudges(siteConfig),
   };
 }

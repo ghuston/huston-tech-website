@@ -43,6 +43,24 @@ if (stale) problems.push(stale);
 const { expectedList, LIST_PATH } = await import("./photo-list.mjs");
 const listFile = join(root, LIST_PATH);
 if (!existsSync(listFile) || readFileSync(listFile, "utf8") !== expectedList(root)) problems.push(`${LIST_PATH} is out of date with src/content/photo-slots.json. Run: npm run photos:list`);
+// Each sample site's own business, announcement and Quick changes list.
+const { DEMO_OWN_DIR, demoOwnProblems } = await load("src/site-blocks/demos/own.ts");
+for (const { file, data } of files) {
+  const id = data?.demo?.id;
+  if (typeof id !== "string") continue;
+  const own = join(root, DEMO_OWN_DIR, `${id}.json`);
+  if (!existsSync(own)) {
+    problems.push(`${file}: a sample site needs its own details in ${DEMO_OWN_DIR}/${id}.json (docs/demos.md).`);
+    continue;
+  }
+  let value;
+  try {
+    value = JSON.parse(readFileSync(own, "utf8"));
+  } catch {
+    // Judged as a file that holds no object.
+  }
+  problems.push(...demoOwnProblems(id, value, { repo, pages: null }));
+}
 // The optional order file of Quick changes.
 if (existsSync(join(root, QUICK_CHANGES_PATH))) {
   let order;

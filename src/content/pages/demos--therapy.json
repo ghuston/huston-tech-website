@@ -9,9 +9,7 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Same Side Couples Therapy"
-      }
+      "content": {}
     },
     {
       "type": "therapy-header",

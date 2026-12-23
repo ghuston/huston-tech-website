@@ -3090,7 +3090,7 @@ A heading and, for each sample site (docs/demos.md): its name, the trade it is m
 
 ## Sample-site ribbon (`demo-ribbon`)
 
-The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page and, where the demo is on, to editing this page. The name comes from the sample site's own details (src/content/demos/). Every sample site opens with it.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
@@ -3102,16 +3102,13 @@ The slim band at the very top of a sample site. It says the site is a sample by 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | The made-up business's name | yes | up to 60 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; the ribbon is a notice, not a section.
 
 **Example:**
 
 ```json
-{
-  "name": "Example Business"
-}
+{}
 ```
 
 ## Sample form (`demo-form`)
