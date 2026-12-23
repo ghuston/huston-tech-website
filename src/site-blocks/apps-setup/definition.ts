@@ -5,12 +5,14 @@ export const appsSetupDefinition = defineBlock({
   title: "What I set up",
   description: "A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.",
   source: "site",
+  serves: ["services"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Sentence under the heading", max: 300 },
     items: {
       kind: "list",
       label: "Things set up",
+      itemWord: "Service",
       min: 1,
       max: 6,
       of: {

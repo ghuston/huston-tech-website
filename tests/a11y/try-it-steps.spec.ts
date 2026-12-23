@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { TRY_IT_STEPS } from "../../src/edit-mode/try-it-steps";
-import { expectNoWrites, expectShortened, headline, HEADLINE_RAW, sheet, watch, webkitHeaders, typingBox, isTouch, sampleHeadline, SAMPLE_RAW } from "./edit-sheet-support";
+import { expectNoWrites, expectShortened, sheet, watch, webkitHeaders, typingBox, isTouch, sampleHeadline, SAMPLE_RAW } from "./edit-sheet-support";
 
 // `?try-it=<step>` (src/edit-mode/try-it-steps.ts): a link into the demo at one screen. Each one opens the demo, takes the value out of
 // the address, and shows its screen; a value that is not a step is the plain demo. Nothing is sent or saved.

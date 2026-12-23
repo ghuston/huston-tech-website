@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, headline, isTouch, openScreen, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, sheet, openMore, fromChanges, HEADLINE_SHEET } from "./edit-sheet-support";
+import { assets, axeClean, brandFixedRefusal, headline, isTouch, openScreen, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, sheet, openMore, fromChanges } from "./edit-sheet-support";
 
 // Edit mode build 8, looks (docs/superpowers/specs/2026-12-13-edit-mode-build-8-design.md, L1 to L5), as the owner sees them at 390
 // wide: the Looks group on the Style screen, a look trying on every page, Take it back, and the review's one "New look:" line.

@@ -12,6 +12,7 @@ export const homeProofDefinition = defineBlock({
     stats: {
       kind: "list",
       label: "Survey scores",
+      itemWord: "Item",
       min: 1,
       max: 5,
       of: {
@@ -27,6 +28,7 @@ export const homeProofDefinition = defineBlock({
     teasers: {
       kind: "list",
       label: "Case-study teasers",
+      itemWord: "Item",
       min: 1,
       max: 4,
       of: {

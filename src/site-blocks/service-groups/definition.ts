@@ -11,13 +11,14 @@ export const serviceGroupsDefinition = defineBlock({
     groups: {
       kind: "list",
       label: "Columns",
+      itemWord: "Section",
       min: 1,
       max: 3,
       of: {
         kind: "object",
         label: "Column",
         fields: {
-          label: { kind: "text", label: "Column heading", max: 40, help: "Framework words ({scope}, {shape}, {ship}) are filled in from the site settings." },
+          label: { kind: "text", label: "Column heading", max: 40, help: "The step names fill in by themselves." },
           items: { kind: "list", label: "Items", min: 1, max: 4, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Item", max: 200 } } } },
         },
       },

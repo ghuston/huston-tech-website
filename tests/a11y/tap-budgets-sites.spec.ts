@@ -100,30 +100,25 @@ const SCRIPTS: Record<string, (d: TapDriver, page: Page) => Promise<number>> = {
 };
 
 for (const path of PAGES) {
-  test(`${path}: the seven jobs every owner does often take no more taps than their budget`, async ({ page, browserName }, testInfo) => {
-    test.skip(testInfo.project.name !== "mobile", "The numbers are a phone's: one project runs them.");
-    test.setTimeout(120_000);
-    await webkitHeaders(page, browserName);
-    for (const { id, budget } of TIER_ONE) {
-      await test.step(id, async () => {
-        // Each job starts from the untouched page.
-        await page.goto(`${path}?try-it`);
-        await page.evaluate(() => sessionStorage.clear());
-        await page.goto(`${path}?try-it`);
-        await demoReady(page);
-        const reason = WITHOUT[path]?.[id];
-        if (reason !== undefined) {
-          const gone = id === "regular-hours" ? business(page, "/hours") : page.locator('main [data-hl-f$="/price"]');
-          expect(await gone.count(), `${id} on ${path} can be done now: take it out of WITHOUT ("${reason}")`).toBe(0);
-          return;
-        }
-        const driver = new TapDriver(page);
-        const allowed = await SCRIPTS[id](driver, page);
-        expect(await driver.saved(), `${id} saved a change`).toBe(true);
-        const { taps, screens } = driver.result();
-        if (process.env.TAP_REPORT) appendFileSync(process.env.TAP_REPORT, `${JSON.stringify({ id, page: path, taps, budget, screens: screens.length })}\n`);
-        expect(taps, `${id} on ${path}`).toBeLessThanOrEqual(allowed);
-      });
-    }
-  });
+  for (const { id, budget } of TIER_ONE) {
+    test(`${path}: ${id} takes no more taps than its budget`, async ({ page, browserName }, testInfo) => {
+      test.skip(testInfo.project.name !== "mobile", "The numbers are a phone's: one project runs them.");
+      test.setTimeout(90_000);
+      await webkitHeaders(page, browserName);
+      await page.goto(`${path}?try-it`);
+      await demoReady(page);
+      const reason = WITHOUT[path]?.[id];
+      if (reason !== undefined) {
+        const gone = id === "regular-hours" ? business(page, "/hours") : page.locator('main [data-hl-f$="/price"]');
+        expect(await gone.count(), `${id} on ${path} can be done now: take it out of WITHOUT ("${reason}")`).toBe(0);
+        return;
+      }
+      const driver = new TapDriver(page);
+      const allowed = await SCRIPTS[id](driver, page);
+      expect(await driver.saved(), `${id} saved a change`).toBe(true);
+      const { taps, screens } = driver.result();
+      if (process.env.TAP_REPORT) appendFileSync(process.env.TAP_REPORT, `${JSON.stringify({ id, page: path, taps, budget, screens: screens.length })}\n`);
+      expect(taps, `${id} on ${path}`).toBeLessThanOrEqual(allowed);
+    });
+  }
 }

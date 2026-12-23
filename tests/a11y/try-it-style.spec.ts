@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type FileChooser, type Locator, type Page } from "@playwright/test";
 import { LOGO_WORDS } from "../../src/edit-mode/logo-rules";
-import { axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, expectNoWrites, headline, isTouch, makePng, openScreen, press, sheet, SVG, tile, watch, webkitHeaders, openMore, fromChanges, HEADLINE_SHEET } from "./edit-sheet-support";
+import { axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, expectNoWrites, headline, isTouch, makePng, openScreen, press, sheet, SVG, tile, watch, webkitHeaders, openMore, fromChanges } from "./edit-sheet-support";
 
 // Edit mode build 7 in try-it mode (the demo), at 390 wide with no sign-in: the same Style and Logo screens, colors judged in the
 // browser (window.HLJudge), a logo that stays in the tab as a data: URL, fonts that show at once, and nothing sent to /owner/**.

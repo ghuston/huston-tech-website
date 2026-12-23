@@ -7,21 +7,22 @@ export const caseStudiesDefinition = defineBlock({
   source: "site",
   fields: {
     heading: { kind: "text", label: "Section heading", max: 60 },
-    phasesHeading: { kind: "text", label: "Heading over each Scoped, Shaped, Shipped strip (the step names fill in)", max: 60 },
+    phasesHeading: { kind: "text", label: "Heading over the three steps", help: "The step names fill in by themselves.", max: 60 },
     studies: {
       kind: "list",
       label: "Case studies",
+      itemWord: "Item",
       min: 1,
       max: 4,
       of: {
         kind: "object",
         label: "Case study",
         fields: {
-          id: { kind: "choice", label: "Which project (its address on the page and the Home links)", options: ["hideout-fitness", "irvine-family-counseling"] },
+          id: { kind: "choice", label: "Which project", options: ["hideout-fitness", "irvine-family-counseling"] },
           heading: { kind: "text", label: "Title", max: 120 },
           client: { kind: "text", label: "Client name", max: 60 },
           meta: { kind: "list", label: "Tags under the client name", min: 1, max: 5, of: { kind: "object", label: "Tag", fields: { text: { kind: "text", label: "Tag", max: 60 } } } },
-          testimonialId: { kind: "text", label: "The client's quote (its file name in the testimonials collection)", max: 40, editInPlace: false },
+          testimonialId: { kind: "text", label: "Which client quote", max: 40, editInPlace: false },
           quoteHeading: { kind: "text", label: "Heading above the quote", max: 40 },
           screenshots: {
             kind: "list",
@@ -51,7 +52,7 @@ export const caseStudiesDefinition = defineBlock({
       kind: "object",
       label: "The short project under the case studies",
       fields: {
-        id: { kind: "text", label: "Its address on the page", max: 40, editInPlace: false },
+        id: { kind: "text", label: "Short name in the page address", max: 40, editInPlace: false },
         heading: { kind: "text", label: "Title", max: 80 },
         tag: { kind: "text", label: "Tag", max: 60 },
         description: { kind: "text", label: "Description", max: 300 },
@@ -60,6 +61,7 @@ export const caseStudiesDefinition = defineBlock({
     stats: {
       kind: "list",
       label: "Survey scores",
+      itemWord: "Item",
       min: 1,
       max: 5,
       of: {

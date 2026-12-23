@@ -12,6 +12,7 @@ export const textStackDefinition = defineBlock({
     paragraphs: {
       kind: "list",
       label: "Paragraphs",
+      itemWord: "Paragraph",
       min: 1,
       max: 10,
       of: {

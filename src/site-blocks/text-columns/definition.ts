@@ -9,6 +9,7 @@ export const textColumnsDefinition = defineBlock({
     columns: {
       kind: "list",
       label: "Parts",
+      itemWord: "Section",
       min: 2,
       max: 3,
       of: {
@@ -16,7 +17,7 @@ export const textColumnsDefinition = defineBlock({
         label: "Part",
         fields: {
           heading: { kind: "text", label: "Heading", max: 60 },
-          body: { kind: "text", label: "Paragraph", max: 400, required: false, help: "Framework words ({stepsList} and the like) are filled in from the site settings." },
+          body: { kind: "text", label: "Paragraph", max: 400, required: false, help: "The step names fill in by themselves." },
           inlineLink: { kind: "action", label: "Link inside the paragraph", labelMax: 60, required: false, help: "Sits right after the paragraph text; anything that follows it goes in 'After the link'." },
           afterLink: { kind: "text", label: "After the link", max: 40, required: false },
           steps: {

@@ -7,7 +7,7 @@ export const privacyTextDefinition = defineBlock({
   source: "site",
   fields: {
     body: { kind: "text", label: "Statement", max: 1600, help: "It runs on into the site's email address, so end it with the words that lead there." },
-    lastUpdated: { kind: "text", label: "Last-updated line", max: 60 },
+    lastUpdated: { kind: "text", label: "Last updated line", max: 60 },
   },
   variants: [{ name: "default", description: "One paragraph at reading width." }],
   notInPicker: "It is your privacy statement, which has its own page.",

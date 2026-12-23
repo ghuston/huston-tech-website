@@ -7,13 +7,14 @@ export const homeWhyDefinition = defineBlock({
   source: "site",
   fields: {
     eyebrow: { kind: "text", label: "Small line above the heading", max: 60 },
-    line1: { kind: "text", label: "Heading, line 1 (first voice)", max: 80 },
-    line2: { kind: "text", label: "Heading, line 2 (second voice)", max: 80 },
+    line1: { kind: "text", label: "Headline, first line", word: "Headline", max: 80 },
+    line2: { kind: "text", label: "Headline, second line", word: "Headline", max: 80 },
     body: { kind: "text", label: "Paragraph", max: 600 },
     stops: {
       kind: "list",
       label: "The checks, in order",
-      help: "The last stop usually has no line: the rust dot rests there.",
+      help: "The last one usually has no line under it: the dot rests there.",
+      itemWord: "Step",
       min: 2,
       max: 10,
       of: {
@@ -29,6 +30,7 @@ export const homeWhyDefinition = defineBlock({
     points: {
       kind: "list",
       label: "Three points",
+      itemWord: "Item",
       min: 1,
       max: 3,
       of: {

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { axeClean, brandFixedRefusal, headline, isTouch, openScreen, OTHER_PAGE, otherPageUrl, press, sheet, webkitHeaders, openMore, HEADLINE_SHEET } from "./edit-sheet-support";
+import { axeClean, brandFixedRefusal, headline, isTouch, openScreen, OTHER_PAGE, otherPageUrl, press, sheet, webkitHeaders, openMore } from "./edit-sheet-support";
 
 // Edit mode build 8, looks, in try-it mode (the demo), at 390 wide with no sign-in: the same Looks group, a look kept in the tab.
 const hex = (rgb: string): string => "#" + (rgb.match(/\d+/g) ?? []).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");

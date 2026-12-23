@@ -11,15 +11,16 @@ export const homeSamplesDefinition = defineBlock({
     link: { kind: "action", label: "Link to all the samples", labelMax: 40 },
     items: {
       kind: "list",
-      label: "Sample sites",
+      label: "Samples",
       min: 2,
-      max: 6,
-      help: "The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews).",
+      max: 8,
+      help: "Each picture goes with the sample's address. Huston Logic makes the pictures.",
+      itemWord: "Item",
       of: {
         kind: "object",
         label: "Sample site",
         fields: {
-          name: { kind: "text", label: "Business name", max: 60 },
+          name: { kind: "text", label: "Name", max: 60 },
           trade: { kind: "text", label: "What it is, in a few words", max: 60 },
           href: { kind: "link", label: "Sample site" },
         },

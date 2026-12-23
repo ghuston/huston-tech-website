@@ -5,12 +5,14 @@ export const serviceListDefinition = defineBlock({
   title: "Service list",
   description: "A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.",
   source: "site",
+  serves: ["services"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     divider: { kind: "boolean", label: "Fading line above the heading", required: false },
     items: {
       kind: "list",
       label: "Services",
+      itemWord: "Service",
       min: 1,
       max: 5,
       of: {

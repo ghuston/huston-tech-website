@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, changeWords, holdBack, SECOND_TEXT, headline, HEADLINE, HEADLINE_LABEL, ownerSession, sheet, openAsk, press, HEADLINE_SHEET, openScreen, openSheet } from "./edit-sheet-support";
+import { activate, assets, axeClean, changeWords, holdBack, SECOND_TEXT, headline, HEADLINE, HEADLINE_LABEL, ownerSession, sheet, openAsk, press } from "./edit-sheet-support";
 
 // Edit mode build 10, PR D at 390 wide, signed in as the owner, with the rig's scripted fake AI: the events page ask (V3) with its
 // two-part say-back and three choices, and the show-what-changed tour (A1) for an ask whose changes are far apart. Nothing is
