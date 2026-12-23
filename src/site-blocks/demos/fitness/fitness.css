@@ -198,6 +198,20 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
   padding-top: 4rem;
   padding-bottom: clamp(1.75rem, 4vw, 3rem);
 }
+/* The photo shows between the words, so a tap there is a tap on the photo (its owner swaps it that way). */
+.lh-hero-shade,
+.lh-dawn-shade,
+.lh-hero-copy,
+.lh-hero .lh-action-row,
+.lh-hero .lh-facts,
+.lh-hero .lh-facts li {
+  pointer-events: none;
+}
+.lh-hero-copy > :not(.lh-action-row),
+.lh-hero .lh-action-row > *,
+.lh-hero .lh-facts span {
+  pointer-events: auto;
+}
 .lh-lede {
   margin: 1.5rem 0 1.75rem;
   max-width: 34rem;

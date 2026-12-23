@@ -5,6 +5,7 @@ import { appendFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { JOBS } from "../../src/edit-mode/jobs";
+import { parsePrice } from "../../src/pristine/price";
 import { todayIn } from "../../src/settings/notice";
 import { dayAfter, formatDates } from "../../src/settings/special-hours";
 import { webkitHeaders } from "./edit-sheet-support";
@@ -20,14 +21,34 @@ const WITHOUT: Record<string, Partial<Record<string, string>>> = {
   "/": { "regular-hours": "Huston Logic shows no opening hours", "change-price": "Home's price is part of a sentence" },
   "/demos/engineering": { "change-price": "an engineering firm quotes in writing" },
 };
-/** Taps above the budget, each with its reason: a closed day also takes one sentence (tap-budgets.spec.ts), and a page with no announcement yet has none to tap. */
-const viaQuick = 3;
+/** Taps above the budget of 2, each with its reason. A closed day also takes one sentence (tap-budgets.spec.ts). */
+const CLOSED_DAY = 3;
+/** Home has no announcement up, so there is none to tap: Quick changes, the job, the box, Save. */
+const FIRST_ANNOUNCEMENT = 4;
 
 const sheet = (page: Page): Locator => page.getByRole("dialog");
 const press = (page: Page, name: string): Locator => sheet(page).getByRole("button", { name, exact: true });
 const business = (page: Page, pointer: string): Locator => page.locator(`[data-hl-doc="settings:business"] [data-hl-f="${pointer}"]`);
 const noticeText = (page: Page): Locator => page.locator('[data-hl-doc="settings:notice"] [data-hl-f="/text"]');
 const inFiveDays = (): string => dayAfter(todayIn(siteConfig.business.timeZone, new Date()), 5);
+
+/** A point of the photo that nothing else covers (a photo behind the headline shows between the words). */
+async function openPoint(photo: Locator): Promise<{ x: number; y: number }> {
+  await photo.scrollIntoViewIfNeeded();
+  const at = await photo.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    for (const down of [0.5, 0.3, 0.7, 0.15, 0.05, 0.85, 0.95]) {
+      for (const across of [0.5, 0.75, 0.9, 0.25, 0.1]) {
+        const [x, y] = [box.width * across, box.height * down];
+        const hit = document.elementFromPoint(box.left + x, box.top + y);
+        if (hit !== null && (el === hit || el.contains(hit))) return { x, y };
+      }
+    }
+    return null;
+  });
+  if (at === null) throw new Error("No part of the photo can be tapped: something covers all of it.");
+  return at;
+}
 
 async function job(d: TapDriver, page: Page, id: string): Promise<void> {
   await d.tap(page.getByRole("region", { name: "Edit mode demo" }).getByRole("button", { name: "Quick changes", exact: true }));
@@ -51,7 +72,7 @@ const SCRIPTS: Record<string, (d: TapDriver, page: Page) => Promise<number>> = {
     await d.tap(press(page, "Save"));
     if ((await business(page, "/hours").count()) > 0) await d.expectShown(business(page, "/specialHours").first(), formatDates(day, day));
     else await d.expectDrafted(day);
-    return viaQuick;
+    return CLOSED_DAY;
   },
   "regular-hours": async (d, page) => {
     await d.tap(business(page, "/hours").first());
@@ -66,10 +87,11 @@ const SCRIPTS: Record<string, (d: TapDriver, page: Page) => Promise<number>> = {
       return 2;
     }
     await job(d, page, "announcement");
+    await d.tap(sheet(page).getByLabel("Words", { exact: true }));
     await d.type("Gift certificates are in");
     await d.tap(press(page, "Save"));
     await d.expectDrafted("Gift certificates are in");
-    return viaQuick;
+    return FIRST_ANNOUNCEMENT;
   },
   "fix-words": async (d, page) => {
     await words(d, page, page.locator("h1[data-hl-f], h1 [data-hl-f]").first(), "A headline I typed");
@@ -77,24 +99,29 @@ const SCRIPTS: Record<string, (d: TapDriver, page: Page) => Promise<number>> = {
   },
   "swap-photo": async (d, page) => {
     const photo = page.locator("main [data-hl-photo]:visible").first();
-    await d.tap(photo);
+    await d.tap(photo, { at: await openPoint(photo) });
     await d.pickFile(press(page, "Choose a photo"), samplePhoto());
     await d.expectPhoto(photo);
     return 2;
   },
   "change-price": async (d, page) => {
     const price = page.locator('main [data-hl-f$="/price"]:visible').first();
+    // One dollar more: a change of half or more is asked about first ("Is that right?"), which is a tap of its own.
+    const next = String(Math.floor(parsePrice(await price.innerText())?.number ?? 0) + 1);
     await d.tap(price);
-    await d.type("18", { replace: true });
+    await d.type(next, { replace: true });
     await d.tap(press(page, "Done"));
-    await d.expectShown(price, "18");
+    await d.expectShown(price, next);
     return 2;
   },
-  // The phone number, or the email on a page that shows no phone number.
+  // The phone number, or the email on a page that shows no phone number. In the footer or the header it shows on every page, so it opens
+  // its own screen, with Save; in a section of the page it is typed in place, with Done.
   "contact-details": async (d, page) => {
-    const phone = business(page, "/phone");
-    if ((await phone.count()) > 0) await words(d, page, phone.last(), "(555) 555-0199");
-    else await words(d, page, business(page, "/email").last(), "new@example.com");
+    const [thing, text] = (await business(page, "/phone").count()) > 0 ? [business(page, "/phone").last(), "(555) 555-0199"] : [business(page, "/email").last(), "new@example.com"];
+    await d.tap(thing);
+    await d.type(text, { replace: true });
+    await d.tap(sheet(page).getByRole("button", { name: /^(Done|Save)$/ }));
+    await d.expectShown(thing, text);
     return 2;
   },
 };
