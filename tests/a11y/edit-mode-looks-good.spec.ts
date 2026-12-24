@@ -1,6 +1,6 @@
 import { registry } from "../../src/blocks/definitions";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, changeWords as typeWords, fromChanges, headline, isTouch, JPEG, openChooser, openMore, openOwnerDemo, openScreen, openThing, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, READY, sheet, SITE, toReview, type OwnerRig } from "./edit-sheet-support";
+import { footerDetail, activate, assets, axeClean, changeWords as typeWords, fromChanges, headline, isTouch, JPEG, openChooser, openMore, openOwnerDemo, openScreen, openThing, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, READY, sheet, SITE, toReview, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode build 12, "Pristine by construction": Publish first checks how the changes look. The page's own HTML is measured in two
 // hidden frames under the site's real headers, the Worker looks at the words and the outside links, and what is worth a line stands on
@@ -305,7 +305,7 @@ test("a phone number that is not one is refused where it is typed", async ({ pag
   await ownerSession(page, context, browserName);
   await page.goto("/");
   await expect(bar(page).getByText("No changes yet")).toBeVisible();
-  const view = await openThing(page, page.locator('footer [data-hl-f="/phone"]'), touch, "Phone, email and address");
+  const view = await openThing(page, footerDetail(page), touch, "Phone, email and address");
   await view.getByLabel("Phone", { exact: true }).fill("call us");
   await press(view.getByRole("button", { name: "Save", exact: true }), touch);
   await expect(view.getByText("That doesn't look like a phone number. Use numbers, like 555 0142.").filter({ visible: true }).first()).toBeVisible();
@@ -645,7 +645,7 @@ test("a first save inside a sheet: the label on Publish shows once the sheet is 
   await page.goto("/");
   await expect(bar(page).getByText("No changes yet")).toBeVisible();
   const label = page.getByText("Publish puts it on your site", { exact: true });
-  const view = await openThing(page, page.locator('footer [data-hl-f="/phone"]'), touch, "Phone, email and address");
+  const view = await openThing(page, footerDetail(page), touch, "Phone, email and address");
   await view.getByLabel("Phone", { exact: true }).fill("555 0188");
   await press(view.getByRole("button", { name: "Save", exact: true }), touch);
   await expect(view.locator(".savebar").getByText("Saved, not published.", { exact: true })).toBeVisible();

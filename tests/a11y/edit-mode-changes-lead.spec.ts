@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { sampleSite } from "../../src/content/sample-site";
 import { bodyOf, follow, LEAD_CASES } from "./changes-lead-cases";
-import { activate, HEADLINE, isTouch, openOwnerDemo, OTHER_PAGE, ownerSession, pageFiles, sheet } from "./edit-sheet-support";
+import { activate, HEADLINE, HEADLINE_AT, isTouch, openOwnerDemo, OTHER_PAGE, ownerSession, pageFiles, sheet } from "./edit-sheet-support";
 import { dayAfter, SAMPLE } from "./hours-support";
 
 // A tap on a change in Your changes leads to where it shows, for every kind of row, for the signed-in owner over the rig. What stands on
@@ -50,7 +50,7 @@ test("a change that shows on another page goes there first", async ({ page, cont
   await ownerSession(page, context, browserName);
   await page.goto(OTHER_PAGE.path);
   await expect(barOf(page).getByText("No changes yet")).toBeVisible();
-  await send(page, "draft", { page: "/", pointer: `/blocks/0/content${HEADLINE.pointer}`, value: "Fresh rolls, baked every day" });
+  await send(page, "draft", { page: "/", pointer: `/blocks/${HEADLINE_AT}/content${HEADLINE.pointer}`, value: "Fresh rolls, baked every day" });
   await page.reload();
   await activate(page, barOf(page).getByRole("button", { name: "1 change", exact: true }), touch);
   await activate(page, sheet(page, "Your changes").getByRole("listitem").getByRole("link"), touch);

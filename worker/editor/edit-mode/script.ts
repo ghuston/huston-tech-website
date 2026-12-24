@@ -1575,8 +1575,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (!hintSeen()) hintKeep();
     if (ui.hint) { ui.hint.remove(); ui.hint = null; }
   }
-  /* The first headline in view, else the first words in view, else the first words of the page. */
-  function hintTarget() {
+  /* The headlines in view, else the first words in view, else the first words of the page. */
+  function hintTargets() {
     var texts = slots.filter(function (s) { return s.field.kind === "text" && isShowable(s.node); });
     var inView = texts.filter(function (s) {
       var r = s.node.getBoundingClientRect();
@@ -1586,7 +1586,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       return !!over && (s.node.contains(over) || over.contains(s.node));
     });
     var heads = inView.filter(function (s) { return s.field.word === "Headline"; });
-    return heads[0] || inView[0] || texts[0] || null;
+    return heads.length > 0 ? heads : (inView.length > 0 ? inView : texts).slice(0, 1);
   }
   function showFirstHint() {
     if (hintSeen()) return;
@@ -1607,9 +1607,17 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   function hintPlace() {
     if (!ui.hint) return;
-    var slot = session || sh.open || dead || showBefore ? null : hintTarget();
-    ui.hint.hidden = !slot;
-    if (!slot) return;
+    var targets = session || sh.open || dead || showBefore ? [] : hintTargets();
+    ui.hint.hidden = targets.length === 0;
+    if (targets.length === 0) return;
+    /* A headline on two lines may leave no room for the label on its first line: the next one is tried. No room anywhere: the ring stands alone on the first. */
+    if (!targets.some(hintOn)) {
+      hintOn(targets[0]);
+      ui.hint.className = "hintring alone";
+    }
+  }
+  /* Puts the ring on one piece of words; true when the label has somewhere to stand. */
+  function hintOn(slot) {
     var r = slot.node.getBoundingClientRect();
     var o = ui.host.getBoundingClientRect();
     ui.hint.style.left = Math.max(2, r.left - o.left - 8) + "px";
@@ -1619,13 +1627,11 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var label = ui.hint.firstChild;
     var texts = hintWords(r);
     /* On the ring's top edge at the right; where that would lie on words, on the bottom edge, then at the left. */
-    var free = ["", "below", "left", "below left"].some(function (where) {
+    return ["", "below", "left", "below left"].some(function (where) {
       ui.hint.className = "hintring " + where;
       var l = label.getBoundingClientRect();
       return l.top >= 0 && !texts.some(function (t) { return t.left < l.right && t.right > l.left && t.top < l.bottom && t.bottom > l.top; });
     });
-    /* No room anywhere: the ring stands alone. */
-    if (!free) ui.hint.className = "hintring alone";
   }
   /* The boxes of the words near the ring, line by line: what the label must not cover. */
   function hintWords(near) {

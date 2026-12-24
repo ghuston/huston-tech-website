@@ -277,7 +277,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await press(refused.getByRole("button", { name: "Back" }), touch);
 
     // Options are picked from; the pick is a change in this tab.
-    await press(sheet(page, "Ask").getByRole("button", { name: "Shorter" }), touch);
+    await press(sheet(page, "Ask").getByRole("button", { name: "Shorter", exact: true }), touch);
     const view = sheet(page, "Shorter");
     await expect(view.getByText("Pick one")).toBeVisible();
     await expect(view.locator("button.opt2")).toHaveCount(3);

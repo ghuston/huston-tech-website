@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
-import { assets, fromChanges, axeClean, headline, HEADLINE_LABEL, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated, openAsk, openMore, openChooser, FIRST_BLOCK, firstTextOf, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
+import { assets, fromChanges, axeClean, headline, HEADLINE_LABEL, FIRST_HEADLINES, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated, openAsk, openMore, openChooser, FIRST_BLOCK, firstTextOf, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
 
 // Edit mode build 5 in a real browser (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md), as the sheet shows it since
 // build 6 (big one-word tiles, a screen for each): one tap opens one sheet from the bottom; words are typed in a card at the top on a touch screen and in place with a mouse; photos, sections, the page and the
@@ -284,15 +284,24 @@ test.describe("the tap sheet on the home page", () => {
   });
 
   test("the first visit: a ring and Tap to change on a real headline; taps pass through it, and it goes for good at the first saved change", async ({ page }, testInfo) => {
+    // Five loads of a long page, a scan and the saved line's own wait: more than one test's time on a busy machine.
+    test.slow();
     const mobile = testInfo.project.name !== "desktop";
     await page.goto("/");
+    // The headline on the first screen: the one the visit starts on, so the one tapped and changed here.
+    const first = page.locator(FIRST_HEADLINES).first();
     const hint = page.getByText("Tap to change", { exact: true });
     await expect(hint).toBeVisible();
-    const near = async (): Promise<number> => Math.abs((await page.locator(".hintring").boundingBox())!.y + 8 - (await headline(page).boundingBox())!.y);
+    // How far the ring's top is from the nearest line of the headline on the first screen.
+    const near = async (): Promise<number> => {
+      const ring = (await page.locator(".hintring").boundingBox())!.y + 8;
+      const lines = await page.locator(FIRST_HEADLINES).evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().top));
+      return Math.min(...lines.map((top) => Math.abs(ring - top)));
+    };
     expect(await near()).toBeLessThanOrEqual(2);
     await axeClean(page);
     // It stays through a tap that changes nothing, and on the next page.
-    await press(headline(page), mobile);
+    await press(first, mobile);
     await expect(page.locator("[contenteditable]")).toHaveCount(1);
     await page.keyboard.press("Escape");
     await expect(hint).toBeVisible();
@@ -300,7 +309,7 @@ test.describe("the tap sheet on the home page", () => {
     await expect.poll(near).toBeLessThanOrEqual(2);
     await page.reload();
     await expect(hint).toBeVisible();
-    await changeWords(page, headline(page), mobile, "The first saved change");
+    await changeWords(page, first, mobile, "The first saved change");
     await expect(hint).toHaveCount(0);
     await expect(page.getByText("Saved. It goes on your site when you tap Publish.")).toBeVisible();
     await expect(page.getByText("Saved. It goes on your site when you tap Publish.")).toBeHidden({ timeout: 8000 });

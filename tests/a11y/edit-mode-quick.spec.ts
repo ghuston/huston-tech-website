@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
-import { activate, axeClean, comesBack, isTouch, openMore, openOwnerDemo, ownerSession, pageFiles, press, sheet, tile, typingBox } from "./edit-sheet-support";
+import { activate, axeClean, comesBack, isTouch, openMore, openOwnerDemo, ownerSession, pageFiles, press, sheet, tile, typingBox, headline, SECOND_TEXT, HAS_PHOTOS, HOME_IN_MENU } from "./edit-sheet-support";
 
 // Edit mode build 12, PR 3: Quick changes, for the signed-in owner over the rig, on the site's own built pages. The demo's twin is
 // try-it-quick.spec.ts.
@@ -44,8 +44,9 @@ test("the bar's Quick changes: the ask line and at most eight jobs", async ({ pa
   if (touch) await expect(box).not.toBeFocused();
   else await expect(box).toBeFocused();
   await expect(dlg.locator('[data-act^="job-"]')).toHaveCount(8);
-  // Only what this site can do: the template has no gallery, no photo and no booking.
-  for (const id of ["gallery-photos", "swap-photo", "add-review", "booking-days"]) await expect(job(page, id)).toHaveCount(0);
+  // Only what this site can do: no gallery, no review and no booking; "Change a photo" only where a page has one (the template has none).
+  for (const id of ["gallery-photos", "add-review", "booking-days"]) await expect(job(page, id)).toHaveCount(0);
+  await expect(job(page, "swap-photo")).toHaveCount(HAS_PHOTOS ? 1 : 0);
   await expect(dlg.getByRole("button", { name: "Back" })).toBeHidden();
   await axeClean(page);
 });
@@ -110,7 +111,7 @@ test("a job with a screen opens it at its field, and Back returns to the list", 
   }
 });
 
-for (const [id, title] of [["logo-colors", "Style"], ["search-text", "This page"], ["new-page", "New page"], ["menu-links", "Switch page"]] as const) {
+for (const [id, title] of [["logo-colors", "Style"], ["search-text", "This page"], ["new-page", "New page"], ["menu-links", HOME_IN_MENU ? "This page" : "Switch page"]] as const) {
   test(`a job that opens a whole screen, and Back returns to the list: ${id}`, async ({ page, context, browserName }, testInfo) => {
     test.slow();
     const touch = isTouch(testInfo);
@@ -189,7 +190,7 @@ test("the pointing line never hides what the keyboard scrolls to", async ({ page
   const clear = (): Promise<number> => page.evaluate(() => parseFloat(document.documentElement.style.scrollPaddingBottom));
   const top = (await line.boundingBox())!.y;
   expect(await clear()).toBeGreaterThanOrEqual(640 - top);
-  await page.locator('[data-block="hero"] [data-hl-f="/title"]').first().tap();
+  await headline(page).tap();
   await typingBox(page, true);
   await page.keyboard.press("Escape");
   await expect.poll(clear).toBeLessThan(640 - top);
@@ -227,7 +228,7 @@ test("a pointing job closes the screen, rings the things and says what to tap, u
   expect(await ringed.count()).toBeGreaterThan(3);
   if (!touch) await expect(page.locator("[data-hl-point]:focus")).toHaveCount(1);
   await axeClean(page);
-  const heading = page.locator('[data-block="hero"] [data-hl-f="/title"]').first();
+  const heading = headline(page);
   await activate(page, heading, touch);
   await typingBox(page, touch);
   await expect(line).toBeHidden();
@@ -242,9 +243,10 @@ test("while a part of the page is asked for, a tap on its words picks the part",
   await choose(page, "hide-and-show", touch);
   const line = page.getByText("Tap the part of the page you want to hide.");
   await expect(line).toBeVisible();
-  await expect(page.locator('[data-block="highlights"][data-hl-point]')).toHaveCount(1);
+  const part = page.locator(`[data-block="${SECOND_TEXT.block}"]`).first();
+  await expect(part).toHaveAttribute("data-hl-point", "");
   // By keyboard the part is reached through its own quiet mark.
-  if (touch) await page.locator('[data-block="highlights"] [data-hl-f="/heading"]').tap();
+  if (touch) await page.locator(SECOND_TEXT.selector).first().tap();
   else await page.keyboard.press("Enter");
   const dlg = sheet(page, "This part of the page");
   await expect(tile(dlg, "Hide")).toBeVisible();
@@ -256,7 +258,7 @@ test("More, from a thing, starts with Quick changes, and Back returns to More", 
   const touch = isTouch(testInfo);
   await ownerSession(page, context, browserName);
   await open(page, "/");
-  const more = await openMore(page, page.locator('[data-block="highlights"] [data-hl-f="/heading"]'), touch);
+  const more = await openMore(page, page.locator(SECOND_TEXT.selector).first(), touch);
   await expect(more.locator(".sbody > div > *").first()).toHaveText("Quick changes");
   await activate(page, tile(more, "Quick changes"), touch);
   await expect(list(page)).toBeVisible();
@@ -323,7 +325,7 @@ test("Publish stays last and the one filled button, with Quick changes first", a
   const touch = isTouch(testInfo);
   await ownerSession(page, context, browserName);
   await open(page, "/");
-  const heading = page.locator('[data-block="highlights"] [data-hl-f="/heading"]');
+  const heading = page.locator(SECOND_TEXT.selector).first();
   await activate(page, heading, touch);
   const box = await typingBox(page, touch);
   if (touch) await box.fill("What we bake");
