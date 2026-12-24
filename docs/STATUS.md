@@ -13,7 +13,7 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 - **At the template's newest code (its #141):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
 - **A draft saved before the port still opens** (a test opens one written by the old version); one that can't be read is set aside with a plain message, never lost silently.
 - **This site's own sections** carry plain owner words and marks for the Add and price taps; a sweep of every label on screen passes with no exceptions (`tests/a11y/taps/words-sweep-site.spec.ts`).
-- **The six sample sites** each open at `/demos/<id>?try-it` and have a "Try editing this site" button, a photo, opening hours, their own Quick changes and lists to add to; four show prices as prices (engineering and therapy as their trades would). `docs/demos.md`.
+- **The six sample sites** each open at `/demos/<id>?try-it` and have a "Try editing this site" button, a photo, opening hours, their own Quick changes and lists to add to; all but the engineering firm show prices you can tap. `docs/demos.md`.
 - **Taps at 390 wide** (`tests/a11y/tap-budgets-sites.spec.ts`): jobs 1 to 7 within budget wherever the page has the thing, on Home and all six samples; a closed day is 3 taps from Quick changes, or one typed sentence. Home shows no hours, no price field and no announcement until you add one.
 - **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards, booking.
 - **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #141. No open Dependabot alert or pull request (checked 2026-12-23).
@@ -66,9 +66,8 @@ In order:
 - The new Home leads with the editor: a drawn phone visitors can type into, then the editor videos, the two offers, the sample sites and the two of us.
 - hustonlogic.com form contacts go to the Pipeline app once the secret is set, with the Sheet as fallback.
 - hustonlogic.com is built the template's way: pages are data files made of blocks, ready for owner editing by chat.
-- hustonlogic.com has the newest editor (build 12): tap a thing and change it, a list of common jobs, hours and days off, and a check before publishing; its six sample sites can all be tried the same way.
+- hustonlogic.com has the newest editor (build 12): tap a thing and change it, a list of common jobs, hours and days off, and a check before publishing; anyone can try it on the site and its six sample sites, with nothing saved.
 - The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, under the Workers Free plan's 50-call limit (Paid still recommended), and every failure says why in the log. The try-it demo's own AI is ready but off: 20 asks a day, 3 per visitor, at most about $1.70 a month at those caps.
-- Try-it mode (anyone can try editing hustonlogic.com, nothing saved) is public; the editor now opens with one line to type or speak a change.
 - On hustonlogic.com every button's words and destination, every list's items and the Home card stack's words can be changed by tapping.
 - hustonlogic.com does not set the template's lead-source cookie until Grant decides on it and its privacy wording.
 - Home's showcase shows the editor in two short edited videos, phone and computer, side by side in one sliding row, and three links that open the demo where each step starts.
