@@ -279,6 +279,10 @@ export const HEADLINE: TappableText = headlineField ? tappable(headlineBlock, `/
  */
 /** What the editor calls the Home page in its messages ("Undo: headline on ..."): its menu name, else its title. */
 export const HOME_NAME: string = ((homeFile as { menu?: { label?: string }; title?: string }).menu?.label ?? (homeFile as { title?: string }).title ?? "Home") as string;
+/** Whether Home has a name in the menu: the menu job then opens "This page" at that box, and without one it opens "Switch page" (the template). */
+export const HOME_IN_MENU: boolean = !!(homeFile as { menu?: { label?: string } }).menu?.label;
+/** Whether any of this site's pages holds a picture under /images/ (the template's pages hold none), so "Change a photo" is among its jobs. */
+export const HAS_PHOTOS: boolean = readdirSync("src/content/pages").some((name) => name.endsWith(".json") && /"src":\s*"\/images\//.test(readFileSync(`src/content/pages/${name}`, "utf8")));
 export const HEADLINE_LABEL = HEADLINE.label;
 export const HEADLINE_SHEET = HEADLINE_LABEL;
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
@@ -777,10 +781,14 @@ export async function openTryDemo(page: Page, browserName: string, types: readon
   await page.addScriptTag({ url: "/_try-it/editor.js" });
 }
 
-/** The footer's phone opens "Phone, email and address" (every page shows it): the new number, Save, and the sheet is closed. */
-export async function changeFooterPhone(page: Page, phone: Locator, touch: boolean, number: string): Promise<void> {
+/** A business detail every page's footer shows: the phone number, or on a site that gives none (this one) the email address. Both open "Phone, email and address". */
+export const FOOTER_DETAIL: "/phone" | "/email" = (JSON.parse(readFileSync("src/content/business.json", "utf8")) as { phone?: string }).phone ? "/phone" : "/email";
+export const footerDetail = (page: Page): Locator => page.locator(`footer [data-hl-f="${FOOTER_DETAIL}"]`).first();
+
+/** The footer's detail opens "Phone, email and address" (every page shows it): the new phone number (or email, on a footer without a phone), Save, and the sheet is closed. */
+export async function changeFooterPhone(page: Page, phone: Locator, touch: boolean, value: string, field: "Phone" | "Email" = "Phone"): Promise<void> {
   const view = await openThing(page, phone, touch, "Phone, email and address");
-  await view.getByLabel("Phone", { exact: true }).fill(number);
+  await view.getByLabel(field, { exact: true }).fill(value);
   await press(view.getByRole("button", { name: "Save", exact: true }), touch);
   await expect(view.locator(".savebar").getByText("Saved, not published.", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");

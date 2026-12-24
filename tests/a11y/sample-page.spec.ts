@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { SAMPLE_PATH, sampleSite } from "../../src/content/sample-site";
-import { assets, axeClean, changeWords, expectNoWrites, isTouch, openScreen, openSheet, OTHER_PAGE, ownerSession, pageFiles, press, sheet, watch, webkitHeaders, fromChanges, changeFooterPhone } from "./edit-sheet-support";
+import { assets, axeClean, changeWords, expectNoWrites, isTouch, openScreen, openSheet, OTHER_PAGE, ownerSession, pageFiles, press, sheet, watch, webkitHeaders, fromChanges, changeFooterPhone, footerDetail, FOOTER_DETAIL } from "./edit-sheet-support";
 
 // The sample page (docs/superpowers/specs/2026-12-22-edit-mode-build-12-design.md, 4.1): a made-up small business the try-it demo
 // edits in full. The page is clean for a visitor, the demo starts on it, each kind of thing on it can be changed, and its
@@ -120,9 +120,11 @@ test("the hours come from the sample business, and a change to them shows on the
 test("the sample keeps its changes to itself: the site's pages never show them, and the site's never show there", async ({ page }, testInfo) => {
   const touch = isTouch(testInfo);
   await startDemo(page, "/");
-  const sitePhone = phoneIn(page.locator("footer"));
+  // The site's own footer detail: its phone number, or its email on a site that shows none.
+  const sitePhone = footerDetail(page);
+  const [field, changed] = FOOTER_DETAIL === "/phone" ? (["Phone", "(555) 010-0111"] as const) : (["Email", "desk@example.com"] as const);
   const before = await sitePhone.innerText();
-  await changeFooterPhone(page, sitePhone, touch, "(555) 010-0111");
+  await changeFooterPhone(page, sitePhone, touch, changed, field);
   await expect(demoBar(page).getByText("1 change", { exact: true })).toBeVisible();
 
   await startDemo(page, SAMPLE_PATH);
@@ -133,7 +135,7 @@ test("the sample keeps its changes to itself: the site's pages never show them, 
 
   await page.goto("/?try-it");
   await expect(demoBar(page).getByText("1 change", { exact: true })).toBeVisible();
-  await expect(sitePhone).toContainText("(555) 010-0111");
+  await expect(sitePhone).toContainText(changed);
 
   // The sample's own change is still there after the move, and Reset there leaves the site's change alone.
   await page.goto(`${SAMPLE_PATH}?try-it`);

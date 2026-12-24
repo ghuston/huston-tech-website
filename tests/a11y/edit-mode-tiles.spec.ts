@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { assets, axeClean, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, fillNewItem, fromChanges, headline, HEADLINE_LABEL, isTouch, JPEG, makeRig, openMore, openOwnerDemo, openScreen, openSheet, order, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, PDF, photoPage, press, routeOwner, sheet, startWords, tile, webkitHeaders, changeFooterPhone, openThing, libraryHeroTitle, HEADLINE_SHEET } from "./edit-sheet-support";
+import { assets, axeClean, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, fillNewItem, fromChanges, headline, HEADLINE_LABEL, isTouch, JPEG, makeRig, openMore, openOwnerDemo, openScreen, openSheet, order, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, PDF, photoPage, press, routeOwner, sheet, startWords, tile, webkitHeaders, changeFooterPhone, openThing, libraryHeroTitle, HEADLINE_SHEET, footerDetail, FOOTER_DETAIL } from "./edit-sheet-support";
 
 // Edit mode build 6, the tile sheet, as the owner sees it at 390 wide (docs/superpowers/specs/2026-12-12-edit-mode-build-6-design.md,
 // the proof list): the tiles, each tile's screen, Back, the pages, the every-page line, Style and Send this to Huston Logic. Every
@@ -140,14 +140,14 @@ test.describe("the tile sheet for the owner, at 390 wide", () => {
     const touch = isTouch(testInfo);
     const bar = await ready(page);
     // A shared business detail in the footer: the phone number, or on a site whose footer shows no phone (this one) the email address.
-    const hasPhone = (await page.locator('footer [data-hl-f="/phone"]').count()) > 0;
-    const phone = page.locator(`footer [data-hl-f="${hasPhone ? "/phone" : "/email"}"]`).first();
+    const phone = footerDetail(page);
     await phone.scrollIntoViewIfNeeded();
     const dlg = await openThing(page, phone, touch, "Phone, email and address");
     await expect(dlg.getByText(/show on every page\. A change there changes them all\.$/)).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
-    await changeFooterPhone(page, phone, touch, hasPhone ? "555 0188" : "desk@example.com");
+    if (FOOTER_DETAIL === "/phone") await changeFooterPhone(page, phone, touch, "555 0188");
+    else await changeFooterPhone(page, phone, touch, "desk@example.com", "Email");
     await bar.getByRole("button", { name: "Publish" }).click();
     const review = page.getByRole("dialog", { name: "Ready to publish" });
     await expect(review).toContainText("Shows on every page:");

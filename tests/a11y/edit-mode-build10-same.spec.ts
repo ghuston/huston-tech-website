@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, HEADLINE_RAW, OTHER_PAGE, isTouch, ownerSession, pageFiles, sheet, startWords, openAsk } from "./edit-sheet-support";
+import { activate, assets, axeClean, footerDetail, headline, HEADLINE_LABEL, HEADLINE_RAW, OTHER_PAGE, isTouch, ownerSession, pageFiles, sheet, startWords, openAsk } from "./edit-sheet-support";
 
 // Edit mode, build 10 (PR C) in a real browser at 390 wide, signed in as the owner, over the Worker's real routes and the editor's fakes:
 // the same words elsewhere (E1, an offer after the save since build 12), a medium ask's reach (E2) and the optional note before a request goes (B1).
@@ -89,7 +89,7 @@ test.describe("the same words elsewhere, signed in, at 390 wide", () => {
         return true;
       })).toBe(true);
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-      const thing = page.locator('footer [data-hl-f="/phone"]');
+      const thing = footerDetail(page);
       if (!touch) await headline(page).evaluate((node: HTMLElement) => node.focus({ preventScroll: true }));
       // The line's own room is in the page, so there is something to lose.
       const at = (await thing.boundingBox())!;

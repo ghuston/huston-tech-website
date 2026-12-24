@@ -247,7 +247,7 @@ test("Take it down from the words, and the Announcement screen from Business put
   await press(page.getByRole("button", { name: "Take it down" }), touch);
   await changes(page, 1);
   await expect(announcement(page)).toHaveText("This line will be removed");
-  const more = await openMore(page, headline(page), touch);
+  const more = await openMore(page, page.locator('[data-block="hero"] [data-hl-f="/title"]'), touch);
   await activate(page, more.getByRole("button", { name: "Business", exact: true }), touch);
   await activate(page, sheet(page, "Business").getByRole("button", { name: "Announcement", exact: true }), touch);
   const view = sheet(page, "Announcement");

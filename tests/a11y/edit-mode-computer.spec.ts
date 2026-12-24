@@ -78,7 +78,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await expect(hero).toHaveAttribute("data-hl-hover", "");
     expect(await hero.evaluate((n) => getComputedStyle(n).outlineStyle)).toBe("dashed");
     // A paragraph of words that are not a field outlines the words a click would name; a gap outlines the section.
-    const para = page.locator(`[data-block="${SECOND_TEXT.block}"] p:not([data-hl-f]):visible`).first();
+    const para = page.locator(`[data-block="${SECOND_TEXT.block}"] p:not([data-hl-f]):not(.addnote):visible`).first();
     if (await para.count()) {
       await para.scrollIntoViewIfNeeded();
       await para.hover();
@@ -111,6 +111,8 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     // A section behind the panel opens in the same one panel.
     await clickMore(page, hero);
     const wrap = page.locator(`[data-block="${SECOND_TEXT.block}"]`).first();
+    // Its corner on screen: the panel's own thing may be far from it.
+    await wrap.evaluate((n) => window.scrollBy({ top: n.getBoundingClientRect().top - 150, behavior: "instant" }));
     const at = (await wrap.boundingBox())!;
     await page.mouse.click(at.x + 3, at.y + 3);
     await expect(sheet(page, "This part of the page")).toBeVisible();
@@ -212,7 +214,8 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
 
-    await clickMore(page, headline(page));
+    const there = page.locator(OTHER_PAGE.text.selector).first();
+    await clickMore(page, there);
     await tile(sheet(page, "More"), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect(bar.getByText("No changes yet")).toBeVisible();
@@ -320,18 +323,19 @@ test.describe("the demo on a computer, at 1280 wide", () => {
     await page.keyboard.press("Escape");
     await clickMore(page, hero);
     await tile(sheet(page, "More"), "Switch page").click();
-    await sheet(page, "Switch page").getByRole("button", { name: "About", exact: true }).click();
-    await expect(page).toHaveURL(/\/about/);
+    await sheet(page, "Switch page").getByRole("button", { name: OTHER_PAGE.name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(OTHER_PAGE.path));
     await expect(bar.getByText(/\d+ changes?/)).toBeVisible();
     await expect.poll(() => green(page)).toBe(brand);
-    await clickMore(page, headline(page));
+    const there = page.locator(OTHER_PAGE.text.selector).first();
+    await clickMore(page, there);
     await tile(sheet(page, "More"), "Style").click();
     await sheet(page, "Style").getByRole("button", { name: "Take it back" }).click();
     await expect.poll(() => green(page)).toBe(original);
     await page.keyboard.press("Escape");
 
     // A sample ask.
-    await headline(page).click();
+    await there.click();
     await page.getByRole("button", { name: "Ask", exact: true }).click();
     const ask = sheet(page);
     await ask.getByRole("button", { name: /^Make this headline shorter/ }).click();
