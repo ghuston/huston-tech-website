@@ -8,17 +8,22 @@ Why: this site runs about 1,940 browser tests, the template about 1,680. The fir
 Why six: the slow tests sit together at the start. From the times on GitHub, the longest group would take about 11.5 minutes with four
 groups, 9 with five and 8 with six, which leaves room for a slow machine. The repo is public, so more machines cost nothing.
 
-In Terminal, in this repo's folder, straight onto the branch of pull request #128, which then merges itself:
+In Terminal, in this repo's folder. It copies the three review agents (`docs/proposals/build-12-agents/`) in the same go:
 
 ```bash
-git fetch
-git switch claude/build-12-followup
+git switch main
 git pull
+git switch -c chore/six-test-groups
 cp docs/proposals/a11y-six-shards/ci.yml.proposed .github/workflows/ci.yml
+cp docs/proposals/build-12-agents/review-a11y.md.proposed .claude/agents/review-a11y.md
+cp docs/proposals/build-12-agents/review-code.md.proposed .claude/agents/review-code.md
+cp docs/proposals/build-12-agents/review-security.md.proposed .claude/agents/review-security.md
 node .claude/hooks/selftest.mjs
-git add .github/workflows/ci.yml
-git commit -m "Run the browser tests in six groups"
-git push
+git add .github/workflows/ci.yml .claude/agents
+git commit -m "Six test groups and the review agents"
+git push -u origin chore/six-test-groups
+gh pr create --title "Six test groups and the review agents" --body "Needs your eyes: none. Owner note: none"
+gh pr merge --auto --squash
 ```
 
-The selftest's last line must say `All N passed`. If #128 is already merged, do the same on a new branch and open a pull request.
+The selftest's last line must say `All N passed`. The last command only queues the merge: GitHub merges when every check is green.
