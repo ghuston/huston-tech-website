@@ -10,13 +10,13 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 
 - **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. The refresh (#125: two offers, the two of us, the new Home, `/business-apps`) and the call budget (#126) are live.
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
-- **At the template's newest code (its #141):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
+- **At the template's newest code (its #142):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
 - **A draft saved before the port still opens** (a test opens one written by the old version); one that can't be read is set aside with a plain message, never lost silently.
 - **This site's own sections** carry plain owner words and marks for the Add and price taps; a sweep of every label on screen passes with no exceptions (`tests/a11y/taps/words-sweep-site.spec.ts`).
 - **The six sample sites** each open at `/demos/<id>?try-it` and have a "Try editing this site" button, a photo, opening hours, their own Quick changes and lists to add to; all but the engineering firm show prices you can tap. `docs/demos.md`.
 - **Taps at 390 wide** (`tests/a11y/tap-budgets-sites.spec.ts`): jobs 1 to 7 within budget wherever the page has the thing, on Home and all six samples; a closed day is 3 taps from Quick changes, or one typed sentence. Home shows no hours, no price field and no announcement until you add one.
 - **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards, booking.
-- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #141. No open Dependabot alert or pull request (checked 2026-12-23).
+- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #142. No open Dependabot alert or pull request (checked 2026-12-23).
 - **Photos:** all 42 slots placed, sources in `docs/photo-log.md`. One waits: `websites/phone-at-the-counter` (R5). **Blog:** four posts.
 - **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places; 12 new photos in one publish use the whole 25-call budget.
 
@@ -24,8 +24,8 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 
 In order:
 
-- **A. Test it on your phone, in this order.** (1) The samples, no sign-in: `https://hustonlogic.com/demos/bakery?try-it`, then the other five. (2) Your own site: `https://hustonlogic.com/owner`, **Edit this site**: answer the quick question, change the headline, press **Undo**. (3) One ask: tap the headline, **Ask**, type "make this shorter", **Send**; expect new words marked unpublished. If it says "could not be reached": Cloudflare, Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line.
-- **B. Copy the three review agents into place** (owner-only files, so yours): see the run summary for the exact commands.
+- **A. Test it on your phone, in this order.** (1) The samples, in a **private window** (signed in, you would get your real editor instead of the demo): `https://hustonlogic.com/demos/bakery?try-it`, then the other five. (2) Your own site: `https://hustonlogic.com/owner`, **Edit this site**: answer the quick question, change the headline, press **Undo**. (3) One ask: tap the headline, **Ask**, type "make this shorter", **Send**; expect new words marked unpublished. If it says "could not be reached": Cloudflare, Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line.
+- **B. Copy the three review agents into place** (owner-only files; one line each says "this site" instead of the old site name). In the repo folder, after `git pull`: `cp docs/proposals/build-12-agents/review-a11y.md.proposed .claude/agents/review-a11y.md`, the same for `review-code` and `review-security`, then `node .claude/hooks/selftest.mjs` (last line: All passed).
 - **C. Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan"), recommended.** An ask fits the Free plan's 50-call limit (16), but Free's CPU time and 1,000 KV writes a day are not measured here. Cloudflare dashboard, Billing.
 - **D. So an announcement or a day off comes down by itself** (today it comes down at your next publish, and the editor says so; both test owners stumbled on that): Cloudflare, Workers & Pages, `huston-site`, Settings, Builds, **Deploy hooks**, name "Ended things", branch `main`; then `npx wrangler secret put REBUILD_HOOK_URL` with that address; then ask a run to set `business.timeZone` and `timed.rebuild: true` (docs/EDITING.md, "Hours, closures and announcements").
 
@@ -74,17 +74,19 @@ In order:
 - hustonlogic.com has a blog and six sample sites for made-up businesses at /demos (not indexed, nothing sent or charged), including a class-booking studio and a bakery; Insights is retired and its address goes to the blog.
 - The hustonlogic.com blog has four posts: why customers choose before they call, what a website should cost, showing up in AI answers, and how to choose between a builder and a built site.
 
-## Last run: Home direction A on the refresh pull request (2026-12-21)
+## Last run: the template's build 12 ported here (2026-12-23 and 24)
 
-An autonomous live-site change on #125 (no new pull request; `main` merged in; Grant approved it and auto-merge was queued). Opus led, built and reviewed.
-- Home: direction A's hero, words and order; C's two portraits in A's "two of us" place; B's before-and-after on Websites only.
-  The drawn phone's field takes typing (`TryToy`, spec `home-try-toy.spec.ts`); two Business apps copy fixes; videos re-recorded.
-- a11y causes: (1) a Home link to `/blog`, which the test rig's site lacks, failed every Home save there; (2) the specs' headline
-  was a heading shared with Websites. They now edit Home's first unshared heading; samples are checked on theirs. Local: 718 passed. One review (code, a11y, security, design): two small fixes.
+Step 1 of an autonomous run over four repos, in the cloud: #127. Opus led and reviewed; Sonnet and Opus builders did the port, the sample sites and the specs.
+- **Ported:** everything the template had through its #142 (Edit mode build 12, #100 to #102, catalog editing, all off but the quick questions).
+- **This site's own:** plain names and marks on its sections, the six samples' hours, prices and Quick changes, the "Try editing this site" button, fresh showcase videos and sample pictures.
+- **Found here and fixed in the template first:** site-template #141 (a site's sections say which jobs they answer) and #142 (a signed-in owner on a sample page is not offered this site's hours, closures or contact details; "Tap to change" on a two-line headline).
+- **Test owners** (simulated, not technical, 390 wide): the bakery 7 of 7 jobs, Home 7 of 7, no wrong tap. Both noticed that a day off comes down only at the next publish (Needs Grant D).
+- **Lines corrected in this file:** "Edit mode is off", the old port point (#105) and the finished phone checks; the old text is in the history file.
+- **Reviews:** code (9 findings), accessibility (4), security (7): fixed, or left by ruling: the days-off list has no heading of its own (as in the template), and `site-organization.ts` stays unused here.
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | about 3 hours |
-| Commits | 3 |
-| Time in checks | about 1 hour (three local a11y runs of 13 minutes, builds, check:fast) |
+| Wall-clock time | started 22:46 UTC on 23 December; the merge time is on #127 |
+| Commits | 32 |
+| Time in checks | about 1 hour 30 minutes of machine time, side by side with the building |
 | Time waiting on CI | in the pull request |
