@@ -73,6 +73,8 @@ const card = (page: Page, slug: string): Locator => page.locator(`[data-hl-doc="
 const photoAlts = (view: Locator): Promise<string[]> => view.locator(".frows img").evaluateAll((nodes) => nodes.map((n) => n.getAttribute("alt") ?? ""));
 
 test("a card opens its Piece screen; it is axe-clean with big targets, and the name changes", async ({ page, context, browserName }, testInfo) => {
+  // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+  test.slow();
   const { bar, touch } = await start(page, context, browserName, testInfo);
   const view = await openPiece(page, card(page, FIRST.slug), touch, FIRST_NAME);
   await expect(view.getByText("Visitors see:")).toBeVisible();
@@ -190,6 +192,8 @@ test("a hidden piece is found under Catalog, Not on your site, and shown again; 
 });
 
 test("New, Piece: a short form with a photo starts a draft, and Show on the site makes it ready", async ({ page, context, browserName }, testInfo) => {
+  // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+  test.slow();
   const { bar, touch } = await start(page, context, browserName, testInfo);
   const dlg = await openAt(page, card(page, FIRST.slug), touch);
   await activate(page, tile(dlg, "More"), touch);
@@ -235,6 +239,8 @@ test("New, Piece: a short form with a photo starts a draft, and Show on the site
 });
 
 test("a piece's amount shows the new visitor price and saves as one step with Undo; a refused change says why and keeps Save off", async ({ page, context, browserName }, testInfo) => {
+  // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+  test.slow();
   const { bar, touch } = await start(page, context, browserName, testInfo);
   const view = await openPiece(page, card(page, AMOUNTS.slug), touch, String(AMOUNTS.data["name"]));
   const prices = view.getByRole("group", { name: "Prices" });
@@ -304,6 +310,8 @@ test("a piece's amount shows the new visitor price and saves as one step with Un
 });
 
 test("the Prices screen: a change that moves ten or more prices warns and says how many, and still saves", async ({ page, context, browserName }, testInfo) => {
+  // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+  test.slow();
   const { bar, touch } = await start(page, context, browserName, testInfo);
   const dlg = await openAt(page, card(page, FIRST.slug), touch);
   await activate(page, tile(dlg, "More"), touch);
@@ -353,6 +361,8 @@ test("the Prices screen: a change that moves ten or more prices warns and says h
 });
 
 test("a bulk price ask is said back with the Worker's lines and a warning, and Build lands it as one step with Undo", async ({ page, context, browserName }, testInfo) => {
+  // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+  test.slow();
   // Asking is offered only on a page the site holds as a file; the showcase is code, so its HTML is served at the catalog page's address.
   await page.route("**/catalog", async (route) => route.fulfill({ response: await route.fetch({ url: new URL("/blocks", route.request().url()).href }) }));
   const { bar, touch } = await start(page, context, browserName, testInfo, "/catalog", {});
