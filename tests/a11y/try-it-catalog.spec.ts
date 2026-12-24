@@ -70,6 +70,8 @@ test.describe("catalog editing in try-it mode, at 390 wide", () => {
   });
 
   test("a new piece starts as a draft in the tab, is shown and hidden, and is found under Catalog", async ({ page }, testInfo) => {
+    // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+    test.slow();
     const touch = isTouch(testInfo);
     await page.goto("/blocks?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
@@ -134,6 +136,8 @@ test.describe("catalog editing in try-it mode, at 390 wide", () => {
   });
 
   test("the catalog sample ask says how many prices move, Build raises them as one step, the Piece screen shows the new price, and Undo puts it back", async ({ page }, testInfo) => {
+    // Several axe scans of /blocks, a longer page here than in the template: 20 to 30 seconds on GitHub, so three times the usual 30.
+    test.slow();
     const touch = isTouch(testInfo);
     // The sample raises the Small size by 5%; the cards show the first choices, so a piece with a size option shows a new price.
     const asked = "Raise every small size price by 5%";
