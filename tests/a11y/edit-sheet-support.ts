@@ -277,8 +277,8 @@ export const HEADLINE: TappableText = headlineField ? tappable(headlineBlock, `/
  * The headline's field label. The editor names a tapped heading by its kind ("Headline": the sheet's title, "This headline", "Undo:
  * headline on Home") and its typing box by the field's label, so a heading field is labelled "Headline" (a block's own label for it).
  */
-/** What the editor calls the Home page in its messages ("Undo: headline on ..."): its menu name, else its title. */
-export const HOME_NAME: string = ((homeFile as { menu?: { label?: string }; title?: string }).menu?.label ?? (homeFile as { title?: string }).title ?? "Home") as string;
+/** What the editor calls the Home page in its messages ("Undo: headline on ..."): always "Home", whatever its menu entry or title says. */
+export const HOME_NAME = "Home";
 /** Whether Home has a name in the menu: the menu job then opens "This page" at that box, and without one it opens "Switch page" (the template). */
 export const HOME_IN_MENU: boolean = !!(homeFile as { menu?: { label?: string } }).menu?.label;
 /** Whether any of this site's pages holds a picture under /images/ (the template's pages hold none), so "Change a photo" is among its jobs. */
