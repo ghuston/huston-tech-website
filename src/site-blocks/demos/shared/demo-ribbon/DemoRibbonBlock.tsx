@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TRY_IT } from "@/edit-mode/try-it-build";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
+import { demoRibbon } from "@/content/demo-ribbon";
 import { DemoFact } from "../DemoFacts";
 import type { demoRibbonDefinition } from "./definition";
 
@@ -13,13 +14,13 @@ import type { demoRibbonDefinition } from "./definition";
  */
 export function DemoRibbonBlock({ business, marked }: BlockProps<ContentOf<typeof demoRibbonDefinition.fields>>) {
   return (
-    <aside className="demo-ribbon" aria-label="About this sample site">
+    <aside className="demo-ribbon" aria-label={demoRibbon.label}>
       <p>
-        <Link href="/demos">Sample site by Huston Logic.</Link> <DemoFact fact="name" business={business} marked={marked} /> is made up. No real business or services.
+        <Link href="/demos">{demoRibbon.by}</Link> <DemoFact fact="name" business={business} marked={marked} /> {demoRibbon.madeUp}
       </p>
       {TRY_IT ? (
         <a href="?try-it" className="demo-try">
-          Try editing this site
+          {demoRibbon.tryIt}
         </a>
       ) : null}
     </aside>

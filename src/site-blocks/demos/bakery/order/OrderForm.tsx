@@ -3,9 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ContentOf } from "@/blocks/schema";
 import { field } from "@/edit-mode/markers";
-import { addDays, formatClock, fromIso, isoDate, longDay, MONTHS_SHORT, readWeek, slotsFor, watchHours, WEEKDAYS_SHORT } from "../shared/hours";
+import { addDays, formatClock, fromIso, isoDate, longDay, MONTHS_SHORT, readHours, slotsFor, spanOn, watchHours, WEEKDAYS_SHORT } from "../shared/hours";
 import { priceCents } from "../shared/price";
-import type { Span, Week } from "../shared/hours";
+import type { Hours, Span } from "../shared/hours";
 import type { bakeryOrderDefinition } from "./definition";
 
 type Content = ContentOf<typeof bakeryOrderDefinition.fields>;
@@ -99,35 +99,35 @@ export function OrderForm({ content }: { content: Content }) {
   const [todayIso = "", hourText = "0"] = nowKey.split("|");
   const today = ready ? fromIso(todayIso) : null;
   // The hours and the prices are read from the page, so what the owner changes in the editor is what the form uses.
-  const weekKey = useSyncExternalStore(
+  const hoursKey = useSyncExternalStore(
     watchHours,
-    () => JSON.stringify(readWeek()),
+    () => JSON.stringify(readHours()),
     () => "null",
   );
-  const week = useMemo(() => JSON.parse(weekKey) as Week | null, [weekKey]);
+  const hours = useMemo(() => JSON.parse(hoursKey) as Hours | null, [hoursKey]);
   const priceKey = useSyncExternalStore(watchPrices, readPrices, () => "");
   const shown = priceKey === "" ? [] : priceKey.split("\n");
   const centsOf = (index: number) => priceCents(shown[index] ?? content.items[index]?.price ?? "");
 
-  const spanOn = (date: Date | null): Span | null => {
+  const openOn = (date: Date | null): Span | null => {
     if (date === null) return null;
-    return week === null ? FALLBACK : (week[date.getDay()] ?? null);
+    return hours === null ? FALLBACK : spanOn(hours, date);
   };
 
   const days = useMemo(() => {
     if (today === null) return [];
     return Array.from({ length: DEFAULT_PICK_UP_DAYS }, (_, i) => {
       const date = addDays(today, i + 1);
-      const closed = week !== null && (week[date.getDay()] ?? null) === null;
+      const closed = hours !== null && spanOn(hours, date) === null;
       const late = i === 0 && Number(hourText) >= content.cutoffHour;
       return { iso: isoDate(date), date, closed, late };
     });
-  }, [today, week, hourText, content.cutoffHour]);
+  }, [today, hours, hourText, content.cutoffHour]);
 
   const minDate = today === null ? "" : isoDate(addDays(today, LEAD_DAYS));
-  const pickupSlots = slotsFor(spanOn(fromIso(values.day)));
+  const pickupSlots = slotsFor(openOn(fromIso(values.day)));
   const cateringDate = fromIso(values.date);
-  const cateringSlots = slotsFor(spanOn(cateringDate));
+  const cateringSlots = slotsFor(openOn(cateringDate));
   const total = content.items.reduce((sum, _item, index) => sum + centsOf(index) * (values.quantities[index] ?? 0), 0);
 
   useEffect(() => {

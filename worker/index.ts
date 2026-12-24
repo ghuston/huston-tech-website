@@ -126,4 +126,8 @@ export default {
     if (!editorActive(workerConfig, env, url) || !isEditorPath(url.pathname)) return notFound();
     return handleEditor(request, env, ctx, url);
   },
+  // The 15-minute timer, only while wrangler.jsonc has a cron (timed.rebuild, or a payments setting): the template's Worker runs it.
+  async scheduled(controller: ScheduledController, env: ProviderEnv): Promise<void> {
+    await templateWorker.scheduled(controller, env);
+  },
 } satisfies ExportedHandler<ProviderEnv>;

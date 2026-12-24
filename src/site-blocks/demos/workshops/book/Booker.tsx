@@ -71,8 +71,8 @@ export function Booker({ content }: { content: Content }) {
 
   const priceKey = useSyncExternalStore(watchPrices, readPrices, () => "[]");
   const prices = useMemo(() => JSON.parse(priceKey) as [string, string][], [priceKey]);
-  // By the class's name, or by its place in the list when the two sections' names differ.
-  const priceText = (name: string, index: number) => (prices.find(([ticket]) => ticket === name) ?? prices[index])?.[1] ?? "";
+  // Each class's price is its ticket's. While both lists are the same length a renamed ticket is found by its place; otherwise a class without a ticket has no price and is not offered.
+  const priceText = (name: string, index: number) => (prices.find(([ticket]) => ticket === name) ?? (prices.length === classes.length ? prices[index] : undefined))?.[1] ?? "";
 
   const item = cls === null ? null : (classes[cls] ?? null);
   const price = item === null || cls === null ? 0 : priceAmount(priceText(item.name, cls));

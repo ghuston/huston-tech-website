@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { openStatus, readWeek, watchHours } from "../shared/hours";
+import { openStatus, readHours, watchHours } from "../shared/hours";
 
 type Props = { openText: string; closedText: string };
 
@@ -25,8 +25,8 @@ export function OpenNow({ openText, closedText }: Props) {
   const snapshot = useSyncExternalStore(
     subscribe,
     () => {
-      const week = readWeek();
-      const status = week === null ? null : openStatus(week, new Date(), openText, closedText);
+      const hours = readHours();
+      const status = hours === null ? null : openStatus(hours, new Date(), openText, closedText);
       return status === null ? "" : `${status.open ? "open" : "closed"}|${status.text}`;
     },
     () => "",

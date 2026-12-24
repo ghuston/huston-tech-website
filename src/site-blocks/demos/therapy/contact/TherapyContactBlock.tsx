@@ -31,9 +31,9 @@ export function TherapyContactBlock({ content, anchor, headingId, business, mark
               <DemoContact by="phone" business={business} marked={marked} />
             </p>
             <div className="ss-hours">
-              <p className="ss-hours-head" {...field("/hoursHeading")}>
+              <h3 className="ss-hours-head" {...field("/hoursHeading")}>
                 {content.hoursHeading}
-              </p>
+              </h3>
               <DemoHours business={business} marked={marked} />
             </div>
             <h3 className="ss-h3 ss-form-heading" {...field("/formHeading")}>

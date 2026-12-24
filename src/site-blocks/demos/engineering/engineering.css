@@ -1057,6 +1057,9 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   letter-spacing: -0.02em;
 }
 .fc-phone a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--demo-accent);
 }
 /* Office hours: a small ruled schedule, like a table in a sheet's title block. */
@@ -1156,7 +1159,7 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
 }
 .fc-footer-place {
   margin-bottom: 0.25rem;
@@ -1183,9 +1186,6 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
     grid-template-columns: 1fr 0.9fr 1.5fr;
     align-items: start;
     padding: 2.5rem 3rem;
-  }
-  .fc-footer-contact a {
-    min-height: 1.75rem;
   }
 }
 

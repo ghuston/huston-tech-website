@@ -517,7 +517,7 @@ export const POST_SCRIPT = String.raw`  /* ---------- a whole post, on one scree
       var row = el("div", "prow");
       row.hlNode = node;
       row.appendChild(el("p", "cl", node.label));
-      var words1 = node.part.type === "quote" ? node.part.text : (node.part.image && node.part.image.alt) || "";
+      var words1 = node.words;
       if (words1) row.appendChild(el("p", "", "\u201c" + cutWords(words1, 90) + "\u201d"));
       var acts = el("div", "row");
       var act = function (label, run) {

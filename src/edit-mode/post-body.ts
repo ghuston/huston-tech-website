@@ -11,7 +11,7 @@ export type BodyRun = { text: string; bold?: boolean; href?: string };
  * numbers). `level: 3` marks a smaller heading an older post holds; a heading without it is the usual one. A `fixed` part is shown by its
  * `label` and never changed.
  */
-export type BodyNode = { kind: "p" | "h" | "ul" | "ol"; runs: BodyRun[][]; level?: 3 } | { kind: "fixed"; part: BodyPart; label: string };
+export type BodyNode = { kind: "p" | "h" | "ul" | "ol"; runs: BodyRun[][]; level?: 3 } | { kind: "fixed"; part: BodyPart; label: string; words: string };
 
 const BODY_MAX_LETTERS = 40000;
 /** The site's own limits for one part (src/blocks/validate.ts), so a post past one is refused in the owner's words. */
@@ -78,6 +78,14 @@ export function bodyFromNodes(nodes: readonly BodyNode[]): BodyPart[] {
   return out;
 }
 
+/** What a part the screen cannot type in is called, and the words of it that tell it from the next one. */
+function fixedRow(part: Exclude<BodyPart, { type: "heading" | "paragraph" | "list" }>): { label: string; words: string } {
+  if (part.type === "quote") return { label: "A quote", words: part.text };
+  if (part.type === "figures") return { label: part.items.length === 1 ? "A big number" : "Big numbers", words: part.items.map((item) => `${item.value} ${item.label}`).join(", ") };
+  if (part.type === "chart") return { label: "A chart", words: part.title };
+  return { label: "A photo", words: (part.image?.alt ?? "") || (part.caption ?? "") };
+}
+
 /** The screen's lines from a post's parts. */
 export function nodesFromBody(body: readonly BodyPart[]): BodyNode[] {
   return body.map((part): BodyNode => {
@@ -89,7 +97,7 @@ export function nodesFromBody(body: readonly BodyPart[]): BodyNode[] {
       case "list":
         return { kind: part.style === "number" ? "ol" : "ul", runs: part.items.map(runsFromInline) };
       default:
-        return { kind: "fixed", part, label: part.type === "quote" ? "A quote" : "A photo" };
+        return { kind: "fixed", part, ...fixedRow(part) };
     }
   });
 }

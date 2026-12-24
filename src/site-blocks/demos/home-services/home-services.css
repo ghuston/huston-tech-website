@@ -831,6 +831,9 @@ body:has([data-demo="home-services"]) > a[href="#main"] {
   font-size: 2.0125rem;
 }
 .hs-bigphone a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: #e3c48b;
   text-decoration: none;
 }

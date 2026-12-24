@@ -2,19 +2,27 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/content/site";
-import { getBrand, getBusiness } from "@/lib/settings";
 
 export const dynamic = "force-static";
 
 const size = { width: 1200, height: 630 };
 
-// Hex values come from brand.json, the same source as the tokens in src/app/palette.css. ImageResponse cannot read CSS variables.
-const { silver, ink, ink2, green, rust } = getBrand().colors;
-const color = { silver, ink, ink2, green, rust };
+// Hex values mirror the v3 tokens in src/app/hl.css. ImageResponse cannot read CSS variables.
+const color = { silver: "#f3f5f4", ink: "#29332d", ink2: "#4a5750", green: "#2b6455", rust: "#994d34" };
 
-/** Social preview card (CLIENT: replace the circle with the client's mark), generated at build time and served as /og.png. */
+/** Reads the badge geometry from public/brand so the mark is never redrawn here. */
+async function loadBadge() {
+  const svg = await readFile(path.join(process.cwd(), "public/brand/huston-logic-badge-black.svg"), "utf8");
+  const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1];
+  const d = /<path[^>]* d="([^"]+)"/.exec(svg)?.[1];
+  if (!viewBox || !d) throw new Error("Could not read the badge SVG in public/brand.");
+  return { viewBox, d };
+}
+
+/** Brand-styled social preview (style guide v3), generated at build time and served as /og.png. */
 export async function GET() {
-  const [regular, semiBold] = await Promise.all([
+  const [badge, regular, semiBold] = await Promise.all([
+    loadBadge(),
     readFile(path.join(process.cwd(), "src/assets/og/Outfit-Regular.ttf")),
     readFile(path.join(process.cwd(), "src/assets/og/Outfit-SemiBold.ttf")),
   ]);
@@ -34,9 +42,11 @@ export async function GET() {
           fontFamily: "Outfit",
         }}
       >
-        <div style={{ width: 280, height: 280, borderRadius: 140, background: color.green }} />
+        <svg width={360} height={360} viewBox={badge.viewBox} xmlns="http://www.w3.org/2000/svg">
+          <path d={badge.d} fill={color.green} fillRule="evenodd" />
+        </svg>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 112, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>{getBusiness().name}</div>
+          <div style={{ fontSize: 112, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>{siteConfig.name}</div>
           <div style={{ width: 96, height: 8, background: color.rust, margin: "32px 0" }} />
           <div style={{ fontSize: 44, fontWeight: 400, lineHeight: 1.25, color: color.ink2 }}>
             {siteConfig.tagline}
