@@ -1,6 +1,6 @@
 # Website process
 
-This file follows huston-logic/site-template docs/PROCESS.md as of 1296279 (2026-12-11). Change the template first, then port.
+This file follows huston-logic/site-template docs/PROCESS.md as of its #141 (2026-12-23). Change the template first, then port.
 
 How sites are built from this template: the one home for the build rules. Each rule says what, why, who decided and
 what enforces it. `npm run check:process` fails if a rule has no "Why" or this file loses "Where facts live".
