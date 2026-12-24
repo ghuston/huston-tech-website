@@ -3,10 +3,11 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import { OrangeMark } from "../art/Art";
+import { DemoContact, DemoFact } from "../../shared/DemoFacts";
 import type { bakeryHeaderDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function BakeryHeaderBlock({ content }: BlockProps<ContentOf<typeof bakeryHeaderDefinition.fields>>) {
+export function BakeryHeaderBlock({ content, business, marked }: BlockProps<ContentOf<typeof bakeryHeaderDefinition.fields>>) {
   return (
     <header className="nr-header">
       <div className="nr-awning" aria-hidden="true" />
@@ -14,8 +15,8 @@ export function BakeryHeaderBlock({ content }: BlockProps<ContentOf<typeof baker
         <div className="nr-sign">
           <OrangeMark />
           <div>
-            <p className="nr-name" {...field("/name")}>
-              {content.name}
+            <p className="nr-name">
+              <DemoFact fact="name" business={business} marked={marked} />
             </p>
             <p className="nr-descriptor" {...field("/descriptor")}>
               {content.descriptor}
@@ -23,9 +24,7 @@ export function BakeryHeaderBlock({ content }: BlockProps<ContentOf<typeof baker
           </div>
         </div>
         <div className="nr-header-actions">
-          <a className="nr-phone" href={content.phone.href} {...linkProps(content.phone.href)}>
-            <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-          </a>
+          <DemoContact by="phone" className="nr-phone" business={business} marked={marked} />
           <a className="nr-button nr-button-small demo-press" href={content.action.href} {...linkProps(content.action.href)}>
             <Marked mark={field("/action/label")}>{content.action.label}</Marked>
           </a>

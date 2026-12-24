@@ -1,13 +1,14 @@
 // The single list of site routes. The sitemap, the accessibility check (tests/a11y) and Lighthouse CI (lighthouserc.cjs)
 // all read it, so a page added as a file in src/content/pages is listed for search engines and scanned by CI.
 // Plain Node (type stripping) and Playwright load this file: relative imports with .ts, no aliases, no enums.
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { THANKS_PATH } from "../blocks/schema.ts";
 import { exampleCatalog } from "../catalog/example.ts";
 import { CATALOG_BLOCK, itemPathFor } from "../catalog/schema.ts";
 import { pickItems } from "../collections/pick.ts";
 import type { LoadedItem } from "../collections/schema.ts";
+import { SAMPLE_PATH } from "../content/sample-site.ts";
 import { extraPageNumbers, indexPath, postPath } from "./blog.ts";
 import { readItemFiles } from "./content-files.ts";
 import { showDrafts } from "./drafts.ts";
@@ -88,6 +89,12 @@ export const showcaseRoute = "/blocks";
 /** The same showcase under a dark fixture palette (src/brand/dark-fixture.ts), so a block that takes a color outside the checked contrast pairs fails the accessibility run. Built and removed with /blocks. */
 export const darkShowcaseRoute = `${showcaseRoute}/dark`;
 
+/** The six sample sites' sections (docs/demos.md), apart so /blocks stays light (src/blocks/showcase-list.ts). Built, scanned and removed with /blocks. */
+export const sampleShowcaseRoute = `${showcaseRoute}/samples`;
+
+/** The sample business page the try-it demo edits (src/content/sample-site.ts). Built, scanned for accessibility and removed with /blocks; never indexed, never audited by Lighthouse. */
+export const sampleRoute = SAMPLE_PATH;
+
 /** Every example piece of the showcase has a page at /blocks/catalog/<slug> (built outside production, like /blocks). */
 export const showcaseItemRoutes: string[] = exampleCatalog.items.map((item) => `${showcaseRoute}/catalog/${item.slug}`);
 /** The one example item page the accessibility scan covers (the others are the same design with other data). */
@@ -100,15 +107,25 @@ const giftCardThanks = ["/gift-cards/thanks"].filter(() => existsSync(join(proce
 const bookingThanks = ["/booking/thanks"].filter(() => existsSync(join(process.cwd(), "out", "booking", "thanks.html")));
 
 /**
- * The owner's handoff guide is built only while the editor is on (finish-build writes out/_owner/guide/) and is served only to the
- * signed-in owner, at /owner/guide (the public side of /_owner/ is a 404, worker/index.ts). It is listed only when the build in `out/`
- * has it, so the accessibility scan covers it; it carries `noindex` and is never in the sitemap.
+ * The owner's pages that an editor-on build writes into `out/_owner/`: the handoff guide (finish-build) and the monthly notes
+ * (the list and one page per saved month, writeOwnerNotes). They are served only to the signed-in owner (the public side of
+ * /_owner/ is a 404, worker/index.ts), so each is listed only if the build in `outDir` has it: the accessibility scan covers it
+ * and the built-pages test finds it. Newest month first.
  */
-const ownerGuide = ["/_owner/guide"].filter(() => existsSync(join(process.cwd(), "out", "_owner", "guide", "index.html")));
+export function ownerRoutes(outDir: string): string[] {
+  const has = (...parts: string[]) => existsSync(join(outDir, "_owner", ...parts));
+  const months = has("notes")
+    ? readdirSync(join(outDir, "_owner", "notes"))
+        .flatMap((name) => (/^\d{4}-\d{2}\.html$/.test(name) ? [name.slice(0, -5)] : []))
+        .sort()
+        .reverse()
+    : [];
+  return [...(has("guide", "index.html") ? ["/_owner/guide"] : []), ...(has("notes", "index.html") ? ["/_owner/notes"] : []), ...months.map((month) => `/_owner/notes/${month}`)];
+}
 
 /**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), the sample sites (`/demos/<id>`), the owner's guide (editor on), the showcase, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, the sample page, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerGuide, showcaseRoute, darkShowcaseRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

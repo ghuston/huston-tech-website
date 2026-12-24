@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { openStatus, readWeek } from "../shared/hours";
+import { openStatus, readHours, watchHours } from "../shared/hours";
 
 type Props = { openText: string; closedText: string };
 
@@ -9,20 +9,24 @@ const EVERY_MINUTE = 60_000;
 
 function subscribe(onChange: () => void) {
   const timer = window.setInterval(onChange, EVERY_MINUTE);
-  return () => window.clearInterval(timer);
+  const stop = watchHours(onChange);
+  return () => {
+    window.clearInterval(timer);
+    stop();
+  };
 }
 
 /**
  * The "open now" line. The server cannot know the visitor's clock, so it renders an empty line of the right height; once the
- * page is in the browser this reads the hours table and fills it in ("open|text" is the one string it keeps, so React can
+ * page is in the browser this reads the hours on the page and fills it in ("open|text" is the one string it keeps, so React can
  * compare it). It checks again every minute so the line is still true when the door time passes.
  */
 export function OpenNow({ openText, closedText }: Props) {
   const snapshot = useSyncExternalStore(
     subscribe,
     () => {
-      const week = readWeek();
-      const status = week === null ? null : openStatus(week, new Date(), openText, closedText);
+      const hours = readHours();
+      const status = hours === null ? null : openStatus(hours, new Date(), openText, closedText);
       return status === null ? "" : `${status.open ? "open" : "closed"}|${status.text}`;
     },
     () => "",

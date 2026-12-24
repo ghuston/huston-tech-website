@@ -9,14 +9,11 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Fieldnote Civil"
-      }
+      "content": {}
     },
     {
       "type": "engineering-header",
       "content": {
-        "name": "Fieldnote Civil",
         "line": "Civil engineering for small sites. Santa Ana, California.",
         "sheet": "SHEET C-0 / INDEX",
         "action": {
@@ -39,11 +36,8 @@
         "planPad": "PAD EL 112.0",
         "planLength": "182.40 ft",
         "planRevision": "REV 1",
+        "preparedLabel": "Prepared by",
         "titleBlock": [
-          {
-            "label": "Prepared by",
-            "value": "Fieldnote Civil"
-          },
           {
             "label": "Stamped by",
             "value": "PE, C 00000 (sample)"
@@ -62,7 +56,11 @@
     {
       "type": "engineering-band",
       "content": {
-        "photoLog": "FIG. 01 / SITE"
+        "photoLog": "FIG. 01 / SITE",
+        "image": {
+          "src": "/images/demos/engineering/aerial-lots.webp",
+          "alt": "An aerial view of fields and marked-out lots"
+        }
       }
     },
     {
@@ -152,7 +150,11 @@
             "timing": "Typical: 1 to 3 weeks, then city review"
           }
         ],
-        "photoLog": "FIG. 02 / STAKES"
+        "photoLog": "FIG. 02 / STAKES",
+        "image": {
+          "src": "/images/demos/engineering/stakes.webp",
+          "alt": "Red numbered marker stakes on a gravel slope"
+        }
       }
     },
     {
@@ -187,7 +189,11 @@
             "scope": "Terraced pad, retaining wall layout and drainage for a hillside lot."
           }
         ],
-        "photoLog": "FIG. 03 / DRAINAGE"
+        "photoLog": "FIG. 03 / DRAINAGE",
+        "image": {
+          "src": "/images/demos/engineering/drainage.webp",
+          "alt": "A concrete crossing over a rocky stream"
+        }
       }
     },
     {
@@ -238,7 +244,11 @@
           }
         ],
         "note": "No survey yet? Say so in the form. I'll tell you what to order and from whom.",
-        "photoLog": "FIG. 04 / DESK"
+        "photoLog": "FIG. 04 / DESK",
+        "image": {
+          "src": "/images/demos/engineering/drawings.webp",
+          "alt": "Building plans on a desk with drafting tools"
+        }
       }
     },
     {
@@ -247,10 +257,6 @@
         "sheet": "C-6",
         "heading": "Request a proposal",
         "intro": "Six short answers are enough to start. I'll ask for the rest.",
-        "phone": {
-          "label": "(714) 555-0151",
-          "href": "tel:+17145550151"
-        },
         "fields": [
           {
             "label": "Your name",
@@ -286,7 +292,7 @@
         ],
         "submitLabel": "Request a proposal",
         "successTitle": "Request received.",
-        "successBody": "A written proposal comes back within 2 to 3 business days, by email or by phone, whichever you gave. If you'd rather talk first, call (714) 555-0151.",
+        "successBody": "A written proposal comes back within 2 to 3 business days, by email or by phone, whichever you gave. If you'd rather talk first, call the number on this page.",
         "nextHeading": "What happens next",
         "next": [
           {
@@ -298,23 +304,14 @@
           {
             "text": "If you say yes, I send a short agreement and ask for the survey and drawings."
           }
-        ]
+        ],
+        "hoursHeading": "Office hours"
       }
     },
     {
       "type": "engineering-footer",
       "content": {
-        "name": "Fieldnote Civil",
         "license": "Teodoro Reyes, PE, C 00000 (sample)",
-        "place": "Santa Ana, California",
-        "phone": {
-          "label": "(714) 555-0151",
-          "href": "tel:+17145550151"
-        },
-        "email": {
-          "label": "hello@fieldnotecivil.example",
-          "href": "mailto:hello@fieldnotecivil.example"
-        },
         "note": "Plans are stamped by a licensed civil engineer. Sample site: there is no real firm and no real license."
       }
     }

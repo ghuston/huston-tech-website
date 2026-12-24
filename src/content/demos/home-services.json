@@ -1,0 +1,57 @@
+{
+  "business": {
+    "name": "Harbor & Oak Floors and Remodeling",
+    "phone": "(714) 555-0163",
+    "email": "",
+    "address": [
+      "Orange, California"
+    ],
+    "hours": {
+      "monday": {
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "tuesday": {
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "wednesday": {
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "thursday": {
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "friday": {
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "saturday": {
+        "opens": "10:00",
+        "closes": "15:00"
+      },
+      "sunday": "closed"
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false
+  },
+  "notice": {
+    "text": "Free in-home estimates, including some evenings.",
+    "endsOn": null
+  },
+  "quick": [
+    "gallery-photos",
+    "change-price",
+    "closed-day",
+    "swap-photo",
+    "question-answer",
+    "announcement",
+    "regular-hours",
+    "contact-details",
+    "fix-words",
+    "button-words",
+    "hide-and-show"
+  ]
+}

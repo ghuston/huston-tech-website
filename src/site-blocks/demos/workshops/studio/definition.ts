@@ -5,6 +5,7 @@ export const workshopsStudioDefinition = defineBlock({
   title: "Print studio: the room and the people",
   description: "The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).",
   source: "site",
+  serves: ["team"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     intro: { kind: "text", label: "Words under the heading", max: 260 },
@@ -15,19 +16,20 @@ export const workshopsStudioDefinition = defineBlock({
       label: "Teachers",
       min: 1,
       max: 3,
+      itemWord: "Team member",
       of: {
         kind: "object",
-        label: "Teacher",
+        label: "Team member",
         fields: {
           initials: { kind: "text", label: "Initials", max: 8 },
-          role: { kind: "text", label: "What they teach", max: 60 },
-          about: { kind: "text", label: "A line about them", max: 200 },
+          role: { kind: "text", label: "Role", max: 60 },
+          about: { kind: "text", label: "Bio", max: 200 },
         },
       },
     },
     notes: {
       kind: "list",
-      label: "Practical notes",
+      label: "Good to know",
       min: 1,
       max: 3,
       of: {

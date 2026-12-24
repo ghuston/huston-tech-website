@@ -1,0 +1,605 @@
+{
+  "draft": {
+    "edits": [
+      {
+        "page": "/help",
+        "pointer": "/blocks/0/content/title",
+        "value": "Help, plainly",
+        "before": "Help",
+        "label": "Headline"
+      },
+      {
+        "page": "/help",
+        "pointer": "/title",
+        "value": "Help and answers",
+        "before": "Help",
+        "label": "Title for search"
+      },
+      {
+        "page": "settings:business",
+        "pointer": "/phone",
+        "value": "(555) 010-0199",
+        "before": "[[Phone number]]",
+        "label": "Phone"
+      }
+    ],
+    "layouts": {
+      "/help": [
+        {
+          "from": 0
+        },
+        {
+          "id": "zq6cv9",
+          "type": "prose",
+          "variant": "default",
+          "content": {
+            "heading": "A short heading that says what this section covers",
+            "paragraphs": [
+              {
+                "text": "A paragraph of plain text that describes itself."
+              },
+              {
+                "text": "A second paragraph, also plain text, that continues the thought."
+              }
+            ]
+          }
+        },
+        {
+          "from": 2
+        },
+        {
+          "from": 1
+        }
+      ],
+      "/pricing": [
+        {
+          "id": "gdj57k",
+          "type": "hero",
+          "variant": "default",
+          "content": {
+            "title": "Pricing"
+          }
+        }
+      ]
+    },
+    "base": {
+      "/help": [
+        "hero",
+        "faq",
+        "steps"
+      ]
+    },
+    "pages": {
+      "/pricing": {
+        "name": "Pricing",
+        "title": "Pricing",
+        "description": "What the work costs and what you get for it, in plain words and numbers.",
+        "menu": true
+      }
+    },
+    "lists": {
+      "/help": {
+        "1|/items": {
+          "removed": [
+            0
+          ],
+          "added": [
+            {
+              "id": 1,
+              "content": {
+                "question": "Question 3?",
+                "answer": "Answer 3."
+              }
+            }
+          ],
+          "base": [
+            {
+              "question": "Question 1?",
+              "answer": "Answer 1."
+            },
+            {
+              "question": "Question 2?",
+              "answer": "Answer 2."
+            },
+            {
+              "question": "Question 3?",
+              "answer": "Answer 3."
+            }
+          ]
+        }
+      }
+    },
+    "items": {},
+    "top": {
+      "undo": {
+        "label": "new page Pricing",
+        "at": "2026-12-23T23:15:56.565Z"
+      }
+    },
+    "stamps": {
+      "e:/help|/blocks/0/content/title": 1798067756487,
+      "e:/help|/title": 1798067756495,
+      "e:settings:business|/phone": 1798067756503,
+      "p:/pricing": 1798067756565,
+      "s:/help|@zq6cv9": 1798067756539,
+      "s:/help|1": 1798067756544,
+      "l:/help|1|/items|r0": 1798067756524,
+      "l:/help|1|/items|a1": 1798067756514
+    }
+  },
+  "history": {
+    "undo": [
+      {
+        "label": "headline on Help",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.487Z",
+        "snapshot": {
+          "edits": [],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {},
+          "items": {}
+        }
+      },
+      {
+        "label": "title for search on Help",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.495Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            }
+          ],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {},
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487
+          }
+        }
+      },
+      {
+        "label": "your business facts",
+        "page": "settings:business",
+        "at": "2026-12-23T23:15:56.503Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            }
+          ],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {},
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495
+          }
+        }
+      },
+      {
+        "label": "added question to questions on Help",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.514Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            },
+            {
+              "page": "settings:business",
+              "pointer": "/phone",
+              "value": "(555) 010-0199",
+              "before": "[[Phone number]]",
+              "label": "Phone"
+            }
+          ],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {},
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495,
+            "e:settings:business|/phone": 1798067756503
+          }
+        }
+      },
+      {
+        "label": "took out question from questions on Help",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.524Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            },
+            {
+              "page": "settings:business",
+              "pointer": "/phone",
+              "value": "(555) 010-0199",
+              "before": "[[Phone number]]",
+              "label": "Phone"
+            }
+          ],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {
+            "/help": {
+              "1|/items": {
+                "removed": [],
+                "added": [
+                  {
+                    "id": 1,
+                    "content": {
+                      "question": "Question 3?",
+                      "answer": "Answer 3."
+                    }
+                  }
+                ],
+                "base": [
+                  {
+                    "question": "Question 1?",
+                    "answer": "Answer 1."
+                  },
+                  {
+                    "question": "Question 2?",
+                    "answer": "Answer 2."
+                  },
+                  {
+                    "question": "Question 3?",
+                    "answer": "Answer 3."
+                  }
+                ]
+              }
+            }
+          },
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495,
+            "e:settings:business|/phone": 1798067756503,
+            "l:/help|1|/items|a1": 1798067756514
+          }
+        }
+      },
+      {
+        "label": "added Text section on Help",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.539Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            },
+            {
+              "page": "settings:business",
+              "pointer": "/phone",
+              "value": "(555) 010-0199",
+              "before": "[[Phone number]]",
+              "label": "Phone"
+            }
+          ],
+          "layouts": {},
+          "base": {},
+          "pages": {},
+          "lists": {
+            "/help": {
+              "1|/items": {
+                "removed": [
+                  0
+                ],
+                "added": [
+                  {
+                    "id": 1,
+                    "content": {
+                      "question": "Question 3?",
+                      "answer": "Answer 3."
+                    }
+                  }
+                ],
+                "base": [
+                  {
+                    "question": "Question 1?",
+                    "answer": "Answer 1."
+                  },
+                  {
+                    "question": "Question 2?",
+                    "answer": "Answer 2."
+                  },
+                  {
+                    "question": "Question 3?",
+                    "answer": "Answer 3."
+                  }
+                ]
+              }
+            }
+          },
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495,
+            "e:settings:business|/phone": 1798067756503,
+            "l:/help|1|/items|r0": 1798067756524,
+            "l:/help|1|/items|a1": 1798067756514
+          }
+        }
+      },
+      {
+        "label": "moved Numbered steps up",
+        "page": "/help",
+        "at": "2026-12-23T23:15:56.544Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            },
+            {
+              "page": "settings:business",
+              "pointer": "/phone",
+              "value": "(555) 010-0199",
+              "before": "[[Phone number]]",
+              "label": "Phone"
+            }
+          ],
+          "layouts": {
+            "/help": [
+              {
+                "from": 0
+              },
+              {
+                "id": "zq6cv9",
+                "type": "prose",
+                "variant": "default",
+                "content": {
+                  "heading": "A short heading that says what this section covers",
+                  "paragraphs": [
+                    {
+                      "text": "A paragraph of plain text that describes itself."
+                    },
+                    {
+                      "text": "A second paragraph, also plain text, that continues the thought."
+                    }
+                  ]
+                }
+              },
+              {
+                "from": 1
+              },
+              {
+                "from": 2
+              }
+            ]
+          },
+          "base": {
+            "/help": [
+              "hero",
+              "faq",
+              "steps"
+            ]
+          },
+          "pages": {},
+          "lists": {
+            "/help": {
+              "1|/items": {
+                "removed": [
+                  0
+                ],
+                "added": [
+                  {
+                    "id": 1,
+                    "content": {
+                      "question": "Question 3?",
+                      "answer": "Answer 3."
+                    }
+                  }
+                ],
+                "base": [
+                  {
+                    "question": "Question 1?",
+                    "answer": "Answer 1."
+                  },
+                  {
+                    "question": "Question 2?",
+                    "answer": "Answer 2."
+                  },
+                  {
+                    "question": "Question 3?",
+                    "answer": "Answer 3."
+                  }
+                ]
+              }
+            }
+          },
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495,
+            "e:settings:business|/phone": 1798067756503,
+            "s:/help|@zq6cv9": 1798067756539,
+            "l:/help|1|/items|r0": 1798067756524,
+            "l:/help|1|/items|a1": 1798067756514
+          }
+        }
+      },
+      {
+        "label": "new page Pricing",
+        "page": "/",
+        "at": "2026-12-23T23:15:56.565Z",
+        "snapshot": {
+          "edits": [
+            {
+              "page": "/help",
+              "pointer": "/blocks/0/content/title",
+              "value": "Help, plainly",
+              "before": "Help",
+              "label": "Headline"
+            },
+            {
+              "page": "/help",
+              "pointer": "/title",
+              "value": "Help and answers",
+              "before": "Help",
+              "label": "Title for search"
+            },
+            {
+              "page": "settings:business",
+              "pointer": "/phone",
+              "value": "(555) 010-0199",
+              "before": "[[Phone number]]",
+              "label": "Phone"
+            }
+          ],
+          "layouts": {
+            "/help": [
+              {
+                "from": 0
+              },
+              {
+                "id": "zq6cv9",
+                "type": "prose",
+                "variant": "default",
+                "content": {
+                  "heading": "A short heading that says what this section covers",
+                  "paragraphs": [
+                    {
+                      "text": "A paragraph of plain text that describes itself."
+                    },
+                    {
+                      "text": "A second paragraph, also plain text, that continues the thought."
+                    }
+                  ]
+                }
+              },
+              {
+                "from": 2
+              },
+              {
+                "from": 1
+              }
+            ]
+          },
+          "base": {
+            "/help": [
+              "hero",
+              "faq",
+              "steps"
+            ]
+          },
+          "pages": {},
+          "lists": {
+            "/help": {
+              "1|/items": {
+                "removed": [
+                  0
+                ],
+                "added": [
+                  {
+                    "id": 1,
+                    "content": {
+                      "question": "Question 3?",
+                      "answer": "Answer 3."
+                    }
+                  }
+                ],
+                "base": [
+                  {
+                    "question": "Question 1?",
+                    "answer": "Answer 1."
+                  },
+                  {
+                    "question": "Question 2?",
+                    "answer": "Answer 2."
+                  },
+                  {
+                    "question": "Question 3?",
+                    "answer": "Answer 3."
+                  }
+                ]
+              }
+            }
+          },
+          "items": {},
+          "stamps": {
+            "e:/help|/blocks/0/content/title": 1798067756487,
+            "e:/help|/title": 1798067756495,
+            "e:settings:business|/phone": 1798067756503,
+            "s:/help|@zq6cv9": 1798067756539,
+            "s:/help|1": 1798067756544,
+            "l:/help|1|/items|r0": 1798067756524,
+            "l:/help|1|/items|a1": 1798067756514
+          }
+        }
+      }
+    ],
+    "redo": []
+  },
+  "count": 8
+}

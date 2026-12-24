@@ -27,6 +27,11 @@ action through `ActionLink`, which reads the owner's choice of button look (the 
 lists marks that wrap another mark or words that are not their own field, and text fields no element in the `/blocks`
 showcase marks.
 
+**Prices and days in Edit mode.** A text field that holds one price and nothing more ("$45", "from $750", "45 €") is a price to
+its owner: a tap lets them type only the number, and the words around it stay. Keep a price in a field of its own, never inside a
+sentence. A day is a `date` field, marked on the element that shows it: a tap opens a date box. An optional `date` field of the
+section itself can be given a day even while it has none.
+
 Repeated items are a list. Any items a block repeats (steps, cards, bullets, questions, logos, paragraphs) are one list field
 of objects, never numbered fields (`step1`, `step2`) and never a list of plain words. The owner can then add to the list, take
 from it, move an item up or down and hide an item or the whole section, all by tapping, with no AI. A hidden section or item
@@ -299,6 +304,7 @@ The pieces in the catalog, in the order you choose. Each is a page under the cat
 | `price` | Price. A low and a high in whole currency units, or "ask" to show "Price on request". | yes | a low and a high in whole currency units (0 to 10,000,000, low not above high), or "ask" for price on request |
 | `options` | Options. Up to 4 option groups from the pricing table that change this piece's estimate. | no | up to 4 option group ids from src/content/pricing.json |
 | `perPerson` | Per-person fee. The pricing table's per-person fee applies to this piece. | no | yes or no |
+| `available` | Available. Write false for a piece that stays on the site but cannot be ordered right now. Leave it out when it is available. | no | yes or no |
 | `order` | Order. Lower numbers come first. | yes | a whole number from 0 to 9999 |
 
 **Example:**
@@ -348,7 +354,7 @@ The pieces in the catalog, in the order you choose. Each is a page under the cat
 
 ### Events (`events`)
 
-Events with a day, a time and a place. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).
+Events with a day, and a time, a place and a short description when they have them. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).
 
 - **File.** `src/content/collections/events/<slug>.json`. Lowercase words and digits joined by hyphens, 1 to 60 characters. It is the file name and, for a post, the address (/blog/<slug>).
 - **Status.** Every item has a status: draft (built only outside production), live, or archived (never shown, never deleted).
@@ -357,10 +363,10 @@ Events with a day, a time and a place. The list shows the upcoming ones, soonest
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `name` | Name | yes | up to 90 characters |
-| `start` | Starts. The day and time it begins, in your business's time zone, like 2026-03-27T18:30. | yes | a date and a time, YYYY-MM-DDTHH:MM, in the site's time zone |
+| `start` | Starts. The day it is on, with the time it begins when it has one, in your business's time zone: 2026-03-27 or 2026-03-27T18:30. | yes | a date and a time, YYYY-MM-DDTHH:MM, in the site's time zone, or a day alone, YYYY-MM-DD |
 | `end` | Ends | no | a date and a time, YYYY-MM-DDTHH:MM, in the site's time zone |
-| `place` | Place | yes | up to 120 characters |
-| `description` | Description | yes | up to 300 characters |
+| `place` | Place | no | up to 120 characters |
+| `description` | Description | no | up to 300 characters |
 | `link` | Link. A page with more about the event, like tickets or a sign-up. | no | a link (see Page rules) |
 
 **Example:**
@@ -391,6 +397,7 @@ The business details every page can show: name, phone, email, address, hours and
 | `email` | yes | One email address. "" for none. |
 | `address` | yes | Up to 4 address lines, each up to 80 characters. [] for none. |
 | `hours` | yes | null (no hours shown) or all seven days (monday, tuesday, wednesday, thursday, friday, saturday, sunday), each "closed" or { "opens": "09:00", "closes": "17:00" } in 24-hour time, closing after opening. |
+| `specialHours` | no | Days off and days with different hours, up to 30, each { "from", "to", "closed": true } or { "from", "to", "opens", "closes" }: the first and last day as YYYY-MM-DD (the same day for one day), times in 24-hour time, no day in two entries. A "label" of up to 40 characters is optional. They show under the weekly hours until the last day has passed. |
 | `hoursNote` | no | A note under the hours, up to 120 characters. |
 | `social` | yes | Up to 8 links, each { "network", "url" }. Networks: instagram, facebook, linkedin, youtube, tiktok, x, pinterest, threads. The address must be https:// and on that network's own site. |
 
@@ -404,7 +411,7 @@ The colors, fonts and logo. src/app/palette.css and src/lib/fonts.ts are generat
 - **accent:** `rust`. The accent color is `rust`.
 - **neutrals:** `silver`, `silver2`, `white`, `ink`, `ink2`, `line`. Text and background colors that Huston Logic sets; they are not changed by chat.
 
-**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
+**Contrast rule.** Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 8 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.
 
 **Fonts** (`fonts`). Each role takes one of its listed fonts, by id. The first of each role is the template default.
 
@@ -1359,6 +1366,207 @@ The upcoming events from your Events collection, soonest first, each with its da
 }
 ```
 
+## Special offer (`offer`)
+
+An offer with a last day: a small line, a headline, a line of text and an optional button. After its last day the section is left out of the page.
+
+**Where it can go:** anywhere, up to 2 times.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `panel` (default): The offer sits on a tinted panel across the column. On wide screens the button is on the right; on phones it is under the text.
+- `plain`: The offer sits on the page with no panel, left-aligned, with the button under the text.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `eyebrow` | Small heading | no | up to 40 characters |
+| `heading` | Headline | yes | up to 80 characters |
+| `body` | Paragraph | no | up to 240 characters |
+| `action` | Button | no | button words up to 32 characters, a link, and optionally its look (button or link) |
+| `endsOn` | Last day. The last day the offer shows. Leave empty for an offer with no end. | no | a date, YYYY-MM-DD |
+
+**Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
+
+**Example:**
+
+```json
+{
+  "eyebrow": "A small line above it",
+  "heading": "A headline for a limited offer",
+  "body": "One or two plain sentences that say what the offer is and who it is for.",
+  "action": {
+    "label": "A short button label",
+    "href": "/contact"
+  }
+}
+```
+
+## Before and after (`before-after`)
+
+Pairs of photos that show a change: one before, one after, with a short line under each pair. The photos sit side by side; nothing slides.
+
+**Where it can go:** anywhere, up to 2 times.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `side-by-side` (default): The two photos of a pair sit beside each other on every screen.
+- `stacked`: The two photos of a pair sit beside each other on wide screens and tablets, and one above the other on phones, where each is larger.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Headline | yes | up to 90 characters |
+| `intro` | Paragraph | no | up to 240 characters |
+| `beforeWord` | Word over the first photo | yes | up to 20 characters |
+| `afterWord` | Word over the second photo | yes | up to 20 characters |
+| `pairs` | Pairs | yes | 1 to 6 items |
+| `pairs[].before` | Photo before. Cropped to a 4 by 3 shape, the same as the photo after. | yes | a picture under /images/ with real alt text, shape 4:3 |
+| `pairs[].after` | Photo after. Cropped to a 4 by 3 shape, the same as the photo before. | yes | a picture under /images/ with real alt text, shape 4:3 |
+| `pairs[].caption` | Caption | no | up to 140 characters |
+
+**Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
+
+**Example:**
+
+```json
+{
+  "heading": "A short heading that names the change",
+  "intro": "A sentence that says what the photos show.",
+  "beforeWord": "Before",
+  "afterWord": "After",
+  "pairs": [
+    {
+      "before": {
+        "src": "/images/examples/window-light.jpg",
+        "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      },
+      "after": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
+      },
+      "caption": "A short line that says what changed in the first pair."
+    },
+    {
+      "before": {
+        "src": "/images/examples/candle-and-plate.jpg",
+        "alt": "Abstract still life: a candle in front of a plate, with a long soft shadow"
+      },
+      "after": {
+        "src": "/images/examples/bowl-and-lemons.jpg",
+        "alt": "Abstract still life: a shallow bowl with three lemons on a pale table"
+      },
+      "caption": "A short line that says what changed in the second pair."
+    }
+  ]
+}
+```
+
+## We're hiring (`hiring`)
+
+Open jobs: a headline, a line of text, a list of jobs with a title and a line each, and one button. Hide the section when nothing is open.
+
+**Where it can go:** anywhere, once.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `list` (default): One row per job, divided by soft lines. On wide screens the headline and the button sit beside the rows; on phones the button is under them.
+- `cards`: The jobs are cards, two across on wide screens and tablets and one across on phones, with the button under them.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Headline | yes | up to 80 characters |
+| `intro` | Paragraph | no | up to 300 characters |
+| `jobs` | Jobs | yes | 1 to 10 items |
+| `jobs[].title` | Name | yes | up to 80 characters |
+| `jobs[].detail` | Line under the name | no | up to 200 characters |
+| `action` | Button | no | button words up to 32 characters, a link, and optionally its look (button or link) |
+
+**Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
+
+**Example:**
+
+```json
+{
+  "heading": "A short headline that says you are hiring",
+  "intro": "One or two plain sentences about working here.",
+  "jobs": [
+    {
+      "title": "The name of the first job",
+      "detail": "A line with the hours, the place and what the work is."
+    },
+    {
+      "title": "The name of the second job",
+      "detail": "A line with the hours, the place and what the work is."
+    }
+  ],
+  "action": {
+    "label": "Ask about a job",
+    "href": "/contact"
+  }
+}
+```
+
+## Price list (`price-list`)
+
+A heading and a list of things with a price each, such as services, a menu or a price list. Each has a name, an optional line and a price.
+
+**Where it can go:** anywhere, up to 4 times.
+
+**Variants** (set with `variant`; the first is used when it is left out):
+
+- `list` (default): One column of rows: the name and its line on the left, the price on the right, with soft dividers. On wide screens the headline sits beside the rows.
+- `two-column`: The rows sit in two columns on wide screens and tablets, read down one and then the other, and in one column on phones.
+
+**Fields** (inside `content`):
+
+| Field | What it is | Required | Limits |
+| --- | --- | --- | --- |
+| `heading` | Headline | yes | up to 90 characters |
+| `intro` | Paragraph | no | up to 240 characters |
+| `items` | Items | yes | 1 to 30 items |
+| `items[].name` | Name | yes | up to 60 characters |
+| `items[].detail` | Line under the name | no | up to 140 characters |
+| `items[].price` | Price | yes | up to 24 characters |
+| `note` | Line at the end | no | up to 160 characters |
+
+**Motion:** Rises gently into place as it scrolls into view (it shows at once for visitors who prefer reduced motion).
+
+**Example:**
+
+```json
+{
+  "heading": "A short heading for the price list",
+  "intro": "A sentence that says what the prices cover.",
+  "items": [
+    {
+      "name": "A short name for the first thing",
+      "detail": "A line that says what is included.",
+      "price": "$00"
+    },
+    {
+      "name": "A short name for the second thing",
+      "price": "$00.00"
+    },
+    {
+      "name": "A short name for the third thing",
+      "detail": "A line that says what is included.",
+      "price": "from $00"
+    },
+    {
+      "name": "A longer name for the fourth thing, with one more detail",
+      "detail": "A line that says what is included, and what a visitor should know before asking.",
+      "price": "$000"
+    }
+  ],
+  "note": "A small line about the prices, such as what is extra."
+}
+```
+
 ## The top of the page (`page-hero`)
 
 The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
@@ -1378,10 +1586,10 @@ The top of an inner page: a small line above, the page headline and a short intr
 | `intro` | Introduction | no | up to 400 characters |
 | `introLink` | Link inside the introduction. Sits right after the introduction text; the words that follow it go in 'After the link'. | no | button words up to 80 characters, a link, and optionally its look (button or link) |
 | `introAfter` | After the link | no | up to 120 characters |
-| `cta` | Call button. A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `fallbackCta` | Button when try-it is not in the build | no | a group of fields |
-| `fallbackCta.label` | Button label | yes | up to 60 characters |
-| `fallbackCta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `cta` | Button. The address @booking means your booking link. A button that opens the editor to try shows only while that is turned on. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `fallbackCta` | Button when trying the editor is off | no | a group of fields |
+| `fallbackCta.label` | Button words | yes | up to 60 characters |
+| `fallbackCta.href` | Address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
 
 **Motion:** No entrance motion. The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25).
 
@@ -1409,11 +1617,11 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `heading` | Heading (single voice). Use this, or line 1 and line 2 for the two-voice heading. | no | up to 90 characters |
-| `line1` | Heading, line 1 (first voice) | no | up to 60 characters |
-| `line2` | Heading, line 2 (second voice) | no | up to 80 characters |
+| `heading` | Headline, one line. Use this, or the first and second lines below. | no | up to 90 characters |
+| `line1` | Headline, first line | no | up to 60 characters |
+| `line2` | Headline, second line | no | up to 80 characters |
 | `body` | Sentence under the heading | no | up to 240 characters |
-| `cta` | Button. @booking is the site's booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. The address @booking means your booking link. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `secondary` | Second link | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4); this section has none.
@@ -1451,24 +1659,24 @@ The home page's first screen: a small line, the two-voice headline, a short pitc
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the headline | yes | up to 80 characters |
-| `line1` | Headline, line 1 (first voice) | yes | up to 60 characters |
-| `line2` | Headline, line 2 (second voice) | yes | up to 60 characters |
+| `line1` | Headline, first line | yes | up to 60 characters |
+| `line2` | Headline, second line | yes | up to 60 characters |
 | `subhead` | Pitch under the headline | yes | up to 240 characters |
 | `priceLine` | Price line | yes | up to 100 characters |
-| `cta` | Main button. Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `link` | Link beside the button. @booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Main button. Opens the page so a visitor can try editing it. While that is turned off, the link beside it is the main button. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `link` | Link beside the button. The address @booking means your booking link. While trying the editor is off, this is the main button. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `credit` | Small credit | yes | up to 60 characters |
 | `picture` | The picture of the editor at work. All words in it are invented stand-ins for a made-up shop; never a real business. | yes | a group of fields |
 | `picture.ariaLabel` | What the picture shows, for screen readers | yes | up to 300 characters |
 | `picture.shop` | The stand-in shop's name | yes | up to 30 characters |
 | `picture.shopHeadline` | The shop's headline, before the edit | yes | up to 60 characters |
 | `picture.tapLabel` | Label on the tapped headline | yes | up to 20 characters |
-| `picture.tiles` | Tiles on the editor's sheet | yes | 3 to 3 items |
-| `picture.tiles[].label` | Tile name | yes | up to 20 characters |
+| `picture.tiles` | Buttons drawn in the picture | yes | 3 to 3 items |
+| `picture.tiles[].label` | Button name | yes | up to 20 characters |
 | `picture.typed` | The typed line (a visitor can type over it) | yes | up to 32 characters |
 | `picture.inputLabel` | Name of the field a visitor types in, for screen readers | yes | up to 80 characters |
-| `picture.chipFigure` | Chip, first line | yes | up to 30 characters |
-| `picture.chipText` | Chip, second line | yes | up to 40 characters |
+| `picture.chipFigure` | Small tag, first line | yes | up to 30 characters |
+| `picture.chipText` | Small tag, second line | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll.
 
@@ -1590,13 +1798,13 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `label` | Name of the band, for screen readers. The band has no visible heading; each door's own title carries the structure. | yes | up to 60 characters |
+| `label` | Name of this part, for screen readers. This part shows no heading of its own. | yes | up to 60 characters |
 | `doors` | Doors. One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones). | yes | 1 to 4 items |
 | `doors[].name` | Offer name | yes | up to 60 characters |
 | `doors[].line` | Line under the name | yes | up to 260 characters |
-| `doors[].button` | Button label | yes | up to 40 characters |
-| `doors[].href` | Button address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
-| `tryLink` | Link under the doors. Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `doors[].button` | Button words | yes | up to 40 characters |
+| `doors[].href` | Button address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
+| `tryLink` | Link under the doors. Optional. It opens the page so a visitor can try editing it, and shows only while that is turned on. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own door swing and one-moment-per-section motion (STYLE-GUIDE §9.4).
 
@@ -1642,16 +1850,16 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `videos` | The two videos | yes | 2 to 2 items |
-| `videos[].which` | Which video. The recording this entry shows. Huston Logic records them again when the demo changes. | yes | one of "phone", "computer" |
+| `videos[].which` | Which video. Which recording this shows. Huston Logic records them again when the editor changes. | yes | one of "phone", "computer" |
 | `videos[].videoLabel` | Name of the video, for screen readers | yes | up to 80 characters |
-| `videos[].posterAlt` | What the picture before Play shows (alt text) | yes | up to 200 characters |
+| `videos[].posterAlt` | What the picture before Play shows | yes | up to 200 characters |
 | `rowLabel` | Name of the sliding row, for screen readers | yes | up to 60 characters |
-| `stillAlt` | Alt text of each still, with {video}, {n}, {total} and {words} | yes | up to 120 characters |
-| `typedLabel` | Words before what a video types in the text version, with {typed} | yes | up to 40 characters |
+| `stillAlt` | What each still picture says, for screen readers. {video}, {n}, {total} and {words} fill in by themselves. | yes | up to 120 characters |
+| `typedLabel` | Words before what a video types. {typed} fills in by itself. | yes | up to 40 characters |
 | `line` | One line under both videos | yes | up to 160 characters |
 | `tryHeading` | Words over the steps | yes | up to 40 characters |
 | `steps` | The steps to try | yes | 1 to 5 items |
-| `steps[].link` | Step (a link into the demo). An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `steps[].link` | Step to try. An address like /?try-it=headline opens the editor to try at that screen. While that is turned off, the step is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `readLabel` | Words that open the text version of the videos' words | yes | up to 40 characters |
 | `example` | The before-and-after picture. One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in "Sentence that reads the whole picture". | no | a group of fields |
 | `example.ariaLabel` | Sentence that reads the whole picture, for screen readers | yes | up to 400 characters |
@@ -1664,7 +1872,7 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `example.afterLine` | Line on the second page | yes | up to 60 characters |
 | `example.accessibilityCheck` | First check | yes | up to 40 characters |
 | `example.securityCheck` | Second check | yes | up to 40 characters |
-| `example.liveChip` | Chip when the change is live | yes | up to 20 characters |
+| `example.liveChip` | Tag when the change is live | yes | up to 20 characters |
 | `example.note` | Small line under the picture | yes | up to 80 characters |
 
 **Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.
@@ -1744,10 +1952,10 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `eyebrow` | Small line above the heading | yes | up to 60 characters |
-| `line1` | Heading, line 1 (first voice) | yes | up to 80 characters |
-| `line2` | Heading, line 2 (second voice) | yes | up to 80 characters |
+| `line1` | Headline, first line | yes | up to 80 characters |
+| `line2` | Headline, second line | yes | up to 80 characters |
 | `body` | Paragraph | yes | up to 600 characters |
-| `stops` | The checks, in order. The last stop usually has no line: the rust dot rests there. | yes | 2 to 10 items |
+| `stops` | The checks, in order. The last one usually has no line under it: the dot rests there. | yes | 2 to 10 items |
 | `stops[].title` | Title | yes | up to 60 characters |
 | `stops[].line` | Line under the title | no | up to 100 characters |
 | `callout` | Callout | yes | up to 200 characters |
@@ -1912,8 +2120,8 @@ A heading, a line, a link to all the sample sites and, for each sample, its pict
 | `heading` | Headline | yes | up to 80 characters |
 | `line` | Line under the heading | yes | up to 200 characters |
 | `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `items` | Sample sites. The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews). | yes | 2 to 6 items |
-| `items[].name` | Business name | yes | up to 60 characters |
+| `items` | Samples. Each picture goes with the sample's address. Huston Logic makes the pictures. | yes | 2 to 8 items |
+| `items[].name` | Name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
 | `items[].href` | Sample site | yes | a link (see Page rules) |
 
@@ -1962,8 +2170,8 @@ The booking column (the scheduler button, with a drawing of the note's path besi
 | --- | --- | --- | --- |
 | `heading` | Booking heading | yes | up to 60 characters |
 | `body` | Booking sentence | yes | up to 240 characters |
-| `buttonLabel` | Booking button label | yes | up to 40 characters |
-| `unsetNote` | Note shown until a booking link is set. Only ever seen while the site has no scheduler link; it fails the launch check on purpose. | yes | up to 80 characters |
+| `buttonLabel` | Booking button words | yes | up to 40 characters |
+| `unsetNote` | Note shown until a booking link is set. Seen only while there is no booking link yet. | yes | up to 80 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4): the form has no entrance, the path drawing plays once.
 
@@ -2030,7 +2238,7 @@ The privacy statement: one paragraph that ends with the site's email address, th
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `body` | Statement. It runs on into the site's email address, so end it with the words that lead there. | yes | up to 1600 characters |
-| `lastUpdated` | Last-updated line | yes | up to 60 characters |
+| `lastUpdated` | Last updated line | yes | up to 60 characters |
 
 **Motion:** No entrance motion. Plain text with no motion of its own (STYLE-GUIDE §9.4); it shows at once.
 
@@ -2101,11 +2309,11 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `width` | Line length of the paragraph | yes | one of "intro", "measure" |
-| `body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | yes | up to 800 characters |
+| `body` | Paragraph. The step names fill in by themselves. | yes | up to 800 characters |
 | `inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `afterLink` | After the link | no | up to 40 characters |
 | `more` | Link under the paragraph | no | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `cta` | Call button. A button under the paragraph; @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. A button under the paragraph; the address @booking means your booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2179,10 +2387,10 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 90 characters |
 | `divider` | Fading line above the heading | no | yes or no |
-| `intro` | Sentence above the list. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 300 characters |
+| `intro` | Sentence above the list. The step names fill in by themselves. | no | up to 300 characters |
 | `items` | List items | yes | 1 to 12 items |
 | `items[].text` | Words | yes | up to 700 characters |
-| `photoSlot` | Photo slot beside the list. The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows. | no | up to 60 characters |
+| `photoSlot` | Photo beside the list. A short code Huston Logic sets to choose the photo. It sits beside the list on a wide screen and above it on a phone. | no | up to 60 characters |
 | `quote` | Client quote under the list. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
@@ -2448,12 +2656,12 @@ A row of links to the sections further down the page, with the current one under
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `label` | Name of the navigation, for screen readers | yes | up to 40 characters |
+| `label` | Name of these links, for screen readers | yes | up to 40 characters |
 | `sticky` | Stays under the header while scrolling | no | yes or no |
 | `roomBelow` | Space below the links. Adds breathing room before the next section, for a section that starts right under the links. | no | yes or no |
 | `items` | Links | yes | 2 to 6 items |
 | `items[].label` | Link text | yes | up to 30 characters |
-| `items[].href` | Section address. A # and the anchor of a block further down this page, such as #websites. | yes | up to 40 characters |
+| `items[].href` | Section address. A # and the short name of a part further down this page, such as #websites. | yes | up to 40 characters |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); native scrolling is never touched.
 
@@ -2531,8 +2739,8 @@ The website offer in full: a heading and paragraphs beside a line drawing, what 
 | `details` | Details under the list | yes | 1 to 4 items |
 | `details[].text` | Paragraph | yes | up to 600 characters |
 | `cta` | Button | yes | a group of fields |
-| `cta.label` | Button label | yes | up to 40 characters |
-| `cta.href` | Address. Written as /contact?topic=website; the contact form reads the topic. | yes | up to 80 characters |
+| `cta.label` | Button words | yes | up to 40 characters |
+| `cta.href` | Address. Written as /contact?topic=website, so the contact form knows what it is about. | yes | up to 80 characters |
 | `samples` | Link under the button. Optional: a text link under the button, such as the sample sites. | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the drawing is drawn once in view.
@@ -2624,7 +2832,7 @@ A heading and three columns, one per step of the framework, each with a dotted l
 | `heading` | Heading | yes | up to 60 characters |
 | `divider` | Fading line above the heading | no | yes or no |
 | `groups` | Columns | yes | 1 to 3 items |
-| `groups[].label` | Column heading. Framework words ({scope}, {shape}, {ship}) are filled in from the site settings. | yes | up to 40 characters |
+| `groups[].label` | Column heading. The step names fill in by themselves. | yes | up to 40 characters |
 | `groups[].items` | Items | yes | 1 to 4 items |
 | `groups[].items[].text` | Item | yes | up to 200 characters |
 | `quote` | Client quote under the columns. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
@@ -2700,14 +2908,14 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Section heading | yes | up to 60 characters |
-| `phasesHeading` | Heading over each Scoped, Shaped, Shipped strip (the step names fill in) | yes | up to 60 characters |
+| `phasesHeading` | Heading over the three steps. The step names fill in by themselves. | yes | up to 60 characters |
 | `studies` | Case studies | yes | 1 to 4 items |
-| `studies[].id` | Which project (its address on the page and the Home links) | yes | one of "hideout-fitness", "irvine-family-counseling" |
+| `studies[].id` | Which project | yes | one of "hideout-fitness", "irvine-family-counseling" |
 | `studies[].heading` | Title | yes | up to 120 characters |
 | `studies[].client` | Client name | yes | up to 60 characters |
 | `studies[].meta` | Tags under the client name | yes | 1 to 5 items |
 | `studies[].meta[].text` | Tag | yes | up to 60 characters |
-| `studies[].testimonialId` | The client's quote (its file name in the testimonials collection) | yes | up to 40 characters |
+| `studies[].testimonialId` | Which client quote | yes | up to 40 characters |
 | `studies[].quoteHeading` | Heading above the quote | yes | up to 40 characters |
 | `studies[].screenshots` | Screenshots | yes | 1 to 2 items |
 | `studies[].screenshots[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
@@ -2723,7 +2931,7 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `studies[].results` | Results | yes | 1 to 6 items |
 | `studies[].results[].text` | Result | yes | up to 300 characters |
 | `small` | The short project under the case studies | yes | a group of fields |
-| `small.id` | Its address on the page | yes | up to 40 characters |
+| `small.id` | Short name in the page address | yes | up to 40 characters |
 | `small.heading` | Title | yes | up to 80 characters |
 | `small.tag` | Tag | yes | up to 60 characters |
 | `small.description` | Description | yes | up to 300 characters |
@@ -2833,7 +3041,7 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 }
 ```
 
-## Sample sites (`demos-index`)
+## The list of sample sites (`demos-index`)
 
 A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 
@@ -2848,8 +3056,8 @@ A heading and, for each sample site (docs/demos.md): its name, the trade it is m
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `items` | Sample sites | yes | 1 to 8 items |
-| `items[].name` | Business name | yes | up to 60 characters |
+| `items` | Samples | yes | 1 to 8 items |
+| `items[].name` | Name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
 | `items[].blurb` | One sentence | yes | up to 200 characters |
 | `items[].see` | See the site | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
@@ -2882,7 +3090,7 @@ A heading and, for each sample site (docs/demos.md): its name, the trade it is m
 
 ## Sample-site ribbon (`demo-ribbon`)
 
-The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page and, where the demo is on, to editing this page. The name comes from the sample site's own details (src/content/demos/). Every sample site opens with it.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
@@ -2894,16 +3102,13 @@ The slim band at the very top of a sample site. It says the site is a sample by 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | The made-up business's name | yes | up to 60 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks; the ribbon is a notice, not a section.
 
 **Example:**
 
 ```json
-{
-  "name": "Example Business"
-}
+{}
 ```
 
 ## Sample form (`demo-form`)
@@ -2973,9 +3178,8 @@ The sample therapist's header: the practice name, the full license line and one 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `action` | Call link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Call button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -2983,7 +3187,6 @@ The sample therapist's header: the practice name, the full license line and one 
 
 ```json
 {
-  "name": "Example Couples Therapy",
   "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
   "action": {
     "label": "Book a free 15-minute call",
@@ -3007,10 +3210,10 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 160 characters |
-| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 120 characters |
-| `image` | Photo: a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
+| `intro` | Words under the headline | yes | up to 160 characters |
+| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 120 characters |
+| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3043,7 +3246,8 @@ A heading and four or five short moments couples will recognize, set as lines be
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `items` | Moments | yes | 3 to 6 items, each up to 140 characters |
+| `items` | Moments | yes | 3 to 6 items |
+| `items[].text` | Moment | yes | up to 140 characters |
 | `closing` | Closing line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3054,9 +3258,15 @@ A heading and four or five short moments couples will recognize, set as lines be
 {
   "heading": "Sound familiar?",
   "items": [
-    "It starts with the dishwasher.",
-    "It ends with one of you leaving the room.",
-    "Nobody wins."
+    {
+      "text": "It starts with the dishwasher."
+    },
+    {
+      "text": "It ends with one of you leaving the room."
+    },
+    {
+      "text": "Nobody wins."
+    }
   ],
   "closing": "You have had this fight enough times to know all the lines."
 }
@@ -3077,8 +3287,9 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
-| `image` | Photo: a plant on a sunlit sill | no | a picture under /images/ with real alt text, shape 4:5 |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items |
+| `paragraphs[].text` | Paragraph | yes | up to 420 characters |
+| `image` | Photo beside the letter | no | a picture under /images/ with real alt text, shape 4:5 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3088,7 +3299,9 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 {
   "heading": "If you're the one who got sent this link",
   "paragraphs": [
-    "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+    {
+      "text": "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+    }
   ]
 }
 ```
@@ -3109,10 +3322,10 @@ How it works as three steps in order, each with its length in oversized serif fi
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `steps` | Steps | yes | 2 to 4 items |
-| `steps[].length` | Length (such as 15 min) | yes | up to 16 characters |
+| `steps[].length` | Length. Such as 15 min. | yes | up to 16 characters |
 | `steps[].title` | Title | yes | up to 60 characters |
 | `steps[].text` | Words | yes | up to 360 characters |
-| `image` | Photo: two cups | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of cups | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3151,8 +3364,9 @@ A short first-person introduction by the therapist beside a designed initials bl
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `initials` | Initials in the portrait block | yes | up to 3 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 4 items, each up to 460 characters |
+| `initials` | Initials | yes | up to 3 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 4 items |
+| `paragraphs[].text` | Paragraph | yes | up to 460 characters |
 | `credential` | License line | yes | up to 120 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3164,7 +3378,9 @@ A short first-person introduction by the therapist beside a designed initials bl
   "heading": "Hi, I'm a sample therapist.",
   "initials": "ST",
   "paragraphs": [
-    "I work with couples only."
+    {
+      "text": "I work with couples only."
+    }
   ],
   "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
 }
@@ -3172,7 +3388,7 @@ A short first-person introduction by the therapist beside a designed initials bl
 
 ## Couples therapy fees (`therapy-fees`)
 
-What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3186,10 +3402,11 @@ What sessions cost, as a few oversized numbers with their labels, followed by pl
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `rows` | Fees | yes | 1 to 4 items |
-| `rows[].amount` | Amount (such as $340) | yes | up to 12 characters |
+| `rows[].price` | Price. Such as $340. | yes | up to 12 characters |
 | `rows[].label` | What it is for | yes | up to 60 characters |
-| `rows[].detail` | Detail | yes | up to 80 characters |
-| `paragraphs` | Paragraphs | yes | 1 to 5 items, each up to 420 characters |
+| `rows[].detail` | Details | yes | up to 80 characters |
+| `paragraphs` | Paragraphs | yes | 1 to 5 items |
+| `paragraphs[].text` | Paragraph | yes | up to 420 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3200,13 +3417,15 @@ What sessions cost, as a few oversized numbers with their labels, followed by pl
   "heading": "What it costs",
   "rows": [
     {
-      "amount": "$100",
+      "price": "$100",
       "label": "A sample session",
       "detail": "50 minutes"
     }
   ],
   "paragraphs": [
-    "These numbers are made up."
+    {
+      "text": "These numbers are made up."
+    }
   ]
 }
 ```
@@ -3248,7 +3467,7 @@ A heading and a handful of questions that open to show their answers. Works with
 
 ## Couples therapy contact (`therapy-contact`)
 
-The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3266,7 +3485,7 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `hoursHeading` | Words above the office hours | yes | up to 40 characters |
 | `formHeading` | Form heading | yes | up to 60 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
@@ -3276,9 +3495,10 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `image` | Photo: a quiet path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
+| `image` | Photo of a path through trees | no | a picture under /images/ with real alt text, shape 16:9 |
 | `nextHeading` | Heading for the next steps | yes | up to 40 characters |
-| `next` | What happens next | yes | 2 to 5 items, each up to 240 characters |
+| `next` | What happens next | yes | 2 to 5 items |
+| `next[].text` | Step | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3288,10 +3508,7 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 {
   "heading": "Book a free 15-minute call",
   "intro": "Either of you can book.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
+  "hoursHeading": "Office hours",
   "formHeading": "Or ask me to call you",
   "fields": [
     {
@@ -3310,15 +3527,19 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
   "successBody": "Within one business day.",
   "nextHeading": "What happens next",
   "next": [
-    "I call you.",
-    "We talk for fifteen minutes."
+    {
+      "text": "I call you."
+    },
+    {
+      "text": "We talk for fifteen minutes."
+    }
   ]
 }
 ```
 
 ## Couples therapy footer (`therapy-footer`)
 
-The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3330,10 +3551,7 @@ The sample therapist's footer: the practice name, the license line, the city, th
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Practice name | yes | up to 60 characters |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `emergency` | Emergency notice | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3342,13 +3560,7 @@ The sample therapist's footer: the practice name, the license line, the city, th
 
 ```json
 {
-  "name": "Example Couples Therapy",
   "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-  "place": "Costa Mesa, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
 }
 ```
@@ -3367,9 +3579,8 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `action` | Booking link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `action` | Booking button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3377,7 +3588,6 @@ The sample studio's header: the name set in heavy type, the city and one link to
 
 ```json
 {
-  "name": "Example Strength",
   "place": "Small-group strength, Costa Mesa",
   "action": {
     "label": "Book a free first session",
@@ -3401,9 +3611,9 @@ The sample studio's opening: a full-width photo of the barbell with the headline
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 100 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `action` | The one action | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 120 characters |
+| `intro` | Words under the headline | yes | up to 200 characters |
+| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 120 characters |
 | `image` | Photo behind the headline | no | a picture under /images/ with real alt text, shape 16:9 |
 | `facts` | Big numbers | yes | 2 to 3 items |
 | `facts[].number` | Number | yes | up to 6 characters |
@@ -3451,12 +3661,12 @@ The week's class times as a real table (days across, times down) drawn as a whit
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `legendLabel` | Words above the key | yes | up to 80 characters |
-| `legend` | Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body | yes | 4 to 4 items |
+| `legend` | Class types. Keep this order: Foundations, Squat, Press and Hinge and Pull, Full body. | yes | 4 to 4 items |
 | `legend[].text` | Name in the key | yes | up to 24 characters |
-| `caption` | Table caption (read aloud, shown above the table) | yes | up to 120 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
+| `caption` | Words above the table | yes | up to 120 characters |
+| `hint` | Hint for phones | yes | up to 60 characters |
 | `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 7 items |
+| `days` | Day columns | yes | 2 to 6 items |
 | `days[].text` | Day | yes | up to 12 characters |
 | `rows` | Time rows | yes | 1 to 8 items |
 | `rows[].time` | Start time | yes | up to 12 characters |
@@ -3522,14 +3732,14 @@ Photo slots of the room, in this order: the racks, the chalk, the stacked plates
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.
+- `default` (default): Tall photos in a hard-edged grid on a wide screen, stacked on a phone.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `photos` | Photos | yes | 3 to 3 items |
+| `photos` | Photos | yes | 3 to 6 items |
 | `photos[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:5 |
 | `photos[].caption` | Caption | yes | up to 80 characters |
 
@@ -3637,10 +3847,10 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `coaches` | Coaches | yes | 1 to 4 items |
+| `coaches` | Coaches | yes | 1 to 6 items |
 | `coaches[].initials` | Initials | yes | up to 3 characters |
 | `coaches[].name` | Name | yes | up to 40 characters |
-| `coaches[].line` | One line, in their words | yes | up to 200 characters |
+| `coaches[].line` | In their words | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3661,7 +3871,7 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 
 ## Strength studio prices (`fitness-prices`)
 
-What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
+What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3674,11 +3884,11 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `plans` | Plans | yes | 1 to 3 items |
+| `plans` | Plans | yes | 1 to 6 items |
 | `plans[].name` | Plan name | yes | up to 40 characters |
-| `plans[].amount` | Amount (such as $99) | yes | up to 8 characters |
+| `plans[].price` | Price. Such as $99. | yes | up to 8 characters |
 | `plans[].per` | Per what | yes | up to 24 characters |
-| `plans[].detail` | Detail | yes | up to 160 characters |
+| `plans[].detail` | Details | yes | up to 160 characters |
 | `note` | Words under the prices | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3691,7 +3901,7 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
   "plans": [
     {
       "name": "A sample plan",
-      "amount": "$100",
+      "price": "$100",
       "per": "a month",
       "detail": "Made up."
     }
@@ -3700,9 +3910,9 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
 }
 ```
 
-## Strength studio what to bring and parking (`fitness-visit`)
+## Strength studio what to bring, parking and hours (`fitness-visit`)
 
-Two plain columns: what to bring to a first session, and where to park and how to find the door.
+Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3720,6 +3930,7 @@ Two plain columns: what to bring to a first session, and where to park and how t
 | `parkHeading` | Heading for parking | yes | up to 40 characters |
 | `parking` | Parking and finding us | yes | 1 to 5 items |
 | `parking[].text` | Line | yes | up to 200 characters |
+| `hoursHeading` | Heading for the hours | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3741,13 +3952,14 @@ Two plain columns: what to bring to a first session, and where to park and how t
     {
       "text": "Free lot behind the building."
     }
-  ]
+  ],
+  "hoursHeading": "Hours"
 }
 ```
 
 ## Strength studio questions (`fitness-questions`)
 
-Five questions a nervous first-timer asks, each opening to a short plain answer.
+Questions a nervous first-timer asks, each opening to a short plain answer.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3790,7 +4002,7 @@ Five questions a nervous first-timer asks, each opening to a short plain answer.
 
 ## Strength studio booking (`fitness-book`)
 
-The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
+The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3808,8 +4020,6 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `formHeading` | Form heading | yes | up to 60 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
@@ -3828,14 +4038,6 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 {
   "heading": "Book a free first session",
   "intro": "Tell us when.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
   "formHeading": "Pick a time",
   "fields": [
     {
@@ -3857,7 +4059,7 @@ The one place to book: a heading, a few lines, the studio phone number and a sho
 
 ## Strength studio footer (`fitness-footer`)
 
-The sample studio's footer: the name, the city, the phone number and one health line.
+The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -3869,9 +4071,6 @@ The sample studio's footer: the name, the city, the phone number and one health 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `health` | Health line | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -3880,12 +4079,6 @@ The sample studio's footer: the name, the city, the phone number and one health 
 
 ```json
 {
-  "name": "Example Strength",
-  "place": "Costa Mesa, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "health": "Check with your doctor before you start something new."
 }
 ```
@@ -3904,12 +4097,8 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Business name | yes | up to 60 characters |
-| `place` | Place line | yes | up to 60 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3917,12 +4106,7 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 
 ```json
 {
-  "name": "Example Floors and Remodeling",
   "place": "Showroom in Example City",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "action": {
     "label": "Book a free in-home estimate",
     "href": "/demos/home-services#estimate"
@@ -3946,9 +4130,9 @@ The top of the page: the headline, a short promise, the one button and a large p
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 110 characters |
 | `intro` | Words under the headline | yes | up to 300 characters |
-| `action` | Estimate button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `note` | Small line by the button | yes | up to 120 characters |
-| `image` | Kitchen photo | no | a picture under /images/ with real alt text, shape 3:2 |
+| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `note` | Words by the button | yes | up to 120 characters |
+| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2 |
 
 **Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
@@ -3980,7 +4164,7 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `text` | Words under the heading | yes | up to 420 characters |
 | `legend` | Question above the choices | yes | up to 80 characters |
@@ -3988,13 +4172,13 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 | `panels[].label` | Name of the work | yes | up to 20 characters |
 | `panels[].blurb` | One line about the work | yes | up to 110 characters |
 | `panels[].text` | Words about how it is priced | yes | up to 300 characters |
-| `panels[].rowsHeading` | Table label | yes | up to 60 characters |
-| `panels[].rows` | Price ranges | yes | 2 to 6 items |
+| `panels[].rowsHeading` | Heading over the prices | yes | up to 60 characters |
+| `panels[].rows` | Prices | yes | 2 to 6 items |
 | `panels[].rows[].item` | What it is | yes | up to 70 characters |
-| `panels[].rows[].range` | Typical range | yes | up to 40 characters |
+| `panels[].rows[].price` | Price | yes | up to 40 characters |
 | `panels[].rows[].time` | Typical time | yes | up to 40 characters |
-| `panels[].footnote` | Line under the table | yes | up to 220 characters |
-| `panels[].action` | Estimate link | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `panels[].footnote` | Words under the prices | yes | up to 220 characters |
+| `panels[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `panels[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. A sample site plays its own CSS motion; the swap runs only when the visitor chooses.
@@ -4016,12 +4200,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Vinyl plank",
-          "range": "$5 to $9 per sq ft",
+          "price": "$5 to $9 per sq ft",
           "time": "2 to 3 days"
         },
         {
           "item": "Hardwood",
-          "range": "$9 to $16 per sq ft",
+          "price": "$9 to $16 per sq ft",
           "time": "3 to 5 days"
         }
       ],
@@ -4039,12 +4223,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Refresh",
-          "range": "$15,000 to $35,000",
+          "price": "$15,000 to $35,000",
           "time": "2 to 4 weeks"
         },
         {
           "item": "Full remodel",
-          "range": "$90,000 to $150,000",
+          "price": "$90,000 to $150,000",
           "time": "10 to 16 weeks"
         }
       ],
@@ -4062,12 +4246,12 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
       "rows": [
         {
           "item": "Tub to shower",
-          "range": "$8,000 to $16,000",
+          "price": "$8,000 to $16,000",
           "time": "1 to 2 weeks"
         },
         {
           "item": "Primary bath",
-          "range": "$30,000 to $60,000",
+          "price": "$30,000 to $60,000",
           "time": "4 to 8 weeks"
         }
       ],
@@ -4083,7 +4267,7 @@ What things cost, as one chooser. Three choices (floors, kitchens, baths) sit ab
 
 ## Home services detail mosaic (`home-services-gallery`)
 
-A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
+A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4096,7 +4280,7 @@ A close-up mosaic of four photographed details (hardware, tile, a floor, a vanit
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `items` | Details | yes | 4 to 4 items |
+| `items` | Photos | yes | 4 to 6 items |
 | `items[].caption` | Caption | yes | up to 50 characters |
 | `items[].image` | Photo | no | a picture under /images/ with real alt text, shape 1:1 |
 
@@ -4138,7 +4322,7 @@ How a job goes, in order, from the estimate to the final walkthrough: numbered s
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `steps` | Steps | yes | 3 to 7 items |
 | `steps[].title` | Title | yes | up to 50 characters |
@@ -4187,16 +4371,13 @@ The showroom: a wide photo of the sample board, the place and the weekly hours a
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `text` | Words | yes | up to 400 characters |
-| `place` | Place line | yes | up to 80 characters |
-| `hoursHeading` | Hours label | yes | up to 40 characters |
-| `hours` | Hours | yes | 2 to 7 items |
-| `hours[].days` | Days | yes | up to 30 characters |
-| `hours[].times` | Times | yes | up to 30 characters |
-| `note` | Line under the hours | yes | up to 200 characters |
-| `image` | Photo: the sample board | no | a picture under /images/ with real alt text, shape 16:9 |
+| `place` | Where the showroom is | yes | up to 80 characters |
+| `hoursHeading` | Heading over the hours | yes | up to 40 characters |
+| `note` | Words under the hours | yes | up to 200 characters |
+| `image` | Photo of the sample board | no | a picture under /images/ with real alt text, shape 16:9 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4209,16 +4390,6 @@ The showroom: a wide photo of the sample board, the place and the weekly hours a
   "text": "Walk the floor and bring a photo of your room.",
   "place": "In Example City, California",
   "hoursHeading": "Showroom hours",
-  "hours": [
-    {
-      "days": "Monday to Friday",
-      "times": "9 am to 5:30 pm"
-    },
-    {
-      "days": "Saturday",
-      "times": "10 am to 3 pm"
-    }
-  ],
   "note": "Estimates happen at your home, not here."
 }
 ```
@@ -4237,7 +4408,7 @@ A slim band that states the license and insurance line in full, with one plain s
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `line` | License and insurance line | yes | up to 90 characters |
+| `line` | License and insurance | yes | up to 90 characters |
 | `text` | Words | yes | up to 260 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4265,12 +4436,12 @@ The warranty in plain words: a heading, a few short paragraphs and a row of thre
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `eyebrow` | Small label | yes | up to 40 characters |
+| `eyebrow` | Small heading | yes | up to 40 characters |
 | `heading` | Heading | yes | up to 80 characters |
 | `paragraphs` | Paragraphs | yes | 1 to 3 items |
 | `paragraphs[].text` | Paragraph | yes | up to 360 characters |
 | `facts` | Facts | yes | 3 to 3 items |
-| `facts[].figure` | Short figure | yes | up to 20 characters |
+| `facts[].figure` | Figure | yes | up to 20 characters |
 | `facts[].label` | What it covers | yes | up to 70 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4354,9 +4525,6 @@ The one action: a heading, a few words and a short estimate form that sends noth
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
 | `intro` | Words under the heading | yes | up to 300 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
 | `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
@@ -4365,9 +4533,9 @@ The one action: a heading, a few words and a short estimate form that sends noth
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `nextHeading` | Heading for what happens next | yes | up to 60 characters |
+| `nextHeading` | Heading over the next steps | yes | up to 60 characters |
 | `next` | What happens next | yes | 2 to 4 items |
-| `next[].text` | Step | yes | up to 200 characters |
+| `next[].text` | Words | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4377,10 +4545,6 @@ The one action: a heading, a few words and a short estimate form that sends noth
 {
   "heading": "Book a free in-home estimate",
   "intro": "Tell us a little and we'll call to set a time.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "fields": [
     {
       "label": "Your name",
@@ -4422,13 +4586,9 @@ The sample showroom's footer: the name, the place, the phone number, the license
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Business name | yes | up to 60 characters |
-| `place` | Place line | yes | up to 80 characters |
-| `phone` | Phone number | yes | a group of fields |
-| `phone.label` | Number as shown | yes | up to 24 characters |
-| `phone.href` | Phone link (tel:) | yes | up to 32 characters |
-| `license` | License line | yes | up to 90 characters |
-| `note` | Note | yes | up to 200 characters |
+| `place` | Where the showroom is | yes | up to 80 characters |
+| `license` | License | yes | up to 90 characters |
+| `note` | Words at the bottom | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4436,12 +4596,7 @@ The sample showroom's footer: the name, the place, the phone number, the license
 
 ```json
 {
-  "name": "Example Floors and Remodeling",
   "place": "Showroom in Example City, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "license": "Licensed and insured, CSLB 000000 (sample)",
   "note": "Written quotes. No surprises."
 }
@@ -4461,10 +4616,9 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Firm name | yes | up to 40 characters |
-| `line` | Line under the name | yes | up to 80 characters |
-| `sheet` | Sheet note | yes | up to 40 characters |
-| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `line` | Words under the name | yes | up to 80 characters |
+| `sheet` | Note on the sheet | yes | up to 40 characters |
+| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4472,7 +4626,6 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 
 ```json
 {
-  "name": "Example Civil",
   "line": "Civil engineering for small sites",
   "sheet": "SHEET C-0 / INDEX",
   "action": {
@@ -4497,16 +4650,17 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `action` | The one action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `note` | Words under the action | yes | up to 140 characters |
-| `planTitle` | Drawing title (on the plan) | yes | up to 24 characters |
-| `planPad` | Pad note (on the plan) | yes | up to 24 characters |
-| `planLength` | Dimension (on the plan) | yes | up to 16 characters |
-| `planRevision` | Revision note (the redline) | yes | up to 16 characters |
-| `titleBlock` | Title block cells | yes | 2 to 6 items |
-| `titleBlock[].label` | Small label | yes | up to 24 characters |
-| `titleBlock[].value` | Value | yes | up to 48 characters |
+| `intro` | Words under the headline | yes | up to 200 characters |
+| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `note` | Words under the button | yes | up to 140 characters |
+| `planTitle` | Drawing title on the plan | yes | up to 24 characters |
+| `planPad` | Height note on the plan | yes | up to 24 characters |
+| `planLength` | Length on the plan | yes | up to 16 characters |
+| `planRevision` | Red note on the plan | yes | up to 16 characters |
+| `preparedLabel` | Words over the firm's name | yes | up to 24 characters |
+| `titleBlock` | Facts in the drawing's corner | yes | 1 to 5 items |
+| `titleBlock[].label` | Small heading | yes | up to 24 characters |
+| `titleBlock[].value` | Words | yes | up to 48 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4525,11 +4679,8 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
   "planPad": "PAD EL 112.0",
   "planLength": "182.40 ft",
   "planRevision": "REV 1",
+  "preparedLabel": "Prepared by",
   "titleBlock": [
-    {
-      "label": "Prepared by",
-      "value": "Example Civil"
-    },
     {
       "label": "Stamped by",
       "value": "PE, C 00000 (sample)"
@@ -4552,8 +4703,8 @@ A full-width photo of a graded site between the opening and the first section, f
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `image` | Photo: graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of graded lots from above | no | a picture under /images/ with real alt text, shape 16:9 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4579,15 +4730,15 @@ A real table of what the sample engineer delivers: each deliverable with a sheet
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
-| `caption` | Table caption (what the timelines mean) | yes | up to 260 characters |
+| `caption` | Words under the table | yes | up to 260 characters |
 | `deliverableHead` | First column title | yes | up to 24 characters |
 | `coversHead` | Second column title | yes | up to 24 characters |
 | `timelineHead` | Third column title | yes | up to 24 characters |
-| `rows` | Deliverables | yes | 2 to 8 items |
-| `rows[].code` | Sheet code | yes | up to 8 characters |
-| `rows[].name` | Deliverable | yes | up to 60 characters |
+| `rows` | Services | yes | 2 to 8 items |
+| `rows[].code` | Sheet number | yes | up to 8 characters |
+| `rows[].name` | Service | yes | up to 60 characters |
 | `rows[].covers` | What it covers | yes | up to 160 characters |
 | `rows[].timeline` | Typical timeline | yes | up to 28 characters |
 
@@ -4634,16 +4785,16 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `steps` | Sheets | yes | 2 to 6 items |
+| `steps` | Steps | yes | 2 to 6 items |
 | `steps[].code` | Sheet number | yes | up to 8 characters |
 | `steps[].title` | Title | yes | up to 50 characters |
 | `steps[].text` | Words | yes | up to 260 characters |
 | `steps[].timing` | Typical time | yes | up to 40 characters |
-| `image` | Photo: survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of survey stakes | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4686,11 +4837,11 @@ A short list of made-up sample projects as ruled rows: the size, the type, the c
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 160 characters |
-| `image` | Photo: a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of a drainage channel | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 | `projects` | Projects | yes | 2 to 6 items |
 | `projects[].type` | Type of project | yes | up to 60 characters |
 | `projects[].size` | Size | yes | up to 24 characters |
@@ -4738,7 +4889,7 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `initials` | Initials in the block | yes | up to 3 characters |
 | `name` | Engineer's name | yes | up to 60 characters |
@@ -4779,14 +4930,14 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `items` | Things to send | yes | 2 to 10 items |
-| `items[].text` | Item | yes | up to 140 characters |
+| `items[].text` | Words | yes | up to 140 characters |
 | `note` | Closing note | yes | up to 220 characters |
-| `image` | Photo: drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
-| `photoLog` | Photo-log label | yes | up to 40 characters |
+| `image` | Photo of drawings on a table | no | a picture under /images/ with real alt text, shape 4:3 |
+| `photoLog` | Caption under the photo | yes | up to 40 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4812,7 +4963,7 @@ A plain checklist of what to send for a proposal, with a closing note and a phot
 
 ## Civil engineering proposal request (`engineering-proposal`)
 
-The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4828,10 +4979,10 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `sheet` | Sheet code | yes | up to 8 characters |
+| `sheet` | Sheet number | yes | up to 8 characters |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `hoursHeading` | Heading over the office hours | yes | up to 40 characters |
 | `fields` | Form fields | yes | 1 to 8 items |
 | `fields[].label` | Label | yes | up to 60 characters |
 | `fields[].type` | Kind of answer | yes | one of "name", "text", "email", "tel", "long", "yesno" |
@@ -4840,7 +4991,7 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
 | `submitLabel` | Button | yes | up to 40 characters |
 | `successTitle` | Success heading | yes | up to 90 characters |
 | `successBody` | Success words | yes | up to 240 characters |
-| `nextHeading` | Heading for what happens next | yes | up to 40 characters |
+| `nextHeading` | Heading over the next steps | yes | up to 40 characters |
 | `next` | What happens next | yes | 1 to 4 items |
 | `next[].text` | Step | yes | up to 200 characters |
 
@@ -4853,10 +5004,7 @@ The one place to ask: a heading, a tap-to-call number, a short form that sends n
   "sheet": "C-6",
   "heading": "Request a proposal",
   "intro": "Tell me about the project.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
+  "hoursHeading": "Office hours",
   "fields": [
     {
       "label": "Name",
@@ -4895,11 +5043,7 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Firm name | yes | up to 40 characters |
 | `license` | License line | yes | up to 100 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Closing line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -4908,24 +5052,14 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 ```json
 {
-  "name": "Example Civil",
   "license": "Sample Engineer, PE, C 00000 (sample)",
-  "place": "Santa Ana, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
   "note": "Sample site. No real firm."
 }
 ```
 
 ## Print studio header (`workshops-header`)
 
-The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -4937,11 +5071,9 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `book` | Booking link | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `place` | Words under the name | yes | up to 60 characters |
+| `book` | Booking button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `gift` | Gift certificate link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4949,7 +5081,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
 
 ```json
 {
-  "name": "Example Studio",
   "place": "Print workshops, Laguna Beach",
   "book": {
     "label": "Book a class",
@@ -4958,10 +5089,6 @@ The sample print studio's header: the name as a two-ink wordmark in type, the ci
   "gift": {
     "label": "Gift certificates",
     "href": "/demos/workshops#gift-certificates"
-  },
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
   }
 }
 ```
@@ -4981,12 +5108,12 @@ The sample print studio's first screen: a big pink field with the headline overp
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 80 characters |
-| `intro` | Sentence under the headline | yes | up to 240 characters |
-| `book` | Booking action | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `gift` | Gift certificate action | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `facts` | Plain facts | yes | 2 to 4 items |
+| `intro` | Words under the heading | yes | up to 240 characters |
+| `book` | First button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `facts` | Short facts | yes | 2 to 4 items |
 | `facts[].text` | Fact | yes | up to 60 characters |
-| `image` | Photo set into the pink field | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
 
@@ -5031,21 +5158,20 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
-| `lengthLabel` | Label: how long | yes | up to 16 characters |
-| `levelLabel` | Label: who it suits | yes | up to 16 characters |
-| `runsLabel` | Label: when it runs | yes | up to 16 characters |
+| `lengthLabel` | Words before how long | yes | up to 16 characters |
+| `levelLabel` | Words before who it suits | yes | up to 16 characters |
+| `runsLabel` | Words before when it runs | yes | up to 16 characters |
 | `perPerson` | Words after the price | yes | up to 20 characters |
-| `bookLabel` | Ticket link | yes | up to 30 characters |
-| `tickets` | Class tickets (the same four, in the same order, as the booking's classes) | yes | 2 to 4 items |
-| `tickets[].name` | Class name | yes | up to 40 characters |
-| `tickets[].make` | What you make | yes | up to 120 characters |
-| `tickets[].length` | How long | yes | up to 20 characters |
-| `tickets[].level` | Who it suits | yes | up to 50 characters |
+| `bookLabel` | Button on each class | yes | up to 30 characters |
+| `tickets` | Classes | yes | 2 to 6 items |
+| `tickets[].name` | Name | yes | up to 40 characters |
+| `tickets[].make` | Description | yes | up to 120 characters |
+| `tickets[].length` | How long it runs | yes | up to 20 characters |
+| `tickets[].level` | Who it is for | yes | up to 50 characters |
 | `tickets[].runs` | When it runs | yes | up to 60 characters |
-| `tickets[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
+| `tickets[].price` | Price. For one person. The booking adds it up. | yes | up to 12 characters |
 | `tickets[].image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
-| `groups` | Line about groups | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `groups` | Words about groups | yes | up to 200 characters |
 
 **Motion:** No entrance motion. The tickets only react to a hover or a press.
 
@@ -5067,7 +5193,7 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "2 hours",
       "level": "Anyone",
       "runs": "Saturdays, 10:00 am",
-      "price": 60
+      "price": "$60"
     },
     {
       "name": "Another class",
@@ -5075,14 +5201,10 @@ The four classes as tickets: a photo, the name, what you make, how long, who it 
       "length": "3 hours",
       "level": "Anyone",
       "runs": "Sundays, 1:30 pm",
-      "price": 70
+      "price": "$70"
     }
   ],
-  "groups": "Groups can book the whole studio.",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  }
+  "groups": "Groups can book the whole studio."
 }
 ```
 
@@ -5094,7 +5216,7 @@ The page's working center: the visitor picks a class, a day and a time (the next
 
 **Fixed anchor:** `#book-a-class` (links can point to it; it cannot be changed).
 
-**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.
+**Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5107,11 +5229,9 @@ The page's working center: the visitor picks a class, a day and a time (the next
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `classes` | Classes you can book | yes | 2 to 6 items |
 | `classes[].name` | Name | yes | up to 40 characters |
 | `classes[].length` | How long it runs | yes | up to 20 characters |
-| `classes[].price` | Price per person, in dollars | yes | a whole number from 1 to 500 |
 | `classes[].seats` | Seats in each class | yes | a whole number from 1 to 6 |
 | `classes[].make` | What you make | yes | up to 120 characters |
 | `classes[].sessions` | When it runs | yes | 1 to 6 items |
@@ -5197,15 +5317,10 @@ The page's working center: the visitor picks a class, a day and a time (the next
   "heading": "Book a class",
   "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
   "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "classes": [
     {
       "name": "Linocut Basics",
       "length": "2.5 hours",
-      "price": 68,
       "seats": 6,
       "make": "Carve a block and print an edition of ten cards.",
       "sessions": [
@@ -5226,7 +5341,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Letterpress Cards",
       "length": "3 hours",
-      "price": 85,
       "seats": 6,
       "make": "Set type by hand and print a dozen two-color cards.",
       "sessions": [
@@ -5243,7 +5357,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Screen-Print a Tote",
       "length": "2 hours",
-      "price": 55,
       "seats": 6,
       "make": "Print a two-color tote bag and take it home.",
       "sessions": [
@@ -5260,7 +5373,6 @@ The page's working center: the visitor picks a class, a day and a time (the next
     {
       "name": "Riso Zine Night",
       "length": "3 hours",
-      "price": 48,
       "seats": 6,
       "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
       "sessions": [
@@ -5366,7 +5478,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
 | `heading` | Heading | yes | up to 40 characters |
 | `intro` | Words under the heading | yes | up to 220 characters |
 | `noScript` | Words when JavaScript is off | yes | up to 200 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `amounts` | Amount choices (the Other chip comes after them) | yes | 3 to 3 items |
 | `amounts[].amount` | Dollars | yes | a whole number from 25 to 300 |
 | `words` | Words on the gift certificate screens | yes | a group of fields |
@@ -5428,10 +5539,6 @@ The second working flow: an amount (three chips or another amount from $25 to $3
   "heading": "Gift certificates",
   "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
   "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-  "phone": {
-    "label": "(949) 555-0124",
-    "href": "tel:+19495550124"
-  },
   "amounts": [
     {
       "amount": 50
@@ -5466,7 +5573,7 @@ The second working flow: an amount (three chips or another amount from $25 to $3
     "recipientError": "Please enter an email address, like name@example.com.",
     "previewHeading": "Your certificate",
     "certTitle": "Gift certificate",
-    "certGood": "Good for any class at Overprint Studio.",
+    "certGood": "Good for any class at our studio.",
     "certTo": "To",
     "certFrom": "From",
     "certToEmpty": "Someone lucky",
@@ -5513,8 +5620,8 @@ How a class goes, as four numbered steps (a real sequence), each with a short li
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `steps` | Steps | yes | 3 to 5 items |
-| `steps[].title` | Step name | yes | up to 40 characters |
-| `steps[].body` | What happens | yes | up to 240 characters |
+| `steps[].title` | Title | yes | up to 40 characters |
+| `steps[].body` | Description | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5561,9 +5668,9 @@ The studio: a wide photo of the room, a few lines about it, the two printers who
 | `teachersHeading` | Heading over the teachers | yes | up to 40 characters |
 | `teachers` | Teachers | yes | 1 to 3 items |
 | `teachers[].initials` | Initials | yes | up to 8 characters |
-| `teachers[].role` | What they teach | yes | up to 60 characters |
-| `teachers[].about` | A line about them | yes | up to 200 characters |
-| `notes` | Practical notes | yes | 1 to 3 items |
+| `teachers[].role` | Role | yes | up to 60 characters |
+| `teachers[].about` | Bio | yes | up to 200 characters |
+| `notes` | Good to know | yes | 1 to 3 items |
 | `notes[].title` | Title | yes | up to 40 characters |
 | `notes[].text` | Words | yes | up to 220 characters |
 
@@ -5637,7 +5744,7 @@ The questions people ask before they book (cancelling, groups, parking, what is 
 
 ## Print studio footer (`workshops-footer`)
 
-The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
+The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5649,11 +5756,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Studio name | yes | up to 40 characters |
-| `place` | City | yes | up to 60 characters |
-| `phone` | Phone number (label is the number, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `hours` | When the front desk is open | yes | up to 120 characters |
 | `top` | Link back to the top | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -5662,17 +5764,6 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 ```json
 {
-  "name": "Example Studio",
-  "place": "Laguna Beach, California",
-  "phone": {
-    "label": "(949) 555-0100",
-    "href": "tel:+19495550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
-  "hours": "Front desk open weekdays, 10 am to 6 pm.",
   "top": {
     "label": "Back to the top",
     "href": "/demos/workshops#top"
@@ -5682,7 +5773,7 @@ The sample studio's footer: the name, the city, the phone number, the email, whe
 
 ## Bakery header (`bakery-header`)
 
-The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
+The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5694,10 +5785,8 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Bakery name | yes | up to 40 characters |
 | `descriptor` | Words under the name | yes | up to 60 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `action` | Order-ahead link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `action` | Order button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5705,12 +5794,7 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 ```json
 {
-  "name": "Example Bakery",
   "descriptor": "Bakehouse and cafe, Fullerton",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "action": {
     "label": "Order ahead",
     "href": "/demos/bakery#order"
@@ -5720,11 +5804,11 @@ The sample bakery's header: a striped awning, the name painted as a shop sign wi
 
 ## Bakery opening (`bakery-hero`)
 
-The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.
+The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours on the page, two actions (today's bake and order ahead) and one photo of the pastry case.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
-**Needs JavaScript:** The open-now line is worked out in the browser from the hours table. Without JavaScript the hours sentence shows instead.
+**Needs JavaScript:** The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5735,12 +5819,11 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
-| `intro` | Sentence under the headline | yes | up to 200 characters |
-| `openText` | Open-now line; {close} becomes the closing time | yes | up to 60 characters |
-| `closedText` | Closed line; {day} becomes today, tomorrow or a weekday, {time} the opening time | yes | up to 80 characters |
-| `hours` | The hours in a sentence (shown before the page loads and under the open-now line) | yes | up to 140 characters |
-| `bakeAction` | First action (today's bake) | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `orderAction` | Second action (order ahead) | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `openText` | Words while open. {close} becomes the closing time. | yes | up to 60 characters |
+| `closedText` | Words while closed. {day} becomes today, tomorrow or a weekday, and {time} the opening time. | yes | up to 80 characters |
+| `bakeAction` | First button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `orderAction` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3 |
 
 **Motion:** No entrance motion. The hero plays a short entrance in the demo stylesheet; the open-now line appears after load without movement.
@@ -5753,7 +5836,6 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
   "intro": "Rye, morning buns and good coffee.",
   "openText": "Open now, until {close}",
   "closedText": "Closed now. Opens {day} at {time}",
-  "hours": "Open every day but Tuesday.",
   "bakeAction": {
     "label": "See today's bake",
     "href": "/demos/bakery#bake"
@@ -5784,17 +5866,17 @@ Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `intro` | Sentence under the heading | yes | up to 200 characters |
-| `hint` | Hint for small screens | yes | up to 60 characters |
-| `railLabel` | Name of the sideways-scrolling region (read aloud only) | yes | up to 80 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
+| `hint` | Words shown on a phone | yes | up to 60 characters |
+| `railLabel` | Words read aloud for the tickets | yes | up to 80 characters |
 | `laterLabel` | Words before the oven time | yes | up to 16 characters |
-| `outLabel` | Stamp on a bake that is out | yes | up to 24 characters |
-| `tickets` | Tickets, in oven order | yes | 3 to 8 items |
-| `tickets[].time` | Oven time, such as 10:30 am | yes | up to 10 characters |
-| `tickets[].name` | What it is | yes | up to 40 characters |
-| `tickets[].note` | A few words about it | yes | up to 60 characters |
-| `tickets[].amount` | How much | yes | up to 24 characters |
-| `note` | Words under the rail | yes | up to 200 characters |
+| `outLabel` | Words stamped on a finished bake | yes | up to 24 characters |
+| `tickets` | Bakes, earliest first | yes | 3 to 12 items |
+| `tickets[].time` | Time out of the oven | yes | up to 10 characters |
+| `tickets[].name` | Title | yes | up to 40 characters |
+| `tickets[].note` | Description | yes | up to 60 characters |
+| `tickets[].amount` | Details | yes | up to 24 characters |
+| `note` | Words under the tickets | yes | up to 200 characters |
 
 **Motion:** No entrance motion. The rail plays its own one-time moment in the demo stylesheet: the tickets drop on and settle.
 
@@ -5847,17 +5929,17 @@ The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, eac
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `intro` | Sentence under the heading | yes | up to 200 characters |
+| `intro` | Words under the heading | yes | up to 200 characters |
 | `bunImage` | Photo of a morning bun | no | a picture under /images/ with real alt text, shape 1:1 |
 | `loavesImage` | Photo of rye loaves | no | a picture under /images/ with real alt text, shape 4:5 |
 | `espressoImage` | Photo of an espresso | no | a picture under /images/ with real alt text, shape 1:1 |
-| `sections` | Menu sections | yes | 2 to 6 items |
-| `sections[].name` | Section name | yes | up to 24 characters |
-| `sections[].note` | A few words about the section, such as when it is served | no | up to 60 characters |
+| `sections` | Parts of the menu | yes | 2 to 6 items |
+| `sections[].name` | Name | yes | up to 24 characters |
+| `sections[].note` | Words about this part | no | up to 60 characters |
 | `sections[].items` | Items | yes | 1 to 10 items |
 | `sections[].items[].name` | Item | yes | up to 50 characters |
-| `sections[].items[].price` | Price, such as $4.75 | yes | up to 8 characters |
-| `sections[].items[].description` | A short line about it | no | up to 100 characters |
+| `sections[].items[].price` | Price | yes | up to 8 characters |
+| `sections[].items[].description` | Description | no | up to 100 characters |
 | `note` | Words under the menu | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -5900,32 +5982,26 @@ The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, eac
 
 ## Bakery hours and where to find it (`bakery-hours`)
 
-A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.
+A green band with the business's opening hours, a row for each run of days, today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number and email. Other parts of the page read these hours: the open-now line and the order form's pickup days.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Fixed anchor:** `#hours` (links can point to it; it cannot be changed).
 
-**Needs JavaScript:** Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.
+**Needs JavaScript:** Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): Grove-green band; the week's table on the left with today's row lit, the place and phone on the right.
+- `default` (default): Grove-green band; the week's hours on the left with today's row lit, the place and phone on the right.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
-| `todayLabel` | Tag on today's row | yes | up to 12 characters |
-| `days` | The seven days, Monday first. Write the hours as "6:30 am to 2 pm", or "Closed". | yes | 7 to 7 items |
-| `days[].day` | Day | yes | up to 12 characters |
-| `days[].hours` | Hours | yes | up to 24 characters |
-| `hoursNote` | Words under the table | yes | up to 160 characters |
-| `findHeading` | Heading for where to find us | yes | up to 60 characters |
-| `findText` | Where to find us (the city and parking, no street address) | yes | up to 240 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `todayLabel` | Word on today's hours | yes | up to 12 characters |
+| `findHeading` | Heading beside the hours | yes | up to 60 characters |
+| `findText` | Words about finding you. The city and parking, no street address. | yes | up to 240 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5935,53 +6011,14 @@ A green band with the week's hours as a real table (Monday first), today's row m
 {
   "heading": "Hours",
   "todayLabel": "Today",
-  "days": [
-    {
-      "day": "Monday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Tuesday",
-      "hours": "Closed"
-    },
-    {
-      "day": "Wednesday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Thursday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Friday",
-      "hours": "6:30 am to 2 pm"
-    },
-    {
-      "day": "Saturday",
-      "hours": "7 am to 3 pm"
-    },
-    {
-      "day": "Sunday",
-      "hours": "7 am to 3 pm"
-    }
-  ],
-  "hoursNote": "Bread sells out some days.",
   "findHeading": "Find us",
-  "findText": "We're in Fullerton, with parking nearby.",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  }
+  "findText": "We're in Fullerton, with parking nearby."
 }
 ```
 
 ## Bakery order-ahead form (`bakery-order`)
 
-The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
+The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -5999,49 +6036,48 @@ The order-ahead form that sends nothing: a pickup pre-order (items with quantity
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `intro` | Words under the heading | yes | up to 240 characters |
-| `rules` | The rules, plainly | yes | 2 to 4 items |
+| `rules` | Ordering rules | yes | 2 to 4 items |
 | `rules[].text` | Rule | yes | up to 100 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
 | `image` | Photo of a box of pastries | no | a picture under /images/ with real alt text, shape 3:2 |
-| `cutoffHour` | Pre-order cutoff: the hour of the day before, on a 24-hour clock (14 is 2 pm) | yes | a whole number from 8 to 20 |
+| `cutoffHour` | Latest hour to order for the next day. On a 24-hour clock: 14 is 2 pm. | yes | a whole number from 8 to 20 |
 | `typeLegend` | Question above the two kinds of order | yes | up to 60 characters |
-| `preorderName` | Pickup pre-order, name | yes | up to 40 characters |
-| `preorderHint` | Pickup pre-order, one line | yes | up to 90 characters |
-| `cateringName` | Catering, name | yes | up to 40 characters |
-| `cateringHint` | Catering, one line | yes | up to 90 characters |
+| `preorderName` | Name of the pickup order | yes | up to 40 characters |
+| `preorderHint` | Words about the pickup order | yes | up to 90 characters |
+| `cateringName` | Name of the catering request | yes | up to 40 characters |
+| `cateringHint` | Words about catering | yes | up to 90 characters |
 | `itemsLegend` | Heading above the items | yes | up to 60 characters |
-| `items` | Items to order ahead | yes | 4 to 6 items |
+| `items` | Things to order ahead | yes | 4 to 10 items |
 | `items[].name` | Item | yes | up to 40 characters |
-| `items[].price` | Price, such as $4.75 | yes | up to 8 characters |
+| `items[].price` | Price | yes | up to 8 characters |
 | `totalLabel` | Word before the total | yes | up to 16 characters |
-| `dayLegend` | Pickup day, heading | yes | up to 40 characters |
-| `dayHint` | Pickup day, words under the heading | yes | up to 120 characters |
-| `closedTag` | Tag on a day we are closed | yes | up to 12 characters |
-| `lateTag` | Tag on a day past the cutoff | yes | up to 16 characters |
-| `timeLabel` | Pickup time, label | yes | up to 40 characters |
-| `timeChoose` | Time list, first choice | yes | up to 30 characters |
+| `dayLegend` | Heading above the pickup days | yes | up to 40 characters |
+| `dayHint` | Words under the pickup day heading | yes | up to 120 characters |
+| `closedTag` | Word on a closed day | yes | up to 12 characters |
+| `lateTag` | Word on a day that is too late | yes | up to 16 characters |
+| `timeLabel` | Words above the pickup time | yes | up to 40 characters |
+| `timeChoose` | First choice in the time list | yes | up to 30 characters |
 | `timeWait` | Time list before a day is picked | yes | up to 30 characters |
-| `nameLabel` | Name, label | yes | up to 40 characters |
-| `phoneLabel` | Phone, label | yes | up to 40 characters |
-| `noteLabel` | Note, label | yes | up to 60 characters |
-| `submitPreorder` | Pickup order, button | yes | up to 40 characters |
-| `countLabel` | Head count, label | yes | up to 40 characters |
-| `countHelp` | Head count, help | yes | up to 60 characters |
-| `dateLabel` | Catering date, label | yes | up to 40 characters |
-| `dateHelp` | Catering date, help | yes | up to 80 characters |
-| `cateringTimeLabel` | Catering time, label | yes | up to 40 characters |
-| `kindsLegend` | Kind of spread, heading | yes | up to 60 characters |
+| `nameLabel` | Words above the name box | yes | up to 40 characters |
+| `phoneLabel` | Words above the phone box | yes | up to 40 characters |
+| `noteLabel` | Words above the note box | yes | up to 60 characters |
+| `submitPreorder` | Pickup order button | yes | up to 40 characters |
+| `countLabel` | Words above the head count | yes | up to 40 characters |
+| `countHelp` | Words about the head count | yes | up to 60 characters |
+| `dateLabel` | Words above the catering date | yes | up to 40 characters |
+| `dateHelp` | Words about the catering date | yes | up to 80 characters |
+| `cateringTimeLabel` | Words above the catering time | yes | up to 40 characters |
+| `kindsLegend` | Heading above the kinds of spread | yes | up to 60 characters |
 | `kinds` | Kinds of spread | yes | 2 to 6 items |
 | `kinds[].text` | Kind | yes | up to 30 characters |
-| `detailsLabel` | Details, label | yes | up to 60 characters |
-| `emailLabel` | Email, label | yes | up to 40 characters |
-| `submitCatering` | Catering request, button | yes | up to 40 characters |
-| `preorderDoneTitle` | Pickup order, success heading | yes | up to 120 characters |
-| `cateringDoneTitle` | Catering request, success heading | yes | up to 120 characters |
+| `detailsLabel` | Words above the details box | yes | up to 60 characters |
+| `emailLabel` | Words above the email box | yes | up to 40 characters |
+| `submitCatering` | Catering request button | yes | up to 40 characters |
+| `preorderDoneTitle` | Heading after a pickup order | yes | up to 120 characters |
+| `cateringDoneTitle` | Heading after a catering request | yes | up to 120 characters |
 | `summaryHeading` | Heading above the summary | yes | up to 40 characters |
-| `newOrder` | Start again, button | yes | up to 30 characters |
-| `stepperFewer` | Read aloud on the minus button; {item} is the item | yes | up to 40 characters |
-| `stepperMore` | Read aloud on the plus button; {item} is the item | yes | up to 40 characters |
+| `newOrder` | Button to start again | yes | up to 30 characters |
+| `stepperFewer` | Words read aloud on the minus button. {item} becomes the item. | yes | up to 40 characters |
+| `stepperMore` | Words read aloud on the plus button. {item} becomes the item. | yes | up to 40 characters |
 | `errors` | Error messages | yes | a group of fields |
 | `errors.items` | No items | yes | up to 80 characters |
 | `errors.day` | No pickup day | yes | up to 80 characters |
@@ -6070,10 +6106,6 @@ The order-ahead form that sends nothing: a pickup pre-order (items with quantity
       "text": "Catering needs three days' notice."
     }
   ],
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
   "cutoffHour": 14,
   "typeLegend": "What are you ordering?",
   "preorderName": "Pickup pre-order",
@@ -6165,9 +6197,9 @@ Who is behind the counter: a wide photo of flour on the bench, a short paragraph
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 420 characters |
-| `people` | People, by initials | yes | 1 to 3 items |
+| `people` | People | yes | 1 to 3 items |
 | `people[].initials` | Initials | yes | up to 6 characters |
-| `people[].role` | What they do | yes | up to 80 characters |
+| `people[].role` | Role | yes | up to 80 characters |
 | `image` | Photo of flour and dough on the bench | no | a picture under /images/ with real alt text, shape 16:9 |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -6232,7 +6264,7 @@ Four or five questions a neighbor asks (allergies, gluten, when the bread sells 
 
 ## Bakery footer (`bakery-footer`)
 
-The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+The sample bakery's footer: the business's name, city, phone, email and opening hours, and a plain allergy line.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -6244,11 +6276,6 @@ The sample bakery's footer: the name, the city, the phone and email, the hours i
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | Bakery name | yes | up to 40 characters |
-| `place` | City line | yes | up to 60 characters |
-| `phone` | Phone number (label is the number as written, link is tel:) | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `email` | Email (label is the address, link is mailto:) | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
-| `hours` | Hours in a sentence | yes | up to 140 characters |
 | `allergy` | Allergy line | yes | up to 200 characters |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
@@ -6257,17 +6284,6 @@ The sample bakery's footer: the name, the city, the phone and email, the hours i
 
 ```json
 {
-  "name": "Example Bakery",
-  "place": "Fullerton, California",
-  "phone": {
-    "label": "(714) 555-0100",
-    "href": "tel:+17145550100"
-  },
-  "email": {
-    "label": "hello@example.example",
-    "href": "mailto:hello@example.example"
-  },
-  "hours": "Open every day but Tuesday.",
   "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
 }
 ```
@@ -6381,7 +6397,7 @@ Two or three short parts side by side on wide screens and one under the other on
 | --- | --- | --- | --- |
 | `columns` | Parts | yes | 2 to 3 items |
 | `columns[].heading` | Heading | yes | up to 60 characters |
-| `columns[].body` | Paragraph. Framework words ({stepsList} and the like) are filled in from the site settings. | no | up to 400 characters |
+| `columns[].body` | Paragraph. The step names fill in by themselves. | no | up to 400 characters |
 | `columns[].inlineLink` | Link inside the paragraph. Sits right after the paragraph text; anything that follows it goes in 'After the link'. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `columns[].afterLink` | After the link | no | up to 40 characters |
 | `columns[].steps` | Numbered items | no | 0 to 6 items |
@@ -6479,7 +6495,7 @@ A heading, a paragraph and an optional button beside a small cluster of four pho
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 800 characters |
-| `cta` | Button. @booking is the site's booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `cta` | Button. The address @booking means your booking link. | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 | `wideLarge` | Wide photo, large. Spans the top of the cluster. | yes | a picture under /images/ with real alt text, shape 3:2 |
 | `tallLarge` | Tall photo, large. Bottom left of the cluster; a mood photo works well here. | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `wideSmall` | Wide photo, small. Shown small, so a small file is fine. | yes | a picture under /images/ with real alt text, shape 3:2 |

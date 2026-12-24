@@ -15,8 +15,8 @@ export const servicesWebsitesDefinition = defineBlock({
       kind: "object",
       label: "Button",
       fields: {
-        label: { kind: "text", label: "Button label", max: 40 },
-        href: { kind: "text", label: "Address", max: 80, editInPlace: false, help: "Written as /contact?topic=website; the contact form reads the topic." },
+        label: { kind: "text", label: "Button words", word: "Button", max: 40 },
+        href: { kind: "text", label: "Address", max: 80, editInPlace: false, help: "Written as /contact?topic=website, so the contact form knows what it is about." },
       },
     },
     samples: { kind: "action", label: "Link under the button", labelMax: 40, required: false, help: "Optional: a text link under the button, such as the sample sites." },

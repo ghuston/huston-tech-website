@@ -12,6 +12,7 @@ export const therapyQuestionsDefinition = defineBlock({
       label: "Questions",
       min: 1,
       max: 8,
+      itemWord: "Question",
       of: {
         kind: "object",
         label: "Question",
@@ -23,6 +24,7 @@ export const therapyQuestionsDefinition = defineBlock({
     },
   },
   variants: [{ name: "default", description: "Questions in serif between thin rules, each opening with a plus that turns to a minus." }],
+  serves: ["faq"],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
   motion: { entrance: "none", reason: "A sample site moves nothing unless the visitor asks; an answer opens when it is tapped." },
   notInPicker: "It belongs only to the sample therapy site.",

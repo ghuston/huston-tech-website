@@ -1,11 +1,12 @@
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoContact, DemoFact } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesHeaderDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function HomeServicesHeaderBlock({ content }: BlockProps<ContentOf<typeof homeServicesHeaderDefinition.fields>>) {
+export function HomeServicesHeaderBlock({ content, business, marked }: BlockProps<ContentOf<typeof homeServicesHeaderDefinition.fields>>) {
   return (
     <header className="hs-header">
       <div className="hs-header-in">
@@ -16,8 +17,8 @@ export function HomeServicesHeaderBlock({ content }: BlockProps<ContentOf<typeof
             <path d="M14 36 h20" strokeWidth="4" strokeLinecap="round" className="hs-s-cream" />
           </svg>
           <div>
-            <p className="hs-name" {...field("/name")}>
-              {content.name}
+            <p className="hs-name">
+              <DemoFact fact="name" business={business} marked={marked} />
             </p>
             <p className="hs-place" {...field("/place")}>
               {content.place}
@@ -25,9 +26,7 @@ export function HomeServicesHeaderBlock({ content }: BlockProps<ContentOf<typeof
           </div>
         </div>
         <div className="hs-header-right">
-          <a className="hs-phone" href={content.phone.href} {...linkProps(content.phone.href)}>
-            <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-          </a>
+          <DemoContact by="phone" business={business} marked={marked} className="hs-phone" />
           <a className="hs-button hs-button-small" href={content.action.href} {...linkProps(content.action.href)}>
             <Marked mark={field("/action/label")}>{content.action.label}</Marked>
           </a>

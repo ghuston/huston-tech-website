@@ -5,12 +5,14 @@ export const faqListDefinition = defineBlock({
   title: "Questions people ask",
   description: "A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.",
   source: "site",
+  serves: ["faq"],
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     divider: { kind: "boolean", label: "Fading line above the heading", required: false },
     items: {
       kind: "list",
       label: "Questions",
+      itemWord: "Question",
       min: 1,
       max: 15,
       of: {

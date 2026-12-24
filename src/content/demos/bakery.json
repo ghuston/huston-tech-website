@@ -1,0 +1,59 @@
+{
+  "business": {
+    "name": "Navel & Rye",
+    "phone": "(714) 555-0186",
+    "email": "hello@navelandrye.example",
+    "address": [
+      "Fullerton, California"
+    ],
+    "hours": {
+      "monday": {
+        "opens": "06:30",
+        "closes": "14:00"
+      },
+      "tuesday": "closed",
+      "wednesday": {
+        "opens": "06:30",
+        "closes": "14:00"
+      },
+      "thursday": {
+        "opens": "06:30",
+        "closes": "14:00"
+      },
+      "friday": {
+        "opens": "06:30",
+        "closes": "14:00"
+      },
+      "saturday": {
+        "opens": "07:00",
+        "closes": "15:00"
+      },
+      "sunday": {
+        "opens": "07:00",
+        "closes": "15:00"
+      }
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false,
+    "hoursNote": "Some days the bread sells out, so come early or order ahead."
+  },
+  "notice": {
+    "text": "Order ahead and we'll set a loaf aside with your name on it.",
+    "endsOn": null
+  },
+  "quick": [
+    "closed-day",
+    "change-price",
+    "announcement",
+    "price-list-item",
+    "swap-photo",
+    "regular-hours",
+    "question-answer",
+    "team-member",
+    "contact-details",
+    "fix-words",
+    "button-words",
+    "hide-and-show"
+  ]
+}

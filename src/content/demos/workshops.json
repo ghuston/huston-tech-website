@@ -1,0 +1,56 @@
+{
+  "business": {
+    "name": "Overprint Studio",
+    "phone": "(949) 555-0124",
+    "email": "hello@overprint.example",
+    "address": [
+      "Laguna Beach, California"
+    ],
+    "hours": {
+      "monday": "closed",
+      "tuesday": "closed",
+      "wednesday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "thursday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "friday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "saturday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      "sunday": {
+        "opens": "10:00",
+        "closes": "18:00"
+      }
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false,
+    "hoursNote": "These are the front desk hours."
+  },
+  "notice": {
+    "text": "Gift certificates print at home, ready the same day you buy them.",
+    "endsOn": null
+  },
+  "quick": [
+    "services",
+    "change-price",
+    "closed-day",
+    "swap-photo",
+    "announcement",
+    "regular-hours",
+    "team-member",
+    "question-answer",
+    "contact-details",
+    "fix-words",
+    "button-words",
+    "hide-and-show"
+  ]
+}

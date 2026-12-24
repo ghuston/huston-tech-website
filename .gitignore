@@ -14,9 +14,9 @@
 /coverage
 /playwright-report/
 /test-results/
-/.lighthouseci/
 /change-report/
 /out-showcase/
+/.lighthouseci/
 
 # next.js
 /.next/
@@ -73,3 +73,7 @@ secrets/
 /out-handoff/
 # The monthly note's working files (npm run owner-note)
 /out-notes/
+# Tap counts per owner job (npm run report:taps)
+/out-taps/
+# First-time-owner sessions (npm run sim:owner)
+/out-sim/

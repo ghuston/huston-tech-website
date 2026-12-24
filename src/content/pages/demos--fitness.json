@@ -9,14 +9,11 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Longhand Strength"
-      }
+      "content": {}
     },
     {
       "type": "fitness-header",
       "content": {
-        "name": "Longhand Strength",
         "place": "Small-group strength, Costa Mesa",
         "action": {
           "label": "Book a free first session",
@@ -47,7 +44,11 @@
             "number": "3",
             "label": "coaches on the floor"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/demos/fitness/hero-barbell.webp",
+          "alt": "A loaded barbell on a rack in a gym"
+        }
       }
     },
     {
@@ -232,7 +233,7 @@
             ]
           }
         ],
-        "note": "Foundations is the one to start with. Closed means no class at that time. We are closed on Sundays."
+        "note": "Foundations is the one to start with. Closed means no class at that time."
       }
     },
     {
@@ -241,13 +242,25 @@
         "heading": "The room",
         "photos": [
           {
-            "caption": "Four racks, so nobody waits for a bar."
+            "caption": "Four racks, so nobody waits for a bar.",
+            "image": {
+              "src": "/images/demos/fitness/room-racks.webp",
+              "alt": "A power rack and weight plates in a small gym"
+            }
           },
           {
-            "caption": "Chalk, for the days your grip gives out first."
+            "caption": "Chalk, for the days your grip gives out first.",
+            "image": {
+              "src": "/images/demos/fitness/room-chalk.webp",
+              "alt": "Chalked hands holding a block of chalk"
+            }
           },
           {
-            "caption": "Plates, chalk and a floor that doesn't mind."
+            "caption": "Plates, chalk and a floor that doesn't mind.",
+            "image": {
+              "src": "/images/demos/fitness/room-plates.webp",
+              "alt": "A close-up of a 45 lb weight plate"
+            }
           }
         ]
       }
@@ -255,7 +268,11 @@
     {
       "type": "fitness-dawn",
       "content": {
-        "line": "The floor, early. This is where you'll stand first."
+        "line": "The floor, early. This is where you'll stand first.",
+        "image": {
+          "src": "/images/demos/fitness/floor-dawn.webp",
+          "alt": "A squat rack and barbell in front of a window at sunrise"
+        }
       }
     },
     {
@@ -313,19 +330,19 @@
         "plans": [
           {
             "name": "Intro month",
-            "amount": "$99",
+            "price": "$99",
             "per": "for 4 weeks",
             "detail": "Up to 3 classes a week. For new members only. It rolls into a membership if you want it to."
           },
           {
             "name": "Twice a week",
-            "amount": "$169",
+            "price": "$169",
             "per": "a month",
             "detail": "Two classes a week, any time on the schedule."
           },
           {
             "name": "Any class",
-            "amount": "$229",
+            "price": "$229",
             "per": "a month",
             "detail": "As many classes as there are spots, and the open floor before morning classes."
           }
@@ -365,7 +382,8 @@
           {
             "text": "The door has a green stripe and a buzzer. Press it; a coach will let you in."
           }
-        ]
+        ],
+        "hoursHeading": "Hours"
       }
     },
     {
@@ -401,14 +419,6 @@
       "content": {
         "heading": "Book a free first session",
         "intro": "Tell us when you'd like to come and we'll text you to confirm. First sessions run before the 9:30 am and 5:30 pm classes.",
-        "phone": {
-          "label": "(714) 555-0173",
-          "href": "tel:+17145550173"
-        },
-        "email": {
-          "label": "hello@longhand.example",
-          "href": "mailto:hello@longhand.example"
-        },
         "formHeading": "Ask for a spot",
         "fields": [
           {
@@ -440,12 +450,6 @@
     {
       "type": "fitness-footer",
       "content": {
-        "name": "Longhand Strength",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0173",
-          "href": "tel:+17145550173"
-        },
         "health": "If you have a heart condition, are pregnant or have had recent surgery, check with your doctor before starting."
       }
     }

@@ -9,15 +9,12 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Overprint Studio"
-      }
+      "content": {}
     },
     {
       "type": "workshops-header",
       "anchor": "top",
       "content": {
-        "name": "Overprint Studio",
         "place": "Print workshops in Laguna Beach",
         "book": {
           "label": "Book a class",
@@ -26,10 +23,6 @@
         "gift": {
           "label": "Gift certificates",
           "href": "/demos/workshops#gift-certificates"
-        },
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
         }
       }
     },
@@ -56,7 +49,11 @@
           {
             "text": "Ages 12 and up, with an adult under 16"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/demos/workshops/hero-ink.webp",
+          "alt": "A hand rolling black ink across a slab with a brayer"
+        }
       }
     },
     {
@@ -76,7 +73,11 @@
             "length": "2.5 hours",
             "level": "First-timers",
             "runs": "Sat 10:00 am, 1:30 pm, Sun 10:00 am",
-            "price": 68
+            "price": "$68",
+            "image": {
+              "src": "/images/demos/workshops/linocut.webp",
+              "alt": "Hands carving a pattern into a lino block"
+            }
           },
           {
             "name": "Letterpress Cards",
@@ -84,7 +85,11 @@
             "length": "3 hours",
             "level": "Anyone who likes detail",
             "runs": "Fri 6:30 pm, Sun 1:30 pm",
-            "price": 85
+            "price": "$85",
+            "image": {
+              "src": "/images/demos/workshops/letterpress.webp",
+              "alt": "Rows of metal type in a wooden case"
+            }
           },
           {
             "name": "Screen-Print a Tote",
@@ -92,7 +97,11 @@
             "length": "2 hours",
             "level": "First-timers",
             "runs": "Wed 6:30 pm, Sat 1:30 pm",
-            "price": 55
+            "price": "$55",
+            "image": {
+              "src": "/images/demos/workshops/screen.webp",
+              "alt": "Hands pulling a squeegee across a screen-printing frame"
+            }
           },
           {
             "name": "Riso Zine Night",
@@ -100,14 +109,14 @@
             "length": "3 hours",
             "level": "Writers and drawers",
             "runs": "Thu 6:30 pm",
-            "price": 48
+            "price": "$48",
+            "image": {
+              "src": "/images/demos/workshops/zine.webp",
+              "alt": "A small hand-drawn zine and a patterned print on a wooden table, beside sprigs of lavender"
+            }
           }
         ],
-        "groups": "Groups of 7 to 12 can book the whole studio. Call us:",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        }
+        "groups": "Groups of 7 to 12 can book the whole studio. Call us:"
       }
     },
     {
@@ -116,15 +125,10 @@
         "heading": "Book a class",
         "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
         "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "classes": [
           {
             "name": "Linocut Basics",
             "length": "2.5 hours",
-            "price": 68,
             "seats": 6,
             "make": "Carve a block and print an edition of ten cards.",
             "sessions": [
@@ -145,7 +149,6 @@
           {
             "name": "Letterpress Cards",
             "length": "3 hours",
-            "price": 85,
             "seats": 6,
             "make": "Set type by hand and print a dozen two-color cards.",
             "sessions": [
@@ -162,7 +165,6 @@
           {
             "name": "Screen-Print a Tote",
             "length": "2 hours",
-            "price": 55,
             "seats": 6,
             "make": "Print a two-color tote bag and take it home.",
             "sessions": [
@@ -179,7 +181,6 @@
           {
             "name": "Riso Zine Night",
             "length": "3 hours",
-            "price": 48,
             "seats": 6,
             "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
             "sessions": [
@@ -269,10 +270,6 @@
         "heading": "Gift certificates",
         "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
         "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "amounts": [
           {
             "amount": 50
@@ -307,7 +304,7 @@
           "recipientError": "Please enter an email address, like name@example.com.",
           "previewHeading": "Your certificate",
           "certTitle": "Gift certificate",
-          "certGood": "Good for any class at Overprint Studio.",
+          "certGood": "Good for any class at our studio.",
           "certTo": "To",
           "certFrom": "From",
           "certToEmpty": "Someone lucky",
@@ -388,7 +385,11 @@
             "title": "Who can come",
             "text": "Ages 12 and up. Anyone under 16 comes with an adult who has a seat too."
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/demos/workshops/studio.webp",
+          "alt": "A print studio with a patterned print hanging by a press and a drying rack"
+        }
       }
     },
     {
@@ -422,17 +423,6 @@
     {
       "type": "workshops-footer",
       "content": {
-        "name": "Overprint Studio",
-        "place": "Laguna Beach, California",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
-        "email": {
-          "label": "hello@overprint.example",
-          "href": "mailto:hello@overprint.example"
-        },
-        "hours": "Front desk: Wednesday to Sunday, 10 am to 6 pm.",
         "top": {
           "label": "Back to the top",
           "href": "/demos/workshops#top"

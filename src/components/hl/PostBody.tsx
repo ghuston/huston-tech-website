@@ -3,6 +3,7 @@ import { resolveHref } from "@/blocks/links";
 import { Text } from "@/components/ui/Text";
 import { HlLink } from "./HlLink";
 import { Photo } from "./Photo";
+import { field } from "@/edit-mode/markers";
 import { photoSlot, slotFileExists } from "@/lib/photo-slots";
 import { PhotoSlot } from "./PhotoSlot";
 import { PostChart } from "./PostChart";
@@ -28,7 +29,7 @@ function InlineText({ text }: { text: Inline }) {
 /** A post's body parts as designed text: level 2 and 3 headings, paragraphs, lists, quotes, photos (or photo slots), pulled-out figures and bar charts. Rendered as React text only. */
 export function PostBody({ parts }: { parts: readonly BodyPart[] }) {
   return (
-    <div className="text-body">
+    <div className="text-body" {...field("/body")}>
       {parts.map((part, index) => {
         switch (part.type) {
           case "heading":

@@ -2,21 +2,22 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const demosIndexDefinition = defineBlock({
   type: "demos-index",
-  title: "Sample sites",
+  title: "The list of sample sites",
   description: "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
     items: {
       kind: "list",
-      label: "Sample sites",
+      label: "Samples",
+      itemWord: "Item",
       min: 1,
       max: 8,
       of: {
         kind: "object",
         label: "Sample site",
         fields: {
-          name: { kind: "text", label: "Business name", max: 60 },
+          name: { kind: "text", label: "Name", max: 60 },
           trade: { kind: "text", label: "What it is, in a few words", max: 60 },
           blurb: { kind: "text", label: "One sentence", max: 200 },
           see: { kind: "action", label: "See the site", labelMax: 30 },

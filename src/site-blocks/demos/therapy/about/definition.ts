@@ -7,8 +7,8 @@ export const therapyAboutDefinition = defineBlock({
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
-    initials: { kind: "text", label: "Initials in the portrait block", max: 3 },
-    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 4, of: { kind: "text", label: "Paragraph", max: 460 } },
+    initials: { kind: "text", label: "Initials", max: 3 },
+    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 4, itemWord: "Paragraph", of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", word: "Paragraph", max: 460 } } } },
     credential: { kind: "text", label: "License line", max: 120 },
   },
   variants: [{ name: "default", description: "The initials on a sand panel beside the words; they stack on a phone." }],
@@ -18,7 +18,7 @@ export const therapyAboutDefinition = defineBlock({
   example: {
     heading: "Hi, I'm a sample therapist.",
     initials: "ST",
-    paragraphs: ["I work with couples only."],
+    paragraphs: [{ text: "I work with couples only." }],
     credential: "Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
   },
 });

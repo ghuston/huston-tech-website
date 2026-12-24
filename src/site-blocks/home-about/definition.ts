@@ -9,6 +9,7 @@ export const homeAboutDefinition = defineBlock({
     portraits: {
       kind: "list",
       label: "Portraits",
+      itemWord: "Photo",
       min: 1,
       max: 2,
       help: "Shown side by side, the second one a little lower.",

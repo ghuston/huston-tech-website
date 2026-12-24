@@ -1,5 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { daysOfRun, weekFromRows } from "../../src/site-blocks/demos/bakery/shared/hours";
+import { priceCents } from "../../src/site-blocks/demos/bakery/shared/price";
+import { changeFooterPhone, isTouch, webkitHeaders } from "./edit-sheet-support";
 
 // The Navel & Rye Bakehouse sample site (/demos/bakery): the open-now line, today's row and the Out of the oven stamps appear
 // after load, and both order-ahead flows (a pickup pre-order and a catering request) run to their success states, with axe on
@@ -34,8 +37,9 @@ async function open(page: Page) {
 test("the open-now line, today's row and the oven stamps appear after load", async ({ page }) => {
   await open(page);
   await expect(page.locator(".nr-status")).toContainText("Open now, until 2 pm");
-  await expect(page.locator(".nr-week tr[data-today] th")).toContainText("Monday");
-  await expect(page.locator(".nr-week tr[data-today] th")).toHaveAttribute("aria-current", "date");
+  await expect(page.locator(".nr-week dl > div[data-today] dt")).toContainText("Monday");
+  await expect(page.locator(".nr-week dl > div[data-today] dt")).toHaveAttribute("aria-current", "date");
+  await expect(page.locator(".nr-week dl > div[data-today]")).toHaveCount(1);
   await expect(page.locator(".nr-slot[data-out]")).toHaveCount(5);
   await expect(page.locator(".nr-slot[data-out] .nr-stamp").first()).toBeVisible();
   await expect(page.locator(".nr-slot:not([data-out]) .nr-stamp").first()).toBeHidden();
@@ -90,4 +94,54 @@ test("a pickup pre-order and a catering request each reach their success state a
   await expectClean(page, "the catering confirmation");
 
   expect(foreign, `requests that were not a plain GET or HEAD to the page's own address: ${foreign.join(", ")}`).toEqual([]);
+});
+
+test("a run of days in the hours covers each of its days, and a price is read from its text", () => {
+  expect(daysOfRun("Monday")).toEqual([1]);
+  expect(daysOfRun("Saturday and Sunday")).toEqual([6, 0]);
+  expect(daysOfRun("Wednesday to Friday")).toEqual([3, 4, 5]);
+  expect(daysOfRun("Friday to Sunday")).toEqual([5, 6, 0]);
+  expect(daysOfRun("Someday")).toEqual([]);
+  const week = weekFromRows([{ days: "Tuesday", time: "closed" }, { days: "Wednesday to Friday", time: "6:30 am to 2 pm" }]);
+  expect(week.map((span) => span?.close ?? null)).toEqual([null, null, null, 840, 840, 840, null]);
+  expect([priceCents("$4.75"), priceCents("$11"), priceCents("$1,200.50"), priceCents("ask us")]).toEqual([475, 1100, 120050, 0]);
+});
+
+test("in try-it mode one phone number is the whole site's, and hours, a price, a photo and a list can be changed", async ({ page, browserName }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await webkitHeaders(page, browserName);
+  await page.clock.install({ time: new Date("2026-12-14T10:00:00") });
+  await page.goto("/demos/bakery?try-it");
+  await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
+
+  await expect(page.locator('.nr-week [data-hl-f="/hours"]')).toHaveCount(1);
+  await expect(page.locator('.nr-menu [data-hl-f="/sections/0/items/0/price"]')).toHaveCount(1);
+  await expect(page.locator('.nr-hero [data-hl-f="/image"]')).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Add a question/ })).toHaveCount(1);
+
+  const phones = page.locator('[data-demo] a[href^="tel:"]');
+  await expect(phones).toHaveCount(4);
+  await changeFooterPhone(page, page.locator('.nr-footer [data-hl-f="/phone"]'), isTouch(testInfo), "(714) 555-0199");
+  await expect(phones).toHaveText(Array<string>(4).fill("(714) 555-0199"));
+  await expect(page.locator("[data-demo]")).not.toContainText("555-0186");
+});
+
+test("the open-now line, today's row and the order form follow the hours and prices as the editor redraws them", async ({ page }) => {
+  await open(page);
+  // What the editor does when the owner saves new hours or a new price: the same elements, new children.
+  await page.evaluate(() => {
+    const list = document.querySelector(".nr-week dl")!;
+    const rows = [["Monday to Sunday", "8 am to 11 am"]].map(([days, time]) => {
+      const row = document.createElement("div");
+      row.append(Object.assign(document.createElement("dt"), { textContent: days }), Object.assign(document.createElement("dd"), { textContent: time }));
+      return row;
+    });
+    list.replaceChildren(...rows);
+    document.querySelector("[data-item-price]")!.textContent = "$5.00";
+  });
+  await expect(page.locator(".nr-status")).toContainText("Open now, until 11 am");
+  await expect(page.locator(".nr-week dl > div[data-today] dt")).toHaveText("Monday to Sunday");
+  await expect(page.locator(".nr-order-card .nr-day", { hasText: "Tue" })).not.toContainText("closed");
+  await page.getByRole("button", { name: "One more Morning bun" }).click();
+  await expect(page.locator(".nr-order-card .nr-total")).toContainText("$5.00");
 });

@@ -1,0 +1,58 @@
+{
+  "business": {
+    "name": "Longhand Strength",
+    "phone": "(714) 555-0173",
+    "email": "hello@longhand.example",
+    "address": [
+      "Costa Mesa, California"
+    ],
+    "hours": {
+      "monday": {
+        "opens": "06:00",
+        "closes": "19:45"
+      },
+      "tuesday": {
+        "opens": "06:00",
+        "closes": "19:45"
+      },
+      "wednesday": {
+        "opens": "06:00",
+        "closes": "19:45"
+      },
+      "thursday": {
+        "opens": "06:00",
+        "closes": "19:45"
+      },
+      "friday": {
+        "opens": "06:00",
+        "closes": "19:45"
+      },
+      "saturday": {
+        "opens": "08:00",
+        "closes": "12:00"
+      },
+      "sunday": "closed"
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false
+  },
+  "notice": {
+    "text": "New here? Start with a Foundations class.",
+    "endsOn": null
+  },
+  "quick": [
+    "closed-day",
+    "change-price",
+    "team-member",
+    "swap-photo",
+    "announcement",
+    "regular-hours",
+    "question-answer",
+    "gallery-photos",
+    "contact-details",
+    "fix-words",
+    "button-words",
+    "hide-and-show"
+  ]
+}

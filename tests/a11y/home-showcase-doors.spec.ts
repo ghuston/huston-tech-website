@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { activate, assets, axeClean, expectNoWrites, isTouch, openSheet, ownerSession, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, assets, axeClean, expectNoWrites, isTouch, openMore, ownerSession, typingBox, watch, webkitHeaders } from "./edit-sheet-support";
 
-// This site's Home: the two doors (their words are fields of the block, tapped as Text; the cards carry no link of their own) and the
+// This site's Home: the two doors (their words are fields of the block, typed in place on a tap; the cards carry no link of their own) and the
 // showcase (two videos that load nothing until Play, and stills under reduced motion).
 const home: { blocks: { type: string; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const showcase = home.blocks.find((block) => block.type === "try-showcase")!.content;
@@ -19,26 +19,25 @@ test.describe("the Home doors in the demo, at 390 wide", () => {
 
   const doorPart = (page: Page, pointer: string) => page.locator(`[data-block="home-doors"] [data-hl-f="${pointer}"]`).first();
 
-  test("a door's name and line are Text, its button is a button, and the card's link is offered; no field mark wraps the card", async ({ page }, testInfo) => {
+  test("a door's name, line and button are words of their own, and the card's link is offered; no field mark wraps the card", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const seen = watch(page);
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     for (const [pointer, label] of [
-      ["/doors/0/name", /^Headline$/],
-      ["/doors/0/line", /^Paragraph$/],
-      ["/doors/1/name", /^Headline$/],
+      ["/doors/0/name", "Name"],
+      ["/doors/0/line", "Description"],
+      ["/doors/1/name", "Name"],
     ] as const) {
-      const dlg = await openSheet(page, doorPart(page, pointer), touch, label);
-      await expect(tile(dlg, "Text")).toBeVisible();
+      const more = await openMore(page, doorPart(page, pointer), touch, label);
       // The card's own link is one of the other things under the finger.
-      await expect(dlg.getByText("Something else here?")).toBeVisible();
-      await expect(dlg.getByRole("button", { name: "This card's link", exact: true })).toBeVisible();
+      await expect(more.getByText("Something else here?")).toBeVisible();
+      await expect(more.getByRole("button", { name: "This card's link", exact: true })).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(dlg).toBeHidden();
+      await expect(more).toBeHidden();
     }
-    const button = await openSheet(page, doorPart(page, "/doors/0/button"), touch);
-    await expect(button.getByRole("button", { name: /^(Text|Button)$/ })).toBeVisible();
+    const button = await openMore(page, doorPart(page, "/doors/0/button"), touch, "Button");
+    await expect(button.getByRole("button", { name: "This link", exact: true })).toBeVisible();
     await axeClean(page);
     // The card itself holds no field mark, and its link (the button's) holds no field mark on the link: only the words inside are fields.
     const marked = await page.locator('[data-block="home-doors"] .hl-leaf, [data-block="home-doors"] .hl-leaf > a').evaluateAll((nodes) => nodes.map((node) => node.hasAttribute("data-hl-f")));
@@ -48,21 +47,20 @@ test.describe("the Home doors in the demo, at 390 wide", () => {
 });
 
 test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
-  test("a door's heading and line are Text, and the card's link is offered in Something else here?", async ({ page, context, browserName }, testInfo) => {
+  test("a door's name and line are words to type, and the card's link is offered in Something else here?", async ({ page, context, browserName }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
     await ownerSession(page, context, browserName, undefined, { assets });
     await page.goto("/");
-    await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No unpublished changes")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No changes yet")).toBeVisible();
     for (const [pointer, label] of [
-      ["/doors/0/name", /^Headline$/],
-      ["/doors/0/line", /^Paragraph$/],
+      ["/doors/0/name", "Name"],
+      ["/doors/0/line", "Description"],
     ] as const) {
-      const dlg = await openSheet(page, page.locator(`[data-block="home-doors"] [data-hl-f="${pointer}"]`).first(), touch, label);
-      await expect(tile(dlg, "Text")).toBeVisible();
-      await expect(dlg.getByRole("button", { name: "This card's link", exact: true })).toBeVisible();
+      const more = await openMore(page, page.locator(`[data-block="home-doors"] [data-hl-f="${pointer}"]`).first(), touch, label);
+      await expect(more.getByRole("button", { name: "This card's link", exact: true })).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(dlg).toBeHidden();
+      await expect(more).toBeHidden();
     }
   });
 });
@@ -151,16 +149,28 @@ test.describe("the showcase steps open the demo at the right place", () => {
     await webkitHeaders(page, browserName);
   });
 
-  for (const [index, screen] of [[0, "Text"], [1, "Style"]] as const) {
-    test(`step ${index + 1} opens the ${screen} screen`, async ({ page }, testInfo) => {
-      const touch = isTouch(testInfo);
-      await page.goto("/");
-      const link = page.getByRole("link", { name: showcase.steps![index]!.link.label, exact: true });
-      await link.scrollIntoViewIfNeeded();
-      await activate(page, link, touch);
-      await expect(page.getByRole("dialog", { name: screen })).toBeVisible({ timeout: 15_000 });
-    });
-  }
+  test("step 1 has the page's headline ready to type", async ({ page }, testInfo) => {
+    const touch = isTouch(testInfo);
+    await page.goto("/");
+    const link = page.getByRole("link", { name: showcase.steps![0]!.link.label, exact: true });
+    await link.scrollIntoViewIfNeeded();
+    await activate(page, link, touch);
+    await expect(page.locator("[contenteditable]")).toBeVisible({ timeout: 15_000 });
+    await typingBox(page, touch);
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+    // The words being typed are the headline's: the card names them, and the page's main heading is in sight.
+    await expect(page.getByRole("dialog", { name: "Headline" }).or(page.locator('[contenteditable][aria-label="Headline"]')).first()).toBeVisible();
+    await expect(page.locator("h1 [data-hl-f]").first()).toBeInViewport();
+  });
+
+  test("step 2 opens the Style screen", async ({ page }, testInfo) => {
+    const touch = isTouch(testInfo);
+    await page.goto("/");
+    const link = page.getByRole("link", { name: showcase.steps![1]!.link.label, exact: true });
+    await link.scrollIntoViewIfNeeded();
+    await activate(page, link, touch);
+    await expect(page.getByRole("dialog", { name: "Style" })).toBeVisible({ timeout: 15_000 });
+  });
 
   test("step 3 runs a sample ask: the page scrolls to its target and shows the change from the bottom of the page", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
@@ -170,6 +180,6 @@ test.describe("the showcase steps open the demo at the right place", () => {
     await activate(page, link, touch);
     await expect(page.getByText(/^Changed: /)).toBeVisible({ timeout: 15_000 });
     const bar = page.getByRole("region", { name: "Edit mode demo" });
-    await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
+    await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
   });
 });

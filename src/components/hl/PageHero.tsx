@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { heroStep } from "@/motion/attrs";
 import type { FieldMark } from "@/edit-mode/markers";
 import { Container } from "./Container";
 import { Eyebrow } from "./Eyebrow";
@@ -41,10 +42,10 @@ export function PageHeroInner({ eyebrow, title, intro, children, dotOut = false,
         <RingMark className={`${ringClass} fill-white opacity-85`} />
       )}
       <Container className="relative z-10">
-        {eyebrow ? <Eyebrow mark={marks?.eyebrow}>{eyebrow}</Eyebrow> : null}
-        <Heading {...marks?.title} className={`${eyebrow ? "mt-4.5 " : ""}max-w-title font-ui text-page-title font-bold`}>{title}</Heading>
-        {intro ? <p className="mt-6 max-w-intro text-body" {...marks?.intro}>{intro}</p> : null}
-        {children ? <div className="mt-8">{children}</div> : null}
+        {eyebrow ? <Eyebrow mark={marks?.eyebrow} motion={heroStep(0)}>{eyebrow}</Eyebrow> : null}
+        <Heading {...marks?.title} {...heroStep(1)} className={`${eyebrow ? "mt-4.5 " : ""}max-w-title font-ui text-page-title font-bold`}>{title}</Heading>
+        {intro ? <p className="mt-6 max-w-intro text-body" {...marks?.intro} {...heroStep(2)}>{intro}</p> : null}
+        {children ? <div className="mt-8" {...heroStep(3)}>{children}</div> : null}
       </Container>
     </>
   );

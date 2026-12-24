@@ -4,6 +4,7 @@
 import { type OAuthHelpers, OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { siteConfig } from "../site.config.ts";
 import { handleApi } from "./api.ts";
+import templateWorker from "./contact.ts";
 import { workerConfig } from "./config.ts";
 import { log, type EditorEnv } from "./env.ts";
 import { presentSecretNames } from "./editor/connections.ts";
@@ -12,6 +13,7 @@ import { editorActive, isEditorPath, missingBindings } from "./editor/gate.ts";
 import { plainText } from "./http.ts";
 import { handleMcp } from "./editor/mcp.ts";
 import { handleOwner } from "./editor/owner-routes.ts";
+import { comesDownOnItsOwn } from "./timed.ts";
 
 type ProviderEnv = EditorEnv & { OAUTH_PROVIDER?: OAuthHelpers };
 
@@ -68,6 +70,7 @@ function createProvider(origin: string): OAuthProvider<ProviderEnv> {
           ...(env.EDITOR_KV ? { kv: env.EDITOR_KV } : {}),
           connections: workerConfig,
           secrets: presentSecretNames(env),
+          timedAuto: comesDownOnItsOwn(workerConfig, env),
           ...(env.EDITOR_RATE_LIMIT ? { rateLimit: env.EDITOR_RATE_LIMIT } : {}),
         });
       },
@@ -123,5 +126,9 @@ export default {
     if (url.pathname.startsWith("/_owner/")) return notFound();
     if (!editorActive(workerConfig, env, url) || !isEditorPath(url.pathname)) return notFound();
     return handleEditor(request, env, ctx, url);
+  },
+  // The 15-minute timer, only while wrangler.jsonc has a cron (timed.rebuild, or a payments setting): the template's Worker runs it.
+  async scheduled(controller: ScheduledController, env: ProviderEnv): Promise<void> {
+    await templateWorker.scheduled(controller, env);
   },
 } satisfies ExportedHandler<ProviderEnv>;

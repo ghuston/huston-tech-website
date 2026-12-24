@@ -1,0 +1,53 @@
+{
+  "business": {
+    "name": "Fieldnote Civil",
+    "phone": "(714) 555-0151",
+    "email": "hello@fieldnotecivil.example",
+    "address": [
+      "Santa Ana, California"
+    ],
+    "hours": {
+      "monday": {
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "tuesday": {
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "wednesday": {
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "thursday": {
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "friday": {
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "saturday": "closed",
+      "sunday": "closed"
+    },
+    "social": [],
+    "listings": [],
+    "staffedLocation": false
+  },
+  "notice": {
+    "text": "Proposals come back in writing within 2 to 3 business days.",
+    "endsOn": null
+  },
+  "quick": [
+    "services",
+    "swap-photo",
+    "contact-details",
+    "closed-day",
+    "announcement",
+    "fix-words",
+    "regular-hours",
+    "about-story",
+    "button-words",
+    "hide-and-show"
+  ]
+}

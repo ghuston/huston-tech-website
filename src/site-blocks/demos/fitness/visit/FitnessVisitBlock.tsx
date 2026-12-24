@@ -2,8 +2,9 @@ import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { fitnessVisitDefinition } from "./definition";
+import { DemoHours } from "../../shared/DemoFacts";
 
-export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessVisitDefinition.fields>>) {
+export function FitnessVisitBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof fitnessVisitDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="lh-section">
       <div className="lh-wide lh-visit">
@@ -28,6 +29,10 @@ export function FitnessVisitBlock({ content, anchor, headingId }: BlockProps<Con
               {line.text}
             </p>
           ))}
+          <h2 className="lh-h2 lh-hours-head" {...field("/hoursHeading")}>
+            {content.hoursHeading}
+          </h2>
+          <DemoHours business={business} marked={marked} className="lh-hours" />
         </div>
       </div>
     </section>

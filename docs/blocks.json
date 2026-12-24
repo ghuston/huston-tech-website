@@ -1921,6 +1921,435 @@
       }
     },
     {
+      "type": "offer",
+      "title": "Special offer",
+      "description": "An offer with a last day: a small line, a headline, a line of text and an optional button. After its last day the section is left out of the page.",
+      "source": "library",
+      "variants": [
+        {
+          "name": "panel",
+          "description": "The offer sits on a tinted panel across the column. On wide screens the button is on the right; on phones it is under the text.",
+          "default": true
+        },
+        {
+          "name": "plain",
+          "description": "The offer sits on the page with no panel, left-aligned, with the button under the text.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "default",
+        "reason": null,
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "eyebrow",
+          "kind": "text",
+          "label": "Small heading",
+          "required": false,
+          "max": 40
+        },
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "body",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Button",
+          "required": false,
+          "labelMax": 32
+        },
+        {
+          "name": "endsOn",
+          "kind": "date",
+          "label": "Last day",
+          "help": "The last day the offer shows. Leave empty for an offer with no end.",
+          "required": false
+        }
+      ],
+      "example": {
+        "eyebrow": "A small line above it",
+        "heading": "A headline for a limited offer",
+        "body": "One or two plain sentences that say what the offer is and who it is for.",
+        "action": {
+          "label": "A short button label",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "before-after",
+      "title": "Before and after",
+      "description": "Pairs of photos that show a change: one before, one after, with a short line under each pair. The photos sit side by side; nothing slides.",
+      "source": "library",
+      "variants": [
+        {
+          "name": "side-by-side",
+          "description": "The two photos of a pair sit beside each other on every screen.",
+          "default": true
+        },
+        {
+          "name": "stacked",
+          "description": "The two photos of a pair sit beside each other on wide screens and tablets, and one above the other on phones, where each is larger.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 2,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "default",
+        "reason": null,
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "beforeWord",
+          "kind": "text",
+          "label": "Word over the first photo",
+          "required": true,
+          "max": 20
+        },
+        {
+          "name": "afterWord",
+          "kind": "text",
+          "label": "Word over the second photo",
+          "required": true,
+          "max": 20
+        },
+        {
+          "name": "pairs",
+          "kind": "list",
+          "label": "Pairs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 6
+          },
+          "of": {
+            "kind": "object",
+            "label": "Pair",
+            "required": true,
+            "fields": [
+              {
+                "name": "before",
+                "kind": "image",
+                "label": "Photo before",
+                "help": "Cropped to a 4 by 3 shape, the same as the photo after.",
+                "required": true,
+                "shape": "4:3"
+              },
+              {
+                "name": "after",
+                "kind": "image",
+                "label": "Photo after",
+                "help": "Cropped to a 4 by 3 shape, the same as the photo before.",
+                "required": true,
+                "shape": "4:3"
+              },
+              {
+                "name": "caption",
+                "kind": "text",
+                "label": "Caption",
+                "required": false,
+                "max": 140
+              }
+            ]
+          }
+        }
+      ],
+      "example": {
+        "heading": "A short heading that names the change",
+        "intro": "A sentence that says what the photos show.",
+        "beforeWord": "Before",
+        "afterWord": "After",
+        "pairs": [
+          {
+            "before": {
+              "src": "/images/examples/window-light.jpg",
+              "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            },
+            "after": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            },
+            "caption": "A short line that says what changed in the first pair."
+          },
+          {
+            "before": {
+              "src": "/images/examples/candle-and-plate.jpg",
+              "alt": "Abstract still life: a candle in front of a plate, with a long soft shadow"
+            },
+            "after": {
+              "src": "/images/examples/bowl-and-lemons.jpg",
+              "alt": "Abstract still life: a shallow bowl with three lemons on a pale table"
+            },
+            "caption": "A short line that says what changed in the second pair."
+          }
+        ]
+      }
+    },
+    {
+      "type": "hiring",
+      "title": "We're hiring",
+      "description": "Open jobs: a headline, a line of text, a list of jobs with a title and a line each, and one button. Hide the section when nothing is open.",
+      "source": "library",
+      "variants": [
+        {
+          "name": "list",
+          "description": "One row per job, divided by soft lines. On wide screens the headline and the button sit beside the rows; on phones the button is under them.",
+          "default": true
+        },
+        {
+          "name": "cards",
+          "description": "The jobs are cards, two across on wide screens and tablets and one across on phones, with the button under them.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 1,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "default",
+        "reason": null,
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": false,
+          "max": 300
+        },
+        {
+          "name": "jobs",
+          "kind": "list",
+          "label": "Jobs",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 10
+          },
+          "of": {
+            "kind": "object",
+            "label": "Job",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 80
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Line under the name",
+                "required": false,
+                "max": 200
+              }
+            ]
+          }
+        },
+        {
+          "name": "action",
+          "kind": "action",
+          "label": "Button",
+          "required": false,
+          "labelMax": 32
+        }
+      ],
+      "example": {
+        "heading": "A short headline that says you are hiring",
+        "intro": "One or two plain sentences about working here.",
+        "jobs": [
+          {
+            "title": "The name of the first job",
+            "detail": "A line with the hours, the place and what the work is."
+          },
+          {
+            "title": "The name of the second job",
+            "detail": "A line with the hours, the place and what the work is."
+          }
+        ],
+        "action": {
+          "label": "Ask about a job",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "price-list",
+      "title": "Price list",
+      "description": "A heading and a list of things with a price each, such as services, a menu or a price list. Each has a name, an optional line and a price.",
+      "source": "library",
+      "variants": [
+        {
+          "name": "list",
+          "description": "One column of rows: the name and its line on the left, the price on the right, with soft dividers. On wide screens the headline sits beside the rows.",
+          "default": true
+        },
+        {
+          "name": "two-column",
+          "description": "The rows sit in two columns on wide screens and tablets, read down one and then the other, and in one column on phones.",
+          "default": false
+        }
+      ],
+      "placement": {
+        "position": "any",
+        "maxPerPage": 4,
+        "rhythm": "section",
+        "joinsHero": false
+      },
+      "motion": {
+        "entrance": "default",
+        "reason": null,
+        "signature": null
+      },
+      "fixedAnchor": null,
+      "interactive": null,
+      "fields": [
+        {
+          "name": "heading",
+          "kind": "text",
+          "label": "Headline",
+          "required": true,
+          "max": 90
+        },
+        {
+          "name": "intro",
+          "kind": "text",
+          "label": "Paragraph",
+          "required": false,
+          "max": 240
+        },
+        {
+          "name": "items",
+          "kind": "list",
+          "label": "Items",
+          "required": true,
+          "items": {
+            "min": 1,
+            "max": 30
+          },
+          "of": {
+            "kind": "object",
+            "label": "Item",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "kind": "text",
+                "label": "Name",
+                "required": true,
+                "max": 60
+              },
+              {
+                "name": "detail",
+                "kind": "text",
+                "label": "Line under the name",
+                "required": false,
+                "max": 140
+              },
+              {
+                "name": "price",
+                "kind": "text",
+                "label": "Price",
+                "required": true,
+                "max": 24
+              }
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "label": "Line at the end",
+          "required": false,
+          "max": 160
+        }
+      ],
+      "example": {
+        "heading": "A short heading for the price list",
+        "intro": "A sentence that says what the prices cover.",
+        "items": [
+          {
+            "name": "A short name for the first thing",
+            "detail": "A line that says what is included.",
+            "price": "$00"
+          },
+          {
+            "name": "A short name for the second thing",
+            "price": "$00.00"
+          },
+          {
+            "name": "A short name for the third thing",
+            "detail": "A line that says what is included.",
+            "price": "from $00"
+          },
+          {
+            "name": "A longer name for the fourth thing, with one more detail",
+            "detail": "A line that says what is included, and what a visitor should know before asking.",
+            "price": "$000"
+          }
+        ],
+        "note": "A small line about the prices, such as what is extra."
+      }
+    },
+    {
       "type": "page-hero",
       "title": "The top of the page",
       "description": "The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.",
@@ -1986,21 +2415,21 @@
         {
           "name": "cta",
           "kind": "action",
-          "label": "Call button",
-          "help": "A button; @booking is the site's booking link. An address that opens the try-it editor (/?try-it) shows only in a build that has try-it mode.",
+          "label": "Button",
+          "help": "The address @booking means your booking link. A button that opens the editor to try shows only while that is turned on.",
           "required": false,
           "labelMax": 60
         },
         {
           "name": "fallbackCta",
           "kind": "object",
-          "label": "Button when try-it is not in the build",
+          "label": "Button when trying the editor is off",
           "required": false,
           "fields": [
             {
               "name": "label",
               "kind": "text",
-              "label": "Button label",
+              "label": "Button words",
               "required": true,
               "max": 60
             },
@@ -2008,7 +2437,7 @@
               "name": "href",
               "kind": "text",
               "label": "Address",
-              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
               "required": true,
               "max": 80
             }
@@ -2050,22 +2479,22 @@
         {
           "name": "heading",
           "kind": "text",
-          "label": "Heading (single voice)",
-          "help": "Use this, or line 1 and line 2 for the two-voice heading.",
+          "label": "Headline, one line",
+          "help": "Use this, or the first and second lines below.",
           "required": false,
           "max": 90
         },
         {
           "name": "line1",
           "kind": "text",
-          "label": "Heading, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": false,
           "max": 60
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Heading, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": false,
           "max": 80
         },
@@ -2080,7 +2509,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Button",
-          "help": "@booking is the site's booking link.",
+          "help": "The address @booking means your booking link.",
           "required": true,
           "labelMax": 60
         },
@@ -2142,14 +2571,14 @@
         {
           "name": "line1",
           "kind": "text",
-          "label": "Headline, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": true,
           "max": 60
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Headline, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": true,
           "max": 60
         },
@@ -2171,7 +2600,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Main button",
-          "help": "Opens the page in try-it mode. In a build without try-it mode, the link beside it becomes the main button.",
+          "help": "Opens the page so a visitor can try editing it. While that is turned off, the link beside it is the main button.",
           "required": true,
           "labelMax": 40
         },
@@ -2179,7 +2608,7 @@
           "name": "link",
           "kind": "action",
           "label": "Link beside the button",
-          "help": "@booking is the site's booking link. Without try-it mode this is the main button and nothing sits beside it.",
+          "help": "The address @booking means your booking link. While trying the editor is off, this is the main button.",
           "required": true,
           "labelMax": 60
         },
@@ -2228,7 +2657,7 @@
             {
               "name": "tiles",
               "kind": "list",
-              "label": "Tiles on the editor's sheet",
+              "label": "Buttons drawn in the picture",
               "required": true,
               "items": {
                 "min": 3,
@@ -2242,7 +2671,7 @@
                   {
                     "name": "label",
                     "kind": "text",
-                    "label": "Tile name",
+                    "label": "Button name",
                     "required": true,
                     "max": 20
                   }
@@ -2266,14 +2695,14 @@
             {
               "name": "chipFigure",
               "kind": "text",
-              "label": "Chip, first line",
+              "label": "Small tag, first line",
               "required": true,
               "max": 30
             },
             {
               "name": "chipText",
               "kind": "text",
-              "label": "Chip, second line",
+              "label": "Small tag, second line",
               "required": true,
               "max": 40
             }
@@ -2506,8 +2935,8 @@
         {
           "name": "label",
           "kind": "text",
-          "label": "Name of the band, for screen readers",
-          "help": "The band has no visible heading; each door's own title carries the structure.",
+          "label": "Name of this part, for screen readers",
+          "help": "This part shows no heading of its own.",
           "required": true,
           "max": 60
         },
@@ -2543,7 +2972,7 @@
               {
                 "name": "button",
                 "kind": "text",
-                "label": "Button label",
+                "label": "Button words",
                 "required": true,
                 "max": 40
               },
@@ -2551,7 +2980,7 @@
                 "name": "href",
                 "kind": "text",
                 "label": "Button address",
-                "help": "Written as /contact?topic=website; the contact form reads the topic.",
+                "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
                 "required": true,
                 "max": 80
               }
@@ -2562,7 +2991,7 @@
           "name": "tryLink",
           "kind": "action",
           "label": "Link under the doors",
-          "help": "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off.",
+          "help": "Optional. It opens the page so a visitor can try editing it, and shows only while that is turned on.",
           "required": false,
           "labelMax": 40
         }
@@ -2640,7 +3069,7 @@
                 "name": "which",
                 "kind": "choice",
                 "label": "Which video",
-                "help": "The recording this entry shows. Huston Logic records them again when the demo changes.",
+                "help": "Which recording this shows. Huston Logic records them again when the editor changes.",
                 "required": true,
                 "options": [
                   "phone",
@@ -2657,7 +3086,7 @@
               {
                 "name": "posterAlt",
                 "kind": "text",
-                "label": "What the picture before Play shows (alt text)",
+                "label": "What the picture before Play shows",
                 "required": true,
                 "max": 200
               }
@@ -2674,14 +3103,16 @@
         {
           "name": "stillAlt",
           "kind": "text",
-          "label": "Alt text of each still, with {video}, {n}, {total} and {words}",
+          "label": "What each still picture says, for screen readers",
+          "help": "{video}, {n}, {total} and {words} fill in by themselves.",
           "required": true,
           "max": 120
         },
         {
           "name": "typedLabel",
           "kind": "text",
-          "label": "Words before what a video types in the text version, with {typed}",
+          "label": "Words before what a video types",
+          "help": "{typed} fills in by itself.",
           "required": true,
           "max": 40
         },
@@ -2716,8 +3147,8 @@
               {
                 "name": "link",
                 "kind": "action",
-                "label": "Step (a link into the demo)",
-                "help": "An address like /?try-it=headline, /?try-it=style or /?try-it=sample opens the demo at that screen. It shows as a link only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt); otherwise it is plain words.",
+                "label": "Step to try",
+                "help": "An address like /?try-it=headline opens the editor to try at that screen. While that is turned off, the step is plain words.",
                 "required": true,
                 "labelMax": 60
               }
@@ -2811,7 +3242,7 @@
             {
               "name": "liveChip",
               "kind": "text",
-              "label": "Chip when the change is live",
+              "label": "Tag when the change is live",
               "required": true,
               "max": 20
             },
@@ -2917,14 +3348,14 @@
         {
           "name": "line1",
           "kind": "text",
-          "label": "Heading, line 1 (first voice)",
+          "label": "Headline, first line",
           "required": true,
           "max": 80
         },
         {
           "name": "line2",
           "kind": "text",
-          "label": "Heading, line 2 (second voice)",
+          "label": "Headline, second line",
           "required": true,
           "max": 80
         },
@@ -2939,7 +3370,7 @@
           "name": "stops",
           "kind": "list",
           "label": "The checks, in order",
-          "help": "The last stop usually has no line: the rust dot rests there.",
+          "help": "The last one usually has no line under it: the dot rests there.",
           "required": true,
           "items": {
             "min": 2,
@@ -3349,12 +3780,12 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Sample sites",
-          "help": "The picture comes from the sample's address: /demos/<id> uses the picture made for that sample (npm run demos:previews).",
+          "label": "Samples",
+          "help": "Each picture goes with the sample's address. Huston Logic makes the pictures.",
           "required": true,
           "items": {
             "min": 2,
-            "max": 6
+            "max": 8
           },
           "of": {
             "kind": "object",
@@ -3364,7 +3795,7 @@
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Business name",
+                "label": "Name",
                 "required": true,
                 "max": 60
               },
@@ -3449,7 +3880,7 @@
         {
           "name": "buttonLabel",
           "kind": "text",
-          "label": "Booking button label",
+          "label": "Booking button words",
           "required": true,
           "max": 40
         },
@@ -3457,7 +3888,7 @@
           "name": "unsetNote",
           "kind": "text",
           "label": "Note shown until a booking link is set",
-          "help": "Only ever seen while the site has no scheduler link; it fails the launch check on purpose.",
+          "help": "Seen only while there is no booking link yet.",
           "required": true,
           "max": 80
         }
@@ -3589,7 +4020,7 @@
         {
           "name": "lastUpdated",
           "kind": "text",
-          "label": "Last-updated line",
+          "label": "Last updated line",
           "required": true,
           "max": 60
         }
@@ -3734,7 +4165,7 @@
           "name": "body",
           "kind": "text",
           "label": "Paragraph",
-          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+          "help": "The step names fill in by themselves.",
           "required": true,
           "max": 800
         },
@@ -3763,8 +4194,8 @@
         {
           "name": "cta",
           "kind": "action",
-          "label": "Call button",
-          "help": "A button under the paragraph; @booking is the site's booking link.",
+          "label": "Button",
+          "help": "A button under the paragraph; the address @booking means your booking link.",
           "required": false,
           "labelMax": 60
         }
@@ -3916,7 +4347,7 @@
           "name": "intro",
           "kind": "text",
           "label": "Sentence above the list",
-          "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+          "help": "The step names fill in by themselves.",
           "required": false,
           "max": 300
         },
@@ -3947,8 +4378,8 @@
         {
           "name": "photoSlot",
           "kind": "text",
-          "label": "Photo slot beside the list",
-          "help": "The id of a slot in photo-slots.json, such as websites/phone-at-the-counter. The photo sits beside the list on wide screens and above it on phones; until it is placed, a designed stand-in shows.",
+          "label": "Photo beside the list",
+          "help": "A short code Huston Logic sets to choose the photo. It sits beside the list on a wide screen and above it on a phone.",
           "required": false,
           "max": 60
         },
@@ -4538,7 +4969,7 @@
         {
           "name": "label",
           "kind": "text",
-          "label": "Name of the navigation, for screen readers",
+          "label": "Name of these links, for screen readers",
           "required": true,
           "max": 40
         },
@@ -4580,7 +5011,7 @@
                 "name": "href",
                 "kind": "text",
                 "label": "Section address",
-                "help": "A # and the anchor of a block further down this page, such as #websites.",
+                "help": "A # and the short name of a part further down this page, such as #websites.",
                 "required": true,
                 "max": 40
               }
@@ -4790,7 +5221,7 @@
             {
               "name": "label",
               "kind": "text",
-              "label": "Button label",
+              "label": "Button words",
               "required": true,
               "max": 40
             },
@@ -4798,7 +5229,7 @@
               "name": "href",
               "kind": "text",
               "label": "Address",
-              "help": "Written as /contact?topic=website; the contact form reads the topic.",
+              "help": "Written as /contact?topic=website, so the contact form knows what it is about.",
               "required": true,
               "max": 80
             }
@@ -4987,7 +5418,7 @@
                 "name": "label",
                 "kind": "text",
                 "label": "Column heading",
-                "help": "Framework words ({scope}, {shape}, {ship}) are filled in from the site settings.",
+                "help": "The step names fill in by themselves.",
                 "required": true,
                 "max": 40
               },
@@ -5163,7 +5594,8 @@
         {
           "name": "phasesHeading",
           "kind": "text",
-          "label": "Heading over each Scoped, Shaped, Shipped strip (the step names fill in)",
+          "label": "Heading over the three steps",
+          "help": "The step names fill in by themselves.",
           "required": true,
           "max": 60
         },
@@ -5184,7 +5616,7 @@
               {
                 "name": "id",
                 "kind": "choice",
-                "label": "Which project (its address on the page and the Home links)",
+                "label": "Which project",
                 "required": true,
                 "options": [
                   "hideout-fitness",
@@ -5232,7 +5664,7 @@
               {
                 "name": "testimonialId",
                 "kind": "text",
-                "label": "The client's quote (its file name in the testimonials collection)",
+                "label": "Which client quote",
                 "required": true,
                 "max": 40
               },
@@ -5378,7 +5810,7 @@
             {
               "name": "id",
               "kind": "text",
-              "label": "Its address on the page",
+              "label": "Short name in the page address",
               "required": true,
               "max": 40
             },
@@ -5587,7 +6019,7 @@
     },
     {
       "type": "demos-index",
-      "title": "Sample sites",
+      "title": "The list of sample sites",
       "description": "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
       "source": "site",
       "variants": [
@@ -5621,7 +6053,7 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Sample sites",
+          "label": "Samples",
           "required": true,
           "items": {
             "min": 1,
@@ -5635,7 +6067,7 @@
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Business name",
+                "label": "Name",
                 "required": true,
                 "max": 60
               },
@@ -5693,7 +6125,7 @@
     {
       "type": "demo-ribbon",
       "title": "Sample-site ribbon",
-      "description": "The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.",
+      "description": "The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page and, where the demo is on, to editing this page. The name comes from the sample site's own details (src/content/demos/). Every sample site opens with it.",
       "source": "site",
       "variants": [
         {
@@ -5715,18 +6147,8 @@
       },
       "fixedAnchor": null,
       "interactive": null,
-      "fields": [
-        {
-          "name": "name",
-          "kind": "text",
-          "label": "The made-up business's name",
-          "required": true,
-          "max": 60
-        }
-      ],
-      "example": {
-        "name": "Example Business"
-      }
+      "fields": [],
+      "example": {}
     },
     {
       "type": "demo-form",
@@ -5888,13 +6310,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
@@ -5904,13 +6319,12 @@
         {
           "name": "action",
           "kind": "action",
-          "label": "Call link",
+          "label": "Call button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
         "action": {
           "label": "Book a free 15-minute call",
@@ -5954,28 +6368,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 160
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Main button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 120
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a chair by a window",
+          "label": "Photo of a chair by a window",
           "required": false,
           "shape": "3:2"
         }
@@ -6033,10 +6447,18 @@
             "max": 6
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Moment",
             "required": true,
-            "max": 140
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Moment",
+                "required": true,
+                "max": 140
+              }
+            ]
           }
         },
         {
@@ -6050,9 +6472,15 @@
       "example": {
         "heading": "Sound familiar?",
         "items": [
-          "It starts with the dishwasher.",
-          "It ends with one of you leaving the room.",
-          "Nobody wins."
+          {
+            "text": "It starts with the dishwasher."
+          },
+          {
+            "text": "It ends with one of you leaving the room."
+          },
+          {
+            "text": "Nobody wins."
+          }
         ],
         "closing": "You have had this fight enough times to know all the lines."
       }
@@ -6100,16 +6528,24 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a plant on a sunlit sill",
+          "label": "Photo beside the letter",
           "required": false,
           "shape": "4:5"
         }
@@ -6117,7 +6553,9 @@
       "example": {
         "heading": "If you're the one who got sent this link",
         "paragraphs": [
-          "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          {
+            "text": "Somebody who cares about you sent this page. Reading it with your arms crossed is fair."
+          }
         ]
       }
     },
@@ -6171,7 +6609,8 @@
               {
                 "name": "length",
                 "kind": "text",
-                "label": "Length (such as 15 min)",
+                "label": "Length",
+                "help": "Such as 15 min.",
                 "required": true,
                 "max": 16
               },
@@ -6195,7 +6634,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: two cups",
+          "label": "Photo of cups",
           "required": false,
           "shape": "3:2"
         }
@@ -6252,7 +6691,7 @@
         {
           "name": "initials",
           "kind": "text",
-          "label": "Initials in the portrait block",
+          "label": "Initials",
           "required": true,
           "max": 3
         },
@@ -6266,10 +6705,18 @@
             "max": 4
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 460
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 460
+              }
+            ]
           }
         },
         {
@@ -6284,7 +6731,9 @@
         "heading": "Hi, I'm a sample therapist.",
         "initials": "ST",
         "paragraphs": [
-          "I work with couples only."
+          {
+            "text": "I work with couples only."
+          }
         ],
         "credential": "Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
       }
@@ -6292,7 +6741,7 @@
     {
       "type": "therapy-fees",
       "title": "Couples therapy fees",
-      "description": "What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
+      "description": "What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
       "source": "site",
       "variants": [
         {
@@ -6337,9 +6786,10 @@
             "required": true,
             "fields": [
               {
-                "name": "amount",
+                "name": "price",
                 "kind": "text",
-                "label": "Amount (such as $340)",
+                "label": "Price",
+                "help": "Such as $340.",
                 "required": true,
                 "max": 12
               },
@@ -6353,7 +6803,7 @@
               {
                 "name": "detail",
                 "kind": "text",
-                "label": "Detail",
+                "label": "Details",
                 "required": true,
                 "max": 80
               }
@@ -6370,10 +6820,18 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Paragraph",
             "required": true,
-            "max": 420
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Paragraph",
+                "required": true,
+                "max": 420
+              }
+            ]
           }
         }
       ],
@@ -6381,13 +6839,15 @@
         "heading": "What it costs",
         "rows": [
           {
-            "amount": "$100",
+            "price": "$100",
             "label": "A sample session",
             "detail": "50 minutes"
           }
         ],
         "paragraphs": [
-          "These numbers are made up."
+          {
+            "text": "These numbers are made up."
+          }
         ]
       }
     },
@@ -6469,7 +6929,7 @@
     {
       "type": "therapy-contact",
       "title": "Couples therapy contact",
-      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
+      "description": "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
       "source": "site",
       "variants": [
         {
@@ -6507,11 +6967,11 @@
           "max": 160
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Words above the office hours",
           "required": true,
-          "labelMax": 24
+          "max": 40
         },
         {
           "name": "formHeading",
@@ -6595,7 +7055,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a quiet path through trees",
+          "label": "Photo of a path through trees",
           "required": false,
           "shape": "16:9"
         },
@@ -6616,20 +7076,25 @@
             "max": 5
           },
           "of": {
-            "kind": "text",
+            "kind": "object",
             "label": "Step",
             "required": true,
-            "max": 240
+            "fields": [
+              {
+                "name": "text",
+                "kind": "text",
+                "label": "Step",
+                "required": true,
+                "max": 240
+              }
+            ]
           }
         }
       ],
       "example": {
         "heading": "Book a free 15-minute call",
         "intro": "Either of you can book.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
+        "hoursHeading": "Office hours",
         "formHeading": "Or ask me to call you",
         "fields": [
           {
@@ -6648,15 +7113,19 @@
         "successBody": "Within one business day.",
         "nextHeading": "What happens next",
         "next": [
-          "I call you.",
-          "We talk for fifteen minutes."
+          {
+            "text": "I call you."
+          },
+          {
+            "text": "We talk for fifteen minutes."
+          }
         ]
       }
     },
     {
       "type": "therapy-footer",
       "title": "Couples therapy footer",
-      "description": "The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.",
+      "description": "The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.",
       "source": "site",
       "variants": [
         {
@@ -6680,32 +7149,11 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Practice name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "Therapist and license line",
           "required": true,
           "max": 120
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "emergency",
@@ -6716,13 +7164,7 @@
         }
       ],
       "example": {
-        "name": "Example Couples Therapy",
         "license": "Sample Therapist, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
     },
@@ -6753,29 +7195,21 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "City line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "Booking link",
+          "label": "Booking button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Strength",
         "place": "Small-group strength, Costa Mesa",
         "action": {
           "label": "Book a free first session",
@@ -6819,21 +7253,21 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 200
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Main button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 120
         },
@@ -6939,7 +7373,8 @@
         {
           "name": "legend",
           "kind": "list",
-          "label": "Key, in this order: Foundations, Squat, Press and Hinge and Pull, Full body",
+          "label": "Class types",
+          "help": "Keep this order: Foundations, Squat, Press and Hinge and Pull, Full body.",
           "required": true,
           "items": {
             "min": 4,
@@ -6963,14 +7398,14 @@
         {
           "name": "caption",
           "kind": "text",
-          "label": "Table caption (read aloud, shown above the table)",
+          "label": "Words above the table",
           "required": true,
           "max": 120
         },
         {
           "name": "hint",
           "kind": "text",
-          "label": "Hint for small screens",
+          "label": "Hint for phones",
           "required": true,
           "max": 60
         },
@@ -6988,7 +7423,7 @@
           "required": true,
           "items": {
             "min": 2,
-            "max": 7
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7113,7 +7548,7 @@
       "variants": [
         {
           "name": "default",
-          "description": "Three tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
+          "description": "Tall photos in a hard-edged grid on a wide screen, stacked on a phone.",
           "default": true
         }
       ],
@@ -7145,7 +7580,7 @@
           "required": true,
           "items": {
             "min": 3,
-            "max": 3
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7357,7 +7792,7 @@
           "required": true,
           "items": {
             "min": 1,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7381,7 +7816,7 @@
               {
                 "name": "line",
                 "kind": "text",
-                "label": "One line, in their words",
+                "label": "In their words",
                 "required": true,
                 "max": 200
               }
@@ -7403,7 +7838,7 @@
     {
       "type": "fitness-prices",
       "title": "Strength studio prices",
-      "description": "What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.",
+      "description": "What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.",
       "source": "site",
       "variants": [
         {
@@ -7440,7 +7875,7 @@
           "required": true,
           "items": {
             "min": 1,
-            "max": 3
+            "max": 6
           },
           "of": {
             "kind": "object",
@@ -7455,9 +7890,10 @@
                 "max": 40
               },
               {
-                "name": "amount",
+                "name": "price",
                 "kind": "text",
-                "label": "Amount (such as $99)",
+                "label": "Price",
+                "help": "Such as $99.",
                 "required": true,
                 "max": 8
               },
@@ -7471,7 +7907,7 @@
               {
                 "name": "detail",
                 "kind": "text",
-                "label": "Detail",
+                "label": "Details",
                 "required": true,
                 "max": 160
               }
@@ -7491,7 +7927,7 @@
         "plans": [
           {
             "name": "A sample plan",
-            "amount": "$100",
+            "price": "$100",
             "per": "a month",
             "detail": "Made up."
           }
@@ -7501,8 +7937,8 @@
     },
     {
       "type": "fitness-visit",
-      "title": "Strength studio what to bring and parking",
-      "description": "Two plain columns: what to bring to a first session, and where to park and how to find the door.",
+      "title": "Strength studio what to bring, parking and hours",
+      "description": "Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.",
       "source": "site",
       "variants": [
         {
@@ -7586,6 +8022,13 @@
               }
             ]
           }
+        },
+        {
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Heading for the hours",
+          "required": true,
+          "max": 40
         }
       ],
       "example": {
@@ -7603,13 +8046,14 @@
           {
             "text": "Free lot behind the building."
           }
-        ]
+        ],
+        "hoursHeading": "Hours"
       }
     },
     {
       "type": "fitness-questions",
       "title": "Strength studio questions",
-      "description": "Five questions a nervous first-timer asks, each opening to a short plain answer.",
+      "description": "Questions a nervous first-timer asks, each opening to a short plain answer.",
       "source": "site",
       "variants": [
         {
@@ -7692,7 +8136,7 @@
     {
       "type": "fitness-book",
       "title": "Strength studio booking",
-      "description": "The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.",
+      "description": "The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.",
       "source": "site",
       "variants": [
         {
@@ -7728,20 +8172,6 @@
           "label": "Words under the heading",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         },
         {
           "name": "formHeading",
@@ -7826,14 +8256,6 @@
       "example": {
         "heading": "Book a free first session",
         "intro": "Tell us when.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
         "formHeading": "Pick a time",
         "fields": [
           {
@@ -7855,7 +8277,7 @@
     {
       "type": "fitness-footer",
       "title": "Strength studio footer",
-      "description": "The sample studio's footer: the name, the city, the phone number and one health line.",
+      "description": "The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.",
       "source": "site",
       "variants": [
         {
@@ -7879,27 +8301,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "health",
           "kind": "text",
           "label": "Health line",
@@ -7908,12 +8309,6 @@
         }
       ],
       "example": {
-        "name": "Example Strength",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "health": "Check with your doctor before you start something new."
       }
     },
@@ -7944,56 +8339,22 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Business name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "Estimate button",
+          "label": "Button",
           "required": true,
           "labelMax": 40
         }
       ],
       "example": {
-        "name": "Example Floors and Remodeling",
         "place": "Showroom in Example City",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "action": {
           "label": "Book a free in-home estimate",
           "href": "/demos/home-services#estimate"
@@ -8043,21 +8404,21 @@
         {
           "name": "action",
           "kind": "action",
-          "label": "Estimate button",
+          "label": "Button",
           "required": true,
           "labelMax": 40
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Small line by the button",
+          "label": "Words by the button",
           "required": true,
           "max": 120
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Kitchen photo",
+          "label": "Photo of a kitchen",
           "required": false,
           "shape": "3:2"
         }
@@ -8101,7 +8462,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8164,14 +8525,14 @@
               {
                 "name": "rowsHeading",
                 "kind": "text",
-                "label": "Table label",
+                "label": "Heading over the prices",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "rows",
                 "kind": "list",
-                "label": "Price ranges",
+                "label": "Prices",
                 "required": true,
                 "items": {
                   "min": 2,
@@ -8179,7 +8540,7 @@
                 },
                 "of": {
                   "kind": "object",
-                  "label": "Range",
+                  "label": "Price",
                   "required": true,
                   "fields": [
                     {
@@ -8190,9 +8551,9 @@
                       "max": 70
                     },
                     {
-                      "name": "range",
+                      "name": "price",
                       "kind": "text",
-                      "label": "Typical range",
+                      "label": "Price",
                       "required": true,
                       "max": 40
                     },
@@ -8209,14 +8570,14 @@
               {
                 "name": "footnote",
                 "kind": "text",
-                "label": "Line under the table",
+                "label": "Words under the prices",
                 "required": true,
                 "max": 220
               },
               {
                 "name": "action",
                 "kind": "action",
-                "label": "Estimate link",
+                "label": "Button",
                 "required": true,
                 "labelMax": 40
               },
@@ -8245,12 +8606,12 @@
             "rows": [
               {
                 "item": "Vinyl plank",
-                "range": "$5 to $9 per sq ft",
+                "price": "$5 to $9 per sq ft",
                 "time": "2 to 3 days"
               },
               {
                 "item": "Hardwood",
-                "range": "$9 to $16 per sq ft",
+                "price": "$9 to $16 per sq ft",
                 "time": "3 to 5 days"
               }
             ],
@@ -8268,12 +8629,12 @@
             "rows": [
               {
                 "item": "Refresh",
-                "range": "$15,000 to $35,000",
+                "price": "$15,000 to $35,000",
                 "time": "2 to 4 weeks"
               },
               {
                 "item": "Full remodel",
-                "range": "$90,000 to $150,000",
+                "price": "$90,000 to $150,000",
                 "time": "10 to 16 weeks"
               }
             ],
@@ -8291,12 +8652,12 @@
             "rows": [
               {
                 "item": "Tub to shower",
-                "range": "$8,000 to $16,000",
+                "price": "$8,000 to $16,000",
                 "time": "1 to 2 weeks"
               },
               {
                 "item": "Primary bath",
-                "range": "$30,000 to $60,000",
+                "price": "$30,000 to $60,000",
                 "time": "4 to 8 weeks"
               }
             ],
@@ -8312,7 +8673,7 @@
     {
       "type": "home-services-gallery",
       "title": "Home services detail mosaic",
-      "description": "A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
+      "description": "A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
       "source": "site",
       "variants": [
         {
@@ -8345,15 +8706,15 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Details",
+          "label": "Photos",
           "required": true,
           "items": {
             "min": 4,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
-            "label": "Detail",
+            "label": "Photo",
             "required": true,
             "fields": [
               {
@@ -8421,7 +8782,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8522,7 +8883,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8543,59 +8904,28 @@
         {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Where the showroom is",
           "required": true,
           "max": 80
         },
         {
           "name": "hoursHeading",
           "kind": "text",
-          "label": "Hours label",
+          "label": "Heading over the hours",
           "required": true,
           "max": 40
         },
         {
-          "name": "hours",
-          "kind": "list",
-          "label": "Hours",
-          "required": true,
-          "items": {
-            "min": 2,
-            "max": 7
-          },
-          "of": {
-            "kind": "object",
-            "label": "Hours line",
-            "required": true,
-            "fields": [
-              {
-                "name": "days",
-                "kind": "text",
-                "label": "Days",
-                "required": true,
-                "max": 30
-              },
-              {
-                "name": "times",
-                "kind": "text",
-                "label": "Times",
-                "required": true,
-                "max": 30
-              }
-            ]
-          }
-        },
-        {
           "name": "note",
           "kind": "text",
-          "label": "Line under the hours",
+          "label": "Words under the hours",
           "required": true,
           "max": 200
         },
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: the sample board",
+          "label": "Photo of the sample board",
           "required": false,
           "shape": "16:9"
         }
@@ -8606,16 +8936,6 @@
         "text": "Walk the floor and bring a photo of your room.",
         "place": "In Example City, California",
         "hoursHeading": "Showroom hours",
-        "hours": [
-          {
-            "days": "Monday to Friday",
-            "times": "9 am to 5:30 pm"
-          },
-          {
-            "days": "Saturday",
-            "times": "10 am to 3 pm"
-          }
-        ],
         "note": "Estimates happen at your home, not here."
       }
     },
@@ -8648,7 +8968,7 @@
         {
           "name": "line",
           "kind": "text",
-          "label": "License and insurance line",
+          "label": "License and insurance",
           "required": true,
           "max": 90
         },
@@ -8694,7 +9014,7 @@
         {
           "name": "eyebrow",
           "kind": "text",
-          "label": "Small label",
+          "label": "Small heading",
           "required": true,
           "max": 40
         },
@@ -8746,7 +9066,7 @@
               {
                 "name": "figure",
                 "kind": "text",
-                "label": "Short figure",
+                "label": "Figure",
                 "required": true,
                 "max": 20
               },
@@ -8901,28 +9221,6 @@
           "max": 300
         },
         {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
-        },
-        {
           "name": "fields",
           "kind": "list",
           "label": "Form fields",
@@ -8997,7 +9295,7 @@
         {
           "name": "nextHeading",
           "kind": "text",
-          "label": "Heading for what happens next",
+          "label": "Heading over the next steps",
           "required": true,
           "max": 60
         },
@@ -9018,7 +9316,7 @@
               {
                 "name": "text",
                 "kind": "text",
-                "label": "Step",
+                "label": "Words",
                 "required": true,
                 "max": 200
               }
@@ -9029,10 +9327,6 @@
       "example": {
         "heading": "Book a free in-home estimate",
         "intro": "Tell us a little and we'll call to set a time.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "fields": [
           {
             "label": "Your name",
@@ -9086,63 +9380,29 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Business name",
-          "required": true,
-          "max": 60
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "Place line",
+          "label": "Where the showroom is",
           "required": true,
           "max": 80
         },
         {
-          "name": "phone",
-          "kind": "object",
-          "label": "Phone number",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "kind": "text",
-              "label": "Number as shown",
-              "required": true,
-              "max": 24
-            },
-            {
-              "name": "href",
-              "kind": "text",
-              "label": "Phone link (tel:)",
-              "required": true,
-              "max": 32
-            }
-          ]
-        },
-        {
           "name": "license",
           "kind": "text",
-          "label": "License line",
+          "label": "License",
           "required": true,
           "max": 90
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Note",
+          "label": "Words at the bottom",
           "required": true,
           "max": 200
         }
       ],
       "example": {
-        "name": "Example Floors and Remodeling",
         "place": "Showroom in Example City, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "license": "Licensed and insured, CSLB 000000 (sample)",
         "note": "Written quotes. No surprises."
       }
@@ -9174,36 +9434,28 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Firm name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "line",
           "kind": "text",
-          "label": "Line under the name",
+          "label": "Words under the name",
           "required": true,
           "max": 80
         },
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet note",
+          "label": "Note on the sheet",
           "required": true,
           "max": 40
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Button",
           "required": true,
           "labelMax": 30
         }
       ],
       "example": {
-        "name": "Example Civil",
         "line": "Civil engineering for small sites",
         "sheet": "SHEET C-0 / INDEX",
         "action": {
@@ -9248,77 +9500,84 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the headline",
           "required": true,
           "max": 200
         },
         {
           "name": "action",
           "kind": "action",
-          "label": "The one action",
+          "label": "Button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the action",
+          "label": "Words under the button",
           "required": true,
           "max": 140
         },
         {
           "name": "planTitle",
           "kind": "text",
-          "label": "Drawing title (on the plan)",
+          "label": "Drawing title on the plan",
           "required": true,
           "max": 24
         },
         {
           "name": "planPad",
           "kind": "text",
-          "label": "Pad note (on the plan)",
+          "label": "Height note on the plan",
           "required": true,
           "max": 24
         },
         {
           "name": "planLength",
           "kind": "text",
-          "label": "Dimension (on the plan)",
+          "label": "Length on the plan",
           "required": true,
           "max": 16
         },
         {
           "name": "planRevision",
           "kind": "text",
-          "label": "Revision note (the redline)",
+          "label": "Red note on the plan",
           "required": true,
           "max": 16
         },
         {
+          "name": "preparedLabel",
+          "kind": "text",
+          "label": "Words over the firm's name",
+          "required": true,
+          "max": 24
+        },
+        {
           "name": "titleBlock",
           "kind": "list",
-          "label": "Title block cells",
+          "label": "Facts in the drawing's corner",
           "required": true,
           "items": {
-            "min": 2,
-            "max": 6
+            "min": 1,
+            "max": 5
           },
           "of": {
             "kind": "object",
-            "label": "Cell",
+            "label": "Fact",
             "required": true,
             "fields": [
               {
                 "name": "label",
                 "kind": "text",
-                "label": "Small label",
+                "label": "Small heading",
                 "required": true,
                 "max": 24
               },
               {
                 "name": "value",
                 "kind": "text",
-                "label": "Value",
+                "label": "Words",
                 "required": true,
                 "max": 48
               }
@@ -9338,11 +9597,8 @@
         "planPad": "PAD EL 112.0",
         "planLength": "182.40 ft",
         "planRevision": "REV 1",
+        "preparedLabel": "Prepared by",
         "titleBlock": [
-          {
-            "label": "Prepared by",
-            "value": "Example Civil"
-          },
           {
             "label": "Stamped by",
             "value": "PE, C 00000 (sample)"
@@ -9379,14 +9635,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: graded lots from above",
+          "label": "Photo of graded lots from above",
           "required": false,
           "shape": "16:9"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -9424,7 +9680,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9438,7 +9694,7 @@
         {
           "name": "caption",
           "kind": "text",
-          "label": "Table caption (what the timelines mean)",
+          "label": "Words under the table",
           "required": true,
           "max": 260
         },
@@ -9466,7 +9722,7 @@
         {
           "name": "rows",
           "kind": "list",
-          "label": "Deliverables",
+          "label": "Services",
           "required": true,
           "items": {
             "min": 2,
@@ -9474,20 +9730,20 @@
           },
           "of": {
             "kind": "object",
-            "label": "Deliverable",
+            "label": "Service",
             "required": true,
             "fields": [
               {
                 "name": "code",
                 "kind": "text",
-                "label": "Sheet code",
+                "label": "Sheet number",
                 "required": true,
                 "max": 8
               },
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Deliverable",
+                "label": "Service",
                 "required": true,
                 "max": 60
               },
@@ -9561,7 +9817,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9582,7 +9838,7 @@
         {
           "name": "steps",
           "kind": "list",
-          "label": "Sheets",
+          "label": "Steps",
           "required": true,
           "items": {
             "min": 2,
@@ -9590,7 +9846,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Sheet",
+            "label": "Step",
             "required": true,
             "fields": [
               {
@@ -9627,14 +9883,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: survey stakes",
+          "label": "Photo of survey stakes",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -9689,7 +9945,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9710,14 +9966,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: a drainage channel",
+          "label": "Photo of a drainage channel",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         },
@@ -9817,7 +10073,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9916,7 +10172,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -9951,7 +10207,7 @@
               {
                 "name": "text",
                 "kind": "text",
-                "label": "Item",
+                "label": "Words",
                 "required": true,
                 "max": 140
               }
@@ -9968,14 +10224,14 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo: drawings on a table",
+          "label": "Photo of drawings on a table",
           "required": false,
           "shape": "4:3"
         },
         {
           "name": "photoLog",
           "kind": "text",
-          "label": "Photo-log label",
+          "label": "Caption under the photo",
           "required": true,
           "max": 40
         }
@@ -9999,7 +10255,7 @@
     {
       "type": "engineering-proposal",
       "title": "Civil engineering proposal request",
-      "description": "The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.",
+      "description": "The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.",
       "source": "site",
       "variants": [
         {
@@ -10025,7 +10281,7 @@
         {
           "name": "sheet",
           "kind": "text",
-          "label": "Sheet code",
+          "label": "Sheet number",
           "required": true,
           "max": 8
         },
@@ -10044,11 +10300,11 @@
           "max": 200
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
+          "name": "hoursHeading",
+          "kind": "text",
+          "label": "Heading over the office hours",
           "required": true,
-          "labelMax": 24
+          "max": 40
         },
         {
           "name": "fields",
@@ -10125,7 +10381,7 @@
         {
           "name": "nextHeading",
           "kind": "text",
-          "label": "Heading for what happens next",
+          "label": "Heading over the next steps",
           "required": true,
           "max": 40
         },
@@ -10158,10 +10414,7 @@
         "sheet": "C-6",
         "heading": "Request a proposal",
         "intro": "Tell me about the project.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
+        "hoursHeading": "Office hours",
         "fields": [
           {
             "label": "Name",
@@ -10212,39 +10465,11 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Firm name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "license",
           "kind": "text",
           "label": "License line",
           "required": true,
           "max": 100
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         },
         {
           "name": "note",
@@ -10255,24 +10480,14 @@
         }
       ],
       "example": {
-        "name": "Example Civil",
         "license": "Sample Engineer, PE, C 00000 (sample)",
-        "place": "Santa Ana, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
         "note": "Sample site. No real firm."
       }
     },
     {
       "type": "workshops-header",
       "title": "Print studio header",
-      "description": "The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
+      "description": "The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
       "source": "site",
       "variants": [
         {
@@ -10296,23 +10511,16 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "place",
           "kind": "text",
-          "label": "City line",
+          "label": "Words under the name",
           "required": true,
           "max": 60
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking link",
+          "label": "Booking button",
           "required": true,
           "labelMax": 24
         },
@@ -10322,17 +10530,9 @@
           "label": "Gift certificate link",
           "required": true,
           "labelMax": 30
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
-        "name": "Example Studio",
         "place": "Print workshops, Laguna Beach",
         "book": {
           "label": "Book a class",
@@ -10341,10 +10541,6 @@
         "gift": {
           "label": "Gift certificates",
           "href": "/demos/workshops#gift-certificates"
-        },
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
         }
       }
     },
@@ -10384,28 +10580,28 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the heading",
           "required": true,
           "max": 240
         },
         {
           "name": "book",
           "kind": "action",
-          "label": "Booking action",
+          "label": "First button",
           "required": true,
           "labelMax": 24
         },
         {
           "name": "gift",
           "kind": "action",
-          "label": "Gift certificate action",
+          "label": "Second button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "facts",
           "kind": "list",
-          "label": "Plain facts",
+          "label": "Short facts",
           "required": true,
           "items": {
             "min": 2,
@@ -10429,7 +10625,7 @@
         {
           "name": "image",
           "kind": "image",
-          "label": "Photo set into the pink field",
+          "label": "Photo",
           "required": false,
           "shape": "4:3"
         }
@@ -10498,21 +10694,21 @@
         {
           "name": "lengthLabel",
           "kind": "text",
-          "label": "Label: how long",
+          "label": "Words before how long",
           "required": true,
           "max": 16
         },
         {
           "name": "levelLabel",
           "kind": "text",
-          "label": "Label: who it suits",
+          "label": "Words before who it suits",
           "required": true,
           "max": 16
         },
         {
           "name": "runsLabel",
           "kind": "text",
-          "label": "Label: when it runs",
+          "label": "Words before when it runs",
           "required": true,
           "max": 16
         },
@@ -10526,49 +10722,49 @@
         {
           "name": "bookLabel",
           "kind": "text",
-          "label": "Ticket link",
+          "label": "Button on each class",
           "required": true,
           "max": 30
         },
         {
           "name": "tickets",
           "kind": "list",
-          "label": "Class tickets (the same four, in the same order, as the booking's classes)",
+          "label": "Classes",
           "required": true,
           "items": {
             "min": 2,
-            "max": 4
+            "max": 6
           },
           "of": {
             "kind": "object",
-            "label": "Ticket",
+            "label": "Class",
             "required": true,
             "fields": [
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Class name",
+                "label": "Name",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "make",
                 "kind": "text",
-                "label": "What you make",
+                "label": "Description",
                 "required": true,
                 "max": 120
               },
               {
                 "name": "length",
                 "kind": "text",
-                "label": "How long",
+                "label": "How long it runs",
                 "required": true,
                 "max": 20
               },
               {
                 "name": "level",
                 "kind": "text",
-                "label": "Who it suits",
+                "label": "Who it is for",
                 "required": true,
                 "max": 50
               },
@@ -10581,11 +10777,11 @@
               },
               {
                 "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
+                "kind": "text",
+                "label": "Price",
+                "help": "For one person. The booking adds it up.",
                 "required": true,
-                "min": 1,
-                "max": 500
+                "max": 12
               },
               {
                 "name": "image",
@@ -10600,16 +10796,9 @@
         {
           "name": "groups",
           "kind": "text",
-          "label": "Line about groups",
+          "label": "Words about groups",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         }
       ],
       "example": {
@@ -10627,7 +10816,7 @@
             "length": "2 hours",
             "level": "Anyone",
             "runs": "Saturdays, 10:00 am",
-            "price": 60
+            "price": "$60"
           },
           {
             "name": "Another class",
@@ -10635,14 +10824,10 @@
             "length": "3 hours",
             "level": "Anyone",
             "runs": "Sundays, 1:30 pm",
-            "price": 70
+            "price": "$70"
           }
         ],
-        "groups": "Groups can book the whole studio.",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        }
+        "groups": "Groups can book the whole studio."
       }
     },
     {
@@ -10669,7 +10854,7 @@
         "signature": null
       },
       "fixedAnchor": "book-a-class",
-      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times, prices and the phone number.",
+      "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.",
       "fields": [
         {
           "name": "heading",
@@ -10691,13 +10876,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "classes",
@@ -10726,14 +10904,6 @@
                 "label": "How long it runs",
                 "required": true,
                 "max": 20
-              },
-              {
-                "name": "price",
-                "kind": "number",
-                "label": "Price per person, in dollars",
-                "required": true,
-                "min": 1,
-                "max": 500
               },
               {
                 "name": "seats",
@@ -11288,15 +11458,10 @@
         "heading": "Book a class",
         "intro": "Pick a class, a day and a time, then say how many of you are coming. It takes about a minute.",
         "noScript": "The booking demo needs JavaScript. The classes and their times are listed below, and you can always call the studio.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "classes": [
           {
             "name": "Linocut Basics",
             "length": "2.5 hours",
-            "price": 68,
             "seats": 6,
             "make": "Carve a block and print an edition of ten cards.",
             "sessions": [
@@ -11317,7 +11482,6 @@
           {
             "name": "Letterpress Cards",
             "length": "3 hours",
-            "price": 85,
             "seats": 6,
             "make": "Set type by hand and print a dozen two-color cards.",
             "sessions": [
@@ -11334,7 +11498,6 @@
           {
             "name": "Screen-Print a Tote",
             "length": "2 hours",
-            "price": 55,
             "seats": 6,
             "make": "Print a two-color tote bag and take it home.",
             "sessions": [
@@ -11351,7 +11514,6 @@
           {
             "name": "Riso Zine Night",
             "length": "3 hours",
-            "price": 48,
             "seats": 6,
             "make": "Write, lay out and print an eight-page zine on the studio's risograph.",
             "sessions": [
@@ -11481,13 +11643,6 @@
           "label": "Words when JavaScript is off",
           "required": true,
           "max": 200
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
         },
         {
           "name": "amounts",
@@ -11863,10 +12018,6 @@
         "heading": "Gift certificates",
         "intro": "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
         "noScript": "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-        "phone": {
-          "label": "(949) 555-0124",
-          "href": "tel:+19495550124"
-        },
         "amounts": [
           {
             "amount": 50
@@ -11901,7 +12052,7 @@
           "recipientError": "Please enter an email address, like name@example.com.",
           "previewHeading": "Your certificate",
           "certTitle": "Gift certificate",
-          "certGood": "Good for any class at Overprint Studio.",
+          "certGood": "Good for any class at our studio.",
           "certTo": "To",
           "certFrom": "From",
           "certToEmpty": "Someone lucky",
@@ -11987,14 +12138,14 @@
               {
                 "name": "title",
                 "kind": "text",
-                "label": "Step name",
+                "label": "Title",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "body",
                 "kind": "text",
-                "label": "What happens",
+                "label": "Description",
                 "required": true,
                 "max": 240
               }
@@ -12086,7 +12237,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Teacher",
+            "label": "Team member",
             "required": true,
             "fields": [
               {
@@ -12099,14 +12250,14 @@
               {
                 "name": "role",
                 "kind": "text",
-                "label": "What they teach",
+                "label": "Role",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "about",
                 "kind": "text",
-                "label": "A line about them",
+                "label": "Bio",
                 "required": true,
                 "max": 200
               }
@@ -12116,7 +12267,7 @@
         {
           "name": "notes",
           "kind": "list",
-          "label": "Practical notes",
+          "label": "Good to know",
           "required": true,
           "items": {
             "min": 1,
@@ -12250,7 +12401,7 @@
     {
       "type": "workshops-footer",
       "title": "Print studio footer",
-      "description": "The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.",
+      "description": "The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.",
       "source": "site",
       "variants": [
         {
@@ -12274,41 +12425,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Studio name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "hours",
-          "kind": "text",
-          "label": "When the front desk is open",
-          "required": true,
-          "max": 120
-        },
-        {
           "name": "top",
           "kind": "action",
           "label": "Link back to the top",
@@ -12317,17 +12433,6 @@
         }
       ],
       "example": {
-        "name": "Example Studio",
-        "place": "Laguna Beach, California",
-        "phone": {
-          "label": "(949) 555-0100",
-          "href": "tel:+19495550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
-        "hours": "Front desk open weekdays, 10 am to 6 pm.",
         "top": {
           "label": "Back to the top",
           "href": "/demos/workshops#top"
@@ -12337,7 +12442,7 @@
     {
       "type": "bakery-header",
       "title": "Bakery header",
-      "description": "The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
+      "description": "The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
       "source": "site",
       "variants": [
         {
@@ -12361,13 +12466,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Bakery name",
-          "required": true,
-          "max": 40
-        },
-        {
           "name": "descriptor",
           "kind": "text",
           "label": "Words under the name",
@@ -12375,27 +12473,15 @@
           "max": 60
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "action",
           "kind": "action",
-          "label": "Order-ahead link",
+          "label": "Order button",
           "required": true,
           "labelMax": 30
         }
       ],
       "example": {
-        "name": "Example Bakery",
         "descriptor": "Bakehouse and cafe, Fullerton",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "action": {
           "label": "Order ahead",
           "href": "/demos/bakery#order"
@@ -12405,7 +12491,7 @@
     {
       "type": "bakery-hero",
       "title": "Bakery opening",
-      "description": "The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.",
+      "description": "The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours on the page, two actions (today's bake and order ahead) and one photo of the pastry case.",
       "source": "site",
       "variants": [
         {
@@ -12426,7 +12512,7 @@
         "signature": null
       },
       "fixedAnchor": null,
-      "interactive": "The open-now line is worked out in the browser from the hours table. Without JavaScript the hours sentence shows instead.",
+      "interactive": "The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.",
       "fields": [
         {
           "name": "title",
@@ -12438,42 +12524,37 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the headline",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
         {
           "name": "openText",
           "kind": "text",
-          "label": "Open-now line; {close} becomes the closing time",
+          "label": "Words while open",
+          "help": "{close} becomes the closing time.",
           "required": true,
           "max": 60
         },
         {
           "name": "closedText",
           "kind": "text",
-          "label": "Closed line; {day} becomes today, tomorrow or a weekday, {time} the opening time",
+          "label": "Words while closed",
+          "help": "{day} becomes today, tomorrow or a weekday, and {time} the opening time.",
           "required": true,
           "max": 80
         },
         {
-          "name": "hours",
-          "kind": "text",
-          "label": "The hours in a sentence (shown before the page loads and under the open-now line)",
-          "required": true,
-          "max": 140
-        },
-        {
           "name": "bakeAction",
           "kind": "action",
-          "label": "First action (today's bake)",
+          "label": "First button",
           "required": true,
           "labelMax": 30
         },
         {
           "name": "orderAction",
           "kind": "action",
-          "label": "Second action (order ahead)",
+          "label": "Second button",
           "required": true,
           "labelMax": 30
         },
@@ -12490,7 +12571,6 @@
         "intro": "Rye, morning buns and good coffee.",
         "openText": "Open now, until {close}",
         "closedText": "Closed now. Opens {day} at {time}",
-        "hours": "Open every day but Tuesday.",
         "bakeAction": {
           "label": "See today's bake",
           "href": "/demos/bakery#bake"
@@ -12537,21 +12617,21 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the heading",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
         {
           "name": "hint",
           "kind": "text",
-          "label": "Hint for small screens",
+          "label": "Words shown on a phone",
           "required": true,
           "max": 60
         },
         {
           "name": "railLabel",
           "kind": "text",
-          "label": "Name of the sideways-scrolling region (read aloud only)",
+          "label": "Words read aloud for the tickets",
           "required": true,
           "max": 80
         },
@@ -12565,49 +12645,49 @@
         {
           "name": "outLabel",
           "kind": "text",
-          "label": "Stamp on a bake that is out",
+          "label": "Words stamped on a finished bake",
           "required": true,
           "max": 24
         },
         {
           "name": "tickets",
           "kind": "list",
-          "label": "Tickets, in oven order",
+          "label": "Bakes, earliest first",
           "required": true,
           "items": {
             "min": 3,
-            "max": 8
+            "max": 12
           },
           "of": {
             "kind": "object",
-            "label": "Ticket",
+            "label": "Bake",
             "required": true,
             "fields": [
               {
                 "name": "time",
                 "kind": "text",
-                "label": "Oven time, such as 10:30 am",
+                "label": "Time out of the oven",
                 "required": true,
                 "max": 10
               },
               {
                 "name": "name",
                 "kind": "text",
-                "label": "What it is",
+                "label": "Title",
                 "required": true,
                 "max": 40
               },
               {
                 "name": "note",
                 "kind": "text",
-                "label": "A few words about it",
+                "label": "Description",
                 "required": true,
                 "max": 60
               },
               {
                 "name": "amount",
                 "kind": "text",
-                "label": "How much",
+                "label": "Details",
                 "required": true,
                 "max": 24
               }
@@ -12617,7 +12697,7 @@
         {
           "name": "note",
           "kind": "text",
-          "label": "Words under the rail",
+          "label": "Words under the tickets",
           "required": true,
           "max": 200
         }
@@ -12688,7 +12768,7 @@
         {
           "name": "intro",
           "kind": "text",
-          "label": "Sentence under the heading",
+          "label": "Words under the heading",
           "required": true,
           "max": 200
         },
@@ -12716,7 +12796,7 @@
         {
           "name": "sections",
           "kind": "list",
-          "label": "Menu sections",
+          "label": "Parts of the menu",
           "required": true,
           "items": {
             "min": 2,
@@ -12724,20 +12804,20 @@
           },
           "of": {
             "kind": "object",
-            "label": "Section",
+            "label": "Part of the menu",
             "required": true,
             "fields": [
               {
                 "name": "name",
                 "kind": "text",
-                "label": "Section name",
+                "label": "Name",
                 "required": true,
                 "max": 24
               },
               {
                 "name": "note",
                 "kind": "text",
-                "label": "A few words about the section, such as when it is served",
+                "label": "Words about this part",
                 "required": false,
                 "max": 60
               },
@@ -12765,14 +12845,14 @@
                     {
                       "name": "price",
                       "kind": "text",
-                      "label": "Price, such as $4.75",
+                      "label": "Price",
                       "required": true,
                       "max": 8
                     },
                     {
                       "name": "description",
                       "kind": "text",
-                      "label": "A short line about it",
+                      "label": "Description",
                       "required": false,
                       "max": 100
                     }
@@ -12825,12 +12905,12 @@
     {
       "type": "bakery-hours",
       "title": "Bakery hours and where to find it",
-      "description": "A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.",
+      "description": "A green band with the business's opening hours, a row for each run of days, today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number and email. Other parts of the page read these hours: the open-now line and the order form's pickup days.",
       "source": "site",
       "variants": [
         {
           "name": "default",
-          "description": "Grove-green band; the week's table on the left with today's row lit, the place and phone on the right.",
+          "description": "Grove-green band; the week's hours on the left with today's row lit, the place and phone on the right.",
           "default": true
         }
       ],
@@ -12846,7 +12926,7 @@
         "signature": null
       },
       "fixedAnchor": "hours",
-      "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the table is complete, only without the marker.",
+      "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.",
       "fields": [
         {
           "name": "heading",
@@ -12858,127 +12938,37 @@
         {
           "name": "todayLabel",
           "kind": "text",
-          "label": "Tag on today's row",
+          "label": "Word on today's hours",
           "required": true,
           "max": 12
         },
         {
-          "name": "days",
-          "kind": "list",
-          "label": "The seven days, Monday first. Write the hours as \"6:30 am to 2 pm\", or \"Closed\".",
-          "required": true,
-          "items": {
-            "min": 7,
-            "max": 7
-          },
-          "of": {
-            "kind": "object",
-            "label": "Day",
-            "required": true,
-            "fields": [
-              {
-                "name": "day",
-                "kind": "text",
-                "label": "Day",
-                "required": true,
-                "max": 12
-              },
-              {
-                "name": "hours",
-                "kind": "text",
-                "label": "Hours",
-                "required": true,
-                "max": 24
-              }
-            ]
-          }
-        },
-        {
-          "name": "hoursNote",
-          "kind": "text",
-          "label": "Words under the table",
-          "required": true,
-          "max": 160
-        },
-        {
           "name": "findHeading",
           "kind": "text",
-          "label": "Heading for where to find us",
+          "label": "Heading beside the hours",
           "required": true,
           "max": 60
         },
         {
           "name": "findText",
           "kind": "text",
-          "label": "Where to find us (the city and parking, no street address)",
+          "label": "Words about finding you",
+          "help": "The city and parking, no street address.",
           "required": true,
           "max": 240
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
         }
       ],
       "example": {
         "heading": "Hours",
         "todayLabel": "Today",
-        "days": [
-          {
-            "day": "Monday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Tuesday",
-            "hours": "Closed"
-          },
-          {
-            "day": "Wednesday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Thursday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Friday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Saturday",
-            "hours": "7 am to 3 pm"
-          },
-          {
-            "day": "Sunday",
-            "hours": "7 am to 3 pm"
-          }
-        ],
-        "hoursNote": "Bread sells out some days.",
         "findHeading": "Find us",
-        "findText": "We're in Fullerton, with parking nearby.",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        }
+        "findText": "We're in Fullerton, with parking nearby."
       }
     },
     {
       "type": "bakery-order",
       "title": "Bakery order-ahead form",
-      "description": "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
+      "description": "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
       "source": "site",
       "variants": [
         {
@@ -13018,7 +13008,7 @@
         {
           "name": "rules",
           "kind": "list",
-          "label": "The rules, plainly",
+          "label": "Ordering rules",
           "required": true,
           "items": {
             "min": 2,
@@ -13040,13 +13030,6 @@
           }
         },
         {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
           "name": "image",
           "kind": "image",
           "label": "Photo of a box of pastries",
@@ -13056,7 +13039,8 @@
         {
           "name": "cutoffHour",
           "kind": "number",
-          "label": "Pre-order cutoff: the hour of the day before, on a 24-hour clock (14 is 2 pm)",
+          "label": "Latest hour to order for the next day",
+          "help": "On a 24-hour clock: 14 is 2 pm.",
           "required": true,
           "min": 8,
           "max": 20
@@ -13071,28 +13055,28 @@
         {
           "name": "preorderName",
           "kind": "text",
-          "label": "Pickup pre-order, name",
+          "label": "Name of the pickup order",
           "required": true,
           "max": 40
         },
         {
           "name": "preorderHint",
           "kind": "text",
-          "label": "Pickup pre-order, one line",
+          "label": "Words about the pickup order",
           "required": true,
           "max": 90
         },
         {
           "name": "cateringName",
           "kind": "text",
-          "label": "Catering, name",
+          "label": "Name of the catering request",
           "required": true,
           "max": 40
         },
         {
           "name": "cateringHint",
           "kind": "text",
-          "label": "Catering, one line",
+          "label": "Words about catering",
           "required": true,
           "max": 90
         },
@@ -13106,11 +13090,11 @@
         {
           "name": "items",
           "kind": "list",
-          "label": "Items to order ahead",
+          "label": "Things to order ahead",
           "required": true,
           "items": {
             "min": 4,
-            "max": 6
+            "max": 10
           },
           "of": {
             "kind": "object",
@@ -13127,7 +13111,7 @@
               {
                 "name": "price",
                 "kind": "text",
-                "label": "Price, such as $4.75",
+                "label": "Price",
                 "required": true,
                 "max": 8
               }
@@ -13144,42 +13128,42 @@
         {
           "name": "dayLegend",
           "kind": "text",
-          "label": "Pickup day, heading",
+          "label": "Heading above the pickup days",
           "required": true,
           "max": 40
         },
         {
           "name": "dayHint",
           "kind": "text",
-          "label": "Pickup day, words under the heading",
+          "label": "Words under the pickup day heading",
           "required": true,
           "max": 120
         },
         {
           "name": "closedTag",
           "kind": "text",
-          "label": "Tag on a day we are closed",
+          "label": "Word on a closed day",
           "required": true,
           "max": 12
         },
         {
           "name": "lateTag",
           "kind": "text",
-          "label": "Tag on a day past the cutoff",
+          "label": "Word on a day that is too late",
           "required": true,
           "max": 16
         },
         {
           "name": "timeLabel",
           "kind": "text",
-          "label": "Pickup time, label",
+          "label": "Words above the pickup time",
           "required": true,
           "max": 40
         },
         {
           "name": "timeChoose",
           "kind": "text",
-          "label": "Time list, first choice",
+          "label": "First choice in the time list",
           "required": true,
           "max": 30
         },
@@ -13193,70 +13177,70 @@
         {
           "name": "nameLabel",
           "kind": "text",
-          "label": "Name, label",
+          "label": "Words above the name box",
           "required": true,
           "max": 40
         },
         {
           "name": "phoneLabel",
           "kind": "text",
-          "label": "Phone, label",
+          "label": "Words above the phone box",
           "required": true,
           "max": 40
         },
         {
           "name": "noteLabel",
           "kind": "text",
-          "label": "Note, label",
+          "label": "Words above the note box",
           "required": true,
           "max": 60
         },
         {
           "name": "submitPreorder",
           "kind": "text",
-          "label": "Pickup order, button",
+          "label": "Pickup order button",
           "required": true,
           "max": 40
         },
         {
           "name": "countLabel",
           "kind": "text",
-          "label": "Head count, label",
+          "label": "Words above the head count",
           "required": true,
           "max": 40
         },
         {
           "name": "countHelp",
           "kind": "text",
-          "label": "Head count, help",
+          "label": "Words about the head count",
           "required": true,
           "max": 60
         },
         {
           "name": "dateLabel",
           "kind": "text",
-          "label": "Catering date, label",
+          "label": "Words above the catering date",
           "required": true,
           "max": 40
         },
         {
           "name": "dateHelp",
           "kind": "text",
-          "label": "Catering date, help",
+          "label": "Words about the catering date",
           "required": true,
           "max": 80
         },
         {
           "name": "cateringTimeLabel",
           "kind": "text",
-          "label": "Catering time, label",
+          "label": "Words above the catering time",
           "required": true,
           "max": 40
         },
         {
           "name": "kindsLegend",
           "kind": "text",
-          "label": "Kind of spread, heading",
+          "label": "Heading above the kinds of spread",
           "required": true,
           "max": 60
         },
@@ -13287,35 +13271,35 @@
         {
           "name": "detailsLabel",
           "kind": "text",
-          "label": "Details, label",
+          "label": "Words above the details box",
           "required": true,
           "max": 60
         },
         {
           "name": "emailLabel",
           "kind": "text",
-          "label": "Email, label",
+          "label": "Words above the email box",
           "required": true,
           "max": 40
         },
         {
           "name": "submitCatering",
           "kind": "text",
-          "label": "Catering request, button",
+          "label": "Catering request button",
           "required": true,
           "max": 40
         },
         {
           "name": "preorderDoneTitle",
           "kind": "text",
-          "label": "Pickup order, success heading",
+          "label": "Heading after a pickup order",
           "required": true,
           "max": 120
         },
         {
           "name": "cateringDoneTitle",
           "kind": "text",
-          "label": "Catering request, success heading",
+          "label": "Heading after a catering request",
           "required": true,
           "max": 120
         },
@@ -13329,21 +13313,23 @@
         {
           "name": "newOrder",
           "kind": "text",
-          "label": "Start again, button",
+          "label": "Button to start again",
           "required": true,
           "max": 30
         },
         {
           "name": "stepperFewer",
           "kind": "text",
-          "label": "Read aloud on the minus button; {item} is the item",
+          "label": "Words read aloud on the minus button",
+          "help": "{item} becomes the item.",
           "required": true,
           "max": 40
         },
         {
           "name": "stepperMore",
           "kind": "text",
-          "label": "Read aloud on the plus button; {item} is the item",
+          "label": "Words read aloud on the plus button",
+          "help": "{item} becomes the item.",
           "required": true,
           "max": 40
         },
@@ -13437,10 +13423,6 @@
             "text": "Catering needs three days' notice."
           }
         ],
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
         "cutoffHour": 14,
         "typeLegend": "What are you ordering?",
         "preorderName": "Pickup pre-order",
@@ -13558,7 +13540,7 @@
         {
           "name": "people",
           "kind": "list",
-          "label": "People, by initials",
+          "label": "People",
           "required": true,
           "items": {
             "min": 1,
@@ -13566,7 +13548,7 @@
           },
           "of": {
             "kind": "object",
-            "label": "Person",
+            "label": "Team member",
             "required": true,
             "fields": [
               {
@@ -13579,7 +13561,7 @@
               {
                 "name": "role",
                 "kind": "text",
-                "label": "What they do",
+                "label": "Role",
                 "required": true,
                 "max": 80
               }
@@ -13691,7 +13673,7 @@
     {
       "type": "bakery-footer",
       "title": "Bakery footer",
-      "description": "The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.",
+      "description": "The sample bakery's footer: the business's name, city, phone, email and opening hours, and a plain allergy line.",
       "source": "site",
       "variants": [
         {
@@ -13715,41 +13697,6 @@
       "interactive": null,
       "fields": [
         {
-          "name": "name",
-          "kind": "text",
-          "label": "Bakery name",
-          "required": true,
-          "max": 40
-        },
-        {
-          "name": "place",
-          "kind": "text",
-          "label": "City line",
-          "required": true,
-          "max": 60
-        },
-        {
-          "name": "phone",
-          "kind": "action",
-          "label": "Phone number (label is the number as written, link is tel:)",
-          "required": true,
-          "labelMax": 24
-        },
-        {
-          "name": "email",
-          "kind": "action",
-          "label": "Email (label is the address, link is mailto:)",
-          "required": true,
-          "labelMax": 40
-        },
-        {
-          "name": "hours",
-          "kind": "text",
-          "label": "Hours in a sentence",
-          "required": true,
-          "max": 140
-        },
-        {
           "name": "allergy",
           "kind": "text",
           "label": "Allergy line",
@@ -13758,17 +13705,6 @@
         }
       ],
       "example": {
-        "name": "Example Bakery",
-        "place": "Fullerton, California",
-        "phone": {
-          "label": "(714) 555-0100",
-          "href": "tel:+17145550100"
-        },
-        "email": {
-          "label": "hello@example.example",
-          "href": "mailto:hello@example.example"
-        },
-        "hours": "Open every day but Tuesday.",
         "allergy": "Our kitchen handles wheat, milk, eggs and nuts."
       }
     },
@@ -14028,7 +13964,7 @@
                 "name": "body",
                 "kind": "text",
                 "label": "Paragraph",
-                "help": "Framework words ({stepsList} and the like) are filled in from the site settings.",
+                "help": "The step names fill in by themselves.",
                 "required": false,
                 "max": 400
               },
@@ -14255,7 +14191,7 @@
           "name": "cta",
           "kind": "action",
           "label": "Button",
-          "help": "@booking is the site's booking link.",
+          "help": "The address @booking means your booking link.",
           "required": false,
           "labelMax": 60
         },
@@ -14800,6 +14736,13 @@
           "required": false
         },
         {
+          "name": "available",
+          "kind": "boolean",
+          "label": "Available",
+          "help": "Write false for a piece that stays on the site but cannot be ordered right now. Leave it out when it is available.",
+          "required": false
+        },
+        {
           "name": "order",
           "kind": "number",
           "label": "Order",
@@ -14856,7 +14799,7 @@
       "kind": "events",
       "title": "Events",
       "singular": "event",
-      "description": "Events with a day, a time and a place. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).",
+      "description": "Events with a day, and a time, a place and a short description when they have them. The list shows the upcoming ones, soonest first, and leaves out events that have passed (at the next publish: the site is static).",
       "file": "src/content/collections/events/<slug>.json",
       "slug": "Lowercase words and digits joined by hyphens, 1 to 60 characters. It is the file name and, for a post, the address (/blog/<slug>).",
       "status": "Every item has a status: draft (built only outside production), live, or archived (never shown, never deleted).",
@@ -14872,8 +14815,9 @@
           "name": "start",
           "kind": "datetime",
           "label": "Starts",
-          "help": "The day and time it begins, in your business's time zone, like 2026-03-27T18:30.",
-          "required": true
+          "help": "The day it is on, with the time it begins when it has one, in your business's time zone: 2026-03-27 or 2026-03-27T18:30.",
+          "required": true,
+          "dayAlone": true
         },
         {
           "name": "end",
@@ -14885,14 +14829,14 @@
           "name": "place",
           "kind": "text",
           "label": "Place",
-          "required": true,
+          "required": false,
           "max": 120
         },
         {
           "name": "description",
           "kind": "text",
           "label": "Description",
-          "required": true,
+          "required": false,
           "max": 300
         },
         {
@@ -14946,6 +14890,11 @@
           "rule": "null (no hours shown) or all seven days (monday, tuesday, wednesday, thursday, friday, saturday, sunday), each \"closed\" or { \"opens\": \"09:00\", \"closes\": \"17:00\" } in 24-hour time, closing after opening."
         },
         {
+          "name": "specialHours",
+          "required": false,
+          "rule": "Days off and days with different hours, up to 30, each { \"from\", \"to\", \"closed\": true } or { \"from\", \"to\", \"opens\", \"closes\" }: the first and last day as YYYY-MM-DD (the same day for one day), times in 24-hour time, no day in two entries. A \"label\" of up to 40 characters is optional. They show under the weekly hours until the last day has passed."
+        },
+        {
           "name": "hoursNote",
           "required": false,
           "rule": "A note under the hours, up to 120 characters."
@@ -14994,7 +14943,7 @@
         }
       ],
       "colorFormat": "#rrggbb",
-      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 7 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
+      "contrastRule": "Every foreground and background pair the design puts together must keep its contrast: 17 text pairs need 4.5 to 1, and 8 pairs (large text, icons, control edges, the focus ring) need 3 to 1. A color that fails is refused with the nearest one that works.",
       "fonts": {
         "display": [
           {

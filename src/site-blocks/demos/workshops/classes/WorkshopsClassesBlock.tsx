@@ -6,11 +6,13 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { ClassPhotoArt } from "../art/Art";
 import type { workshopsClassesDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
+import { DemoContact } from "../../shared/DemoFacts";
+import { PriceText } from "../PriceText";
 
 const SLOTS = ["workshops/linocut", "workshops/letterpress", "workshops/screen", "workshops/zine"] as const;
 
 /** The four class tickets. Each link carries its ticket's number so the booking (a client component further down) can choose that class. */
-export function WorkshopsClassesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof workshopsClassesDefinition.fields>>) {
+export function WorkshopsClassesBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsClassesDefinition.fields>>) {
   return (
     <section id={anchor} aria-labelledby={headingId} className="op-section op-stock op-classes">
       <div className="op-wide">
@@ -56,9 +58,8 @@ export function WorkshopsClassesBlock({ content, anchor, headingId }: BlockProps
                   </div>
                   <div className="op-stub">
                     <p className="op-price">
-                      <span className="op-price-n">
-                        <span className="op-cur">$</span>
-                        <span>{ticket.price}</span>
+                      <span className="op-price-n" data-op-price={ticket.name} {...field(`/tickets/${index}/price`)}>
+                        <PriceText text={ticket.price} />
                       </span>
                       <span className="op-price-per" {...field("/perPerson")}>
                         {content.perPerson}
@@ -75,9 +76,7 @@ export function WorkshopsClassesBlock({ content, anchor, headingId }: BlockProps
         </ul>
         <p className="op-groups">
           <span {...field("/groups")}>{content.groups}</span>{" "}
-          <a href={content.phone.href} {...linkProps(content.phone.href)}>
-            <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-          </a>
+          <DemoContact by="phone" business={business} marked={marked} />
         </p>
       </div>
     </section>

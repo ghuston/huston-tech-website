@@ -3,7 +3,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 export const fitnessQuestionsDefinition = defineBlock({
   type: "fitness-questions",
   title: "Strength studio questions",
-  description: "Five questions a nervous first-timer asks, each opening to a short plain answer.",
+  description: "Questions a nervous first-timer asks, each opening to a short plain answer.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
@@ -12,6 +12,7 @@ export const fitnessQuestionsDefinition = defineBlock({
       label: "Questions",
       min: 3,
       max: 8,
+      itemWord: "Question",
       of: {
         kind: "object",
         label: "Question",
@@ -23,6 +24,7 @@ export const fitnessQuestionsDefinition = defineBlock({
     },
   },
   variants: [{ name: "default", description: "Heavy question lines between thin rules; each opens in place." }],
+  serves: ["faq"],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
   motion: { entrance: "none", reason: "A sample site moves nothing unless the visitor asks." },
   notInPicker: "It belongs only to the sample strength studio site.",

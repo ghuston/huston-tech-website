@@ -9,19 +9,12 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Navel & Rye Bakehouse"
-      }
+      "content": {}
     },
     {
       "type": "bakery-header",
       "content": {
-        "name": "Navel & Rye",
         "descriptor": "Bakehouse and cafe, Fullerton",
-        "phone": {
-          "label": "(714) 555-0186",
-          "href": "tel:+17145550186"
-        },
         "action": {
           "label": "Order ahead",
           "href": "/demos/bakery#order"
@@ -35,7 +28,6 @@
         "intro": "Rye loaves, morning buns, navel orange scones and good coffee. Come early for the croissants.",
         "openText": "Open now, until {close}",
         "closedText": "Closed now. Opens {day} at {time}",
-        "hours": "Open every day but Tuesday: 6:30 am to 2 pm on weekdays, 7 am to 3 pm on weekends.",
         "bakeAction": {
           "label": "See today's bake",
           "href": "/demos/bakery#bake"
@@ -43,6 +35,10 @@
         "orderAction": {
           "label": "Order ahead",
           "href": "/demos/bakery#order"
+        },
+        "image": {
+          "src": "/images/demos/bakery/hero-case.webp",
+          "alt": "A tray piled with croissants dusted with sugar"
         }
       }
     },
@@ -246,7 +242,19 @@
             ]
           }
         ],
-        "note": "Prices are before tax. Ask at the counter if you want something warmed."
+        "note": "Prices are before tax. Ask at the counter if you want something warmed.",
+        "bunImage": {
+          "src": "/images/demos/bakery/morning-bun.webp",
+          "alt": "A glazed spiral bun on a wooden board"
+        },
+        "loavesImage": {
+          "src": "/images/demos/bakery/rye-loaves.webp",
+          "alt": "Round crusty loaves stacked together"
+        },
+        "espressoImage": {
+          "src": "/images/demos/bakery/espresso.webp",
+          "alt": "A white cup of espresso on a saucer"
+        }
       }
     },
     {
@@ -254,47 +262,8 @@
       "content": {
         "heading": "Hours",
         "todayLabel": "Today",
-        "days": [
-          {
-            "day": "Monday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Tuesday",
-            "hours": "Closed"
-          },
-          {
-            "day": "Wednesday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Thursday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Friday",
-            "hours": "6:30 am to 2 pm"
-          },
-          {
-            "day": "Saturday",
-            "hours": "7 am to 3 pm"
-          },
-          {
-            "day": "Sunday",
-            "hours": "7 am to 3 pm"
-          }
-        ],
-        "hoursNote": "Closed Tuesdays. Some days the bread sells out, so come early or order ahead.",
         "findHeading": "Find us",
-        "findText": "We're in Fullerton, in a small shop with the bakery counter at the front. There's street parking nearby and a public lot a short walk away. Weekday mornings are the easiest.",
-        "phone": {
-          "label": "(714) 555-0186",
-          "href": "tel:+17145550186"
-        },
-        "email": {
-          "label": "hello@navelandrye.example",
-          "href": "mailto:hello@navelandrye.example"
-        }
+        "findText": "We're in Fullerton, in a small shop with the bakery counter at the front. There's street parking nearby and a public lot a short walk away. Weekday mornings are the easiest."
       }
     },
     {
@@ -313,10 +282,6 @@
             "text": "Questions? Call and we'll sort it out."
           }
         ],
-        "phone": {
-          "label": "(714) 555-0186",
-          "href": "tel:+17145550186"
-        },
         "cutoffHour": 14,
         "typeLegend": "What are you ordering?",
         "preorderName": "Pickup pre-order",
@@ -352,7 +317,7 @@
         ],
         "totalLabel": "Total",
         "dayLegend": "Pickup day",
-        "dayHint": "Tomorrow through next week. We're closed Tuesdays.",
+        "dayHint": "Tomorrow through next week.",
         "closedTag": "closed",
         "lateTag": "too late",
         "timeLabel": "Pickup time",
@@ -402,6 +367,10 @@
           "date": "Pick a date at least three days from today.",
           "closed": "We're closed that day. Pick another.",
           "kinds": "Choose at least one kind."
+        },
+        "image": {
+          "src": "/images/demos/bakery/pastry-box.webp",
+          "alt": "An open box of croissants and pastries"
         }
       }
     },
@@ -419,7 +388,11 @@
             "initials": "R. O.",
             "role": "Runs the counter and the coffee"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/demos/bakery/bench.webp",
+          "alt": "Hands shaping a ball of dough on a floured bench, beside a rolling pin and eggs"
+        }
       }
     },
     {
@@ -453,17 +426,6 @@
     {
       "type": "bakery-footer",
       "content": {
-        "name": "Navel & Rye Bakehouse",
-        "place": "Fullerton, California",
-        "phone": {
-          "label": "(714) 555-0186",
-          "href": "tel:+17145550186"
-        },
-        "email": {
-          "label": "hello@navelandrye.example",
-          "href": "mailto:hello@navelandrye.example"
-        },
-        "hours": "Open every day but Tuesday. 6:30 am to 2 pm on weekdays, 7 am to 3 pm on weekends.",
         "allergy": "Our kitchen handles wheat, milk, eggs, tree nuts and sesame."
       }
     }

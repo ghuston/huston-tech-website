@@ -1,5 +1,5 @@
-// Clock and week helpers for the bakery demo (docs/demos.md). Pure functions plus one reader of the hours table, which is
-// the page's single source of the week's hours: the hero's "open now" line, today's row and the order form's pickup days all
+// Clock and week helpers for the bakery demo (docs/demos.md). Pure functions plus one reader of the hours on the page (the
+// DemoHours list of the hours section), which the editor redraws when the owner changes them: the hero's "open now" line, today's row and the order form's pickup days all
 // read it in the browser, after the page has loaded (the server cannot know the visitor's clock).
 
 /** Opening and closing as minutes after midnight, or null for a closed day. */
@@ -11,8 +11,8 @@ export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
 export const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 export const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
-/** The id the hours block gives its table; other blocks read the week from it. */
-export const HOURS_TABLE_ID = "bakery-hours-table";
+/** The id the hours block gives its list of hours; other blocks read the week from it. */
+export const HOURS_LIST_ID = "bakery-hours-list";
 
 const CLOCK = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/i;
 
@@ -58,34 +58,98 @@ export function slotsFor(span: Span): { value: string; label: string }[] {
   return out;
 }
 
-/** Reads the hours table: each row carries `data-weekday` (0 to 6) and its hours text in the cell. Null when the table is not on the page. */
-export function readWeek(doc: Document = document): Week | null {
-  const table = doc.getElementById(HOURS_TABLE_ID);
-  if (table === null) return null;
-  const week: Week = [null, null, null, null, null, null, null];
-  for (const row of table.querySelectorAll("tbody tr")) {
-    const day = Number(row.getAttribute("data-weekday"));
-    if (!Number.isInteger(day) || day < 0 || day > 6) continue;
-    week[day] = parseSpan(row.querySelector("td")?.textContent ?? "");
+/** The days one row of hours stands for, as Date.getDay() numbers: "Monday", "Monday and Tuesday" or "Wednesday to Friday". */
+export function daysOfRun(label: string): number[] {
+  const named = label
+    .split(/\s+(?:and|to)\s+/i)
+    .map((word) => WEEKDAYS.findIndex((day) => day.toLowerCase() === word.trim().toLowerCase()));
+  const first = named[0] ?? -1;
+  const last = named[named.length - 1] ?? -1;
+  if (first < 0 || last < 0) return [];
+  if (!/\s+to\s+/i.test(label)) return named.filter((day) => day >= 0);
+  const run = [first];
+  for (let day = first; day !== last; ) {
+    day = (day + 1) % 7;
+    run.push(day);
   }
+  return run;
+}
+
+/** The week from the rows of hours; a day no row names is closed. */
+export function weekFromRows(rows: readonly { days: string; time: string }[]): Week {
+  const week: Week = [null, null, null, null, null, null, null];
+  for (const row of rows) for (const day of daysOfRun(row.days)) week[day] = parseSpan(row.time);
   return week;
+}
+
+/** A day off or different hours: the first and last day as YYYY-MM-DD, and the span (null is closed). */
+export type SpecialDays = { from: string; to: string; span: Span };
+/** What the hours section says: the week, and the days that differ from it. */
+export type Hours = { week: Week; special: SpecialDays[] };
+
+const MONTHS_LONG = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const DAY_WORDS = /([a-z]+) (\d{1,2})(?:, (\d{4}))?$/i;
+
+/** The special rows as the page words them ("Friday, December 25", "Thursday, December 24 to Saturday, December 26"). The year shows only when it is not `thisYear`. */
+export function specialFromRows(rows: readonly { days: string; time: string }[], thisYear: number): SpecialDays[] {
+  const day = (text: string): string | null => {
+    const m = DAY_WORDS.exec(text.trim());
+    const month = MONTHS_LONG.indexOf((m?.[1] ?? "").toLowerCase());
+    if (m === null || month < 0) return null;
+    return `${m[3] ?? thisYear}-${String(month + 1).padStart(2, "0")}-${(m[2] ?? "").padStart(2, "0")}`;
+  };
+  return rows.flatMap((row) => {
+    const ends = row.days.split(/\s+to\s+/i);
+    const from = day(ends[0] ?? "");
+    const to = day(ends[ends.length - 1] ?? "");
+    return from === null || to === null ? [] : [{ from, to, span: parseSpan(row.time) }];
+  });
+}
+
+/** The hours on one date: a day off or different hours win over the week. */
+export function spanOn(hours: Hours, date: Date): Span {
+  const iso = isoDate(date);
+  const special = hours.special.find((entry) => entry.from <= iso && iso <= entry.to);
+  return special === undefined ? (hours.week[date.getDay()] ?? null) : special.span;
+}
+
+const rowsOf = (list: Element | null | undefined) =>
+  [...(list?.querySelectorAll(":scope > div") ?? [])].map((row) => ({ days: row.querySelector("dt")?.textContent ?? "", time: row.querySelector("dd")?.textContent ?? "" }));
+
+/** Reads the hours on the page: the week and, in the list after it, the days off and different hours. Null when there are none. */
+export function readHours(doc: Document = document): Hours | null {
+  const list = doc.getElementById(HOURS_LIST_ID);
+  const rows = rowsOf(list);
+  if (rows.length === 0) return null;
+  const next = list?.nextElementSibling;
+  const special = next instanceof HTMLElement && next.tagName === "DL" && !next.hidden ? rowsOf(next) : [];
+  return { week: weekFromRows(rows), special: specialFromRows(special, new Date().getFullYear()) };
+}
+
+/** Calls back when the rows of hours are redrawn (the editor does that, and adds the second list). Returns how to stop. */
+export function watchHours(onChange: () => void): () => void {
+  const box = document.getElementById(HOURS_LIST_ID)?.parentElement;
+  if (!box) return () => undefined;
+  const observer = new MutationObserver(onChange);
+  observer.observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+  return () => observer.disconnect();
 }
 
 export type OpenStatus = { open: boolean; text: string };
 
 /** The "open now" sentence for a moment, from the two templates in the page file ({close}, {day}, {time} are filled in). */
-export function openStatus(week: Week, now: Date, openText: string, closedText: string): OpenStatus | null {
+export function openStatus(hours: Hours, now: Date, openText: string, closedText: string): OpenStatus | null {
   const minutes = now.getHours() * 60 + now.getMinutes();
-  const today = week[now.getDay()] ?? null;
+  const today = spanOn(hours, now);
   if (today !== null && minutes >= today.open && minutes < today.close) {
     return { open: true, text: openText.replace("{close}", formatClock(today.close)) };
   }
   for (let ahead = 0; ahead < 8; ahead += 1) {
-    const dayIndex = (now.getDay() + ahead) % 7;
-    const span = week[dayIndex] ?? null;
+    const date = addDays(now, ahead);
+    const span = spanOn(hours, date);
     if (span === null) continue;
     if (ahead === 0 && minutes >= span.open) continue;
-    const day = ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : (WEEKDAYS[dayIndex] ?? "");
+    const day = ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : (WEEKDAYS[date.getDay()] ?? "");
     return { open: false, text: closedText.replace("{day}", day).replace("{time}", formatClock(span.open)) };
   }
   return null;

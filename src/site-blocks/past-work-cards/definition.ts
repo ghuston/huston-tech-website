@@ -11,6 +11,7 @@ export const pastWorkCardsDefinition = defineBlock({
     cards: {
       kind: "list",
       label: "Project cards",
+      itemWord: "Item",
       min: 1,
       max: 4,
       of: {

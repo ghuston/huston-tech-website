@@ -4,33 +4,29 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { workshopsFooterDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
+import { DemoContact, DemoFact, DemoHours } from "../../shared/DemoFacts";
+import { Wordmark } from "../Wordmark";
 
-export function WorkshopsFooterBlock({ content }: BlockProps<ContentOf<typeof workshopsFooterDefinition.fields>>) {
-  const [first = "", ...rest] = content.name.split(" ");
+export function WorkshopsFooterBlock({ content, business, marked }: BlockProps<ContentOf<typeof workshopsFooterDefinition.fields>>) {
   return (
     <footer className="op-footer">
       <div className="op-wide op-footer-in">
         <div>
-          <p className="op-wordmark op-wordmark-big" {...field("/name")}>
-            <span className="op-wm-a">{first}</span>
-            {rest.length > 0 ? <span className="op-wm-b"> {rest.join(" ")}</span> : null}
-          </p>
-          <p className="op-footer-place" {...field("/place")}>
-            {content.place}
+          <Wordmark className="op-wordmark op-wordmark-big" business={business} marked={marked} />
+          <p className="op-footer-place">
+            <DemoFact fact="address" business={business} marked={marked} />
           </p>
         </div>
         <ul className="op-footer-contact">
           <li>
-            <a href={content.phone.href} {...linkProps(content.phone.href)}>
-              <Marked mark={field("/phone/label")}>{content.phone.label}</Marked>
-            </a>
+            <DemoContact by="phone" business={business} marked={marked} />
           </li>
           <li>
-            <a href={content.email.href} {...linkProps(content.email.href)}>
-              <Marked mark={field("/email/label")}>{content.email.label}</Marked>
-            </a>
+            <DemoContact by="email" business={business} marked={marked} />
           </li>
-          <li {...field("/hours")}>{content.hours}</li>
+          <li>
+            <DemoHours className="op-footer-hours" business={business} marked={marked} />
+          </li>
           <li>
             <a href={content.top.href} {...linkProps(content.top.href)}>
               <Marked mark={field("/top/label")}>{content.top.label}</Marked>

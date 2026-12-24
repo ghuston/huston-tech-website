@@ -25,6 +25,8 @@
   --demo-photo-bg: #26282b;
   --demo-ribbon-bg: #ff6a1a;
   --demo-ribbon-ink: #26282b;
+  --demo-notice-bg: #f2f1ec;
+  --demo-notice-ink: #26282b;
   --demo-focus: #26282b;
   --demo-display: var(--demo-font-fitness), system-ui, sans-serif;
   --demo-sans: var(--font-inter), system-ui, sans-serif;
@@ -195,6 +197,20 @@ body:has([data-demo="fitness"]) > a[href="#main"] {
 .lh-hero-copy {
   padding-top: 4rem;
   padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+/* The photo shows between the words, so a tap there is a tap on the photo (its owner swaps it that way). */
+.lh-hero-shade,
+.lh-dawn-shade,
+.lh-hero-copy,
+.lh-hero .lh-action-row,
+.lh-hero .lh-facts,
+.lh-hero .lh-facts li {
+  pointer-events: none;
+}
+.lh-hero-copy > :not(.lh-action-row),
+.lh-hero .lh-action-row > *,
+.lh-hero .lh-facts span {
+  pointer-events: auto;
 }
 .lh-lede {
   margin: 1.5rem 0 1.75rem;
@@ -1164,5 +1180,36 @@ html.demo-arrive .lh-cls.lh-k-foundations::after {
   .lh-facts li {
     grid-template-columns: 6rem 1fr;
     align-items: baseline;
+  }
+}
+
+/* Hours, under parking: rows between the same heavy rules as the questions. */
+.lh-hours-head {
+  margin-top: 2.5rem;
+}
+.lh-hours dl > div {
+  padding: 0.65rem 0;
+  border-top: 3px solid var(--lh-charcoal);
+}
+.lh-hours dl > div:last-child {
+  border-bottom: 3px solid var(--lh-charcoal);
+}
+
+/* One more than the usual three: two by two, then four across, so none sits alone. */
+@media (min-width: 44rem) {
+  .lh-room-grid:has(> figure:nth-child(4):last-child),
+  .lh-coaches:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 52rem) {
+  .lh-plans:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 66rem) {
+  .lh-room-grid:has(> figure:nth-child(4):last-child),
+  .lh-coaches:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

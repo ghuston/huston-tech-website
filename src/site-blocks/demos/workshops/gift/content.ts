@@ -6,7 +6,6 @@ export const giftContent: ContentOf<typeof giftFields> = {
   heading: "Gift certificates",
   intro: "Give a class instead of a thing. Choose an amount, write a line, and the certificate is ready to print or to send on the day you pick.",
   noScript: "The gift certificate demo needs JavaScript. You can always call the studio to buy one.",
-  phone: { label: "(949) 555-0124", href: "tel:+19495550124" },
   amounts: [{ amount: 50 }, { amount: 85 }, { amount: 150 }],
   words: {
     headMake: "Make a certificate",
@@ -31,7 +30,7 @@ export const giftContent: ContentOf<typeof giftFields> = {
     recipientError: "Please enter an email address, like name@example.com.",
     previewHeading: "Your certificate",
     certTitle: "Gift certificate",
-    certGood: "Good for any class at Overprint Studio.",
+    certGood: "Good for any class at our studio.",
     certTo: "To",
     certFrom: "From",
     certToEmpty: "Someone lucky",

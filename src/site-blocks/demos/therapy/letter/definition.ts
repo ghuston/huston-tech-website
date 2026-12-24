@@ -7,8 +7,8 @@ export const therapyLetterDefinition = defineBlock({
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 80 },
-    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 5, of: { kind: "text", label: "Paragraph", max: 420 } },
-    image: { kind: "image", label: "Photo: a plant on a sunlit sill", shape: "4:5", required: false },
+    paragraphs: { kind: "list", label: "Paragraphs", min: 1, max: 5, itemWord: "Paragraph", of: { kind: "object", label: "Paragraph", fields: { text: { kind: "text", label: "Paragraph", word: "Paragraph", max: 420 } } } },
+    image: { kind: "image", label: "Photo beside the letter", shape: "4:5", required: false },
   },
   variants: [{ name: "default", description: "On an oat band: the letter in the reading column, the photo beside it (below it on a phone)." }],
   placement: { position: "any", maxPerPage: 2, rhythm: "flush", demo: "main" },
@@ -16,6 +16,6 @@ export const therapyLetterDefinition = defineBlock({
   notInPicker: "It belongs only to the sample therapy site.",
   example: {
     heading: "If you're the one who got sent this link",
-    paragraphs: ["Somebody who cares about you sent this page. Reading it with your arms crossed is fair."],
+    paragraphs: [{ text: "Somebody who cares about you sent this page. Reading it with your arms crossed is fair." }],
   },
 });

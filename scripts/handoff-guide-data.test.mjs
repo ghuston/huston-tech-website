@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../site.config.ts";
-import { asksFor, gatherGuideData, homeHeadline, shotsIn } from "./handoff/guide-data.mjs";
+import { asksFor, featuresFor, gatherGuideData, liveItemCounts, homeHeadline, shotsIn } from "./handoff/guide-data.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -43,8 +43,9 @@ test("the three asks are written from the site", () => {
   const data = gatherGuideData({ root: fixture(), siteConfig: config });
   assert.match(data.asks.small.say, /It says: Fresh bread, baked at dawn/);
   assert.equal(data.asks.medium.say, "Make the About page friendlier.");
-  assert.match(data.asks.big.say, /online booking/);
-  assert.match(asksFor({ headline: "", pages: [], booking: {}, payments: null, aiOn: false }).big.say, /gift cards/);
+  assert.match(data.asks.big.say, /new page/);
+  assert.deepEqual(data.asks.more.map((ask) => ask.say), ["Swap the photo at the top of the home page for the one I just uploaded."], "uploads are on here, and nothing else is");
+  assert.equal(data.speaker, "neutral");
   assert.equal(homeHeadline({ blocks: [] }), "");
   assert.equal(homeHeadline({ blocks: [{ content: { line1: "For the parts of the job", line2: "you never signed up for." } }] }), "For the parts of the job you never signed up for.");
 });
@@ -98,4 +99,65 @@ test("the home page is named Home, and sample sites are not the owner's pages", 
   const data = gatherGuideData({ root: dir, siteConfig: config });
   assert.ok(!data.pages.some((page) => page.path.startsWith("/demos/")), "no sample site is listed");
   assert.ok(data.pages.some((page) => page.path === "/about"));
+});
+
+const everything = (guide) => JSON.stringify(guide.asks);
+
+test("example asks follow what the site has and uses", () => {
+  const dir = fixture();
+  const content = join(dir, "src/content");
+  const put = (path, value) => { mkdirSync(join(content, path, ".."), { recursive: true }); writeFileSync(join(content, path), JSON.stringify(value)); };
+  // An engineering firm: nothing to book, sell or list.
+  const plain = gatherGuideData({ root: dir, siteConfig: config });
+  assert.ok(!/book|event|team|post|video|episode/i.test(everything(plain).replace(/\bheadline\b/g, "")));
+  // Booking is on in settings but no live page uses the block: still not shown.
+  const bookingNoPage = gatherGuideData({ root: dir, siteConfig: { ...config, booking: { calendarId: "x" } } });
+  assert.ok(!/booking|book/i.test(everything(bookingNoPage)));
+  // A live page with the block, and live items, bring their examples.
+  put("pages/book.json", { path: "/book", title: "Book a visit | Dawn", status: "live", blocks: [{ type: "booking", content: {} }] });
+  put("pages/team.json", { path: "/team", title: "Team | Dawn", status: "live", blocks: [{ type: "team", content: {} }] });
+  put("pages/events.json", { path: "/events", title: "Events | Dawn", status: "live", blocks: [{ type: "event-list", content: {} }] });
+  put("collections/team/a.json", { status: "live", name: "A" });
+  put("collections/events/e.json", { status: "archived" });
+  const some = gatherGuideData({ root: dir, siteConfig: { ...config, booking: { calendarId: "x" } } });
+  const text = everything(some);
+  assert.match(text, /Book a visit page/);
+  assert.match(text, /new team member to the Team page/);
+  assert.ok(!/new event/.test(text), "an archived event is not live");
+  put("collections/events/f.json", { status: "live" });
+  assert.match(everything(gatherGuideData({ root: dir, siteConfig: config })), /new event to the Events page/);
+  assert.ok(!/Book a visit/.test(everything(gatherGuideData({ root: dir, siteConfig: config }))), "booking is off in settings");
+  assert.deepEqual(liveItemCounts(content).team, 1);
+  assert.equal(featuresFor({ pageFiles: [], itemCounts: { team: 3 }, siteConfig: {} }).team, null);
+});
+
+test("the photo example needs uploads, and the asks use the site's person", () => {
+  assert.ok(!asksFor({ headline: "H", pages: [], uploads: false }).more.length);
+  assert.match(asksFor({ headline: "H", pages: [], uploads: true }).more[0].say, /Swap the photo/);
+  const we = asksFor({ headline: "H", pages: [{ path: "/a", name: "Services" }], speaker: "we" });
+  assert.equal(we.medium.say, "Make our Services page friendlier.");
+  assert.match(we.big.say, /how we work.*our contact page/);
+  assert.match(asksFor({ headline: "", pages: [], speaker: "I" }).small.say, /my home page/);
+});
+
+test("the site's voice file picks the speaker", () => {
+  const dir = fixture();
+  writeFileSync(join(dir, "src/content/voice.json"), JSON.stringify({ speaks: "We speak as a small firm, in our own voice." }));
+  assert.equal(gatherGuideData({ root: dir, siteConfig: config }).speaker, "we");
+  assert.match(gatherGuideData({ root: dir, siteConfig: config }).asks.medium.say, /our About page/);
+  writeFileSync(join(dir, "src/content/voice.json"), JSON.stringify({ speaks: "" }));
+  assert.equal(gatherGuideData({ root: dir, siteConfig: config }).speaker, "neutral");
+});
+
+test("the glance says visitors can book only when a live page shows booking, and a lone video block is no videos example", () => {
+  const dir = fixture();
+  const content = join(dir, "src/content");
+  const put = (path, value) => { mkdirSync(join(content, path, ".."), { recursive: true }); writeFileSync(join(content, path), JSON.stringify(value)); };
+  const withBooking = { ...config, booking: { calendarId: "x" } };
+  assert.equal(gatherGuideData({ root: dir, siteConfig: withBooking }).on.booking, false);
+  put("pages/book.json", { path: "/book", title: "Book | Dawn", status: "live", blocks: [{ type: "booking", content: {} }] });
+  assert.equal(gatherGuideData({ root: dir, siteConfig: withBooking }).on.booking, true);
+  put("pages/film.json", { path: "/film", title: "Film | Dawn", status: "live", blocks: [{ type: "video", content: {} }] });
+  put("collections/videos/v.json", { status: "live" });
+  assert.ok(!/video/i.test(JSON.stringify(gatherGuideData({ root: dir, siteConfig: config }).asks.more)));
 });

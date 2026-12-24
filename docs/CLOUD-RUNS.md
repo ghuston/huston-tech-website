@@ -30,7 +30,8 @@ file is for the cloud only; CLAUDE.md still wins on rules.
 | Git hooks | Not installed: the owner batch's pre-commit and pre-push hooks live in the Mac's `.git/hooks`. Run `npm run check:fast` yourself before every commit and `npm run check` before the PR. Never use `--no-verify` on the Mac. |
 | Browsers | Chromium (`/opt/pw-browsers`) and Google Chrome (`/usr/bin/google-chrome`) are preinstalled; never install another. |
 | `npm run report:changes -- --all` | Works with the preinstalled Chromium. `--base-out` and `--head-out` take any built `out/` folder. |
-| `npx playwright test` (the a11y suite) | The repo's Playwright may want a newer Chromium build than the one preinstalled. Run it through a throwaway config with `launchOptions.executablePath: "/usr/bin/google-chrome"` placed in the repo root (Playwright must resolve `@playwright/test`) and delete it before committing. CI installs its own browser. |
+| `npx playwright test` (the a11y suite) | The repo's Playwright wants a newer Chromium build (1254) than the one preinstalled (1243). Set `PW_CHROME=/usr/bin/google-chrome`. `PW_PORT=<port>` gives each checkout its own preview server, so two worktrees can run the suite at once. `PW_NO_CAP=1` lifts the 13-minute cap on the whole run, for a shared machine. CI sets none of these and installs its own browser. |
+| The editor's font | The editor is set in `system-ui`, the owner's own system font: Inter here, DejaVu Sans (wider, taller) on CI. On Linux `playwright.config.ts` starts the browser with `tests/a11y/ci-fonts.conf`, which makes it DejaVu Sans here too, so a layout that fits here fits on CI. |
 | `gh pr ...` and `gh issue ...` | Fail: GraphQL is refused. Use `gh api` REST calls (`repos/ghuston/huston-tech-website/pulls`, `.../check-runs`). |
 | Queueing auto-merge | `gh api -X PUT repos/ghuston/huston-tech-website/pulls/<n>/ccr/auto_merge -f merge_method=squash`. If the repo's hook blocks it, leave the PR open and say "PR #N ready for auto-merge". |
 | The preview link | Workers Builds posts it on the PR's commit as a check or status; read it with `gh api repos/ghuston/huston-tech-website/commits/<sha>/check-runs` (and `.../statuses`). |
@@ -57,6 +58,9 @@ file is for the cloud only; CLAUDE.md still wins on rules.
   subagent to fast-forward its worktree to the branch before it starts.
 - A worktree needs its own `npm ci`. A symlinked `node_modules` fails the build: Turbopack will not resolve `next` through
   a link outside the worktree.
+- A subagent in a worktree cannot write files into the main checkout's git-ignored folders, so its report goes in the
+  scratchpad.
+- Give each builder its own port (`PW_PORT` for the suite, `--port` for `npm run sim:owner`).
 
 ## Proving "pixel-identical" and "nothing for visitors"
 
@@ -71,6 +75,7 @@ file is for the cloud only; CLAUDE.md still wins on rules.
    `identical`). The route list has no 404 page, so shoot `/no-such-page` at 390 and 1440 wide separately.
 4. "Nothing for Edit mode": the production `out/` has no `_try-it/` folder and no `data-hl-` attribute, `hl_edit` or
    `_try-it` text in any HTML or chunk. Local and GitHub CI builds always carry try-it mode, so the a11y job can test it.
+5. Compare the style sheet too. Tailwind reads `docs/` and `tests/`, so a style class name written in a plan, a spec or a test can reach visitors' CSS. Say what the style does in words instead.
 
 ## End of a run
 
@@ -85,3 +90,16 @@ file is for the cloud only; CLAUDE.md still wins on rules.
    checks at their cause; `lighthouse` failing with `NO_NAVSTART` is a trace hiccup: re-run the failed job
    (`gh api -X POST repos/ghuston/huston-tech-website/actions/runs/<run_id>/rerun-failed-jobs`).
 5. Update `docs/STATUS.md` (with the timing table) and push it on the same branch.
+
+## Lessons from a long run with many builders (build 12, 2026-12-22 and 23)
+
+- **Usage runs out.** Seven builders at once emptied the five-hour allowance in one morning and stopped everything, the main session too. Keep to three or four builders at a time, start each on the model the brief names, and set a check-in (`send_later`) for five minutes after a reset. When told to pause: stop the builders, cancel the check-ins, and push every unpushed branch (and uncommitted work as a `git stash create` commit on a `backup/` branch) before stopping, since the container may be gone when the run resumes.
+- **Worktrees cost memory.** A build in the main checkout reads into every worktree under `.claude/worktrees`; with fifteen of them it was killed (exit 137), and that also blocks a push, because the pre-push hook runs `npm run check` in the main checkout. Remove a builder's worktree as soon as it has reported (`git worktree remove --force`; the branch stays).
+- **Auto-merge fires the moment the checks pass.** Push every follow-up before you queue it. A follow-up pushed seconds late lands on a merged branch and has to be carried into the next pull request.
+- **CI is not this machine.** CI uses DejaVu Sans, records a Playwright trace and runs Playwright's own newer Chromium on a busier machine. Four failures came from that and none from chance: wider text overflowed a sheet; the trace recorder's own script was refused in a sandboxed frame and a test heard it; a test held an answer back with a fixed wait and the answer won the race; a page's start-up wrote the address back after the editor had cleaned it. Before a pull request, run the new specs once with `PW_TRACE=1` and without `--trace off`, and once under load (`--repeat-each=12`, 8 workers). In a spec, hold an answer back with a route you release, never with a wait.
+- **CodeQL reads tests too.** A test that looked for a host name as a substring (`includes("cloudflare.com")`) failed the "Require code scanning results" rule. Parse the address with `new URL` and compare its parts.
+- **The command guard reads the command as written.** A `git commit` or `git push` with a shell variable in it is blocked (the hook cannot resolve `$VAR`). Write those commands plainly, with the path spelled out.
+- **One base build at a time.** Two builders rebuilding the comparison base at the same moment broke it (`next: not found`). Rebuild it once after each merge, behind a lock file, and have builders compare only against a base that is already built.
+- **Only branch pushes go through.** A tag push is refused, and the Actions artifact host is not reachable: read a failed job's log with `gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`, not its trace.
+- **A message to a busy builder** moves its running command to the background. Send one only when it cannot wait.
+- **Judge a simulated owner from the saved draft**, not from what it says: in the first round all three "did" a closed day by writing words in another place.

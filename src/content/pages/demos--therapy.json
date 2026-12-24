@@ -9,14 +9,11 @@
   "blocks": [
     {
       "type": "demo-ribbon",
-      "content": {
-        "name": "Same Side Couples Therapy"
-      }
+      "content": {}
     },
     {
       "type": "therapy-header",
       "content": {
-        "name": "Same Side Couples Therapy",
         "license": "Noor Halvorsen, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
         "action": {
           "label": "Book a free 15‑minute call",
@@ -33,7 +30,11 @@
           "label": "Book a free 15-minute call",
           "href": "/demos/therapy#call"
         },
-        "note": "Either of you can book. You don't both need to be on the call."
+        "note": "Either of you can book. You don't both need to be on the call.",
+        "image": {
+          "src": "/images/demos/therapy/hero-window.webp",
+          "alt": "An armchair in warm sunlight beside a window"
+        }
       }
     },
     {
@@ -41,11 +42,21 @@
       "content": {
         "heading": "Sound familiar?",
         "items": [
-          "It starts with the dishwasher and ends with one of you leaving the room.",
-          "You each tell it the same way, with the other person as the problem.",
-          "One of you wants to talk it out. The other has already said everything twice.",
-          "You've stopped bringing things up because you know how it goes.",
-          "You'd settle for one conversation that ends somewhere different."
+          {
+            "text": "It starts with the dishwasher and ends with one of you leaving the room."
+          },
+          {
+            "text": "You each tell it the same way, with the other person as the problem."
+          },
+          {
+            "text": "One of you wants to talk it out. The other has already said everything twice."
+          },
+          {
+            "text": "You've stopped bringing things up because you know how it goes."
+          },
+          {
+            "text": "You'd settle for one conversation that ends somewhere different."
+          }
         ],
         "closing": "None of this means something is wrong with you. It usually means you've had the same fight enough times to know every line."
       }
@@ -55,10 +66,20 @@
       "content": {
         "heading": "If you're the one who got sent this link",
         "paragraphs": [
-          "Hi. Somebody who cares about you sent you this page, and you're reading it with your arms crossed. That's fair.",
-          "Here's what I'd want to know in your place. I don't pick a side, and I'm not going to hand out a verdict about who's right. I won't ask you to say anything you're not ready to say. Most of what I do is slow the argument down so each of you can hear the other one.",
-          "You can come to the free call alone, with your partner, or not at all. If you only call to ask what you'd be getting into, that's a good use of fifteen minutes."
-        ]
+          {
+            "text": "Hi. Somebody who cares about you sent you this page, and you're reading it with your arms crossed. That's fair."
+          },
+          {
+            "text": "Here's what I'd want to know in your place. I don't pick a side, and I'm not going to hand out a verdict about who's right. I won't ask you to say anything you're not ready to say. Most of what I do is slow the argument down so each of you can hear the other one."
+          },
+          {
+            "text": "You can come to the free call alone, with your partner, or not at all. If you only call to ask what you'd be getting into, that's a good use of fifteen minutes."
+          }
+        ],
+        "image": {
+          "src": "/images/demos/therapy/plant-sill.webp",
+          "alt": "Two small potted trees on a sunlit windowsill"
+        }
       }
     },
     {
@@ -81,7 +102,11 @@
             "title": "Weekly sessions",
             "text": "After that we meet once a week for 50 minutes. Some couples stay a couple of months, some longer. We check often on whether it's helping, and you can stop whenever you decide to."
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/demos/therapy/two-cups.webp",
+          "alt": "Three cups on a wooden table by a window"
+        }
       }
     },
     {
@@ -90,8 +115,12 @@
         "heading": "Hi, I'm Noor.",
         "initials": "NH",
         "paragraphs": [
-          "I'm a licensed marriage and family therapist in Costa Mesa. I work with couples only, mostly people who've been together five to fifteen years and know each other's moves by heart.",
-          "I'm direct, and I'm not a cheerleader. I'll say what I notice, I'll ask you to try something between sessions, and I'll tell you when I think we're stuck. A little humor helps, so there's some of that too."
+          {
+            "text": "I'm a licensed marriage and family therapist in Costa Mesa. I work with couples only, mostly people who've been together five to fifteen years and know each other's moves by heart."
+          },
+          {
+            "text": "I'm direct, and I'm not a cheerleader. I'll say what I notice, I'll ask you to try something between sessions, and I'll tell you when I think we're stuck. A little humor helps, so there's some of that too."
+          }
         ],
         "credential": "Noor Halvorsen, Licensed Marriage and Family Therapist, LMFT 000000 (sample)"
       }
@@ -102,20 +131,26 @@
         "heading": "What it costs",
         "rows": [
           {
-            "amount": "$340",
+            "price": "$340",
             "label": "First session",
             "detail": "75 minutes, both of you"
           },
           {
-            "amount": "$240",
+            "price": "$240",
             "label": "Each session after that",
             "detail": "50 minutes, weekly"
           }
         ],
         "paragraphs": [
-          "I'm out of network, so you pay me directly.",
-          "After each session I'll send you a superbill you can submit to your insurance for reimbursement, if your plan covers that.",
-          "**Good Faith Estimate.** If you don't have insurance, or you're not using it, you have the right to get a Good Faith Estimate of what your care is expected to cost. Ask me for one any time, before or after our first session."
+          {
+            "text": "I'm out of network, so you pay me directly."
+          },
+          {
+            "text": "After each session I'll send you a superbill you can submit to your insurance for reimbursement, if your plan covers that."
+          },
+          {
+            "text": "**Good Faith Estimate.** If you don't have insurance, or you're not using it, you have the right to get a Good Faith Estimate of what your care is expected to cost. Ask me for one any time, before or after our first session."
+          }
         ]
       }
     },
@@ -152,10 +187,6 @@
       "content": {
         "heading": "Book a free 15‑minute call",
         "intro": "Either of you can book. You don't both need to be on the call. There's no box for the whole story; we'll talk by phone.",
-        "phone": {
-          "label": "(714) 555-0142",
-          "href": "tel:+17145550142"
-        },
         "formHeading": "Or ask me to call you",
         "fields": [
           {
@@ -181,25 +212,30 @@
         ],
         "submitLabel": "Ask Noor to call",
         "successTitle": "Got it. I'll call you.",
-        "successBody": "You'll hear from me within one business day, around the time you gave. If you'd rather call first, I'm at (714) 555-0142.",
+        "successBody": "You'll hear from me within one business day, around the time you gave. If you'd rather call first, my number is on this page.",
         "nextHeading": "What happens next",
         "next": [
-          "I call you at the time you picked. I leave a voicemail only if you said that's OK.",
-          "We talk for fifteen minutes. You ask what you want to ask, and I tell you honestly whether I think I can help.",
-          "If it feels right, we find a time for the first session. If it doesn't, I'll point you to some other places to look."
-        ]
+          {
+            "text": "I call you at the time you picked. I leave a voicemail only if you said that's OK."
+          },
+          {
+            "text": "We talk for fifteen minutes. You ask what you want to ask, and I tell you honestly whether I think I can help."
+          },
+          {
+            "text": "If it feels right, we find a time for the first session. If it doesn't, I'll point you to some other places to look."
+          }
+        ],
+        "image": {
+          "src": "/images/demos/therapy/quiet-path.webp",
+          "alt": "Morning sun through misty trees"
+        },
+        "hoursHeading": "Office hours"
       }
     },
     {
       "type": "therapy-footer",
       "content": {
-        "name": "Same Side Couples Therapy",
         "license": "Noor Halvorsen, Licensed Marriage and Family Therapist, LMFT 000000 (sample)",
-        "place": "Costa Mesa, California",
-        "phone": {
-          "label": "(714) 555-0142",
-          "href": "tel:+17145550142"
-        },
         "emergency": "This site isn't monitored for emergencies. If you're in crisis, call or text 988, or call 911."
       }
     }

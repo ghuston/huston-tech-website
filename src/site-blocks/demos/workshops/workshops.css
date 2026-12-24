@@ -32,6 +32,8 @@
   --demo-photo-bg: #fde7f1;
   --demo-ribbon-bg: #1f2f72;
   --demo-ribbon-ink: #ffffff;
+  --demo-notice-bg: #fde7f1;
+  --demo-notice-ink: #1f2f72;
   --demo-focus: #1f2f72;
   --demo-display: var(--demo-font-workshops), system-ui, sans-serif;
   --demo-sans: var(--font-inter), system-ui, sans-serif;
@@ -285,6 +287,9 @@ html:has([data-demo="workshops"]) {
   align-items: center;
   gap: 0 1.4rem;
   margin-left: auto;
+}
+[data-demo="workshops"] .op-nav .demo-contact {
+  display: contents;
 }
 [data-demo="workshops"] .op-nav-link,
 [data-demo="workshops"] .op-phone-link {
@@ -2100,6 +2105,14 @@ html.js [data-demo="workshops"] .op-nojs {
   padding: 0;
   list-style: none;
   color: var(--op-on-ink-soft);
+}
+[data-demo="workshops"] .op-footer-hours {
+  max-width: 20rem;
+  margin-block: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-demo="workshops"] .op-footer-hours dd {
+  margin-left: auto;
 }
 [data-demo="workshops"] .op-footer-contact a {
   display: inline-flex;

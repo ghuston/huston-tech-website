@@ -6,10 +6,11 @@ export const homeDoorsDefinition = defineBlock({
   description: "Two ways to start, one card each: the offer's name, a line and a button. \"Say hello\" in the menu lands here.",
   source: "site",
   fields: {
-    label: { kind: "text", label: "Name of the band, for screen readers", max: 60, editInPlace: false, help: "The band has no visible heading; each door's own title carries the structure." },
+    label: { kind: "text", label: "Name of this part, for screen readers", max: 60, editInPlace: false, help: "This part shows no heading of its own." },
     doors: {
       kind: "list",
       label: "Doors",
+      itemWord: "Item",
       min: 1,
       max: 4,
       help: "One card each: the offer's name, a line about it and a button. Two side by side (stacked on phones).",
@@ -19,8 +20,8 @@ export const homeDoorsDefinition = defineBlock({
         fields: {
           name: { kind: "text", label: "Offer name", max: 60 },
           line: { kind: "text", label: "Line under the name", max: 260 },
-          button: { kind: "text", label: "Button label", max: 40 },
-          href: { kind: "text", label: "Button address", max: 80, editInPlace: false, help: "Written as /contact?topic=website; the contact form reads the topic." },
+          button: { kind: "text", label: "Button words", word: "Button", max: 40 },
+          href: { kind: "text", label: "Button address", max: 80, editInPlace: false, help: "Written as /contact?topic=website, so the contact form knows what it is about." },
         },
       },
     },
@@ -29,7 +30,7 @@ export const homeDoorsDefinition = defineBlock({
       label: "Link under the doors",
       labelMax: 40,
       required: false,
-      help: "Optional. On this site it opens the page in try-it mode (an address ending in ?try-it), so a visitor can try editing it. It shows only in a build that carries try-it mode (site.config.ts editor.editMode.tryIt), so the live site has no dead link while try-it is off.",
+      help: "Optional. It opens the page so a visitor can try editing it, and shows only while that is turned on.",
     },
   },
   variants: [{ name: "default", description: "Two doors side by side (stacked on phones); each swings open on hover or focus." }],

@@ -9,11 +9,11 @@ export const engineeringBandDefinition = defineBlock({
   fields: {
     image: {
       kind: "image",
-      label: "Photo: graded lots from above",
+      label: "Photo of graded lots from above",
       shape: "16:9",
       required: false,
     },
-    photoLog: { kind: "text", label: "Photo-log label", max: 40 },
+    photoLog: { kind: "text", label: "Caption under the photo", max: 40, word: "Caption" },
   },
   variants: [
     {

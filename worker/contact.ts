@@ -28,6 +28,7 @@ import { sendToPipeline } from "./pipeline.ts";
 import { handleTryItAsk, isTryItAskPath, type TryItAskOptions } from "./try-it/ask.ts";
 import { readBody } from "./read-body.ts";
 import { appendRow } from "./sheets.ts";
+import { runTimed } from "./timed.ts";
 import { verifyTurnstile } from "./turnstile.ts";
 import { handleVisit } from "./visit.ts";
 
@@ -49,7 +50,7 @@ const CONTACT_KEYS = new Set<string>([...contactKeys, honeypot.name, TOKEN_KEY])
 const REPLY_HEADERS = { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" };
 
 /** What the form reads. `error` picks the message; `fields` lists the Rev 7.1 field errors. */
-type ApiBody = { ok: true; autoReply?: boolean; delivered?: boolean } | { ok: false; error: "invalid" | "rejected" | "rate_limited" | "failed" | "changed"; fields?: string[] };
+type ApiBody = { ok: true; autoReply?: boolean; delivered?: boolean } | { ok: false; error: "invalid" | "rejected" | "rate_limited" | "failed" | "changed" | "unavailable"; fields?: string[]; message?: string };
 
 const CSP = { "content-security-policy": "default-src 'none'; frame-ancestors 'none'" };
 
@@ -182,6 +183,7 @@ async function handleSubmission<T>(config: WorkerConfig, given: SubmissionSpec<T
   const result = spec.validate(fields);
   if (!result.ok) {
     if (result.changed) return json(409, { ok: false, error: "changed" });
+    if (result.unavailable !== undefined) return json(409, { ok: false, error: "unavailable", message: result.unavailable });
     if (result.malformed || result.fields.length === 0) return json(400, { ok: false, error: "rejected" });
     return json(400, { ok: false, error: "invalid", fields: result.fields });
   }
@@ -256,6 +258,8 @@ export interface WorkerOptions extends BookingOptions {
   makeCertificate?: MakeCertificate;
   /** Milliseconds, like `Date.now`. Default: `Date.now`. */
   now?: () => number;
+  /** Posts to the deploy hook (worker/timed.ts). Default: the global `fetch`. */
+  timedFetch?: typeof fetch;
   /** The try-it demo ask route's AI `fetch`, Turnstile check and meter. Defaults: the global `fetch`, the real check and the `TRY_IT_METER` Durable Object. */
   tryIt?: TryItAskOptions;
 }
@@ -295,6 +299,32 @@ export function createWorker(config: WorkerConfig, forms: FormSource = formFiles
       ...(bookingDeps ? { booking: (type, session, provider) => handleBookingEvent(bookingDeps, type, session, provider) } : {}),
     };
   };
+  /**
+   * The payments and booking part of the cron (while `booking` and `payments` are on, or on a PayPal site): removes the holds of closed
+   * checkouts and finishes a paid booking whose webhook never came; on a PayPal site it also finishes any sale whose steps stopped halfway.
+   * A cron has no host, so the mode comes from the site's own address.
+   */
+  async function finishSales(env: ContactEnv): Promise<void> {
+    if (!config.payments || (!config.booking && config.payments.provider !== "paypal")) return;
+    const url = new URL(config.editor.siteUrl);
+    const mode = resolveMode(env.SITE_ENV, url.hostname, config.workerName, config.previewHostSuffix);
+    if (mode !== "production") return;
+    if (config.payments.provider === "paypal") {
+      try {
+        await finishPayments(giftCardDeps(config.payments, env, mode, url));
+      } catch {
+        log("finish_payments_failed");
+      }
+    }
+    if (!config.booking) return;
+    const deps = buildBookingDeps({ config, env, mode, url, options, save: (saveMode, delivery) => saveSubmission(config, env, saveMode, delivery) });
+    if (!deps) return;
+    try {
+      await cleanupHolds(deps);
+    } catch {
+      log("cleanup_failed");
+    }
+  }
   return {
     async fetch(request: Request, env: ContactEnv, ctx?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
@@ -355,30 +385,12 @@ export function createWorker(config: WorkerConfig, forms: FormSource = formFiles
       if (request.method !== "POST") return json(405, { error: "method_not_allowed" }, { allow: "POST" });
       return formResponse ? formResponse(request) : handleSubmission(config, contactSpec(config), request, env, url, tallyFor, "contact");
     },
-    /**
-     * The cron (every 15 minutes, only while `booking` and `payments` are on, or on a PayPal site): removes the holds of closed checkouts
-     * and finishes a paid booking whose webhook never came; on a PayPal site it also finishes any sale whose steps stopped halfway.
-     * A cron has no host, so the mode comes from the site's own address.
-     */
-    async scheduled(_controller: ScheduledController, env: ContactEnv): Promise<void> {
-      if (!config.payments || (!config.booking && config.payments.provider !== "paypal")) return;
-      const url = new URL(config.editor.siteUrl);
-      const mode = resolveMode(env.SITE_ENV, url.hostname, config.workerName, config.previewHostSuffix);
-      if (mode !== "production") return;
-      if (config.payments.provider === "paypal") {
-        try {
-          await finishPayments(giftCardDeps(config.payments, env, mode, url));
-        } catch {
-          log("finish_payments_failed");
-        }
-      }
-      if (!config.booking) return;
-      const deps = buildBookingDeps({ config, env, mode, url, options, save: (saveMode, delivery) => saveSubmission(config, env, saveMode, delivery) });
-      if (!deps) return;
+    /** The cron (every 15 minutes, only while a feature below needs it). Each job runs on its own: one that does not apply, or fails, never stops the other. */
+    async scheduled(controller: ScheduledController, env: ContactEnv): Promise<void> {
       try {
-        await cleanupHolds(deps);
-      } catch {
-        log("cleanup_failed");
+        await finishSales(env);
+      } finally {
+        await runTimed({ config, env, assets: env.ASSETS, fetch: options.timedFetch ?? fetch, log, scheduledTime: controller.scheduledTime });
       }
     },
   } satisfies ExportedHandler<ContactEnv>;

@@ -1,12 +1,15 @@
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
+import { DemoFact } from "../../shared/DemoFacts";
 import type { ContentOf } from "@/blocks/schema";
 import type { engineeringHeaderDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
 export function EngineeringHeaderBlock({
   content,
+  business,
+  marked,
 }: BlockProps<ContentOf<typeof engineeringHeaderDefinition.fields>>) {
   return (
     <header className="fc-header">
@@ -37,8 +40,8 @@ export function EngineeringHeaderBlock({
             />
           </svg>
           <div>
-            <p className="fc-name" {...field("/name")}>
-              {content.name}
+            <p className="fc-name">
+              <DemoFact fact="name" business={business} marked={marked} />
             </p>
             <p className="fc-line" {...field("/line")}>
               {content.line}

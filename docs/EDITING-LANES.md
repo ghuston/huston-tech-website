@@ -30,26 +30,27 @@ There are three ways: by chat, by tapping the page, or by asking in the ask box.
 ### By tapping the page (Edit mode)
 
 1. Open your owner page and choose **Edit this site**.
-2. Tap anything on the page. One sheet slides up from the bottom with big tiles, one word each. The thing you tapped comes first, as **Text**, **Image** or **Button**. Then come **Section**, **Switch page**, **New**, **Files**, **Style** and **Business**. Each tile opens its own screen, with **Back** to return.
-3. To change words, open **Text** and choose **Change the words**. On a phone, the words open in a card at the top of the screen, so the keyboard never covers them. With the ask box on, you can also pick one of the suggestions on the same screen.
-4. To move or remove a section, open **Section**. To add a section, or make a new page, open **New**. To add one more item to a list in a section (a question, a step), open **New** and choose **Item in this list**. To take an item out, tap it and open **Section**, then **Take out this item**. The photos and files you have added are in **Files**, and **Pick from your files** on an image puts one on the page. To add a team member, post, video or episode, open **New** on the section that shows them and choose **Add a ...**; to take one out, tap it, open **Section** and choose **Take out this ...**. **Design** on the **Section** screen picks another look for the section, and a video's address is changed there too. New testimonials need the client's written OK first, so they are asked for by sending the request to Huston Logic.
-5. To change a page's name in the menu, or its title and description for search, open **Switch page**. To change the brand colors or fonts, open **Style**. A color shows on the page at once. A picked font shows on the page at once. To try a whole look (the colors and fonts together), tap one under **Looks**. The page changes at once, and **Take it back** undoes it. To change your opening hours, social links, service area or address, open **Business** and press **Save facts**. To set how the site sounds, open **Business**, then **Voice**, and press **Save voice**. Each change shows as not yet live until you publish it.
-6. You see each change on the page, marked as not yet live. Nothing is live until you press **Review and publish**, read the list, then press **Publish**.
-7. The bar says when it is live. **Undo last change** takes it back.
+2. Tap a thing and it is ready to change. Tap words and the cursor is in them. Tap a photo, a section or a link (a link of the menu too, to rename it) and one sheet slides up from the bottom with its two or three choices. Every thing also has **Ask** and **More**. **More** holds the rest. It starts with the part of the page you tapped in (**Move up**, **Move down**, **Hide**, **Remove**, **How this part looks**), then big tiles with one word each: **Switch page**, **New**, **Files**, **Style** and **Business**. Each tile opens its own screen, with **Back** to return. **Quick changes**, the first button of the bar at the bottom, asks "What do you want to do?": the changes owners make most, in plain words, then the same tiles under **Everything else**. A job takes you to the right place, or says what to tap. The first four are also on your owner page.
+3. To change words, tap them, type, and press **Done**. On a phone, the words open in a card at the top of the screen, so the keyboard never covers them. To change a photo, tap it and press **Choose a photo**: it is on the page at once, and the sheet asks if its description still fits. To change where a button goes, tap it, open **More** and choose **Where it goes**. With the ask box on, **Ask** offers suggestions for the words you tapped.
+4. To move, hide or remove a section, tap its empty space. To add a section, or make a new page, open **New**. To add one more item to a list (a question, a price, a step), press the plain **Add a question** button (or whatever the list holds) right under it: type each line, **Next**, then **Done**. Each item has three dots at its corner: **Move up**, **Move down**, **Hide** and **Remove**. Tap a price to type only its number, and a date to pick another day. The photos and files you have added are in **Files**, and **Pick from your files**, under **More** on a photo, puts one on the page. Under a gallery the button is **Add photos**: choose several at once, say in a few words what each one shows, and press **Save**. **Add a post** opens a whole post: title, summary, photo and words, with **Heading**, **Bold**, **List** and **Link**. To change a post you already have, open it and tap its words. To add a team member, event, video or episode, press **Add a ...** under the section that shows them, fill in the short form and press **Save**; its three dots remove one. **How this part looks**, also under **More**, picks another look for the section. A video's address is under its three dots. New reviews need the customer's written OK first: Huston Logic adds them, or turns on **Add a review** for your site, where you tick that the words are real.
+5. To change a page's name in the menu, or its title and line on Google, open **Switch page**. To change the brand colors or fonts, open **Style**. A color shows on the page at once. A picked font shows on the page at once. To try a whole look (the colors and fonts together), tap one under **Looks**. The page changes at once, and **Take it back** undoes it. To change your opening hours, tap them (or open **Business**, then **Hours**) and press **Save**. **A day off or different hours** is on the same screen. To change the announcement at the top, tap it; **Show until** and **Take it down** are beside **Done**. You can also type "closed Friday" in the ask line. To change your social links, service area or address, open **Business** and press **Save facts**. To set how the site sounds, open **Business**, then **Voice**, and press **Save voice**. Each change shows as not yet live until you publish it.
+6. You see each change on the page, marked as not yet live. Nothing is live until you press **Publish**, read the list, then press **Publish** under it.
+7. The bar says when it is live. To take it back, tap "No changes yet" in the bar, then **Undo last change**.
 
 Edit mode is on only once Huston Logic has turned it on for your site.
 
 ### By asking (the ask box in Edit mode)
 
-1. Tap the thing you mean first. The line at the top of the sheet ("Ask for a change…") says what it is about, for example "About: this headline"; its clear button asks about the whole page instead. **Rewrite it for me** puts the cursor in that line.
+1. Tap the thing you mean, then **Ask**. The line at the top ("Ask for a change…") says what it is about, for example "About this headline"; its clear button asks about the whole page instead.
 2. Type what you want, or press the microphone button and say it. Plain commands such as "undo", "hide this" or "move this up" are done at once and use no ask.
 3. The box sorts what you asked into one of three sizes:
    - **Small:** the changes show on the page at once, not yet live. This uses 1 ask.
    - **Medium** (many changes, on many sections or pages): the box first says back what it thinks you want, with **Build**, **Change my ask** and **Cancel**. Nothing more is used until you press **Build**; a medium ask uses 5 asks in all. Then every change shows on the page, not yet live, and **Undo** takes all of them back in one go. If part of it could not be done, the box lists what was left.
    - **Big, or one that needs Huston Logic** (something that does not exist yet, or accounts, payments or outside systems): the box says what it understood and offers **Send this to Huston Logic**, with the write-up filled in for you.
    Or the box asks you one question.
-4. **Drop last ask** in the bar takes those changes back.
-5. Press **Review and publish**, read the list, then press **Publish** as usual.
+   (Big builds, a preview of a new section design you accept or drop, are off and not built yet; see "Big builds (off)" in docs/EDITING.md.)
+4. Tap the count in the bar, then **Drop last ask**: it takes those changes back.
+5. Press **Publish**, read the list, then press **Publish** under it as usual.
 
 The ask box is on only once Huston Logic has turned it on for your site. Each ask uses one of your monthly asks; the bar shows how many are left.
 
@@ -58,7 +59,8 @@ The ask box is on only once Huston Logic has turned it on for your site. Each as
 Ask for any of these in plain words.
 
 - **Change any words.** Headings, paragraphs, buttons, questions and answers. Works today.
-- **Swap or add photos** where a section takes one. Works today. Upload the photos on your owner page (under Your
+- **Swap or add photos** where a section takes one. Works today. On your site in Edit mode, tap a photo, or press **Add
+  photos** under a gallery to add several at once. By chat, upload the photos on your owner page (under Your
   uploads), then ask your AI app to use them. Give each photo a short description of what it shows. The description is
   for people who cannot see the photo.
 - **Offer a PDF to download**, such as a price sheet. Works today. Upload the PDF on your owner page, then ask your AI
@@ -66,8 +68,8 @@ Ask for any of these in plain words.
 - **Add, remove or reorder sections** on a page, using the sections listed below. Works today.
 - **Add a new page** made from those sections. Works today. A page can also sit under another, such as "a page under
   Services" at `/services/residential`. It goes no deeper, and it cannot go under your blog or your catalog page.
-- **Add, move and remove sections from Edit mode, and make a new page.** Tap a section, then open **Section** to move
-  or remove it. To add one, open **New**, then **Section**, pick one of your section designs and tap its words and
+- **Add, move and remove sections from Edit mode, and make a new page.** Tap a section's empty space to move,
+  hide or remove it. To add one, open **New**, then **Section**, pick one of your section designs and tap its words and
   photos. To make a new page, open **New**, then **Page**. Some sections must stay (the top section, the contact form,
   the catalog and the post list), and the sheet says why.
   Works today, once Edit mode is on for your site. The changes show on the page and are published with **Publish**. See the Sections and new pages part of
@@ -81,7 +83,7 @@ Ask for any of these in plain words.
 - **Add a YouTube or Vimeo video**, or a grid of videos. Works today. Upload the video to YouTube or Vimeo first, not to
   your site: uploads refuse video files.
 - **Write blog posts.** Ask for a post in plain words, in your voice. A new post is saved as a draft. Ask to publish it,
-  archive it or restore it. A post has its own page, is listed on your blog and is in your feed. Works today.
+  archive it or restore it. You can also write one yourself on your site: press **Add a post**. A post has its own page, is listed on your blog and is in your feed. Works today.
 - **Show your latest posts** on any page, or list every post on your blog page. Works today.
 - **Add videos** to your videos, from YouTube or Vimeo, and show them in a list. Works today.
 - **Add podcast episodes** from Spotify or Apple Podcasts, and show them in a list. Works today.
@@ -89,19 +91,21 @@ Ask for any of these in plain words.
   a name you did not give it. Works today.
 - **Add team members.** A name, a role, an optional bio and an optional photo. Works today.
 - **Change your business details**: phone number, email address, address, service area, opening hours and social links.
+- **Say you are closed, or open different hours, on a day**, with or without an announcement at the top of the site.
   They show in the header and footer and on any page with a business details section. The service area shows on no
-  page yet. Works today. You can also change them on the **Business** screen in Edit mode, once Edit mode is on for your
+  page yet. Works today. You can also change them under **Business** in Edit mode, once Edit mode is on for your
   site. See "Business: facts and voice" in [EDITING.md](EDITING.md).
 - **Set your voice.** The words that tell the AI how your site sounds: how it sounds, how it speaks to customers, words
-  it uses and never uses, and one example sentence. Shown on no page. Works today on the **Business** screen in Edit
+  it uses and never uses, and one example sentence. Shown on no page. Works today under **Business**, **How your site sounds**, in Edit
   mode, under **Voice**, once Edit mode is on for your site.
 - **Change your brand colors.** You can change the brand color and the accent color. A color that makes text hard to
   read is refused, and the AI app offers the nearest shade that passes. A brand change is previewed before you say
   yes. Works today.
 - **Choose fonts** from the list the site offers (headings, body and the italic accent). Works today.
-- **Pick a look** from the looks the site offers. A look sets the brand color, the accent color and the three fonts together. Tap **Style**, then **Looks**. It shows on every page at once, marked as not yet live, until you press **Review and publish**, then **Publish**. Works today, once Edit mode is on for your site. See the Looks part of the Edit mode section in [EDITING.md](EDITING.md).
+- **Pick a look** from the looks the site offers. A look sets the brand color, the accent color and the three fonts together. Tap **Style**, then **Looks**. It shows on every page at once, marked as not yet live, until you publish it. Works today, once Edit mode is on for your site. See the Looks part of the Edit mode section in [EDITING.md](EDITING.md).
 - **Use your logo.** Upload a logo image and it replaces the business name in the header. It must be at least 160 by
   80 pixels. Works today.
+- **Answer the site's quick questions.** Your owner page and Edit mode ask, for example, "Thursday is Thanksgiving. Are you closed?", with one-tap answers. Nothing is published until you say so. Works today, once Edit mode is on for your site. See "The site asks" in [EDITING.md](EDITING.md).
 - **Put up a site notice**: one short line at the top of every page, with an optional link and an optional last day.
   Take it down whenever you like. Works today.
 - **New forms.** Ask for a form, such as a quote request or a sign-up, with the fields you need, and place it on a page. Works today.
@@ -133,6 +137,11 @@ example:
 - A photo still holds hidden camera or location data.
 - A PDF holds a script or an attached file.
 
+When you edit on the page, **Publish** also looks at your changes first. It says when words are too long for a phone, when a
+link outside your site does not answer, when words are all capitals, and when an example's words or price are still there
+in something you added.
+These are only suggestions: you can always press **Publish anyway**.
+
 ### Your sections
 
 Each section below is one block you can place on a page. The list says what each one is for.
@@ -163,6 +172,10 @@ Each section below is one block you can place on a page. The list says what each
 - **Gift cards**: Sells gift cards: the visitor chooses one of the amounts you list (or an amount of their own, if you allow one), says who it is for and pays on the payment company's own page. The amounts, the redeem wording and the terms come from the gift card settings, not from this block. While selling is off it shows a plain note that gift cards are not on sale. It can only be on a live page once the site's payments are set up. (You can choose a look: **panel**, one centred column: the heading and introduction above the form panel, the redeem wording and terms below it; **beside**, the heading, introduction, redeem wording and terms on the left, the form panel on the right, stacked on phones.)
 - **Booking**: Lets a visitor book a time: they choose one of your services, say how many people are coming, pick a day and a time for each session, leave their details and, where you ask for it, pay a deposit or the whole price on the payment company's own page. The services, hours, prices and wording come from the booking settings, not from this block, and every booking goes on your calendar. You can name a service to start with selected. It can only be on a live page once booking is connected for the site, and a page can hold one.
 - **Events**: The upcoming events from your Events collection, soonest first, each with its day, time, place and a short description. Events that have passed leave the list when the site is next published. Add events in the collection; this block shows them. (You can choose a look: **list**, one row per event, divided by soft lines, with its day and time above its name, place and description; **cards**, the events are cards in a grid, each with its day and time, name, place and description.)
+- **Special offer**: An offer with a last day: a small line, a headline, a line of text and an optional button. After its last day the section is left out of the page. (You can choose a look: **panel**, the offer sits on a tinted panel across the column. On wide screens the button is on the right; on phones it is under the text; **plain**, the offer sits on the page with no panel, left-aligned, with the button under the text.)
+- **Before and after**: Pairs of photos that show a change: one before, one after, with a short line under each pair. The photos sit side by side; nothing slides. (You can choose a look: **side-by-side**, the two photos of a pair sit beside each other on every screen; **stacked**, the two photos of a pair sit beside each other on wide screens and tablets, and one above the other on phones, where each is larger.)
+- **We're hiring**: Open jobs: a headline, a line of text, a list of jobs with a title and a line each, and one button. Hide the section when nothing is open. (You can choose a look: **list**, one row per job, divided by soft lines. On wide screens the headline and the button sit beside the rows; on phones the button is under them; **cards**, the jobs are cards, two across on wide screens and tablets and one across on phones, with the button under them.)
+- **Price list**: A heading and a list of things with a price each, such as services, a menu or a price list. Each has a name, an optional line and a price. (You can choose a look: **list**, one column of rows: the name and its line on the left, the price on the right, with soft dividers. On wide screens the headline sits beside the rows; **two-column**, the rows sit in two columns on wide screens and tablets, read down one and then the other, and in one column on phones.)
 - **The top of the page**: The top of an inner page: a small line above, the page headline and a short introduction, with a quarter of the logo ring and a soft glow in the corner.
 - **Closing call**: The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
 - **The top of Home**: The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.
@@ -193,8 +206,8 @@ Each section below is one block you can place on a page. The list says what each
 - **Questions people ask**: A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.
 - **Custom systems case studies**: A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.
 - **Agency experience**: A heading and a sentence, a list of short snapshots of earlier work with a fading line between them, and small print.
-- **Sample sites**: A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
-- **Sample-site ribbon**: The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page. Every sample site opens with it.
+- **The list of sample sites**: A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
+- **Sample-site ribbon**: The slim band at the very top of a sample site. It says the site is a sample by Huston Logic and that the business is made up, and links to the samples page and, where the demo is on, to editing this page. The name comes from the sample site's own details (src/content/demos/). Every sample site opens with it.
 - **Sample form**: A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.
 - **Couples therapy header**: The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.
 - **Couples therapy opening**: The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).
@@ -202,10 +215,10 @@ Each section below is one block you can place on a page. The list says what each
 - **Couples therapy letter**: A heading and a few short paragraphs addressed to one person, set like a letter on an oat band, with a photo slot of a plant on a sunlit sill beside it. Used for the partner who was sent the link.
 - **Couples therapy steps**: How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
 - **Couples therapy about**: A short first-person introduction by the therapist beside a designed initials block (never a face), with the license line under it.
-- **Couples therapy fees**: What sessions cost, as a few oversized numbers with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
+- **Couples therapy fees**: What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 - **Couples therapy questions**: A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.
-- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number, a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
-- **Couples therapy footer**: The sample therapist's footer: the practice name, the license line, the city, the phone number and the emergency notice.
+- **Couples therapy contact**: The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.
+- **Couples therapy footer**: The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.
 - **Strength studio header**: The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
 - **Strength studio opening and schedule**: The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 - **Strength studio class board**: The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.
@@ -213,15 +226,15 @@ Each section below is one block you can place on a page. The list says what each
 - **Strength studio floor photo**: A wide full-width photo of the empty training floor in early light, with one line set over it.
 - **Strength studio first session**: What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
 - **Strength studio coaches**: The coaches as initials blocks (never faces), each with a name and one line in their own words.
-- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with an amount, a name and a few plain details.
-- **Strength studio what to bring and parking**: Two plain columns: what to bring to a first session, and where to park and how to find the door.
-- **Strength studio questions**: Five questions a nervous first-timer asks, each opening to a short plain answer.
-- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and a short form that sends nothing.
-- **Strength studio footer**: The sample studio's footer: the name, the city, the phone number and one health line.
+- **Strength studio prices**: What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
+- **Strength studio what to bring, parking and hours**: Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
+- **Strength studio questions**: Questions a nervous first-timer asks, each opening to a short plain answer.
+- **Strength studio booking**: The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.
+- **Strength studio footer**: The sample studio's footer: the studio's name, city and phone number (from its business details) and one health line.
 - **Home services header**: The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 - **Home services hero**: The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 - **Home services cost chooser**: What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
-- **Home services detail mosaic**: A close-up mosaic of four photographed details (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
+- **Home services detail mosaic**: A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.
 - **Home services job steps**: How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
 - **Home services showroom**: The showroom: a wide photo of the sample board, the place and the weekly hours as a clear list, and a short line about what to bring.
 - **Home services license band**: A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.
@@ -237,9 +250,9 @@ Each section below is one block you can place on a page. The list says what each
 - **Civil engineering sample projects**: A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 - **Civil engineering engineer**: About the sample engineer: an initials block in place of a portrait (never a face), the name, a plainly fake license line and a few short paragraphs.
 - **Civil engineering checklist**: A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
-- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, a short form that sends nothing and a line on what happens next.
+- **Civil engineering proposal request**: The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.
 - **Civil engineering footer**: The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.
-- **Print studio header**: The sample print studio's header: the name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
+- **Print studio header**: The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 - **Print studio opening**: The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.
 - **Print studio classes**: The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.
 - **Print workshop booking**: The page's working center: the visitor picks a class, a day and a time (the next two weeks, made-up seats), a party size with the price worked out, then gives a name and email, reviews, and gets a printed confirmation ticket. A gift certificate made in the same tab can be applied at the review. Nothing is charged and nothing is sent.
@@ -247,16 +260,16 @@ Each section below is one block you can place on a page. The list says what each
 - **Print studio: how a class goes**: How a class goes, as four numbered steps (a real sequence), each with a short line.
 - **Print studio: the room and the people**: The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).
 - **Print studio questions**: The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.
-- **Print studio footer**: The sample studio's footer: the name, the city, the phone number, the email, when the front desk is open and a link back to the top.
-- **Bakery header**: The sample bakery's header: a striped awning, the name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
-- **Bakery opening**: The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours table, the week's hours in a sentence, two actions (today's bake and order ahead) and one photo of the pastry case.
+- **Print studio footer**: The sample studio's footer: the business's name, city, phone number, email and opening hours, and a link back to the top.
+- **Bakery header**: The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
+- **Bakery opening**: The sample bakery's first screen: a big headline, a live open-now line worked out in the browser from the hours on the page, two actions (today's bake and order ahead) and one photo of the pastry case.
 - **Bakery today's bake**: Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped to it for each bake, with its amount and oven time. After the page loads, tickets whose oven time has passed (by the visitor's clock) get an "Out of the oven" stamp. On a phone the rail scrolls sideways in a labelled region.
 - **Bakery menu**: The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, each item with its price on a dotted leader and a short line where it helps. One column on a phone, two on a computer. Three photos sit above it.
-- **Bakery hours and where to find it**: A green band with the week's hours as a real table (Monday first), today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number. Other parts of the page read this table: the open-now line and the order form's pickup days.
-- **Bakery order-ahead form**: The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the hours table. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
+- **Bakery hours and where to find it**: A green band with the business's opening hours, a row for each run of days, today's row marked once the page has loaded, and where to find the shop (the city and parking, no street address) with the phone number and email. Other parts of the page read these hours: the open-now line and the order form's pickup days.
+- **Bakery order-ahead form**: The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.
 - **Bakery who bakes**: Who is behind the counter: a wide photo of flour on the bench, a short paragraph and the two bakers shown by their initials in round stamps (never a face).
 - **Bakery questions**: Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
-- **Bakery footer**: The sample bakery's footer: the name, the city, the phone and email, the hours in a sentence and a plain allergy line.
+- **Bakery footer**: The sample bakery's footer: the business's name, city, phone, email and opening hours, and a plain allergy line.
 - **What I set up**: A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.
 - **Past work cards**: A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.
 - **Short text columns**: Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.

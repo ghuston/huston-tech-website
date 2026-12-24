@@ -3,6 +3,7 @@
 
 export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const OWNER_WORD_LIMIT = 250;
+const WORTH_HEADING = "Worth a look";
 const FORBIDDEN = [/unlock/i, /leverage/i, /synergy/i, /ai-powered/i, /digital transformation/i, /!/];
 
 export function monthName(month) {
@@ -66,6 +67,8 @@ export function buildNote(data) {
     sections.push({ heading: "Your editing assistant", paragraphs: [`You used ${plural(val(data, "credits.used"), "ask", "asks")} this month.`], items: [] });
   }
 
+  if (data.worth) sections.push({ heading: WORTH_HEADING, paragraphs: [data.worth], items: [] });
+
   sections.push({ heading: "One thing worth doing next month", paragraphs: [data.next], items: [] });
 
   if (data.plan === "plus" && (data.suggestions ?? []).length > 0) {
@@ -95,12 +98,16 @@ export function noteProblems(note) {
   const text = noteText(note);
   const problems = [];
   if (wordCount(text) >= OWNER_WORD_LIMIT) problems.push(`The owner's note is ${wordCount(text)} words; the limit is under ${OWNER_WORD_LIMIT}.`);
-  for (const pattern of FORBIDDEN) if (pattern.test(text)) problems.push(`The owner's note holds a word it must not use (${pattern.source}).`);
+  // "Worth a look" quotes the owner's own page, so it is counted above but not held to the words Huston Logic must not use.
+  const ours = noteText({ ...note, sections: note.sections.filter((section) => section.heading !== WORTH_HEADING) });
+  for (const pattern of FORBIDDEN) if (pattern.test(ours)) problems.push(`The owner's note holds a word it must not use (${pattern.source}).`);
   return problems;
 }
 
 const DEFAULT_THEME = { ink: "#1c1917", ink2: "#44403c", silver: "#f5f5f4", line: "#a8a29e", link: "#1e4fa3", white: "#ffffff" };
-const themeOf = (theme = {}) => ({ ...DEFAULT_THEME, ...theme });
+const HEX = /^#[0-9a-fA-F]{3,8}$/;
+/** The theme's colors go into a style block, so each must be a hex color; anything else falls back to the default. */
+const themeOf = (theme = {}) => Object.fromEntries(Object.entries({ ...DEFAULT_THEME, ...theme }).map(([k, v]) => [k, typeof v === "string" && HEX.test(v) ? v : (DEFAULT_THEME[k] ?? "#000000")]));
 
 function bodyHtml(note) {
   return note.sections
@@ -111,6 +118,18 @@ function bodyHtml(note) {
       return `<section><h2>${escapeHtml(s.heading)}</h2>${paragraphs}${items}${after}</section>`;
     })
     .join("\n");
+}
+
+/** The screen look of the owner's note and notes list: one white sheet on the silver page. The review copy does not use it. */
+function sheetCss(t) {
+  return `body{background:${t.silver}}
+.wrap{background:${t.white};border:1px solid ${t.line};border-radius:12px;width:calc(100% - 2rem);margin:1.5rem auto 3rem;padding:1.25rem 1rem 1.5rem}
+@media (min-width:40rem){.wrap{padding:2rem 2.5rem 2.5rem}}
+h1{font-size:2rem;font-weight:700}
+.months{list-style:none;padding:0;margin:1.25rem 0 0;border-top:1px solid ${t.line}}
+.months li{margin:0;border-bottom:1px solid ${t.line}}
+.months .link{display:flex;width:100%;min-height:48px;font-weight:600;color:${t.link};text-decoration:underline;text-decoration-color:${t.line};text-underline-offset:.25em}
+.months .link:hover{text-decoration-color:currentColor}`;
 }
 
 function pageShell(title, inner, theme, extraCss = "") {
@@ -162,7 +181,7 @@ export function renderOwnerNote(data, { theme, back } = {}) {
   const note = buildNote(data);
   const backLink = back ? `<p><a class="link" href="${escapeHtml(back)}">All your notes</a></p>` : "";
   const inner = `${backLink}<h1>${escapeHtml(note.title)}</h1>\n<p>${escapeHtml(note.intro)}</p>\n${bodyHtml(note)}\n<p>${escapeHtml(note.signoff)}</p>`;
-  return pageShell(note.title, inner, theme);
+  return pageShell(note.title, inner, theme, sheetCss(themeOf(theme)));
 }
 
 /**
@@ -243,6 +262,6 @@ ${bodyHtml(note).replace(/<h2>/g, "<h4>").replace(/<\/h2>/g, "</h4>")}
 export function renderNotesList(months, { theme, home = "/owner" } = {}) {
   const sorted = [...months].sort().reverse();
   const items = sorted.map((m) => `<li><a class="link" href="/owner/notes/${escapeHtml(m)}">${escapeHtml(monthName(m))}</a></li>`).join("");
-  const inner = `<p><a class="link" href="${escapeHtml(home)}">Owner home</a></p><h1>Your notes</h1>\n<p>A short note about your site, once a month.</p>\n<ul>${items}</ul>`;
-  return pageShell("Your notes", inner, theme);
+  const inner = `<p><a class="link" href="${escapeHtml(home)}">Owner home</a></p><h1>Your notes</h1>\n<p>A short note about your site, once a month.</p>\n<ul class="months">${items}</ul>`;
+  return pageShell("Your notes", inner, theme, sheetCss(themeOf(theme)));
 }

@@ -31,6 +31,24 @@ site is not: it has its own look, its own header and footer, a slim honesty ribb
   every demo (`out/_try-it/pages/demos--<id>.json` is written for every live page file). Success words are
   `editInPlace: false` (they only exist after a submit).
 
+## A business of its own
+
+Each sample site has its own details in `src/content/demos/<id>.json`: `business` (name, phone, email, address, opening hours; the shape of
+`business.json`), `notice` (its announcement; empty words show nothing) and `quick` (the jobs of Quick changes that fit this kind of
+business, in order, from `src/edit-mode/jobs.ts`). `npm run check:content` judges it (`src/site-blocks/demos/own.ts`): the phone number is
+555-01xx, the hours are there, and there are no social links. `DemoPage` hands the business to every block, and a block shows a fact only
+through `shared/DemoFacts.tsx`: `DemoFact` (name, address), `DemoContact` (phone, email) and `DemoHours`. So in the demo one change to the
+phone number changes it everywhere, a closed day shows under the hours, and the announcement sits under the ribbon (`DemoNotice`).
+
+- The build writes that business into the page's try-it file (`tryDemoSite` in `scripts/finish-build.mjs`) as a site of its own: one page, a
+  fixed menu and a fixed look (its colors are its own stylesheet), its own jobs, and a draft of its own in the visitor's tab.
+- The page carries `data-hl-own`: in the signed-in owner's editor those facts carry no marks, so a tap on a sample site's phone number can
+  never change Huston Logic's. The words and photos in the page file can still be changed there.
+- This site's own Quick changes, page list for the demo and "where it shows" leave the sample sites out.
+- A demo block says which jobs it answers with `serves` (src/site-blocks/README.md), names its price fields `price`, and holds its repeated
+  parts as lists of objects, so on-page Add and price taps work.
+- The ribbon's **Try editing this site** opens the page with `?try-it`, in a build that carries try-it mode.
+
 ## The index (/demos)
 
 Each sample shows in a large browser frame holding a full-page screenshot of its real page; the picture pans down through the page

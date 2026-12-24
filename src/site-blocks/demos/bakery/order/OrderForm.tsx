@@ -3,8 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ContentOf } from "@/blocks/schema";
 import { field } from "@/edit-mode/markers";
-import { addDays, formatClock, fromIso, isoDate, longDay, MONTHS_SHORT, readWeek, slotsFor, WEEKDAYS_SHORT } from "../shared/hours";
-import type { Span } from "../shared/hours";
+import { addDays, formatClock, fromIso, isoDate, longDay, MONTHS_SHORT, readHours, slotsFor, spanOn, watchHours, WEEKDAYS_SHORT } from "../shared/hours";
+import { priceCents } from "../shared/price";
+import type { Hours, Span } from "../shared/hours";
 import type { bakeryOrderDefinition } from "./definition";
 
 type Content = ContentOf<typeof bakeryOrderDefinition.fields>;
@@ -27,20 +28,26 @@ type Errors = Partial<Record<"items" | "day" | "time" | "name" | "phone" | "emai
 type Row = { label: string; lines: string[] };
 type Done = { kind: Kind; rows: Row[] };
 
-/** The hours to use when the page has no hours table (an editor removed it): 7 am to 2 pm. */
+/** The hours to use when the page shows no hours: 7 am to 2 pm. */
 const FALLBACK: Span = { open: 420, close: 840 };
 const LEAD_DAYS = 3;
 const DEFAULT_PICK_UP_DAYS = 7;
 
 const noop = () => () => undefined;
 
-/** "$4.75" or "$11" as cents. */
-function cents(price: string): number {
-  const m = /(\d+(?:\.\d{1,2})?)/.exec(price);
-  return m === null ? 0 : Math.round(Number(m[1]) * 100);
-}
 function money(amount: number): string {
   return `$${(amount / 100).toFixed(2)}`;
+}
+/** The prices as the order section shows them now, one to a line. */
+function readPrices(): string {
+  return [...document.querySelectorAll("[data-item-price]")].map((node) => node.textContent ?? "").join("\n");
+}
+function watchPrices(onChange: () => void): () => void {
+  const section = document.getElementById("order");
+  if (section === null) return () => undefined;
+  const observer = new MutationObserver(onChange);
+  observer.observe(section, { childList: true, subtree: true, characterData: true });
+  return () => observer.disconnect();
 }
 function digits(text: string): number {
   return text.replace(/\D/g, "").length;
@@ -65,7 +72,7 @@ function initial(content: Content): Values {
 
 /**
  * The order-ahead form (docs/demos.md). It has no `action`, no fetch and no storage: nothing is sent. The week's hours come from
- * the hours table on the page (the closed day, and the pickup times for each day); the visitor's clock, read once the page is
+ * the hours on the page (the closed day, and the pickup times for each day); the visitor's clock, read once the page is
  * in the browser, decides the next seven pickup days and the earliest catering date. The browser's own error bubbles are
  * switched off (noValidate); each control shows its own message tied to it with aria-describedby and the first one gets focus.
  */
@@ -91,28 +98,37 @@ export function OrderForm({ content }: { content: Content }) {
   const ready = nowKey !== "";
   const [todayIso = "", hourText = "0"] = nowKey.split("|");
   const today = ready ? fromIso(todayIso) : null;
-  const week = useMemo(() => (ready ? readWeek() : null), [ready]);
+  // The hours and the prices are read from the page, so what the owner changes in the editor is what the form uses.
+  const hoursKey = useSyncExternalStore(
+    watchHours,
+    () => JSON.stringify(readHours()),
+    () => "null",
+  );
+  const hours = useMemo(() => JSON.parse(hoursKey) as Hours | null, [hoursKey]);
+  const priceKey = useSyncExternalStore(watchPrices, readPrices, () => "");
+  const shown = priceKey === "" ? [] : priceKey.split("\n");
+  const centsOf = (index: number) => priceCents(shown[index] ?? content.items[index]?.price ?? "");
 
-  const spanOn = (date: Date | null): Span | null => {
+  const openOn = (date: Date | null): Span | null => {
     if (date === null) return null;
-    return week === null ? FALLBACK : (week[date.getDay()] ?? null);
+    return hours === null ? FALLBACK : spanOn(hours, date);
   };
 
   const days = useMemo(() => {
     if (today === null) return [];
     return Array.from({ length: DEFAULT_PICK_UP_DAYS }, (_, i) => {
       const date = addDays(today, i + 1);
-      const closed = week !== null && (week[date.getDay()] ?? null) === null;
+      const closed = hours !== null && spanOn(hours, date) === null;
       const late = i === 0 && Number(hourText) >= content.cutoffHour;
       return { iso: isoDate(date), date, closed, late };
     });
-  }, [today, week, hourText, content.cutoffHour]);
+  }, [today, hours, hourText, content.cutoffHour]);
 
   const minDate = today === null ? "" : isoDate(addDays(today, LEAD_DAYS));
-  const pickupSlots = slotsFor(spanOn(fromIso(values.day)));
+  const pickupSlots = slotsFor(openOn(fromIso(values.day)));
   const cateringDate = fromIso(values.date);
-  const cateringSlots = slotsFor(spanOn(cateringDate));
-  const total = content.items.reduce((sum, item, index) => sum + cents(item.price) * (values.quantities[index] ?? 0), 0);
+  const cateringSlots = slotsFor(openOn(cateringDate));
+  const total = content.items.reduce((sum, _item, index) => sum + centsOf(index) * (values.quantities[index] ?? 0), 0);
 
   useEffect(() => {
     if (done !== null) doneRef.current?.focus();
@@ -134,17 +150,17 @@ export function OrderForm({ content }: { content: Content }) {
   };
 
   const pickDay = (iso: string) => {
-    const slots = slotsFor(spanOn(fromIso(iso)));
+    const slots = slotsFor(openOn(fromIso(iso)));
     setValues((previous) => ({ ...previous, day: iso, time: slots.some((s) => s.value === previous.time) ? previous.time : "" }));
     setErrors((previous) => ({ ...previous, day: undefined }));
   };
 
   const pickDate = (iso: string) => {
     const date = fromIso(iso);
-    const slots = slotsFor(spanOn(date));
+    const slots = slotsFor(openOn(date));
     setValues((previous) => ({ ...previous, date: iso, cateringTime: slots.some((s) => s.value === previous.cateringTime) ? previous.cateringTime : "" }));
     if (date === null || iso < minDate) setErrors((previous) => ({ ...previous, date: iso === "" ? undefined : content.errors.date }));
-    else setErrors((previous) => ({ ...previous, date: spanOn(date) === null ? content.errors.closed : undefined }));
+    else setErrors((previous) => ({ ...previous, date: openOn(date) === null ? content.errors.closed : undefined }));
   };
 
   const focusFirst = (found: Errors) => {
@@ -172,7 +188,7 @@ export function OrderForm({ content }: { content: Content }) {
       const count = Number(values.count);
       if (!Number.isInteger(count) || count < 10 || count > 200) found.count = content.errors.count;
       if (cateringDate === null || values.date < minDate) found.date = content.errors.date;
-      else if (spanOn(cateringDate) === null) found.date = content.errors.closed;
+      else if (openOn(cateringDate) === null) found.date = content.errors.closed;
       if (values.cateringTime === "") found.time = content.errors.time;
       if (!values.kinds.some(Boolean)) found.kinds = content.errors.kinds;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) found.email = content.errors.email;
@@ -186,7 +202,7 @@ export function OrderForm({ content }: { content: Content }) {
     if (kind === "preorder") {
       const lines = content.items.flatMap((item, index) => {
         const quantity = values.quantities[index] ?? 0;
-        return quantity > 0 ? [`${item.name}: ${quantity}, ${money(cents(item.price) * quantity)}`] : [];
+        return quantity > 0 ? [`${item.name}: ${quantity}, ${money(centsOf(index) * quantity)}`] : [];
       });
       const pickupDate = fromIso(values.day);
       rows.push({ label: content.itemsLegend, lines });
@@ -342,7 +358,7 @@ export function OrderForm({ content }: { content: Content }) {
                       <span className="nr-line-name" id={nameId} {...field(`/items/${index}/name`)}>
                         {item.name}
                       </span>
-                      <span className="nr-line-price" {...field(`/items/${index}/price`)}>
+                      <span className="nr-line-price" data-item-price="" {...field(`/items/${index}/price`)}>
                         {item.price}
                       </span>
                     </span>
