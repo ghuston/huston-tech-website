@@ -81,8 +81,9 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
     ask.cur = token;
     lineMax(ASK && ASK.maxAskChars ? ASK.maxAskChars : 500);
     var box = line.box;
-    /* The result area describes the box, so a question back or a problem is read with the field it is about. */
-    box.setAttribute("aria-describedby", "hl-line-chip hl-line-hint hl-line-status hl-ask-status");
+    /* The result area describes the box, so a question back or a problem is read with the field it is about. The note under the line, where there is one (the demo's), stays in the description. */
+    var said = "hl-line-chip hl-line-hint " + (line.demo ? "hl-line-demo " : "") + "hl-line-status";
+    box.setAttribute("aria-describedby", said + " hl-ask-status");
     var status = el("div", "askstatus");
     status.id = "hl-ask-status";
     status.setAttribute("role", "status");
@@ -537,7 +538,7 @@ export const ASK_SCRIPT = String.raw`  /* ---------- the ask box ---------- */
         lineLabel(null);
         lineLock(false);
         lineBusy(false);
-        box.setAttribute("aria-describedby", "hl-line-chip hl-line-hint hl-line-status");
+        box.setAttribute("aria-describedby", said);
       }
     };
   }

@@ -21,60 +21,85 @@ async function ready(page: Page) {
   });
 }
 
-test.describe("Overprint Studio demo", () => {
-  test("a booking, a gift certificate, and the certificate used in a second booking", async ({ page }) => {
-    const origin = new URL(test.info().project.use.baseURL ?? "http://localhost:4822").origin;
-    const foreign: string[] = [];
-    page.on("request", (request) => {
-      const url = request.url();
-      if (url.startsWith("data:") || url.startsWith("blob:")) return;
-      // Only plain reads of the page's own files: no other origin, no POST or other write, nothing under /api/.
-      if (!url.startsWith(origin) || !["GET", "HEAD"].includes(request.method()) || new URL(url).pathname.startsWith("/api/")) foreign.push(`${request.method()} ${url}`);
-    });
+/** Records every request that is not a plain read of the page's own files: another origin, a POST or other write, anything under /api/. */
+function watchForeign(page: Page): string[] {
+  const origin = new URL(test.info().project.use.baseURL ?? "http://localhost:4822").origin;
+  const foreign: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.startsWith("data:") || url.startsWith("blob:")) return;
+    if (!url.startsWith(origin) || !["GET", "HEAD"].includes(request.method()) || new URL(url).pathname.startsWith("/api/")) foreign.push(`${request.method()} ${url}`);
+  });
+  return foreign;
+}
+const expectNothingSent = (foreign: string[]) => expect(foreign, `requests that were not a plain read of the page's own files: ${foreign.join(", ")}`).toEqual([]);
 
-    await page.goto("/demos/workshops", { waitUntil: "networkidle" });
-    await ready(page);
+async function open(page: Page) {
+  await page.goto("/demos/workshops", { waitUntil: "networkidle" });
+  await ready(page);
+}
+
+/** The booking from the class to "Check it over". `details` also proves the empty form is refused; `audit` false skips axe on steps another pass has scanned. */
+async function bookClass(page: Page, name: string, dayIndex: number, details: boolean, audit = true) {
+  const scan = async (label: string) => {
+    if (audit) await expectClean(page, label);
+  };
+  const book = page.locator("#book-a-class");
+  await book.getByText(name, { exact: true }).first().click();
+  await scan("step 1");
+  await book.getByRole("button", { name: "Choose a day and time" }).click();
+  await expect(book.getByRole("heading", { name: "Which day and time?" })).toBeFocused();
+  // Seats are made up from the date, so take the first day (from dayIndex on) that has a time that is not sold out.
+  const open = book.locator(".op-time:not([data-off])");
+  const days = book.locator(".op-day:not([data-off])");
+  for (let i = dayIndex; i < (await days.count()); i += 1) {
+    await days.nth(i).click();
+    if ((await open.count()) > 0) break;
+  }
+  await open.last().click();
+  await scan("step 2");
+  await book.getByRole("button", { name: "Choose how many" }).click();
+  const more = book.getByRole("button", { name: "One more person" });
+  if (await more.isEnabled()) await more.click();
+  await expect(book.locator(".op-formula")).toContainText("×");
+  await scan("step 3");
+  await book.getByRole("button", { name: "Add your details" }).click();
+  if (details) {
+    await book.getByRole("button", { name: "Review your booking" }).click();
+    await expect(book.getByText("Please tell us your name.")).toBeVisible();
+    await scan("step 4 with errors");
+  }
+  await book.getByLabel("Your name").fill("Sam Rivera");
+  await book.getByLabel("Email").fill("sam@example.com");
+  await book.getByRole("button", { name: "Review your booking" }).click();
+  await expect(book.getByRole("heading", { name: "Check it over" })).toBeFocused();
+}
+
+test.describe("Overprint Studio demo", () => {
+  test("a booking from class to confirmation, then another one from the start", async ({ page }) => {
+    const foreign = watchForeign(page);
+    await open(page);
     const book = page.locator("#book-a-class");
-    const gift = page.locator("#gift-certificates");
     await expectClean(page, "the page");
 
-    async function bookClass(name: string, dayIndex: number, details: boolean) {
-      await book.getByText(name, { exact: true }).first().click();
-      await expectClean(page, "step 1");
-      await book.getByRole("button", { name: "Choose a day and time" }).click();
-      await expect(book.getByRole("heading", { name: "Which day and time?" })).toBeFocused();
-      // Seats are made up from the date, so take the first day (from dayIndex on) that has a time that is not sold out.
-      const open = book.locator(".op-time:not([data-off])");
-      const days = book.locator(".op-day:not([data-off])");
-      for (let i = dayIndex; i < (await days.count()); i += 1) {
-        await days.nth(i).click();
-        if ((await open.count()) > 0) break;
-      }
-      await open.last().click();
-      await expectClean(page, "step 2");
-      await book.getByRole("button", { name: "Choose how many" }).click();
-      const more = book.getByRole("button", { name: "One more person" });
-      if (await more.isEnabled()) await more.click();
-      await expect(book.locator(".op-formula")).toContainText("×");
-      await expectClean(page, "step 3");
-      await book.getByRole("button", { name: "Add your details" }).click();
-      if (details) {
-        await book.getByRole("button", { name: "Review your booking" }).click();
-        await expect(book.getByText("Please tell us your name.")).toBeVisible();
-        await expectClean(page, "step 4 with errors");
-      }
-      await book.getByLabel("Your name").fill("Sam Rivera");
-      await book.getByLabel("Email").fill("sam@example.com");
-      await book.getByRole("button", { name: "Review your booking" }).click();
-      await expect(book.getByRole("heading", { name: "Check it over" })).toBeFocused();
-    }
-
-    await bookClass("Linocut Basics", 0, true);
+    await bookClass(page, "Linocut Basics", 0, true);
     await expectClean(page, "step 5");
     await book.getByRole("button", { name: "Confirm booking" }).click();
     await expect(book.getByRole("heading", { name: "You're in." })).toBeFocused();
     await expect(book.getByText("This was a demo. Nothing was charged and no email was sent.")).toBeVisible();
     await expectClean(page, "the booking confirmation");
+
+    await book.getByRole("button", { name: "Book another class" }).click();
+    // The second pass proves the form starts again and reaches the review; its steps are scanned in the test below.
+    await bookClass(page, "Letterpress Cards", 1, false, false);
+    expectNothingSent(foreign);
+  });
+
+  test("a gift certificate, and its code used in a booking", async ({ page }) => {
+    const foreign = watchForeign(page);
+    await open(page);
+    const book = page.locator("#book-a-class");
+    const gift = page.locator("#gift-certificates");
 
     await gift.getByLabel("To", { exact: true }).fill("Alex");
     await gift.getByLabel("From", { exact: true }).fill("Sam");
@@ -87,8 +112,7 @@ test.describe("Overprint Studio demo", () => {
     expect(code).toMatch(/^OP-GIFT-[A-Z0-9]{4}$/);
     await expectClean(page, "the gift confirmation");
 
-    await book.getByRole("button", { name: "Book another class" }).click();
-    await bookClass("Letterpress Cards", 1, false);
+    await bookClass(page, "Letterpress Cards", 1, false);
     await book.getByLabel("Gift certificate code (optional)").fill("OP-GIFT-NOPE");
     await book.getByRole("button", { name: "Apply" }).click();
     await expect(book.getByText("That isn't a code this demo made.")).toBeVisible();
@@ -100,8 +124,7 @@ test.describe("Overprint Studio demo", () => {
     await expectClean(page, "step 5 with the certificate applied");
     await book.getByRole("button", { name: "Confirm booking" }).click();
     await expect(book.getByRole("heading", { name: "You're in." })).toBeFocused();
-
-    expect(foreign, `requests that were not a plain read of the page's own files: ${foreign.join(", ")}`).toEqual([]);
+    expectNothingSent(foreign);
   });
 });
 

@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { axeClean, changeWords, expectNoWrites, isTouch, openScreen, openSheet, order, press, sheet, tile, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, changeWords, expectNoWrites, fillNewItem, isTouch, openMore, order, press, sheet, startWords, watch, webkitHeaders } from "./edit-sheet-support";
 import { HOME_HEADLINE, HOME_HEADLINE_SHEET } from "./site-home";
 
-// This site's own parts in the tile sheet (Edit mode build 6), in try-it mode at 390 wide with no sign-in: the call button's words and
+// This site's own parts in Edit mode (the sheet of build 12), in try-it mode at 390 wide with no sign-in: the call button's words and
 // where it goes, the first screen's credit line, a dotted list's items, the business email in a section (it shows on every page), and a
-// section moved from its own screen. The template's specs cover the rest on this site's pages (try-it-tiles.spec.ts).
+// section moved from More. The template's specs cover the rest on this site's pages (try-it-tiles.spec.ts).
 const EVERY = "This shows on every page. A change here changes them all.";
 
-test.describe("this site's sections in the tile sheet, try-it mode at 390 wide", () => {
+test.describe("this site's sections in the sheet, try-it mode at 390 wide", () => {
   test.beforeEach(async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await webkitHeaders(page, browserName);
@@ -24,18 +24,18 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     const before = await link.getAttribute("href");
     await changeWords(page, label, touch, "Book a call");
     await expect(label).toHaveText("Book a call");
-    await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
+    await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
 
-    const dlg = await openSheet(page, label, touch, "Button");
-    const screen = await openScreen(page, dlg, "Button", touch);
-    await press(screen.getByRole("button", { name: "Change where it goes" }), touch);
+    await startWords(page, label, touch);
+    await press(page.getByRole("button", { name: /^Where it goes: / }), touch);
     const goes = sheet(page, "Change where it goes");
-    await expect(goes.getByText(`Goes to: ${before}`)).toBeVisible();
+    // The address is said without its "https://".
+    await expect(goes.getByText(`Goes to: ${before!.replace(/^https:\/\//, "")}`)).toBeVisible();
     await axeClean(page);
     await goes.getByRole("button", { name: "How I work", exact: true }).click();
     await expect(goes).toBeHidden();
     await expect(link).toHaveAttribute("href", "/how-i-work");
-    await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
+    await expect(bar.getByText("2 changes", { exact: true })).toBeVisible();
     expectNoWrites(seen);
   });
 
@@ -47,18 +47,19 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     await expect(bar.getByText("No changes yet")).toBeVisible();
     const caption = page.locator('[data-block="home-hero"] [data-hl-f="/credit"]');
     await expect(caption).toHaveText("Grant and Anaise Huston");
-    const dlg = await openSheet(page, caption, touch);
-    await expect(tile(dlg, "Text")).toBeVisible();
+    // A tap has the words ready to type at once, under their plain name.
+    await startWords(page, caption, touch);
+    await expect(page.getByRole("dialog", { name: "Words" }).or(page.locator('[contenteditable][aria-label="Words"]')).first()).toBeVisible();
     await axeClean(page);
     await page.keyboard.press("Escape");
     await changeWords(page, caption, touch, "Grant and Anaise");
     await expect(caption).toHaveText("Grant and Anaise");
-    await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
-    // Keyboard: the words are reachable with Tab and open their sheet with Enter.
+    await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
+    // Keyboard: the words are reachable with Tab and are ready to type with Enter.
     const line = page.locator('[data-block="home-hero"] [data-hl-f="/priceLine"]');
     await line.focus();
     await page.keyboard.press("Enter");
-    await expect(sheet(page)).toBeVisible();
+    await expect(page.locator("[contenteditable]")).toBeFocused();
     expectNoWrites(seen);
   });
 
@@ -71,19 +72,23 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     const items = page.locator('[data-block="dot-section"]').first().locator('[data-hl-f$="/text"]');
     const count = await items.count();
     expect(count).toBeGreaterThan(1);
-    await items.last().scrollIntoViewIfNeeded();
-    const add = await openScreen(page, await openSheet(page, items.last(), touch), "New", touch);
-    await press(add.getByRole("button", { name: "Item in this list" }), touch);
+    const add = page.getByRole("button", { name: "Add an item to What working with me is like", exact: true });
+    await add.scrollIntoViewIfNeeded();
+    await activate(page, add, touch);
+    await fillNewItem(page, touch, "I write things down");
     await expect(items).toHaveCount(count + 1);
-    await expect(items.last()).toBeFocused();
+    await expect(items.last()).toContainText("I write things down");
+    await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
     await changeWords(page, items.last(), touch, "I write things down so nothing is lost.");
-    await expect(bar.getByText("2 changes, only in this tab")).toBeVisible();
+    await expect(items.last()).toHaveText("I write things down so nothing is lost.");
+    await expect(bar.getByText("2 changes", { exact: true })).toBeVisible();
     await axeClean(page);
-    await items.first().scrollIntoViewIfNeeded();
-    const out = await openScreen(page, await openSheet(page, items.first(), touch), "Section", touch);
-    await press(out.getByRole("button", { name: "Take out this item" }), touch);
+    const handle = page.locator('[data-block="dot-section"]').first().getByRole("button", { name: /: options$/ }).first();
+    await handle.scrollIntoViewIfNeeded();
+    await activate(page, handle, touch);
+    await press(sheet(page, "Item").getByRole("button", { name: "Remove", exact: true }), touch);
     await expect(page.getByRole("group", { name: /^Item taken out, not published/ })).toBeVisible();
-    await expect(bar.getByText("3 changes, only in this tab")).toBeVisible();
+    await expect(bar.getByText("3 changes", { exact: true })).toBeVisible();
     await axeClean(page);
     expectNoWrites(seen);
   });
@@ -93,28 +98,30 @@ test.describe("this site's sections in the tile sheet, try-it mode at 390 wide",
     await page.goto("/contact?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const email = page.locator('[data-block="contact-next"] [data-hl-doc="settings:business"] [data-hl-f="/email"]');
-    const dlg = await openSheet(page, email, touch, "Email address");
-    await expect(dlg.getByText(EVERY)).toBeVisible();
+    const more = await openMore(page, email, touch, "Email address");
+    await expect(more.getByText(EVERY)).toBeVisible();
     await axeClean(page);
   });
 
-  test("Section moves a section down from its own screen, and Back returns to the tiles", async ({ page }, testInfo) => {
+  test("More moves a section down, and Back from a screen under More returns to it", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const before = await order(page);
     // The sample sites section can go down.
     const heading = page.locator('[data-block="home-samples"] [data-hl-f="/heading"]');
-    const dlg = await openSheet(page, heading, touch, "Headline");
-    const screen = await openScreen(page, dlg, "Section", touch);
+    const more = await openMore(page, heading, touch, "Headline");
+    const part = more.getByRole("group", { name: "This part of the page" });
     await axeClean(page);
-    await screen.getByRole("button", { name: "Move down" }).click();
+    await press(part.getByRole("button", { name: "How this part looks" }), touch);
+    await press(page.getByRole("dialog").getByRole("button", { name: "Back", exact: true }), touch);
+    await expect(part.getByRole("button", { name: "How this part looks" })).toBeFocused();
+    await press(part.getByRole("button", { name: "Move down" }), touch);
     await expect.poll(() => order(page)).not.toEqual(before);
-    await screen.getByRole("button", { name: "Back", exact: true }).click();
-    await expect(tile(sheet(page), "Section")).toBeFocused();
     await page.keyboard.press("Escape");
-    // The top section's headline line names itself "Words".
-    await expect(page.locator(HOME_HEADLINE).first()).toBeVisible();
-    await openSheet(page, page.locator(HOME_HEADLINE).first(), touch, HOME_HEADLINE_SHEET);
+    await expect(page.locator("dialog.sheet")).toBeHidden();
+    // The top section's headline line is ready to type under its own name.
+    await startWords(page, page.locator(HOME_HEADLINE).first(), touch);
+    await expect(page.getByRole("dialog", { name: HOME_HEADLINE_SHEET }).or(page.locator(`[contenteditable][aria-label="${HOME_HEADLINE_SHEET}"]`)).first()).toBeVisible();
   });
 });

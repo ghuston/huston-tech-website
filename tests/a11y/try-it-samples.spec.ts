@@ -16,7 +16,8 @@ test.describe("the demo's sample asks, at 390 wide", () => {
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     // The editor script builds the bar after load: tap nothing before it says it is ready.
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const hero = sampleHeadline(page);
+    // The small sample is about the thing that was tapped; the whole-page one changes the first heading (sampleHeadline).
+    const hero = headline(page);
     const original = await hero.innerText();
     const ask = await openAsk(page, headline(page), touch);
     await expect(ask.getByRole("textbox")).toBeEditable();

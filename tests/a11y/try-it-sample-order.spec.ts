@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { activate, isTouch, openScreen, sheet, webkitHeaders } from "./edit-sheet-support";
+import { isTouch, openMore, press, webkitHeaders } from "./edit-sheet-support";
 
 // A sample site (docs/demos.md) in try-it mode keeps its regions: the ribbon and the sample's header before <main>, its sections
 // inside <main>, its footer after <main>. Edit mode lays the sections out in the draft's order when it starts and after every
@@ -35,13 +35,9 @@ test.describe("a sample site in try-it mode, at 390 wide", () => {
     const second = page.locator("main#main > [data-block]").nth(1);
     const secondType = await second.getAttribute("data-block");
     const heading = second.locator("h2").first();
-    await heading.scrollIntoViewIfNeeded();
-    await activate(page, heading, touch);
-    const dlg = sheet(page);
-    await expect(dlg).toBeVisible();
-    const rows = await openScreen(page, dlg, "Section", touch);
-    await activate(page, rows.getByRole("button", { name: /^Move down/ }), touch);
-    await expect(bar.getByText("1 change, only in this tab")).toBeVisible();
+    const more = await openMore(page, heading, touch);
+    await press(more.getByRole("group", { name: "This part of the page" }).getByRole("button", { name: "Move down", exact: true }), touch);
+    await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
     await expect(page.locator("main#main > [data-block]").nth(2)).toHaveAttribute("data-block", secondType ?? "");
     expect(await regions(page)).toEqual(asBuilt);
   });

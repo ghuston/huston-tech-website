@@ -1,9 +1,10 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
-import { activate, axeClean, expectShortened, headline, isTouch, openSheet, sampleHeadline, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectShortened, headline, isTouch, openAsk, sampleHeadline, webkitHeaders } from "./edit-sheet-support";
 
 // Try-it mode with the demo AI on (2026-12-20): the line is live with a note that says what the demo is; once this visitor's or the
-// site's asks are used up, or the demo's AI does not answer, the line greys out and says so, and the sample asks still play in the tab.
+// site's asks are used up, or the demo's AI does not answer, the note says so instead and nothing more is asked, and the sample asks
+// still play in the tab. The line itself stays live, because a free command needs no AI (build 11).
 // The editor script is the production one with the ask on (`tryItEditorJs({ ai: true })`), and the route's answers are fixed here, so
 // this proves the browser side only; worker/try-it-ask.test.ts covers the route, Turnstile and the meter.
 const TURNSTILE_STUB = `(() => {
@@ -43,10 +44,23 @@ async function aiOn(page: Page, status: Status, answer?: Record<string, unknown>
 async function samplePlays(page: Page, posts: Record<string, unknown>[], touch: boolean, before: number): Promise<void> {
   const hero = sampleHeadline(page);
   const original = await hero.innerText();
-  const dlg = await openSheet(page, hero, touch);
+  const dlg = await openAsk(page, hero, touch);
   await activate(page, dlg.getByRole("button", { name: /^Make this headline shorter/ }), touch);
   await expect(page.locator("dialog.sheet")).toBeHidden();
   await expectShortened(hero, original);
+  expect(posts).toHaveLength(before);
+}
+
+/** Past the limit the line stays live (a free command needs no AI): the note under it keeps saying why, and anything else sent reaches no AI. */
+async function sendsNothing(page: Page, dlg: Locator, why: string, posts: Record<string, unknown>[], touch: boolean, before: number): Promise<void> {
+  const box = dlg.getByLabel("Ask for a change");
+  await expect(box).toBeEditable();
+  await expect(box).toHaveAccessibleDescription(new RegExp(why.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  await box.fill("Write me a poem");
+  await activate(page, dlg.getByRole("button", { name: "Send", exact: true }), touch);
+  await expect(dlg.locator("#hl-line-status")).toHaveText("On your own site, this asks the AI. Try a sample below.");
+  await expect(dlg.getByText(why, { exact: true })).toBeVisible();
+  await expect(dlg.getByRole("group", { name: "Try a sample:" })).toBeVisible();
   expect(posts).toHaveLength(before);
 }
 
@@ -56,7 +70,7 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await webkitHeaders(page, browserName);
   });
 
-  test("the live line carries the note; after the visitor's last ask it greys out, says so, and the samples still play", async ({ page }, testInfo) => {
+  test("the live line carries the note; after the visitor's last ask it says so and asks no more, and the samples still play", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const posts = await aiOn(page, { status: 200, body: { ok: true, visitorLeft: 1, visitorAsks: 3, siteLeft: true, maxAskChars: 500 } }, {
       ok: true,
@@ -68,7 +82,7 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await page.goto("/?try-it");
     const bar = page.getByRole("region", { name: "Edit mode demo" });
     await expect(bar.getByText("No changes yet")).toBeVisible();
-    const dlg = await openSheet(page, headline(page), touch);
+    const dlg = await openAsk(page, headline(page), touch);
     const box = dlg.getByLabel("Ask for a change");
     await expect(dlg.getByText(NOTE, { exact: true })).toBeVisible();
     await expect(box).toBeEnabled();
@@ -82,15 +96,11 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
 
-    const again = await openSheet(page, headline(page), touch);
-    await expect(again.getByText("You've used your demo asks for today. You can still try the samples.", { exact: true })).toBeVisible();
+    const again = await openAsk(page, headline(page), touch);
+    const why = "You've used your demo asks for today. You can still try the samples.";
+    await expect(again.getByText(why, { exact: true })).toBeVisible();
     await expect(again.getByText(NOTE, { exact: true })).toHaveCount(0);
-    // Greyed out but still focusable (read-only and aria-disabled), so focus is never dropped.
-    await expect(again.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
-    await expect(again.getByLabel("Ask for a change")).not.toBeEditable();
-    await again.getByLabel("Ask for a change").focus();
-    await expect(again.getByLabel("Ask for a change")).toBeFocused();
-    await expect(again.getByRole("button", { name: "Send", exact: true })).toHaveAttribute("aria-disabled", "true");
+    await sendsNothing(page, again, why, posts, touch, 1);
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
@@ -102,10 +112,10 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     const posts = await aiOn(page, { status: 200, body: { ok: true, visitorLeft: 3, visitorAsks: 3, siteLeft: false, maxAskChars: 500 } });
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
-    const dlg = await openSheet(page, headline(page), touch);
-    await expect(dlg.getByText("The demo's asks are used up for today. You can still try the samples.", { exact: true })).toBeVisible();
-    await expect(dlg.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
-    await expect(dlg.getByLabel("Ask for a change")).not.toBeEditable();
+    const dlg = await openAsk(page, headline(page), touch);
+    const why = "The demo's asks are used up for today. You can still try the samples.";
+    await expect(dlg.getByText(why, { exact: true })).toBeVisible();
+    await sendsNothing(page, dlg, why, posts, touch, 0);
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
     await samplePlays(page, posts, touch, 0);
@@ -116,10 +126,10 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     const posts = await aiOn(page, { status: 404 });
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
-    const dlg = await openSheet(page, headline(page), touch);
-    await expect(dlg.getByText("The demo's AI isn't available right now. You can still try the samples.", { exact: true })).toBeVisible();
-    await expect(dlg.getByLabel("Ask for a change")).toHaveAttribute("aria-disabled", "true");
-    await expect(dlg.getByLabel("Ask for a change")).not.toBeEditable();
+    const dlg = await openAsk(page, headline(page), touch);
+    const why = "The demo's AI isn't available right now. You can still try the samples.";
+    await expect(dlg.getByText(why, { exact: true })).toBeVisible();
+    await sendsNothing(page, dlg, why, posts, touch, 0);
     await axeClean(page);
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
