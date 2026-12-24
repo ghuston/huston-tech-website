@@ -3,8 +3,20 @@
 `ci.yml.proposed` replaces `.github/workflows/ci.yml` (owner-only path: Grant copies it in by hand). It splits the browser tests in four
 groups in place of three. Every test still runs, each in exactly one group, behind the same required `a11y` check; no limit changes.
 
-Why: this site runs about 1,940 browser tests, the template about 1,680. On an ordinary GitHub machine a group takes 10 to 12 minutes; the
-limit is 13. On a slow machine (one ran at half speed on #127) a group runs out of time and needs a rerun.
+Why: this site runs about 1,940 browser tests, the template about 1,680. The first group no longer fits its
+13 minutes: on #128 it was stopped twice on ordinary machines, 14 and 16 tests short, with none failed (24 December 2026).
 
-In Terminal, in this repo's folder, on a new branch: `cp docs/proposals/a11y-four-shards/ci.yml.proposed .github/workflows/ci.yml`, then
-`node .claude/hooks/selftest.mjs` (last line: All passed), commit, push, open a pull request.
+In Terminal, in this repo's folder, straight onto the branch of pull request #128, which then merges itself:
+
+```bash
+git fetch
+git switch claude/build-12-followup
+git pull
+cp docs/proposals/a11y-four-shards/ci.yml.proposed .github/workflows/ci.yml
+node .claude/hooks/selftest.mjs
+git add .github/workflows/ci.yml
+git commit -m "Run the browser tests in four groups"
+git push
+```
+
+The selftest's last line must say `All N passed`. If #128 is already merged, do the same on a new branch and open a pull request.
