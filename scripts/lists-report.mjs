@@ -161,7 +161,8 @@ export function renderReport({ numbered, values, repeats }) {
 export async function run(outDir = join(process.cwd(), "out")) {
   const { registry } = await import("../src/blocks/definitions.ts");
   const showcase = join(outDir, "blocks.html");
-  const repeats = existsSync(showcase) ? findUnindexedRepeats(readFileSync(showcase, "utf8"), "/blocks") : [];
+  const samples = join(outDir, "blocks", "samples.html");
+  const repeats = [[showcase, "/blocks"], [samples, "/blocks/samples"]].flatMap(([path, page]) => (existsSync(path) ? findUnindexedRepeats(readFileSync(path, "utf8"), page) : []));
   process.stdout.write(renderReport({ numbered: findNumberedFields(registry), values: findValueLists(registry), repeats }));
   if (!existsSync(showcase)) process.stdout.write("(No build found: the showcase check was skipped. Run npm run build first.)\n");
   return 0;

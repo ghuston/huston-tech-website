@@ -2,7 +2,7 @@ import { BlockView } from "@/blocks/BlockRenderer";
 import { collectionFor } from "@/collections/definitions";
 import { EnterObserver } from "@/blocks/EnterObserver";
 import { WithArrive } from "@/motion/arrive-slot";
-import { registry } from "@/blocks/definitions";
+import { showcaseDefinitions } from "@/blocks/showcase-list";
 import type { AnyBlockDefinition, BlockInstance } from "@/blocks/schema";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
@@ -27,19 +27,19 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
   return { ...content, heading };
 }
 
-/** Every registered block in every variant, built from its own example content by the same wrapper pages use. A list block shows its kind's example items, so the page does not change when real items are added. */
-export function ShowcaseBlocks() {
+/** Every one of `definitions` (all blocks but the sample sites' own, which are on /blocks/samples) in every variant, built from its own example content by the same wrapper pages use. A list block shows its kind's example items, so the page does not change when real items are added. */
+export function ShowcaseBlocks({ definitions = showcaseDefinitions }: { definitions?: readonly AnyBlockDefinition[] }) {
   const seenHeadings = new Set<string>();
   const showcaseCatalog = getShowcaseCatalog();
   const showcaseGiftCards = getShowcaseGiftCards();
   const showcaseBooking = getShowcaseBooking() ?? undefined;
   // The showcase's own hero is block 0; each example after it counts up, so a marker's index names its example.
-  const before = registry.map((_, i) => registry.slice(0, i).reduce((sum, def) => sum + def.variants.length, 0));
+  const before = definitions.map((_, i) => definitions.slice(0, i).reduce((sum, def) => sum + def.variants.length, 0));
   return (
     <div className="relative overflow-x-clip">
       {/* fileIndex on the showcase exists for tests/a11y/edit-mode.spec.ts, which checks each block's markers against its fields; /blocks has no page file. */}
       <BlockView block={heroBlock} index={0} fileIndex={0} primary />
-      {registry.flatMap((def, defIndex) =>
+      {definitions.flatMap((def, defIndex) =>
         def.variants.map((variant, variantIndex) => {
           const block: BlockInstance = {
             type: def.type,

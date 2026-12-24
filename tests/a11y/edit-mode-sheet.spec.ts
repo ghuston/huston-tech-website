@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { registry } from "../../src/blocks/definitions";
+import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { assets, fromChanges, axeClean, headline, HEADLINE_LABEL, FIRST_HEADLINES, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated, openAsk, openMore, openChooser, FIRST_BLOCK, firstTextOf, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
@@ -521,7 +521,7 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
 function showcaseContents(): { type: string; content: Record<string, unknown> }[] {
   const seen = new Set<string>();
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
+  for (const def of showcaseDefinitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
   return list;
 }
 

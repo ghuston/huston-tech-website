@@ -3,6 +3,7 @@ import { partHeading } from "../../src/edit-mode/owner-words";
 import { deflateSync } from "node:zlib";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
+import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { CONTACT_PATH } from "../../src/blocks/schema";
 import { BRAND_SWATCHES } from "../../src/edit-mode/brand-swatches";
@@ -642,7 +643,7 @@ export function showcaseContents(): { type: string; content: Record<string, unkn
     return { ...content, heading };
   };
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name) });
+  for (const def of showcaseDefinitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name) });
   return list;
 }
 
@@ -725,7 +726,7 @@ function exampleOf(def: AnyBlockDefinition, variantName: string, seen: Set<strin
 export function showcaseBlocksOf(types: readonly string[]): { type: string; content: Record<string, unknown> }[] {
   const seen = new Set<string>();
   const all: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) all.push({ type: def.type, content: exampleOf(def, variant.name, seen) });
+  for (const def of showcaseDefinitions) for (const variant of def.variants) all.push({ type: def.type, content: exampleOf(def, variant.name, seen) });
   return ["hero", ...types].map((type) => {
     const found = all.find((entry) => entry.type === type);
     if (!found) throw new Error(`The block "${type}" is not in this site's registry.`);

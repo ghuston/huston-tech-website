@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
+import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { assets, brandFixedRefusal, chooseFile, headline, HEADLINE, HEADLINE_LABEL, JPEG, makeRig, openScreen, openSheet, ownerSession, pageFiles, PNG, routeOwner, sheet, tile, type OwnerRig, webkitHeaders, blocksHydrated, openAsk, openThing, startWords } from "./edit-sheet-support";
@@ -33,7 +34,7 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
 function showcaseContents(): { type: string; content: Record<string, unknown> }[] {
   const seen = new Set<string>();
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
+  for (const def of showcaseDefinitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
   return list;
 }
 

@@ -248,7 +248,8 @@ export async function run(outDir = join(process.cwd(), "out")) {
     const page = rel === "index.html" ? "/" : `/${rel.replace(/(\/index)?\.html$/, "")}`;
     wrapping.push(...findWrappingMarks(readFileSync(file, "utf8"), page));
   }
-  const showcase = existsSync(join(outDir, "blocks.html")) ? readFileSync(join(outDir, "blocks.html"), "utf8") : null;
+  // The sample sites' sections have a showcase page of their own (src/blocks/showcase-list.ts).
+  const showcase = existsSync(join(outDir, "blocks.html")) ? ["blocks.html", "blocks/samples.html"].map((name) => join(outDir, name)).filter((path) => existsSync(path)).map((path) => readFileSync(path, "utf8")).join("\n") : null;
   let unmarked = null;
   if (showcase !== null) {
     const { registry } = await import("../src/blocks/definitions.ts");

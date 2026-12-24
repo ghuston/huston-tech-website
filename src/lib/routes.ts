@@ -89,6 +89,9 @@ export const showcaseRoute = "/blocks";
 /** The same showcase under a dark fixture palette (src/brand/dark-fixture.ts), so a block that takes a color outside the checked contrast pairs fails the accessibility run. Built and removed with /blocks. */
 export const darkShowcaseRoute = `${showcaseRoute}/dark`;
 
+/** The six sample sites' sections (docs/demos.md), apart so /blocks stays light (src/blocks/showcase-list.ts). Built, scanned and removed with /blocks. */
+export const sampleShowcaseRoute = `${showcaseRoute}/samples`;
+
 /** The sample business page the try-it demo edits (src/content/sample-site.ts). Built, scanned for accessibility and removed with /blocks; never indexed, never audited by Lighthouse. */
 export const sampleRoute = SAMPLE_PATH;
 
@@ -125,4 +128,4 @@ export function ownerRoutes(outDir: string): string[] {
  * outside the page files), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, the sample page, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

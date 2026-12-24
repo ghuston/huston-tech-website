@@ -1,6 +1,7 @@
 import { expect, test, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
+import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
@@ -42,7 +43,7 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
 function showcaseContents(): { type: string; content: Record<string, unknown> }[] {
   const seen = new Set<string>();
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
+  for (const def of showcaseDefinitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
   return list;
 }
 

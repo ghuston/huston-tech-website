@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
+import { sampleShowcaseDefinitions, showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { editableFields, valueAt } from "../../src/edit-mode/fields";
@@ -18,11 +19,11 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
   return { ...content, heading };
 }
 
-/** What /blocks shows at each position: its own hero, then every registered block in every variant. */
-function showcaseContents(): { type: string; content: Record<string, unknown> }[] {
+/** What a showcase page shows at each position: its own hero, then every one of its blocks in every variant. */
+function showcaseContents(definitions: readonly AnyBlockDefinition[] = showcaseDefinitions): { type: string; content: Record<string, unknown> }[] {
   const seen = new Set<string>();
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
-  for (const def of registry) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
+  for (const def of definitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
   return list;
 }
 
@@ -199,8 +200,8 @@ test.describe("Edit mode on a photo", () => {
   });
 });
 
-test("every field a block lists is marked on the showcase, and nothing else is", async ({ page }) => {
-  await page.goto("/blocks");
+for (const [path, definitions] of [["/blocks", showcaseDefinitions], ["/blocks/samples", sampleShowcaseDefinitions]] as const) test(`every field a block lists is marked on ${path}, and nothing else is`, async ({ page }) => {
+  await page.goto(path);
   const found = await page.evaluate(() => {
     const out: Record<string, string[]> = {};
     document.querySelectorAll("[data-hl-b]").forEach((wrap) => {
@@ -214,7 +215,7 @@ test("every field a block lists is marked on the showcase, and nothing else is",
     return out;
   });
   const problems: string[] = [];
-  const contents = showcaseContents();
+  const contents = showcaseContents(definitions);
   contents.forEach((entry, index) => {
     const def = registry.find((d) => d.type === entry.type)!;
     // An optional day the example leaves out is offered (it can be given), with nothing on the page to mark.

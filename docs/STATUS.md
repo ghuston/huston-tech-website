@@ -10,13 +10,13 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 
 - **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. The refresh (#125: two offers, the two of us, the new Home, `/business-apps`) and the call budget (#126) are live.
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
-- **At the template's newest code (its #142):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
+- **At the template's newest code (its #143):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
 - **A draft saved before the port still opens** (a test opens one written by the old version); one that can't be read is set aside with a plain message, never lost silently.
 - **This site's own sections** carry plain owner words and marks for the Add and price taps; a sweep of every label on screen passes with no exceptions (`tests/a11y/taps/words-sweep-site.spec.ts`).
 - **The six sample sites** each open at `/demos/<id>?try-it` and have a "Try editing this site" button, a photo, opening hours, their own Quick changes and lists to add to; all but the engineering firm show prices you can tap. `docs/demos.md`.
 - **Taps at 390 wide** (`tests/a11y/tap-budgets-sites.spec.ts`): jobs 1 to 7 within budget wherever the page has the thing, on Home and all six samples; a closed day is 3 taps from Quick changes, or one typed sentence. Home shows no hours, no price field and no announcement until you add one.
 - **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards, booking.
-- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #142. No open Dependabot alert or pull request (checked 2026-12-23).
+- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #143. No open Dependabot alert or pull request (checked 2026-12-23).
 - **Photos:** all 42 slots placed, sources in `docs/photo-log.md`. One waits: `websites/phone-at-the-counter` (R5). **Blog:** four posts.
 - **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places; 12 new photos in one publish use the whole 25-call budget.
 
@@ -77,9 +77,10 @@ In order:
 ## Last run: the template's build 12 ported here (2026-12-23 and 24)
 
 Step 1 of an autonomous run over four repos, in the cloud: #127. Opus led and reviewed; Sonnet and Opus builders did the port, the sample sites and the specs.
-- **Ported:** everything the template had through its #142 (Edit mode build 12, #100 to #102, catalog editing, all off but the quick questions).
+- **Ported:** everything the template had through its #143 (Edit mode build 12, #100 to #102, catalog editing, all off but the quick questions).
 - **This site's own:** plain names and marks on its sections, the six samples' hours, prices and Quick changes, the "Try editing this site" button, fresh showcase videos and sample pictures.
 - **Found here and fixed in the template first:** site-template #141 (a site's sections say which jobs they answer) and #142 (a signed-in owner on a sample page is not offered this site's hours, closures or contact details; "Tap to change" on a two-line headline).
+- **Browser tests on GitHub:** the suite outgrew its 13-minute limit on this site's bigger pages. Fixed without touching a limit or a test's checks: recordings no longer film the screen (site-template #143), and the samples' sections have a showcase page of their own (`/blocks/samples`).
 - **Test owners** (simulated, not technical, 390 wide): the bakery 7 of 7 jobs, Home 7 of 7, no wrong tap. Both noticed that a day off comes down only at the next publish (Needs Grant D).
 - **Lines corrected in this file:** "Edit mode is off", the old port point (#105) and the finished phone checks; the old text is in the history file.
 - **Reviews:** code (9 findings), accessibility (4), security (7): fixed, or left by ruling: the days-off list has no heading of its own (as in the template), and `site-organization.ts` stays unused here.
@@ -87,6 +88,6 @@ Step 1 of an autonomous run over four repos, in the cloud: #127. Opus led and re
 | Measure | Value |
 |---|---|
 | Wall-clock time | started 22:46 UTC on 23 December; the merge time is on #127 |
-| Commits | 32 |
+| Commits | 36 |
 | Time in checks | about 1 hour 30 minutes of machine time, side by side with the building |
 | Time waiting on CI | in the pull request |
