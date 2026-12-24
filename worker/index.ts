@@ -4,6 +4,7 @@
 import { type OAuthHelpers, OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { siteConfig } from "../site.config.ts";
 import { handleApi } from "./api.ts";
+import templateWorker from "./contact.ts";
 import { workerConfig } from "./config.ts";
 import { log, type EditorEnv } from "./env.ts";
 import { presentSecretNames } from "./editor/connections.ts";

@@ -345,4 +345,7 @@ export const scenarios: Scenario[] = [
   { name: "POST /owner/edit/ask/big/accept", prep: bigReady, run: (w) => w.owner("POST", "/owner/edit/ask/big/accept", {}), ok: jsonOk },
   { name: "POST /owner/edit/ask/big/drop", prep: bigStarted, run: (w) => w.owner("POST", "/owner/edit/ask/big/drop", {}), ok: jsonOk },
 
+  // ------------------------------------------------------------------------------------------------- catalog editing
+  { name: "GET /owner/edit/catalog", world: { catalog: true }, run: (w) => w.owner("GET", "/owner/edit/catalog"), ok: (a) => a.status === 200 || a.status === 400 },
+  { name: "POST /owner/edit/catalog/status", world: { catalog: true }, run: (w) => w.owner("POST", "/owner/edit/catalog/status", { slug: "nothing", status: "archived" }), ok: (a) => a.status === 200 || a.status === 400 },
 ];

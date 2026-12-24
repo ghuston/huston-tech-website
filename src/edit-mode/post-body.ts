@@ -83,7 +83,7 @@ function fixedRow(part: Exclude<BodyPart, { type: "heading" | "paragraph" | "lis
   if (part.type === "quote") return { label: "A quote", words: part.text };
   if (part.type === "figures") return { label: part.items.length === 1 ? "A big number" : "Big numbers", words: part.items.map((item) => `${item.value} ${item.label}`).join(", ") };
   if (part.type === "chart") return { label: "A chart", words: part.title };
-  return { label: "A photo", words: (part.image?.alt ?? "") || (part.caption ?? "") };
+  return { label: "A photo", words: ("image" in part ? part.image.alt : "") || (part.caption ?? "") };
 }
 
 /** The screen's lines from a post's parts. */

@@ -33,6 +33,18 @@ test("a quote and a photo are fixed rows with a plain name, and survive byte for
   assert.equal(JSON.stringify(bodyFromNodes([old[2], old[0], old[1]])), JSON.stringify([photo, body[0], quote]));
 });
 
+test("big numbers and a chart are named for what they are, with the words that tell one row from the next", () => {
+  const parts = [
+    { type: "figures", items: [{ value: "40%", label: "of visits" }, { value: "3 s", label: "to load" }], source: { text: "A survey, 2025", href: "https://example.com" } },
+    { type: "figures", items: [{ value: "2", label: "people" }], source: { text: "A survey, 2025", href: "https://example.com" } },
+    { type: "chart", title: "Visits by month", bars: [{ label: "May", value: 1 }, { label: "June", value: 2 }], summary: "June had twice as many.", source: { text: "A survey, 2025", href: "https://example.com" } },
+    { type: "quote", text: "It works." },
+  ] as unknown as BodyPart[];
+  const rows = nodesFromBody(parts);
+  assert.deepEqual(rows.map((node) => (node.kind === "fixed" ? `${node.label}: ${node.words}` : "")), ["Big numbers: 40% of visits, 3 s to load", "A big number: 2 people", "A chart: Visits by month", "A quote: It works."]);
+  assert.deepEqual(bodyFromNodes(rows), parts);
+});
+
 test("a smaller heading keeps its level", () => {
   const small: BodyPart[] = [{ type: "heading", level: 3, text: "A detail" }];
   assert.deepEqual(nodesFromBody(small), [{ kind: "h", level: 3, runs: [[{ text: "A detail" }]] }]);

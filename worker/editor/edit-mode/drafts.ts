@@ -385,6 +385,8 @@ export interface EditStateData {
   brand?: BrandState | null;
   /** The documents asked for with `docs`, only those that are live and have editable fields, and always the announcement (`settings:notice`, empty or not) on a page that can be edited; absent from a status answer. */
   docs?: EditorDoc[];
+  /** Set on a sample site's page (docs/demos.md): a made-up business, so this site's own facts, voice and hours are no part of an ask there. */
+  madeUp?: true;
   /** The business facts and the voice with the draft applied (build 8, V2 and V3). Absent from a status answer. */
   business?: BusinessState;
   /** Quick changes (build 12, 8.1): the jobs this site can do, in the order to show them. Absent from a status answer. */
@@ -776,7 +778,8 @@ export interface DraftMethods {
   /** What the site's questions look at (src/nudges/rules.ts): the live site with the owner's draft applied, from one read of the site. */
   nudgeSite(owner: Owner): Promise<ToolResult<NudgeSite | null>>;
   /** What the AI is told about the business and its voice: the site's settings with the owner's draft applied, each null when there is nothing to say. */
-  aiContext(owner: Owner): Promise<{ voice: Record<string, string> | null; facts: Record<string, unknown> | null }>;
+  /** Nothing of this site's for a sample site's page: its business is made up. */
+  aiContext(owner: Owner, page?: string): Promise<{ voice: Record<string, string> | null; facts: Record<string, unknown> | null }>;
   /** Puts back what the last ask replaced (no build needed: it only restores earlier draft edits). */
   editDropAsk(owner: Owner): Promise<ToolResult<EditSaveData | null>>;
   /** Adds, moves, removes or takes back a section (design S8). `fromAsk` makes it the last ask, so it can be dropped. Nothing is stored unless the whole draft builds. */
@@ -3092,6 +3095,7 @@ function build(deps: DraftDeps): Built {
             : {
                 page: found || newPage ? { path: path ?? "", blocks } : null,
                 docs,
+                ...(typeof path === "string" && isSampleSite(snapshot.pages.get(path)) ? { madeUp: true as const } : {}),
                 business: businessState(businessNow, withDraftEdits(snapshot.settings.get("voice"), VOICE_KEY, heldAndDraft(draft)), todayNow()),
                 showsHours: showsHours(snapshot, draft),
                 google: googleProfile(businessNow),
@@ -3201,9 +3205,10 @@ function build(deps: DraftDeps): Built {
       }, { problems: [GITHUB_DOWN] });
     },
 
-    async aiContext(owner) {
+    async aiContext(owner, page) {
       try {
         const snapshot = await deps.readSite();
+        if (page !== undefined && isSampleSite(snapshot.pages.get(page))) return { voice: null, facts: null };
         const draft = await load(owner);
         return {
           voice: aiVoice(withDraftEdits(snapshot.settings.get("voice"), VOICE_KEY, heldAndDraft(draft))),
@@ -3820,9 +3825,12 @@ function build(deps: DraftDeps): Built {
   }
 
   /** Every text place on the live pages (as the draft has it) and in the business details that holds exactly `wanted`, the place being changed included. */
-  function placesHolding(snapshot: Snapshot, draft: Draft, wanted: string): SamePlace[] {
+  function placesHolding(snapshot: Snapshot, draft: Draft, wanted: string, from: string): SamePlace[] {
     const places: SamePlace[] = [];
+    // A sample site stands alone: its words are never offered with this site's, nor this site's with its own.
+    const sample = isSampleSite(snapshot.pages.get(from));
     for (const { page: entry, content, texts } of shownSections(snapshot, draft)) {
+      if (sample ? entry.path !== from : isSampleSite(snapshot.pages.get(entry.path))) continue;
       for (const { field, pointer, value } of texts) {
         if (typeof value === "string" && value.trim() === wanted) places.push({ page: entry.path, pointer, label: changeName(field), where: entry.name });
         // A button's look is held next to its label; an absent look never matches (build 10: Everywhere for a look).
@@ -3834,6 +3842,7 @@ function build(deps: DraftDeps): Built {
         }
       }
     }
+    if (sample) return places;
     const business = withDraftEdits(snapshot.settings.get("business"), BUSINESS_KEY, heldAndDraft(draft));
     for (const field of docEditableFields(BUSINESS_KEY, business)) {
       if (field.kind !== "text") continue;
@@ -3895,7 +3904,8 @@ function build(deps: DraftDeps): Built {
         const [snapshot, draft] = await Promise.all([deps.readSite(), load(owner)]);
         const today = todayNow();
         const edits = heldAndDraft(draft);
-        const every = shownSections(snapshot, draft);
+        // The questions are about this site: a sample site's made-up words are not read.
+        const every = shownSections(snapshot, draft).filter(({ page }) => !isSampleSite(snapshot.pages.get(page.path)));
         // A section whose last day has passed (a special offer) is not one visitors are meant to read: nothing in it is asked about, only the section itself.
         const over = every.flatMap(({ page, type, block, file, content }) => {
           const field = registry.find((definition) => definition.type === type)?.endsOn;
@@ -3960,7 +3970,7 @@ function build(deps: DraftDeps): Built {
       guarded<{ places: SamePlace[]; total: number } | { problems: string[] }>(async () => {
         const wanted = sameWords(input.value);
         if (wanted === null || !targetOk(input.page) || typeof input.pointer !== "string") return problemsOf(["Say which words and which place."]);
-        const places = placesHolding(await deps.readSite(), await load(owner), wanted).filter((place) => !(place.page === input.page && place.pointer === input.pointer));
+        const places = placesHolding(await deps.readSite(), await load(owner), wanted, input.page).filter((place) => !(place.page === input.page && place.pointer === input.pointer));
         return { text: places.length === 0 ? "Nowhere else." : `${plural(places.length, "other place", "other places")}.`, data: { places: places.slice(0, SAME_MAX), total: places.length } };
       }, { problems: [GITHUB_DOWN] }),
     async editSavePost(owner, input) {
@@ -3994,7 +4004,7 @@ function build(deps: DraftDeps): Built {
       const keys = new Set(picked.map((entry) => `${entry.page}\n${entry.pointer}`));
       if (wanted === null || typeof input.value !== "string" || picked.length < 1 || picked.length !== targets.length || keys.size !== picked.length || picked.length > SAME_MAX) return problemsOf(["Say which words, and the places to change."]);
       return guarded<EditSaveData | { problems: string[] }>(async () => {
-        const holding = new Set(placesHolding(await deps.readSite(), await load(owner), wanted).map((place) => `${place.page}\n${place.pointer}`));
+        const holding = new Set(placesHolding(await deps.readSite(), await load(owner), wanted, picked[0].page).map((place) => `${place.page}\n${place.pointer}`));
         if (picked.some((entry) => !holding.has(`${entry.page}\n${entry.pointer}`))) return problemsOf(["Those words have changed since you looked. Try again."]);
         const problems: string[] = [];
         const label = `everywhere: ${cutWords(wanted)} \u2192 ${cutWords(input.value as string)}`;

@@ -263,7 +263,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     const catalog = !catalogIds.isError && catalogIds.data ? catalogIds.data : undefined;
     const files = data.uploads === null || data.uploads === undefined ? null : filesBlock({ pages: [], draftEdits: [], uploads: data.uploads });
     const prompt = buildPrompt({
-      hours: { today: today() },
+      ...(data.madeUp ? {} : { hours: { today: today() } }),
       sizes: { files },
       ...(catalog ? { catalog } : {}),
       ask: body.ask,
@@ -273,7 +273,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
       block: body.block,
       ...(body.tapped !== undefined ? { tapped: body.tapped } : {}),
       voice: await voiceGuide(),
-      context: await editor.aiContext(owner),
+      context: await editor.aiContext(owner, body.page),
       ...(structure ? { structure: { sections: structure.sections.map(({ number, type, title }) => ({ number, type, title })), choices: structure.choices } } : {}),
       ...(earlier ? { earlier } : {}),
     });
@@ -293,7 +293,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     // A credit is given back only while no answer has come back: once the AI has answered, the ask was paid for (design A9).
     let answered = false;
     try {
-      const result: ProviderResult = await callAsk({ apiKey: askKey(deps.env), model: settings.model, system: prompt.system, user: prompt.user, fieldIds: prompt.fields.map((field) => field.id), size: true, hours: true, ...(catalog ? { priceChange: true } : {}), ...(structure ? { sections: { types: [...new Set(structure.choices.map((choice) => choice.type))], variants: [...new Set(structure.choices.map((choice) => choice.variant))] } } : {}), ...(deps.fetch ? { fetch: deps.fetch } : {}) });
+      const result: ProviderResult = await callAsk({ apiKey: askKey(deps.env), model: settings.model, system: prompt.system, user: prompt.user, fieldIds: prompt.fields.map((field) => field.id), size: true, ...(data.madeUp ? {} : { hours: true }), ...(catalog ? { priceChange: true } : {}), ...(structure ? { sections: { types: [...new Set(structure.choices.map((choice) => choice.type))], variants: [...new Set(structure.choices.map((choice) => choice.variant))] } } : {}), ...(deps.fetch ? { fetch: deps.fetch } : {}) });
       if (result.kind === "no-answer") {
         await meter.refund(taken.charged);
         log("ask_no_answer", { status: result.status, reason: result.reason });
@@ -348,7 +348,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     if (current.trim() === "") return refused(SUGGEST_EMPTY);
     const field: SuggestField = { label: found.label, max: found.max, min: found.min, current };
 
-    const prompt = buildSuggestPrompt({ style: style as SuggestStyle, field, voice: await voiceGuide(), context: await editor.aiContext(owner) });
+    const prompt = buildSuggestPrompt({ style: style as SuggestStyle, field, voice: await voiceGuide(), context: await editor.aiContext(owner, page) });
     const key = await ownerKey(owner.email);
     const taken = await meter.take(key);
     if (!taken.ok) {
@@ -852,7 +852,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
           sent.push(id);
         }
       }
-      const prompt = buildPlanPrompt({ ask: asked, understood, ctx, voice: await voiceGuide(), files: filesBlock(outline.data), reach, context: await editor.aiContext(owner), photoIds: sent });
+      const prompt = buildPlanPrompt({ ask: asked, understood, ctx, voice: await voiceGuide(), files: filesBlock(outline.data), reach, context: await editor.aiContext(owner, page), photoIds: sent });
       const result = await callAsk({ apiKey: askKey(deps.env), model: settings.planModel, system: prompt.system, user: prompt.user, fieldIds: [], tools: planTools(ctx), forceTool: PLAN_TOOL, maxTokens: ASK_LIMITS.maxPlanOutputTokens, timeoutMs: ASK_LIMITS.planTimeoutMs, images, ...(deps.fetch ? { fetch: deps.fetch } : {}) });
       if (result.kind === "no-answer") {
         await giveBack();

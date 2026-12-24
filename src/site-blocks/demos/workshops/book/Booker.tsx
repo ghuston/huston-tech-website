@@ -74,7 +74,9 @@ export function Booker({ content }: { content: Content }) {
   // Each class's price is its ticket's. While both lists are the same length a renamed ticket is found by its place; otherwise a class without a ticket has no price and is not offered.
   const priceText = (name: string, index: number) => (prices.find(([ticket]) => ticket === name) ?? (prices.length === classes.length ? prices[index] : undefined))?.[1] ?? "";
 
-  const item = cls === null ? null : (classes[cls] ?? null);
+  const offered = (index: number) => prices.length === 0 || priceText(classes[index]?.name ?? "", index) !== "";
+
+  const item = cls === null || !offered(cls) ? null : (classes[cls] ?? null);
   const price = item === null || cls === null ? 0 : priceAmount(priceText(item.name, cls));
   const days = useMemo(() => (stamp === null ? [] : upcomingDays(stamp)), [stamp]);
   const day = iso === null ? null : dayFromIso(iso);
@@ -242,7 +244,7 @@ export function Booker({ content }: { content: Content }) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (step === 1 && cls === null) setStepError(words.nextClassError);
+    if (step === 1 && item === null) setStepError(words.nextClassError);
     else if (step === 2 && (iso === null || time === null || left <= 0)) setStepError(words.nextWhenError);
     else if (step === 1) go(2);
     else if (step === 2) go(3);
@@ -363,7 +365,7 @@ export function Booker({ content }: { content: Content }) {
 
           {step === 1 ? (
             <fieldset className="op-fieldset op-picks" aria-labelledby={`${uid}-h`}>
-              {classes.map((c, index) => (
+              {classes.map((c, index) => offered(index) && (
                 <label key={index} className="op-pick" data-on={cls === index ? "" : undefined}>
                   <input type="radio" name={`${uid}-class`} checked={cls === index} onChange={() => chooseClass(index)} />
                   <span className="op-pick-top">

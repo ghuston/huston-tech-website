@@ -150,17 +150,17 @@ export function OrderForm({ content }: { content: Content }) {
   };
 
   const pickDay = (iso: string) => {
-    const slots = slotsFor(spanOn(fromIso(iso)));
+    const slots = slotsFor(openOn(fromIso(iso)));
     setValues((previous) => ({ ...previous, day: iso, time: slots.some((s) => s.value === previous.time) ? previous.time : "" }));
     setErrors((previous) => ({ ...previous, day: undefined }));
   };
 
   const pickDate = (iso: string) => {
     const date = fromIso(iso);
-    const slots = slotsFor(spanOn(date));
+    const slots = slotsFor(openOn(date));
     setValues((previous) => ({ ...previous, date: iso, cateringTime: slots.some((s) => s.value === previous.cateringTime) ? previous.cateringTime : "" }));
     if (date === null || iso < minDate) setErrors((previous) => ({ ...previous, date: iso === "" ? undefined : content.errors.date }));
-    else setErrors((previous) => ({ ...previous, date: spanOn(date) === null ? content.errors.closed : undefined }));
+    else setErrors((previous) => ({ ...previous, date: openOn(date) === null ? content.errors.closed : undefined }));
   };
 
   const focusFirst = (found: Errors) => {
@@ -188,7 +188,7 @@ export function OrderForm({ content }: { content: Content }) {
       const count = Number(values.count);
       if (!Number.isInteger(count) || count < 10 || count > 200) found.count = content.errors.count;
       if (cateringDate === null || values.date < minDate) found.date = content.errors.date;
-      else if (spanOn(cateringDate) === null) found.date = content.errors.closed;
+      else if (openOn(cateringDate) === null) found.date = content.errors.closed;
       if (values.cateringTime === "") found.time = content.errors.time;
       if (!values.kinds.some(Boolean)) found.kinds = content.errors.kinds;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) found.email = content.errors.email;
