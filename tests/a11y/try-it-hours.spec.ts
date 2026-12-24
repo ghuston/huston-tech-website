@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { sampleSite } from "../../src/content/sample-site";
 import { todayIn } from "../../src/settings/notice";
-import { activate, axeClean, expectNoWrites, fromChanges, headline, isTouch, openAsk, openMore, press, sheet, typingBox, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, fromChanges, isTouch, openAsk, openMore, press, sheet, typingBox, watch, webkitHeaders } from "./edit-sheet-support";
 import { shortDate } from "../../src/settings/special-hours";
 import { announcement, closed, closureNotice, dayAfter, days, expectFits, laterLine, openClosure, openHours, SAMPLE, save, says, special, weekly } from "./hours-support";
 

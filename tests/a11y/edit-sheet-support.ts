@@ -283,6 +283,11 @@ export const HOME_NAME: string = ((homeFile as { menu?: { label?: string }; titl
 export const HOME_IN_MENU: boolean = !!(homeFile as { menu?: { label?: string } }).menu?.label;
 /** Whether any of this site's pages holds a picture under /images/ (the template's pages hold none), so "Change a photo" is among its jobs. */
 export const HAS_PHOTOS: boolean = readdirSync("src/content/pages").some((name) => name.endsWith(".json") && /"src":\s*"\/images\//.test(readFileSync(`src/content/pages/${name}`, "utf8")));
+/** The headline's own lines in Home's first section, the one on the first screen (the template's title; here its two lines): the first visit's ring stands on one. */
+export const FIRST_HEADLINES: string = textFieldsOf(homeFirst)
+  .filter(([name, f]) => ownerWord({ kind: "text", pointer: `/${name}`, ...f }) === "Headline")
+  .map(([name]) => `[data-block="${homeFirst}"] [data-hl-f="/${name}"]`)
+  .join(", ");
 export const HEADLINE_LABEL = HEADLINE.label;
 export const HEADLINE_SHEET = HEADLINE_LABEL;
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
