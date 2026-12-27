@@ -136,8 +136,30 @@ describe("adding a file", () => {
   const seed = async (prefix: string, count: number, at = new Date().toISOString()) => {
     for (let i = 0; i < count; i++) await world.r2.bucket.put(`${prefix}seed${String(i).padStart(4, "0")}`, new Uint8Array(1), { customMetadata: { at } });
   };
-  /** Both uploads pass the check made before the put, so only the one made after it can hold the cap. */
-  const race = () => Promise.all([upload(PNG, "a.png"), upload(PNG, "b.png")]);
+  /** The bucket with some of its calls replaced; the rest go to the fake. */
+  const swap = (calls: Partial<Record<"list" | "put" | "delete", (...args: never[]) => Promise<unknown>>>) => {
+    const { bucket } = world.r2;
+    world.env.UPLOADS = { put: bucket.put.bind(bucket), get: bucket.get.bind(bucket), list: bucket.list.bind(bucket), delete: bucket.delete.bind(bucket), ...calls } as unknown as R2Bucket;
+  };
+  /** No put lands until every upload has reached its own, so all pass the first check and only the second can hold a cap. */
+  const race = async (names = ["a.png", "b.png"], calls: Parameters<typeof swap>[0] = {}) => {
+    const { bucket } = world.r2;
+    let waiting = 0;
+    let open = () => {};
+    const gate = new Promise<void>((resolve) => (open = resolve));
+    swap({
+      ...calls,
+      put: (async (...args: Parameters<R2Bucket["put"]>) => {
+        if (++waiting === names.length) open();
+        await gate;
+        return bucket.put(...args);
+      }) as never,
+    });
+    const answers = await Promise.all(names.map((name) => upload(PNG, name)));
+    assert.equal(waiting, names.length, "every upload got past the first check");
+    world.env.UPLOADS = bucket;
+    return answers;
+  };
 
   test("two uploads racing at the 20-file cap cannot both get past it", async () => {
     await seed(`start/${hashNow()}/`, 19);
@@ -157,6 +179,53 @@ describe("adding a file", () => {
     const response = await upload(PNG);
     assert.equal(response.status, 409);
     assert.equal((await json(response)).message, FULL);
+  });
+
+  test("two uploads racing at the 150 MB cap cannot both get past it", async () => {
+    // The seeded file counts as all but 100 bytes of the cap: room for one 64-byte upload.
+    await seed(`start/${hashNow()}/`, 1);
+    const list = world.r2.bucket.list.bind(world.r2.bucket);
+    const heavy = (async (options: R2ListOptions) => {
+      const page = await list(options);
+      return { ...page, objects: page.objects.map((o) => ({ key: o.key, uploaded: o.uploaded, customMetadata: o.customMetadata, size: o.key.includes("/seed") ? START_FILE_LIMITS.bytesPerClient - 100 : o.size })) };
+    }) as never;
+    const answers = await race(undefined, { list: heavy });
+    assert.ok(answers.some((r) => r.status === 409));
+    assert.ok(stored().length <= 2);
+  });
+
+  test("three uploads racing at 19 files take back only their own", async () => {
+    await seed(`start/${hashNow()}/`, 19);
+    await seed("start/someone-else/", 3);
+    const answers = await race(["a.png", "b.png", "c.png"]);
+    const kept = answers.filter((r) => r.status === 200).length;
+    assert.ok(kept <= 1, String(kept));
+    assert.equal(stored().length, 22 + kept);
+    assert.equal(stored().filter((path) => path.includes("/seed")).length, 22);
+  });
+
+  test("a file over the cap that cannot be taken back is told to the client and to Grant like any other", async () => {
+    await seed(`start/${hashNow()}/`, 19);
+    const answers = await race(undefined, { delete: async () => Promise.reject(new Error("R2 down")) });
+    assert.deepEqual(answers.map((r) => r.status), [200, 200]);
+    assert.equal(stored().length, 21);
+    const done = await json(await send(call("/api/start/files-done", { key, body: {} })));
+    assert.equal(done.reported, 21);
+    assert.ok(["a.png", "b.png"].every((name) => world.rows()[0].row[7].split("\n").includes(name)));
+  });
+
+  test("a file that is in is never said to be missing because the count after it failed", async () => {
+    const list = world.r2.bucket.list.bind(world.r2.bucket);
+    let counts = 0;
+    swap({ list: (async (options: R2ListOptions) => (++counts === 2 ? Promise.reject(new Error("R2 down")) : list(options))) as never });
+    assert.equal((await upload(PNG)).status, 200);
+    assert.equal(stored().length, 1);
+  });
+
+  test("the caps count past the bucket's first page of 1,000", async () => {
+    await seed("start/a-earlier/", 1100, "2000-01-01T00:00:00.000Z");
+    await seed(`start/${hashNow()}/`, 20);
+    assert.equal((await upload(PNG)).status, 409);
   });
 
   test("only after Send", async () => {
@@ -206,6 +275,14 @@ describe("files-done", () => {
     await upload(PNG, "second.png");
     await send(call("/api/start/files-done", { key, body: {} }));
     assert.equal(world.rows()[0].row[7], "second.png");
+  });
+
+  test("a flood of calls tells Grant once: a call that cannot take the claim sends nothing and is tried again", async () => {
+    await upload(PNG);
+    world.kv.failPuts = ["intake:reporting:"];
+    assert.equal((await send(call("/api/start/files-done", { key, body: {} }))).status, 502);
+    assert.equal(world.calls.length, 0);
+    assert.deepEqual(await json(await send(call("/api/start/files-done", { key, body: {} }))), { ok: true, reported: 1 });
   });
 
   test("keeps the files unreported when neither the row nor the email goes", async () => {

@@ -129,8 +129,14 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
     await bucket.put(path, body, {
       customMetadata: { business: encodeURIComponent(entry.business), name: encodeURIComponent(file.name), kind: file.kind, bytes: String(file.bytes), at: file.at },
     });
-    // Counted again with this one in: uploads sent side by side all pass the check above. The one that looks last sees
-    // every other, so a cap can refuse one too many but never takes one over.
+  } catch {
+    log("start_file_failed");
+    return fail("file_failed");
+  }
+  // Counted again with this one in: uploads sent side by side all pass the check above. The one that looks last sees
+  // every other, so a cap can refuse one too many. If the count or the taking back fails, the file is in, so the client
+  // is told so and it is reported like any other: one over a cap is better than a file nobody was told about.
+  try {
     const after = await holding(bucket, hash);
     if (after.files > filesPerClient || after.bytes > bytesPerClient || after.today > filesPerDay) {
       await bucket.delete(path);
@@ -138,8 +144,7 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
       return fail("full");
     }
   } catch {
-    log("start_file_failed");
-    return fail("file_failed");
+    log("start_file_recount_failed");
   }
   // Renews the entry's 180 days. Read again first: the upload took time, and a save may have landed. A failed write loses
   // nothing, since the bucket is the record.
@@ -152,14 +157,32 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
 const SETTLE_MS = 120_000;
 /** While this long, one visit's report keeps others off, and a failed one is not tried again. */
 const CLAIM_TTL = 120;
+const claimKey = (hash: string): string => `intake:reporting:${hash}`;
+
+/**
+ * Written before a report goes out. KV refuses a second write to one key within a second, so of a flood of calls only
+ * one reports; the others are told to try again, and by then the files are marked.
+ */
+async function claimReport(kv: KVNamespace, hash: string): Promise<boolean> {
+  try {
+    await kv.put(claimKey(hash), "1", { expirationTtl: CLAIM_TTL });
+    return true;
+  } catch {
+    log("start_report_claimed");
+    return false;
+  }
+}
+
+const unreported = (files: StartFile[], entry: Entry): StartFile[] => files.filter((file) => !entry.reported.includes(file.id));
 
 /**
  * The "Files added" row and email for the files not yet reported: how many went in them, 0 when there was nothing new,
  * or null when neither went.
  */
 async function report({ env, kv, hash, entry }: Stored, files: StartFile[], questions: StartQuestions, mode: Mode): Promise<number | null> {
-  const fresh = files.filter((file) => !entry.reported.includes(file.id));
+  const fresh = unreported(files, entry);
   if (fresh.length === 0) return 0;
+  if (!(await claimReport(kv, hash))) return null;
 
   const who = { business: entry.business, firstName: entry.firstName, email: entry.email };
   const at = new Date().toISOString();
@@ -193,12 +216,9 @@ export async function reportMissed(stored: Stored, questions: StartQuestions, mo
   if (entry.sent.length === 0) return;
   try {
     const files = await listFiles(bucket, hash);
-    const fresh = files.filter((file) => !entry.reported.includes(file.id));
+    const fresh = unreported(files, entry);
     if (fresh.length === 0 || fresh.some((file) => Date.now() - Date.parse(file.at) < SETTLE_MS)) return;
-    const claim = `intake:reporting:${hash}`;
-    if (await kv.get(claim)) return;
-    // A claim that cannot be written means another visit has just written it.
-    await kv.put(claim, "1", { expirationTtl: CLAIM_TTL });
+    if (await kv.get(claimKey(hash))) return;
     await report(stored, files, questions, mode);
   } catch {
     log("start_report_failed");
