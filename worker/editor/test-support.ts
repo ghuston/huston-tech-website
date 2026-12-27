@@ -5,6 +5,7 @@ import { DEFAULT_ASK_SETTINGS } from "./edit-mode/ask/contract.ts";
 import { registry as libraryRegistry } from "../../src/blocks/definitions.ts";
 import type { AnyBlockDefinition } from "../../src/blocks/schema.ts";
 import { COLLECTION_KINDS } from "../../src/collections/schema.ts";
+import { REGISTRY_PATH, registrySource } from "../../src/forms/registry.ts";
 import { siteConfig as realSiteConfig } from "../../site.config.ts";
 import { FakeGitHub } from "./fake-github.ts";
 import { createEditor } from "./service.ts";
@@ -130,7 +131,7 @@ export class FakeAssets implements AssetsLike {
 // From the working directory, not import.meta.url: Playwright loads this file as CommonJS (tests/a11y/edit-mode*.spec.ts).
 const REPO = pathToFileURL(`${process.cwd()}/`);
 // The settings files, example items and /blog page the tests seed come from worker/editor/fixtures (the template's own
-// examples), not from src/content: this site's real settings and items are its own, and the tests must not depend on them.
+// examples), not from src/content: a site's real settings and items are its owner's to change, and the tests must not depend on them.
 const FIXTURES = new URL("worker/editor/fixtures/", REPO);
 const template = (path: string): string => readFileSync(new URL(path, FIXTURES), "utf8");
 const repoFile = (path: string): string => readFileSync(new URL(path, REPO), "utf8");
@@ -142,7 +143,8 @@ function templateDocuments(): Record<string, string> {
   files["src/content/forms/contact.json"] = repoFile("src/content/forms/contact.json");
   files["src/content/forms/quote.json"] = template("src/content/forms/quote.json");
   files["src/content/forms/booking.json"] = template("src/content/forms/booking.json");
-  files["src/forms/registry.generated.ts"] = repoFile("src/forms/registry.generated.ts");
+  // The registry of the three forms above, not the site's own: an owner may have added a form.
+  files[REGISTRY_PATH] = registrySource(["booking", "contact", "quote"]);
   for (const kind of COLLECTION_KINDS) {
     if (kind === "posts") continue;
     const dir = `src/content/collections/${kind}`;

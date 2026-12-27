@@ -35,7 +35,14 @@ for (const path of pageRoutes) {
       const kind = where.replace(/\d+/g, "#");
       kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
       if (kinds.get(kind)! > 2) continue;
-      await thing.tap();
+      // The last line of words that wrap: the first may be a word or two at the end of a line, under the item's three dots.
+      const last = await thing.evaluate((node) => {
+        const lines = Array.from(node.getClientRects()).filter((r) => r.width > 0);
+        const box = node.getBoundingClientRect();
+        const line = lines[lines.length - 1];
+        return lines.length < 2 ? null : { x: line.x - box.x + line.width / 2, y: line.y - box.y + line.height / 2 };
+      });
+      await thing.tap(last ? { position: last } : {});
       await expect(page.locator("dialog[open]"), where).toHaveCount(1);
       await see(where);
       tapped += 1;
@@ -43,7 +50,7 @@ for (const path of pageRoutes) {
     }
     expect(tapped).toBeGreaterThan(0);
 
-    const sections = page.locator("main [data-hl-b]");
+    const sections = page.locator("main [data-hl-b]:not([data-hl-gone])");
     const total = await sections.count();
     expect(total).toBeGreaterThan(0);
     for (let i = 0; i < total; i++) {

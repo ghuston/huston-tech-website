@@ -52,10 +52,11 @@ export function getTestimonials(placement: TestimonialPlacement): Testimonial[] 
   return all().filter((t) => t.placements.includes(placement));
 }
 
-/** One live testimonial by slug (case-insensitive, so an older id like "T1-hideout" still finds its file). */
-export function getTestimonialById(id: string): Testimonial {
+/**
+ * One live testimonial by slug (case-insensitive, so an older id like "T1-hideout" still finds its file). Undefined when it is not
+ * live: the owner may take a review out in Edit mode, and the page must still build. src/content/case-study-quotes.test.ts catches a wrong id.
+ */
+export function getTestimonialById(id: string): Testimonial | undefined {
   const slug = id.toLowerCase();
-  const found = all().find((t) => t.id === slug);
-  if (!found) throw new Error(`Live testimonial not found: ${id}`);
-  return found;
+  return all().find((t) => t.id === slug);
 }

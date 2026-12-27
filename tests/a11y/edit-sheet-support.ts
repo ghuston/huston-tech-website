@@ -6,7 +6,6 @@ import { registry } from "../../src/blocks/definitions";
 import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { CONTACT_PATH } from "../../src/blocks/schema";
-import { BRAND_SWATCHES } from "../../src/edit-mode/brand-swatches";
 import { showcase } from "../../src/content/showcase";
 import { ownerWord } from "../../src/edit-mode/owner-words";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
@@ -38,6 +37,8 @@ export interface OwnerRig {
   handle(request: Request | globalThis.Request): Promise<Response>;
 }
 export interface RigOptions {
+  /** The words of the headline the specs tap, for the fake AI (makeRig fills it in). */
+  headline?: string;
   ai?: { monthlyCredits?: number; dailyCredits?: number; bigAsks?: { perMonth: number; selfServe?: boolean } };
   site?: { fixedBrand?: boolean; fixedMenu?: boolean; catalog?: boolean; reviews?: boolean };
   /** A scripted mock big build runner (worker/editor/edit-mode/ask/big-build.ts). */
@@ -149,7 +150,7 @@ export async function routeOwner(page: Page, rig: OwnerRig): Promise<void> {
 }
 
 /** An owner rig that behaves as this site's editor: its own fixedBrand and fixedMenu settings. */
-export const makeRig = async (pages: Record<string, string>, options: RigOptions = {}): Promise<OwnerRig> => (await rigs()).makeOwnerRig(pages, { site: SITE, ...options });
+export const makeRig = async (pages: Record<string, string>, options: RigOptions = {}): Promise<OwnerRig> => (await rigs()).makeOwnerRig(pages, { site: SITE, headline: HEADLINE_RAW, ...options });
 
 /** A signed-in owner with a rig, on a page that is routed to it. */
 export async function ownerSession(page: Page, context: BrowserContext, browserName: string, pages: Record<string, string> = pageFiles(), options: RigOptions = {}): Promise<OwnerRig> {
@@ -243,7 +244,7 @@ export function firstTextOf(block: string, optional = false): TappableText {
   return tappable(block, `/${found[0]}`, found[1]);
 }
 
-const homeFile: { menu?: { label?: string }; title?: string; blocks?: { type?: unknown; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+const homeFile: { menu?: { label?: string }; title?: string; blocks?: { type?: unknown; hidden?: boolean; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const homeFirst = homeFile.blocks?.[0]?.type;
 if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json has no first block.");
 /**
@@ -266,7 +267,7 @@ const otherPagesText: string = readdirSync("src/content/pages")
 const sharedWords = (words: unknown): boolean => typeof words === "string" && otherPagesText.includes(JSON.stringify(words));
 export const HEADLINE_AT: number = (() => {
   const index = (homeFile.blocks ?? []).findIndex(
-    (block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false && !sharedWords(block.content?.[name])),
+    (block) => typeof block.type === "string" && block.hidden !== true && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false && !sharedWords(block.content?.[name])),
   );
   return index >= 0 ? index : 0;
 })();
@@ -301,7 +302,7 @@ export const HEADLINE_WORDS: string = HEADLINE_RAW.replace(/\[\[|\]\]/g, "");
  * on this site the first one (the editor videos' heading) is shared with Websites, so the headline above is a later one.
  */
 const SAMPLE_AT: number = (() => {
-  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
+  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && block.hidden !== true && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
   return index >= 0 ? index : HEADLINE_AT;
 })();
 const sampleBlock = String(homeFile.blocks?.[SAMPLE_AT]?.type);
@@ -329,7 +330,7 @@ export const HEADLINE_BLOCK_TITLE: string = registry.find((d) => d.type === head
 /** An optional line the Home page actually shows (the template's hero introduction): the first optional text field that has words in home.json; null when Home has none. */
 export const OPTIONAL_LINE: TappableText | null = (() => {
   for (const block of homeFile.blocks ?? []) {
-    if (typeof block.type !== "string") continue;
+    if (typeof block.type !== "string" || block.hidden === true) continue;
     const field = textFieldsOf(block.type).find(([name, f]) => f.required === false && typeof block.content?.[name] === "string" && block.content[name] !== "");
     if (field) return tappable(block.type, `/${field[0]}`, field[1]);
   }
@@ -338,19 +339,24 @@ export const OPTIONAL_LINE: TappableText | null = (() => {
 
 /**
  * The next thing on Home with words of its own: the first later section's first required text field (the template's highlights
- * heading), skipping one whose words another page repeats (the specs change it as words that stand in one place).
+ * heading), skipping one whose words another page repeats (the specs change it as words that stand in one place), and one that is
+ * hidden. One a link leads to is the last choice (the specs take it out, which the editor refuses while a link needs it).
  */
-const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string; content?: Record<string, unknown> }[];
-const secondBlock = homeBlocks.find((b, i) => {
-  if (i === 0 || i === HEADLINE_AT) return false;
+const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string; anchor?: string; hidden?: boolean; content?: Record<string, unknown> }[];
+const linkedTo = (anchor: string | undefined): boolean => anchor !== undefined && `${JSON.stringify(homeFile)}${otherPagesText}`.includes(`"/#${anchor}"`);
+const seconds = homeBlocks.filter((b, i) => {
+  if (i === 0 || i === HEADLINE_AT || b.hidden === true) return false;
   const first = textFieldsOf(b.type).find(([, f]) => f.required !== false);
   return !!first && !sharedWords(b.content?.[first[0]]);
 });
+const secondBlock = seconds.find((b) => !linkedTo(b.anchor)) ?? seconds[0];
 if (!secondBlock) throw new Error("src/content/pages/home.json needs a second section with a required text field for the specs to tap.");
 export const SECOND_TEXT: TappableText = firstTextOf(secondBlock.type);
 export const SECOND_LABEL = SECOND_TEXT.label;
-/** The type of Home's last section (the template's closing call to action). */
-export const HOME_LAST: string = String(homeBlocks[homeBlocks.length - 1]?.type);
+/** A link leads to it, so the signed-in editor refuses to take it out: there is then no part to take out in the specs that do. */
+export const SECOND_LINKED: boolean = linkedTo(secondBlock.anchor);
+/** The type of the last section Home shows (the template's closing call to action). */
+export const HOME_LAST: string = String(homeBlocks.filter((b) => b.hidden !== true).at(-1)?.type);
 /** Where that section sits on Home (0 is the top one), and its title as the sheet names it. */
 export const SECOND_INDEX = homeBlocks.indexOf(secondBlock);
 /** How the editor names a Home section: its own heading in quotes, cut at 40 letters. */
@@ -371,7 +377,7 @@ export const asText = (words: string): string => words.replace(/[.*+?^${}()|[\]\
 /** How the sheet names a design: the variant's name in words (the Design screen's own rule). */
 export const designName = (variant: string): string => variant.charAt(0).toUpperCase() + variant.slice(1).replace(/-/g, " ");
 /** A Home section (after the first) that lists two or more designs and has words to tap; null when this site's Home has none. */
-const variedBlock = homeBlocks.slice(1).find((b) => (registry.find((d) => d.type === b.type)?.variants.length ?? 0) >= 2 && textFieldsOf(b.type).some(([, f]) => f.required !== false));
+const variedBlock = homeBlocks.slice(1).find((b) => b.hidden !== true && (registry.find((d) => d.type === b.type)?.variants.length ?? 0) >= 2 && textFieldsOf(b.type).some(([, f]) => f.required !== false));
 export const DESIGNED: { text: TappableText; now: string; others: string[] } | null = variedBlock
   ? (() => {
       const names = (registry.find((d) => d.type === variedBlock.type)?.variants ?? []).map((v) => v.name);
@@ -402,23 +408,27 @@ export const MENU_PAGE: { path: string; label: string } | null = menuFile ? { pa
 export const BLOG_BUILT = existsSync("out/blog/example.html");
 
 /**
- * The brand colors as the Style screen offers them: the demo reads this site's brand.json, the signed-in owner's editor (the test rig) the Worker's fixture brand. The
- * original comment follows. The site's own brand colors as the Style screen offers them: the live brand color and another of the approved ones to change to,
- * read from src/content/brand.json (a fixed-brand site has none and never reaches a color pick: it shows the refusal instead).
+ * The brand colors as the Style screen offers them: the live one, and another to change to. The demo ("site") reads this site's
+ * brand.json, whose colors are its owner's to change; the signed-in owner's editor in these specs ("owner") reads the test rig's
+ * (worker/editor/fixtures). A fixed-brand site has none and never reaches a color pick: it shows the refusal instead.
  */
 export function brandColors(from: "site" | "owner" = "site"): { current: string; other: string; currentName: RegExp; otherName: RegExp; otherApproved: boolean } {
-  const brand = JSON.parse(readFileSync(from === "owner" ? "worker/editor/fixtures/src/content/brand.json" : "src/content/brand.json", "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
+  const file = `${from === "owner" ? "worker/editor/fixtures/" : ""}src/content/brand.json`;
+  const brand = JSON.parse(readFileSync(file, "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
   const current = brand.colors.green.toLowerCase();
-  const approved = (brand.approved?.brand ?? []).map((c) => c.toLowerCase());
-  const approvedOther = approved.find((c) => c !== current);
-  // A brand with one approved color has nothing else approved to pick: the Style screen then offers its other swatches (readable ones,
-  // after the approved set), and picking one works but warns that it is outside the approved colors.
-  const other = approvedOther ?? BRAND_SWATCHES.map((c) => c.toLowerCase()).find((c) => c !== current && c === "#334155");
-  if (!other) throw new Error("The Style screen offers no other brand color for the specs to pick.");
-  const named = (hex: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${approvedOther ? ", approved" : "$"}$`);
-  const currentNamed = new RegExp(`^Brand color: .*\\(${current}\\), approved$`);
-  return { current, other, currentName: currentNamed, otherName: named(other), otherApproved: approvedOther !== undefined };
+  const approvedOther = (brand.approved?.brand ?? []).map((c) => c.toLowerCase()).find((c) => c !== current);
+  // With nothing else approved, the Style screen still offers its other swatches; slate reads well on every site, and picking it warns.
+  const other = approvedOther ?? "#334155";
+  if (other === current) throw new Error("The Style screen offers no other brand color for the specs to pick.");
+  const named = (hex: string, end: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${end}$`);
+  return { current, other, currentName: named(current, "(, approved)?"), otherName: named(other, approvedOther ? ", approved" : ""), otherApproved: approvedOther !== undefined };
 }
+
+/** A headings font to change to in the demo: never the one the site has now, which its owner may change. */
+export const OTHER_FONT: string = (JSON.parse(readFileSync("src/content/brand.json", "utf8")) as { fonts: { display: string } }).fonts.display === "manrope" ? "Sora" : "Manrope";
+
+/** The business name the built pages show, as a pattern: its owner may change it, so no spec writes it out. */
+export const SITE_NAME: string = asText((JSON.parse(readFileSync("src/content/business.json", "utf8")) as { name: string }).name);
 
 /** The first section of a page the editor makes (a block placed "first" in the registry) and its headline. */
 const newPageFirst = registry.find((d) => d.placement.position === "first");
@@ -840,7 +850,7 @@ export async function comesIntoSight(page: Page, things: Locator, edge: Locator,
 }
 /** A page of the demo or the rig with one part made taller than the screen, scrolled so that its top is well above it. */
 export async function midwayDownATallPart(page: Page): Promise<void> {
-  await page.locator("[data-hl-page] > [data-hl-b]").nth(1).evaluate((n) => {
+  await page.locator("[data-hl-page] > [data-hl-b]:not([data-hl-gone])").nth(1).evaluate((n) => {
     (n as HTMLElement).style.minHeight = "2000px";
     window.scrollBy({ top: n.getBoundingClientRect().top + 700, behavior: "instant" });
   });

@@ -85,21 +85,45 @@ export function askTextOf(body: unknown): string {
 }
 
 /** The ids of the fields the request offered, in order (the <page_data> JSON). */
-function offeredFields(body: unknown): { id: string; label: string }[] {
+function offeredFields(body: unknown): { id: string; label: string; current: unknown }[] {
   const found = /<page_data>(.*?)<\/page_data>/s.exec(userMessageOf(body));
   if (!found) return [];
   const data: unknown = JSON.parse(found[1]);
   const blocks = isRecord(data) && Array.isArray(data.blocks) ? data.blocks : [];
-  return blocks.flatMap((block) => (isRecord(block) && Array.isArray(block.fields) ? block.fields : [])).filter(isRecord).map((field) => ({ id: String(field.id), label: String(field.label) }));
+  return blocks.flatMap((block) => (isRecord(block) && Array.isArray(block.fields) ? block.fields : [])).filter(isRecord).map((field) => ({ id: String(field.id), label: String(field.label), current: field.current }));
+}
+
+/** A field as an ask (`current`) or a plan's outline (`words`, cut when they are long) offers it. */
+interface OfferedField { label?: unknown; current?: unknown; words?: unknown }
+const holds = (field: OfferedField, words: string): boolean => {
+  const now = String(field.current ?? field.words ?? "");
+  return now === words || (now.length >= 20 && words.startsWith(now));
+};
+/** What this fake AI writes into the headline: once written, the headline is found by these words. */
+const NEW_HEADLINES = ["A shorter headline", "A new headline", "Closed on the days you named", "Closed December 24 and 25", "A fresh second line"];
+/**
+ * Where the headline is among the offered fields: the one with the words the spec named (`RigOptions.headline`), or with words written
+ * above. Its owner may take out, move or hide any section of Home, so its place and its label are not fixed. With neither, the field
+ * labelled "Headline" (the library hero's), then a first line such as "Headline, line 1". -1 when there is none.
+ */
+function headlineIndex(fields: OfferedField[], words: string | undefined): number {
+  const tries: ((field: OfferedField) => boolean)[] = [
+    (field) => words !== undefined && holds(field, words),
+    (field) => words !== undefined && NEW_HEADLINES.includes(String(field.current ?? field.words)),
+    (field) => field.label === "Headline",
+    (field) => String(field.label).startsWith("Headline,"),
+  ];
+  for (const test of tries) {
+    const at = fields.findIndex(test);
+    if (at >= 0) return at;
+  }
+  return -1;
 }
 
 /** The headline's id when one is offered, else the first field's; and the field after it. */
-function headlineAndNext(body: unknown): [string, string] {
+function headlineAndNext(body: unknown, words: string | undefined): [string, string] {
   const fields = offeredFields(body);
-  // "Headline" on the library hero, and on the heading of this site's second Home section (the field the specs call the headline: a heading
-  // element, so the editor names it by kind); this site's home hero labels its first line "Headline, line 1 (first voice)", which is only the fallback.
-  const exact = fields.findIndex((field) => field.label === "Headline");
-  const at = Math.max(0, exact >= 0 ? exact : fields.findIndex((field) => field.label.startsWith("Headline,")));
+  const at = Math.max(0, headlineIndex(fields, words));
   return [fields[at]?.id ?? "f1", fields[at + 1]?.id ?? "f2"];
 }
 
@@ -134,12 +158,13 @@ export function suggestionReply(body: unknown): Response {
 const planTools = (body: unknown): boolean => isRecord(body) && Array.isArray(body.tools) && body.tools.some((tool) => isRecord(tool) && tool.name === "make_plan");
 
 /** The plan call's fake answer (build 9): new words for the first two text fields of the home page, and with "partial" a step that is not allowed. */
-function planReply(body: unknown): Response {
+function planReply(body: unknown, words: string | undefined): Response {
   const user = userMessageOf(body);
   const outline: unknown = JSON.parse(/<site_outline>(.*?)<\/site_outline>/s.exec(user)?.[1] ?? "{}");
   const pages = isRecord(outline) && Array.isArray(outline.pages) ? outline.pages.filter(isRecord) : [];
   const home = pages.find((page) => page.page === "/") ?? pages[0] ?? {};
-  const sections = Array.isArray(home.sections) ? home.sections.filter(isRecord) : [];
+  // A hidden section is offered to the AI too, but its words are not on the page for a spec to see.
+  const sections = Array.isArray(home.sections) ? home.sections.filter(isRecord).filter((section) => section.hidden !== true) : [];
   const fields = sections.flatMap((section) => (Array.isArray(section.fields) ? section.fields.filter(isRecord) : [])).filter((field) => field.kind === "text");
   const none = { field: null, text: null, upload: null, section: null, after: null, to: null, type: null, variant: null, list: null, item: null, name: null, title: null, description: null, menu: null, kind: null, start: null, place: null, role: null, url: null, body: null };
   const step = (action: string, extra: Record<string, unknown>) => ({ action, page: "/", ...none, ...extra });
@@ -161,10 +186,10 @@ function planReply(body: unknown): Response {
   if (asked.includes("tour")) {
     // The last words that are not a button's label (a button's arrow clips them) and whose limit holds the new words.
     const last = [...fields].reverse().find((field) => Number(field.max) >= 40 && !String(field.label).includes("button text")) ?? fields[fields.length - 1];
-    return toolReply("make_plan", { steps: [step("change_text", { field: (fields.find((field) => field.label === "Headline") ?? fields[1])?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
+    return toolReply("make_plan", { steps: [step("change_text", { field: (fields[headlineIndex(fields, words)] ?? fields[1])?.id, text: "A fresh headline" }), step("change_text", { field: last?.id, text: "A fresh last line" })], left_out: [] });
   }
-  // The template's hero lists a line, then its headline; here the headline (the field labelled exactly "Headline") takes the second change, whichever field comes first.
-  const hAt = fields.findIndex((field) => field.label === "Headline");
+  // The template's hero lists a line, then its headline; here the headline takes the second change, whichever field comes first.
+  const hAt = headlineIndex(fields, words);
   const [one, two] = hAt >= 1 ? [fields[hAt - 1], fields[hAt]] : [fields[0], fields[1]];
   const steps = [step("change_text", { field: one?.id, text: "A fresh headline" }), step("change_text", { field: two?.id, text: "A fresh second line" })];
   const partial = askTextOf(body).toLowerCase().includes("partial");
@@ -204,9 +229,9 @@ function tidyReply(body: unknown): Response {
 }
 
 /** The fake AI: replies by keywords in the owner's ask, so a browser or a test can walk every outcome without a key. */
-export function scripted(body: unknown): Response {
+export function scripted(body: unknown, headline?: string): Response {
   if (suggestTools(body)) return suggestionReply(body);
-  if (planTools(body)) return planReply(body);
+  if (planTools(body)) return planReply(body, headline);
   if (forced(body, "describe_photos")) return describeReply(body);
   if (forced(body, "write_post")) return tidyReply(body);
   const ask = askTextOf(body).toLowerCase();
@@ -219,7 +244,7 @@ export function scripted(body: unknown): Response {
   if (ask.includes("make over")) return toolReply("size_up", { size: "medium", understood: ["You want fresh words on the home page."], needs: "", pages: ["/"], photos: [], reach: ask.includes("whole site") ? "site" : "page" });
   if (ask.includes("calculator")) return toolReply("size_up", { size: "big", understood: ["You want a price calculator."], needs: "A new calculator section.", pages: [], photos: [] });
   if (ask.includes("payments")) return toolReply("size_up", { size: "huston", understood: ["You want to take card payments."], needs: "A payment account.", pages: [], photos: [] });
-  const [first, second] = headlineAndNext(body);
+  const [first, second] = headlineAndNext(body, headline);
   if (userMessageOf(body).includes("<earlier>")) return toolReply("change_text", { changes: [{ field: first, text: "Closed on the days you named" }] });
   if (ask.includes("shorter")) return toolReply("change_text", { changes: [{ field: first, text: "A shorter headline" }] });
   // Build 12: "closed" is a day off a week from today (<today>), "closed ... week" seven days, "open late" different hours with no times given; "top" asks to say so too.
@@ -234,6 +259,8 @@ export function scripted(body: unknown): Response {
 type Replier = (body: unknown) => Response | Promise<Response>;
 
 export interface RigOptions {
+  /** The words of the headline the specs tap, so the fake AI changes that one wherever its section stands. */
+  headline?: string;
   /** Turns the ask box on with a fake AI and these credits (defaults 100 a month, 30 a day). */
   ai?: { monthlyCredits?: number; dailyCredits?: number; bigAsks?: { perMonth: number; selfServe?: boolean } };
   /** Wires a scripted mock big build runner (only with `ai.bigAsks.perMonth` above 0); the rig exposes it as `big`. */
@@ -293,7 +320,7 @@ export async function makeOwnerRig(pages: Record<string, string>, options: RigOp
     requests.push(body);
     apiKeys.push(new Headers(init?.headers).get("x-api-key"));
     const next = queue.shift();
-    return next ? next(body) : scripted(body);
+    return next ? next(body) : scripted(body, options.headline);
   }) as typeof fetch;
   const now = (): Date => new Date(started.at + (Date.now() - started.real) + started.jump);
   const ctx: OwnerContext = {

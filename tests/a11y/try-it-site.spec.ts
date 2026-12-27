@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate, axeClean, changeWords, expectNoWrites, fillNewItem, isTouch, openMore, order, press, sheet, startWords, watch, webkitHeaders } from "./edit-sheet-support";
+import { activate, axeClean, changeWords, expectNoWrites, fillNewItem, headline, HEADLINE_SHEET, isTouch, openMore, order, press, sheet, startWords, watch, webkitHeaders } from "./edit-sheet-support";
 import { HOME_HEADLINE, HOME_HEADLINE_SHEET } from "./site-home";
 
 // This site's own parts in Edit mode (the sheet of build 12), in try-it mode at 390 wide with no sign-in: the call button's words and
@@ -108,9 +108,8 @@ test.describe("this site's sections in the sheet, try-it mode at 390 wide", () =
     await page.goto("/?try-it");
     await expect(page.getByRole("region", { name: "Edit mode demo" }).getByText("No changes yet")).toBeVisible();
     const before = await order(page);
-    // The sample sites section can go down.
-    const heading = page.locator('[data-block="home-samples"] [data-hl-f="/heading"]');
-    const more = await openMore(page, heading, touch, "Headline");
+    // The headline's section can go down.
+    const more = await openMore(page, headline(page), touch, HEADLINE_SHEET);
     const part = more.getByRole("group", { name: "This part of the page" });
     await axeClean(page);
     await press(part.getByRole("button", { name: "How this part looks" }), touch);

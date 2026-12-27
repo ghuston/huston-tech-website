@@ -1,26 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import brand from "../../worker/editor/fixtures/src/content/brand.json" with { type: "json" };
 import { parseHex, toOklch } from "./color.ts";
 import { failingPairs, type Palette } from "./contrast-pairs.ts";
 import { COMPANION_TOKENS, deriveFromBrand, nearestPassing, TEMPLATE_COMPANIONS } from "./derive.ts";
 
-// The template's own palette as a fixture. These tests check the derivation against the template's shapes, so they must not
-// read this site's brand.json (a site's colors are its own and change the numbers).
-const template: Palette = {
-  silver: "#f5f5f4",
-  silver2: "#e7e5e4",
-  white: "#ffffff",
-  ink: "#1c1917",
-  ink2: "#44403c",
-  green: "#1e4fa3",
-  greenDeep: "#173b7a",
-  greenEdge: "#5b85c9",
-  tint: "#e8eefa",
-  glow: "#c3d4f0",
-  mint: "#d5e1f5",
-  rust: "#9a3412",
-  line: "#d6d3d1",
-};
+const template = brand.colors as Palette;
 
 test("deriving from the current brand color reproduces the template companions", () => {
   const derived = deriveFromBrand(template, template.green);

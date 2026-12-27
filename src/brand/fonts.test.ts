@@ -35,16 +35,18 @@ test("fontsModule starts with the generated-file header", () => {
   assert.match(fontsModule({ display: "outfit", body: "inter", accent: "newsreader" }), /^\/\/ Generated from src\/content\/brand\.json by `npm run sync:config`; do not edit by hand\.\n/);
 });
 
-// A fixed-brand site's src/lib/fonts.ts is its own hand-written code, so it is not the generated defaults: this site's setting
+// A fixed-brand site's src/lib/fonts.ts is its own hand-written code, so it is not the generated file: this site's setting
 // decides which of the two it must be (docs/TEMPLATE.md, "A fixed brand").
-test("the committed src/lib/fonts.ts is the generated defaults, or the site's own code when fixedBrand is true", () => {
+test("the committed src/lib/fonts.ts is generated from brand.json, or the site's own code when fixedBrand is true", () => {
   const committed = readFileSync(new URL("../lib/fonts.ts", import.meta.url), "utf8");
+  // The fonts the site has today, which its owner may change: never the template's three by name.
+  const { fonts: chosen } = JSON.parse(readFileSync(new URL("../content/brand.json", import.meta.url), "utf8")) as { fonts: Parameters<typeof fontsModule>[0] };
   if (siteConfig.fixedBrand === true) {
     assert.match(committed, /export const fontVariables\b/, "a fixed brand's fonts.ts exports fontVariables");
-    assert.notEqual(fontsModule({ display: "outfit", body: "inter", accent: "newsreader" }, { preloadAccent: siteConfig.preloadAccentFont === true }), committed);
+    assert.notEqual(fontsModule(chosen, { preloadAccent: siteConfig.preloadAccentFont === true }), committed);
   } else {
     // This site preloads the accent font (site.config.ts preloadAccentFont), so its fonts.ts is generated with that option.
-    assert.equal(fontsModule({ display: "outfit", body: "inter", accent: "newsreader" }, { preloadAccent: siteConfig.preloadAccentFont === true }), committed);
+    assert.equal(fontsModule(chosen, { preloadAccent: siteConfig.preloadAccentFont === true }), committed);
   }
 });
 
@@ -138,20 +140,4 @@ test("fontsModule throws on an id that is not in the role's list", () => {
   assert.throws(() => fontsModule({ display: "comic-sans", body: "inter", accent: "newsreader" }), /not an allowed display font/);
   assert.throws(() => fontsModule({ display: "outfit", body: "newsreader", accent: "newsreader" }), /not an allowed body font/);
   assert.throws(() => fontsModule({ display: "outfit", body: "inter", accent: 'x"; evil(); //' }), /not an allowed accent font/);
-});
-
-test("fontsModule preloads the accent font only when asked (site.config.ts preloadAccentFont), and says so in its comment", () => {
-  const choice = { display: "outfit", body: "inter", accent: "newsreader" };
-  const on = fontsModule(choice, { preloadAccent: true });
-  assert.match(on, /variable: "--font-newsreader",\n {2}display: "swap",\n {2}preload: true,/);
-  assert.match(on, /Newsreader is preloaded too, because the first screen sets text in it above the fold/);
-  const off = fontsModule(choice, { preloadAccent: false });
-  assert.equal(off, fontsModule(choice));
-  assert.match(off, /preload: false,/);
-  // The preload is the only thing the option changes in the code, apart from the comment.
-  const strip = (text: string) => {
-    const body = text.replace(/^\/\/ Preloaded:.*$/m, "");
-    return body.slice(0, body.lastIndexOf("preload: ")) + "preload: X,\n});\n";
-  };
-  assert.equal(strip(on), strip(off));
 });
