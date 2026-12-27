@@ -30,6 +30,7 @@ const FAILURES = {
   human: [403, "rejected", "I couldn't check that you're a person. Try again."],
   broken: [502, "failed", "Something went wrong on my end. Try again in a minute."],
   no_key: [401, "no_key", "That link doesn't open anything. It may have expired. Start again and your answers on this device come with you."],
+  sends_capped: [429, "rate_limited", "You've sent a few updates today. Your answers are saved. Send again tomorrow."],
   not_saved: [503, "failed", "Not saved yet. Your answers are still on this device."],
   not_sent_on: [502, "failed", "That didn't send. Your answers are safe. Try again in a minute."],
   send_first: [409, "not_sent", "Send your answers first, then add files."],

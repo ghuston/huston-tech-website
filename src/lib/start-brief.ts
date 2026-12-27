@@ -1,7 +1,8 @@
 /**
  * The design brief (spec section 10): plain text for an AI designer, made from the answers and the question data.
  * Pure, and it imports nothing but types. It expects a cleaned answer set (start-answers.ts). Everything the client
- * typed sits between quote marks, and every line after the first is indented, so none of it can pose as a heading.
+ * typed sits between quote marks, none of their own marks can close it, and every line after the first is indented, so
+ * none of it can pose as a heading or stand outside the quotes.
  */
 import type { StartAnswers, StartFile, StartFollow, StartQuestions, StartScreen, StartWho, BriefPart } from "./start-types.ts";
 
@@ -34,7 +35,10 @@ const VERDICTS = [
 type Picked = { pick?: string; picks?: string[]; own?: string; more?: Record<string, string | string[]> };
 type SiteAnswer = { verdict?: "like" | "no"; reasons?: string[]; note?: string };
 
-const quote = (value: string): string => `"${value.replace(/\n/g, "\n  ")}"`;
+/** Every mark that reads as a double quote. Each becomes one curly apostrophe, so the only double quotes are ours. */
+const QUOTE_MARKS = /["\u201c\u201d\u201e\u201f\u2033\u2036\u301d\u301e\u301f\uff02]/g;
+const BREAKS = /\r\n?|[\n\u000b\u000c\u0085\u2028\u2029]/g;
+const quote = (value: string): string => `"${value.replace(QUOTE_MARKS, "\u2019").replace(BREAKS, "\n  ")}"`;
 /** A label that is already a question needs no colon after it. */
 const headed = (label: string): string => (label.endsWith("?") ? label : `${label}:`);
 const quoted = (label: string, value: string): string => `${headed(label)}\n${quote(value)}`;

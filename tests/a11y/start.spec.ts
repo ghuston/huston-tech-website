@@ -49,7 +49,7 @@ async function mock(page: Page, api: Api = {}): Promise<Call[]> {
     const key = api.key === undefined ? KEY : api.key;
     if (path === "begin") return answer(route, { ok: true, key, emailed: true });
     if (path === "save") return answer(route, { ok: true, updatedAt: new Date().toISOString() });
-    if (path === "send") return answer(route, { ok: true, event: "Submitted", filesOffered: key !== null });
+    if (path === "send") return answer(route, { ok: true, event: "Submitted", filesOffered: key !== null, updatedAt: key === null ? "" : new Date().toISOString() });
     if (path === "entry") return answer(route, api.entry?.body ?? DEAD_KEY, api.entry?.status ?? 401);
     if (path === "file") {
       const name = decodeURIComponent(headers["x-file-name"] ?? "");

@@ -17,6 +17,8 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  Date.now = realNow;
+  ahead = 0;
   world.restore();
   // No log line may hold a key, its hash, an address, the caller's IP, a secret or anything the client typed.
   const forbidden = [...keys, ...keys.map(hashOf), WHO.email, WHO.business, WHO.firstName, SECRET_WORDS, IP, "re_test", "turnstile-test-secret"];
@@ -25,6 +27,13 @@ afterEach(() => {
 
 const hashOf = (key: string): string => createHash("sha256").update(key).digest("hex");
 const send = (request: Request) => worker.fetch(request, world.env);
+/** Moves the clock the send cap reads; put back after each test. */
+const realNow = Date.now;
+let ahead = 0;
+const pass = (seconds: number) => {
+  ahead += seconds * 1000;
+  Date.now = () => realNow() + ahead;
+};
 const beginBody = { ...WHO, turnstileToken: "tok" };
 const answers = { do: SECRET_WORDS, site: { pick: "yes", more: { url: "acme.example" } }, facts: { fields: { phone: "555-0100" } } };
 const sendBody = { version: 3, answers, who: WHO };
@@ -180,6 +189,20 @@ Huston Logic
     for (const key of world.kv.data.keys()) assert.ok(!key.toLowerCase().includes("example.org"));
   });
 
+  test("one Gmail inbox is one address, however its dots and domain are written", async () => {
+    const results: boolean[] = [];
+    for (const email of ["janedoe@gmail.com", "jane.doe@gmail.com", "J.a.n.e.doe+x@googlemail.com", "jan.edoe@GoogleMail.com"]) {
+      const answer = await json(await send(call("/api/start/begin", { body: { ...beginBody, email } })));
+      keys.push(answer.key);
+      results.push(answer.emailed);
+    }
+    assert.deepEqual(results, [true, true, true, false]);
+    // Elsewhere a dot is part of the address.
+    const other = await json(await send(call("/api/start/begin", { body: { ...beginBody, email: "a.da@example.org" } })));
+    keys.push(other.key);
+    assert.equal(other.emailed, true);
+  });
+
   test("when the email count cannot be written, no email is sent", async () => {
     world.kv.failPuts = ["intake:mail:"];
     const answer = await json(await send(call("/api/start/begin", { body: beginBody })));
@@ -264,7 +287,7 @@ describe("send", () => {
   test("appends the eleven columns, emails Grant the brief and marks the entry sent", async () => {
     const key = await begin();
     const answer = await json(await send(call("/api/start/send", { key, body: sendBody })));
-    assert.deepEqual(answer, { ok: true, event: "Submitted", filesOffered: true });
+    assert.deepEqual(answer, { ok: true, event: "Submitted", filesOffered: true, updatedAt: world.kv.entry().updatedAt });
     const [{ tab, row }] = world.rows();
     assert.equal(tab, "Questionnaires");
     assert.equal(row.length, 11);
@@ -286,6 +309,7 @@ describe("send", () => {
   test("a second send is an update, with its own row", async () => {
     const key = await begin();
     await send(call("/api/start/send", { key, body: sendBody }));
+    pass(31);
     const answer = await json(await send(call("/api/start/send", { key, body: sendBody })));
     assert.equal(answer.event, "Updated");
     assert.deepEqual(world.rows().map((r) => r.row[1]), ["Submitted", "Updated"]);
@@ -342,14 +366,63 @@ describe("send", () => {
 
   test("retries the entry once, so files can be added after a quick second write", async () => {
     const key = await begin();
-    world.kv.failPuts = ["intake:"];
+    world.kv.failPuts = ["intake:sent:"];
     const answer = await json(await send(call("/api/start/send", { key, body: sendBody })));
     assert.equal(answer.filesOffered, true);
     assert.equal(world.kv.entry().sent.length, 1);
-    world.kv.failPuts = ["intake:", "intake:"];
+    pass(31);
+    world.kv.failPuts = [`intake:sent:`, `intake:sent:`];
     const again = await json(await send(call("/api/start/send", { key, body: sendBody })));
     assert.equal(again.ok, true, "the note went through, so it is a success");
     assert.equal(again.filesOffered, false);
+  });
+
+  test("an entry that could not be written gets no stamp, so the browser saves it again", async () => {
+    const key = await begin();
+    world.kv.failPuts = [`intake:${hashOf(key)}`, `intake:${hashOf(key)}`];
+    const answer = await json(await send(call("/api/start/send", { key, body: sendBody })));
+    assert.deepEqual([answer.ok, answer.updatedAt], [true, ""]);
+  });
+
+  const CAPPED = "You've sent a few updates today. Your answers are saved. Send again tomorrow.";
+  const note = (key: string, words = SECRET_WORDS) => send(call("/api/start/send", { key, body: { ...sendBody, answers: { ...answers, do: words } } }));
+
+  test("not more often than one send in 30 seconds; the answers are saved all the same", async () => {
+    const key = await begin();
+    assert.equal((await note(key)).status, 200);
+    pass(29);
+    const response = await note(key, "Newer words.");
+    assert.equal(response.status, 429);
+    assert.equal((await json(response)).message, CAPPED);
+    assert.equal(world.emails().length, 1, "the first send only");
+    assert.equal(world.rows().length, 1);
+    assert.equal(world.kv.entry().answers.do, "Newer words.");
+    pass(2);
+    assert.equal((await note(key)).status, 200);
+  });
+
+  test("at most six sends in any 24 hours", async () => {
+    const key = await begin();
+    for (let i = 0; i < 6; i++) {
+      assert.equal((await note(key)).status, 200, String(i));
+      pass(31);
+    }
+    assert.equal((await note(key)).status, 429);
+    assert.equal(world.rows().length, 6);
+    pass(86_400);
+    assert.equal((await note(key)).status, 200);
+  });
+
+  test("a send that reached nobody does not count, and a count that cannot be written sends nothing", async () => {
+    const key = await begin();
+    world.answers = { ...world.answers, sheets: 400, email: 400 };
+    assert.equal((await note(key)).status, 502);
+    world.answers = { ...world.answers, sheets: 200, email: 200 };
+    assert.equal((await note(key)).status, 200);
+    pass(31);
+    world.kv.failPuts = ["intake:sends:"];
+    assert.equal((await note(key)).status, 429);
+    assert.equal(world.rows().length, 2);
   });
 });
 
@@ -376,7 +449,7 @@ describe("a preview: nothing stored", () => {
 
   test("send takes a fresh Turnstile token, and writes the preview tab and a marked note", async () => {
     const answer = await json(await send(at("/api/start/send", { ...sendBody, turnstileToken: "tok" })));
-    assert.deepEqual(answer, { ok: true, event: "Submitted", filesOffered: false });
+    assert.deepEqual(answer, { ok: true, event: "Submitted", filesOffered: false, updatedAt: "" });
     assert.equal(world.rows()[0].tab, "Questionnaires preview");
     assert.equal(world.rows()[0].row[10], "preview");
     assert.equal(world.emails()[0].subject, "[Preview] Questionnaire: Acme Roofing");

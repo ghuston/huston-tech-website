@@ -114,6 +114,18 @@ describe("cleanAnswers", () => {
   });
 });
 
+describe("a follow box whose pick is gone", () => {
+  test("is not an answer: the cleaner drops it, and drops the screen when nothing else is left", () => {
+    assert.deepEqual(cleanAnswers(questions, { site: { pick: "no", more: { url: "old.example", bugs: ["slow"] } } }), { site: { pick: "no", more: { bugs: ["slow"] } } });
+    assert.deepEqual(cleanAnswers(questions, { site: { more: { url: "old.example" } } }), {});
+  });
+
+  test("half of a two-part character never survives, in an answer or a welcome box", () => {
+    assert.deepEqual(cleanAnswers(questions, { short: "a\ud83dz\udc00" }), { short: "az" });
+    assert.equal(cleanWho({ business: "Acme\ud800 Co" }).business, "Acme Co");
+  });
+});
+
 describe("the four needed, and who", () => {
   const who = { business: "Acme", firstName: "Ada", email: "ada@example.org" };
 

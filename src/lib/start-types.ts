@@ -124,6 +124,7 @@ export type StartEntryAnswer = { ok: true } & StartEntryView;
 export type StartSaveBody = { version: number; answers: StartAnswers; who?: Partial<StartWho> };
 export type StartSaveAnswer = { ok: true; updatedAt: string };
 export type StartSendBody = StartSaveBody & { who: StartWho; turnstileToken?: string };
-export type StartSendAnswer = { ok: true; event: "Submitted" | "Updated"; filesOffered: boolean };
+/** `updatedAt` is the stored entry's new stamp, "" when nothing was stored. */
+export type StartSendAnswer = { ok: true; event: "Submitted" | "Updated"; filesOffered: boolean; updatedAt: string };
 export type StartFileAnswer = { ok: true; file: StartFile };
 export type StartFilesDoneAnswer = { ok: true; reported: number };

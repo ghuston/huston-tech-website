@@ -9,7 +9,7 @@ import { readBytes } from "./read-body.ts";
 import type { StartEnv } from "./site-start-env.ts";
 import { fail, json } from "./site-start-http.ts";
 import { filesNote, FROM, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
-import { countFile, filesToday, readEntry, writeEntry, writeReported, type Entry } from "./site-start-store.ts";
+import { readEntry, writeEntry, writeReported, type Entry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
 import { detectKind } from "./uploads/kinds.ts";
 import { cleanLabel } from "./uploads/names.ts";
@@ -18,6 +18,17 @@ import { checkPdf } from "./uploads/pdf.ts";
 export const FILE_PREFIX = "start/";
 /** The room a request has above the largest file, so a file just over is told so plainly. */
 const BODY_SLACK = 1024;
+/**
+ * The PDF scan's work grows with its names, and a stranger can make a file that is nothing but them. Far above what a
+ * real 15 MB PDF holds (its picture data gives about one stray slash in 256 bytes).
+ */
+const MAX_PDF_NAMES = 500_000;
+
+function tooManyNames(bytes: Uint8Array): boolean {
+  let names = 0;
+  for (let i = 0; i < bytes.length; i++) if (bytes[i] === 0x2f && ++names > MAX_PDF_NAMES) return true;
+  return false;
+}
 
 const decoded = (value: string | undefined): string => {
   try {
@@ -70,6 +81,21 @@ export interface Stored {
   entry: Entry;
 }
 
+/**
+ * What the bucket holds now: one client's files, and how many the whole site has taken today. The bucket is the record,
+ * so no counter can fall behind it.
+ */
+async function holding(bucket: R2Bucket, hash: string): Promise<{ files: number; bytes: number; today: number }> {
+  const all = await listObjects(bucket, FILE_PREFIX);
+  const mine = all.filter((object) => object.key.startsWith(`${FILE_PREFIX}${hash}/`));
+  const day = new Date(Date.now()).toISOString().slice(0, 10);
+  return {
+    files: mine.length,
+    bytes: mine.reduce((sum, object) => sum + object.size, 0),
+    today: all.filter((object) => fileOf(object).at.startsWith(day)).length,
+  };
+}
+
 export async function addFile(request: Request, { kv, bucket, hash, entry }: Stored): Promise<Response> {
   if (entry.sent.length === 0) return fail("send_first");
   const limit = START_FILE_LIMITS.fileBytes;
@@ -78,15 +104,14 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
   if (body === null || body.length > limit) return fail("file_too_big");
 
   const found = detectKind(body);
-  if ("refused" in found || (found.kind === "pdf" && !checkPdf(body, limit).ok)) {
+  if ("refused" in found || (found.kind === "pdf" && (tooManyNames(body) || !checkPdf(body, limit).ok))) {
     log("start_file_refused");
     return fail("kind");
   }
 
-  const files = await listFiles(bucket, hash);
-  const today = await filesToday(kv);
-  const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
-  if (files.length >= START_FILE_LIMITS.filesPerClient || bytes + body.length > START_FILE_LIMITS.bytesPerClient || today >= START_FILE_LIMITS.filesPerDay) {
+  const { filesPerClient, bytesPerClient, filesPerDay } = START_FILE_LIMITS;
+  const before = await holding(bucket, hash);
+  if (before.files >= filesPerClient || before.bytes + body.length > bytesPerClient || before.today >= filesPerDay) {
     log("start_file_full");
     return fail("full");
   }
@@ -97,17 +122,25 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
     name: cleanLabel(given, found.kind === "pdf" ? "pdf" : "photo"),
     kind: found.kind,
     bytes: body.length,
-    at: new Date().toISOString(),
+    at: new Date(Date.now()).toISOString(),
   };
+  const path = `${FILE_PREFIX}${hash}/${file.id}`;
   try {
-    await bucket.put(`${FILE_PREFIX}${hash}/${file.id}`, body, {
+    await bucket.put(path, body, {
       customMetadata: { business: encodeURIComponent(entry.business), name: encodeURIComponent(file.name), kind: file.kind, bytes: String(file.bytes), at: file.at },
     });
+    // Counted again with this one in: uploads sent side by side all pass the check above. The one that looks last sees
+    // every other, so a cap can refuse one too many but never takes one over.
+    const after = await holding(bucket, hash);
+    if (after.files > filesPerClient || after.bytes > bytesPerClient || after.today > filesPerDay) {
+      await bucket.delete(path);
+      log("start_file_full");
+      return fail("full");
+    }
   } catch {
     log("start_file_failed");
     return fail("file_failed");
   }
-  await countFile(kv, today);
   // Renews the entry's 180 days. Read again first: the upload took time, and a save may have landed. A failed write loses
   // nothing, since the bucket is the record.
   const fresh = await readEntry(kv, hash);

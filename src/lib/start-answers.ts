@@ -10,8 +10,9 @@ const NOTE_BREAKS = 5;
 
 // One plain address: no display name, list or quoting, which would slip past the per-address cap on link emails.
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
-// C0 (but tab and newline, handled apart), DEL, C1 and the marks that reorder text on screen.
-const UNSEEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+// C0 (but tab and newline, handled apart), DEL, C1, the marks that reorder text on screen, and half of a two-part
+// character, which a browser can send and which cannot be written into a file's details.
+const UNSEEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Cs}]/gu;
 
 /** The first `cap` characters, never ending in half of a two-part character. */
 function cut(value: string, cap: number): string {
@@ -99,7 +100,7 @@ function cleanOne(screen: StartScreen, raw: unknown): StartAnswer | undefined {
           if (word && picks.length < (screen.max ?? Infinity)) out.own = word;
         }
       }
-      const more = follows(screen.follows, given.more);
+      const more = follows(screen.follows?.filter((follow) => followShown(follow, out)), given.more);
       if (filled(more)) out.more = more;
       return filled(out) ? out : undefined;
     }

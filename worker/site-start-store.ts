@@ -8,6 +8,9 @@ import { log } from "./env.ts";
 /** An entry lives this long after its last save, send or file. */
 const ENTRY_TTL = 180 * 86_400;
 const COUNTER_TTL = 2 * 86_400;
+/** One questionnaire can send this often in any 24 hours (the first and five updates), and this far apart. */
+const SENDS_PER_DAY = 6;
+const SEND_GAP_MS = 30_000;
 /** Link emails one address can get in a day, so the form cannot flood an inbox. */
 const MAILS_PER_DAY = 3;
 
@@ -28,7 +31,8 @@ export interface StoredEntry {
 
 /**
  * The entry with its two marks, each under a key of its own with one writer: `intake:sent:<hash>` (only send) and
- * `intake:reported:<hash>` (only the file report). The files themselves are recorded by the bucket alone.
+ * `intake:reported:<hash>` (only the file report). The files themselves are recorded by the bucket alone. Send also
+ * keeps `intake:sends:<hash>`, the times it has sent in the last day, for its cap.
  */
 export interface Entry extends StoredEntry {
   sent: string[];
@@ -112,8 +116,9 @@ const today = (): string => new Date(Date.now()).toISOString().slice(0, 10);
  * written: an uncounted email is not sent.
  */
 export async function takeMailSlot(kv: KVNamespace, email: string): Promise<boolean> {
-  // A "+tag" reaches the same inbox, so it counts as the same address.
-  const inbox = email.trim().toLowerCase().replace(/\+[^@]*@/, "@");
+  // A "+tag" reaches the same inbox, so it counts as the same address. Gmail also ignores dots, and has two domains.
+  const tagless = email.trim().toLowerCase().replace(/\+[^@]*@/, "@");
+  const inbox = tagless.replace(/^([^@]*)@(?:gmail|googlemail)\.com$/, (_, name: string) => `${name.replaceAll(".", "")}@gmail.com`);
   const key = `intake:mail:${await sha256(inbox)}:${today()}`;
   const used = Number((await kv.get(key)) ?? "0");
   if (used >= MAILS_PER_DAY) return false;
@@ -126,15 +131,23 @@ export async function takeMailSlot(kv: KVNamespace, email: string): Promise<bool
   }
 }
 
-/** Files the whole site has taken today. A soft count: KV has no atomic increment. */
-export async function filesToday(kv: KVNamespace): Promise<number> {
-  return Number((await kv.get(`intake:day:${today()}`)) ?? "0");
+const sendsKey = (hash: string): string => `intake:sends:${hash}`;
+const recentSends = async (kv: KVNamespace, hash: string): Promise<string[]> =>
+  (await readList(kv, sendsKey(hash))).filter((at) => Date.now() - Date.parse(at) < 86_400_000);
+
+/**
+ * Takes one of a questionnaire's sends, before anything goes out, and returns its mark. Null when they are used up, the
+ * last one was too recent, or the count cannot be written: an uncounted send is not made.
+ */
+export async function takeSendSlot(kv: KVNamespace, hash: string): Promise<string | null> {
+  const recent = await recentSends(kv, hash);
+  const last = Date.parse(recent[recent.length - 1] ?? "");
+  if (recent.length >= SENDS_PER_DAY || Date.now() - last < SEND_GAP_MS) return null;
+  const mark = new Date(Date.now()).toISOString();
+  return (await write(kv, sendsKey(hash), [...recent, mark], COUNTER_TTL, false)) ? mark : null;
 }
 
-export async function countFile(kv: KVNamespace, before: number): Promise<void> {
-  try {
-    await kv.put(`intake:day:${today()}`, String(before + 1), { expirationTtl: COUNTER_TTL });
-  } catch {
-    log("start_kv_write_failed", { attempt: 1 });
-  }
+/** Gives a send back when it reached nobody, so trying again is not counted against the client. */
+export async function returnSendSlot(kv: KVNamespace, hash: string, mark: string): Promise<void> {
+  await write(kv, sendsKey(hash), (await recentSends(kv, hash)).filter((at) => at !== mark), COUNTER_TTL, true);
 }

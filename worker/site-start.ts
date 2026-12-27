@@ -26,7 +26,7 @@ import type { StartEnv } from "./site-start-env.ts";
 import { addFile, filesDone, listFiles, reportMissed } from "./site-start-files.ts";
 import { fail, json } from "./site-start-http.ts";
 import { FROM, linkEmail, sendNote, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
-import { looksLikeKey, markSent, newKey, readEntry, sha256, takeMailSlot, writeEntry, type Entry, type StoredEntry } from "./site-start-store.ts";
+import { looksLikeKey, markSent, newKey, readEntry, returnSendSlot, sha256, takeMailSlot, takeSendSlot, writeEntry, type Entry, type StoredEntry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
 import { verifyTurnstile } from "./turnstile.ts";
 
@@ -236,6 +236,18 @@ async function send(ctx: Context): Promise<Response> {
   const at = new Date().toISOString();
   const answered = version(body.version, questions);
 
+  // A key opens this route without a fresh human check, so each questionnaire has so many sends: they spend Grant's
+  // inbox, the Sheet and the email service the contact form shares. Over the cap the answers are still kept.
+  let slot: string | null = null;
+  if (found) {
+    slot = await takeSendSlot(found.kv, found.hash);
+    if (!slot) {
+      log("start_send_capped");
+      const kept = await writeEntry(found.kv, found.hash, { ...found.entry, ...who, version: answered, answers, updatedAt: at }, { retry: true });
+      return fail(kept ? "sends_capped" : "not_saved");
+    }
+  }
+
   if (mode === "development") log("start_dry_run");
   else {
     const row = sheetRow({ at, event, who, questions, answers, brief, version: answered, mode });
@@ -244,19 +256,22 @@ async function send(ctx: Context): Promise<Response> {
     const notified = await sendEmail(env.RESEND_API_KEY, note, `start-${crypto.randomUUID()}-send`, "start_send");
     if (!saved && !notified) {
       log("start_capture_failed");
+      if (found && slot) await returnSendSlot(found.kv, found.hash, slot);
       return fail("not_sent_on");
     }
     if (!notified) log("start_notify_failed");
   }
 
   let stored = false;
+  let updatedAt = "";
   if (found) {
     // The mark first: it is what lets files in.
     stored = await markSent(found.kv, found.hash, at);
-    await writeEntry(found.kv, found.hash, { ...found.entry, ...who, version: answered, answers, updatedAt: at }, { retry: true });
+    const kept = await writeEntry(found.kv, found.hash, { ...found.entry, ...who, version: answered, answers, updatedAt: at }, { retry: true });
+    if (kept) updatedAt = at;
   }
   // Files are offered only where there is a bucket and the entry says it was sent, since the file route checks that.
-  return json(200, { ok: true, event, filesOffered: stored && Boolean(env.UPLOADS) } satisfies StartSendAnswer);
+  return json(200, { ok: true, event, filesOffered: stored && Boolean(env.UPLOADS), updatedAt } satisfies StartSendAnswer);
 }
 
 /** The two file routes: there is nowhere to put a file without both the namespace and the bucket. */

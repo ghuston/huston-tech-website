@@ -105,7 +105,7 @@ test("a whole visit: begin, open, save as they go, send, add a file, open again"
     let answers: StartAnswers = {};
     for (answers of steps) shaped(await api.save(key, { version: startQuestions.version, answers, who: WHO }), "updatedAt");
 
-    const sent = shaped(await api.send(key, { version: startQuestions.version, answers, who: WHO }), "event", "filesOffered");
+    const sent = shaped(await api.send(key, { version: startQuestions.version, answers, who: WHO }), "event", "filesOffered", "updatedAt");
     assert.deepEqual([sent.event, sent.filesOffered], ["Submitted", true]);
 
     const added = shaped(await api.sendFile(key, new File([PNG], "logo mark é.png", { type: "image/png" })), "file");
@@ -132,7 +132,7 @@ test("a preview keeps nothing, and its send needs a fresh token", () =>
     assert.equal(shaped(await api.begin(WHO, "token", ""), "key", "emailed").key, null);
     const body = { version: startQuestions.version, answers: { what: "Roofs." }, who: WHO };
     assert.equal((await api.send(null, body)).ok, false);
-    assert.equal(shaped(await api.send(null, { ...body, turnstileToken: "token" }), "event", "filesOffered").filesOffered, false);
+    assert.equal(shaped(await api.send(null, { ...body, turnstileToken: "token" }), "event", "filesOffered", "updatedAt").filesOffered, false);
   }));
 
 test("a refusal reaches the page as its status and the Worker's line", () =>
@@ -150,6 +150,6 @@ test("a refusal reaches the page as its status and the Worker's line", () =>
 test("the brief gives the sample sites in full, on the site's own address whatever the request's", () =>
   visit("https://huston-site.example.workers.dev", async (world) => {
     const key = shaped(await api.begin(WHO, "token", ""), "key", "emailed").key as string;
-    shaped(await api.send(key, { version: startQuestions.version, answers: { what: "Roofs.", samples: { bakery: { verdict: "like" } } }, who: WHO }), "event", "filesOffered");
+    shaped(await api.send(key, { version: startQuestions.version, answers: { what: "Roofs.", samples: { bakery: { verdict: "like" } } }, who: WHO }), "event", "filesOffered", "updatedAt");
     assert.match(world.rows()[0]?.row[7] ?? "", /, https:\/\/hustonlogic\.com\/demos\/bakery\n/);
   }));

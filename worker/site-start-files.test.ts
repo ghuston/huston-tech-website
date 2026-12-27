@@ -86,6 +86,20 @@ describe("adding a file", () => {
     assert.equal(stored().length, 0);
   });
 
+  test("refuses a PDF with more names than a real one could hold", async () => {
+    const flood = new TextEncoder().encode(`%PDF-1.4\n${"/".repeat(600_000)}\n%%EOF\n`);
+    const response = await upload(flood, "flood.pdf");
+    assert.equal(response.status, 400);
+    assert.equal((await json(response)).message, REFUSED);
+    assert.equal((await upload(pdf("/a".repeat(1000)), "busy.pdf")).status, 200);
+  });
+
+  test("a name cut at 80 characters never splits one, and the file is kept", async () => {
+    const response = await upload(PNG, `${"a".repeat(79)}\u{1F600}.png`);
+    assert.equal(response.status, 200);
+    assert.equal((await json(response)).file.name, "a".repeat(79));
+  });
+
   test("refuses a file over 15 MB, by its declared length or its bytes", async () => {
     const big = bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes + 1);
     const response = await upload(big, "big.jpg");
@@ -118,20 +132,31 @@ describe("adding a file", () => {
     assert.equal((await upload(PNG)).status, 409);
   });
 
-  test("stops at 200 files a day for the whole site", async () => {
-    await world.kv.put("intake:day:2027-01-01", "200");
-    const realNow = Date.now;
-    Date.now = () => world.kv.now;
-    try {
-      const response = await upload(PNG);
-      assert.equal(response.status, 409);
-      assert.equal((await json(response)).message, FULL);
-      world.kv.now += 86_400_000;
-      assert.equal((await upload(PNG)).status, 200);
-      assert.equal(world.kv.data.get("intake:day:2027-01-02")?.value, "1");
-    } finally {
-      Date.now = realNow;
-    }
+  const hashNow = () => [...world.kv.data.keys()].find((k) => /^intake:[0-9a-f]{64}$/.test(k))!.slice(7);
+  const seed = async (prefix: string, count: number, at = new Date().toISOString()) => {
+    for (let i = 0; i < count; i++) await world.r2.bucket.put(`${prefix}seed${String(i).padStart(4, "0")}`, new Uint8Array(1), { customMetadata: { at } });
+  };
+  /** Both uploads pass the check made before the put, so only the one made after it can hold the cap. */
+  const race = () => Promise.all([upload(PNG, "a.png"), upload(PNG, "b.png")]);
+
+  test("two uploads racing at the 20-file cap cannot both get past it", async () => {
+    await seed(`start/${hashNow()}/`, 19);
+    const answers = await race();
+    assert.ok(stored().length <= 20, String(stored().length));
+    for (const response of answers.filter((r) => r.status !== 200)) assert.equal((await json(response)).message, FULL);
+    assert.ok(answers.some((r) => r.status === 409));
+  });
+
+  test("stops at 200 files a day for the whole site, counted in the bucket, racing or not", async () => {
+    await seed("start/someone-else/", 199);
+    await seed("start/yesterday/", 5, "2000-01-01T00:00:00.000Z");
+    const answers = await race();
+    assert.ok(stored().length <= 205, String(stored().length));
+    assert.ok(answers.some((r) => r.status === 409));
+    await seed("start/more/", 200);
+    const response = await upload(PNG);
+    assert.equal(response.status, 409);
+    assert.equal((await json(response)).message, FULL);
   });
 
   test("only after Send", async () => {
@@ -194,6 +219,7 @@ describe("files-done", () => {
   test("a send after files lists their names in the brief", async () => {
     await upload(PNG, "logo.png");
     world.calls.length = 0;
+    world.kv.data.delete([...world.kv.data.keys()].find((k) => k.startsWith("intake:sends:")) ?? "");
     await send(call("/api/start/send", { key, body: { version: 3, answers: { do: "Roofs" }, who: WHO } }));
     assert.match(world.rows()[0].row[7], /Files added so far:\n"logo\.png"/);
   });
