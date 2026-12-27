@@ -218,8 +218,8 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 
 ## New, needs Grant's eye: the review fixes
 
-- "You've sent a few updates today. Your answers are saved. Send again tomorrow." (after six sends in 24 hours, or two
-  within 30 seconds)
+- "You've sent a few updates today. Your answers are saved. Send again tomorrow." (after six sends in 24 hours)
+- "That was quick. Give it half a minute, then send again." (a second Send within 30 seconds; the answers are saved)
 - "Choosing one moves you to the next question." (read aloud only, on the this-or-that and love-it cards)
 - While files are on their way, the "Add files" button reads "Sending…".
 - At a full set of word chips, the "Your own word" box cannot be typed in, and reads out "That's {max}. Tap one off to swap."

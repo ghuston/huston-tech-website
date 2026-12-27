@@ -237,14 +237,16 @@ async function send(ctx: Context): Promise<Response> {
   const answered = version(body.version, questions);
 
   // A key opens this route without a fresh human check, so each questionnaire has so many sends: they spend Grant's
-  // inbox, the Sheet and the email service the contact form shares. Over the cap the answers are still kept.
+  // inbox, the Sheet and the email service the contact form shares. A refused send still keeps the answers.
   let slot: string | null = null;
   if (found) {
-    slot = await takeSendSlot(found.kv, found.hash);
-    if (!slot) {
+    const taken = await takeSendSlot(found.kv, found.hash);
+    if ("mark" in taken) slot = taken.mark;
+    else {
       log("start_send_capped");
       const kept = await writeEntry(found.kv, found.hash, { ...found.entry, ...who, version: answered, answers, updatedAt: at }, { retry: true });
-      return fail(kept ? "sends_capped" : "not_saved");
+      if (!kept) return fail("not_saved");
+      return fail(taken.refused === "capped" ? "sends_capped" : "sends_too_soon", { updatedAt: at });
     }
   }
 

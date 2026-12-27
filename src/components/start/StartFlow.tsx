@@ -15,7 +15,7 @@ import { ChapterMark } from "./art/ChapterMark";
 import { emptyDraft, keyFromHash, loadDraft, showKeyInAddress, type Draft } from "./draft";
 import { FilesOffer, useUploads } from "./Files";
 import { ChapterList, Progress } from "./Progress";
-import { canReturnToReview, mergeEntry } from "./resume";
+import { canReturnToReview, mergeEntry, taken } from "./resume";
 import { Review } from "./Review";
 import { ScreenBody } from "./Screen";
 import { Button, focusNext, LinkButton, Tag } from "./ui";
@@ -200,18 +200,17 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       return setProblem({ id: "start-notice" });
     }
     if (!answer?.ok) {
+      // Refused for now, but the answers were stored.
+      if (answer?.updatedAt) change(taken(current.current, updatedAt, answer.updatedAt));
       setFailure(answer?.message ?? startUi.review.failed);
       return setProblem({ id: "start-failure" });
     }
     // Anything typed while the Send was on its way has not been sent, and stays to be saved. So does everything when
     // the Worker could not keep it (no stamp came back).
-    const unchanged = current.current.updatedAt === updatedAt;
-    const stamp = answer.updatedAt;
     change({
       sent: [...current.current.sent, new Date().toISOString()],
       filesOffered: answer.filesOffered,
-      ...(stamp ? { base: stamp } : {}),
-      ...(unchanged && (stamp || !key) ? { dirty: false, updatedAt: stamp || updatedAt } : {}),
+      ...(answer.updatedAt ? taken(current.current, updatedAt, answer.updatedAt) : !key && current.current.updatedAt === updatedAt ? { dirty: false } : {}),
     });
     go("thanks");
   }

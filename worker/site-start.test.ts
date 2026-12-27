@@ -385,6 +385,7 @@ describe("send", () => {
   });
 
   const CAPPED = "You've sent a few updates today. Your answers are saved. Send again tomorrow.";
+  const TOO_SOON = "That was quick. Give it half a minute, then send again.";
   const note = (key: string, words = SECRET_WORDS) => send(call("/api/start/send", { key, body: { ...sendBody, answers: { ...answers, do: words } } }));
 
   test("not more often than one send in 30 seconds; the answers are saved all the same", async () => {
@@ -393,7 +394,9 @@ describe("send", () => {
     pass(29);
     const response = await note(key, "Newer words.");
     assert.equal(response.status, 429);
-    assert.equal((await json(response)).message, CAPPED);
+    const refused = await json(response);
+    assert.equal(refused.message, TOO_SOON);
+    assert.equal(refused.updatedAt, world.kv.entry().updatedAt, "the browser learns which copy its answers are now");
     assert.equal(world.emails().length, 1, "the first send only");
     assert.equal(world.rows().length, 1);
     assert.equal(world.kv.entry().answers.do, "Newer words.");
@@ -407,7 +410,10 @@ describe("send", () => {
       assert.equal((await note(key)).status, 200, String(i));
       pass(31);
     }
-    assert.equal((await note(key)).status, 429);
+    const response = await note(key, "The seventh.");
+    assert.equal(response.status, 429);
+    assert.equal((await json(response)).message, CAPPED);
+    assert.equal(world.kv.entry().answers.do, "The seventh.");
     assert.equal(world.rows().length, 6);
     pass(86_400);
     assert.equal((await note(key)).status, 200);
@@ -421,8 +427,24 @@ describe("send", () => {
     assert.equal((await note(key)).status, 200);
     pass(31);
     world.kv.failPuts = ["intake:sends:"];
-    assert.equal((await note(key)).status, 429);
+    const uncounted = await note(key);
+    assert.equal(uncounted.status, 429);
+    assert.equal((await json(uncounted)).message, TOO_SOON, "not the day's cap, so not tomorrow");
     assert.equal(world.rows().length, 2);
+  });
+
+  test("the day's cap slides: the sixth-oldest send leaving the 24 hours makes room for one more", async () => {
+    const key = await begin();
+    for (let i = 0; i < 6; i++) {
+      assert.equal((await note(key)).status, 200, String(i));
+      pass(3600);
+    }
+    pass(86_400 - 6 * 3600 - 60);
+    assert.equal((await json(await note(key))).message, CAPPED);
+    pass(120);
+    assert.equal((await note(key)).status, 200);
+    pass(60);
+    assert.equal((await json(await note(key))).message, CAPPED);
   });
 });
 

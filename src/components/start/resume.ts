@@ -35,6 +35,12 @@ export function mergeEntry(entry: StartEntryView, key: string, same: Draft | nul
   };
 }
 
+/**
+ * The Worker has stored the answers this device had at `carried`, under `stamp`. Anything typed since stays unsaved, on
+ * top of that copy.
+ */
+export const taken = (now: Draft, carried: string, stamp: string): Partial<Draft> => ({ base: stamp, ...(now.updatedAt === carried ? { dirty: false, updatedAt: stamp } : {}) });
+
 /** A move to or from the review: from then on every screen offers the way back to it. */
 export const seenAfterMove = (draft: Draft, to: string): boolean => draft.seenReview || draft.at === "review" || to === "review";
 

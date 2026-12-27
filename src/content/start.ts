@@ -553,6 +553,9 @@ export const startUi = {
     update: "Send an update",
     sending: "Sending…",
     failed: "That didn't send. Your answers are safe. Try again in a minute.",
+    /** The Worker's two answers to a send it will not make yet. */
+    cappedToday: "You've sent a few updates today. Your answers are saved. Send again tomorrow.",
+    tooSoon: "That was quick. Give it half a minute, then send again.",
     pairs: "This or that",
   },
   thanks: {

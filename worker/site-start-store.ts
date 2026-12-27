@@ -136,15 +136,16 @@ const recentSends = async (kv: KVNamespace, hash: string): Promise<string[]> =>
   (await readList(kv, sendsKey(hash))).filter((at) => Date.now() - Date.parse(at) < 86_400_000);
 
 /**
- * Takes one of a questionnaire's sends, before anything goes out, and returns its mark. Null when they are used up, the
- * last one was too recent, or the count cannot be written: an uncounted send is not made.
+ * Takes one of a questionnaire's sends, before anything goes out, and returns its mark. Refused when they are used up,
+ * or for half a minute when the last one was too recent or the count cannot be written: an uncounted send is not made.
  */
-export async function takeSendSlot(kv: KVNamespace, hash: string): Promise<string | null> {
+export async function takeSendSlot(kv: KVNamespace, hash: string): Promise<{ mark: string } | { refused: "capped" | "too_soon" }> {
   const recent = await recentSends(kv, hash);
   const last = Date.parse(recent[recent.length - 1] ?? "");
-  if (recent.length >= SENDS_PER_DAY || Date.now() - last < SEND_GAP_MS) return null;
+  if (recent.length >= SENDS_PER_DAY) return { refused: "capped" };
+  if (Date.now() - last < SEND_GAP_MS) return { refused: "too_soon" };
   const mark = new Date(Date.now()).toISOString();
-  return (await write(kv, sendsKey(hash), [...recent, mark], COUNTER_TTL, false)) ? mark : null;
+  return (await write(kv, sendsKey(hash), [...recent, mark], COUNTER_TTL, false)) ? { mark } : { refused: "too_soon" };
 }
 
 /** Gives a send back when it reached nobody, so trying again is not counted against the client. */

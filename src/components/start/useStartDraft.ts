@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { startQuestions } from "@/content/start";
 import * as api from "./api";
 import { emptyDraft, storeDraft, type Draft } from "./draft";
-import { seenAfterMove } from "./resume";
+import { seenAfterMove, taken } from "./resume";
 
 /** Quick taps are gathered: the store takes one write a second for a key, and the route 40 a minute. */
 const GAP_MS = 1500;
@@ -63,8 +63,7 @@ export function useStartDraft(onDeadKey: () => void) {
       const answer = await api.save(now.key, { version: startQuestions.version, answers: now.answers, who: now.who });
       inflight.current = false;
       if (answer.ok) {
-        const unchanged = current.current.updatedAt === stamp;
-        change({ base: answer.updatedAt, ...(unchanged ? { dirty: false, updatedAt: answer.updatedAt } : {}) });
+        change(taken(current.current, stamp, answer.updatedAt));
         setStatus("saved");
       } else {
         setStatus("device");

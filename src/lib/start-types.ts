@@ -115,8 +115,8 @@ export interface StartEntryView {
   sent: string[];
   files: StartFile[];
 }
-/** Every failure, on every route: `message` is a plain line for the screen. */
-export type StartFailure = { ok: false; error: string; message: string; fields?: readonly string[] };
+/** Every failure, on every route: `message` is a plain line for the screen. `updatedAt` comes with a refused send whose answers were stored. */
+export type StartFailure = { ok: false; error: string; message: string; fields?: readonly string[]; updatedAt?: string };
 export type StartBeginBody = StartWho & { turnstileToken: string; company_fax?: string };
 export type StartBeginAnswer = { ok: true; key: string | null; emailed: boolean };
 /** The entry's fields sit beside `ok`, not in an object of their own. */

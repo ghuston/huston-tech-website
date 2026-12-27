@@ -5,7 +5,7 @@ import { earlierFiles } from "../components/start/answers.ts";
 import { filesDone, filesDoneUntilHeard, readEntry, save, send, sendFile } from "../components/start/api.ts";
 import { emptyDraft, type Draft } from "../components/start/draft.ts";
 import type { StartAnswers } from "./start-types.ts";
-import { canReturnToReview, mergeEntry, seenAfterMove } from "../components/start/resume.ts";
+import { canReturnToReview, mergeEntry, seenAfterMove, taken } from "../components/start/resume.ts";
 
 const KEY = "k".repeat(43);
 const BODY = { version: 1, answers: {} };
@@ -149,4 +149,29 @@ test("Back to review shows once the review has been seen, or after a send", () =
 test("the earlier files are told apart by id, not by name", () => {
   const files = [{ id: "a", name: "image.jpg" }, { id: "b", name: "image.jpg" }];
   assert.deepEqual(earlierFiles(files, [{ fileId: "b" }, {}]), [files[0]]);
+});
+
+test("a send refused for being too soon hands on the stamp of the copy it saved", async () => {
+  globalThis.fetch = (async () => new Response(JSON.stringify({ ok: false, message: "Quick.", updatedAt: SERVER }), { status: 429 })) as typeof fetch;
+  assert.deepEqual(await send(KEY, SEND), { ok: false, status: 429, message: "Quick.", updatedAt: SERVER });
+});
+
+test("answers typed after the Worker took a copy win on the next visit, even with a slow clock", () => {
+  const before = local({ updatedAt: SLOW, base: "old", dirty: true });
+  const clean = { ...before, ...taken(before, SLOW, SERVER) };
+  assert.deepEqual([clean.dirty, clean.base, clean.updatedAt], [false, SERVER, SERVER]);
+  const typed = { ...clean, answers: { what: "newer" }, dirty: true, updatedAt: "2027-01-01T09:59:00.000Z" };
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, typed).answers, { what: "newer" });
+  // Typed while the request was on its way: still unsaved, on the new copy.
+  assert.deepEqual(taken({ ...before, updatedAt: "later" }, SLOW, SERVER), { base: SERVER });
+});
+
+test("a draft written before `base` and `seenReview` existed still opens", () => {
+  const older: Partial<Draft> = local({ dirty: true, updatedAt: FAST });
+  delete older.base;
+  delete older.seenReview;
+  const read = { ...emptyDraft, ...older };
+  assert.equal(canReturnToReview(read), false);
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, read).answers, { what: "device" });
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, { ...read, updatedAt: SLOW }).answers, { what: "server" });
 });

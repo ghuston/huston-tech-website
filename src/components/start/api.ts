@@ -17,7 +17,7 @@ import {
   type StartWho,
 } from "../../lib/start-types.ts";
 
-export type Failure = { ok: false; status: number; message?: string };
+export type Failure = { ok: false; status: number; message?: string; updatedAt?: string };
 export type Result<T extends { ok: true }> = T | Failure;
 
 async function call<T extends { ok: true }>(path: string, init: RequestInit, patience = 30_000): Promise<Result<T>> {
@@ -31,7 +31,12 @@ async function call<T extends { ok: true }>(path: string, init: RequestInit, pat
   }
   const body = (await response.json().catch(() => null)) as ({ ok?: boolean; message?: unknown } & Record<string, unknown>) | null;
   if (response.ok && body?.ok === true) return body as unknown as T;
-  return { ok: false, status: response.status, message: typeof body?.message === "string" ? body.message : undefined };
+  return {
+    ok: false,
+    status: response.status,
+    message: typeof body?.message === "string" ? body.message : undefined,
+    ...(typeof body?.updatedAt === "string" ? { updatedAt: body.updatedAt } : {}),
+  };
 }
 
 const json = (body: unknown, key?: string | null): RequestInit => ({

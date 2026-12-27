@@ -1,5 +1,6 @@
 /** The answers and the plain lines of the questionnaire's routes. Every failure is `{ ok: false, error, message }`. */
 import business from "../src/content/business.json" with { type: "json" };
+import { startUi } from "../src/content/start.ts";
 import type { StartFailure } from "../src/lib/start-types.ts";
 
 export const PUBLIC_EMAIL: string = business.email;
@@ -30,7 +31,8 @@ const FAILURES = {
   human: [403, "rejected", "I couldn't check that you're a person. Try again."],
   broken: [502, "failed", "Something went wrong on my end. Try again in a minute."],
   no_key: [401, "no_key", "That link doesn't open anything. It may have expired. Start again and your answers on this device come with you."],
-  sends_capped: [429, "rate_limited", "You've sent a few updates today. Your answers are saved. Send again tomorrow."],
+  sends_capped: [429, "rate_limited", startUi.review.cappedToday],
+  sends_too_soon: [429, "rate_limited", startUi.review.tooSoon],
   not_saved: [503, "failed", "Not saved yet. Your answers are still on this device."],
   not_sent_on: [502, "failed", "That didn't send. Your answers are safe. Try again in a minute."],
   send_first: [409, "not_sent", "Send your answers first, then add files."],
@@ -41,7 +43,7 @@ const FAILURES = {
   file_failed: [502, "failed", "That file didn't arrive. Try it again."],
 } as const;
 
-export function fail(name: keyof typeof FAILURES, more: Pick<StartFailure, "fields"> = {}, extra: Record<string, string> = {}): Response {
+export function fail(name: keyof typeof FAILURES, more: Pick<StartFailure, "fields" | "updatedAt"> = {}, extra: Record<string, string> = {}): Response {
   const [status, error, message] = FAILURES[name];
   return json(status, { ok: false, error, message, ...more } satisfies StartFailure, extra);
 }
