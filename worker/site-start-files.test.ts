@@ -1,0 +1,199 @@
+// The questionnaire's files (spec section 9): each kind, each refusal, the caps and the "Files added" row and email.
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, describe, test } from "node:test";
+import { START_FILE_LIMITS } from "../src/lib/start-types.ts";
+import { createStartWorker } from "./site-start.ts";
+import { call, fixture, json, makeWorld, WHO, type World } from "./site-start-fake.ts";
+import { retryDelay } from "./site-start-store.ts";
+
+const worker = createStartWorker(fixture);
+let world: World;
+let key: string;
+retryDelay.ms = 0;
+
+const bytes = (head: number[] | string, size = 64): Uint8Array => {
+  const out = new Uint8Array(size);
+  out.set(typeof head === "string" ? new TextEncoder().encode(head) : head);
+  return out;
+};
+const JPEG = bytes([0xff, 0xd8, 0xff]);
+const PNG = bytes([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const WEBP = bytes("RIFF\u0010\u0000\u0000\u0000WEBP");
+const HEIC = bytes("\u0000\u0000\u0000\u0018ftypheic");
+const pdf = (inside = ""): Uint8Array => new TextEncoder().encode(`%PDF-1.4\n1 0 obj << /Type /Page ${inside} >> endobj\n%%EOF\n`);
+const REFUSED = "I can't take that kind of file here. Email it to me instead. grant@hustonlogic.com";
+const FULL = "That's the most I can take here. Email me the rest. grant@hustonlogic.com";
+
+const send = (request: Request) => worker.fetch(request, world.env);
+const upload = (body: Uint8Array, name = "logo.png", headers: Record<string, string> = {}) =>
+  send(call("/api/start/file", { key, body, headers: { "x-file-name": encodeURIComponent(name), ...headers } }));
+const stored = () => [...world.r2.objects.keys()];
+
+beforeEach(async () => {
+  world = await makeWorld();
+  key = (await json(await send(call("/api/start/begin", { body: { ...WHO, turnstileToken: "t" } })))).key;
+  await send(call("/api/start/send", { key, body: { version: 3, answers: { do: "Roofs" }, who: WHO } }));
+  world.calls.length = 0;
+});
+
+afterEach(() => {
+  world.restore();
+  for (const line of world.logs) for (const word of [key, WHO.email, WHO.business, "logo"]) assert.ok(!line.includes(word), line);
+});
+
+describe("adding a file", () => {
+  test("keeps each allowed kind as sent, under start/<hash>/, with its details", async () => {
+    for (const [body, kind] of [[JPEG, "jpeg"], [PNG, "png"], [WEBP, "webp"], [HEIC, "heic"], [pdf(), "pdf"]] as const) {
+      const response = await upload(body, `My ${kind}.${kind}`);
+      assert.equal(response.status, 200, kind);
+      const { file } = await json(response);
+      assert.deepEqual({ name: file.name, kind: file.kind, bytes: file.bytes }, { name: `My ${kind}.${kind}`, kind, bytes: body.length });
+    }
+    assert.equal(stored().length, 5);
+    for (const [path, object] of world.r2.objects) {
+      assert.match(path, /^start\/[0-9a-f]{64}\/[a-z0-9]{8}$/);
+      assert.ok(!path.includes(key));
+      assert.equal(decodeURIComponent(object.customMetadata.business), WHO.business);
+      assert.ok(object.customMetadata.name && object.customMetadata.kind && object.customMetadata.at);
+    }
+    const png = [...world.r2.objects.values()].find((o) => o.customMetadata.kind === "png");
+    assert.deepEqual(png?.bytes, PNG);
+    const view = await json(await send(call("/api/start/entry", { method: "GET", key })));
+    assert.equal(view.files.length, 5);
+  });
+
+  test("a file name with folders or control characters is made plain", async () => {
+    const { file } = await json(await upload(PNG, "C:\\pics\\..\\my\nlogo\u202e.png"));
+    assert.equal(file.name, "my logo .png");
+  });
+
+  test("refuses other kinds, whatever they are called, and a PDF with active content", async () => {
+    const bad: [Uint8Array, string][] = [
+      [new TextEncoder().encode("<svg xmlns='http://www.w3.org/2000/svg'></svg>"), "logo.png"],
+      [bytes("GIF89a"), "logo.jpg"],
+      [bytes("PK\u0003\u0004"), "logo.pdf"],
+      [bytes("MZ"), "photo.jpg"],
+      [pdf("/OpenAction << /S /JavaScript >>"), "menu.pdf"],
+      [bytes("%PDF-1.4 no end"), "menu.pdf"],
+      [new Uint8Array(0), "empty.png"],
+    ];
+    for (const [body, name] of bad) {
+      const response = await upload(body, name);
+      assert.equal(response.status, 400, name);
+      assert.equal((await json(response)).message, REFUSED);
+    }
+    assert.equal(stored().length, 0);
+  });
+
+  test("refuses a file over 15 MB, by its declared length or its bytes", async () => {
+    const big = bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes + 1);
+    const response = await upload(big, "big.jpg");
+    assert.equal(response.status, 413);
+    assert.equal((await json(response)).message, "That file is too big for me to take here. Email it to me instead. grant@hustonlogic.com");
+    assert.equal((await upload(JPEG, "a.jpg", { "content-length": String(START_FILE_LIMITS.fileBytes + 2000) })).status, 413);
+    assert.equal(stored().length, 0);
+    assert.equal((await upload(bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes), "just.jpg")).status, 200);
+  });
+
+  test("stops at 20 files a client", async () => {
+    for (let i = 0; i < 20; i++) assert.equal((await upload(PNG)).status, 200, String(i));
+    const response = await upload(PNG);
+    assert.equal(response.status, 409);
+    assert.equal((await json(response)).message, FULL);
+    assert.equal(stored().length, 20);
+  });
+
+  test("stops at 150 MB a client", async () => {
+    const hash = [...world.kv.data.keys()].find((k) => /^intake:[0-9a-f]{64}$/.test(k))!.slice(7);
+    await world.r2.bucket.put(`start/${hash}/seeded01`, new Uint8Array(0));
+    const list = world.r2.bucket.list.bind(world.r2.bucket);
+    world.env.UPLOADS = Object.assign(Object.create(world.r2.bucket), {
+      put: world.r2.bucket.put.bind(world.r2.bucket),
+      list: async (options: R2ListOptions) => {
+        const page = await list(options);
+        return { ...page, objects: page.objects.map((o) => ({ key: o.key, size: START_FILE_LIMITS.bytesPerClient, uploaded: o.uploaded, customMetadata: o.customMetadata })) };
+      },
+    }) as R2Bucket;
+    assert.equal((await upload(PNG)).status, 409);
+  });
+
+  test("stops at 200 files a day for the whole site", async () => {
+    await world.kv.put("intake:day:2027-01-01", "200");
+    const realNow = Date.now;
+    Date.now = () => world.kv.now;
+    try {
+      const response = await upload(PNG);
+      assert.equal(response.status, 409);
+      assert.equal((await json(response)).message, FULL);
+      world.kv.now += 86_400_000;
+      assert.equal((await upload(PNG)).status, 200);
+      assert.equal(world.kv.data.get("intake:day:2027-01-02")?.value, "1");
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  test("only after Send", async () => {
+    key = (await json(await send(call("/api/start/begin", { body: { ...WHO, turnstileToken: "t" } })))).key;
+    const response = await upload(PNG);
+    assert.equal(response.status, 409);
+    assert.equal((await json(response)).error, "not_sent");
+    assert.equal((await send(call("/api/start/files-done", { key, body: {} }))).status, 409);
+    assert.equal(stored().length, 0);
+  });
+
+  test("without the bucket, a plain line; a failed save, an honest error", async () => {
+    world.r2.failPutOn.match = "start/";
+    assert.equal((await upload(PNG)).status, 502);
+    world.env.UPLOADS = undefined;
+    assert.equal((await upload(PNG)).status, 503);
+  });
+
+  test("a quick second write of the entry does not lose the file", async () => {
+    world.kv.failPuts = ["intake:"];
+    assert.equal((await upload(PNG)).status, 200);
+    const view = await json(await send(call("/api/start/entry", { method: "GET", key })));
+    assert.equal(view.files.length, 1);
+  });
+});
+
+describe("files-done", () => {
+  test("appends one 'Files added' row and emails the names, once per file", async () => {
+    await upload(PNG, "logo.png");
+    await upload(JPEG, "van.jpg");
+    const first = await json(await send(call("/api/start/files-done", { key, body: {} })));
+    assert.deepEqual(first, { ok: true, reported: 2 });
+    const [{ tab, row }] = world.rows();
+    assert.equal(tab, "Questionnaires");
+    assert.equal(row.length, 11);
+    assert.deepEqual(row.slice(1, 5), ["Files added", WHO.business, WHO.firstName, WHO.email]);
+    assert.deepEqual(row[7].split("\n").sort(), ["logo.png", "van.jpg"]);
+    assert.deepEqual(row.slice(9), ["3", "production"]);
+    const [email] = world.emails();
+    assert.equal(email.subject, "Questionnaire files: Acme Roofing");
+    assert.ok(email.text.includes("logo.png") && email.text.includes("van.jpg") && email.text.includes("https://hustonlogic.com/owner/start"));
+
+    world.calls.length = 0;
+    assert.deepEqual(await json(await send(call("/api/start/files-done", { key, body: {} }))), { ok: true, reported: 0 });
+    assert.equal(world.calls.length, 0);
+
+    await upload(PNG, "second.png");
+    await send(call("/api/start/files-done", { key, body: {} }));
+    assert.equal(world.rows()[0].row[7], "second.png");
+  });
+
+  test("keeps the files unreported when neither the row nor the email goes", async () => {
+    await upload(PNG);
+    world.answers = { ...world.answers, sheets: 400, email: 400 };
+    assert.equal((await send(call("/api/start/files-done", { key, body: {} }))).status, 502);
+    world.answers = { ...world.answers, sheets: 200 };
+    assert.deepEqual(await json(await send(call("/api/start/files-done", { key, body: {} }))), { ok: true, reported: 1 });
+  });
+
+  test("a send after files lists their names in the brief", async () => {
+    await upload(PNG, "logo.png");
+    world.calls.length = 0;
+    await send(call("/api/start/send", { key, body: { version: 3, answers: { do: "Roofs" }, who: WHO } }));
+    assert.match(world.rows()[0].row[7], /Files added so far:\n"logo\.png"/);
+  });
+});

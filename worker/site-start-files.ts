@@ -1,0 +1,138 @@
+/**
+ * The questionnaire's files (spec section 9): only after Send, judged by their first bytes with the upload inbox's own
+ * checks, kept as sent under `start/<hash of the key>/`, and never public (worker/site-start-owner.ts serves them).
+ */
+import { START_FILE_LIMITS, type StartFile, type StartQuestions } from "../src/lib/start-types.ts";
+import { sendEmail } from "./email.ts";
+import { log, type Mode } from "./env.ts";
+import { readBytes } from "./read-body.ts";
+import type { StartEnv } from "./site-start-env.ts";
+import { fail, json } from "./site-start-http.ts";
+import { filesNote, FROM, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
+import { countFile, filesToday, writeEntry, type Entry } from "./site-start-store.ts";
+import { appendRow } from "./site-sheets.ts";
+import { detectKind } from "./uploads/kinds.ts";
+import { cleanLabel } from "./uploads/names.ts";
+import { checkPdf } from "./uploads/pdf.ts";
+
+export const FILE_PREFIX = "start/";
+/** The room a request has above the largest file, so a file just over is told so plainly. */
+const BODY_SLACK = 1024;
+
+const decoded = (value: string | undefined): string => {
+  try {
+    return decodeURIComponent(value ?? "");
+  } catch {
+    return "";
+  }
+};
+
+/** Every object under a prefix, with its details. */
+export async function listObjects(bucket: R2Bucket, prefix: string): Promise<R2Object[]> {
+  const out: R2Object[] = [];
+  let cursor: string | undefined;
+  for (;;) {
+    const page = await bucket.list({ prefix, include: ["customMetadata"], ...(cursor ? { cursor } : {}) });
+    out.push(...page.objects);
+    if (!page.truncated) return out;
+    cursor = page.cursor;
+  }
+}
+
+export function fileOf(object: R2Object): StartFile & { business: string } {
+  const meta = object.customMetadata ?? {};
+  return {
+    id: object.key.slice(object.key.lastIndexOf("/") + 1),
+    name: decoded(meta.name) || "file",
+    kind: (meta.kind ?? "pdf") as StartFile["kind"],
+    bytes: object.size,
+    at: meta.at ?? object.uploaded.toISOString(),
+    business: decoded(meta.business),
+  };
+}
+
+/** A client's files, oldest first. */
+export async function listFiles(bucket: R2Bucket, hash: string): Promise<StartFile[]> {
+  const files = (await listObjects(bucket, `${FILE_PREFIX}${hash}/`)).map((object) => {
+    const { id, name, kind, bytes, at } = fileOf(object);
+    return { id, name, kind, bytes, at };
+  });
+  return files.sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+}
+
+const newId = (): string => [...crypto.getRandomValues(new Uint8Array(8))].map((byte) => "abcdefghijklmnopqrstuvwxyz0123456789"[byte % 36]).join("");
+
+export interface Stored {
+  env: StartEnv;
+  kv: KVNamespace;
+  bucket: R2Bucket;
+  hash: string;
+  entry: Entry;
+}
+
+export async function addFile(request: Request, { kv, bucket, hash, entry }: Stored): Promise<Response> {
+  if (entry.sent.length === 0) return fail("send_first");
+  const limit = START_FILE_LIMITS.fileBytes;
+  if (Number(request.headers.get("content-length") ?? "0") > limit + BODY_SLACK) return fail("file_too_big");
+  const body = await readBytes(request, limit + BODY_SLACK);
+  if (body === null || body.length > limit) return fail("file_too_big");
+
+  const found = detectKind(body);
+  if ("refused" in found || (found.kind === "pdf" && !checkPdf(body, limit).ok)) {
+    log("start_file_refused");
+    return fail("kind");
+  }
+
+  const files = await listFiles(bucket, hash);
+  const today = await filesToday(kv);
+  const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
+  if (files.length >= START_FILE_LIMITS.filesPerClient || bytes + body.length > START_FILE_LIMITS.bytesPerClient || today >= START_FILE_LIMITS.filesPerDay) {
+    log("start_file_full");
+    return fail("full");
+  }
+
+  const given = decoded(request.headers.get("x-file-name")?.slice(0, 1000)).split(/[\\/]/).pop() ?? "";
+  const file: StartFile = {
+    id: newId(),
+    name: cleanLabel(given, found.kind === "pdf" ? "pdf" : "photo"),
+    kind: found.kind,
+    bytes: body.length,
+    at: new Date().toISOString(),
+  };
+  try {
+    await bucket.put(`${FILE_PREFIX}${hash}/${file.id}`, body, {
+      customMetadata: { business: encodeURIComponent(entry.business), name: encodeURIComponent(file.name), kind: file.kind, bytes: String(file.bytes), at: file.at },
+    });
+  } catch {
+    log("start_file_failed");
+    return fail("file_failed");
+  }
+  await countFile(kv, today);
+  // Renews the entry's 180 days. A failed write loses nothing: the bucket is the record.
+  await writeEntry(kv, hash, { ...entry, files: [...files, file], updatedAt: entry.updatedAt });
+  return json(200, { ok: true, file });
+}
+
+/** The "Files added" row and email for the files not yet reported. */
+export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questions: StartQuestions, mode: Mode): Promise<Response> {
+  if (entry.sent.length === 0) return fail("send_first");
+  const files = await listFiles(bucket, hash);
+  const fresh = files.filter((file) => !entry.reported.includes(file.id));
+  if (fresh.length === 0) return json(200, { ok: true, reported: 0 });
+
+  const who = { business: entry.business, firstName: entry.firstName, email: entry.email };
+  const at = new Date().toISOString();
+  let saved = true;
+  let notified = true;
+  if (mode !== "development") {
+    const row = sheetRow({ at, event: "Files added", who, questions, answers: entry.answers, brief: fresh.map((file) => file.name).join("\n"), version: entry.version, mode });
+    saved = await appendRow(env.GOOGLE_SERVICE_ACCOUNT_KEY, env.GOOGLE_SHEET_ID, sheetTab(mode), row);
+    notified = await sendEmail(env.RESEND_API_KEY, { from: FROM, to: SITE_EMAIL, replyTo: who.email, ...filesNote(who, fresh, mode, saved) }, `start-${crypto.randomUUID()}-files`, "start_files");
+  }
+  if (!saved && !notified) {
+    log("start_capture_failed");
+    return fail("broken");
+  }
+  await writeEntry(kv, hash, { ...entry, files, reported: files.map((file) => file.id) }, { retry: true });
+  return json(200, { ok: true, reported: fresh.length });
+}
