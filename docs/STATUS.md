@@ -6,7 +6,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 ## Current state
 
-Updated 2026-12-24, at the end of the build 12 port (see Last run). The page before that is in `docs/history/STATUS-history.md`, "Moved out of STATUS.md on 2026-12-24".
+Updated 2026-12-27 (the checks and Needs Grant); the rest is from 2026-12-24, the end of the build 12 port (see Last run). The page before that is in `docs/history/STATUS-history.md`, "Moved out of STATUS.md on 2026-12-24".
 
 - **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. The refresh (#125: two offers, the two of us, the new Home, `/business-apps`) and the call budget (#126) are live. Edit mode build 12 (#127) and its follow-up (#128) merged on 24 December and are live: `/site-version.json` names `1615066` (read 05:20 UTC).
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
@@ -16,7 +16,8 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 - **The six sample sites** each open at `/demos/<id>?try-it` and have a "Try editing this site" button, a photo, opening hours, their own Quick changes and lists to add to; all but the engineering firm show prices you can tap. `docs/demos.md`.
 - **Taps at 390 wide** (`tests/a11y/tap-budgets-sites.spec.ts`): jobs 1 to 7 within budget wherever the page has the thing, on Home and all six samples; a closed day is 3 taps from Quick changes, or one typed sentence. Home shows no hours, no price field and no announcement until you add one.
 - **What is in the code and off:** owner-built forms, tracking tags, catalog and quotes, payments (Stripe or PayPal), gift cards, booking.
-- **CI:** the `a11y` suite runs in three shards behind the same required `a11y` check. **Process:** `docs/PROCESS.md` follows the template at its #148. Dependabot: #130 (five packages, a week old or more; its build gives the same pages) is queued, #129 changes a workflow file and is yours to merge.
+- **CI:** the `a11y` suite runs in six groups behind the same required `a11y` check. Dependabot #129 and #130 are merged. **Process:** `docs/PROCESS.md` follows the template at its #148.
+- **An owner's own edit can no longer fail the checks because a test expected the old words** (27 December; site-template #149). A new test makes every kind of owner edit in a copy of the site and runs the tests on it. The same work found that taking out a review that a case study quotes stopped the whole site from building; the page now leaves that quote out.
 - **Photos:** all 42 slots placed, sources in `docs/photo-log.md`. One waits: `websites/phone-at-the-counter` (R5). **Blog:** four posts.
 - **Queued, not fixed (template first):** a publish makes one more GitHub call for each uploaded photo it places; 12 new photos in one publish use the whole 25-call budget.
 
@@ -24,11 +25,11 @@ Updated 2026-12-24, at the end of the build 12 port (see Last run). The page bef
 
 In order:
 
+- **First: your closure for January 1 (#137) is waiting.** Two of our own tests expected an empty announcement, so its checks failed; your change was fine. The fix is this file's own pull request. Once that is in `main`: open #137 on GitHub and press **Update branch**. The checks run again (about 15 minutes) and it goes live by itself. It says "Test: Closed Friday, January 1, 2027." To drop it instead, close #137.
 - **A. Test it on your phone, in this order.** (1) The samples, in a **private window** (signed in, you would get your real editor instead of the demo): `https://hustonlogic.com/demos/bakery?try-it`, then the other five. (2) Your own site: `https://hustonlogic.com/owner`, **Edit this site**: answer the quick question, change the headline, press **Undo**. (3) One ask: tap the headline, **Ask**, type "make this shorter", **Send**; expect new words marked unpublished. If it says "could not be reached": Cloudflare, Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line.
-- **B. Copy the three review agents into place** (owner-only files; one line each says "this site" instead of the old site name). In the repo folder, after `git pull`: `cp docs/proposals/build-12-agents/review-a11y.md.proposed .claude/agents/review-a11y.md`, the same for `review-code` and `review-security`, then `node .claude/hooks/selftest.mjs` (last line: All passed).
+- **B. Done** on 24 December (#132): the three review agents and the six test groups are in place.
 - **C. Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan"), recommended.** An ask fits the Free plan's 50-call limit (16), but Free's CPU time and 1,000 KV writes a day are not measured here. Cloudflare dashboard, Billing.
 - **D. So an announcement or a day off comes down by itself** (today it comes down at your next publish, and the editor says so; both test owners stumbled on that): Cloudflare, Workers & Pages, `huston-site`, Settings, Builds, **Deploy hooks**, name "Ended things", branch `main`; then `npx wrangler secret put REBUILD_HOOK_URL` with that address; then ask a run to set `business.timeZone` and `timed.rebuild: true` (docs/EDITING.md, "Hours, closures and announcements").
-- **E. Let the browser tests run in six groups** (a workflow file, so only you can copy it). **Do this first:** publishing from Edit mode waits for these tests too. Home has four times the parts of the template's sample, so the same tests take about 1.5 times as long, and the first group is stopped at its 13 minutes just before the end (four times on #128; no fault found). Until this is copied, a change may not go live. Skip this if `.github/workflows/ci.yml` already says six. The steps copy the three agents of B too: `docs/proposals/a11y-six-shards/README.md`.
 
 2. **Decide: lead-source capture.** The template sets a first-party cookie with where a visitor came from (ad, referrer)
    and adds it to every lead. It is left out here (no script, `/api/visit` is a 404). Turning it on needs privacy page
