@@ -329,6 +329,11 @@ export const siteConfig = {
       path: "/demos/*",
       headers: { "X-Robots-Tag": "noindex" },
     },
+    {
+      comment: "The client questionnaire (src/app/start) is never indexed: Grant hands its address out himself.",
+      path: "/start",
+      headers: { "X-Robots-Tag": "noindex" },
+    },
   ] as { comment: string; path: string; headers: Record<string, string> }[],
   /** Fonts: the accent font is preloaded when the first screen uses it above the fold (the Home hero's second line). Outfit and Inter always preload. */
   preloadAccentFont: true,

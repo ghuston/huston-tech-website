@@ -125,7 +125,7 @@ export function ownerRoutes(outDir: string): string[] {
 
 /**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, the sample page, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), `/start` (the client questionnaire), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, the sample page, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", "/start", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

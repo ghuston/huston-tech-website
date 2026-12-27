@@ -45,6 +45,10 @@
 /demos/*
   X-Robots-Tag: noindex
 
+# The client questionnaire (src/app/start) is never indexed: Grant hands its address out himself.
+/start
+  X-Robots-Tag: noindex
+
 # Keep Cloudflare preview/production *.pages.dev URLs out of search results.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

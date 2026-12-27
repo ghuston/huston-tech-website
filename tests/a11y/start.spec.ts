@@ -1,0 +1,276 @@
+import AxeBuilder from "@axe-core/playwright";
+import { type Page, type Route } from "@playwright/test";
+import { expect, test } from "./palette-test";
+import { startQuestions, startUi } from "../../src/content/start";
+import type { StartScreen } from "../../src/lib/start-types";
+
+// The client questionnaire against the static preview. The Worker is not here, so every /api/start route is answered by
+// page.route, and Turnstile is a stub. Nothing leaves the machine. The spec sets its own widths, so it runs once.
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+const KEY = "k".repeat(43);
+const WHO = { business: "Corner Loaf", firstName: "Dana", email: "dana@example.org" };
+const REFUSAL = "I can't take that kind of file here. Email it to me instead.";
+
+const TURNSTILE_STUB = `(() => {
+  let options = null;
+  let count = 0;
+  const issue = () => setTimeout(() => options.callback("test-token-" + ++count), 0);
+  window.turnstile = { render(el, o) { options = o; issue(); return "w1"; }, reset() { issue(); }, remove() {} };
+})();`;
+
+type Call = { path: string; headers: Record<string, string>; body: Record<string, unknown> | null };
+type Api = { key?: string | null; entry?: { status: number; body: unknown } };
+
+async function mock(page: Page, api: Api = {}): Promise<Call[]> {
+  const calls: Call[] = [];
+  const answer = (route: Route, body: unknown, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: TURNSTILE_STUB }));
+  await page.route("**/api/start/**", async (route) => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname.replace("/api/start/", "");
+    const headers = request.headers();
+    calls.push({ path, headers, body: path === "file" || path === "entry" ? null : (request.postDataJSON() as Record<string, unknown>) });
+    const key = api.key === undefined ? KEY : api.key;
+    if (path === "begin") return answer(route, { ok: true, key, emailed: true });
+    if (path === "save") return answer(route, { ok: true, updatedAt: new Date().toISOString() });
+    if (path === "send") return answer(route, { ok: true, event: "Submitted", filesOffered: key !== null });
+    if (path === "entry") return answer(route, api.entry?.body, api.entry?.status);
+    if (path === "file") {
+      const name = decodeURIComponent(headers["x-file-name"] ?? "");
+      if (name.endsWith(".svg")) return answer(route, { ok: false, error: "kind", message: REFUSAL }, 415);
+      return answer(route, { ok: true, file: { id: "f1", name, kind: "png", bytes: 8, at: new Date().toISOString() } });
+    }
+    return answer(route, { ok: true });
+  });
+  return calls;
+}
+
+const heading = (page: Page) => page.getByRole("heading", { level: 1 });
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const screenById = (id: string): StartScreen => startQuestions.screens.find((s) => s.id === id) as StartScreen;
+
+/** Puts the browser where a client would be after the welcome, without walking there. */
+async function jump(page: Page, at: string, extra: Record<string, unknown> = {}) {
+  const draft = { v: 1, key: null, begun: true, who: WHO, answers: {}, updatedAt: new Date().toISOString(), at, dirty: false, sent: [], files: [], filesOffered: false, ...extra };
+  await page.evaluate((text) => window.localStorage.setItem("hl-start", text), JSON.stringify(draft));
+  await page.reload({ waitUntil: "networkidle" });
+}
+
+async function scan(page: Page, label: string) {
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(results.violations, `Accessibility violations on ${label}`).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `sideways scroll on ${label}`).toBe(0);
+}
+
+async function begin(page: Page) {
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await page.getByLabel(startUi.welcome.business).fill(WHO.business);
+  await page.getByLabel(startUi.welcome.firstName).fill(WHO.firstName);
+  await page.getByLabel(startUi.welcome.email).fill(WHO.email);
+  await button(page, startUi.welcome.go).click();
+  await expect(heading(page)).toHaveText(screenById("what").question);
+}
+
+/** Answers one screen from the keyboard (Space on a radio does not move on by itself; a tap does). */
+async function answer(page: Page, screen: StartScreen) {
+  const radio = (name: string) => page.getByRole("radio", { name, exact: true });
+  const box = (name: string) => page.getByRole("checkbox", { name, exact: true });
+  switch (screen.kind) {
+    case "text":
+      await page.getByRole("textbox", { name: screen.question }).fill(`About ${screen.id}`);
+      break;
+    case "choice":
+      await radio(screen.options[0]?.label ?? "").press("Space");
+      break;
+    case "chips":
+      await box(screen.options[0]?.label ?? "").press("Space");
+      break;
+    case "pair":
+      await radio(screen.a.label).press("Space");
+      break;
+    case "verdict":
+      await radio(startUi.verdicts.love).press("Space");
+      break;
+    case "swatches":
+      await box(screen.moods[0]?.label ?? "").press("Space");
+      break;
+    case "picks":
+      await radio(screen.options[0]?.label ?? "").press("Space");
+      break;
+    case "sites": {
+      const site = screen.groups[0]?.sites[0];
+      await button(page, `${startUi.tell}: ${site?.name}`).click();
+      await radio(startUi.like).press("Space");
+      break;
+    }
+    case "list": {
+      const field = screen.fields.find((f) => f.kind !== "chips");
+      await page.getByRole("textbox", { name: field && screen.fields.length > 1 ? field.label : `${screen.rowLabel} 1` }).first().fill(`Row for ${screen.id}`);
+      break;
+    }
+    case "facts":
+      for (const field of screen.fields) await page.getByLabel(field.label, { exact: true }).fill(`My ${field.id}`);
+      break;
+  }
+}
+
+/** Walks every screen and closing moment to the review, answering what `answerIt` picks and skipping the rest. */
+async function walk(page: Page, answerIt: (screen: StartScreen) => boolean) {
+  for (const chapter of startQuestions.chapters) {
+    for (const screen of startQuestions.screens.filter((s) => s.chapter === chapter.number)) {
+      await expect(heading(page)).toHaveText(screen.question);
+      if (answerIt(screen)) {
+        await answer(page, screen);
+        await button(page, startUi.next).click();
+      } else {
+        await button(page, startUi.skip).click();
+      }
+    }
+    await expect(heading(page)).toHaveText(chapter.closes);
+    await button(page, startUi.next).click();
+  }
+  await expect(heading(page)).toHaveText(startUi.review.title);
+}
+
+const sentBody = (calls: Call[]) => calls.find((c) => c.path === "send")?.body as { answers: Record<string, unknown>; who: unknown; turnstileToken?: string };
+
+test.beforeEach(({}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "this spec sets its own widths, so one project is enough");
+});
+
+for (const [width, height] of [
+  [390, 844],
+  [1440, 900],
+] as const) {
+  test.describe(`at ${width} wide`, () => {
+    test.use({ viewport: { width, height } });
+
+    test("the welcome and one screen of each kind pass axe", async ({ page }) => {
+      test.slow(); // eleven scans
+      await mock(page);
+      await page.goto("/start", { waitUntil: "networkidle" });
+      await scan(page, "the welcome");
+      for (const id of ["what", "website", "needs", "pair-light", "thing-popup", "colors", "ride", "samples", "mine", "facts"]) {
+        await jump(page, id);
+        await expect(heading(page)).toHaveText(screenById(id).question);
+        await scan(page, id);
+      }
+    });
+
+    test("a chapter's end, the review and the files offer pass axe; a file is taken or refused plainly", async ({ page }) => {
+      const sent = [new Date().toISOString()];
+      const answers = { what: "Bread.", "pair-light": "a", samples: { bakery: { verdict: "like", reasons: ["colors"] } } };
+      const calls = await mock(page, { entry: { status: 200, body: { ok: true, entry: { who: WHO, version: 1, answers, updatedAt: "2000-01-01T00:00:00.000Z", sent, files: [] } } } });
+      await page.goto("/start", { waitUntil: "networkidle" });
+      await jump(page, "end-1", { answers });
+      await scan(page, "a chapter's end");
+      await jump(page, "review", { answers });
+      await expect(button(page, startUi.review.send)).toBeVisible();
+      await scan(page, "the review");
+
+      await jump(page, "thanks", { key: KEY, sent, filesOffered: true, answers });
+      await expect(page.getByText(startUi.files.offer)).toBeVisible();
+      await scan(page, "the files offer");
+      await button(page, startUi.files.notNow).click();
+      await expect(button(page, startUi.files.reopen)).toBeFocused();
+      await expect(page.getByText(startUi.files.offer)).toHaveCount(0);
+      await button(page, startUi.files.reopen).click();
+      await page.locator('input[type="file"]').setInputFiles([
+        { name: "logo mark.png", mimeType: "image/png", buffer: Buffer.from("12345678") },
+        { name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") },
+      ]);
+      const files = page.getByRole("list", { name: startUi.files.listLabel });
+      await expect(files.getByText(startUi.files.added, { exact: true })).toBeVisible();
+      await expect(files.getByText(REFUSAL)).toBeVisible();
+      await expect.poll(() => calls.filter((c) => c.path === "files-done").length).toBe(1);
+      const upload = calls.find((c) => c.path === "file");
+      expect(upload?.headers).toMatchObject({ "x-start-key": KEY, "x-file-name": "logo%20mark.png" });
+      await scan(page, "the files list");
+    });
+  });
+}
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("answering only the four needed questions gets to thanks", async ({ page }) => {
+    test.slow();
+    const calls = await mock(page);
+    await begin(page);
+    expect(new URL(page.url()).hash).toBe(`#k=${KEY}`);
+    expect(new URL(page.url()).search).toBe("");
+
+    // The needed screen has no Skip, and Next on an empty box says so.
+    await expect(button(page, startUi.skip)).toHaveCount(0);
+    await button(page, startUi.next).click();
+    await expect(page.getByRole("alert").filter({ hasText: startUi.mustNeed })).toBeVisible();
+
+    await walk(page, (screen) => screen.needed === true);
+    await button(page, startUi.review.send).click();
+    await expect(heading(page)).toHaveText(startUi.thanks.title);
+
+    expect(calls.find((c) => c.path === "begin")?.body).toMatchObject({ ...WHO, company_fax: "", turnstileToken: "test-token-1" });
+    expect(Object.keys(sentBody(calls).answers)).toEqual(["what"]);
+    expect(sentBody(calls).who).toEqual(WHO);
+    expect(calls.filter((c) => c.path === "save" || c.path === "send").every((c) => c.headers["x-start-key"] === KEY)).toBe(true);
+  });
+
+  test("answering everything sends every answer", async ({ page }) => {
+    test.slow();
+    const calls = await mock(page);
+    await begin(page);
+    await walk(page, () => true);
+    await expect(page.getByText(startUi.review.none).first()).toBeVisible();
+    await button(page, startUi.review.send).click();
+    await expect(heading(page)).toHaveText(startUi.thanks.title);
+    expect(Object.keys(sentBody(calls).answers).sort()).toEqual(startQuestions.screens.map((s) => s.id).sort());
+  });
+
+  test("a tap on a card moves on, the arrow keys only choose", async ({ page }) => {
+    await mock(page);
+    await page.goto("/start", { waitUntil: "networkidle" });
+    await jump(page, "pair-light");
+    await expect(page.getByText("Your vibe, question 1 of 6. This or that, 1 of 10.")).toBeAttached();
+    await page.getByRole("radio", { name: "Light", exact: true }).press("ArrowRight");
+    await expect(page.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
+    await expect(heading(page)).toHaveText(screenById("pair-light").question);
+    await page.getByText("Light", { exact: true }).click();
+    await expect(heading(page)).toHaveText(screenById("pair-space").question);
+    await expect(heading(page)).toBeFocused();
+    await button(page, startUi.back).click();
+    await expect(page.getByRole("radio", { name: "Light", exact: true })).toBeChecked();
+  });
+
+  test("the emailed link opens the answers, and a dead one keeps what this device has", async ({ page }) => {
+    const answers = { what: "Bread.", website: { pick: "no" } };
+    const calls = await mock(page, { entry: { status: 200, body: { ok: true, entry: { who: WHO, version: 1, answers, updatedAt: "2026-01-01T00:00:00.000Z", sent: [], files: [] } } } });
+    await page.goto(`/start#k=${KEY}`, { waitUntil: "networkidle" });
+    await expect(heading(page)).toHaveText(screenById("online").question);
+    expect(calls.find((c) => c.path === "entry")?.headers["x-start-key"]).toBe(KEY);
+
+    await page.unroute("**/api/start/**");
+    await mock(page, { entry: { status: 401, body: { ok: false, error: "key", message: "no" } } });
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByRole("status").filter({ hasText: startUi.deadLink })).toBeVisible();
+    await expect(page.getByLabel(startUi.welcome.business)).toHaveValue(WHO.business);
+    expect(new URL(page.url()).hash).toBe("");
+  });
+
+  test("on a preview the answers stay on the device and Send carries a token", async ({ page }) => {
+    const calls = await mock(page, { key: null });
+    await begin(page);
+    await page.getByRole("textbox").fill("Bread.");
+    await button(page, startUi.next).click();
+    await expect(page.getByRole("status").filter({ hasText: startUi.savedDevice })).toBeVisible();
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(heading(page)).toHaveText(screenById("website").question);
+
+    await jump(page, "review", { answers: { what: "Bread." } });
+    await button(page, startUi.review.send).click();
+    await expect(page.getByText(startUi.files.unavailable)).toBeVisible();
+    await expect(page.getByRole("link", { name: /@/ })).toBeVisible();
+    expect(sentBody(calls).turnstileToken).toBeTruthy();
+    expect(calls.some((c) => c.path === "save")).toBe(false);
+  });
+});
