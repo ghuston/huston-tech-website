@@ -53,9 +53,10 @@ get.
 | Settings | `site.config.ts` `start: { rateLimitIds }` | Two bindings, four ids (section 8) |
 
 `/start` is added to `noindexRoutes` (`src/lib/routes.ts`), gets an `X-Robots-Tag: noindex` block through
-`extraHeaderBlocks`, is never in the sitemap (a code route is not), and is linked from nowhere. `"start"` joins
-`RESERVED_FIRST_SEGMENTS` and `/start` joins `RESERVED_PATHS` so an owner-made page can never take the address (a
-two-line change in a template-shared file, listed in section 12).
+`extraHeaderBlocks`, is never in the sitemap (a code route is not), and is linked from nowhere. `/start` joins `RESERVED_PATHS` so an owner-made page can never take the address (a one-line
+change in a template-shared file, listed in section 12). `"start"` does not join `RESERVED_FIRST_SEGMENTS`: that list
+must equal the try-it script's own (a test holds them together), and the questionnaire owns one address, not a
+family of them.
 
 ## 4. The key, saving and coming back
 
@@ -80,8 +81,13 @@ two-line change in a template-shared file, listed in section 12).
 - The key and its hash are never written to a log line, the Sheet, an email subject or a query string. Log lines are
   fixed event names and status numbers, as everywhere in `worker/`.
 
-**The entry** (`intake:<hash>`): `{ v: 1, business, firstName, email, version, answers, createdAt, updatedAt,
-sent: [iso], files: [{ id, name, kind, bytes, at }], reported: number }`.
+**The entry** (`intake:<hash>`): `{ v: 1, business, firstName, email, version, answers, createdAt, updatedAt }`: only
+what a save may rewrite. What a save must never clear lives in keys of its own, each with one writer:
+`intake:sent:<hash>` (written only by Send) and `intake:reported:<hash>` (the ids of files already told to Grant,
+written only by the file report), both kept 730 days and holding timestamps and file ids only. The files themselves
+are not listed in KV: the bucket is the record. So a save that read before a Send and writes after it cannot undo
+the Send (a re-read before writing would not be enough: KV may answer from a cache). A claim key
+(`intake:reporting:<hash>`, 120 seconds) keeps two visits from both sending the same file report.
 
 ## 5. The one email to the client
 
