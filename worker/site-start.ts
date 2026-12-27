@@ -18,6 +18,7 @@ import {
   type StartSendAnswer,
   type StartWho,
 } from "../src/lib/start-types.ts";
+import { workerConfig } from "./config.ts";
 import { sendEmail } from "./email.ts";
 import { log, resolveMode, type Mode } from "./env.ts";
 import { readBody } from "./read-body.ts";
@@ -230,7 +231,7 @@ async function send(ctx: Context): Promise<Response> {
   }
 
   const files = found && env.UPLOADS ? await listFiles(env.UPLOADS, found.hash) : [];
-  const brief = buildBrief(who, answers, questions, files);
+  const brief = buildBrief(who, answers, questions, files, { siteUrl: workerConfig.editor.siteUrl });
   const event = found && found.entry.sent.length > 0 ? "Updated" : "Submitted";
   const at = new Date().toISOString();
   const answered = version(body.version, questions);

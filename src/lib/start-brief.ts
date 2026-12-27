@@ -60,7 +60,12 @@ function fieldLines(fields: readonly StartFollow[] | undefined, values: Record<s
 }
 
 /** One screen's answer as lines; none when it was skipped. Verdicts are grouped by the caller. */
-function screenLines(screen: StartScreen, answers: StartAnswers): string[] {
+export interface BriefOptions {
+  /** The site's own address, so its pages (the sample sites) print as addresses that open from anywhere. */
+  siteUrl?: string;
+}
+
+function screenLines(screen: StartScreen, answers: StartAnswers, { siteUrl }: BriefOptions): string[] {
   const answer = answers[screen.id];
   if (answer === undefined) return [];
   const label = screen.label;
@@ -91,7 +96,8 @@ function screenLines(screen: StartScreen, answers: StartAnswers): string[] {
         group.sites.flatMap((site) => {
           const said = given[site.id];
           if (!said) return [];
-          const out = [`- ${site.name}${group.heading ? ` (${group.heading})` : ""}, ${site.href}`];
+          const href = siteUrl && site.href.startsWith("/") ? `${siteUrl.replace(/\/$/, "")}${site.href}` : site.href;
+          const out = [`- ${site.name}${group.heading ? ` (${group.heading})` : ""}, ${href}`];
           if (said.verdict) out.push(`Verdict: ${said.verdict === "like" ? "Like it" : "Not for me"}`);
           if (said.reasons?.length) out.push(`What about it: ${labels(screen.reasons, said.reasons)}`);
           if (said.note) out.push(quoted("Note", said.note));
@@ -106,10 +112,10 @@ function screenLines(screen: StartScreen, answers: StartAnswers): string[] {
   }
 }
 
-function partLines(part: BriefPart, who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[], repeats: boolean): string[] {
+function partLines(part: BriefPart, who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[], repeats: boolean, options: BriefOptions): string[] {
   const screens = questions.screens.filter((screen) => screen.brief === part);
   const out: string[] = part === "snapshot" ? [quoted("Business", who.business), quoted("First name", who.firstName)] : [];
-  out.push(...screens.flatMap((screen) => screenLines(screen, answers)));
+  out.push(...screens.flatMap((screen) => screenLines(screen, answers, options)));
 
   for (const [verdict, words] of VERDICTS) {
     const names = screens.filter((screen) => screen.kind === "verdict" && answers[screen.id] === verdict).map((screen) => screen.label);
@@ -118,25 +124,25 @@ function partLines(part: BriefPart, who: StartWho, answers: StartAnswers, questi
   // Their words is every typed answer, for the copy's voice, so those quoted in another part appear here again.
   if (part === "words") {
     const elsewhere = questions.screens.filter((screen) => screen.kind === "text" && screen.brief !== "words");
-    if (repeats) out.push(...elsewhere.flatMap((screen) => screenLines(screen, answers)));
+    if (repeats) out.push(...elsewhere.flatMap((screen) => screenLines(screen, answers, options)));
     else if (elsewhere.some((screen) => answers[screen.id] !== undefined)) out.push("Their other typed answers are quoted in the other parts.");
   }
   if (part === "assets") out.push(...(files.length > 0 ? ["Files added so far:", ...files.map((file) => quote(file.name))] : ["No files added yet."]));
   return out.length > 0 ? out : ["Nothing given."];
 }
 
-function compose(who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[], repeats: boolean): string {
+function compose(who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[], repeats: boolean, options: BriefOptions): string {
   const blocks = [FIRST_LINE];
-  for (const [part, heading] of PARTS) blocks.push([`== ${heading} ==`, ...partLines(part, who, answers, questions, files, repeats)].join("\n"));
+  for (const [part, heading] of PARTS) blocks.push([`== ${heading} ==`, ...partLines(part, who, answers, questions, files, repeats, options)].join("\n"));
   const left = questions.screens.filter((screen) => answers[screen.id] === undefined).map((screen) => `- ${screen.label}`);
   blocks.push(["== Skipped ==", ...(left.length > 0 ? ["Not answered, so anything about these is a guess.", ...left] : ["Nothing was skipped."])].join("\n"));
   return blocks.join("\n\n");
 }
 
-export function buildBrief(who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[]): string {
-  let brief = compose(who, answers, questions, files, true);
+export function buildBrief(who: StartWho, answers: StartAnswers, questions: StartQuestions, files: readonly StartFile[], options: BriefOptions = {}): string {
+  let brief = compose(who, answers, questions, files, true, options);
   // Never at the cost of a client's words: the repeats under Their words go first.
-  if (brief.length >= BRIEF_LIMIT) brief = compose(who, answers, questions, files, false);
+  if (brief.length >= BRIEF_LIMIT) brief = compose(who, answers, questions, files, false, options);
   if (brief.length >= BRIEF_LIMIT) brief = `${brief.slice(0, BRIEF_LIMIT - CUT_MARK.length - 2)}\n${CUT_MARK}`;
   return brief;
 }

@@ -146,3 +146,10 @@ test("a refusal reaches the page as its status and the Worker's line", () =>
     const raw = (await (await fetch("/api/start/entry")).json()) as StartFailure;
     assert.deepEqual(Object.keys(raw).sort(), ["error", "message", "ok"]);
   }));
+
+test("the brief gives the sample sites in full, on the site's own address whatever the request's", () =>
+  visit("https://huston-site.example.workers.dev", async (world) => {
+    const key = shaped(await api.begin(WHO, "token", ""), "key", "emailed").key as string;
+    shaped(await api.send(key, { version: startQuestions.version, answers: { what: "Roofs.", samples: { bakery: { verdict: "like" } } }, who: WHO }), "event", "filesOffered");
+    assert.match(world.rows()[0]?.row[7] ?? "", /, https:\/\/hustonlogic\.com\/demos\/bakery\n/);
+  }));
