@@ -89,6 +89,12 @@ the Sheet, add the two tabs `Forms` and `Forms preview` (the names are `contact.
 The contact form's tabs `Submissions` and `Preview` are unchanged. Until the Pipeline app is connected (`INTAKE_SECRET` set), the
 Sheet is the only place a form's answers are saved besides the email, so add the tabs before turning a form on.
 
+## The client questionnaire (/start)
+
+It adds **no new secret**. It uses `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `GOOGLE_SERVICE_ACCOUNT_KEY` and `GOOGLE_SHEET_ID`
+as the contact form does, and the existing `EDITOR_KV` and `UPLOADS` bindings. Its Sheet tabs are `Questionnaires` and
+`Questionnaires preview` (README, "The client questionnaire").
+
 ## Public settings (not secrets)
 
 | Name | What it is | Where |
