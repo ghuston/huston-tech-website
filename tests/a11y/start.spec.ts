@@ -35,7 +35,7 @@ const TURNSTILE_STUB = `(() => {
 })();`;
 
 type Call = { path: string; headers: Record<string, string>; body: Record<string, unknown> | null };
-type Api = { key?: string | null; entry?: { status: number; body: StartEntryAnswer | StartFailure } };
+type Api = { key?: string | null; send?: { status: number; body: StartFailure; after?: Promise<void> }; entry?: { status: number; body: StartEntryAnswer | StartFailure } };
 
 async function mock(page: Page, api: Api = {}): Promise<Call[]> {
   const calls: Call[] = [];
@@ -49,6 +49,10 @@ async function mock(page: Page, api: Api = {}): Promise<Call[]> {
     const key = api.key === undefined ? KEY : api.key;
     if (path === "begin") return answer(route, { ok: true, key, emailed: true });
     if (path === "save") return answer(route, { ok: true, updatedAt: new Date().toISOString() });
+    if (path === "send" && api.send) {
+      await api.send.after;
+      return answer(route, api.send.body, api.send.status);
+    }
     if (path === "send") return answer(route, { ok: true, event: "Submitted", filesOffered: key !== null, updatedAt: key === null ? "" : new Date().toISOString() });
     if (path === "entry") return answer(route, api.entry?.body ?? DEAD_KEY, api.entry?.status ?? 401);
     if (path === "file") {
@@ -283,9 +287,48 @@ test.describe("on a phone", () => {
     await button(page, `${startUi.review.edit} ${startQuestions.chapters[0]?.name}`).click();
     await button(page, startUi.toReview).click();
     await button(page, startUi.review.update).click();
-    const missing = page.getByRole("alert").filter({ hasText: startUi.review.missing });
+    const missing = page.getByRole("group", { name: startUi.review.missing });
     await expect(missing).toBeFocused();
     await expect(missing).toBeInViewport();
+    // Focus reads it out; a live region would say it a second time.
+    await expect(page.getByRole("alert").filter({ hasText: startUi.review.missing })).toHaveCount(0);
+  });
+
+  test("a Send that is refused is read once, where focus lands, and never takes focus from a client who has moved on", async ({ page }) => {
+    const answers = { what: "Bread." };
+    const entry = { status: 200, body: entryBody({ answers, updatedAt: "2026-01-01T00:00:00.000Z", sent: [new Date().toISOString()] }) };
+    const tooSoon: StartFailure = { ok: false, error: "rate_limited", message: startUi.review.tooSoon, updatedAt: "2026-01-02T00:00:00.000Z" };
+    await mock(page, { entry, send: { status: 429, body: tooSoon } });
+    await page.goto(`/start#k=${KEY}`, { waitUntil: "networkidle" });
+    await button(page, startUi.review.update).click();
+    const failure = page.getByText(startUi.review.tooSoon);
+    await expect(failure).toBeFocused();
+    await expect(failure).toBeInViewport();
+    await expect(page.getByRole("alert").filter({ hasText: startUi.review.tooSoon })).toHaveCount(0);
+    // The browser knows the copy the Worker kept, so what is typed next is measured against it.
+    expect(await page.evaluate(() => (JSON.parse(window.localStorage.getItem("hl-start") ?? "{}") as { base?: string }).base)).toBe("2026-01-02T00:00:00.000Z");
+
+    await page.unroute("**/api/start/**");
+    await mock(page, { entry, send: { status: 401, body: DEAD_KEY } });
+    await button(page, startUi.review.update).click();
+    const dead = page.getByRole("group", { name: startUi.deadLink });
+    await expect(dead).toBeFocused();
+    await page.waitForTimeout(300);
+    await expect(page.getByRole("status").filter({ hasText: startUi.deadLink })).toHaveCount(0);
+
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    await page.reload({ waitUntil: "networkidle" });
+    await page.unroute("**/api/start/**");
+    await mock(page, { entry, send: { status: 401, body: DEAD_KEY, after } });
+    await button(page, startUi.review.update).click();
+    await button(page, `${startUi.review.edit} ${startQuestions.chapters[0]?.name}`).click();
+    const box = page.getByRole("textbox", { name: screenById("what").question });
+    await box.click();
+    release();
+    // Not where focus is, so this time the live region says it.
+    await expect(page.getByRole("status").filter({ hasText: startUi.deadLink })).toHaveCount(1);
+    await expect(box).toBeFocused();
   });
 
   test("focus stays put when a row goes, a full set of chips says why, and a tap is announced", async ({ page }) => {

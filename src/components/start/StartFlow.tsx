@@ -122,7 +122,8 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
 
   useEffect(() => {
     const words = notice === "dead" ? startUi.deadLink : notice === "noEmail" ? startUi.noEmail : "";
-    const timer = window.setTimeout(() => setAnnounced(words), 100);
+    // Not when focus has just gone to the banner: that reads it out already.
+    const timer = window.setTimeout(() => setAnnounced(document.activeElement?.id === "start-notice" ? "" : words), 100);
     return () => window.clearTimeout(timer);
   }, [notice]);
 
@@ -181,11 +182,16 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     });
   }
 
+  /** Only on the review: a client who has gone on to another screen meanwhile may be typing there. */
+  const show = (id: string) => {
+    if (current.current.at === "review") setProblem({ id });
+  };
+
   async function send() {
     if (busy) return;
     if (missing().length > 0) {
       setShowMissing(true);
-      return setProblem({ id: "start-missing" });
+      return show("start-missing");
     }
     setBusy(true);
     setFailure("");
@@ -197,13 +203,13 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     // A link that no longer opens gets the same way out it gets on a save: the banner's "Start again".
     if (answer && !answer.ok && answer.status === 401) {
       setNotice("dead");
-      return setProblem({ id: "start-notice" });
+      return show("start-notice");
     }
     if (!answer?.ok) {
       // Refused for now, but the answers were stored.
       if (answer?.updatedAt) change(taken(current.current, updatedAt, answer.updatedAt));
       setFailure(answer?.message ?? startUi.review.failed);
-      return setProblem({ id: "start-failure" });
+      return show("start-failure");
     }
     // Anything typed while the Send was on its way has not been sent, and stays to be saved. So does everything when
     // the Worker could not keep it (no stamp came back).
@@ -249,8 +255,8 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
 
   const banner =
     notice === "dead" ? (
-      <div id="start-notice" tabIndex={-1} className="mb-4 rounded-card bg-tint p-4 text-label">
-        <p>{startUi.deadLink}</p>
+      <div id="start-notice" tabIndex={-1} role="group" aria-labelledby="start-notice-words" className="mb-4 rounded-card bg-tint p-4 text-label">
+        <p id="start-notice-words">{startUi.deadLink}</p>
         {step.id !== "welcome" ? (
           <LinkButton
             onClick={() => {
@@ -437,8 +443,8 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
             <Review answers={draft.answers} onEdit={(id) => go(id, "back")} />
           </div>
           {gaps.length ? (
-            <div id="start-missing" tabIndex={-1} role="alert" className="mt-4 rounded-card border border-rust bg-white p-4">
-              <p className="text-label text-rust">{startUi.review.missing}</p>
+            <div id="start-missing" tabIndex={-1} role="group" aria-labelledby="start-missing-words" className="mt-4 rounded-card border border-rust bg-white p-4">
+              <p id="start-missing-words" className="text-label text-rust">{startUi.review.missing}</p>
               {gaps.map((gap) => (
                 <p key={gap.label}>
                   <LinkButton onClick={() => go(gap.id, "back")}>{startUi.review.fix.replace("{what}", gap.label)}</LinkButton>
@@ -447,7 +453,8 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
             </div>
           ) : null}
           {draft.sent.length ? <div className="mt-8">{files}</div> : null}
-          <p id="start-failure" tabIndex={-1} role="alert" className="mt-3 text-label text-rust">
+          {/* Not an alert: focus goes to it, and it would be read twice. */}
+          <p id="start-failure" tabIndex={-1} className="mt-3 text-label text-rust">
             {failure}
           </p>
         </div>
