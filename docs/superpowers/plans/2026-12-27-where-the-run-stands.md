@@ -13,17 +13,19 @@ The run's design and its plans are in the template: huston-logic/site-template,
   `a11y` in two of the six groups (`edit-mode-hours.spec.ts`, "where no page shows hours ...").
 - The questionnaire at `/start` (step 2B): design, plan and shared shapes on `claude/start-questionnaire-1`.
 
-## In flight
+## In flight (09:05 UTC)
 
-| What | Branch | Who |
+Another session ("Template port across three client sites") merged pull request 138 here (the port of the template's
+149: an owner's edit can no longer fail the checks) and is opening one more, `claude/home-can-be-rearranged`. This
+run waits for that one before porting anything that touches `worker/editor` or `tests/a11y`.
+
+| What | Branch | State |
 | --- | --- | --- |
-| The questionnaire's Worker side (routes, the brief, files, the owner page) | `claude/start-worker` | a Sonnet builder |
-| The questionnaire's screens (questions, the page, the flow, its browser test) | `claude/start-screens` | a Sonnet builder |
+| The questionnaire at `/start` | `claude/start-questionnaire-1` | Worker side and screens built and merged; an integration pass (shapes, one end-to-end test), then the reviews and the pull request |
 
 ## Next, in order
 
-1. Merge the two questionnaire branches into `claude/start-questionnaire-1`; the design critique from screenshots;
-   the three reviews; the production-build comparison; one pull request; auto-merge.
+1. The questionnaire: the three reviews; the production-build comparison; one pull request; auto-merge.
 2. The port of the template's pull request 1 (an owner's change never fails a check): a snapshot of this site's
    content for the editor's tests, this site's own test fixes (the reading report lists ten in the unit tests and
    ten groups in the browser suite), this site's sections in the busy owner.
