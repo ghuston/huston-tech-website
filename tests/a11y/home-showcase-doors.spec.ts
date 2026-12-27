@@ -3,15 +3,19 @@ import { expect, test, type Page } from "@playwright/test";
 import { activate, assets, axeClean, expectNoWrites, isTouch, openMore, ownerSession, typingBox, watch, webkitHeaders } from "./edit-sheet-support";
 
 // This site's Home: the two doors (their words are fields of the block, typed in place on a tap; the cards carry no link of their own) and the
-// showcase (two videos that load nothing until Play, and stills under reduced motion).
-const home: { blocks: { type: string; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
-const showcase = home.blocks.find((block) => block.type === "try-showcase")!.content;
+// showcase (two videos that load nothing until Play, and stills under reduced motion). The owner may take either part out or hide it: its
+// tests then have nothing to look at.
+const home: { blocks: { type: string; hidden?: boolean; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+const shown = (type: string) => home.blocks.find((block) => block.type === type && block.hidden !== true)?.content;
+const showcase = shown("try-showcase") ?? {};
+const needs = (type: string): void => test.skip(shown(type) === undefined, `Home does not show its ${type} part`);
 // What the recorder types into the headline (src/content/showcase-script.json); the text version under the videos repeats it.
 const script: { beats: { action: string; cards: string[]; typed?: string }[] } = JSON.parse(readFileSync("src/content/showcase-script.json", "utf8"));
 const headlineBeat = script.beats.find((beat) => beat.action === "headline")!;
 const VIDEO_FILES = /\/showcase\/(phone|computer)\/(video\.(mp4|webm)|beat-\d+\.webp)$/;
 
 test.describe("the Home doors in the demo, at 390 wide", () => {
+  needs("home-doors");
   test.beforeEach(async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await webkitHeaders(page, browserName);
@@ -47,6 +51,7 @@ test.describe("the Home doors in the demo, at 390 wide", () => {
 });
 
 test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
+  needs("home-doors");
   test("a door's name and line are words to type, and the card's link is offered in Something else here?", async ({ page, context, browserName }, testInfo) => {
     const touch = isTouch(testInfo);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -66,6 +71,7 @@ test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
 });
 
 test.describe("the Home showcase", () => {
+  needs("try-showcase");
   test("two videos in one sliding row, the phone first, each with a poster, and the words from the page file", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 2, name: showcase.heading! })).toBeVisible();
@@ -144,6 +150,7 @@ test.describe("the Home showcase", () => {
 });
 
 test.describe("the showcase steps open the demo at the right place", () => {
+  needs("try-showcase");
   test.beforeEach(async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await webkitHeaders(page, browserName);

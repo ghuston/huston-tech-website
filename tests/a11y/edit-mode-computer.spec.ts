@@ -81,7 +81,8 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
     const para = page.locator(`[data-block="${SECOND_TEXT.block}"] p:not([data-hl-f]):not(.addnote):visible`).first();
     if (await para.count()) {
       await para.scrollIntoViewIfNeeded();
-      await para.hover();
+      // Forced: a card may lay its link over its words (the blog list does), and what is outlined there is what is asked.
+      await para.hover({ force: true });
       await expect(page.locator("[data-hl-hover]")).toHaveCount(1);
       await expect(hero).not.toHaveAttribute("data-hl-hover", "");
     }
@@ -257,7 +258,7 @@ test.describe("Edit mode on a computer, signed in, at 1280 wide", () => {
 
     // Send this to Huston Logic, from a picture the editor cannot change.
     await page.evaluate(() => {
-      const wrap = document.querySelectorAll("[data-hl-page] > [data-hl-b]")[1]!;
+      const wrap = document.querySelectorAll("[data-hl-page] > [data-hl-b]:not([data-hl-gone])")[1]!;
       const img = document.createElement("img");
       img.id = "fixed-test-img";
       img.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
@@ -344,7 +345,7 @@ test.describe("the demo on a computer, at 1280 wide", () => {
 
     // Send this to Huston Logic.
     await page.evaluate(() => {
-      const wrap = document.querySelectorAll("[data-hl-page] > [data-hl-b]")[1]!;
+      const wrap = document.querySelectorAll("[data-hl-page] > [data-hl-b]:not([data-hl-gone])")[1]!;
       const img = document.createElement("img");
       img.id = "fixed-test-img";
       img.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
