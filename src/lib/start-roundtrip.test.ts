@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { asRows, beforeAddress, followShown, isAnswered, missingNeeded, summary, unusableBoxes } from "../components/start/answers.ts";
 import { startQuestions } from "../content/start.ts";
 import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "./start-answers.ts";
+import { buildBrief } from "./start-brief.ts";
 import type { StartAnswer, StartAnswers, StartFollow, StartScreen, StartWho } from "./start-types.ts";
 
 const WHO: StartWho = { business: "Corner Loaf", firstName: "Dana", email: "dana@example.org" };
@@ -122,4 +123,11 @@ test("a refusal that names the address is shown with the address once, as the li
   assert.equal(beforeAddress(`I can't take that kind of file here. Email it to me instead. ${address}`, address), "I can't take that kind of file here. Email it to me instead.");
   assert.equal(beforeAddress("That file didn't arrive. Try it again.", address), "That file didn't arrive. Try it again.");
   assert.equal(beforeAddress("That file didn't arrive.", ""), "That file didn't arrive.");
+});
+
+test("in the brief, a label that is a question takes no colon after its question mark", () => {
+  const brief = buildBrief(WHO, cleanAnswers(startQuestions, full()), startQuestions, []);
+  assert.ok(!brief.includes("?:"), brief.split("\n").find((l) => l.includes("?:")));
+  assert.match(brief, /^Good or bad\? Bad$/m);
+  assert.match(brief, /^What's happening then\?\n"/m);
 });

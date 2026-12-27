@@ -35,7 +35,9 @@ type Picked = { pick?: string; picks?: string[]; own?: string; more?: Record<str
 type SiteAnswer = { verdict?: "like" | "no"; reasons?: string[]; note?: string };
 
 const quote = (value: string): string => `"${value.replace(/\n/g, "\n  ")}"`;
-const quoted = (label: string, value: string): string => `${label}:\n${quote(value)}`;
+/** A label that is already a question needs no colon after it. */
+const headed = (label: string): string => (label.endsWith("?") ? label : `${label}:`);
+const quoted = (label: string, value: string): string => `${headed(label)}\n${quote(value)}`;
 
 function labels(options: readonly { id: string; label: string }[] | undefined, ids: readonly string[] | undefined): string {
   return (ids ?? []).flatMap((id) => options?.filter((option) => option.id === id).map((option) => option.label) ?? []).join(", ");
@@ -51,7 +53,7 @@ function fieldLines(fields: readonly StartFollow[] | undefined, values: Record<s
   for (const field of fields ?? []) {
     const value = values?.[field.id];
     if (!value || !shown(field, picked)) continue;
-    if (Array.isArray(value)) out.push(`${field.label}: ${labels(field.options, value)}`);
+    if (Array.isArray(value)) out.push(`${headed(field.label)} ${labels(field.options, value)}`);
     else out.push(quoted(field.label, value));
   }
   return out;
