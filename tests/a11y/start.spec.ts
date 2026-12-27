@@ -178,7 +178,7 @@ for (const [width, height] of [
       const answers: StartEntryView["answers"] = { what: "Bread.", "pair-light": "a", samples: { bakery: { verdict: "like", reasons: ["colors"] } } };
       const calls = await mock(page, { entry: { status: 200, body: entryBody({ answers, updatedAt: "2000-01-01T00:00:00.000Z", sent }) } });
       await page.goto("/start", { waitUntil: "networkidle" });
-      await jump(page, "end-1", { answers });
+      await jump(page, `end-${startQuestions.chapters[0]?.number}`, { answers });
       await scan(page, "a chapter's end");
       await jump(page, "review", { answers });
       await expect(button(page, startUi.review.send)).toBeVisible();
@@ -273,6 +273,38 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("status").filter({ hasText: startUi.deadLink })).toBeVisible();
     await expect(page.getByLabel(startUi.welcome.business)).toHaveValue(WHO.business);
     expect(new URL(page.url()).hash).toBe("");
+  });
+
+  test("a returning client can get back to Send, and is taken to what stops it", async ({ page }) => {
+    const sent = [new Date().toISOString()];
+    await mock(page, { entry: { status: 200, body: entryBody({ answers: {}, updatedAt: "2026-01-01T00:00:00.000Z", sent }) } });
+    await page.goto(`/start#k=${KEY}`, { waitUntil: "networkidle" });
+    await expect(heading(page)).toHaveText(startUi.review.title);
+    await button(page, `${startUi.review.edit} ${startQuestions.chapters[0]?.name}`).click();
+    await button(page, startUi.toReview).click();
+    await button(page, startUi.review.update).click();
+    const missing = page.getByRole("alert").filter({ hasText: startUi.review.missing });
+    await expect(missing).toBeFocused();
+    await expect(missing).toBeInViewport();
+  });
+
+  test("focus stays put when a row goes, a full set of chips says why, and a tap is announced", async ({ page }) => {
+    await mock(page);
+    await page.goto("/start", { waitUntil: "networkidle" });
+    await jump(page, "online", { answers: { online: [{ link: "one.example" }, { link: "two.example" }] } });
+    const list = screenById("online") as Extract<StartScreen, { kind: "list" }>;
+    await button(page, `${startUi.remove} ${list.rowLabel} 1`).click();
+    await expect(page.locator("input:focus")).toHaveCount(1);
+    await expect(page.locator("input[type=text]:not([name])")).toHaveValue("two.example");
+
+    const feel = screenById("feel") as Extract<StartScreen, { kind: "chips" }>;
+    await jump(page, "feel", { answers: { feel: { picks: feel.options.slice(0, feel.max).map((o) => o.id) } } });
+    const own = page.getByRole("textbox", { name: feel.ownWord });
+    await expect(own).not.toBeEditable();
+    await expect(own).toHaveAccessibleDescription(startUi.max.replace("{max}", String(feel.max)));
+
+    await jump(page, "pair-light");
+    await expect(page.getByRole("radiogroup")).toHaveAccessibleDescription(startUi.movesOn);
   });
 
   test("on a preview the answers stay on the device and Send carries a token", async ({ page }) => {

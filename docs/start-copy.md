@@ -31,7 +31,6 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "This or that"
 - "Love it or leave it"
 - "Gut pick"
-- "The five chapters (read aloud only)"
 - "That's {max}. Tap one off to swap. (when the word limit is reached)"
 
 ## Chapters
@@ -211,11 +210,19 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "That one's over 15 MB. Email it to me instead."
 - "That one didn't go through. Try it again, or email it to me."
 - "Your files (read aloud only)"
-- "KB and MB after a file's size"
+- "{n} KB" and "{n} MB" (a file's size)
 
 ## New, needs Grant's eye: when the note about added files does not reach me
 
 - "Your files arrived, but I didn't get the note about them. Email me so I look." (your public address follows it, as a link)
+
+## New, needs Grant's eye: the review fixes
+
+- "You've sent a few updates today. Your answers are saved. Send again tomorrow." (after six sends in 24 hours, or two
+  within 30 seconds)
+- "Choosing one moves you to the next question." (read aloud only, on the this-or-that and love-it cards)
+- While files are on their way, the "Add files" button reads "Sending…".
+- At a full set of word chips, the "Your own word" box cannot be typed in, and reads out "That's {max}. Tap one off to swap."
 
 ## Coming back and trouble
 
@@ -236,3 +243,4 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "Fresh bread"
 - "Baked at dawn"
 - "Order"
+- "Book now" (on the "button that follows you" card)

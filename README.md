@@ -260,7 +260,7 @@ brief. This site's own `worker/site-start*.ts` answers it.
 | `POST /api/start/begin` | Turnstile (action `start`) | Makes the link's key and emails the link (at most 3 a day to one address) |
 | `GET /api/start/entry` | The key | Gives back the saved answers and the file names |
 | `POST /api/start/save` | The key | Saves the answers |
-| `POST /api/start/send` | The key (a Turnstile token on a preview) | A Sheet row and an email with the brief |
+| `POST /api/start/send` | The key (a Turnstile token on a preview) | A Sheet row and an email with the brief; at most 6 a questionnaire in 24 hours, 30 seconds apart |
 | `POST /api/start/file` | The key, after Send | Keeps one file: JPEG, PNG, WebP, HEIC or PDF, up to 15 MB; 20 files and 150 MB a client; 200 files a day for the site |
 | `POST /api/start/files-done` | The key | A "Files added" row and email for the new files |
 | `GET /owner/start` | The owner sign-in | Lists the files by business; each downloads as an attachment |
