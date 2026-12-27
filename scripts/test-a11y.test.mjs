@@ -10,7 +10,7 @@ import { siteConfig } from "../site.config.ts";
 import { SITE_SPECS, SITE_SPEC_RE, groupOf } from "../tests/a11y/groups.ts";
 import { cleanEnv, makeCopy } from "./site-copy.mjs";
 import { SNAPSHOT_DIR, SNAPSHOT_PLACES, writeSnapshot } from "./site-snapshot.mjs";
-import { argsIn, choosesTests, hasSnapshot, readList, runParts, scansFollow, secondsForScans, withoutShard } from "./test-a11y.mjs";
+import { argsIn, choosesTests, copiesToScan, hasSnapshot, readList, runParts, secondsForScans, withoutShard } from "./test-a11y.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "test-a11y-test-"));
@@ -125,12 +125,30 @@ describe("Playwright's list", () => {
 describe("the busy owner's page scans", () => {
   const code = { GITHUB_ACTIONS: "true", GITHUB_HEAD_REF: "feat/x" };
 
-  test("follow the first shard on GitHub, for code only, and never a run of chosen tests", () => {
-    for (const args of [["--shard=1/3"], ["--shard", "1/6"], []]) assert.equal(scansFollow(args, code), true, args.join(" "));
-    for (const args of [["--shard=2/3"], ["--shard", "3/3"], ["--shard=1/3", "--grep", "x"]]) assert.equal(scansFollow(args, code), false, args.join(" "));
-    assert.equal(scansFollow(["--shard=1/3"], { ...code, GITHUB_HEAD_REF: "change/owner-x" }), false);
-    assert.equal(scansFollow(["--shard=1/3"], { ...code, A11Y_GROUP: "site" }), false);
-    assert.equal(scansFollow(["--shard=1/3"], {}), false);
+  const none = (args, env, why) => assert.deepEqual(copiesToScan(args, env), [], why);
+
+  test("each copy is scanned once over the six shards, after a short one, and never after the first", () => {
+    const shards = [1, 2, 3, 4, 5, 6].map((shard) => copiesToScan([`--shard=${shard}/6`], code));
+    assert.deepEqual(shards, [[], ["busy"], [], [], ["spare"], []]);
+    assert.deepEqual(copiesToScan(["--shard", "2/6"], code), ["busy"]);
+  });
+
+  test("the six shards counted on are the ones the workflow has", () => {
+    const matrix = /shard: \[([\d, ]+)\]/.exec(readFileSync(join(repo, ".github/workflows/ci.yml"), "utf8"))?.[1];
+    assert.equal(matrix?.split(",").length, 6, "the number of shards changed: read their times again and see SIX_SHARDS (scripts/test-a11y.mjs)");
+  });
+
+  test("with another number of shards the first two share them, and the whole suite in one go scans both", () => {
+    assert.deepEqual([["--shard=1/3"], ["--shard", "2/3"], ["--shard=3/3"], [], ["--shard=1/1"]].map((args) => copiesToScan(args, code)), [["spare"], ["busy"], [], ["busy", "spare"], ["busy", "spare"]]);
+  });
+
+  test("for code on GitHub only, and never a run of chosen tests", () => {
+    for (const args of [["--shard=2/6"], ["--shard=5/6"], ["--shard=1/3"]]) {
+      none([...args, "--grep", "x"], code);
+      none(args, { ...code, GITHUB_HEAD_REF: "change/owner-x" });
+      none(args, { ...code, A11Y_GROUP: "site" });
+      none(args, {});
+    }
   });
 
   test("get what the job has left, and at most seven minutes", () => {

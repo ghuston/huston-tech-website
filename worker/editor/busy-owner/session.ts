@@ -89,6 +89,8 @@ export function allowed(): PlayerOptions["allow"] {
     reviews: IS_TEMPLATE || editMode.reviews,
     fixedBrand: siteConfig.fixedBrand === true,
     fixedMenu: siteConfig.fixedMenu === true,
+    // This site only: the fonts file the editor writes is the one check:config expects (brand-files-site.test.ts).
+    preloadAccentFont: siteConfig.preloadAccentFont === true,
   };
 }
 

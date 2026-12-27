@@ -6,7 +6,8 @@
 // spec in a copy of the site with the snapshot laid over the content, built first. The editor's specs then see the same pages in the
 // browser, on disk and in the fake GitHub, and none of it is anything the owner can change (docs/PROCESS.md rule 21).
 //
-// On GitHub, for code, the first shard then scans the pages of the busy owner's two copies (scripts/busy-owner.mjs, --stage scans).
+// On GitHub, for code, the pages of the busy owner's two copies are scanned too (scripts/busy-owner.mjs, --stage scans). On this site each
+// copy goes after one of the short shards (SIX_SHARDS), because the first one fills its job by itself.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -103,13 +104,26 @@ function suite(args) {
 }
 
 /**
- * Whether the busy owner's page scans follow this run: on GitHub, for code (never an owner's own publish), when the whole suite was asked
- * for, and in its first shard only, so the two copies are built once. They run in this job because it is the one with a browser.
+ * Which shard scans which copy when there are six, as on this site (.github/workflows/ci.yml). The template gives the spare copy to the first
+ * shard; here that one took 531 s of tests on 27 December 2026 (the six: 531, 335, 342, 488, 319 and 363 s), so the short fifth has it.
  */
-export function scansFollow(args, env) {
+export const SIX_SHARDS = { spare: 5, busy: 2 };
+
+/**
+ * Which of the busy owner's two copies this run scans afterwards: none unless it is on GitHub, for code (never an owner's own publish)
+ * and the whole suite was asked for. One copy a shard: with both in the first, the template's took 13 min 54 s of the job's 15. A run with no
+ * shard, or a suite of one shard, scans both. They run in this job because it is the one with a browser.
+ */
+export function copiesToScan(args, env) {
+  if (!onGitHubForCode(env) || env.A11Y_GROUP || choosesTests(args)) return [];
   const at = args.indexOf("--shard");
   const shard = at === -1 ? args.find((arg) => arg.startsWith("--shard="))?.slice("--shard=".length) : args[at + 1];
-  return onGitHubForCode(env) && !env.A11Y_GROUP && !choosesTests(args) && (shard === undefined || shard.startsWith("1/"));
+  if (shard === undefined || shard === "1/1") return ["busy", "spare"];
+  const [current, total] = shard.split("/").map(Number);
+  const { spare, busy } = total === 6 ? SIX_SHARDS : { spare: 1, busy: 2 };
+  if (current === spare) return ["spare"];
+  if (current === busy) return ["busy"];
+  return [];
 }
 
 /** GitHub stops the job at 15 minutes with no word of why, and its first steps take under one (45 s, read from a run of 27 December 2026). So the suite and the scans together get 800 s, and the scans at most 420 of them. */
@@ -118,12 +132,13 @@ export const secondsForScans = (spent) => Math.max(1, Math.min(420, 800 - spent)
 async function main(args) {
   const started = Date.now();
   const code = suite(args);
-  if (!scansFollow(args, process.env)) return code;
+  const copies = copiesToScan(args, process.env);
+  if (copies.length === 0) return code;
   const { main: busyOwner } = await import("./busy-owner.mjs");
   const limit = secondsForScans(Math.round((Date.now() - started) / 1000));
   // Each copy's report goes where the job uploads from.
   const reports = ({ name, folder }) => existsSync(join(folder, "playwright-report")) && cpSync(join(folder, "playwright-report"), join(repo, "playwright-report", `busy-owner-${name}`), { recursive: true });
-  const scanned = await busyOwner(["--stage", "scans", "--limit", String(limit)], { reports });
+  const scanned = await busyOwner(["--stage", "scans", "--limit", String(limit), ...(copies.length === 1 ? ["--copy", copies[0]] : [])], { reports });
   return code === 0 ? scanned : code;
 }
 

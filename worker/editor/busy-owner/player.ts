@@ -42,7 +42,7 @@ export interface PlayerOptions {
   /** The day the copy will be built and checked on: what has a last day still shows then. */
   today: Date;
   /** What this site's editor may do (site.config.ts); the template plays with everything on. */
-  allow: { catalog: boolean; reviews: boolean; fixedBrand: boolean; fixedMenu: boolean };
+  allow: { catalog: boolean; reviews: boolean; fixedBrand: boolean; fixedMenu: boolean; preloadAccentFont?: boolean };
   /** The quick stage: of the same thing in the same design of section (the answers of every FAQ), each recipe changes two and leaves the rest. */
   sample?: boolean;
 }
