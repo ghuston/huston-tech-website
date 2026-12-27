@@ -11,6 +11,7 @@ import { demoOwn } from "@/lib/demo-own";
 import { todayIn } from "@/settings/notice";
 import { siteConfig } from "../../../site.config";
 import { DEMO_FONT_CLASSES } from "./fonts";
+import { OPENS_WITH_H1 } from "./opening";
 import { DemoMotion } from "./shared/DemoMotion";
 import { DemoNotice } from "./shared/DemoNotice";
 import "./demos.css";
@@ -35,20 +36,21 @@ export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }
     headingOf: (block, def) => regionHeading(block, def, {}),
   }).map((slot) => ({ slot, def: definitions.get(page.blocks["gone" in slot ? slot.gone.fileIndex : slot.shown.fileIndex].type) }));
   const region = (name: "top" | "main" | "bottom") => slots.flatMap(({ slot, def }) => (def?.placement.demo === name ? [slot] : []));
-  const firstMain = region("main").flatMap((slot) => ("shown" in slot ? [slot.shown.fileIndex] : []))[0];
+  const opening = region("main").flatMap((slot) => ("shown" in slot ? [slot.shown] : []))[0];
   const [ribbon, ...top] = region("top");
   const view = (slot: (typeof slots)[number]["slot"]) => {
     if ("gone" in slot) return <div key={`gone-${slot.gone.fileIndex}`} {...goneMark(slot.gone.fileIndex, slot.gone.name, slot.gone.ended)} />;
     const { block, fileIndex, index, previous, repeats } = slot.shown;
-    return <BlockView key={fileIndex} block={block} index={index} fileIndex={fileIndex} previous={previous} repeats={repeats} primary={firstMain === fileIndex} items={[]} business={own.business} marked />;
+    return <BlockView key={fileIndex} block={block} index={index} fileIndex={fileIndex} previous={previous} repeats={repeats} primary={opening?.fileIndex === fileIndex} items={[]} business={own.business} marked />;
   };
+  const main = region("main").map(view);
   return (
     <div data-demo={page.demo.id} className={`demo-root ${DEMO_FONT_CLASSES[page.demo.id] ?? ""}`} {...pageMark(page.path, true)}>
       {ribbon === undefined ? null : view(ribbon)}
       <DemoNotice notice={own.notice} />
       {top.map(view)}
       <main id="main" tabIndex={-1} className="demo-main">
-        {region("main").map(view)}
+        {opening !== undefined && OPENS_WITH_H1.includes(opening.block.type) ? main : [<h1 key="name" className="sr-only">{own.business.name}</h1>, ...main]}
       </main>
       {region("bottom").map(view)}
       <DemoMotion />
