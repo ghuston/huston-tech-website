@@ -96,7 +96,7 @@ test("hide a part, from midway down a tall one: the keyboard is on a mark that i
 test("Back on a short form opened from the list does what it does on one opened from the page", async ({ page, browserName }, testInfo) => {
   const touch = isTouch(testInfo);
   // A site with a team list of its own sends the job there, so its pages with one are put away here: this page has the only one.
-  const own = Object.entries(pageFiles()).filter(([path, text]) => path.endsWith(".json") && (JSON.parse(text) as { blocks: { type: string }[] }).blocks.some((block) => block.type === "team" || registry.find((def) => def.type === block.type)?.serves?.includes("team")));
+  const own = Object.entries(pageFiles()).filter(([path, text]) => path.startsWith("src/content/pages/") && (JSON.parse(text) as { blocks: { type: string }[] }).blocks.some((block) => block.type === "team" || registry.find((def) => def.type === block.type)?.serves?.includes("team")));
   const files = Object.fromEntries(own.map(([path, text]) => [path, JSON.stringify({ ...(JSON.parse(text) as object), status: "archived" })]));
   await openOwnerDemo(page, browserName, ["highlights", "steps", "faq", "team"], { files });
   await ready(page);
