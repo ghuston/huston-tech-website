@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, test } from "node:test";
 import { START_FILE_LIMITS } from "../src/lib/start-types.ts";
 import { handleApi } from "./api.ts";
+import { newId } from "./site-start-files.ts";
 import { createStartWorker } from "./site-start.ts";
 import { call, fixture, json, makeWorld, WHO, type World } from "./site-start-fake.ts";
 import { retryDelay } from "./site-start-store.ts";
@@ -43,6 +44,12 @@ afterEach(() => {
 });
 
 describe("adding a file", () => {
+  test("a file id is eight of a-z and 0-9, and 2,000 of them are all different", () => {
+    const ids = Array.from({ length: 2000 }, newId);
+    for (const id of ids) assert.match(id, /^[a-z0-9]{8}$/);
+    assert.equal(new Set(ids).size, ids.length);
+  });
+
   test("keeps each allowed kind as sent, under start/<hash>/, with its details", async () => {
     for (const [body, kind] of [[JPEG, "jpeg"], [PNG, "png"], [WEBP, "webp"], [HEIC, "heic"], [pdf(), "pdf"]] as const) {
       const response = await upload(body, `My ${kind}.${kind}`);
@@ -266,7 +273,8 @@ describe("files-done", () => {
     assert.deepEqual(row.slice(9), ["3", "production"]);
     const [email] = world.emails();
     assert.equal(email.subject, "Questionnaire files: Acme Roofing");
-    assert.ok(email.text.includes("logo.png") && email.text.includes("van.jpg") && email.text.includes("https://hustonlogic.com/owner/start"));
+    const lines = email.text.split("\n");
+    for (const line of ["- logo.png (PNG, 1 KB)", "- van.jpg (JPEG, 1 KB)", "Download them here (owner sign-in): https://hustonlogic.com/owner/start"]) assert.ok(lines.includes(line), line);
 
     world.calls.length = 0;
     assert.deepEqual(await json(await send(call("/api/start/files-done", { key, body: {} }))), { ok: true, reported: 0 });

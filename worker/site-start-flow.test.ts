@@ -94,7 +94,7 @@ test("a whole visit: begin, open, save as they go, send, add a file, open again"
     const key = begun.key as string;
     assert.equal(begun.emailed, true);
     // The emailed link is one the page can read.
-    const link = String(world.emails()[0]?.text).match(/https:\S+/)?.[0] ?? "";
+    const link = String(world.emails()[0]?.text).split("\n").find((line) => URL.canParse(line) && new URL(line).origin === new URL(SITE).origin) ?? "";
     assert.equal(keyFromHash(new URL(link).hash), key);
 
     const entry = () => api.readEntry(key).then((a) => shaped<StartEntryAnswer>(a, "who", "version", "answers", "updatedAt", "sent", "files"));
@@ -151,5 +151,9 @@ test("the brief gives the sample sites in full, on the site's own address whatev
   visit("https://huston-site.example.workers.dev", async (world) => {
     const key = shaped(await api.begin(WHO, "token", ""), "key", "emailed").key as string;
     shaped(await api.send(key, { version: startQuestions.version, answers: { what: "Roofs.", samples: { bakery: { verdict: "like" } } }, who: WHO }), "event", "filesOffered", "updatedAt");
-    assert.match(world.rows()[0]?.row[7] ?? "", /, https:\/\/hustonlogic\.com\/demos\/bakery\n/);
+    const group = startQuestions.screens.flatMap((screen) => (screen.kind === "sites" ? screen.groups : [])).find((g) => g.sites.some((s) => s.id === "bakery"));
+    const site = group?.sites.find((s) => s.id === "bakery");
+    assert.ok(group && site);
+    const line = `- ${site.name}${group.heading ? ` (${group.heading})` : ""}, https://hustonlogic.com/demos/bakery`;
+    assert.ok((world.rows()[0]?.row[7] ?? "").split("\n").some((found) => found === line), line);
   }));

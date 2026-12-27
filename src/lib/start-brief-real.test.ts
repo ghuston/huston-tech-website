@@ -14,7 +14,11 @@ const load = async (): Promise<StartQuestions> => ((await import(file.href)) as 
 test("every cap at once on the real questions stays under 40,000 characters and is never cut", { skip }, async () => {
   const questions = await load();
   const brief = buildBrief(worstWho, cleanAnswers(questions, worstAnswers(questions)), questions, worstFiles, { siteUrl: "https://hustonlogic.com" });
-  assert.ok(brief.includes("https://hustonlogic.com/demos/bakery"));
+  const group = questions.screens.flatMap((screen) => (screen.kind === "sites" ? screen.groups : [])).find((g) => g.sites.some((s) => s.id === "bakery"));
+  const site = group?.sites.find((s) => s.id === "bakery");
+  assert.ok(group && site);
+  const line = `- ${site.name}${group.heading ? ` (${group.heading})` : ""}, https://hustonlogic.com/demos/bakery`;
+  assert.ok(brief.split("\n").some((found) => found === line), line);
   assert.ok(brief.length < BRIEF_LIMIT, String(brief.length));
   assert.ok(!brief.includes(CUT_MARK));
 });

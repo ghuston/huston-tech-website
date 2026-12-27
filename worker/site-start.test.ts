@@ -37,6 +37,20 @@ const pass = (seconds: number) => {
 const beginBody = { ...WHO, turnstileToken: "tok" };
 const answers = { do: SECRET_WORDS, site: { pick: "yes", more: { url: "acme.example" } }, facts: { fields: { phone: "555-0100" } } };
 const sendBody = { version: 3, answers, who: WHO };
+/** The whole link email, in the approved words. */
+const linkText = (key: string): string => `Hi,
+
+Here is your link to the Huston Logic questionnaire. It opens your answers on any phone or computer:
+
+${SITE}/start#k=${key}
+
+Most questions are optional, so skip whatever you like. It saves as you go.
+
+Keep this email to yourself: anyone with the link can read and change your answers.
+
+Grant Huston
+Huston Logic
+`;
 
 async function begin(): Promise<string> {
   const response = await send(call("/api/start/begin", { body: beginBody }));
@@ -149,19 +163,7 @@ describe("begin", () => {
     assert.equal(email.subject, "Your link to pick this up later");
     assert.equal(
       email.text,
-      `Hi,
-
-Here is your link to the Huston Logic questionnaire. It opens your answers on any phone or computer:
-
-${SITE}/start#k=${answer.key}
-
-Most questions are optional, so skip whatever you like. It saves as you go.
-
-Keep this email to yourself: anyone with the link can read and change your answers.
-
-Grant Huston
-Huston Logic
-`,
+      linkText(answer.key),
     );
     assert.deepEqual(email.headers, { "Auto-Submitted": "auto-generated" });
     assert.equal(email.html, undefined);
@@ -173,8 +175,8 @@ Huston Logic
     world.answers.turnstile = { success: true, hostname: new URL(elsewhere).hostname, action: "start" };
     const answer = await json(await send(call("/api/start/begin", { body: beginBody, url: elsewhere, origin: elsewhere })));
     keys.push(answer.key);
-    assert.ok(world.emails()[0].text.includes(`${SITE}/start#k=${answer.key}`));
-    assert.ok(!world.emails()[0].text.includes("workers.dev"));
+    // The whole text, so no other address can be anywhere in it.
+    assert.equal(world.emails()[0].text, linkText(answer.key));
   });
 
   test("at most 3 link emails a day go to one address, however it is written", async () => {
@@ -186,7 +188,9 @@ Huston Logic
     }
     assert.deepEqual(results, [true, true, true, false]);
     assert.equal(world.emails().length, 3);
-    for (const key of world.kv.data.keys()) assert.ok(!key.toLowerCase().includes("example.org"));
+    // Every key is one of the two hashed shapes, so none can hold an address or any part of one.
+    assert.ok(world.kv.data.size > 0);
+    for (const key of world.kv.data.keys()) assert.match(key, /^intake:(?:[0-9a-f]{64}|mail:[0-9a-f]{64}:\d{4}-\d{2}-\d{2})$/);
   });
 
   test("one Gmail inbox is one address, however its dots and domain are written", async () => {

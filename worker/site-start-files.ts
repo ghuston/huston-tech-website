@@ -71,7 +71,19 @@ export async function listFiles(bucket: R2Bucket, hash: string): Promise<StartFi
   return files.sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
 }
 
-const newId = (): string => [...crypto.getRandomValues(new Uint8Array(8))].map((byte) => "abcdefghijklmnopqrstuvwxyz0123456789"[byte % 36]).join("");
+const ID_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
+
+/** Eight characters of the alphabet, each as likely as the next: 64 divides 256, and a value past the alphabet is drawn again. */
+export function newId(): string {
+  let id = "";
+  while (id.length < 8) {
+    for (const byte of crypto.getRandomValues(new Uint8Array(16))) {
+      const at = byte & 63;
+      if (at < ID_ALPHABET.length && id.length < 8) id += ID_ALPHABET[at];
+    }
+  }
+  return id;
+}
 
 export interface Stored {
   env: StartEnv;

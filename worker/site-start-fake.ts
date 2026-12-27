@@ -69,6 +69,7 @@ export interface World {
   restore(): void;
 }
 
+const SHEETS = "https://sheets.googleapis.com";
 let serviceAccountKey = "";
 
 async function serviceAccount(): Promise<string> {
@@ -106,7 +107,7 @@ export async function makeWorld(overrides: Partial<StartEnv> = {}): Promise<Worl
     emails: () => world.calls.filter((c) => c.url === "https://api.resend.com/emails").map((c) => c.json as Loose),
     rows: () =>
       world.calls
-        .filter((c) => c.url.startsWith("https://sheets.googleapis.com/"))
+        .filter((c) => new URL(c.url).origin === SHEETS)
         .map((c) => ({ tab: decodeURIComponent(c.url.split("/values/")[1].split(":append")[0]).split("!")[0], row: (c.json as { values: string[][] }).values[0] })),
     restore: () => {
       globalThis.fetch = realFetch;
@@ -126,9 +127,10 @@ export async function makeWorld(overrides: Partial<StartEnv> = {}): Promise<Worl
       }
     }
     world.calls.push({ url, json });
-    if (url.includes("turnstile/v0/siteverify")) return reply(200, world.answers.turnstile);
-    if (url.startsWith("https://oauth2.googleapis.com/token")) return reply(200, { access_token: "t", expires_in: 3600 });
-    if (url.startsWith("https://sheets.googleapis.com/")) return reply(world.answers.sheets, {});
+    const { origin, pathname } = new URL(url);
+    if (origin === "https://challenges.cloudflare.com" && pathname === "/turnstile/v0/siteverify") return reply(200, world.answers.turnstile);
+    if (origin === "https://oauth2.googleapis.com" && pathname === "/token") return reply(200, { access_token: "t", expires_in: 3600 });
+    if (origin === SHEETS) return reply(world.answers.sheets, {});
     if (url === "https://api.resend.com/emails") return reply(world.answers.email, { id: "e" });
     throw new Error(`Unexpected fetch: ${url}`);
   }) as typeof fetch;
