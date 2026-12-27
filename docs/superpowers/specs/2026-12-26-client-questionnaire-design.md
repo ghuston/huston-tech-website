@@ -294,3 +294,32 @@ added so far); Limits; Skipped (every unanswered question).
 11. The sixteen reference sites could not be opened from this session and are unchanged.
 12. Copy written here, for approval: the link email, the tags and buttons, the chapter lines, the hints, every refusal
     line, the neutral line under each reference site. The pull request lists each.
+
+## 14. Changed after the reviews (27 December)
+
+The reviews of the built branch found 22 things, and a last read found seven more; all are fixed. Where this section and an
+earlier one disagree, this one is what the code does.
+
+- **Coming back (section 4).** The draft keeps the server's stamp it was based on (`base`) and whether the review has been
+  seen. A draft with nothing unsaved takes the server's answers; unsaved answers on the same base win; stamps are compared
+  only when both changed, and both stamps are the server's. A refused Send and a Send both give the browser the new stamp.
+  A dead link that falls back to the questionnaire this device already holds merges the same way.
+- **Keys (section 4).** `intake:sends:<hash>` counts Sends (written only by Send). There is no `intake:day:` key: the
+  day's file count is read from the bucket.
+- **Send (section 8).** At most 6 in 24 hours and one every 30 seconds for each questionnaire; over either, the answers
+  are still saved and the screen says so in its own words. The file report is capped the same way.
+- **Files (section 9).** The three caps are counted again from the bucket after the file is stored; a file over a cap is
+  deleted and refused. If that recount or delete fails, the file counts as added and is reported like any other. A PDF
+  with more than 500,000 slashes is refused before the scan, and the scan keeps a bounded memory of names. A file name is
+  cut by whole characters. The list on screen is keyed by the server's file id.
+- **The brief (section 10).** Every double-quote mark and look-alike a client types prints as a curly apostrophe, every
+  kind of line break becomes an indented continuation line, and sample sites print as full addresses (the site's address
+  comes from `domain.url`).
+- **The link email (section 5).** The 3-a-day cap counts a Gmail inbox once (dots and `+tag` ignored).
+- **Accessibility (section 7).** A choice on a pair or verdict screen still moves on after a tap, and a hidden hint tied
+  to the cards says so ("Choosing one moves you to the next question."). What is missing at Send, a failed Send and a dead
+  link take focus and scroll into view. The picker is never disabled while files upload. The own-word box is read-only at
+  a chips screen's limit, with the reason.
+- **What a visitor's other pages gain.** The one shared stylesheet grows by about 1 KB gzipped (the questionnaire's
+  styles are compiled into it), and `/start` in the reserved-address list adds ten bytes to nine pages' embedded data.
+  No existing page's markup or script list changes.
