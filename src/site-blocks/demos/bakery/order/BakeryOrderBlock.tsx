@@ -7,9 +7,9 @@ import { OrderForm } from "./on-demand";
 import type { bakeryOrderDefinition } from "./definition";
 import { DemoContact } from "../../shared/DemoFacts";
 
-export function BakeryOrderBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof bakeryOrderDefinition.fields>>) {
+export function BakeryOrderBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof bakeryOrderDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-order">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-order">
       <div className="nr-wide nr-order-grid">
         <div className="nr-order-side">
           <h2 id={headingId} className="nr-h2" data-arrive="rise" {...field("/heading")}>

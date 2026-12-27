@@ -8,9 +8,10 @@ export function EngineeringEngineerBlock({
   content,
   anchor,
   headingId,
+  labelId,
 }: BlockProps<ContentOf<typeof engineeringEngineerDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="fc-section">
+    <section id={anchor} aria-labelledby={labelId} className="fc-section">
       <div className="fc-wrap fc-section-grid">
         <div className="fc-ruler" data-arrive="ruler" aria-hidden="true" />
         <Tab sheet={content.sheet} />

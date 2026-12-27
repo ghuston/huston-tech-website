@@ -3,9 +3,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { bakeryQuestionsDefinition } from "./definition";
 
-export function BakeryQuestionsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof bakeryQuestionsDefinition.fields>>) {
+export function BakeryQuestionsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof bakeryQuestionsDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-questions">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-questions">
       <div className="nr-wide nr-faqgrid">
         <h2 id={headingId} className="nr-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

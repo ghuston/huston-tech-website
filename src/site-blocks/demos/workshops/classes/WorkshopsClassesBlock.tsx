@@ -12,9 +12,9 @@ import { PriceText } from "../PriceText";
 const SLOTS = ["workshops/linocut", "workshops/letterpress", "workshops/screen", "workshops/zine"] as const;
 
 /** The four class tickets. Each link carries its ticket's number so the booking (a client component further down) can choose that class. */
-export function WorkshopsClassesBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsClassesDefinition.fields>>) {
+export function WorkshopsClassesBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof workshopsClassesDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="op-section op-stock op-classes">
+    <section id={anchor} aria-labelledby={labelId} className="op-section op-stock op-classes">
       <div className="op-wide">
         <div className="op-head" data-arrive="rise">
           <h2 id={headingId} className="op-h2" {...field("/heading")}>

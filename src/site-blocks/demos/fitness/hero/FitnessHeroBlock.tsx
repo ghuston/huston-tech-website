@@ -7,10 +7,10 @@ import { HeroBarbell } from "../art/Art";
 import type { fitnessHeroDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function FitnessHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof fitnessHeroDefinition.fields>>) {
+export function FitnessHeroBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof fitnessHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-hero">
+    <section id={anchor} aria-labelledby={labelId} className="lh-hero">
       <DemoPhoto slot="fitness/hero-barbell" slotId="fitness/hero-barbell" image={content.image} mark={field("/image")} sizes="100vw" className="lh-hero-photo">
         <HeroBarbell />
       </DemoPhoto>

@@ -8,11 +8,12 @@ export function EngineeringServicesBlock({
   content,
   anchor,
   headingId,
+  labelId,
   primary,
 }: BlockProps<ContentOf<typeof engineeringServicesDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="fc-section">
+    <section id={anchor} aria-labelledby={labelId} className="fc-section">
       <div className="fc-wrap fc-section-grid">
         <div className="fc-ruler" data-arrive="ruler" aria-hidden="true" />
         <Tab sheet={content.sheet} />

@@ -6,9 +6,9 @@ import { PlantSillArt } from "../art/Art";
 import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyLetterDefinition } from "./definition";
 
-export function TherapyLetterBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyLetterDefinition.fields>>) {
+export function TherapyLetterBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof therapyLetterDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="ss-section ss-band">
+    <section id={anchor} aria-labelledby={labelId} className="ss-section ss-band">
       <div className="ss-wide ss-letter">
         <div className="ss-letter-copy" data-arrive="fade">
           <MarkedHeading>

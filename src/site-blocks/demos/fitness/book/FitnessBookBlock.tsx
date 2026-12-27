@@ -5,9 +5,9 @@ import { DemoForm } from "../../shared/on-demand";
 import type { fitnessBookDefinition } from "./definition";
 import { DemoContact } from "../../shared/DemoFacts";
 
-export function FitnessBookBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof fitnessBookDefinition.fields>>) {
+export function FitnessBookBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof fitnessBookDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-book">
+    <section id={anchor} aria-labelledby={labelId} className="lh-section lh-dark lh-book">
       <div className="lh-wide lh-book-grid">
         <div className="lh-book-side">
           <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>

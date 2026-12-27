@@ -5,9 +5,9 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { StudioRoom } from "../art/Art";
 import type { workshopsStudioDefinition } from "./definition";
 
-export function WorkshopsStudioBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof workshopsStudioDefinition.fields>>) {
+export function WorkshopsStudioBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof workshopsStudioDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="op-section op-ink-band op-studio">
+    <section id={anchor} aria-labelledby={labelId} className="op-section op-ink-band op-studio">
       <div className="op-wide">
         <div className="op-studio-top">
           <div className="op-head" data-arrive="rise">

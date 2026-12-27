@@ -5,9 +5,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { stepListSectionDefinition } from "./definition";
 
-export function StepListSectionBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof stepListSectionDefinition.fields>>) {
+export function StepListSectionBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof stepListSectionDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}

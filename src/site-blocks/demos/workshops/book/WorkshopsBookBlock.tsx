@@ -5,9 +5,9 @@ import { Booker } from "../on-demand";
 import type { workshopsBookDefinition } from "./definition";
 import { DemoContact } from "../../shared/DemoFacts";
 
-export function WorkshopsBookBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsBookDefinition.fields>>) {
+export function WorkshopsBookBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof workshopsBookDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="op-section op-book">
+    <section id={anchor} aria-labelledby={labelId} className="op-section op-book">
       <div className="op-wide">
         <div className="op-head" data-arrive="rise">
           <h2 id={headingId} className="op-h2" {...field("/heading")}>

@@ -10,13 +10,14 @@ export function EngineeringProposalBlock({
   content,
   anchor,
   headingId,
+  labelId,
   business,
   marked,
 }: BlockProps<ContentOf<typeof engineeringProposalDefinition.fields>>) {
   return (
     <section
       id={anchor}
-      aria-labelledby={headingId}
+      aria-labelledby={labelId}
       className="fc-section fc-proposal"
     >
       <div className="fc-wrap fc-section-grid">

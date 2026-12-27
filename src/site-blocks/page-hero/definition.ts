@@ -22,6 +22,7 @@ export const pageHeroDefinition = defineBlock({
       },
     },
   },
+  noRegion: true,
   variants: [{ name: "default", description: "Left-aligned, with the ring and a green glow in the top-right corner." }],
   placement: { position: "first", maxPerPage: 1, rhythm: "hero" },
   motion: { entrance: "none", reason: "The first block is the first paint, and the ring and glow are static (STYLE-GUIDE §7.25)." },

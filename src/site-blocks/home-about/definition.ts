@@ -26,6 +26,7 @@ export const homeAboutDefinition = defineBlock({
       },
     },
   },
+  noRegion: true,
   variants: [{ name: "default", description: "The portraits on the left, words on the right (portraits first on phones)." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "teaser", plainWrapper: true },
   motion: { entrance: "none", reason: "No motion here: the first screen holds this page's one moment of the two of us." },

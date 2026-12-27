@@ -6,9 +6,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { appsSetupDefinition } from "./definition";
 
-export function AppsSetupBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof appsSetupDefinition.fields>>) {
+export function AppsSetupBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof appsSetupDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
         <div>
           <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

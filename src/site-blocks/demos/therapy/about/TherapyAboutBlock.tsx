@@ -4,9 +4,9 @@ import type { ContentOf } from "@/blocks/schema";
 import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyAboutDefinition } from "./definition";
 
-export function TherapyAboutBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyAboutDefinition.fields>>) {
+export function TherapyAboutBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof therapyAboutDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="ss-section">
+    <section id={anchor} aria-labelledby={labelId} className="ss-section">
       <div className="ss-wide ss-about" data-arrive="fade">
         <div className="ss-initials" aria-hidden="true">
           <span {...field("/initials")}>{content.initials}</span>

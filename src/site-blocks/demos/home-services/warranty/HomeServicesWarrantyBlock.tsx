@@ -3,9 +3,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesWarrantyDefinition } from "./definition";
 
-export function HomeServicesWarrantyBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesWarrantyDefinition.fields>>) {
+export function HomeServicesWarrantyBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeServicesWarrantyDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-warranty">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-warranty">
       <div className="hs-wide hs-warranty-grid">
         <div data-arrive="rise">
           <p className="hs-eyebrow" {...field("/eyebrow")}>

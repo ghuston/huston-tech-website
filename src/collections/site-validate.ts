@@ -24,6 +24,7 @@ import { BLOG_PATH } from "../lib/blog.ts";
 import { collectionFor } from "./definitions.ts";
 import { validateItems } from "./validate.ts";
 
+import { sitePageProblems } from "../site-blocks/page-rules.ts";
 import { SETTINGS_NAMES, settingsPath, type SettingsName } from "../settings/names.ts";
 
 export { SETTINGS_NAMES, settingsPath };
@@ -212,6 +213,7 @@ export function validateSite(input: SiteInput, registry: readonly AnyBlockDefini
   out.push(...catalogPageProblems(input, catalogItems, forms, repo));
   out.push(...giftCardPageProblems(input.pages, paymentsOn));
   out.push(...bookingPageProblems(input, forms, calendarOn));
+  out.push(...sitePageProblems(input.pages, input.items));
 
   // Catalog pieces are left out: they are product pages, and their description is cut to 170 characters when rendered.
   const livePosts = input.items.flatMap(({ kind, slug, data, error }) =>

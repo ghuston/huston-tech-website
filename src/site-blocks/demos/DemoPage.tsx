@@ -1,17 +1,21 @@
 import { BlockView } from "@/blocks/BlockRenderer";
 import { EnterObserver } from "@/blocks/EnterObserver";
 import { registry } from "@/blocks/definitions";
-import type { AnyBlockDefinition, BlockInstance, PageData } from "@/blocks/schema";
-import { pageMark } from "@/edit-mode/markers";
+import { regionHeading } from "@/blocks/region-heading";
+import { pageSequence } from "@/blocks/sequence";
+import type { AnyBlockDefinition, PageData } from "@/blocks/schema";
+import { chrome } from "@/content/chrome";
+import { EDIT_MARKERS } from "@/edit-mode/marker-flag";
+import { goneMark, pageMark } from "@/edit-mode/markers";
 import { demoOwn } from "@/lib/demo-own";
+import { todayIn } from "@/settings/notice";
+import { siteConfig } from "../../../site.config";
 import { DEMO_FONT_CLASSES } from "./fonts";
 import { DemoMotion } from "./shared/DemoMotion";
 import { DemoNotice } from "./shared/DemoNotice";
 import "./demos.css";
 
 const definitions = new Map<string, AnyBlockDefinition>(registry.map((def) => [def.type, def]));
-
-type Entry = { block: BlockInstance; fileIndex: number; index: number; def: AnyBlockDefinition };
 
 /**
  * A demo page (a page file with a `demo` key, docs/demos.md): no header, notice or footer of this site. The page's own
@@ -21,28 +25,23 @@ type Entry = { block: BlockInstance; fileIndex: number; index: number; def: AnyB
  * own (src/content/demos/<id>.json): every block gets that business, and the announcement sits under the ribbon, the first block.
  */
 export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }) {
-  const known = page.blocks.flatMap((block, fileIndex) => {
-    const def = definitions.get(block.type);
-    return def === undefined ? [] : [{ block, fileIndex, def }];
-  });
-  const entries: Entry[] = known.map((entry, index) => ({ ...entry, index }));
-  const region = (name: "top" | "main" | "bottom") => entries.filter(({ def }) => def.placement.demo === name);
-  const firstMain = region("main")[0];
   const own = demoOwn(page.demo.id);
+  // The same rules as this site's own pages (sequence.ts): a section the owner hid is left out, and one that repeats a heading is no second region.
+  const slots = pageSequence(page.blocks, definitions, {
+    today: todayIn(siteConfig.business.timeZone, new Date()),
+    marks: EDIT_MARKERS,
+    endedWord: chrome.endedWord,
+    itemsOf: () => [],
+    headingOf: (block, def) => regionHeading(block, def, {}),
+  }).map((slot) => ({ slot, def: definitions.get(page.blocks["gone" in slot ? slot.gone.fileIndex : slot.shown.fileIndex].type) }));
+  const region = (name: "top" | "main" | "bottom") => slots.flatMap(({ slot, def }) => (def?.placement.demo === name ? [slot] : []));
+  const firstMain = region("main").flatMap((slot) => ("shown" in slot ? [slot.shown.fileIndex] : []))[0];
   const [ribbon, ...top] = region("top");
-  const view = ({ block, fileIndex, index }: Entry) => (
-    <BlockView
-      key={fileIndex}
-      block={block}
-      index={index}
-      fileIndex={fileIndex}
-      previous={index > 0 ? entries[index - 1]?.def : undefined}
-      primary={firstMain !== undefined && firstMain.fileIndex === fileIndex}
-      items={[]}
-      business={own.business}
-      marked
-    />
-  );
+  const view = (slot: (typeof slots)[number]["slot"]) => {
+    if ("gone" in slot) return <div key={`gone-${slot.gone.fileIndex}`} {...goneMark(slot.gone.fileIndex, slot.gone.name, slot.gone.ended)} />;
+    const { block, fileIndex, index, previous, repeats } = slot.shown;
+    return <BlockView key={fileIndex} block={block} index={index} fileIndex={fileIndex} previous={previous} repeats={repeats} primary={firstMain === fileIndex} items={[]} business={own.business} marked />;
+  };
   return (
     <div data-demo={page.demo.id} className={`demo-root ${DEMO_FONT_CLASSES[page.demo.id] ?? ""}`} {...pageMark(page.path, true)}>
       {ribbon === undefined ? null : view(ribbon)}
@@ -53,7 +52,7 @@ export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }
       </main>
       {region("bottom").map(view)}
       <DemoMotion />
-      {entries.some(({ index, def }) => index > 0 && def.motion.entrance !== "none") ? <EnterObserver /> : null}
+      {slots.some(({ slot, def }) => "shown" in slot && slot.shown.index > 0 && def?.motion.entrance !== "none") ? <EnterObserver /> : null}
     </div>
   );
 }

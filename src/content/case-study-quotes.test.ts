@@ -1,15 +1,20 @@
-// A case study names its client quote by file name (src/site-blocks/case-studies). A quote the owner took out is left off the
-// page without a word, so a name with a typo would be too: this test finds it.
+// A case study names its client quote by file name (src/site-blocks/case-studies). The owner may take a quote down and the page still
+// stands without it (src/site-blocks/testimonials.ts); a name that has no file is a mistake, and the whole-site check says so.
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { sitePageProblems } from "../site-blocks/page-rules.ts";
 
-const PAGES = new URL("./pages/", import.meta.url);
-const QUOTES = new URL("./collections/testimonials/", import.meta.url);
+const page = (testimonialId: string) => ({ file: "past-work.json", data: { path: "/past-work", blocks: [{ type: "case-studies", content: { studies: [{ testimonialId }] } }] } });
+const quote = (slug: string, status: string) => ({ kind: "testimonials", slug, data: { status } });
 
-test("every client quote a page names is a file in the testimonials collection", () => {
-  const named = readdirSync(PAGES)
-    .filter((name) => name.endsWith(".json"))
-    .flatMap((name) => [...readFileSync(new URL(name, PAGES), "utf8").matchAll(/"testimonialId":\s*"([^"]+)"/g)].map(([, id]) => ({ name, id })));
-  for (const { name, id } of named) assert.ok(existsSync(new URL(`${id.toLowerCase()}.json`, QUOTES)), `${name} names the quote "${id}", which has no file`);
+test("a case study may name a quote that is live or taken down, in any case", () => {
+  for (const status of ["live", "archived", "draft"]) assert.deepEqual(sitePageProblems([page("T1-example")], [quote("t1-example", status)]), []);
+});
+
+test("a case study that names a quote with no file is a problem, said once, with the page and the name", () => {
+  const twice = page("t1-exmple");
+  twice.data.blocks.push(...page("t1-exmple").data.blocks);
+  assert.deepEqual(sitePageProblems([twice], [quote("t1-example", "live"), { kind: "team", slug: "t1-exmple", data: {} }]), [
+    'src/content/pages/past-work.json: a case study names the client quote "t1-exmple", and the site has no quote with that name.',
+  ]);
 });

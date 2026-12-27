@@ -11,10 +11,10 @@ import type { ContentOf } from "@/blocks/schema";
 import type { homeProofDefinition } from "./definition";
 
 /** The quotes come from the testimonials collection (placement "home"); everything else is this block's content. */
-export function HomeProofBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeProofDefinition.fields>>) {
+export function HomeProofBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeProofDefinition.fields>>) {
   const testimonials = getTestimonials("home");
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-8 md:scroll-mt-0">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-8 md:scroll-mt-0">
       <Container>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
           <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

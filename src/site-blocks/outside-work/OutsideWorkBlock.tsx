@@ -8,9 +8,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { outsideWorkDefinition } from "./definition";
 
-export function OutsideWorkBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof outsideWorkDefinition.fields>>) {
+export function OutsideWorkBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof outsideWorkDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         <FadingDivider className="mb-12 md:mb-16" />
         <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-16">

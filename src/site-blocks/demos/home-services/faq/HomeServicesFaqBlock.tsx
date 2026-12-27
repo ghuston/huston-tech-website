@@ -3,9 +3,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesFaqDefinition } from "./definition";
 
-export function HomeServicesFaqBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesFaqDefinition.fields>>) {
+export function HomeServicesFaqBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeServicesFaqDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-faq-section">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-faq-section">
       <div className="hs-wide hs-faq-grid">
         <h2 id={headingId} className="hs-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

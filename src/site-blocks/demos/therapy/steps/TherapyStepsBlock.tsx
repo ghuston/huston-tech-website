@@ -6,9 +6,9 @@ import { TwoCupsArt } from "../art/Art";
 import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyStepsDefinition } from "./definition";
 
-export function TherapyStepsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof therapyStepsDefinition.fields>>) {
+export function TherapyStepsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof therapyStepsDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="ss-section">
+    <section id={anchor} aria-labelledby={labelId} className="ss-section">
       <div className="ss-wide ss-split">
         <div data-arrive="fade">
           <MarkedHeading>
