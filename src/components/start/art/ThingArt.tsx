@@ -1,4 +1,5 @@
 /** One drawing for each "love it or leave it" card: the same little page, with the thing in question picked out. */
+import { startUi } from "@/content/start";
 import type { ReactNode } from "react";
 
 const Line = ({ x, y, w, className = "fill-hairline" }: { x: number; y: number; w: number; className?: string }) => (
@@ -117,7 +118,7 @@ const art: Record<string, ReactNode> = {
       <Line x={14} y={112} w={150} />
       <Box x={14} y={132} w={212} h={32} className="fill-ink" r={9} />
       <text x={120} y={153} fontSize="14" textAnchor="middle" className="fill-white font-ui font-semibold">
-        Book now
+        {startUi.mock.book}
       </text>
       <path d="M216 84v36M210 113l6 8 6-8" className="fill-none stroke-rust" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </>

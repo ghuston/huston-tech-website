@@ -4,7 +4,7 @@ import { useState } from "react";
 import { startUi } from "@/content/start";
 import { START_CAPS, type StartScreen, type StartSiteGroup } from "@/lib/start-types";
 import { asSites, type SiteAnswer } from "./answers";
-import { ChipPick, LinkButton, TextBox } from "./ui";
+import { ChipPick, focusNext, LinkButton, TextBox } from "./ui";
 
 const action =
   "inline-flex min-h-13 items-center justify-center rounded-btn border px-3 py-1.5 text-center font-ui text-label font-semibold leading-fine transition-transform duration-(--duration-feedback) active:scale-95";
@@ -64,6 +64,7 @@ function SiteCard({
         </a>
         <button
           type="button"
+          id={`tell-${site.id}`}
           aria-expanded={open}
           aria-label={`${startUi.tell}: ${site.name}`}
           onClick={() => setOpen((was) => !was)}
@@ -113,7 +114,16 @@ function SiteCard({
             </div>
           </fieldset>
           <TextBox id={`note-${site.id}`} label={`${startUi.note} (${site.name})`} value={value?.note ?? ""} maxLength={START_CAPS.note} onChange={(note) => set({ note })} />
-          {value ? <LinkButton onClick={() => onChange(undefined)}>{startUi.clear}</LinkButton> : null}
+          {value ? (
+            <LinkButton
+              onClick={() => {
+                onChange(undefined);
+                focusNext(`#tell-${site.id}`);
+              }}
+            >
+              {startUi.clear}
+            </LinkButton>
+          ) : null}
         </div>
       ) : null}
     </li>

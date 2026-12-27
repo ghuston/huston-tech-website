@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { startQuestions } from "@/content/start";
 import * as api from "./api";
 import { emptyDraft, storeDraft, type Draft } from "./draft";
+import { seenAfterMove } from "./resume";
 
 /** Quick taps are gathered: the store takes one write a second for a key, and the route 40 a minute. */
 const GAP_MS = 1500;
@@ -36,6 +37,9 @@ export function useStartDraft(onDeadKey: () => void) {
 
   /** A change to the answers or the welcome boxes. */
   const edit = useCallback((patch: Partial<Draft>) => change({ ...patch, updatedAt: new Date().toISOString(), dirty: true }), [change]);
+
+  /** A move to another step, remembering that the review has been seen. */
+  const moveTo = useCallback((at: string) => change({ at, seenReview: seenAfterMove(current.current, at) }), [change]);
 
   const flush = useCallback(
     async function run(): Promise<void> {
@@ -85,5 +89,5 @@ export function useStartDraft(onDeadKey: () => void) {
     };
   }, []);
 
-  return { draft, current, status, setStatus, replace, change, edit, flush };
+  return { draft, current, status, setStatus, replace, change, edit, moveTo, flush };
 }

@@ -15,10 +15,10 @@ import { ChapterMark } from "./art/ChapterMark";
 import { emptyDraft, keyFromHash, loadDraft, showKeyInAddress, type Draft } from "./draft";
 import { FilesOffer, useUploads } from "./Files";
 import { ChapterList, Progress } from "./Progress";
-import { canReturnToReview, mergeEntry, seenAfterMove } from "./resume";
+import { canReturnToReview, mergeEntry } from "./resume";
 import { Review } from "./Review";
 import { ScreenBody } from "./Screen";
-import { Button, LinkButton, Tag } from "./ui";
+import { Button, focusNext, LinkButton, Tag } from "./ui";
 import { useStartDraft } from "./useStartDraft";
 import { Welcome } from "./Welcome";
 
@@ -40,11 +40,15 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   const [showMissing, setShowMissing] = useState(false);
   const [direction, setDirection] = useState<"on" | "back">("on");
   const [copied, setCopied] = useState(false);
+  /** Where to take a client whose Send did not go: the message would otherwise sit out of sight. */
+  const [problem, setProblem] = useState<{ id: string } | null>(null);
+  /** The banner's sentence, put into a live region that was on the page before it. */
+  const [announced, setAnnounced] = useState("");
   const moved = useRef(false);
   const advance = useRef<number | undefined>(undefined);
   const { containerRef: turnstileRef, start: startTurnstile, getToken, reset: resetTurnstile } = useTurnstile(providers.turnstileSiteKey, "start");
 
-  const { draft, current, status, setStatus, replace, change, edit, flush } = useStartDraft(() => setNotice("dead"));
+  const { draft, current, status, setStatus, replace, change, edit, moveTo, flush } = useStartDraft(() => setNotice("dead"));
   // Held here, so moving between the thanks and review screens during an upload loses nothing.
   const uploads = useUploads(draft.key, (file) => change({ files: [...current.current.files, file] }));
   const step: Step = (draft.begun ? steps[stepIndex(draft.at)] : undefined) ?? { id: "welcome" };
@@ -81,7 +85,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
         setPhase("openFailed");
       }
     },
-    [current, flush, replace, setStatus],
+    [flush, replace, setStatus],
   );
 
   const resume = useCallback(() => {
@@ -110,12 +114,24 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     };
   }, [resume, current]);
 
+  useEffect(() => {
+    const message = problem && document.getElementById(problem.id);
+    message?.focus({ preventScroll: true });
+    message?.scrollIntoView({ block: "center" });
+  }, [problem]);
+
+  useEffect(() => {
+    const words = notice === "dead" ? startUi.deadLink : notice === "noEmail" ? startUi.noEmail : "";
+    const timer = window.setTimeout(() => setAnnounced(words), 100);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
   // Focus follows every move to the new question, so a screen reader hears it and a keyboard starts there.
   useEffect(() => {
     if (!moved.current) return;
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("start-question")?.focus({ preventScroll: true });
-  }, [step.id]);
+  }, [step.id, phase]);
 
   const go = useCallback(
     (id: string, way: "on" | "back" = "on") => {
@@ -125,10 +141,10 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       setNeedError(false);
       setFailure("");
       setShowMissing(false);
-      change({ at: id, seenReview: seenAfterMove(current.current, id) });
+      moveTo(id);
       void flush();
     },
-    [change, flush],
+    [moveTo, flush],
   );
 
   useEffect(() => () => window.clearTimeout(advance.current), []);
@@ -167,7 +183,10 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
 
   async function send() {
     if (busy) return;
-    if (missing().length > 0) return setShowMissing(true);
+    if (missing().length > 0) {
+      setShowMissing(true);
+      return setProblem({ id: "start-missing" });
+    }
     setBusy(true);
     setFailure("");
     const { key, who, answers, updatedAt } = current.current;
@@ -176,8 +195,14 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     if (!key) resetTurnstile();
     setBusy(false);
     // A link that no longer opens gets the same way out it gets on a save: the banner's "Start again".
-    if (answer && !answer.ok && answer.status === 401) return setNotice("dead");
-    if (!answer?.ok) return setFailure(answer?.message ?? startUi.review.failed);
+    if (answer && !answer.ok && answer.status === 401) {
+      setNotice("dead");
+      return setProblem({ id: "start-notice" });
+    }
+    if (!answer?.ok) {
+      setFailure(answer?.message ?? startUi.review.failed);
+      return setProblem({ id: "start-failure" });
+    }
     // Anything typed while the Send was on its way has not been sent, and stays to be saved. So does everything when
     // the Worker could not keep it (no stamp came back).
     const unchanged = current.current.updatedAt === updatedAt;
@@ -225,12 +250,13 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
 
   const banner =
     notice === "dead" ? (
-      <div role="status" className="mb-4 rounded-card bg-tint p-4 text-label">
+      <div id="start-notice" tabIndex={-1} className="mb-4 rounded-card bg-tint p-4 text-label">
         <p>{startUi.deadLink}</p>
         {step.id !== "welcome" ? (
           <LinkButton
             onClick={() => {
               setNotice("");
+              moved.current = true;
               change({ key: null, begun: false, at: "welcome", sent: [], files: [], dirty: true });
               showKeyInAddress(null);
             }}
@@ -240,7 +266,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
         ) : null}
       </div>
     ) : notice === "noEmail" && draft.key ? (
-      <div role="status" className="mb-4 rounded-card bg-tint p-4 text-label">
+      <div className="mb-4 rounded-card bg-tint p-4 text-label">
         <p>{startUi.noEmail}</p>
         <input
           id="start-link"
@@ -254,7 +280,14 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
           <Button primary onClick={copyLink}>
             {copied ? startUi.copied : startUi.copyLink}
           </Button>
-          <LinkButton onClick={() => setNotice("")}>{startUi.dismiss}</LinkButton>
+          <LinkButton
+            onClick={() => {
+              setNotice("");
+              focusNext();
+            }}
+          >
+            {startUi.dismiss}
+          </LinkButton>
         </div>
       </div>
     ) : null;
@@ -267,7 +300,13 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
           {phase === "loading" ? startUi.opening : startUi.openFailed}
         </h1>
         {phase === "openFailed" ? (
-          <Button primary onClick={resume}>
+          <Button
+            primary
+            onClick={() => {
+              moved.current = true;
+              resume();
+            }}
+          >
             {startUi.tryAgain}
           </Button>
         ) : null}
@@ -399,7 +438,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
             <Review answers={draft.answers} onEdit={(id) => go(id, "back")} />
           </div>
           {gaps.length ? (
-            <div role="alert" className="mt-4 rounded-card border border-rust bg-white p-4">
+            <div id="start-missing" tabIndex={-1} role="alert" className="mt-4 rounded-card border border-rust bg-white p-4">
               <p className="text-label text-rust">{startUi.review.missing}</p>
               {gaps.map((gap) => (
                 <p key={gap.label}>
@@ -409,7 +448,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
             </div>
           ) : null}
           {draft.sent.length ? <div className="mt-8">{files}</div> : null}
-          <p role="alert" className="mt-3 text-label text-rust">
+          <p id="start-failure" tabIndex={-1} role="alert" className="mt-3 text-label text-rust">
             {failure}
           </p>
         </div>
@@ -447,10 +486,12 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       <div className="flex w-full flex-1 flex-col split:max-w-figure split:flex-none split:flex-row split:gap-10 split:rounded-panel split:bg-white split:p-10 split:shadow-card">
         <aside className="hidden w-52 shrink-0 split:block">
           <div className="mb-6">{badge}</div>
-          <p className="sr-only">{startUi.chapterList}</p>
           <ChapterList chapter={chapter ?? (step.id === "welcome" ? 1 : startQuestions.chapters.length)} doneThrough={doneThrough} />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col [&_:is(input,textarea,button,a)]:scroll-mb-28 split:min-h-[36rem]">{view}</div>
+      </div>
+      <div role="status" className="sr-only">
+        {announced}
       </div>
       {/* Turnstile draws here only if Cloudflare needs the client to click. One box for the whole visit. */}
       <div ref={turnstileRef} className="flex justify-center not-empty:p-4" />

@@ -7,7 +7,7 @@ import { PickArt } from "./art/PickArt";
 import { ThingArt } from "./art/ThingArt";
 import { Follow } from "./Follows";
 import { Sites } from "./Sites";
-import { CardPick, ChipPick, LinkButton, NoPasswords, TextBox } from "./ui";
+import { CardPick, ChipPick, focusNext, LinkButton, NoPasswords, TextBox } from "./ui";
 
 type Of<K extends StartScreen["kind"]> = Extract<StartScreen, { kind: K }>;
 
@@ -21,11 +21,19 @@ type Props = {
 };
 
 const HEADING = "start-question";
+const MOVES_ON = "moves-on";
+
+/** Said with the cards that move on by themselves, so the move is expected. */
+const MovesOn = () => (
+  <p id={MOVES_ON} className="sr-only">
+    {startUi.movesOn}
+  </p>
+);
 
 /** Radios or checkboxes named by the question itself. */
-function Group({ radio, className, children }: { radio?: boolean; className: string; children: React.ReactNode }) {
+function Group({ radio, className, describedBy, children }: { radio?: boolean; className: string; describedBy?: string; children: React.ReactNode }) {
   return (
-    <div role={radio ? "radiogroup" : "group"} aria-labelledby={HEADING} className={className}>
+    <div role={radio ? "radiogroup" : "group"} aria-labelledby={HEADING} aria-describedby={describedBy} className={className}>
       {children}
     </div>
   );
@@ -127,7 +135,7 @@ function Chips({ screen, answer, onChange }: Props & { screen: Of<"chips"> }) {
         })}
       </Group>
       {screen.max !== undefined ? (
-        <p role="status" className="min-h-5 text-small text-ink-2">
+        <p id={`q-${screen.id}-max`} role="status" className="min-h-5 text-small text-ink-2">
           {full ? startUi.max.replace("{max}", String(screen.max)) : ""}
         </p>
       ) : null}
@@ -138,11 +146,11 @@ function Chips({ screen, answer, onChange }: Props & { screen: Of<"chips"> }) {
           value={value.own ?? ""}
           maxLength={START_CAPS.own}
           autoComplete="off"
-          onChange={(own) => {
-            // At the limit a new word cannot be started, but one already there can still be edited or cleared.
-            if (full && !value.own?.trim() && own.trim()) return;
-            onChange({ ...value, own });
-          }}
+          // At the limit a new word cannot be started (one already there can still be edited or cleared). The box says
+          // so rather than taking the letters and dropping them.
+          readOnly={full && !value.own?.trim()}
+          describedBy={full && !value.own?.trim() ? `q-${screen.id}-max` : undefined}
+          onChange={(own) => onChange({ ...value, own })}
         />
       ) : null}
       {(screen.follows ?? [])
@@ -163,7 +171,8 @@ function Chips({ screen, answer, onChange }: Props & { screen: Of<"chips"> }) {
 function Pair({ screen, answer, onChange, onAdvance }: Props & { screen: Of<"pair"> }) {
   const value = asText(answer);
   return (
-    <Group radio className="space-y-4">
+    <Group radio describedBy={MOVES_ON} className="space-y-4">
+      <MovesOn />
       <div className="grid grid-cols-2 gap-3 split:gap-5">
         {[screen.a, screen.b].map((side) => (
           <CardPick key={side.id} type="radio" name={screen.id} value={side.id} checked={value === side.id} onToggle={() => onChange(side.id)} onTap={onAdvance} className="flex-col gap-2 p-2">
@@ -188,7 +197,8 @@ function Verdict({ screen, answer, onChange, onAdvance }: Props & { screen: Of<"
       <div className="mx-auto max-w-note overflow-hidden rounded-panel border border-hairline bg-white shadow-card">
         <ThingArt name={screen.art} />
       </div>
-      <Group radio className="grid grid-cols-3 gap-2.5">
+      <MovesOn />
+      <Group radio describedBy={MOVES_ON} className="grid grid-cols-3 gap-2.5">
         {(["love", "meh", "no"] as const).map((id) => (
           <CardPick key={id} type="radio" name={screen.id} value={id} checked={value === id} onToggle={() => onChange(id)} onTap={onAdvance} className="min-h-16 items-center justify-center px-2 text-center font-ui text-chip font-semibold">
             {startUi.verdicts[id]}
@@ -264,20 +274,30 @@ function List({ screen, answer, onChange }: Props & { screen: Of<"list"> }) {
   const rows: Row[] = stored.length ? stored : [{}];
   const set = (i: number, key: string, value: string | string[]) => onChange(rows.map((row, at) => (at === i ? { ...row, [key]: value } : row)));
   const single = screen.fields.length === 1;
+  const rowId = (i: number) => `q-${screen.id}-row-${i}`;
+  const firstBox = (i: number) => `#${rowId(i)} :is(input, textarea)`;
+  const addId = `q-${screen.id}-add`;
   return (
     <div className="space-y-3">
       {rows.map((row, i) => {
         const name = `${screen.rowLabel} ${i + 1}`;
         const removable = rows.length > 1;
         const remove = (
-          <LinkButton onClick={() => onChange(rows.filter((_, at) => at !== i))} label={`${startUi.remove} ${name}`}>
+          <LinkButton
+            onClick={() => {
+              onChange(rows.filter((_, at) => at !== i));
+              // The row that moves up into this place, else the Add button.
+              focusNext(...(i < rows.length - 1 ? [firstBox(i)] : []), `#${addId}`);
+            }}
+            label={`${startUi.remove} ${name}`}
+          >
             {startUi.remove}
           </LinkButton>
         );
         const only = screen.fields[0];
         if (single && only)
           return (
-            <div key={i} className="flex items-end gap-3">
+            <div key={i} id={rowId(i)} className="flex items-end gap-3">
               <div className="min-w-0 flex-1">
                 <TextBox
                   id={`q-${screen.id}-${i}`}
@@ -292,7 +312,7 @@ function List({ screen, answer, onChange }: Props & { screen: Of<"list"> }) {
             </div>
           );
         return (
-          <fieldset key={i} className="space-y-4 rounded-card border border-hairline bg-white p-4">
+          <fieldset key={i} id={rowId(i)} className="space-y-4 rounded-card border border-hairline bg-white p-4">
             <legend className="sr-only">{name}</legend>
             <div aria-hidden="true" className="font-ui text-chip font-semibold">
               {name}
@@ -308,7 +328,12 @@ function List({ screen, answer, onChange }: Props & { screen: Of<"list"> }) {
       {rows.length < screen.max ? (
         <button
           type="button"
-          onClick={() => onChange([...rows, {}])}
+          id={addId}
+          onClick={() => {
+            onChange([...rows, {}]);
+            // The last Add takes the button with it.
+            if (rows.length + 1 >= screen.max) focusNext(firstBox(rows.length));
+          }}
           className="min-h-13 w-full rounded-btn border border-dashed border-ink-2 font-ui text-chip font-medium text-ink"
         >
           + {screen.addLabel}

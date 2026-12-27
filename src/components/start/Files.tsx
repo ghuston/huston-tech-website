@@ -8,7 +8,8 @@ import { Button, LinkButton } from "./ui";
 
 type Item = { id: number; key: string; fileId?: string; name: string; bytes: number; state: "sending" | "added" | "refused"; note?: string };
 
-const size = (bytes: number): string => (bytes >= 1_000_000 ? `${(bytes / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`);
+const size = (bytes: number): string =>
+  bytes >= 1_000_000 ? startUi.files.mb.replace("{n}", (bytes / 1_000_000).toFixed(1)) : startUi.files.kb.replace("{n}", String(Math.max(1, Math.round(bytes / 1000))));
 
 export function Email({ address, className = "" }: { address: string; className?: string }) {
   return (
@@ -110,14 +111,18 @@ export function FilesOffer({
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <label
-              className="inline-flex min-h-13.5 flex-1 cursor-pointer items-center justify-center rounded-btn border border-ink bg-ink px-5 font-ui text-btn font-semibold text-silver has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-rust"
+              className="inline-flex min-h-13.5 flex-1 cursor-pointer items-center justify-center rounded-btn border border-ink bg-ink px-5 font-ui text-btn font-semibold text-silver has-aria-disabled:cursor-wait has-aria-disabled:opacity-70 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-rust"
             >
-              {words.add}
+              {busy ? words.sending : words.add}
               <input
                 type="file"
                 autoFocus={reopened}
                 multiple
-                disabled={busy}
+                // Not `disabled`: that would drop keyboard focus to the page while the files go.
+                aria-disabled={busy ? "true" : undefined}
+                onClick={(event) => {
+                  if (busy) event.preventDefault();
+                }}
                 accept="image/jpeg,image/png,image/webp,image/heic,.heic,application/pdf"
                 className="sr-only"
                 onChange={(event) => {

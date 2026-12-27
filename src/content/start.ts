@@ -515,7 +515,6 @@ export const startUi = {
   runOf: "{run}, {n} of {total}.",
   /** The name of a run of quick taps, shown beside the tag with its own count. */
   runs: { pair: "This or that", verdict: "Love it or leave it", picks: "Gut pick" },
-  chapterList: "The five chapters",
   stepOf: "{n} of {total}",
   opening: "Opening your answers…",
   openFailed: "I couldn't open your link just now. Check your connection and try again.",
@@ -528,6 +527,8 @@ export const startUi = {
   linkLabel: "Your link",
   dismiss: "Got it",
   max: "That's {max}. Tap one off to swap.",
+  /** Read aloud with a group of cards that moves on by itself when one is tapped. */
+  movesOn: "Choosing one moves you to the next question.",
   verdicts: { love: "Love it", meh: "Don't care", no: "No thanks" },
   like: "Like it",
   notForMe: "Not for me",
@@ -574,7 +575,9 @@ export const startUi = {
     /** Shown with the public address after it, when the note about added files never reached Grant. */
     noteMissing: "Your files arrived, but I didn't get the note about them. Email me so I look.",
     listLabel: "Your files",
+    kb: "{n} KB",
+    mb: "{n} MB",
   },
   /** Words drawn inside the made-up page of the this-or-that cards. Decoration, not read aloud. */
-  mock: { name: "Corner Loaf", headline: "Fresh bread", line: "Baked at dawn", button: "Order" },
+  mock: { name: "Corner Loaf", headline: "Fresh bread", line: "Baked at dawn", button: "Order", book: "Book now" },
 } as const;

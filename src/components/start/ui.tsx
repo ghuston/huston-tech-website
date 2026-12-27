@@ -2,6 +2,17 @@
 import type { MouseEvent, ReactNode } from "react";
 import { startUi } from "@/content/start";
 
+/**
+ * Focus for when the button just pressed is about to go: after the screen has redrawn, the first of these that is there,
+ * else the question, so a keyboard or screen reader never drops to the top of the page.
+ */
+export function focusNext(...selectors: string[]) {
+  window.setTimeout(() => {
+    const found = [...selectors, "#start-question"].map((selector) => document.querySelector<HTMLElement>(selector)).find(Boolean);
+    found?.focus();
+  }, 0);
+}
+
 const focusRing = "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-rust";
 
 export function Tag({ needed }: { needed: boolean }) {
@@ -107,6 +118,7 @@ export function TextBox({
   error,
   describedBy,
   required,
+  readOnly,
 }: {
   id: string;
   label: string;
@@ -123,6 +135,7 @@ export function TextBox({
   error?: string;
   describedBy?: string;
   required?: boolean;
+  readOnly?: boolean;
 }) {
   const described = [describedBy, error ? `${id}-error` : undefined].filter(Boolean).join(" ") || undefined;
   const shared = {
@@ -131,6 +144,7 @@ export function TextBox({
     maxLength,
     autoComplete,
     required,
+    readOnly,
     "aria-required": required ? ("true" as const) : undefined,
     "aria-invalid": error ? ("true" as const) : undefined,
     "aria-describedby": described,
@@ -191,10 +205,10 @@ export function Button({
   );
 }
 
-export function LinkButton({ children, onClick, label, focused }: { children: ReactNode; onClick: () => void; label?: string; focused?: boolean }) {
+export function LinkButton({ children, onClick, label, focused, end }: { children: ReactNode; onClick: () => void; label?: string; focused?: boolean; end?: boolean }) {
   return (
     // `focused`: it replaces the button just pressed, so focus follows instead of falling to the page.
-    <button autoFocus={focused} type="button" onClick={onClick} aria-label={label} className="min-h-11 font-ui text-label font-medium text-green underline underline-offset-quarter-em">
+    <button autoFocus={focused} type="button" onClick={onClick} aria-label={label} className={`min-h-11 min-w-11 font-ui text-label font-medium text-green underline underline-offset-quarter-em ${end ? "text-right" : "text-left"}`}>
       {children}
     </button>
   );

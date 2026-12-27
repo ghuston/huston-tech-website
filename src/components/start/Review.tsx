@@ -32,7 +32,7 @@ export function Review({ answers, onEdit }: { answers: StartAnswers; onEdit: (sc
           <section key={chapter.number} className="rounded-card border border-hairline bg-white p-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-ui text-question font-bold">{chapter.name}</h2>
-              <LinkButton onClick={() => onEdit(screens[0]?.id ?? "review")} label={`${startUi.review.edit} ${chapter.name}`}>
+              <LinkButton onClick={() => onEdit(screens[0]?.id ?? "review")} label={`${startUi.review.edit} ${chapter.name}`} end>
                 {startUi.review.edit}
               </LinkButton>
             </div>
