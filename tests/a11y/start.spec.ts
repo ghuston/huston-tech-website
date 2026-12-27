@@ -2,7 +2,18 @@ import AxeBuilder from "@axe-core/playwright";
 import { type Page, type Route } from "@playwright/test";
 import { expect, test } from "./palette-test";
 import { startQuestions, startUi } from "../../src/content/start";
-import type { StartScreen } from "../../src/lib/start-types";
+import business from "../../src/content/business.json";
+import type {
+  StartBeginAnswer,
+  StartEntryAnswer,
+  StartEntryView,
+  StartFailure,
+  StartFileAnswer,
+  StartFilesDoneAnswer,
+  StartSaveAnswer,
+  StartScreen,
+  StartSendAnswer,
+} from "../../src/lib/start-types";
 
 // The client questionnaire against the static preview. The Worker is not here, so every /api/start route is answered by
 // page.route, and Turnstile is a stub. Nothing leaves the machine. The spec sets its own widths, so it runs once.
@@ -11,6 +22,10 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-prac
 const KEY = "k".repeat(43);
 const WHO = { business: "Corner Loaf", firstName: "Dana", email: "dana@example.org" };
 const REFUSAL = "I can't take that kind of file here. Email it to me instead.";
+/** The Worker's two refusals these tests meet, as it words them (worker/site-start-http.ts). */
+const KIND_REFUSED: StartFailure = { ok: false, error: "kind", message: `${REFUSAL} ${business.email}` };
+const DEAD_KEY: StartFailure = { ok: false, error: "no_key", message: startUi.deadLink };
+const entryBody = (view: Pick<StartEntryView, "answers" | "updatedAt" | "sent">): StartEntryAnswer => ({ ok: true, who: WHO, version: 1, files: [], ...view });
 
 const TURNSTILE_STUB = `(() => {
   let options = null;
@@ -20,11 +35,11 @@ const TURNSTILE_STUB = `(() => {
 })();`;
 
 type Call = { path: string; headers: Record<string, string>; body: Record<string, unknown> | null };
-type Api = { key?: string | null; entry?: { status: number; body: unknown } };
+type Api = { key?: string | null; entry?: { status: number; body: StartEntryAnswer | StartFailure } };
 
 async function mock(page: Page, api: Api = {}): Promise<Call[]> {
   const calls: Call[] = [];
-  const answer = (route: Route, body: unknown, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+  const answer = (route: Route, body: StartBeginAnswer | StartEntryAnswer | StartSaveAnswer | StartSendAnswer | StartFileAnswer | StartFilesDoneAnswer | StartFailure, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: TURNSTILE_STUB }));
   await page.route("**/api/start/**", async (route) => {
     const request = route.request();
@@ -35,13 +50,13 @@ async function mock(page: Page, api: Api = {}): Promise<Call[]> {
     if (path === "begin") return answer(route, { ok: true, key, emailed: true });
     if (path === "save") return answer(route, { ok: true, updatedAt: new Date().toISOString() });
     if (path === "send") return answer(route, { ok: true, event: "Submitted", filesOffered: key !== null });
-    if (path === "entry") return answer(route, api.entry?.body, api.entry?.status);
+    if (path === "entry") return answer(route, api.entry?.body ?? DEAD_KEY, api.entry?.status ?? 401);
     if (path === "file") {
       const name = decodeURIComponent(headers["x-file-name"] ?? "");
-      if (name.endsWith(".svg")) return answer(route, { ok: false, error: "kind", message: REFUSAL }, 415);
+      if (name.endsWith(".svg")) return answer(route, KIND_REFUSED, 400);
       return answer(route, { ok: true, file: { id: "f1", name, kind: "png", bytes: 8, at: new Date().toISOString() } });
     }
-    return answer(route, { ok: true });
+    return answer(route, { ok: true, reported: 1 });
   });
   return calls;
 }
@@ -160,8 +175,8 @@ for (const [width, height] of [
 
     test("a chapter's end, the review and the files offer pass axe; a file is taken or refused plainly", async ({ page }) => {
       const sent = [new Date().toISOString()];
-      const answers = { what: "Bread.", "pair-light": "a", samples: { bakery: { verdict: "like", reasons: ["colors"] } } };
-      const calls = await mock(page, { entry: { status: 200, body: { ok: true, entry: { who: WHO, version: 1, answers, updatedAt: "2000-01-01T00:00:00.000Z", sent, files: [] } } } });
+      const answers: StartEntryView["answers"] = { what: "Bread.", "pair-light": "a", samples: { bakery: { verdict: "like", reasons: ["colors"] } } };
+      const calls = await mock(page, { entry: { status: 200, body: entryBody({ answers, updatedAt: "2000-01-01T00:00:00.000Z", sent }) } });
       await page.goto("/start", { waitUntil: "networkidle" });
       await jump(page, "end-1", { answers });
       await scan(page, "a chapter's end");
@@ -183,6 +198,9 @@ for (const [width, height] of [
       const files = page.getByRole("list", { name: startUi.files.listLabel });
       await expect(files.getByText(startUi.files.added, { exact: true })).toBeVisible();
       await expect(files.getByText(REFUSAL)).toBeVisible();
+      // The Worker's line ends with the address; the screen shows it once, as a link.
+      await expect(files.getByRole("listitem").filter({ hasText: REFUSAL })).toContainText(`${REFUSAL} ${business.email}`);
+      await expect(files.getByRole("link", { name: business.email })).toHaveCount(1);
       await expect.poll(() => calls.filter((c) => c.path === "files-done").length).toBe(1);
       const upload = calls.find((c) => c.path === "file");
       expect(upload?.headers).toMatchObject({ "x-start-key": KEY, "x-file-name": "logo%20mark.png" });
@@ -244,13 +262,13 @@ test.describe("on a phone", () => {
 
   test("the emailed link opens the answers, and a dead one keeps what this device has", async ({ page }) => {
     const answers = { what: "Bread.", website: { pick: "no" } };
-    const calls = await mock(page, { entry: { status: 200, body: { ok: true, entry: { who: WHO, version: 1, answers, updatedAt: "2026-01-01T00:00:00.000Z", sent: [], files: [] } } } });
+    const calls = await mock(page, { entry: { status: 200, body: entryBody({ answers, updatedAt: "2026-01-01T00:00:00.000Z", sent: [] }) } });
     await page.goto(`/start#k=${KEY}`, { waitUntil: "networkidle" });
     await expect(heading(page)).toHaveText(screenById("online").question);
     expect(calls.find((c) => c.path === "entry")?.headers["x-start-key"]).toBe(KEY);
 
     await page.unroute("**/api/start/**");
-    await mock(page, { entry: { status: 401, body: { ok: false, error: "key", message: "no" } } });
+    await mock(page, { entry: { status: 401, body: DEAD_KEY } });
     await page.reload({ waitUntil: "networkidle" });
     await expect(page.getByRole("status").filter({ hasText: startUi.deadLink })).toBeVisible();
     await expect(page.getByLabel(startUi.welcome.business)).toHaveValue(WHO.business);
