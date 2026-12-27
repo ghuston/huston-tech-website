@@ -1,7 +1,7 @@
 // The browser's calls for one questionnaire (src/components/start/api.ts) go one at a time, so a Send never races a save.
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import { filesDone, readEntry, save, send, sendFile } from "../components/start/api.ts";
+import { filesDone, filesDoneUntilHeard, readEntry, save, send, sendFile } from "../components/start/api.ts";
 
 const KEY = "k".repeat(43);
 const BODY = { version: 1, answers: {} };
@@ -72,4 +72,34 @@ test("the save made as the tab closes goes at once, unless a send is carrying th
   assert.deepEqual(paths(), ["send"]);
   await answerLast();
   await sending;
+});
+
+/** The page, and waits that end when the test says. */
+function rig(results: number[]) {
+  const page = new EventTarget();
+  const waits: number[] = [];
+  globalThis.fetch = (async () => {
+    const status = results.shift() ?? 502;
+    return new Response(JSON.stringify(status === 200 ? { ok: true, reported: 1 } : { ok: false }), { status });
+  }) as typeof fetch;
+  return { page, waits, wait: async (ms: number) => void waits.push(ms) };
+}
+
+test("the note about added files is tried three times: at once, after 3 s and after 10 s more", async () => {
+  const failing = rig([502, 502, 502, 200]);
+  assert.equal(await filesDoneUntilHeard(KEY, failing.page, failing.wait), "failed");
+  assert.deepEqual(failing.waits, [3000, 10_000]);
+
+  const second = rig([429, 200]);
+  assert.equal(await filesDoneUntilHeard(KEY, second.page, second.wait), "told");
+  assert.deepEqual(second.waits, [3000]);
+});
+
+test("the tries stop when the page goes away", async () => {
+  const gone = rig([502, 200]);
+  const leaving = async () => {
+    gone.page.dispatchEvent(new Event("pagehide"));
+    await new Promise(() => {});
+  };
+  assert.equal(await filesDoneUntilHeard(KEY, gone.page, leaving), "left");
 });

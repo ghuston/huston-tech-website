@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, test } from "node:test";
 import { START_FILE_LIMITS } from "../src/lib/start-types.ts";
+import { handleApi } from "./api.ts";
 import { createStartWorker } from "./site-start.ts";
 import { call, fixture, json, makeWorld, WHO, type World } from "./site-start-fake.ts";
 import { retryDelay } from "./site-start-store.ts";
@@ -224,5 +225,93 @@ describe("a save and a send that overlap", () => {
 
     assert.equal((await json(await send(call("/api/start/entry", { method: "GET", key })))).sent.length, 1);
     assert.equal((await upload(PNG)).status, 200);
+  });
+});
+
+describe("files Grant was never told about: reported on the client's next visit", () => {
+  let later: Promise<unknown>[] = [];
+  const ctx = { waitUntil: (work: Promise<unknown>) => void later.push(work), passThroughOnException: () => {} } as unknown as ExecutionContext;
+  const settled = () => Promise.all(later.splice(0));
+  const view = () => worker.fetch(call("/api/start/entry", { method: "GET", key }), world.env, ctx);
+  const save = () => worker.fetch(call("/api/start/save", { key, body: { version: 3, answers: { do: "Roofs" } } }), world.env, ctx);
+  /** Past the time the page's own tries take. */
+  const age = () => {
+    for (const object of world.r2.objects.values()) object.customMetadata.at = new Date(Date.now() - 600_000).toISOString();
+  };
+  beforeEach(() => {
+    later = [];
+  });
+
+  for (const [name, visit] of [["entry", view], ["save", save]] as const) {
+    test(`${name} sends the row and the email once, after it has answered`, async () => {
+      await upload(PNG, "logo.png");
+      age();
+      // The answer must not wait on the Sheet or the email: both hang until it is in.
+      const fetching = globalThis.fetch;
+      let release = () => {};
+      const gate = new Promise<void>((resolve) => (release = resolve));
+      globalThis.fetch = (async (input, init) => {
+        await gate;
+        return fetching(input, init);
+      }) as typeof fetch;
+      assert.equal((await visit()).status, 200);
+      assert.equal(world.emails().length, 0);
+      release();
+      await settled();
+      assert.deepEqual(world.rows().map((r) => [r.row[1], r.row[7]]), [["Files added", "logo.png"]]);
+      assert.equal(world.emails()[0].subject, "Questionnaire files: Acme Roofing");
+
+      world.calls.length = 0;
+      await visit();
+      await settled();
+      assert.deepEqual(await json(await send(call("/api/start/files-done", { key, body: {} }))), { ok: true, reported: 0 });
+      assert.equal(world.calls.length, 0);
+    });
+  }
+
+  test("two visits at once make one report", async () => {
+    await upload(PNG);
+    age();
+    await view();
+    await save();
+    await view();
+    await settled();
+    assert.equal(world.emails().length, 1);
+    assert.equal(world.rows().length, 1);
+  });
+
+  test("files just added are left to the page's own note", async () => {
+    await upload(PNG);
+    await view();
+    await settled();
+    assert.equal(world.calls.length, 0);
+    assert.deepEqual(world.kv.entry().reported, []);
+  });
+
+  test("when neither goes, it waits two minutes and tries again on a later visit", async () => {
+    await upload(PNG);
+    age();
+    world.answers = { ...world.answers, sheets: 400, email: 400 };
+    await view();
+    await settled();
+    assert.deepEqual(world.kv.entry().reported, []);
+    world.answers = { ...world.answers, sheets: 200, email: 200 };
+    world.calls.length = 0;
+    await view();
+    await settled();
+    assert.equal(world.calls.length, 0);
+    world.kv.now += 121_000;
+    await view();
+    await settled();
+    assert.equal(world.emails().length, 1);
+    assert.equal(world.kv.entry().reported.length, 1);
+  });
+
+  test("the site's own dispatch hands the questionnaire its waitUntil", async () => {
+    await upload(PNG);
+    age();
+    await handleApi(call("/api/start/entry", { method: "GET", key }), world.env, ctx);
+    await settled();
+    assert.equal(world.emails().length, 1);
   });
 });

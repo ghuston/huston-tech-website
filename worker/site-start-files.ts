@@ -115,12 +115,18 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
   return json(200, { ok: true, file } satisfies StartFileAnswer);
 }
 
-/** The "Files added" row and email for the files not yet reported. */
-export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questions: StartQuestions, mode: Mode): Promise<Response> {
-  if (entry.sent.length === 0) return fail("send_first");
-  const files = await listFiles(bucket, hash);
+/** How old the newest file must be before a visit reports it: longer than the page's own three tries take. */
+const SETTLE_MS = 120_000;
+/** While this long, one visit's report keeps others off, and a failed one is not tried again. */
+const CLAIM_TTL = 120;
+
+/**
+ * The "Files added" row and email for the files not yet reported: how many went in them, 0 when there was nothing new,
+ * or null when neither went.
+ */
+async function report({ env, kv, hash, entry }: Stored, files: StartFile[], questions: StartQuestions, mode: Mode): Promise<number | null> {
   const fresh = files.filter((file) => !entry.reported.includes(file.id));
-  if (fresh.length === 0) return json(200, { ok: true, reported: 0 } satisfies StartFilesDoneAnswer);
+  if (fresh.length === 0) return 0;
 
   const who = { business: entry.business, firstName: entry.firstName, email: entry.email };
   const at = new Date().toISOString();
@@ -133,8 +139,35 @@ export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questi
   }
   if (!saved && !notified) {
     log("start_capture_failed");
-    return fail("broken");
+    return null;
   }
   await writeReported(kv, hash, files.map((file) => file.id));
-  return json(200, { ok: true, reported: fresh.length } satisfies StartFilesDoneAnswer);
+  return fresh.length;
+}
+
+export async function filesDone(stored: Stored, questions: StartQuestions, mode: Mode): Promise<Response> {
+  if (stored.entry.sent.length === 0) return fail("send_first");
+  const reported = await report(stored, await listFiles(stored.bucket, stored.hash), questions, mode);
+  return reported === null ? fail("broken") : json(200, { ok: true, reported } satisfies StartFilesDoneAnswer);
+}
+
+/**
+ * The same report for files the page never managed to tell Grant about, run after a later visit has had its answer.
+ * KV has no lock: the claim keeps visits seconds apart from reporting twice, which is as much as once per file needs.
+ */
+export async function reportMissed(stored: Stored, questions: StartQuestions, mode: Mode): Promise<void> {
+  const { kv, bucket, hash, entry } = stored;
+  if (entry.sent.length === 0) return;
+  try {
+    const files = await listFiles(bucket, hash);
+    const fresh = files.filter((file) => !entry.reported.includes(file.id));
+    if (fresh.length === 0 || fresh.some((file) => Date.now() - Date.parse(file.at) < SETTLE_MS)) return;
+    const claim = `intake:reporting:${hash}`;
+    if (await kv.get(claim)) return;
+    // A claim that cannot be written means another visit has just written it.
+    await kv.put(claim, "1", { expirationTtl: CLAIM_TTL });
+    await report(stored, files, questions, mode);
+  } catch {
+    log("start_report_failed");
+  }
 }

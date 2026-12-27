@@ -22,7 +22,7 @@ import { sendEmail } from "./email.ts";
 import { log, resolveMode, type Mode } from "./env.ts";
 import { readBody } from "./read-body.ts";
 import type { StartEnv } from "./site-start-env.ts";
-import { addFile, filesDone, listFiles } from "./site-start-files.ts";
+import { addFile, filesDone, listFiles, reportMissed } from "./site-start-files.ts";
 import { fail, json } from "./site-start-http.ts";
 import { FROM, linkEmail, sendNote, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
 import { looksLikeKey, markSent, newKey, readEntry, sha256, takeMailSlot, writeEntry, type Entry, type StoredEntry } from "./site-start-store.ts";
@@ -51,6 +51,8 @@ interface Context {
   /** null where nothing is stored: a preview, always, and local development without a namespace. */
   kv: KVNamespace | null;
   ip: string | null;
+  /** Keeps work going after the answer is sent; absent where the runtime gives none. */
+  later?: (work: Promise<unknown>) => void;
 }
 
 /** Only the site's own pages may call. A browser sends no Origin with a same-origin GET, so there it may be absent. */
@@ -153,6 +155,11 @@ async function begin(ctx: Context): Promise<Response> {
   return json(200, { ok: true, key, emailed } satisfies StartBeginAnswer);
 }
 
+/** A visit is when files Grant was never told about get reported, without making the visitor wait. */
+function reportLater({ env, mode, questions, later }: Context, found: { kv: KVNamespace; hash: string; entry: Entry }): void {
+  if (later && env.UPLOADS && found.entry.sent.length > 0) later(reportMissed({ env, bucket: env.UPLOADS, ...found }, questions, mode));
+}
+
 /** The entry the request's key opens, with the key's hash; the rate limit comes first. */
 async function keyed(ctx: Context): Promise<{ kv: KVNamespace; hash: string; entry: Entry } | Response> {
   const key = ctx.request.headers.get(START_KEY_HEADER);
@@ -174,6 +181,7 @@ async function view(ctx: Context): Promise<Response> {
   if (found instanceof Response) return found;
   const { entry, hash } = found;
   const files = ctx.env.UPLOADS ? await listFiles(ctx.env.UPLOADS, hash) : [];
+  reportLater(ctx, found);
   const who: StartWho = { business: entry.business, firstName: entry.firstName, email: entry.email };
   return json(200, { ok: true, who, version: entry.version, answers: entry.answers, updatedAt: entry.updatedAt, sent: entry.sent, files } satisfies StartEntryAnswer);
 }
@@ -192,6 +200,7 @@ async function save(ctx: Context): Promise<Response> {
   const next: Entry = { ...entry, version: version(body.version, ctx.questions), answers: cleanAnswers(ctx.questions, body.answers), updatedAt: new Date().toISOString() };
   for (const box of ["business", "firstName", "email"] as const) if (!unusable.includes(box)) next[box] = given[box];
   if (!(await writeEntry(kv, hash, next))) return fail("not_saved");
+  reportLater(ctx, { kv, hash, entry: next });
   return json(200, { ok: true, updatedAt: next.updatedAt } satisfies StartSaveAnswer);
 }
 
@@ -265,7 +274,7 @@ async function file(ctx: Context, route: "file" | "files-done"): Promise<Respons
 
 export function createStartWorker(questions: StartQuestions) {
   return {
-    async fetch(request: Request, env: StartEnv): Promise<Response> {
+    async fetch(request: Request, env: StartEnv, execution?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
       const name = url.pathname.slice(START_ROUTE_PREFIX.length);
       if (!url.pathname.startsWith(START_ROUTE_PREFIX) || !Object.hasOwn(ROUTES, name)) return fail("not_found");
@@ -283,6 +292,7 @@ export function createStartWorker(questions: StartQuestions) {
       // A preview never touches a namespace, even one bound to it by mistake: that would be the live one.
       const kv = mode === "preview" ? null : (env.EDITOR_KV ?? null);
       const ctx: Context = { request, env, url, mode, questions, kv, ip: request.headers.get("cf-connecting-ip") };
+      if (execution) ctx.later = (work) => execution.waitUntil(work);
       try {
         if (route === "begin") return await begin(ctx);
         if (route === "entry") return await view(ctx);

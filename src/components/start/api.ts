@@ -89,3 +89,32 @@ export const sendFile = (key: string, file: File) =>
   );
 
 export const filesDone = (key: string) => inTurn(() => call<StartFilesDoneAnswer>("/api/start/files-done", json({}, key)));
+
+/** The waits before the second and third try. */
+const NOTE_WAITS = [3_000, 10_000];
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Tells the Worker the batch is in, three times if it takes that. "left" when the page went away first; the Worker then
+ * reports the files on the client's next visit.
+ */
+export async function filesDoneUntilHeard(key: string, page: EventTarget, wait = sleep): Promise<"told" | "failed" | "left"> {
+  let left = false;
+  let leave = () => {};
+  const gone = new Promise<void>((resolve) => (leave = resolve));
+  const onLeave = () => {
+    left = true;
+    leave();
+  };
+  page.addEventListener("pagehide", onLeave);
+  try {
+    for (const delay of [0, ...NOTE_WAITS]) {
+      if (delay) await Promise.race([wait(delay), gone]);
+      if (left) return "left";
+      if ((await filesDone(key)).ok) return "told";
+    }
+    return "failed";
+  } finally {
+    page.removeEventListener("pagehide", onLeave);
+  }
+}

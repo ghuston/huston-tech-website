@@ -571,6 +571,8 @@ export const startUi = {
     added: "Added",
     tooBig: "That one's over 15 MB. Email it to me instead.",
     failed: "That one didn't go through. Try it again, or email it to me.",
+    /** Shown with the public address after it, when the note about added files never reached Grant. */
+    noteMissing: "Your files arrived, but I didn't get the note about them. Email me so I look.",
     listLabel: "Your files",
   },
   /** Words drawn inside the made-up page of the this-or-that cards. Decoration, not read aloud. */

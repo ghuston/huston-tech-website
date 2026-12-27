@@ -24,12 +24,17 @@ export function FilesOffer({
   email,
   files,
   onAdded,
+  noteMissing,
+  onNote,
 }: {
   offered: boolean;
   fileKey: string | null;
   email: string;
   files: readonly StartFile[];
   onAdded: (file: StartFile) => void;
+  /** True while files are in that Grant has not been told about. Kept by the flow, so it survives a change of screen. */
+  noteMissing: boolean;
+  onNote: (missing: boolean) => void;
 }) {
   const [items, setItems] = useState<Item[]>([]);
   const [declined, setDeclined] = useState(false);
@@ -63,8 +68,10 @@ export function FilesOffer({
         onAdded(answer.file);
       }
     }
-    if (added > 0) await api.filesDone(key);
     setBusy(false);
+    if (added === 0) return;
+    const note = await api.filesDoneUntilHeard(key, window);
+    if (note !== "left") onNote(note === "failed");
   }
 
   const earlier = files.filter((f) => !items.some((i) => i.name === f.name && i.state === "added"));
@@ -138,6 +145,11 @@ export function FilesOffer({
           </li>
         ))}
       </ul>
+      {noteMissing ? (
+        <p role="alert" className="mt-4 text-label text-rust">
+          {words.noteMissing} {email ? <Email address={email} /> : null}
+        </p>
+      ) : null}
     </div>
   );
 }

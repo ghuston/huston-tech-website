@@ -41,6 +41,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   const [showMissing, setShowMissing] = useState(false);
   const [direction, setDirection] = useState<"on" | "back">("on");
   const [copied, setCopied] = useState(false);
+  const [noteMissing, setNoteMissing] = useState(false);
   const moved = useRef(false);
   const advance = useRef<number | undefined>(undefined);
   const { containerRef: turnstileRef, start: startTurnstile, getToken, reset: resetTurnstile } = useTurnstile(providers.turnstileSiteKey, "start");
@@ -221,7 +222,15 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   const slide = direction === "on" ? "starting:translate-x-6" : "starting:-translate-x-6";
   const body = `flex flex-1 flex-col transition-transform duration-(--duration-panel) ${slide}`;
   const files = (
-    <FilesOffer offered={draft.filesOffered} fileKey={draft.key} email={email} files={draft.files} onAdded={(file) => change({ files: [...current.current.files, file] })} />
+    <FilesOffer
+      offered={draft.filesOffered}
+      fileKey={draft.key}
+      email={email}
+      files={draft.files}
+      onAdded={(file) => change({ files: [...current.current.files, file] })}
+      noteMissing={noteMissing}
+      onNote={setNoteMissing}
+    />
   );
 
   const banner =

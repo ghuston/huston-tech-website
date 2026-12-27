@@ -213,6 +213,10 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "Your files (read aloud only)"
 - "KB and MB after a file's size"
 
+## New, needs Grant's eye: when the note about added files does not reach me
+
+- "Your files arrived, but I didn't get the note about them. Email me so I look." (your public address follows it, as a link)
+
 ## Coming back and trouble
 
 - "Opening your answers…"
