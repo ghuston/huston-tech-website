@@ -35,8 +35,8 @@ const VERDICTS = [
 type Picked = { pick?: string; picks?: string[]; own?: string; more?: Record<string, string | string[]> };
 type SiteAnswer = { verdict?: "like" | "no"; reasons?: string[]; note?: string };
 
-/** Every mark that reads as a double quote. Each becomes one curly apostrophe, so the only double quotes are ours. */
-const QUOTE_MARKS = /["\u201c\u201d\u201e\u201f\u2033\u2036\u301d\u301e\u301f\uff02]/g;
+/** Every mark that reads as a double quote, in any script. Each becomes one curly apostrophe, so the only double quotes are ours. */
+const QUOTE_MARKS = /["\u00ab\u00bb\u02ba\u02dd\u02ee\u05f4\u201c\u201d\u201e\u201f\u2033\u2036\u275d\u275e\u2760\u2e42\u3003\u300e\u300f\u301d\u301e\u301f\ufe43\ufe44\uff02\u{1f676}-\u{1f678}]/gu;
 const BREAKS = /\r\n?|[\n\u000b\u000c\u0085\u2028\u2029]/g;
 const quote = (value: string): string => `"${value.replace(QUOTE_MARKS, "\u2019").replace(BREAKS, "\n  ")}"`;
 /** A label that is already a question needs no colon after it. */
