@@ -117,6 +117,26 @@ export function summary(screen: StartScreen, answers: StartAnswers): string {
 
 export const screensOf = (chapter: number): StartScreen[] => startQuestions.screens.filter((s) => s.chapter === chapter);
 
+const QUICK = new Set<StartScreen["kind"]>(["pair", "verdict", "picks"]);
+
+/**
+ * The count the client sees. A run of quick taps of one kind is one question, as the brief letters them, and has a
+ * second count of its own.
+ */
+export function countOf(screen: StartScreen): { question: number; questions: number; run?: { kind: "pair" | "verdict" | "picks"; n: number; total: number } } {
+  const groups: StartScreen[][] = [];
+  for (const s of screensOf(screen.chapter)) {
+    const last = groups[groups.length - 1];
+    if (last && QUICK.has(s.kind) && last[0]?.kind === s.kind) last.push(s);
+    else groups.push([s]);
+  }
+  const at = groups.findIndex((g) => g.some((s) => s.id === screen.id));
+  const group = groups[at] ?? [];
+  const kind = screen.kind;
+  const run = kind === "pair" || kind === "verdict" || kind === "picks" ? { kind, n: group.findIndex((s) => s.id === screen.id) + 1, total: group.length } : undefined;
+  return { question: at + 1, questions: groups.length, ...(run ? { run } : {}) };
+}
+
 /** The flow, in order: welcome, each chapter's screens and its closing moment, the review, the thanks. */
 export type Step =
   | { id: "welcome" | "review" | "thanks" }

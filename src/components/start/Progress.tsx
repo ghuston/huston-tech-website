@@ -1,14 +1,30 @@
 /** Five short bars, one a chapter, filling as the client goes. */
 import { startQuestions, startUi } from "@/content/start";
 
-export function Progress({ chapter, position, count, status }: { chapter: number; position: number; count: number; status: string }) {
+export function Progress({
+  chapter,
+  filled,
+  question,
+  questions,
+  run,
+  status,
+}: {
+  chapter: number;
+  /** How far through the chapter's screens, 0 to 1, so the bar moves on every tap. */
+  filled: number;
+  question: number;
+  questions: number;
+  run?: { name: string; n: number; total: number };
+  status: string;
+}) {
   const name = startQuestions.chapters.find((c) => c.number === chapter)?.name ?? "";
-  const total = startQuestions.chapters.length;
+  const words = (text: string, n: number, total: number) => text.replace("{n}", String(n)).replace("{total}", String(total));
+  const spoken = [words(startUi.questionOf.replace("{chapter}", name), question, questions), run ? words(startUi.runOf.replace("{run}", run.name), run.n, run.total) : ""].filter(Boolean).join(" ");
   return (
     <div>
       <div aria-hidden="true" className="flex gap-1.5">
         {startQuestions.chapters.map((c) => {
-          const fill = c.number < chapter ? 1 : c.number === chapter ? position / count : 0;
+          const fill = c.number < chapter ? 1 : c.number === chapter ? filled : 0;
           return (
             <span key={c.number} className="h-2 flex-1 overflow-hidden rounded-pill bg-hairline">
               <span className="block h-full origin-left bg-green transition-transform duration-(--duration-enter)" style={{ transform: `scaleX(${fill})` }} />
@@ -18,9 +34,10 @@ export function Progress({ chapter, position, count, status }: { chapter: number
       </div>
       <div className="mt-2 flex items-baseline justify-between gap-3">
         <p className="min-w-0 font-ui text-label">
-          <span className="sr-only">{startUi.chapterOf.replace("{n}", String(chapter)).replace("{total}", String(total))}: </span>
-          <span className="font-semibold">{name}</span>{" "}
-          <span className="ml-2 text-ink-2">{startUi.stepOf.replace("{n}", String(position)).replace("{total}", String(count))}</span>
+          <span className="sr-only">{spoken}</span>
+          <span aria-hidden="true">
+            <span className="font-semibold">{name}</span> <span className="ml-2 text-ink-2">{words(startUi.stepOf, question, questions)}</span>
+          </span>
         </p>
         <p role="status" className="shrink-0 text-small text-ink-2">
           {status}

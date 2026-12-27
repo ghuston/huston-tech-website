@@ -172,6 +172,10 @@ for (const [width, height] of [
       await jump(page, "thanks", { key: KEY, sent, filesOffered: true, answers });
       await expect(page.getByText(startUi.files.offer)).toBeVisible();
       await scan(page, "the files offer");
+      await button(page, startUi.files.notNow).click();
+      await expect(button(page, startUi.files.reopen)).toBeFocused();
+      await expect(page.getByText(startUi.files.offer)).toHaveCount(0);
+      await button(page, startUi.files.reopen).click();
       await page.locator('input[type="file"]').setInputFiles([
         { name: "logo mark.png", mimeType: "image/png", buffer: Buffer.from("12345678") },
         { name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") },
@@ -227,6 +231,7 @@ test.describe("on a phone", () => {
     await mock(page);
     await page.goto("/start", { waitUntil: "networkidle" });
     await jump(page, "pair-light");
+    await expect(page.getByText("Your vibe, question 1 of 6. This or that, 1 of 10.")).toBeAttached();
     await page.getByRole("radio", { name: "Light", exact: true }).press("ArrowRight");
     await expect(page.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
     await expect(heading(page)).toHaveText(screenById("pair-light").question);

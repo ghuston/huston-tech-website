@@ -6,6 +6,9 @@ import { START_CAPS, type StartScreen, type StartSiteGroup } from "@/lib/start-t
 import { asSites, type SiteAnswer } from "./answers";
 import { ChipPick, LinkButton, TextBox } from "./ui";
 
+const action =
+  "inline-flex min-h-13 items-center justify-center rounded-btn border px-3 py-1.5 text-center font-ui text-label font-semibold leading-fine transition-transform duration-(--duration-feedback) active:scale-95";
+
 type SitesScreen = Extract<StartScreen, { kind: "sites" }>;
 
 function SiteCard({
@@ -38,27 +41,36 @@ function SiteCard({
         <div className="min-w-0 flex-1">
           <p className="font-ui text-control font-semibold leading-fine">{site.name}</p>
           <p className="mt-1 text-small text-ink-2">{site.line}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-x-6">
-            <a
-              href={site.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(true)}
-              className="inline-flex min-h-11 items-center font-ui text-label font-semibold text-green underline underline-offset-quarter-em"
-            >
-              {startUi.peek}
-              <span className="sr-only">
-                {" "}
-                {startUi.peekName.replace("{name}", site.name)} {startUi.newTab}
-              </span>
-            </a>
-            {open ? null : (
-              <LinkButton onClick={() => setOpen(true)} label={`${startUi.tell}: ${site.name}`}>
-                {startUi.tell}
-              </LinkButton>
-            )}
-          </div>
         </div>
+      </div>
+      <div className="mt-3 flex gap-2.5">
+        <a
+          href={site.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(true)}
+          className={`${action} shrink-0 flex-col border-ink-2 bg-white text-ink active:bg-tint`}
+        >
+          <span>
+            {startUi.peek}
+            <span className="sr-only"> {startUi.peekName.replace("{name}", site.name)},</span>
+          </span>{" "}
+          <span className="flex items-center gap-1 text-fine font-normal text-ink-2">
+            {startUi.newTab}
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5" />
+            </svg>
+          </span>
+        </a>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`${startUi.tell}: ${site.name}`}
+          onClick={() => setOpen((was) => !was)}
+          className={[action, "min-w-0 flex-1", open ? "border-ink bg-ink text-silver" : "border-ink-2 bg-white text-ink active:bg-tint"].join(" ")}
+        >
+          {startUi.tell}
+        </button>
       </div>
       {open ? (
         <div className="mt-3 space-y-4 border-t border-hairline pt-3">

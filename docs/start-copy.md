@@ -25,8 +25,12 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "Back to review"
 - "Saved"
 - "Saved on this device"
-- "Chapter {n} of {total} (read aloud only)"
+- "{chapter}, question {n} of {total}. (read aloud only)"
+- "{run}, {n} of {total}. (read aloud only)"
 - "{n} of {total}"
+- "This or that"
+- "Love it or leave it"
+- "Gut pick"
 - "The five chapters (read aloud only)"
 - "That's {max}. Tap one off to swap. (when the word limit is reached)"
 
@@ -96,7 +100,8 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 ## Sites screens
 
 - "Peek"
-- "at {name} (opens in a new tab) (read aloud only)"
+- "opens in a new tab"
+- "at {name} (read aloud only)"
 - "Tell me what you think"
 - "Clear my pick"
 
@@ -198,7 +203,7 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 - "Look over my answers"
 - "You can come back to your link any time to add more."
 - "Add files"
-- "No problem. Your link is still here whenever you have them."
+- "Add files after all"
 - "JPG, PNG, WebP, HEIC or PDF, up to 15 MB each."
 - "I can't take files here. Email them to me instead."
 - "Sending…"

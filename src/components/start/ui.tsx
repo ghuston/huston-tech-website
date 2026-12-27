@@ -191,9 +191,10 @@ export function Button({
   );
 }
 
-export function LinkButton({ children, onClick, label }: { children: ReactNode; onClick: () => void; label?: string }) {
+export function LinkButton({ children, onClick, label, focused }: { children: ReactNode; onClick: () => void; label?: string; focused?: boolean }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="min-h-11 font-ui text-label font-medium text-green underline underline-offset-quarter-em">
+    // `focused`: it replaces the button just pressed, so focus follows instead of falling to the page.
+    <button autoFocus={focused} type="button" onClick={onClick} aria-label={label} className="min-h-11 font-ui text-label font-medium text-green underline underline-offset-quarter-em">
       {children}
     </button>
   );

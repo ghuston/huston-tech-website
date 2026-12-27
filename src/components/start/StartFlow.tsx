@@ -9,7 +9,7 @@ import { useTurnstile } from "@/components/hl/useTurnstile";
 import { providers } from "@/content/providers";
 import { startQuestions, startUi } from "@/content/start";
 import type { StartAnswer, StartScreen } from "@/lib/start-types";
-import { isAnswered, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
+import { countOf, isAnswered, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
 import * as api from "./api";
 import { ChapterMark } from "./art/ChapterMark";
 import { emptyDraft, keyFromHash, loadDraft, showKeyInAddress, type Draft } from "./draft";
@@ -210,6 +210,10 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   const info = startQuestions.chapters.find((c) => c.number === chapter);
   const list = chapter === null ? [] : screensOf(chapter);
   const position = screen ? list.findIndex((s) => s.id === screen.id) + 1 : list.length;
+  // A chapter's closing moment counts as its last screen did.
+  const counted = screen ?? list[list.length - 1];
+  const count = counted ? countOf(counted) : { question: 1, questions: 1 };
+  const run = screen && count.run ? { name: startUi.runs[count.run.kind], n: count.run.n, total: count.run.total } : undefined;
   const doneThrough = "end" in step ? step.chapter : step.id === "review" || step.id === "thanks" ? startQuestions.chapters.length : (chapter ?? 1) - 1;
   const statusWords = status === "saved" ? startUi.saved : status === "device" ? startUi.savedDevice : "";
   const slide = direction === "on" ? "starting:translate-x-6" : "starting:-translate-x-6";
@@ -306,14 +310,20 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     view = (
       <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
         <div className="px-5 pt-4 split:p-0">
-          <Progress chapter={chapter} position={position} count={list.length} status={statusWords} />
+          <Progress chapter={chapter} filled={position / list.length} question={count.question} questions={count.questions} run={run} status={statusWords} />
           {sawReview ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
         </div>
         <div key={step.id} className={`${body} px-5 pt-4 pb-5 split:px-0`}>
           {banner}
           {position === 1 ? <p className="mb-3 font-voice text-question italic text-rust">{info.opens}</p> : null}
-          <div>
+          <div className="flex items-center gap-3">
             <Tag needed={Boolean(screen.needed)} />
+            {run ? (
+              <p aria-hidden="true" className="flex gap-2 font-ui text-fine text-ink-2">
+                <span className="font-semibold">{run.name}</span>
+                <span>{startUi.stepOf.replace("{n}", String(run.n)).replace("{total}", String(run.total))}</span>
+              </p>
+            ) : null}
           </div>
           <h1
             id="start-question"
@@ -354,7 +364,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
         className="flex flex-1 flex-col"
       >
         <div className="px-5 pt-4 split:p-0">
-          <Progress chapter={step.chapter} position={list.length} count={list.length} status={statusWords} />
+          <Progress chapter={step.chapter} filled={1} question={count.questions} questions={count.questions} status={statusWords} />
           {sawReview ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
         </div>
         <div key={step.id} className="flex flex-1 flex-col items-center justify-center gap-7 px-5 py-8 text-center">
@@ -439,7 +449,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
           <p className="sr-only">{startUi.chapterList}</p>
           <ChapterList chapter={chapter ?? (step.id === "welcome" ? 1 : startQuestions.chapters.length)} doneThrough={doneThrough} />
         </aside>
-        <div className="flex min-w-0 flex-1 flex-col split:min-h-[36rem]">{view}</div>
+        <div className="flex min-w-0 flex-1 flex-col [&_:is(input,textarea,button,a)]:scroll-mb-28 split:min-h-[36rem]">{view}</div>
       </div>
       {/* Turnstile draws here only if Cloudflare needs the client to click. One box for the whole visit. */}
       <div ref={turnstileRef} className="flex justify-center not-empty:p-4" />

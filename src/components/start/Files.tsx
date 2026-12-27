@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { startUi } from "@/content/start";
 import { START_FILE_LIMITS, type StartFile } from "@/lib/start-types";
 import * as api from "./api";
-import { Button } from "./ui";
+import { Button, LinkButton } from "./ui";
 
 type Item = { id: number; name: string; bytes: number; state: "sending" | "added" | "refused"; note?: string };
 
@@ -32,6 +32,7 @@ export function FilesOffer({
 }) {
   const [items, setItems] = useState<Item[]>([]);
   const [declined, setDeclined] = useState(false);
+  const [reopened, setReopened] = useState(false);
   const [busy, setBusy] = useState(false);
   const counter = useRef(0);
   const words = startUi.files;
@@ -70,9 +71,15 @@ export function FilesOffer({
   return (
     <div>
       {declined ? (
-        <p role="status" className="text-body">
-          {words.declined}
-        </p>
+        <LinkButton
+          onClick={() => {
+            setDeclined(false);
+            setReopened(true);
+          }}
+          focused
+        >
+          {words.reopen}
+        </LinkButton>
       ) : (
         <>
           <p className="font-ui text-question font-semibold">{words.offer}</p>
@@ -86,6 +93,7 @@ export function FilesOffer({
               {words.add}
               <input
                 type="file"
+                autoFocus={reopened}
                 multiple
                 disabled={busy}
                 accept="image/jpeg,image/png,image/webp,image/heic,.heic,application/pdf"
