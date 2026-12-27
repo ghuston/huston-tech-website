@@ -6,7 +6,6 @@ import { registry } from "../../src/blocks/definitions";
 import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { CONTACT_PATH } from "../../src/blocks/schema";
-import { BRAND_SWATCHES } from "../../src/edit-mode/brand-swatches";
 import { showcase } from "../../src/content/showcase";
 import { ownerWord } from "../../src/edit-mode/owner-words";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
@@ -38,6 +37,8 @@ export interface OwnerRig {
   handle(request: Request | globalThis.Request): Promise<Response>;
 }
 export interface RigOptions {
+  /** The words of the headline the specs tap, for the fake AI (makeRig fills it in). */
+  headline?: string;
   ai?: { monthlyCredits?: number; dailyCredits?: number; bigAsks?: { perMonth: number; selfServe?: boolean } };
   site?: { fixedBrand?: boolean; fixedMenu?: boolean; catalog?: boolean; reviews?: boolean };
   /** A scripted mock big build runner (worker/editor/edit-mode/ask/big-build.ts). */
@@ -149,7 +150,7 @@ export async function routeOwner(page: Page, rig: OwnerRig): Promise<void> {
 }
 
 /** An owner rig that behaves as this site's editor: its own fixedBrand and fixedMenu settings. */
-export const makeRig = async (pages: Record<string, string>, options: RigOptions = {}): Promise<OwnerRig> => (await rigs()).makeOwnerRig(pages, { site: SITE, ...options });
+export const makeRig = async (pages: Record<string, string>, options: RigOptions = {}): Promise<OwnerRig> => (await rigs()).makeOwnerRig(pages, { site: SITE, headline: HEADLINE_RAW, ...options });
 
 /** A signed-in owner with a rig, on a page that is routed to it. */
 export async function ownerSession(page: Page, context: BrowserContext, browserName: string, pages: Record<string, string> = pageFiles(), options: RigOptions = {}): Promise<OwnerRig> {
@@ -402,23 +403,27 @@ export const MENU_PAGE: { path: string; label: string } | null = menuFile ? { pa
 export const BLOG_BUILT = existsSync("out/blog/example.html");
 
 /**
- * The brand colors as the Style screen offers them: the demo reads this site's brand.json, the signed-in owner's editor (the test rig) the Worker's fixture brand. The
- * original comment follows. The site's own brand colors as the Style screen offers them: the live brand color and another of the approved ones to change to,
- * read from src/content/brand.json (a fixed-brand site has none and never reaches a color pick: it shows the refusal instead).
+ * The brand colors as the Style screen offers them: the live one, and another to change to. The demo ("site") reads this site's
+ * brand.json, whose colors are its owner's to change; the signed-in owner's editor in these specs ("owner") reads the test rig's
+ * (worker/editor/fixtures). A fixed-brand site has none and never reaches a color pick: it shows the refusal instead.
  */
 export function brandColors(from: "site" | "owner" = "site"): { current: string; other: string; currentName: RegExp; otherName: RegExp; otherApproved: boolean } {
-  const brand = JSON.parse(readFileSync(from === "owner" ? "worker/editor/fixtures/src/content/brand.json" : "src/content/brand.json", "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
+  const file = `${from === "owner" ? "worker/editor/fixtures/" : ""}src/content/brand.json`;
+  const brand = JSON.parse(readFileSync(file, "utf8")) as { colors: { green: string }; approved?: { brand?: string[] } };
   const current = brand.colors.green.toLowerCase();
-  const approved = (brand.approved?.brand ?? []).map((c) => c.toLowerCase());
-  const approvedOther = approved.find((c) => c !== current);
-  // A brand with one approved color has nothing else approved to pick: the Style screen then offers its other swatches (readable ones,
-  // after the approved set), and picking one works but warns that it is outside the approved colors.
-  const other = approvedOther ?? BRAND_SWATCHES.map((c) => c.toLowerCase()).find((c) => c !== current && c === "#334155");
-  if (!other) throw new Error("The Style screen offers no other brand color for the specs to pick.");
-  const named = (hex: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${approvedOther ? ", approved" : "$"}$`);
-  const currentNamed = new RegExp(`^Brand color: .*\\(${current}\\), approved$`);
-  return { current, other, currentName: currentNamed, otherName: named(other), otherApproved: approvedOther !== undefined };
+  const approvedOther = (brand.approved?.brand ?? []).map((c) => c.toLowerCase()).find((c) => c !== current);
+  // With nothing else approved, the Style screen still offers its other swatches; slate reads well on every site, and picking it warns.
+  const other = approvedOther ?? "#334155";
+  if (other === current) throw new Error("The Style screen offers no other brand color for the specs to pick.");
+  const named = (hex: string, end: string): RegExp => new RegExp(`^Brand color: .*\\(${hex}\\)${end}$`);
+  return { current, other, currentName: named(current, "(, approved)?"), otherName: named(other, approvedOther ? ", approved" : ""), otherApproved: approvedOther !== undefined };
 }
+
+/** A headings font to change to in the demo: never the one the site has now, which its owner may change. */
+export const OTHER_FONT: string = (JSON.parse(readFileSync("src/content/brand.json", "utf8")) as { fonts: { display: string } }).fonts.display === "manrope" ? "Sora" : "Manrope";
+
+/** The business name the built pages show, as a pattern: its owner may change it, so no spec writes it out. */
+export const SITE_NAME: string = asText((JSON.parse(readFileSync("src/content/business.json", "utf8")) as { name: string }).name);
 
 /** The first section of a page the editor makes (a block placed "first" in the registry) and its headline. */
 const newPageFirst = registry.find((d) => d.placement.position === "first");

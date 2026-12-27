@@ -117,14 +117,16 @@ export function SystemsCaseStudy({ study, phasesHeading, pointer, phasesPointer 
         <DotList items={study.built.map((item) => item.text)} pointer={pointer === undefined ? undefined : `${pointer}/built`} itemField="/text" className="mt-4" />
       </div>
 
-      <div className="mt-10">
-        <h4 className={h4} {...mk("/quoteHeading")}>
-          {study.quoteHeading}
-        </h4>
-        <div className="mt-5">
-          <TestimonialRow testimonials={[testimonial]} quote="long" />
+      {testimonial ? (
+        <div className="mt-10">
+          <h4 className={h4} {...mk("/quoteHeading")}>
+            {study.quoteHeading}
+          </h4>
+          <div className="mt-5">
+            <TestimonialRow testimonials={[testimonial]} quote="long" />
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {secondShot ? (
         <div className="mt-10">

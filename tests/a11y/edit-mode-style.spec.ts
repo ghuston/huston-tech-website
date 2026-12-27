@@ -3,7 +3,7 @@ import path from "node:path";
 import { expect, test, type FileChooser, type Locator, type Page } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { LOGO_WORDS } from "../../src/edit-mode/logo-rules";
-import { assets, axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, headline, isTouch, makePng, makeRig, openScreen, ownerSession, pageFiles, photoPage, press, routeOwner, sheet, SVG, tile, openMore, fromChanges, startWords, webkitHeaders } from "./edit-sheet-support";
+import { assets, axeClean, brandColors, brandFixedRefusal, changeWords, chooseFile, drawPhotoPage, headline, isTouch, makePng, makeRig, openScreen, ownerSession, pageFiles, photoPage, press, routeOwner, sheet, SVG, tile, openMore, fromChanges, startWords, webkitHeaders, SITE_NAME } from "./edit-sheet-support";
 
 // Edit mode build 7 (docs/superpowers/specs/2026-12-12-edit-mode-build-7-design.md, E1 to E3, E5), as the owner sees it at 390 wide:
 // the Logo screen, fonts that show at once, approved colors first with a warning for the others, an unreadable color with its
@@ -89,7 +89,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await page.keyboard.press("Escape");
     await fromChanges(page, /^Show (before|my changes)$/, touch);
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
+    await expect(header).toHaveAttribute("aria-label", new RegExp(`${SITE_NAME}, home`));
     await fromChanges(page, /^Show (before|my changes)$/, touch);
     await expect(header.locator("img")).toHaveCount(1);
     // The logo is a draft: the owner can go back to the business name.
@@ -101,7 +101,7 @@ test.describe("Edit mode build 7: Style for the owner, at 390 wide", () => {
     await press(logo2.getByRole("button", { name: "Use my business name instead" }), touch);
     await expect(sheet(page, "Style")).toBeVisible({ timeout: 15_000 });
     await expect(header.locator("img")).toHaveCount(0);
-    await expect(header).toHaveAttribute("aria-label", /Huston Logic, home/);
+    await expect(header).toHaveAttribute("aria-label", new RegExp(`${SITE_NAME}, home`));
   });
 
   test("an SVG, a PNG that is too small, too tall or too wide, a PDF and an empty description are refused with their words", async ({ page }, testInfo) => {
