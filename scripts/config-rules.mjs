@@ -454,6 +454,13 @@ export function wranglerText(c) {
   "triggers": { "crons": ["*/15 * * * *"] },
 `
       : "";
+  // The editor's own 5-minute timer joins the 15-minute one's `triggers` key where there is one: the file takes each key once.
+  const fifteen = Boolean(booking) || paypalTimer !== "" || timedTimer !== "";
+  const watchNote = `  // Every 5 minutes: tells Huston Logic when a published change is stopped (worker/editor/watch.ts).
+`;
+  const watched = (block) => (editor ? block.replace('  "triggers": { "crons": ["*/15 * * * *"] },', `${watchNote}  "triggers": { "crons": ["*/15 * * * *", "*/5 * * * *"] },`) : block);
+  const watchTimer = editor && !fifteen ? `${watchNote}  "triggers": { "crons": ["*/5 * * * *"] },
+` : "";
   const previewBooking = booking ? `,\n    "durable_objects": { "bindings": [{ "name": "BOOKING_LOCK", "class_name": "BookingLock" }] }` : "";
   const ratelimits = editor
     ? `[
@@ -478,7 +485,7 @@ ${signInLink}  // The Worker entry: the contact form on /api/*${editor ? " and t
   "secrets": {
     "required": [${secrets.map((name) => `"${name}"`).join(", ")}]
   },
-${kv}${uploadBindings}${paymentsImages}${bookingBindings}${paypalTimer}${timedTimer}  // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
+${kv}${uploadBindings}${paymentsImages}${watched(bookingBindings)}${watched(paypalTimer)}${watched(timedTimer)}${watchTimer}  // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
   "ratelimits": ${ratelimits},
   // Invocation logs would store request metadata; the Worker's own log lines hold no personal data.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
@@ -645,9 +652,24 @@ function contactPathProblems(c) {
   return problems;
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** `editor.agencyEmail`: null, or where "a change was stopped" is emailed (worker/editor/stopped-email.ts). */
+function agencyEmailProblems(c) {
+  const email = c.editor?.agencyEmail;
+  if (email === undefined || email === null || (typeof email === "string" && EMAIL_RE.test(email.trim()))) return [];
+  return [`site.config.ts  editor.agencyEmail must be null or an email address, not ${JSON.stringify(email)}`];
+}
+
+/** Worth saying, and no failure. */
+export function configWarnings(c) {
+  if (c.editor?.enabled !== true || c.editor.agencyEmail) return [];
+  return ["site.config.ts  editor.agencyEmail is null, so when a published change is stopped the email goes to the site's own address (contact.siteEmail). Set it to Huston Logic's address"];
+}
+
 /** One plain line per problem; an empty array means the config passes. */
 export function configProblems(c) {
-  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...timedProblems(c), ...fixedBrandProblems(c), ...fixedMenuProblems(c), ...motionProblems(c.motion), ...tryItProblems(c), ...trackingProblems(c.tracking), ...reportsProblems(c.reports)];
+  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...timedProblems(c), ...agencyEmailProblems(c), ...fixedBrandProblems(c), ...fixedMenuProblems(c), ...motionProblems(c.motion), ...tryItProblems(c), ...trackingProblems(c.tracking), ...reportsProblems(c.reports)];
 }
 
 function siteProblems(c) {

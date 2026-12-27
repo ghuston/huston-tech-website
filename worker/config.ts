@@ -37,6 +37,8 @@ export interface WorkerSiteConfig extends AutoReplyConfig {
   timed?: { rebuild: boolean };
   /** Optional so an older fixture still compiles; missing means the brand comes from brand.json and the editor may change it. */
   fixedBrand?: boolean;
+  /** This site only: src/lib/fonts.ts preloads the accent font. Optional so the template's fixtures still compile; missing means it does not. */
+  preloadAccentFont?: boolean;
   /** Optional so an older fixture still compiles; missing means the menu is page data and the editor may change it. */
   fixedMenu?: boolean;
   contact: {
@@ -73,6 +75,8 @@ export interface EditorSiteConfig {
   workersSubdomain: string | null;
   dailyChangeLimit: number;
   ignoredChecks: string[];
+  /** Where "a change was stopped" is emailed; missing or null means the site's own address. */
+  agencyEmail?: string | null;
   /** Optional so an older fixture still compiles; missing means the spec defaults with `enabled` false. */
   uploads?: UploadsConfig;
   /** Optional so an older fixture still compiles; missing means Edit mode is off. */
@@ -114,10 +118,14 @@ export interface EditorConfig {
   workersSubdomain: string | null;
   dailyChangeLimit: number;
   ignoredChecks: string[];
+  /** `editor.agencyEmail`: where "a change was stopped" is emailed. Null or missing means the site's own address (stopped-email.ts). */
+  agencyEmail?: string | null;
   productionBranch: string;
   uploads: UploadsConfig;
   /** The `fixedBrand` setting: true means the editor refuses every brand change (colors, fonts, logo) and never writes brand.json, palette.css or fonts.ts. */
   fixedBrand: boolean;
+  /** The `preloadAccentFont` setting: what the fonts file the editor writes must say, as `npm run sync:config` does. Missing means it does not preload. */
+  preloadAccentFont?: boolean;
   /** The `fixedMenu` setting: true means the editor refuses every menu change (a page's /menu/..., a new page's menu entry). */
   fixedMenu: boolean;
   /** Edit mode (`editor.editMode.enabled`): the /owner/edit routes answer only while this and `enabled` are true. */
@@ -235,9 +243,11 @@ export function buildEditorConfig(config: WorkerSiteConfig): EditorConfig {
     workersSubdomain: editor?.workersSubdomain ?? null,
     dailyChangeLimit: editor?.dailyChangeLimit ?? 10,
     ignoredChecks: [...(editor?.ignoredChecks ?? [])],
+    agencyEmail: editor?.agencyEmail?.trim() || null,
     productionBranch: config.domain.productionBranch ?? "main",
     uploads: { ...DEFAULT_UPLOADS, ...(editor?.uploads ?? {}), types: [...(editor?.uploads?.types ?? DEFAULT_UPLOADS.types)] },
     fixedBrand: config.fixedBrand === true,
+    preloadAccentFont: config.preloadAccentFont === true,
     fixedMenu: config.fixedMenu === true,
     editMode,
     catalog: editMode && editor?.editMode?.catalog?.enabled === true,

@@ -31,6 +31,8 @@ file is for the cloud only; CLAUDE.md still wins on rules.
 | Browsers | Chromium (`/opt/pw-browsers`) and Google Chrome (`/usr/bin/google-chrome`) are preinstalled; never install another. |
 | `npm run report:changes -- --all` | Works with the preinstalled Chromium. `--base-out` and `--head-out` take any built `out/` folder. |
 | `npx playwright test` (the a11y suite) | The repo's Playwright wants a newer Chromium build (1254) than the one preinstalled (1243). Set `PW_CHROME=/usr/bin/google-chrome`. `PW_PORT=<port>` gives each checkout its own preview server, so two worktrees can run the suite at once. `PW_NO_CAP=1` lifts the 13-minute cap on the whole run, for a shared machine. CI sets none of these and installs its own browser. |
+| `npm run check:busy` (the busy owner, PROCESS rule 21) | Works, with the preinstalled Google Chrome. It picks free ports, so two can run at once. The copies go when it ends; `--keep` leaves them and prints their folders. `--stage checks` is what CI's `check` job runs, `--stage scans` the first shard of `a11y`; `--copy busy --find "npm run build"` names the publish that broke a check. |
+| A second copy of the repo that builds | `makeCopy` in `scripts/site-copy.mjs`: about a second. It hard-links `node_modules`; a symlinked one does not build. |
 | The editor's font | The editor is set in `system-ui`, the owner's own system font: Inter here, DejaVu Sans (wider, taller) on CI. On Linux `playwright.config.ts` starts the browser with `tests/a11y/ci-fonts.conf`, which makes it DejaVu Sans here too, so a layout that fits here fits on CI. |
 | `gh pr ...` and `gh issue ...` | Fail: GraphQL is refused. Use `gh api` REST calls (`repos/ghuston/huston-tech-website/pulls`, `.../check-runs`). |
 | Queueing auto-merge | `gh api -X PUT repos/ghuston/huston-tech-website/pulls/<n>/ccr/auto_merge -f merge_method=squash`. If the repo's hook blocks it, leave the PR open and say "PR #N ready for auto-merge". |
@@ -56,8 +58,9 @@ file is for the cloud only; CLAUDE.md still wins on rules.
   into the session's branch afterwards and run `npm run check` on the result.
 - A subagent's worktree starts from `main`, not from the session's branch: commit the shared contract first and tell the
   subagent to fast-forward its worktree to the branch before it starts.
-- A worktree needs its own `npm ci`. A symlinked `node_modules` fails the build: Turbopack will not resolve `next` through
-  a link outside the worktree.
+- A worktree needs its own `npm ci`, or hard links to another's (`cp -al <checkout>/node_modules <worktree>/node_modules`, under a
+  second, when both have the same lockfile). A symlinked `node_modules` fails the build: Turbopack will not resolve `next` through a
+  link outside the worktree.
 - A subagent in a worktree cannot write files into the main checkout's git-ignored folders, so its report goes in the
   scratchpad.
 - Give each builder its own port (`PW_PORT` for the suite, `--port` for `npm run sim:owner`).

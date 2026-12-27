@@ -17,7 +17,7 @@ Forms add no rate-limit id. Each form counts on the site's existing contact pair
 | Site | Production | Preview | Editor | Notes |
 |---|---|---|---|---|
 | The site template | 1001 | 1002 | 1003 | Only for the template itself. A site made from it must change them. |
-| Huston Logic (this site, hustonlogic.com, Worker `huston-site`) | 2101 | 2102 | 2103 (editor off) | Taken. The editor's id is reserved and not bound while `editor.enabled` is false. |
+| Huston Logic (this site, hustonlogic.com, Worker `huston-site`) | 2101 | 2102 | 2103 | Taken. The editor is on, so its id is bound too. |
 | Dylan's site | 2201 | 2202 | 2203 (editor off) | Taken (the template's register, read 2026-12-11). |
 | Pipeline app copies | picked at install | picked at install | | The Pipeline app picks its own ids when a copy is installed. Do not assign them here. |
 | Jewelry Creation Studios | 2001 | 2002 | 2003 (editor off) | Taken (the template's register, read 2026-12-11). |
