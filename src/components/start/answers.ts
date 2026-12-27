@@ -1,6 +1,8 @@
 /** Reading an answer set: what counts as answered, and the short form the review screen shows. */
-import { startQuestions, startUi } from "@/content/start";
-import type { StartAnswer, StartAnswers, StartFollow, StartScreen } from "@/lib/start-types";
+// Relative imports with extensions, so node can run these with the Worker's cleaner (src/lib/start-roundtrip.test.ts).
+import { startQuestions, startUi } from "../../content/start.ts";
+import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "../../lib/start-answers.ts";
+import type { StartAnswer, StartAnswers, StartFollow, StartScreen, StartWho } from "../../lib/start-types.ts";
 
 export type ChoiceAnswer = { pick?: string; picks?: string[]; own?: string; more?: Record<string, string | string[]> };
 export type SiteAnswer = { verdict?: "like" | "no"; reasons?: string[]; note?: string };
@@ -49,6 +51,13 @@ export function isAnswered(screen: StartScreen, answers: StartAnswers): boolean 
       return Object.values(asFields(a)).some(filled);
   }
 }
+
+/** The welcome boxes that cannot be used, judged as the Worker judges them. */
+export const unusableBoxes = (who: StartWho): (keyof StartWho)[] => whoProblems(cleanWho(who));
+
+/** What still stops a send, as the Worker will judge it: box names, then screen ids. */
+export const missingNeeded = (who: StartWho, answers: StartAnswers): string[] =>
+  neededMissing(cleanWho(who), cleanAnswers(startQuestions, answers), startQuestions);
 
 const labelOf = (options: readonly { id: string; label: string }[], id: string): string => options.find((o) => o.id === id)?.label ?? id;
 

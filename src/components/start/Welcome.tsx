@@ -3,20 +3,13 @@ import { useState, type SyntheticEvent } from "react";
 import { startUi } from "@/content/start";
 import { honeypot } from "@/content/contact-fields";
 import { START_CAPS, type StartWho } from "@/lib/start-types";
+import { unusableBoxes } from "./answers";
 import { Email } from "./Files";
 import { Button, Tag, TextBox } from "./ui";
 
 type Errors = Partial<Record<keyof StartWho, string>>;
-const EMAIL_RE = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\]{2,}$/;
 
-export function whoProblems(who: StartWho): Errors {
-  const { errors } = startUi.welcome;
-  return {
-    ...(who.business.trim() ? {} : { business: errors.business }),
-    ...(who.firstName.trim() ? {} : { firstName: errors.firstName }),
-    ...(EMAIL_RE.test(who.email.trim()) ? {} : { email: errors.email }),
-  };
-}
+const boxErrors = (who: StartWho): Errors => Object.fromEntries(unusableBoxes(who).map((box) => [box, startUi.welcome.errors[box]]));
 
 export function Welcome({
   who,
@@ -43,7 +36,7 @@ export function Welcome({
 
   function submit(event: SyntheticEvent) {
     event.preventDefault();
-    const found = whoProblems(who);
+    const found = boxErrors(who);
     setErrors(found);
     const first = (["business", "firstName", "email"] as const).find((f) => found[f]);
     if (first) document.getElementById(`who-${first}`)?.focus();

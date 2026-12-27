@@ -8,8 +8,8 @@ import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "r
 import { useTurnstile } from "@/components/hl/useTurnstile";
 import { providers } from "@/content/providers";
 import { startQuestions, startUi } from "@/content/start";
-import type { StartAnswer, StartEntryView, StartScreen } from "@/lib/start-types";
-import { countOf, isAnswered, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
+import type { StartAnswer, StartEntryView, StartScreen, StartWho } from "@/lib/start-types";
+import { countOf, isAnswered, missingNeeded, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
 import * as api from "./api";
 import { ChapterMark } from "./art/ChapterMark";
 import { emptyDraft, keyFromHash, loadDraft, showKeyInAddress, type Draft } from "./draft";
@@ -19,7 +19,7 @@ import { Review } from "./Review";
 import { ScreenBody } from "./Screen";
 import { Button, LinkButton, Tag } from "./ui";
 import { useStartDraft } from "./useStartDraft";
-import { Welcome, whoProblems } from "./Welcome";
+import { Welcome } from "./Welcome";
 
 type Phase = "boot" | "loading" | "openFailed" | "ready";
 type Notice = "" | "noEmail" | "dead";
@@ -173,12 +173,10 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   }
 
   function missing(): { id: string; label: string }[] {
-    const who = whoProblems(current.current.who);
-    const boxes = (["business", "firstName", "email"] as const).filter((f) => who[f]).map((f) => ({ id: "welcome", label: startUi.welcome[f].toLowerCase() }));
-    const screens = startQuestions.screens
-      .filter((s) => s.needed && !isAnswered(s, current.current.answers))
-      .map((s) => ({ id: s.id, label: s.label.toLowerCase() }));
-    return [...boxes, ...screens];
+    return missingNeeded(current.current.who, current.current.answers).map((id) => {
+      const screen = startQuestions.screens.find((s) => s.id === id);
+      return screen ? { id, label: screen.label.toLowerCase() } : { id: "welcome", label: startUi.welcome[id as keyof StartWho].toLowerCase() };
+    });
   }
 
   async function send() {
