@@ -9,7 +9,15 @@ import { honeypot } from "../src/content/contact-fields.ts";
 import { startQuestions } from "../src/content/start.ts";
 import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "../src/lib/start-answers.ts";
 import { buildBrief } from "../src/lib/start-brief.ts";
-import { START_KEY_HEADER, type StartQuestions, type StartWho } from "../src/lib/start-types.ts";
+import {
+  START_KEY_HEADER,
+  type StartBeginAnswer,
+  type StartEntryAnswer,
+  type StartQuestions,
+  type StartSaveAnswer,
+  type StartSendAnswer,
+  type StartWho,
+} from "../src/lib/start-types.ts";
 import { sendEmail } from "./email.ts";
 import { log, resolveMode, type Mode } from "./env.ts";
 import { readBody } from "./read-body.ts";
@@ -129,7 +137,7 @@ async function begin(ctx: Context): Promise<Response> {
       log("start_storage_missing");
       return fail("broken");
     }
-    return json(200, { ok: true, key: null, emailed: false });
+    return json(200, { ok: true, key: null, emailed: false } satisfies StartBeginAnswer);
   }
   const key = newKey();
   const now = new Date().toISOString();
@@ -142,7 +150,7 @@ async function begin(ctx: Context): Promise<Response> {
     const email = { from: FROM, to: who.email, replyTo: SITE_EMAIL, headers: { "Auto-Submitted": "auto-generated" }, ...linkEmail(key) };
     emailed = await sendEmail(env.RESEND_API_KEY, email, `start-${crypto.randomUUID()}-link`, "start_link");
   } else log("start_link_capped");
-  return json(200, { ok: true, key, emailed });
+  return json(200, { ok: true, key, emailed } satisfies StartBeginAnswer);
 }
 
 /** The entry the request's key opens, with the key's hash; the rate limit comes first. */
@@ -167,7 +175,7 @@ async function view(ctx: Context): Promise<Response> {
   const { entry, hash } = found;
   const files = ctx.env.UPLOADS ? await listFiles(ctx.env.UPLOADS, hash) : entry.files;
   const who: StartWho = { business: entry.business, firstName: entry.firstName, email: entry.email };
-  return json(200, { ok: true, who, version: entry.version, answers: entry.answers, updatedAt: entry.updatedAt, sent: entry.sent, files });
+  return json(200, { ok: true, who, version: entry.version, answers: entry.answers, updatedAt: entry.updatedAt, sent: entry.sent, files } satisfies StartEntryAnswer);
 }
 
 async function save(ctx: Context): Promise<Response> {
@@ -184,7 +192,7 @@ async function save(ctx: Context): Promise<Response> {
   const next: Entry = { ...entry, version: version(body.version, ctx.questions), answers: cleanAnswers(ctx.questions, body.answers), updatedAt: new Date().toISOString() };
   for (const box of ["business", "firstName", "email"] as const) if (!unusable.includes(box)) next[box] = given[box];
   if (!(await writeEntry(kv, hash, next))) return fail("not_saved");
-  return json(200, { ok: true, updatedAt: next.updatedAt });
+  return json(200, { ok: true, updatedAt: next.updatedAt } satisfies StartSaveAnswer);
 }
 
 async function send(ctx: Context): Promise<Response> {
@@ -237,7 +245,7 @@ async function send(ctx: Context): Promise<Response> {
     stored = await writeEntry(found.kv, found.hash, next, { retry: true });
   }
   // Files are offered only where there is a bucket and the entry says it was sent, since the file route checks that.
-  return json(200, { ok: true, event, filesOffered: stored && Boolean(env.UPLOADS) });
+  return json(200, { ok: true, event, filesOffered: stored && Boolean(env.UPLOADS) } satisfies StartSendAnswer);
 }
 
 /** The two file routes: there is nowhere to put a file without both the namespace and the bucket. */

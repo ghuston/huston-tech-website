@@ -2,7 +2,7 @@
  * The questionnaire's files (spec section 9): only after Send, judged by their first bytes with the upload inbox's own
  * checks, kept as sent under `start/<hash of the key>/`, and never public (worker/site-start-owner.ts serves them).
  */
-import { START_FILE_LIMITS, type StartFile, type StartQuestions } from "../src/lib/start-types.ts";
+import { START_FILE_LIMITS, type StartFile, type StartFileAnswer, type StartFilesDoneAnswer, type StartQuestions } from "../src/lib/start-types.ts";
 import { sendEmail } from "./email.ts";
 import { log, type Mode } from "./env.ts";
 import { readBytes } from "./read-body.ts";
@@ -110,7 +110,7 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
   await countFile(kv, today);
   // Renews the entry's 180 days. A failed write loses nothing: the bucket is the record.
   await writeEntry(kv, hash, { ...entry, files: [...files, file], updatedAt: entry.updatedAt });
-  return json(200, { ok: true, file });
+  return json(200, { ok: true, file } satisfies StartFileAnswer);
 }
 
 /** The "Files added" row and email for the files not yet reported. */
@@ -118,7 +118,7 @@ export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questi
   if (entry.sent.length === 0) return fail("send_first");
   const files = await listFiles(bucket, hash);
   const fresh = files.filter((file) => !entry.reported.includes(file.id));
-  if (fresh.length === 0) return json(200, { ok: true, reported: 0 });
+  if (fresh.length === 0) return json(200, { ok: true, reported: 0 } satisfies StartFilesDoneAnswer);
 
   const who = { business: entry.business, firstName: entry.firstName, email: entry.email };
   const at = new Date().toISOString();
@@ -134,5 +134,5 @@ export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questi
     return fail("broken");
   }
   await writeEntry(kv, hash, { ...entry, files, reported: files.map((file) => file.id) }, { retry: true });
-  return json(200, { ok: true, reported: fresh.length });
+  return json(200, { ok: true, reported: fresh.length } satisfies StartFilesDoneAnswer);
 }

@@ -1,5 +1,6 @@
 /** The answers and the plain lines of the questionnaire's routes. Every failure is `{ ok: false, error, message }`. */
 import business from "../src/content/business.json" with { type: "json" };
+import type { StartFailure } from "../src/lib/start-types.ts";
 
 export const PUBLIC_EMAIL: string = business.email;
 
@@ -39,7 +40,7 @@ const FAILURES = {
   file_failed: [502, "failed", "That file didn't arrive. Try it again."],
 } as const;
 
-export function fail(name: keyof typeof FAILURES, more: Record<string, unknown> = {}, extra: Record<string, string> = {}): Response {
+export function fail(name: keyof typeof FAILURES, more: Pick<StartFailure, "fields"> = {}, extra: Record<string, string> = {}): Response {
   const [status, error, message] = FAILURES[name];
-  return json(status, { ok: false, error, message, ...more }, extra);
+  return json(status, { ok: false, error, message, ...more } satisfies StartFailure, extra);
 }

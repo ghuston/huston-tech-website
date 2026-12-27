@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "r
 import { useTurnstile } from "@/components/hl/useTurnstile";
 import { providers } from "@/content/providers";
 import { startQuestions, startUi } from "@/content/start";
-import type { StartAnswer, StartScreen } from "@/lib/start-types";
+import type { StartAnswer, StartEntryView, StartScreen } from "@/lib/start-types";
 import { countOf, isAnswered, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
 import * as api from "./api";
 import { ChapterMark } from "./art/ChapterMark";
@@ -53,7 +53,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       const answer = await api.readEntry(key);
       const same = stored?.key === key ? stored : null;
       if (answer.ok) {
-        const { entry } = answer;
+        const entry: StartEntryView = answer;
         const local = same && same.updatedAt > entry.updatedAt ? same : null;
         const answers = local ? local.answers : entry.answers;
         replace({

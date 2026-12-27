@@ -106,7 +106,7 @@ export const START_FILE_LIMITS = { fileBytes: 15_000_000, filesPerClient: 20, by
 /** The header that carries the key. Never a query string. */
 export const START_KEY_HEADER = "X-Start-Key";
 
-/** What each route answers. Every failure is `{ ok: false, error, message }` with a plain line for the screen. */
+/** What each route takes and answers. The browser and the Worker both import these, so a drift is a type error. */
 export interface StartEntryView {
   who: StartWho;
   version: number;
@@ -115,9 +115,15 @@ export interface StartEntryView {
   sent: string[];
   files: StartFile[];
 }
+/** Every failure, on every route: `message` is a plain line for the screen. */
+export type StartFailure = { ok: false; error: string; message: string; fields?: readonly string[] };
 export type StartBeginBody = StartWho & { turnstileToken: string; company_fax?: string };
 export type StartBeginAnswer = { ok: true; key: string | null; emailed: boolean };
+/** The entry's fields sit beside `ok`, not in an object of their own. */
+export type StartEntryAnswer = { ok: true } & StartEntryView;
 export type StartSaveBody = { version: number; answers: StartAnswers; who?: Partial<StartWho> };
+export type StartSaveAnswer = { ok: true; updatedAt: string };
 export type StartSendBody = StartSaveBody & { who: StartWho; turnstileToken?: string };
 export type StartSendAnswer = { ok: true; event: "Submitted" | "Updated"; filesOffered: boolean };
-export type StartFileAnswer = { ok: true; file: StartFile } | { ok: false; error: string; message: string };
+export type StartFileAnswer = { ok: true; file: StartFile };
+export type StartFilesDoneAnswer = { ok: true; reported: number };
