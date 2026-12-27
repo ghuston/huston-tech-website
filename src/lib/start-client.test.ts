@@ -112,11 +112,12 @@ test("the tries stop when the page goes away", async () => {
 const entry = (updatedAt: string, what = "server") => ({ who: SEND.who, version: 1, answers: (what ? { what } : {}) as StartAnswers, updatedAt, sent: [] as string[], files: [] });
 const local = (patch: Partial<Draft>): Draft => ({ ...emptyDraft, key: KEY, begun: true, who: SEND.who, answers: { what: "device" }, at: "what", ...patch });
 const SERVER = "2027-01-01T10:00:00.000Z";
+const OLD = "2026-12-31T00:00:00.000Z";
 const SLOW = "2027-01-01T09:58:00.000Z";
 const FAST = "2027-01-01T10:05:00.000Z";
 
 test("a draft with nothing unsaved takes the server's answers, whatever its clock says", () => {
-  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ updatedAt: FAST, base: "old" })).answers, { what: "server" });
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ updatedAt: FAST, base: OLD })).answers, { what: "server" });
 });
 
 test("unsaved answers win while the entry is still the one they were typed on, even with a slow clock", () => {
@@ -127,8 +128,8 @@ test("unsaved answers win while the entry is still the one they were typed on, e
 });
 
 test("when both sides changed, the later stamp wins", () => {
-  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: "old", updatedAt: SLOW })).answers, { what: "server" });
-  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: "old", updatedAt: FAST })).answers, { what: "device" });
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: OLD, updatedAt: SLOW })).answers, { what: "server" });
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: OLD, updatedAt: FAST })).answers, { what: "device" });
 });
 
 test("the entry's sent list and files replace the draft's, and the step is kept", () => {
@@ -157,7 +158,7 @@ test("a send refused for being too soon hands on the stamp of the copy it saved"
 });
 
 test("answers typed after the Worker took a copy win on the next visit, even with a slow clock", () => {
-  const before = local({ updatedAt: SLOW, base: "old", dirty: true });
+  const before = local({ updatedAt: SLOW, base: OLD, dirty: true });
   const clean = { ...before, ...taken(before, SLOW, SERVER) };
   assert.deepEqual([clean.dirty, clean.base, clean.updatedAt], [false, SERVER, SERVER]);
   const typed = { ...clean, answers: { what: "newer" }, dirty: true, updatedAt: "2027-01-01T09:59:00.000Z" };
@@ -174,4 +175,11 @@ test("a draft written before `base` and `seenReview` existed still opens", () =>
   assert.equal(canReturnToReview(read), false);
   assert.deepEqual(mergeEntry(entry(SERVER), KEY, read).answers, { what: "device" });
   assert.deepEqual(mergeEntry(entry(SERVER), KEY, { ...read, updatedAt: SLOW }).answers, { what: "server" });
+});
+
+test("a server copy older than the one this device last saved is a stale read, and never replaces it", () => {
+  const saved = local({ updatedAt: FAST, base: FAST });
+  const merged = mergeEntry(entry(SERVER), KEY, saved);
+  assert.deepEqual([merged.answers, merged.dirty, merged.base], [{ what: "device" }, false, FAST]);
+  assert.equal(mergeEntry(entry(SERVER), KEY, { ...saved, dirty: true, updatedAt: SLOW }).dirty, true);
 });
