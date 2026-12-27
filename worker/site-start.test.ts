@@ -170,7 +170,7 @@ Huston Logic
 
   test("at most 3 link emails a day go to one address, however it is written", async () => {
     const results: boolean[] = [];
-    for (const email of [WHO.email, "ADA@example.org", WHO.email, WHO.email]) {
+    for (const email of [WHO.email, "ADA@example.org", "ada+two@example.org", "ada+three@example.org"]) {
       const answer = await json(await send(call("/api/start/begin", { body: { ...beginBody, email } })));
       keys.push(answer.key);
       results.push(answer.emailed);

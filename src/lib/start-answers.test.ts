@@ -121,6 +121,11 @@ describe("the four needed, and who", () => {
     assert.deepEqual(whoProblems({ business: "b".repeat(101), firstName: "f".repeat(61), email: "a@b" }), ["business", "firstName", "email"]);
   });
 
+  test("an address with a display name, a list or quotes in it is not an address", () => {
+    for (const email of ["a<v@example.org>", "a@example.org,b@example.org", "a;v@example.org", '"v"@example.org', "v(x)@example.org"]) assert.deepEqual(whoProblems({ ...who, email }), ["email"], email);
+    assert.deepEqual(whoProblems({ ...who, email: "o'hara+site@mail.example.co.uk" }), []);
+  });
+
   test("cleanWho makes each box one plain line and never throws", () => {
     assert.deepEqual(cleanWho({ business: " Acme\n\nCo ", firstName: 4, email: "a@b.co " }), { business: "Acme Co", firstName: "", email: "a@b.co" });
     assert.deepEqual(cleanWho(null), { business: "", firstName: "", email: "" });

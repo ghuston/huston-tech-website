@@ -8,7 +8,8 @@ import { START_CAPS, type StartAnswer, type StartAnswers, type StartFollow, type
 const MAX_BREAKS = 30;
 const NOTE_BREAKS = 5;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// One plain address: no display name, list or quoting, which would slip past the per-address cap on link emails.
+const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
 // C0 (but tab and newline, handled apart), DEL, C1 and the marks that reorder text on screen.
 const UNSEEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
 

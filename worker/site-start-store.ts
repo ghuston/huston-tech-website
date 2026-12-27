@@ -75,7 +75,9 @@ const today = (): string => new Date(Date.now()).toISOString().slice(0, 10);
  * written: an uncounted email is not sent.
  */
 export async function takeMailSlot(kv: KVNamespace, email: string): Promise<boolean> {
-  const key = `intake:mail:${await sha256(email.trim().toLowerCase())}:${today()}`;
+  // A "+tag" reaches the same inbox, so it counts as the same address.
+  const inbox = email.trim().toLowerCase().replace(/\+[^@]*@/, "@");
+  const key = `intake:mail:${await sha256(inbox)}:${today()}`;
   const used = Number((await kv.get(key)) ?? "0");
   if (used >= MAILS_PER_DAY) return false;
   try {
