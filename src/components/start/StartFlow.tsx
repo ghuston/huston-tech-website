@@ -189,6 +189,8 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     const answer = key || token ? await api.send(key, { version: startQuestions.version, answers, who, ...(token ? { turnstileToken: token } : {}) }) : null;
     if (!key) resetTurnstile();
     setBusy(false);
+    // A link that no longer opens gets the same way out it gets on a save: the banner's "Start again".
+    if (answer && !answer.ok && answer.status === 401) return setNotice("dead");
     if (!answer?.ok) return setFailure(answer?.message ?? startUi.review.failed);
     change({ sent: [...current.current.sent, new Date().toISOString()], filesOffered: answer.filesOffered, dirty: false });
     go("thanks");

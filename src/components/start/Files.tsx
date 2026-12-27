@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { startUi } from "@/content/start";
 import { START_FILE_LIMITS, type StartFile } from "@/lib/start-types";
+import { beforeAddress } from "./answers";
 import * as api from "./api";
 import { Button, LinkButton } from "./ui";
 
@@ -131,7 +132,7 @@ export function FilesOffer({
               <span className="shrink-0 text-small text-ink-2">{size(item.bytes)}</span>
             </div>
             <p className={`mt-1 pl-10 text-small ${item.state === "refused" ? "text-rust" : "text-ink-2"}`}>
-              {item.state === "added" ? words.added : item.state === "sending" ? words.sending : item.note}{" "}
+              {item.state === "added" ? words.added : item.state === "sending" ? words.sending : beforeAddress(item.note ?? "", email)}{" "}
               {item.state === "refused" && email ? <Email address={email} /> : null}
             </p>
           </li>

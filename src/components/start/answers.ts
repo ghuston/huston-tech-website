@@ -59,6 +59,9 @@ export const unusableBoxes = (who: StartWho): (keyof StartWho)[] => whoProblems(
 export const missingNeeded = (who: StartWho, answers: StartAnswers): string[] =>
   neededMissing(cleanWho(who), cleanAnswers(startQuestions, answers), startQuestions);
 
+/** A refusal's line without the address it ends on, since the screen adds the address as a link. */
+export const beforeAddress = (note: string, address: string): string => (address ? note.replace(address, "").trim() : note);
+
 const labelOf = (options: readonly { id: string; label: string }[], id: string): string => options.find((o) => o.id === id)?.label ?? id;
 
 /** One follow value as words. */

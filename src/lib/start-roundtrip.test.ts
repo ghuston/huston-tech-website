@@ -2,7 +2,7 @@
 // come through the Worker's cleaner unchanged, and the screens must judge "needed" by the Worker's own rules.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { asRows, followShown, isAnswered, missingNeeded, summary, unusableBoxes } from "../components/start/answers.ts";
+import { asRows, beforeAddress, followShown, isAnswered, missingNeeded, summary, unusableBoxes } from "../components/start/answers.ts";
 import { startQuestions } from "../content/start.ts";
 import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "./start-answers.ts";
 import type { StartAnswer, StartAnswers, StartFollow, StartScreen, StartWho } from "./start-types.ts";
@@ -115,4 +115,11 @@ test("what the screens say is missing is what the Worker says is missing", () =>
     assert.deepStrictEqual(missingNeeded(WHO, answers), neededMissing(WHO, cleanAnswers(startQuestions, answers), startQuestions));
   }
   assert.deepStrictEqual(missingNeeded({ ...WHO, email: "x" }, {}), ["email", "what"]);
+});
+
+test("a refusal that names the address is shown with the address once, as the link", () => {
+  const address = "grant@hustonlogic.com";
+  assert.equal(beforeAddress(`I can't take that kind of file here. Email it to me instead. ${address}`, address), "I can't take that kind of file here. Email it to me instead.");
+  assert.equal(beforeAddress("That file didn't arrive. Try it again.", address), "That file didn't arrive. Try it again.");
+  assert.equal(beforeAddress("That file didn't arrive.", ""), "That file didn't arrive.");
 });
