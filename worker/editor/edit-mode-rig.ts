@@ -93,6 +93,12 @@ function offeredFields(body: unknown): { id: string; label: string; current: unk
   return blocks.flatMap((block) => (isRecord(block) && Array.isArray(block.fields) ? block.fields : [])).filter(isRecord).map((field) => ({ id: String(field.id), label: String(field.label), current: field.current }));
 }
 
+/** A field as an ask (`current`) or a plan's outline (`words`, cut when they are long) offers it. */
+interface OfferedField { label?: unknown; current?: unknown; words?: unknown }
+const holds = (field: OfferedField, words: string): boolean => {
+  const now = String(field.current ?? field.words ?? "");
+  return now === words || (now.length >= 20 && words.startsWith(now));
+};
 /** What this fake AI writes into the headline: once written, the headline is found by these words. */
 const NEW_HEADLINES = ["A shorter headline", "A new headline", "Closed on the days you named", "Closed December 24 and 25", "A fresh second line"];
 /**
@@ -100,10 +106,10 @@ const NEW_HEADLINES = ["A shorter headline", "A new headline", "Closed on the da
  * above. Its owner may take out, move or hide any section of Home, so its place and its label are not fixed. With neither, the field
  * labelled "Headline" (the library hero's), then a first line such as "Headline, line 1". -1 when there is none.
  */
-function headlineIndex(fields: { label?: unknown; current?: unknown }[], words: string | undefined): number {
-  const tries: ((field: { label?: unknown; current?: unknown }) => boolean)[] = [
-    (field) => words !== undefined && field.current === words,
-    (field) => words !== undefined && NEW_HEADLINES.includes(String(field.current)),
+function headlineIndex(fields: OfferedField[], words: string | undefined): number {
+  const tries: ((field: OfferedField) => boolean)[] = [
+    (field) => words !== undefined && holds(field, words),
+    (field) => words !== undefined && NEW_HEADLINES.includes(String(field.current ?? field.words)),
     (field) => field.label === "Headline",
     (field) => String(field.label).startsWith("Headline,"),
   ];
@@ -157,7 +163,8 @@ function planReply(body: unknown, words: string | undefined): Response {
   const outline: unknown = JSON.parse(/<site_outline>(.*?)<\/site_outline>/s.exec(user)?.[1] ?? "{}");
   const pages = isRecord(outline) && Array.isArray(outline.pages) ? outline.pages.filter(isRecord) : [];
   const home = pages.find((page) => page.page === "/") ?? pages[0] ?? {};
-  const sections = Array.isArray(home.sections) ? home.sections.filter(isRecord) : [];
+  // A hidden section is offered to the AI too, but its words are not on the page for a spec to see.
+  const sections = Array.isArray(home.sections) ? home.sections.filter(isRecord).filter((section) => section.hidden !== true) : [];
   const fields = sections.flatMap((section) => (Array.isArray(section.fields) ? section.fields.filter(isRecord) : [])).filter((field) => field.kind === "text");
   const none = { field: null, text: null, upload: null, section: null, after: null, to: null, type: null, variant: null, list: null, item: null, name: null, title: null, description: null, menu: null, kind: null, start: null, place: null, role: null, url: null, body: null };
   const step = (action: string, extra: Record<string, unknown>) => ({ action, page: "/", ...none, ...extra });

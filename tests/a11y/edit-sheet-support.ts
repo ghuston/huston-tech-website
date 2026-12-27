@@ -244,7 +244,7 @@ export function firstTextOf(block: string, optional = false): TappableText {
   return tappable(block, `/${found[0]}`, found[1]);
 }
 
-const homeFile: { menu?: { label?: string }; title?: string; blocks?: { type?: unknown; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+const homeFile: { menu?: { label?: string }; title?: string; blocks?: { type?: unknown; hidden?: boolean; content?: Record<string, unknown> }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const homeFirst = homeFile.blocks?.[0]?.type;
 if (typeof homeFirst !== "string") throw new Error("src/content/pages/home.json has no first block.");
 /**
@@ -267,7 +267,7 @@ const otherPagesText: string = readdirSync("src/content/pages")
 const sharedWords = (words: unknown): boolean => typeof words === "string" && otherPagesText.includes(JSON.stringify(words));
 export const HEADLINE_AT: number = (() => {
   const index = (homeFile.blocks ?? []).findIndex(
-    (block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false && !sharedWords(block.content?.[name])),
+    (block) => typeof block.type === "string" && block.hidden !== true && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false && !sharedWords(block.content?.[name])),
   );
   return index >= 0 ? index : 0;
 })();
@@ -302,7 +302,7 @@ export const HEADLINE_WORDS: string = HEADLINE_RAW.replace(/\[\[|\]\]/g, "");
  * on this site the first one (the editor videos' heading) is shared with Websites, so the headline above is a later one.
  */
 const SAMPLE_AT: number = (() => {
-  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
+  const index = (homeFile.blocks ?? []).findIndex((block) => typeof block.type === "string" && block.hidden !== true && textFieldsOf(block.type).some(([name, f]) => HEADING_NAME.test(name) && f.required !== false));
   return index >= 0 ? index : HEADLINE_AT;
 })();
 const sampleBlock = String(homeFile.blocks?.[SAMPLE_AT]?.type);
@@ -330,7 +330,7 @@ export const HEADLINE_BLOCK_TITLE: string = registry.find((d) => d.type === head
 /** An optional line the Home page actually shows (the template's hero introduction): the first optional text field that has words in home.json; null when Home has none. */
 export const OPTIONAL_LINE: TappableText | null = (() => {
   for (const block of homeFile.blocks ?? []) {
-    if (typeof block.type !== "string") continue;
+    if (typeof block.type !== "string" || block.hidden === true) continue;
     const field = textFieldsOf(block.type).find(([name, f]) => f.required === false && typeof block.content?.[name] === "string" && block.content[name] !== "");
     if (field) return tappable(block.type, `/${field[0]}`, field[1]);
   }
@@ -339,19 +339,24 @@ export const OPTIONAL_LINE: TappableText | null = (() => {
 
 /**
  * The next thing on Home with words of its own: the first later section's first required text field (the template's highlights
- * heading), skipping one whose words another page repeats (the specs change it as words that stand in one place).
+ * heading), skipping one whose words another page repeats (the specs change it as words that stand in one place), and one that is
+ * hidden. One a link leads to is the last choice (the specs take it out, which the editor refuses while a link needs it).
  */
-const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string; content?: Record<string, unknown> }[];
-const secondBlock = homeBlocks.find((b, i) => {
-  if (i === 0 || i === HEADLINE_AT) return false;
+const homeBlocks = (homeFile.blocks ?? []) as { type: string; variant?: string; anchor?: string; hidden?: boolean; content?: Record<string, unknown> }[];
+const linkedTo = (anchor: string | undefined): boolean => anchor !== undefined && `${JSON.stringify(homeFile)}${otherPagesText}`.includes(`"/#${anchor}"`);
+const seconds = homeBlocks.filter((b, i) => {
+  if (i === 0 || i === HEADLINE_AT || b.hidden === true) return false;
   const first = textFieldsOf(b.type).find(([, f]) => f.required !== false);
   return !!first && !sharedWords(b.content?.[first[0]]);
 });
+const secondBlock = seconds.find((b) => !linkedTo(b.anchor)) ?? seconds[0];
 if (!secondBlock) throw new Error("src/content/pages/home.json needs a second section with a required text field for the specs to tap.");
 export const SECOND_TEXT: TappableText = firstTextOf(secondBlock.type);
 export const SECOND_LABEL = SECOND_TEXT.label;
-/** The type of Home's last section (the template's closing call to action). */
-export const HOME_LAST: string = String(homeBlocks[homeBlocks.length - 1]?.type);
+/** A link leads to it, so the signed-in editor refuses to take it out: there is then no part to take out in the specs that do. */
+export const SECOND_LINKED: boolean = linkedTo(secondBlock.anchor);
+/** The type of the last section Home shows (the template's closing call to action). */
+export const HOME_LAST: string = String(homeBlocks.filter((b) => b.hidden !== true).at(-1)?.type);
 /** Where that section sits on Home (0 is the top one), and its title as the sheet names it. */
 export const SECOND_INDEX = homeBlocks.indexOf(secondBlock);
 /** How the editor names a Home section: its own heading in quotes, cut at 40 letters. */
@@ -372,7 +377,7 @@ export const asText = (words: string): string => words.replace(/[.*+?^${}()|[\]\
 /** How the sheet names a design: the variant's name in words (the Design screen's own rule). */
 export const designName = (variant: string): string => variant.charAt(0).toUpperCase() + variant.slice(1).replace(/-/g, " ");
 /** A Home section (after the first) that lists two or more designs and has words to tap; null when this site's Home has none. */
-const variedBlock = homeBlocks.slice(1).find((b) => (registry.find((d) => d.type === b.type)?.variants.length ?? 0) >= 2 && textFieldsOf(b.type).some(([, f]) => f.required !== false));
+const variedBlock = homeBlocks.slice(1).find((b) => b.hidden !== true && (registry.find((d) => d.type === b.type)?.variants.length ?? 0) >= 2 && textFieldsOf(b.type).some(([, f]) => f.required !== false));
 export const DESIGNED: { text: TappableText; now: string; others: string[] } | null = variedBlock
   ? (() => {
       const names = (registry.find((d) => d.type === variedBlock.type)?.variants ?? []).map((v) => v.name);
@@ -845,7 +850,7 @@ export async function comesIntoSight(page: Page, things: Locator, edge: Locator,
 }
 /** A page of the demo or the rig with one part made taller than the screen, scrolled so that its top is well above it. */
 export async function midwayDownATallPart(page: Page): Promise<void> {
-  await page.locator("[data-hl-page] > [data-hl-b]").nth(1).evaluate((n) => {
+  await page.locator("[data-hl-page] > [data-hl-b]:not([data-hl-gone])").nth(1).evaluate((n) => {
     (n as HTMLElement).style.minHeight = "2000px";
     window.scrollBy({ top: n.getBoundingClientRect().top + 700, behavior: "instant" });
   });

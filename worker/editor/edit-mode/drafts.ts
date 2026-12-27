@@ -1,7 +1,7 @@
 // Edit mode's drafts (design E5 and E6): the owner's unpublished edits, kept in KV between taps and devices. A draft is a
 // list of edits, never a proposal: each save runs the editor's own build (the same operations, validator and change list as
 // the chat tools) and stores nothing but the draft. Review stores an ordinary proposal; publishing goes through the editor.
-import { ACTION_STYLES, IMAGE_FOCUS, PAGE_PATH_RE, type AnyBlockDefinition, type BodyPart } from "../../../src/blocks/schema.ts";
+import { ACTION_STYLES, IMAGE_FOCUS, PAGE_PATH_RE, type AnyBlockDefinition, type BodyPart, fileForPath } from "../../../src/blocks/schema.ts";
 import { CONTACT_PATH } from "../../../src/blocks/schema.ts";
 import { MENU_LABEL_MAX, validateFields } from "../../../src/blocks/validate.ts";
 import { aiFacts, aiVoice } from "../../../src/edit-mode/ai-context.ts";
@@ -837,11 +837,32 @@ export interface DraftMethods {
 const NO_DRAFT = "There are no unpublished changes to review.";
 
 const fail = <T>(text: string, data: T): ToolResult<T> => ({ text, data, isError: true });
+/** The build's sentence for a link whose section is gone (src/blocks/validate.ts), with the page file, item or settings that hold the link in front. */
+const DEAD_ANCHOR = /^(.+?)(?:, block |: ").* but that page has no section with that anchor\.$/;
+
+/**
+ * What the owner reads when all that is wrong is links to a part that would not be there, whatever the change was (the part taken out, a
+ * link put back): which pages hold them, by the names the owner knows. `pages` is those names by page file. A link that is on no page of
+ * theirs (the thanks page's, a post's) is for Huston Logic. Null for any other reason.
+ */
+function deadLinks(problems: readonly string[], pages: ReadonlyMap<string, string>): string | null {
+  const holders = problems.map((problem) => DEAD_ANCHOR.exec(problem)?.[1]);
+  if (holders.length === 0 || holders.includes(undefined)) return null;
+  const names = [...new Set(holders.map((file) => pages.get(file ?? "")))];
+  const many = holders.length > 1;
+  if (names.includes(undefined)) return `This would leave ${many ? "links" : "a link"} on your site leading nowhere. Send this to Huston Logic.`;
+  const said = names.map((name) => `\u201c${name}\u201d`);
+  const where = said.length === 1 ? `the page ${said[0]}` : `the pages ${said.slice(0, -1).join(", ")} and ${said[said.length - 1]}`;
+  return `This would leave ${many ? "links" : "a link"} on ${where} leading nowhere. Change ${many ? "those links" : "that link"} first.`;
+}
+
 /** A refusal by the site's own checks as the one line an owner can act on; any other refusal already speaks to the owner. The log holds no words of theirs. */
-function ownerProblems(outcome: { problems: string[]; rules?: true }): string[] {
+function ownerProblems(outcome: { problems: string[]; rules?: true }, snapshot: Snapshot, newPages: Draft["pages"]): string[] {
   if (outcome.rules !== true) return outcome.problems;
   log("editor_draft_refused", { count: outcome.problems.length });
-  return [UNFIT];
+  const names = new Map(listPages(snapshot.pages.values()).map((page) => [snapshot.fileOf.get(page.path) ?? fileForPath(page.path), page.name]));
+  for (const [path, page] of Object.entries(newPages)) names.set(fileForPath(path), page.name);
+  return [deadLinks(outcome.problems, names) ?? UNFIT];
 }
 const problemsOf = (problems: string[]): ToolResult<{ problems: string[] }> => fail(problems.join("\n"), { problems });
 
@@ -2151,7 +2172,7 @@ function build(deps: DraftDeps): Built {
     // The stored draft is read again only when the total is past the limit, to see whether this change is what adds a file.
     if (files.size > NEW_FILES_PER_PUBLISH && overFiles(draftFiles(snapshot, await load(owner)), files)) return [FILES_FULL];
     const outcome = await deps.build(summaryFor(content), operations, owner, snapshot);
-    return outcome.ok ? null : detail ? outcome.problems : ownerProblems(outcome);
+    return outcome.ok ? null : detail ? outcome.problems : ownerProblems(outcome, snapshot, content.pages);
   }
 
   /** What the owner-worded rules read: the site with the draft on it. The upload inbox is read only for a photo that comes from it. */
@@ -3695,7 +3716,7 @@ function build(deps: DraftDeps): Built {
         let done: { text: string; proposal: string; changeList: string; preview?: ReviewPreview } | undefined;
         try {
           const outcome = await deps.build(summary, operations, owner, snapshot);
-          if (!outcome.ok) return problemsOf(ownerProblems(outcome));
+          if (!outcome.ok) return problemsOf(ownerProblems(outcome, snapshot, draft.pages));
           const stored = await outcome.store(brand ? { preview: true } : {});
           const data = isObject(stored.data) ? stored.data : {};
           if (stored.isError || typeof data.proposal_id !== "string" || typeof data.change_list !== "string") return fail(stored.text, null);

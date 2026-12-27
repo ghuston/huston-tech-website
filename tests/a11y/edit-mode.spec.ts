@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { registry } from "../../src/blocks/definitions";
 import { sampleShowcaseDefinitions, showcaseDefinitions } from "../../src/blocks/showcase-list";
@@ -25,6 +26,14 @@ function showcaseContents(definitions: readonly AnyBlockDefinition[] = showcaseD
   const list: { type: string; content: Record<string, unknown> }[] = [{ type: "hero", content: { title: showcase.title, intro: showcase.intro } }];
   for (const def of definitions) for (const variant of def.variants) list.push({ type: def.type, content: exampleFor(def, variant.name, seen) });
   return list;
+}
+
+/** A case study's quote heading stands over a client's review, and goes with it when the owner takes that review out. */
+function quoteIsOut(entry: { type: string; content: Record<string, unknown> }, pointer: string): boolean {
+  const at = /^\/studies\/(\d+)\/quoteHeading$/.exec(pointer)?.[1];
+  if (entry.type !== "case-studies" || at === undefined) return false;
+  const id = String(valueAt(entry.content, `/studies/${at}/testimonialId`)).toLowerCase();
+  return (JSON.parse(readFileSync(`src/content/collections/testimonials/${id}.json`, "utf8")) as { status: string }).status !== "live";
 }
 
 test.describe("Edit mode on the home page", () => {
@@ -221,7 +230,7 @@ for (const [path, definitions] of [["/blocks", showcaseDefinitions], ["/blocks/s
     // An optional day the example leaves out is offered (it can be given), with nothing on the page to mark.
     const expected = editableFields(def.fields, entry.content).filter((f) => f.kind !== "date" || valueAt(entry.content, f.pointer) !== undefined).map((f) => f.pointer);
     const marked = found[String(index)] ?? [];
-    const missing = expected.filter((p) => !marked.includes(p) && !((entry.type === "post-index" || entry.type === "event-list") && p === "/emptyText") && !(entry.type === "contact-form" && p === "/buttonLabel"));
+    const missing = expected.filter((p) => !marked.includes(p) && !((entry.type === "post-index" || entry.type === "event-list") && p === "/emptyText") && !(entry.type === "contact-form" && p === "/buttonLabel") && !quoteIsOut(entry, p));
     const extra = marked.filter((p) => !expected.includes(p));
     if (missing.length > 0 || extra.length > 0) problems.push(`block ${index} (${entry.type}): ${missing.length ? `not marked: ${missing.join(", ")}` : ""}${extra.length ? ` marked but not listed: ${extra.join(", ")}` : ""}`);
   });
