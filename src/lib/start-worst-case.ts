@@ -26,7 +26,7 @@ export function worstAnswers(questions: StartQuestions): StartAnswers {
     else if (screen.kind === "verdict") out[screen.id] = "meh";
     else if (screen.kind === "choice") out[screen.id] = { pick: longest(screen.options), more: followAll(screen.follows) };
     else if (screen.kind === "chips")
-      out[screen.id] = { picks: screen.options.slice(0, screen.max ?? screen.options.length).map((o) => o.id), own: filler(START_CAPS.own).replace(/\n/g, " "), more: followAll(screen.follows) };
+      out[screen.id] = { picks: screen.options.slice(0, screen.max ? screen.max - 1 : screen.options.length).map((o) => o.id), own: filler(START_CAPS.own).replace(/\n/g, " "), more: followAll(screen.follows) };
     else if (screen.kind === "swatches") out[screen.id] = { picks: screen.moods.map((o) => o.id), more: followAll(screen.follows) };
     else if (screen.kind === "sites")
       out[screen.id] = Object.fromEntries(

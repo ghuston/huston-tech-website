@@ -52,7 +52,7 @@ describe("cleanAnswers", () => {
       do: "I fix roofs.",
       short: "Hi",
       site: { pick: "yes", more: { url: "example.com", bugs: ["slow"] } },
-      words: { picks: ["a", "b"], own: "salty" },
+      words: { picks: ["a"], own: "salty" },
       pair: "either",
       verdict: "love",
       picks: "cafe",
@@ -75,16 +75,22 @@ describe("cleanAnswers", () => {
       list: [{ url: x }, { url: "b" }, { url: "c" }],
       facts: { fields: { phone: x, when: x } },
     });
-    const at = (...path: string[]): { length: number } => path.reduce<unknown>((v, k) => (v as Record<string, unknown>)[k], out) as { length: number };
+    const at = (...path: string[]): { length: number; own?: string } => path.reduce<unknown>((v, k) => (v as Record<string, unknown>)[k], out) as { length: number; own?: string };
     assert.equal(at("do").length, 1200);
     assert.equal(at("short").length, 300);
     assert.equal(at("site", "more", "url").length, 300);
     assert.deepEqual(at("words", "picks"), ["a", "b"]);
-    assert.equal(at("words", "own").length, 40);
+    assert.equal(at("words").own, undefined);
+    assert.equal((cleanAnswers(questions, { words: { own: x } }).words as { own: string }).own.length, 40);
     assert.equal(at("sites", "apple", "note").length, 240);
     assert.equal(at("list").length, 2);
     assert.equal(at("facts", "fields", "phone").length, 300);
     assert.equal(at("facts", "fields", "when").length, 40);
+  });
+
+  test("their own word takes one of the places: with every place picked, the word is the one dropped", () => {
+    assert.deepEqual(cleanAnswers(questions, { words: { picks: ["a", "b"], own: "salty" } }), { words: { picks: ["a", "b"] } });
+    assert.deepEqual(cleanAnswers(questions, { words: { picks: ["a"], own: "salty" } }), { words: { picks: ["a"], own: "salty" } });
   });
 
   test("cleans control characters and odd line breaks, and limits how many line breaks a long answer keeps", () => {

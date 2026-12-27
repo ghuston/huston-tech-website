@@ -101,6 +101,9 @@ test("an own word at the limit survives: the screen gives it one of the places",
   assert.ok(feel.kind === "chips" && feel.max === 5);
   const four = { picks: feel.options.slice(0, 4).map((o) => o.id), own: "Homely" };
   assert.deepStrictEqual(clean("feel", four), four);
+  // A hand-made request cannot keep more than the screen allows: the word is the one dropped.
+  const five = feel.options.slice(0, 5).map((o) => o.id);
+  assert.deepStrictEqual(clean("feel", { picks: five, own: "Homely" }), { picks: five });
 });
 
 test("the screens refuse the same welcome boxes the Worker does", () => {

@@ -95,7 +95,8 @@ function cleanOne(screen: StartScreen, raw: unknown): StartAnswer | undefined {
         if (picks.length > 0) out.picks = picks;
         if (screen.kind === "chips" && screen.ownWord !== undefined) {
           const word = line(given.own, START_CAPS.own);
-          if (word) out.own = word;
+          // Their own word takes one of the places in "pick up to N": with every place picked, the word is dropped.
+          if (word && picks.length < (screen.max ?? Infinity)) out.own = word;
         }
       }
       const more = follows(screen.follows, given.more);
