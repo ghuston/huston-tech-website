@@ -13,6 +13,7 @@ import { editorActive, isEditorPath, missingBindings } from "./editor/gate.ts";
 import { plainText } from "./http.ts";
 import { handleMcp } from "./editor/mcp.ts";
 import { handleOwner } from "./editor/owner-routes.ts";
+import { handleStartOwner, isStartOwnerPath } from "./site-start-owner.ts";
 import { comesDownOnItsOwn } from "./timed.ts";
 
 type ProviderEnv = EditorEnv & { OAUTH_PROVIDER?: OAuthHelpers };
@@ -125,6 +126,8 @@ export default {
     // The owner's guide and notes are files in the build, served only through the signed-in /owner/guide and /owner/notes routes.
     if (url.pathname.startsWith("/_owner/")) return notFound();
     if (!editorActive(workerConfig, env, url) || !isEditorPath(url.pathname)) return notFound();
+    // This site's own owner page, behind the same sign-in: the questionnaire's files (worker/site-start-owner.ts).
+    if (isStartOwnerPath(url.pathname)) return handleStartOwner(request, env, url);
     return handleEditor(request, env, ctx, url);
   },
   // The 15-minute timer, only while wrangler.jsonc has a cron (timed.rebuild, or a payments setting): the template's Worker runs it.
