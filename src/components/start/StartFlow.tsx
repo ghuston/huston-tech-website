@@ -184,7 +184,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     if (missing().length > 0) return setShowMissing(true);
     setBusy(true);
     setFailure("");
-    const { key, who, answers } = current.current;
+    const { key, who, answers, updatedAt } = current.current;
     const token = key ? null : await getToken();
     const answer = key || token ? await api.send(key, { version: startQuestions.version, answers, who, ...(token ? { turnstileToken: token } : {}) }) : null;
     if (!key) resetTurnstile();
@@ -192,7 +192,9 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     // A link that no longer opens gets the same way out it gets on a save: the banner's "Start again".
     if (answer && !answer.ok && answer.status === 401) return setNotice("dead");
     if (!answer?.ok) return setFailure(answer?.message ?? startUi.review.failed);
-    change({ sent: [...current.current.sent, new Date().toISOString()], filesOffered: answer.filesOffered, dirty: false });
+    // Anything typed while the Send was on its way has not been sent, and stays to be saved.
+    const unchanged = current.current.updatedAt === updatedAt;
+    change({ sent: [...current.current.sent, new Date().toISOString()], filesOffered: answer.filesOffered, ...(unchanged ? { dirty: false } : {}) });
     go("thanks");
   }
 

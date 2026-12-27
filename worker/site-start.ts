@@ -25,7 +25,7 @@ import type { StartEnv } from "./site-start-env.ts";
 import { addFile, filesDone, listFiles } from "./site-start-files.ts";
 import { fail, json } from "./site-start-http.ts";
 import { FROM, linkEmail, sendNote, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
-import { looksLikeKey, newKey, readEntry, sha256, takeMailSlot, writeEntry, type Entry } from "./site-start-store.ts";
+import { looksLikeKey, markSent, newKey, readEntry, sha256, takeMailSlot, writeEntry, type Entry, type StoredEntry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
 import { verifyTurnstile } from "./turnstile.ts";
 
@@ -141,7 +141,7 @@ async function begin(ctx: Context): Promise<Response> {
   }
   const key = newKey();
   const now = new Date().toISOString();
-  const entry: Entry = { v: 1, ...who, version: questions.version, answers: {}, createdAt: now, updatedAt: now, sent: [], files: [], reported: [] };
+  const entry: StoredEntry = { v: 1, ...who, version: questions.version, answers: {}, createdAt: now, updatedAt: now };
   if (!(await writeEntry(kv, await sha256(key), entry))) return fail("broken");
 
   let emailed = false;
@@ -173,7 +173,7 @@ async function view(ctx: Context): Promise<Response> {
   const found = await keyed(ctx);
   if (found instanceof Response) return found;
   const { entry, hash } = found;
-  const files = ctx.env.UPLOADS ? await listFiles(ctx.env.UPLOADS, hash) : entry.files;
+  const files = ctx.env.UPLOADS ? await listFiles(ctx.env.UPLOADS, hash) : [];
   const who: StartWho = { business: entry.business, firstName: entry.firstName, email: entry.email };
   return json(200, { ok: true, who, version: entry.version, answers: entry.answers, updatedAt: entry.updatedAt, sent: entry.sent, files } satisfies StartEntryAnswer);
 }
@@ -220,7 +220,7 @@ async function send(ctx: Context): Promise<Response> {
     if (refused) return refused;
   }
 
-  const files = found && env.UPLOADS ? await listFiles(env.UPLOADS, found.hash) : (found?.entry.files ?? []);
+  const files = found && env.UPLOADS ? await listFiles(env.UPLOADS, found.hash) : [];
   const brief = buildBrief(who, answers, questions, files);
   const event = found && found.entry.sent.length > 0 ? "Updated" : "Submitted";
   const at = new Date().toISOString();
@@ -241,8 +241,9 @@ async function send(ctx: Context): Promise<Response> {
 
   let stored = false;
   if (found) {
-    const next: Entry = { ...found.entry, ...who, version: answered, answers, files, updatedAt: at, sent: [...found.entry.sent, at] };
-    stored = await writeEntry(found.kv, found.hash, next, { retry: true });
+    // The mark first: it is what lets files in.
+    stored = await markSent(found.kv, found.hash, at);
+    await writeEntry(found.kv, found.hash, { ...found.entry, ...who, version: answered, answers, updatedAt: at }, { retry: true });
   }
   // Files are offered only where there is a bucket and the entry says it was sent, since the file route checks that.
   return json(200, { ok: true, event, filesOffered: stored && Boolean(env.UPLOADS) } satisfies StartSendAnswer);

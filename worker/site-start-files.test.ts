@@ -197,3 +197,32 @@ describe("files-done", () => {
     assert.match(world.rows()[0].row[7], /Files added so far:\n"logo\.png"/);
   });
 });
+
+describe("a save and a send that overlap", () => {
+  test("a save that read before the send and writes after it loses nothing the send wrote", async () => {
+    key = (await json(await send(call("/api/start/begin", { body: { ...WHO, turnstileToken: "t" } })))).key;
+    // Hold the save's own write until the send has answered.
+    const put = world.kv.put.bind(world.kv);
+    let release = () => {};
+    let reached = () => {};
+    const atWrite = new Promise<void>((resolve) => (reached = resolve));
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let held = false;
+    world.kv.put = async (...args) => {
+      if (!held) {
+        held = true;
+        reached();
+        await gate;
+      }
+      return put(...args);
+    };
+    const saving = send(call("/api/start/save", { key, body: { version: 3, answers: { do: "Old" } } }));
+    await atWrite;
+    assert.equal((await send(call("/api/start/send", { key, body: { version: 3, answers: { do: "Roofs" }, who: WHO } }))).status, 200);
+    release();
+    assert.equal((await saving).status, 200);
+
+    assert.equal((await json(await send(call("/api/start/entry", { method: "GET", key })))).sent.length, 1);
+    assert.equal((await upload(PNG)).status, 200);
+  });
+});

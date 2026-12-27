@@ -9,7 +9,7 @@ import { readBytes } from "./read-body.ts";
 import type { StartEnv } from "./site-start-env.ts";
 import { fail, json } from "./site-start-http.ts";
 import { filesNote, FROM, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
-import { countFile, filesToday, writeEntry, type Entry } from "./site-start-store.ts";
+import { countFile, filesToday, readEntry, writeEntry, writeReported, type Entry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
 import { detectKind } from "./uploads/kinds.ts";
 import { cleanLabel } from "./uploads/names.ts";
@@ -108,8 +108,10 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
     return fail("file_failed");
   }
   await countFile(kv, today);
-  // Renews the entry's 180 days. A failed write loses nothing: the bucket is the record.
-  await writeEntry(kv, hash, { ...entry, files: [...files, file], updatedAt: entry.updatedAt });
+  // Renews the entry's 180 days. Read again first: the upload took time, and a save may have landed. A failed write loses
+  // nothing, since the bucket is the record.
+  const fresh = await readEntry(kv, hash);
+  if (fresh) await writeEntry(kv, hash, fresh);
   return json(200, { ok: true, file } satisfies StartFileAnswer);
 }
 
@@ -133,6 +135,6 @@ export async function filesDone({ env, kv, bucket, hash, entry }: Stored, questi
     log("start_capture_failed");
     return fail("broken");
   }
-  await writeEntry(kv, hash, { ...entry, files, reported: files.map((file) => file.id) }, { retry: true });
+  await writeReported(kv, hash, files.map((file) => file.id));
   return json(200, { ok: true, reported: fresh.length } satisfies StartFilesDoneAnswer);
 }

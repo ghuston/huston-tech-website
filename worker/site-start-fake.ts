@@ -49,7 +49,9 @@ export class FakeKv {
   entry(): Loose {
     const found = [...this.data].filter(([key]) => /^intake:[0-9a-f]{64}$/.test(key));
     assert.equal(found.length, 1);
-    return JSON.parse(found[0][1].value) as Loose;
+    const [key, { value }] = found[0];
+    const mark = (name: string): string[] => JSON.parse(this.data.get(key.replace("intake:", `intake:${name}:`))?.value ?? "[]") as string[];
+    return { ...(JSON.parse(value) as Loose), sent: mark("sent"), reported: mark("reported") };
   }
 }
 
