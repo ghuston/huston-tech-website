@@ -2,11 +2,11 @@
 import { useRef, useState } from "react";
 import { startUi } from "@/content/start";
 import { START_FILE_LIMITS, type StartFile } from "@/lib/start-types";
-import { beforeAddress } from "./answers";
+import { beforeAddress, earlierFiles } from "./answers";
 import * as api from "./api";
 import { Button, LinkButton } from "./ui";
 
-type Item = { id: number; name: string; bytes: number; state: "sending" | "added" | "refused"; note?: string };
+type Item = { id: number; key: string; fileId?: string; name: string; bytes: number; state: "sending" | "added" | "refused"; note?: string };
 
 const size = (bytes: number): string => (bytes >= 1_000_000 ? `${(bytes / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`);
 
@@ -18,29 +18,67 @@ export function Email({ address, className = "" }: { address: string; className?
   );
 }
 
+/** What is being added in this visit. The flow holds it, so it outlives the screen that shows it. */
+export function useUploads(fileKey: string | null, onAdded: (file: StartFile) => void) {
+  const [all, setItems] = useState<Item[]>([]);
+  const [busy, setBusy] = useState(false);
+  /** True while files are in that Grant has not been told about. */
+  const [noteMissing, setNoteMissing] = useState(false);
+  const counter = useRef(0);
+  const sending = useRef(false);
+
+  async function add(list: readonly File[]) {
+    const key = fileKey;
+    if (!key || sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    let added = 0;
+    for (const file of list) {
+      const id = ++counter.current;
+      const tooBig = file.size > START_FILE_LIMITS.fileBytes;
+      setItems((now) => [...now, { id, key, name: file.name, bytes: file.size, state: tooBig ? "refused" : "sending", note: tooBig ? startUi.files.tooBig : undefined }]);
+      if (tooBig) continue;
+      const answer = await api.sendFile(key, file);
+      setItems((now) =>
+        now.map((item) =>
+          item.id !== id
+            ? item
+            : answer.ok
+              ? { ...item, state: "added", fileId: answer.file.id, name: answer.file.name }
+              : { ...item, state: "refused", note: answer.message ?? startUi.files.failed },
+        ),
+      );
+      if (answer.ok) {
+        added += 1;
+        onAdded(answer.file);
+      }
+    }
+    sending.current = false;
+    setBusy(false);
+    if (added === 0) return;
+    const note = await api.filesDoneUntilHeard(key, window);
+    if (note !== "left") setNoteMissing(note === "failed");
+  }
+
+  return { items: all.filter((item) => item.key === fileKey), busy, noteMissing, add };
+}
+
 export function FilesOffer({
   offered,
   fileKey,
   email,
   files,
-  onAdded,
-  noteMissing,
-  onNote,
+  uploads,
 }: {
   offered: boolean;
   fileKey: string | null;
   email: string;
   files: readonly StartFile[];
-  onAdded: (file: StartFile) => void;
-  /** True while files are in that Grant has not been told about. Kept by the flow, so it survives a change of screen. */
-  noteMissing: boolean;
-  onNote: (missing: boolean) => void;
+  uploads: ReturnType<typeof useUploads>;
 }) {
-  const [items, setItems] = useState<Item[]>([]);
   const [declined, setDeclined] = useState(false);
   const [reopened, setReopened] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const counter = useRef(0);
+  const { items, busy, noteMissing, add } = uploads;
   const words = startUi.files;
 
   if (!offered || !fileKey)
@@ -50,31 +88,7 @@ export function FilesOffer({
       </p>
     );
 
-  async function add(list: FileList) {
-    const key = fileKey as string;
-    setBusy(true);
-    let added = 0;
-    for (const file of Array.from(list)) {
-      const id = ++counter.current;
-      const tooBig = file.size > START_FILE_LIMITS.fileBytes;
-      setItems((all) => [...all, { id, name: file.name, bytes: file.size, state: tooBig ? "refused" : "sending", note: tooBig ? words.tooBig : undefined }]);
-      if (tooBig) continue;
-      const answer = await api.sendFile(key, file);
-      setItems((all) =>
-        all.map((item) => (item.id !== id ? item : answer.ok ? { ...item, state: "added" } : { ...item, state: "refused", note: answer.message ?? words.failed })),
-      );
-      if (answer.ok) {
-        added += 1;
-        onAdded(answer.file);
-      }
-    }
-    setBusy(false);
-    if (added === 0) return;
-    const note = await api.filesDoneUntilHeard(key, window);
-    if (note !== "left") onNote(note === "failed");
-  }
-
-  const earlier = files.filter((f) => !items.some((i) => i.name === f.name && i.state === "added"));
+  const earlier = earlierFiles(files, items);
 
   return (
     <div>
@@ -107,8 +121,9 @@ export function FilesOffer({
                 accept="image/jpeg,image/png,image/webp,image/heic,.heic,application/pdf"
                 className="sr-only"
                 onChange={(event) => {
-                  const list = event.target.files;
-                  if (list?.length) void add(list).then(() => (event.target.value = ""));
+                  const list = Array.from(event.target.files ?? []);
+                  event.target.value = "";
+                  if (list.length) void add(list);
                 }}
               />
             </label>
@@ -122,7 +137,7 @@ export function FilesOffer({
       )}
       <ul aria-label={words.listLabel} aria-live="polite" className="mt-4 space-y-2">
         {[
-          ...earlier.map((f, i): Item => ({ id: -1 - i, name: f.name, bytes: f.bytes, state: "added" })),
+          ...earlier.map((f, i): Item => ({ id: -1 - i, key: fileKey, name: f.name, bytes: f.bytes, state: "added" })),
           ...items,
         ].map((item) => (
           <li key={item.id} className="rounded-card border border-hairline bg-white px-4 py-3">

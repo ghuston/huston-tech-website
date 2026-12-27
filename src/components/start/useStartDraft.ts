@@ -59,7 +59,8 @@ export function useStartDraft(onDeadKey: () => void) {
       const answer = await api.save(now.key, { version: startQuestions.version, answers: now.answers, who: now.who });
       inflight.current = false;
       if (answer.ok) {
-        if (current.current.updatedAt === stamp) change({ dirty: false, updatedAt: answer.updatedAt });
+        const unchanged = current.current.updatedAt === stamp;
+        change({ base: answer.updatedAt, ...(unchanged ? { dirty: false, updatedAt: answer.updatedAt } : {}) });
         setStatus("saved");
       } else {
         setStatus("device");

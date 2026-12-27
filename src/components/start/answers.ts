@@ -41,7 +41,9 @@ export function isAnswered(screen: StartScreen, answers: StartAnswers): boolean 
     case "chips":
     case "swatches": {
       const c = asChoice(a);
-      return picked(a).length > 0 || filled(c.own) || Object.values(c.more ?? {}).some(filled);
+      // What was typed in a box its pick no longer shows is not an answer.
+      const picks = picked(a);
+      return picks.length > 0 || filled(c.own) || (screen.follows ?? []).some((f) => followShown(f, picks) && filled(c.more?.[f.id]));
     }
     case "sites":
       return Object.values(asSites(a)).some((s) => s.verdict || filled(s.reasons) || filled(s.note));
@@ -51,6 +53,10 @@ export function isAnswered(screen: StartScreen, answers: StartAnswers): boolean 
       return Object.values(asFields(a)).some(filled);
   }
 }
+
+/** The files from earlier visits: those not already listed as added just now. By id, since names repeat and get tidied. */
+export const earlierFiles = <F extends { id: string }>(files: readonly F[], items: readonly { fileId?: string }[]): F[] =>
+  files.filter((file) => !items.some((item) => item.fileId === file.id));
 
 /** The welcome boxes that cannot be used, judged as the Worker judges them. */
 export const unusableBoxes = (who: StartWho): (keyof StartWho)[] => whoProblems(cleanWho(who));

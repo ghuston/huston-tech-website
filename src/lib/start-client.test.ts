@@ -1,7 +1,11 @@
 // The browser's calls for one questionnaire (src/components/start/api.ts) go one at a time, so a Send never races a save.
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
+import { earlierFiles } from "../components/start/answers.ts";
 import { filesDone, filesDoneUntilHeard, readEntry, save, send, sendFile } from "../components/start/api.ts";
+import { emptyDraft, type Draft } from "../components/start/draft.ts";
+import type { StartAnswers } from "./start-types.ts";
+import { canReturnToReview, mergeEntry, seenAfterMove } from "../components/start/resume.ts";
 
 const KEY = "k".repeat(43);
 const BODY = { version: 1, answers: {} };
@@ -102,4 +106,47 @@ test("the tries stop when the page goes away", async () => {
     await new Promise(() => {});
   };
   assert.equal(await filesDoneUntilHeard(KEY, gone.page, leaving), "left");
+});
+
+// Resuming (src/components/start/resume.ts): which answers win never depends on two clocks agreeing.
+const entry = (updatedAt: string, what = "server") => ({ who: SEND.who, version: 1, answers: (what ? { what } : {}) as StartAnswers, updatedAt, sent: [] as string[], files: [] });
+const local = (patch: Partial<Draft>): Draft => ({ ...emptyDraft, key: KEY, begun: true, who: SEND.who, answers: { what: "device" }, at: "what", ...patch });
+const SERVER = "2027-01-01T10:00:00.000Z";
+const SLOW = "2027-01-01T09:58:00.000Z";
+const FAST = "2027-01-01T10:05:00.000Z";
+
+test("a draft with nothing unsaved takes the server's answers, whatever its clock says", () => {
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ updatedAt: FAST, base: "old" })).answers, { what: "server" });
+});
+
+test("unsaved answers win while the entry is still the one they were typed on, even with a slow clock", () => {
+  const merged = mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: SERVER, updatedAt: SLOW }));
+  assert.deepEqual([merged.answers, merged.dirty, merged.base], [{ what: "device" }, true, SERVER]);
+  // Begun here and never saved: an entry with no answers has nothing to lose.
+  assert.deepEqual(mergeEntry(entry(SERVER, ""), KEY, local({ dirty: true, updatedAt: SLOW })).answers, { what: "device" });
+});
+
+test("when both sides changed, the later stamp wins", () => {
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: "old", updatedAt: SLOW })).answers, { what: "server" });
+  assert.deepEqual(mergeEntry(entry(SERVER), KEY, local({ dirty: true, base: "old", updatedAt: FAST })).answers, { what: "device" });
+});
+
+test("the entry's sent list and files replace the draft's, and the step is kept", () => {
+  const merged = mergeEntry({ ...entry(SERVER), sent: [SERVER] }, KEY, local({ at: "story" }));
+  assert.deepEqual([merged.sent, merged.at, merged.filesOffered], [[SERVER], "story", true]);
+  assert.equal(mergeEntry({ ...entry(SERVER), sent: [SERVER] }, KEY, null).at, "review");
+});
+
+test("Back to review shows once the review has been seen, or after a send", () => {
+  assert.equal(canReturnToReview(local({})), false);
+  assert.equal(canReturnToReview(local({ sent: [SERVER] })), true);
+  assert.equal(seenAfterMove(local({ at: "review" }), "what"), true);
+  assert.equal(seenAfterMove(local({ at: "what" }), "review"), true);
+  assert.equal(seenAfterMove(local({ at: "what" }), "story"), false);
+  assert.equal(canReturnToReview(local({ seenReview: true })), true);
+});
+
+test("the earlier files are told apart by id, not by name", () => {
+  const files = [{ id: "a", name: "image.jpg" }, { id: "b", name: "image.jpg" }];
+  assert.deepEqual(earlierFiles(files, [{ fileId: "b" }, {}]), [files[0]]);
 });

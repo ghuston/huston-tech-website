@@ -11,6 +11,10 @@ export type Draft = {
   who: StartWho;
   answers: StartAnswers;
   updatedAt: string;
+  /** The server's `updatedAt` this draft was last based on; "" when it never has been. */
+  base: string;
+  /** True once the review has been on screen. */
+  seenReview: boolean;
   /** The step the client was on. */
   at: string;
   /** Changes the Worker has not taken yet. */
@@ -27,6 +31,8 @@ export const emptyDraft: Draft = {
   who: { business: "", firstName: "", email: "" },
   answers: {},
   updatedAt: "",
+  base: "",
+  seenReview: false,
   at: "welcome",
   dirty: false,
   sent: [],

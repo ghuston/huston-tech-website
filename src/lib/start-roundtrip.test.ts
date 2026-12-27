@@ -134,3 +134,8 @@ test("in the brief, a label that is a question takes no colon after its question
   assert.match(brief, /^Good or bad\? Bad$/m);
   assert.match(brief, /^What's happening then\?\n"/m);
 });
+
+test("a follow box left behind by an unticked pick counts for nothing on screen", () => {
+  const colors = startQuestions.screens.find((s) => s.id === "colors") as StartScreen;
+  assert.equal(isAnswered(colors, { colors: { picks: [], more: { brand: "navy" } } }), false);
+});

@@ -8,13 +8,14 @@ import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "r
 import { useTurnstile } from "@/components/hl/useTurnstile";
 import { providers } from "@/content/providers";
 import { startQuestions, startUi } from "@/content/start";
-import type { StartAnswer, StartEntryView, StartScreen, StartWho } from "@/lib/start-types";
+import type { StartAnswer, StartScreen, StartWho } from "@/lib/start-types";
 import { countOf, isAnswered, missingNeeded, resumeStep, screensOf, stepIndex, steps, type Step } from "./answers";
 import * as api from "./api";
 import { ChapterMark } from "./art/ChapterMark";
 import { emptyDraft, keyFromHash, loadDraft, showKeyInAddress, type Draft } from "./draft";
-import { FilesOffer } from "./Files";
+import { FilesOffer, useUploads } from "./Files";
 import { ChapterList, Progress } from "./Progress";
+import { canReturnToReview, mergeEntry, seenAfterMove } from "./resume";
 import { Review } from "./Review";
 import { ScreenBody } from "./Screen";
 import { Button, LinkButton, Tag } from "./ui";
@@ -27,7 +28,6 @@ type Notice = "" | "noEmail" | "dead";
 /** How long a chosen card shows its tick before the next screen. */
 const ADVANCE_MS = 320;
 
-const knownStep = (id: string): boolean => stepIndex(id) >= 0;
 const BOTTOM_KINDS = new Set<StartScreen["kind"]>(["choice", "pair", "verdict", "picks"]);
 
 /** `badge` is the logo, drawn by the server page (it reads the brand files at build time). */
@@ -37,16 +37,16 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [needError, setNeedError] = useState(false);
-  const [sawReview, setSawReview] = useState(false);
   const [showMissing, setShowMissing] = useState(false);
   const [direction, setDirection] = useState<"on" | "back">("on");
   const [copied, setCopied] = useState(false);
-  const [noteMissing, setNoteMissing] = useState(false);
   const moved = useRef(false);
   const advance = useRef<number | undefined>(undefined);
   const { containerRef: turnstileRef, start: startTurnstile, getToken, reset: resetTurnstile } = useTurnstile(providers.turnstileSiteKey, "start");
 
   const { draft, current, status, setStatus, replace, change, edit, flush } = useStartDraft(() => setNotice("dead"));
+  // Held here, so moving between the thanks and review screens during an upload loses nothing.
+  const uploads = useUploads(draft.key, (file) => change({ files: [...current.current.files, file] }));
   const step: Step = (draft.begun ? steps[stepIndex(draft.at)] : undefined) ?? { id: "welcome" };
 
   const open = useCallback(
@@ -54,35 +54,21 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       const answer = await api.readEntry(key);
       const same = stored?.key === key ? stored : null;
       if (answer.ok) {
-        const entry: StartEntryView = answer;
-        const local = same && same.updatedAt > entry.updatedAt ? same : null;
-        const answers = local ? local.answers : entry.answers;
-        replace({
-          ...(same ?? emptyDraft),
-          key,
-          begun: true,
-          who: local ? local.who : entry.who,
-          answers,
-          updatedAt: local ? local.updatedAt : entry.updatedAt,
-          dirty: local !== null,
-          sent: entry.sent,
-          files: entry.files,
-          filesOffered: same && same.sent.length > 0 ? same.filesOffered : entry.sent.length > 0,
-          at: same?.begun && knownStep(same.at) ? same.at : entry.sent.length > 0 ? "review" : resumeStep(answers),
-        });
+        replace(mergeEntry(answer, key, same));
         showKeyInAddress(key);
         setPhase("ready");
         void flush();
       } else if (answer.status === 401 && stored?.key && stored.key !== key) {
         // A dead link must not cost this device the questionnaire it already holds.
         const own = await api.readEntry(stored.key);
-        replace(stored);
+        replace(own.ok ? mergeEntry(own, stored.key, stored) : stored);
         showKeyInAddress(stored.key);
         if (!own.ok) setStatus("device");
         setNotice("dead");
         setPhase("ready");
+        if (own.ok) void flush();
       } else if (answer.status === 401) {
-        replace({ ...(stored ?? emptyDraft), key: null, begun: false, sent: [], files: [], at: "welcome", dirty: true });
+        replace({ ...(stored ?? emptyDraft), key: null, begun: false, sent: [], files: [], base: "", seenReview: false, at: "welcome", dirty: true });
         showKeyInAddress(null);
         setNotice("dead");
         setPhase("ready");
@@ -95,7 +81,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
         setPhase("openFailed");
       }
     },
-    [flush, replace, setStatus],
+    [current, flush, replace, setStatus],
   );
 
   const resume = useCallback(() => {
@@ -139,8 +125,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       setNeedError(false);
       setFailure("");
       setShowMissing(false);
-      if (id === "review") setSawReview(true);
-      change({ at: id });
+      change({ at: id, seenReview: seenAfterMove(current.current, id) });
       void flush();
     },
     [change, flush],
@@ -165,7 +150,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     setBusy(false);
     if (!answer?.ok) return setFailure(answer?.message ?? startUi.welcome.errors.start);
     const had = Object.keys(current.current.answers).length > 0;
-    edit({ key: answer.key, begun: true, who: trimmed });
+    edit({ key: answer.key, begun: true, who: trimmed, base: "" });
     change({ dirty: had });
     showKeyInAddress(answer.key);
     setNotice(answer.key && !answer.emailed ? "noEmail" : "");
@@ -193,9 +178,16 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
     // A link that no longer opens gets the same way out it gets on a save: the banner's "Start again".
     if (answer && !answer.ok && answer.status === 401) return setNotice("dead");
     if (!answer?.ok) return setFailure(answer?.message ?? startUi.review.failed);
-    // Anything typed while the Send was on its way has not been sent, and stays to be saved.
+    // Anything typed while the Send was on its way has not been sent, and stays to be saved. So does everything when
+    // the Worker could not keep it (no stamp came back).
     const unchanged = current.current.updatedAt === updatedAt;
-    change({ sent: [...current.current.sent, new Date().toISOString()], filesOffered: answer.filesOffered, ...(unchanged ? { dirty: false } : {}) });
+    const stamp = answer.updatedAt;
+    change({
+      sent: [...current.current.sent, new Date().toISOString()],
+      filesOffered: answer.filesOffered,
+      ...(stamp ? { base: stamp } : {}),
+      ...(unchanged && (stamp || !key) ? { dirty: false, updatedAt: stamp || updatedAt } : {}),
+    });
     go("thanks");
   }
 
@@ -227,9 +219,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       fileKey={draft.key}
       email={email}
       files={draft.files}
-      onAdded={(file) => change({ files: [...current.current.files, file] })}
-      noteMissing={noteMissing}
-      onNote={setNoteMissing}
+      uploads={uploads}
     />
   );
 
@@ -322,7 +312,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
         <div className="px-5 pt-4 split:p-0">
           <Progress chapter={chapter} filled={position / list.length} question={count.question} questions={count.questions} run={run} status={statusWords} />
-          {sawReview ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
+          {canReturnToReview(draft) ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
         </div>
         <div key={step.id} className={`${body} px-5 pt-4 pb-5 split:px-0`}>
           {banner}
@@ -376,7 +366,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
       >
         <div className="px-5 pt-4 split:p-0">
           <Progress chapter={step.chapter} filled={1} question={count.questions} questions={count.questions} status={statusWords} />
-          {sawReview ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
+          {canReturnToReview(draft) ? <LinkButton onClick={() => go("review", "back")}>{startUi.toReview}</LinkButton> : null}
         </div>
         <div key={step.id} className="flex flex-1 flex-col items-center justify-center gap-7 px-5 py-8 text-center">
           <div className="size-40 rounded-pill bg-tint p-8 transition-transform duration-(--duration-enter) starting:-rotate-180 starting:scale-50">
