@@ -4,7 +4,20 @@
   "email": "grant@hustonlogic.com",
   "address": [],
   "hours": null,
-  "social": [{ "network": "linkedin", "url": "https://www.linkedin.com/in/granthuston/" }],
+  "social": [
+    {
+      "network": "linkedin",
+      "url": "https://www.linkedin.com/in/granthuston/"
+    }
+  ],
   "listings": [],
-  "staffedLocation": false
+  "staffedLocation": false,
+  "specialHours": [
+    {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "label": "New Year's Day",
+      "closed": true
+    }
+  ]
 }
