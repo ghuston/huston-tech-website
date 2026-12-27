@@ -1,0 +1,213 @@
+{
+  "status": "live",
+  "title": "How to show up when customers ask AI, not only Google",
+  "description": "More people ask AI which local business to call. What 2025 and 2026 research says about those answers, and what a small business can do about it this month.",
+  "date": "2026-12-20",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A customer used to type what they needed and the name of their town, then scroll through a list of links. More and more, they ask a question instead and get an answer back: a short paragraph, often with a few businesses named in it."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you're named, you're in the running. If you're not, you may never know the question was asked. Here is what the research says about those answers, and what I'd do about it this month."
+    },
+    {
+      "type": "photo",
+      "slot": "blog/asking-a-question",
+      "caption": "More people ask a question and read an answer, instead of scrolling a list."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "value": "45%",
+          "label": "of people used AI tools for local business recommendations, up from 6% a year earlier",
+          "source": "BrightLocal, Local Consumer Review Survey 2026"
+        },
+        {
+          "value": "8%",
+          "label": "of Google visits with an AI summary led to a click on a regular result, against 15% without one",
+          "source": "Pew Research Center, July 2025"
+        },
+        {
+          "value": "42%",
+          "label": "of the sources AI answers cited for local businesses were business websites",
+          "source": "BrightLocal, Local AI Visibility Study 2026"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "People are asking, and fewer of them click"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BrightLocal's 2026 Local Consumer Review Survey",
+          "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"
+        },
+        " found that **45%** of people used AI tools for local business recommendations, up from 6% the year before. That made AI tools the third most common place people got recommendations."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "When an answer appears, people click less. ",
+        {
+          "text": "Pew Research Center looked at the browsing",
+          "href": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+        },
+        " of 900 US adults in March 2025. On Google searches that showed an AI summary, people clicked a regular result on **8%** of visits. Without a summary, they clicked on 15%. They clicked a link inside the summary itself on just 1%."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pew also found that 60% of searches starting with a question word, like who, what, when or why, brought up a summary. So the answer, not your listing, is often the first thing a customer reads."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "AI answers don't name the same businesses every time"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BrightLocal's Local AI Visibility Study",
+          "href": "https://www.brightlocal.com/research/local-ai-visibility-study/"
+        },
+        ", published in September 2026, ran more than 200,000 local searches for about 1,300 business locations. Google Maps mentioned the business being tracked in **66%** of searches. The three AI tools it tested mentioned it in 32% to 38%."
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "How often each tool named the business being tracked, in local searches",
+      "unit": "%",
+      "bars": [
+        {
+          "label": "Google Maps",
+          "value": 66
+        },
+        {
+          "label": "Google's AI summaries",
+          "value": 38
+        },
+        {
+          "label": "An AI chat assistant",
+          "value": 33
+        },
+        {
+          "label": "Google's AI search mode",
+          "value": 32
+        }
+      ],
+      "summary": "Google Maps named the tracked business in 66% of local searches. Google's AI summaries named it in 38%, an AI chat assistant in 33% and Google's AI search mode in 32%.",
+      "source": {
+        "text": "BrightLocal, Local AI Visibility Study 2026",
+        "href": "https://www.brightlocal.com/research/local-ai-visibility-study/"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": "The answers also change from one try to the next. In the same study, a business that showed up once came back in about half of the later tries. So don't panic over one missing answer, and don't celebrate one good one. **Watch the pattern over a few weeks.**"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Your website is still the main source"
+    },
+    {
+      "type": "paragraph",
+      "text": "Here's the good news. In that study, **93%** of the websites the AI tools used as sources were business websites, and business websites made up 42% of everything they cited. Google Business Profiles made up 28.5%."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Google says much the same in plainer terms. ",
+        {
+          "text": "Its guide for site owners",
+          "href": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        ", updated in December 2026, says its AI features are rooted in its core Search ranking and quality systems, and that you don't need special AI files, extra markup or pages rewritten just for AI. In Google's words, optimizing for AI search is \"still SEO\"."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "That's worth knowing if someone has offered to sell you an \"AI optimization\" package. The work that helps is the same work that helps people find and choose you."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to do this month"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "**Ask an AI tool about businesses like yours.** Use the question a customer would ask, with your town in it, a few times over a week. Note who gets named.",
+        "**Say the basics in plain words on your website:** what you do, where you work, your hours and how to reach you. Put them in the text of the page, not only in a picture.",
+        [
+          "**Claim your Google Business Profile and keep it active.** The ",
+          {
+            "text": "BrightLocal Small Business Marketing Report 2026",
+            "href": "https://www.brightlocal.com/research/smb-report-confident-visibility/"
+          },
+          " found that 85% of owners have one, but only 35% keep it active."
+        ],
+        [
+          "**Make your details match everywhere you're listed:** name, address, phone and hours. In ",
+          {
+            "text": "BrightLocal's 2025 consumer search research",
+            "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
+          },
+          ", 56% of people said they often or always check that a business's details match up across the web."
+        ],
+        [
+          "**Keep asking for reviews.** ",
+          {
+            "text": "The 2026 review survey",
+            "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"
+          },
+          " found that 47% of people won't use a business with fewer than 20 reviews."
+        ],
+        [
+          "**Answer the questions customers ask, in your own words:** the area you cover, how pricing works, what happens after they get in touch. ",
+          {
+            "text": "Google's guide",
+            "href": "https://developers.google.com/search/docs/appearance/ai-features"
+          },
+          " puts unique, useful content ahead of any other advice it gives."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The same owner report found that **46%** of owners haven't checked, or don't know, whether their business appears in AI answers. Checking puts you ahead."
+    },
+    {
+      "type": "photo",
+      "slot": "blog/hours-on-the-door",
+      "caption": "Your hours and details should match everywhere a customer might see them."
+    },
+    {
+      "type": "paragraph",
+      "text": "None of this needs a new website. If yours makes it hard, that's where I can help: on every site I build, the basics are written in plain words, and the business details are written so search engines can read them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Try this this week"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pick the one question a new customer would most likely ask about a business like yours, with your town in it. Ask it in an AI tool and in Google, today and again on Friday. Write down who gets named each time, and what the answer says about you."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you're missing, or the answer gets something wrong, start with the second item on the list above. And if you'd like a hand, I'm happy to look at it with you on a free 20-minute call."
+    }
+  ]
+}
