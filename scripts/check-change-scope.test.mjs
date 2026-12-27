@@ -77,6 +77,7 @@ const tier3 = [
   ["src/content/providers.ts", "wiring"],
   ["src/content/auto-reply.ts", "wiring"],
   ["src/content/contact-fields.ts", "wiring"],
+  ["src/content/start.ts", "wiring"],
   ["src/content/deep/nested.ts", "allow-list"],
   ["src/content/quick-changes.json", "Quick changes"],
   ["src/content/pages/team/about.json", "not a page file"],

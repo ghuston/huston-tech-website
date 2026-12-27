@@ -23,7 +23,8 @@ export const rules = {
   contentFile: /^src\/content\/[A-Za-z0-9_-]+\.ts$/,
   /** Modules inside src/content that are wiring, not copy: they re-export settings, read process.env or feed the Worker. */
   // contact.ts reads the contact form's field words from src/content/forms/contact.json (the contact form's wiring), so it is code, not copy.
-  contentWiring: ["src/content/site.ts", "src/content/providers.ts", "src/content/auto-reply.ts", "src/content/contact-fields.ts", "src/content/contact.ts"],
+  // start.ts is the questionnaire's question data: the Worker reads its ids to clean answers and build the brief.
+  contentWiring: ["src/content/site.ts", "src/content/providers.ts", "src/content/auto-reply.ts", "src/content/contact-fields.ts", "src/content/contact.ts", "src/content/start.ts"],
   /** Photos live here. Added, changed and deleted files are tier 1, subject to the image rules below. */
   imageDir: "public/images/",
   /** Single files a client change may edit besides the content modules: the menu labels. */
@@ -130,7 +131,7 @@ export const rules = {
     [/^src\/content\/quick-changes\.json$/, "the order of the Quick changes list"],
     [/^src\/blocks\/|^src\/site-blocks\//, "a block's design (code)"],
     [/^src\/lib\//, "site code"],
-    [/^src\/content\/(site|providers|auto-reply|contact-fields|contact)\.ts$/, "site wiring, not copy"],
+    [/^src\/content\/(site|providers|auto-reply|contact-fields|contact|start)\.ts$/, "site wiring, not copy"],
     [/^src\/content\/collections\//, "not an item file: an item is src/content/collections/<kind>/<slug>.json, with a known kind and a slug of lowercase words joined by hyphens, directly in that folder"],
     [/^src\/content\/pages\//, "not a page file: a page is src/content/pages/<name>.json, lowercase words joined by hyphens, directly in that folder; a page one level under another is <first>--<second>.json (one -- only, for /first/second)"],
     [/./, "not on the client-change allow-list"],
