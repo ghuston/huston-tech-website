@@ -455,12 +455,11 @@ export function wranglerText(c) {
 `
       : "";
   const previewBooking = booking ? `,\n    "durable_objects": { "bindings": [{ "name": "BOOKING_LOCK", "class_name": "BookingLock" }] }` : "";
-  const ratelimits = editor
-    ? `[
-    ${contactRate(ids.production)},
-    ${rate("EDITOR_RATE_LIMIT", editor.rateLimitId, 30, 60)}
-  ]`
-    : `[${contactRate(ids.production)}]`;
+  // The questionnaire's two limits (only with the `start` block): begin, per address; and everything that carries a key.
+  const startRates = (mode) =>
+    c.start ? [rate("START_RATE_LIMIT", c.start.rateLimitIds.begin[mode], 5, 60), rate("START_KEYED_RATE_LIMIT", c.start.rateLimitIds.keyed[mode], 40, 60)] : [];
+  const rates = [contactRate(ids.production), ...(editor ? [rate("EDITOR_RATE_LIMIT", editor.rateLimitId, 30, 60)] : []), ...startRates("production")];
+  const ratelimits = rates.length === 1 ? `[${rates[0]}]` : `[\n    ${rates.join(",\n    ")}\n  ]`;
   return `{
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "${c.domain.workerName}",
@@ -486,7 +485,7 @@ ${kv}${uploadBindings}${paymentsImages}${bookingBindings}${paypalTimer}${timedTi
   // Preview secrets are separate: \`wrangler preview base-config secret put\`. The editor never runs on a preview.
   "previews": {
     "vars": { "SITE_ENV": "preview" },
-    "ratelimits": [${contactRate(ids.preview)}]${previewBooking}
+    "ratelimits": [${[contactRate(ids.preview), ...startRates("preview")].join(", ")}]${previewBooking}
   }
 }
 `;
@@ -645,9 +644,26 @@ function contactPathProblems(c) {
   return problems;
 }
 
+/** Problems with the `start` block (the client questionnaire's rate-limit ids). Missing means no questionnaire bindings. */
+function startProblems(c) {
+  if (c.start === undefined || c.start === null) return [];
+  const problems = [];
+  const taken = new Set([c.contact?.rateLimitIds?.production, c.contact?.rateLimitIds?.preview, c.editor?.enabled === true ? c.editor.rateLimitId : undefined]);
+  for (const limit of ["begin", "keyed"]) {
+    for (const mode of ["production", "preview"]) {
+      const id = c.start.rateLimitIds?.[limit]?.[mode];
+      const at = `site.config.ts  start.rateLimitIds.${limit}.${mode}`;
+      if (typeof id !== "string" || !/^[0-9]+$/.test(id)) problems.push(`${at} must be a whole number written as a string, like "2104", not ${JSON.stringify(id)}`);
+      else if (taken.has(id)) problems.push(`${at} is ${id}, which another rate limit of this site already uses. Each needs its own id (docs/HOSTING.md)`);
+      taken.add(id);
+    }
+  }
+  return problems;
+}
+
 /** One plain line per problem; an empty array means the config passes. */
 export function configProblems(c) {
-  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...timedProblems(c), ...fixedBrandProblems(c), ...fixedMenuProblems(c), ...motionProblems(c.motion), ...tryItProblems(c), ...trackingProblems(c.tracking), ...reportsProblems(c.reports)];
+  return [...siteProblems(c), ...contactPathProblems(c), ...paymentsProblems(c), ...bookingProblems(c), ...redemptionProblems(c), ...timedProblems(c), ...fixedBrandProblems(c), ...fixedMenuProblems(c), ...motionProblems(c.motion), ...tryItProblems(c), ...trackingProblems(c.tracking), ...reportsProblems(c.reports), ...startProblems(c)];
 }
 
 function siteProblems(c) {

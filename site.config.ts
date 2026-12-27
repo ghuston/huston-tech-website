@@ -111,6 +111,12 @@ export const siteConfig = {
    */
   forms: { maxForms: 10, maxFields: 12, maxAnswerChars: 8000, maxBodyBytes: 32_768 },
   /**
+   * The client questionnaire at /start (docs/superpowers/specs/2026-12-26-client-questionnaire-design.md). Its two rate limits,
+   * each a whole number written as a string, unique in the Cloudflare account (docs/HOSTING.md): `begin` (5 a minute per
+   * address) and `keyed` (40 a minute per questionnaire key). After a change run `npm run sync:config`.
+   */
+  start: { rateLimitIds: { begin: { production: "2104", preview: "2105" }, keyed: { production: "2106", preview: "2107" } } },
+  /**
    * The owner's chat tools (docs/superpowers/specs/2026-11-25-owner-chat-tools-design.md). Off by default: while
    * `enabled` is false the Worker answers only /api/* and wrangler.jsonc gets none of the editor bindings. Owner-only
    * file: a chat change can never add an owner.

@@ -575,3 +575,41 @@ describe("configProblems: tracking", () => {
     assert.match(configProblems({ ...config(), tracking }).join("\n"), /tracking\.googleAds\.id must be set when a conversion label is set/);
   });
 });
+
+const startIds = { begin: { production: "2104", preview: "2105" }, keyed: { production: "2106", preview: "2107" } };
+const withStart = (rateLimitIds = startIds, base = config()) => ({ ...base, start: { rateLimitIds } });
+const parsedWrangler = (c) => JSON.parse(wranglerText(c).replace(/^\s*\/\/.*$/gm, ""));
+
+describe("start: the questionnaire's two rate limits", () => {
+  test("without the start block no binding is added", () => {
+    assert.doesNotMatch(wranglerText(config()), /START_/);
+    assert.doesNotMatch(wranglerText(withEditor()), /START_/);
+  });
+
+  test("with it, production and previews each get both bindings with their own ids", () => {
+    for (const base of [config(), withEditor()]) {
+      const parsed = parsedWrangler(withStart(startIds, base));
+      const rows = (list) => list.filter((r) => r.name.startsWith("START_")).map((r) => [r.name, r.namespace_id, r.simple.limit, r.simple.period]);
+      assert.deepEqual(rows(parsed.ratelimits), [["START_RATE_LIMIT", "2104", 5, 60], ["START_KEYED_RATE_LIMIT", "2106", 40, 60]]);
+      assert.deepEqual(rows(parsed.previews.ratelimits), [["START_RATE_LIMIT", "2105", 5, 60], ["START_KEYED_RATE_LIMIT", "2107", 40, 60]]);
+    }
+    assert.deepEqual(configProblems(withStart()), []);
+  });
+
+  test("a missing or non-numeric id is a problem naming it", () => {
+    assert.match(configProblems({ ...config(), start: {} }).join("\n"), /start\.rateLimitIds\.begin\.production/);
+    const bad = { begin: { production: "x", preview: "2105" }, keyed: { production: "2106" } };
+    const problems = configProblems(withStart(bad)).join("\n");
+    assert.match(problems, /start\.rateLimitIds\.begin\.production must be a whole number/);
+    assert.match(problems, /start\.rateLimitIds\.keyed\.preview must be a whole number/);
+  });
+
+  test("an id shared with another limit, its own or the contact and editor ones, is a problem", () => {
+    const twice = { begin: { production: "2104", preview: "2104" }, keyed: startIds.keyed };
+    assert.match(configProblems(withStart(twice)).join("\n"), /start\.rateLimitIds\.begin\.preview/);
+    const contact = { begin: startIds.begin, keyed: { production: "2001", preview: "2107" } };
+    assert.match(configProblems(withStart(contact)).join("\n"), /start\.rateLimitIds\.keyed\.production/);
+    const editor = { begin: { production: "2003", preview: "2105" }, keyed: startIds.keyed };
+    assert.match(configProblems(withStart(editor, withEditor())).join("\n"), /start\.rateLimitIds\.begin\.production/);
+  });
+});
