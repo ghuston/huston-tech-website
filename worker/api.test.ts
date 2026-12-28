@@ -38,6 +38,16 @@ const post = (path: string): Request =>
   });
 
 describe("apiRoute", () => {
+  test("the questionnaire's routes are this site's", async () => {
+    for (const path of ["/api/start/begin", "/api/start/entry", "/api/start/files-done"]) assert.equal(apiRoute(path), "site-start", path);
+    assert.equal(apiRoute("/api/starting"), "template");
+    // Reached through the dispatch: another route's body is refused by the questionnaire, and nothing is called.
+    globalThis.fetch = (async (input: RequestInfo | URL) => (calls.push(String(input)), new Response("{}"))) as typeof fetch;
+    const response = await handleApi(post("/api/start/begin"), env);
+    assert.equal(response.status, 400);
+    assert.deepEqual(calls, []);
+  });
+
   test("the site's contact form and forms route keep their paths; /api/visit is off; the rest is the template's", () => {
     assert.equal(apiRoute("/api/contact"), "site-contact");
     assert.equal(apiRoute("/api/forms/contact"), "site-forms");

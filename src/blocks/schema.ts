@@ -16,7 +16,7 @@ export type MenuPlace = (typeof MENU_PLACES)[number];
 export { CONTACT_PATH, THANKS_PATH };
 
 /** Paths a page may not take: routes the site already owns. */
-export const RESERVED_PATHS: readonly string[] = ["/blocks", "/api", THANKS_PATH, "/gift-cards/thanks", "/booking/thanks", "/og.png", "/icon.svg", "/sitemap.xml", "/robots.txt", "/404", "/index", "/_not-found", "/_next", "/mcp", "/owner", "/oauth"];
+export const RESERVED_PATHS: readonly string[] = ["/blocks", "/api", THANKS_PATH, "/gift-cards/thanks", "/booking/thanks", "/start", "/og.png", "/icon.svg", "/sitemap.xml", "/robots.txt", "/404", "/index", "/_not-found", "/_next", "/mcp", "/owner", "/oauth"];
 /** Pages that must exist and be live: the booking fallback and the form live on the contact page. */
 export const REQUIRED_LIVE: readonly string[] = ["/", CONTACT_PATH];
 /** The site's booking link (the scheduler, else the contact page's #book). */
@@ -341,7 +341,7 @@ export const PAGE_FILE_RE = /^src\/content\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*(?:-
  * the catalog page are checked in validate). `files`, `images` and `brand` are folders of `public/` with their own headers
  * in `public/_headers` (`/files/*` always downloads), which a page under them would get.
  */
-export const RESERVED_FIRST_SEGMENTS: readonly string[] = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand"];
+export const RESERVED_FIRST_SEGMENTS: readonly string[] = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand", "start"];
 
 /**
  * The path a page file holds: `home.json` is `/`, `about.json` is `/about`, `services--residential.json` is

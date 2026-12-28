@@ -384,6 +384,13 @@ test("the editor's one-word addresses are reserved like their two-word ones", ()
   }
 });
 
+test("no page can sit at /start or under it: the client questionnaire owns the address", () => {
+  assert.deepEqual(check({ file: "start.json", data: page("/start", [heroBlock()]) }), ['start.json: the path "/start" is reserved by the site; choose another.']);
+  const under = check({ file: "start--more.json", data: page("/start/more", [heroBlock()]) });
+  assert.equal(under.length, 1);
+  assert.match(under[0], /starts with \/start, which the site reserves; choose another first word/);
+});
+
 test("every route folder of the site owns its first word, so no two-level page can land beside it", () => {
   const folders = readdirSync(new URL("../src/app/(site)/", import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("["))

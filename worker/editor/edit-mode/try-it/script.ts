@@ -31,7 +31,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
   var BREAK = /[\r\n\u2028\u2029]/;
   var T = { own: false, noEdit: false, pending: null, loading: null, docsLoading: null, edits: {}, photos: {}, nextPhoto: 1, lastAsk: null, question: null, status: null, ts: null, lay: {}, pages: {}, order: [], pieces: null, sec: [], nextId: 1, site: null, brand: null, files: [], items: {}, dx: {}, look: null, hist: { undo: [], redo: [] }, stamps: {}, names: {}, cat: {}, pr: { table: {}, amounts: {}, exact: {} }, catLoading: null };
   /* The first words of an address that belong to the site (RESERVED_FIRST_SEGMENTS in src/blocks/schema.ts; a test keeps the two equal). */
-  var RESERVED = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand"];
+  var RESERVED = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand", "start"];
   var TOP_WHY = "This is the top of the page. It holds the page's main heading, so it has to stay.";
   lay.inPlace = true;
   /* Catalog editing shows only on a page that has catalog cards (the example catalog). */

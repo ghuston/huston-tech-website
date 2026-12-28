@@ -51,8 +51,8 @@ export function turnstileSiteKey(configured: string | null): string | null {
   return configured;
 }
 
-/** `action` is judged by the Worker: `contact` for the contact form, `form` for every other form, `gift_card` for the gift card checkout, `booking` for the booking checkout. */
-export function useTurnstile(configuredSiteKey: string | null, action: "contact" | "form" | "gift_card" | "booking" = "contact") {
+/** `action` is judged by the Worker: `contact` for the contact form, `form` for every other form, `gift_card` for the gift card checkout, `booking` for the booking checkout, `start` for the client questionnaire. */
+export function useTurnstile(configuredSiteKey: string | null, action: "contact" | "form" | "gift_card" | "booking" | "start" = "contact") {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const token = useRef<string | null>(null);

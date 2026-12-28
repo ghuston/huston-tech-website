@@ -30,7 +30,9 @@
   // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
   "ratelimits": [
     { "name": "CONTACT_RATE_LIMIT", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } },
-    { "name": "EDITOR_RATE_LIMIT", "namespace_id": "2103", "simple": { "limit": 30, "period": 60 } }
+    { "name": "EDITOR_RATE_LIMIT", "namespace_id": "2103", "simple": { "limit": 30, "period": 60 } },
+    { "name": "START_RATE_LIMIT", "namespace_id": "2104", "simple": { "limit": 5, "period": 60 } },
+    { "name": "START_KEYED_RATE_LIMIT", "namespace_id": "2106", "simple": { "limit": 40, "period": 60 } }
   ],
   // Invocation logs would store request metadata; the Worker's own log lines hold no personal data.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
@@ -38,6 +40,6 @@
   // Preview secrets are separate: `wrangler preview base-config secret put`. The editor never runs on a preview.
   "previews": {
     "vars": { "SITE_ENV": "preview" },
-    "ratelimits": [{ "name": "CONTACT_RATE_LIMIT", "namespace_id": "2102", "simple": { "limit": 5, "period": 60 } }]
+    "ratelimits": [{ "name": "CONTACT_RATE_LIMIT", "namespace_id": "2102", "simple": { "limit": 5, "period": 60 } }, { "name": "START_RATE_LIMIT", "namespace_id": "2105", "simple": { "limit": 5, "period": 60 } }, { "name": "START_KEYED_RATE_LIMIT", "namespace_id": "2107", "simple": { "limit": 40, "period": 60 } }]
   }
 }

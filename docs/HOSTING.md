@@ -17,13 +17,22 @@ Forms add no rate-limit id. Each form counts on the site's existing contact pair
 | Site | Production | Preview | Editor | Notes |
 |---|---|---|---|---|
 | The site template | 1001 | 1002 | 1003 | Only for the template itself. A site made from it must change them. |
-| Huston Logic (this site, hustonlogic.com, Worker `huston-site`) | 2101 | 2102 | 2103 | Taken. The editor is on, so its id is bound too. |
+| Huston Logic (this site, hustonlogic.com, Worker `huston-site`) | 2101 | 2102 | 2103 | Taken. The editor is on, so its id is bound too. The client questionnaire at /start also takes 2104 to 2107 (below). |
 | Dylan's site | 2201 | 2202 | 2203 (editor off) | Taken (the template's register, read 2026-12-11). |
 | Pipeline app copies | picked at install | picked at install | | The Pipeline app picks its own ids when a copy is installed. Do not assign them here. |
 | Jewelry Creation Studios | 2001 | 2002 | 2003 (editor off) | Taken (the template's register, read 2026-12-11). |
 | (next new site) | 2004 | 2005 | 2006 | Next free ids. The contact form takes the first two, the editor the third. |
 
-Other sites in the same Cloudflare account must not reuse 2101, 2102 or 2103. The template's copy of this register
+### The client questionnaire (this site only)
+
+`/start` has its own two limits, `start.rateLimitIds` in `site.config.ts`. They are not used by any other site.
+
+| Binding | Limit | Production | Preview |
+|---|---|---|---|
+| `START_RATE_LIMIT` (starting a questionnaire, per address) | 5 a minute | 2104 | 2105 |
+| `START_KEYED_RATE_LIMIT` (saving, sending and files, per key and per address) | 40 a minute | 2106 | 2107 |
+
+Other sites in the same Cloudflare account must not reuse 2101 to 2107. The template's copy of this register
 (huston-logic/site-template `docs/HOSTING.md`) is the one to read before giving a new site its ids.
 
 ## Workers plan: every client site runs on Workers Paid
