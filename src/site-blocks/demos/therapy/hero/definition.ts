@@ -11,7 +11,7 @@ export const therapyHeroDefinition = defineBlock({
     intro: { kind: "text", label: "Words under the headline", max: 160 },
     action: { kind: "action", label: "Main button", labelMax: 40, required: false },
     note: { kind: "text", label: "Words under the button", max: 120 },
-    image: { kind: "image", label: "Photo of a chair by a window", shape: "3:2", required: false },
+    image: { kind: "image", phoneCopy: true, label: "Photo of a chair by a window", shape: "3:2", required: false },
   },
   variants: [{ name: "default", description: "Headline across the page in a soft serif, the action in clay, a photo slot below." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

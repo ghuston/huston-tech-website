@@ -3429,7 +3429,7 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | `intro` | Words under the headline | yes | up to 160 characters |
 | `action` | Main button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the button | yes | up to 120 characters |
-| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4392,7 +4392,7 @@ The top of the page: the headline, a short promise, the one button and a large p
 | `intro` | Words under the headline | yes | up to 300 characters |
 | `action` | Button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words by the button | yes | up to 120 characters |
-| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
@@ -5415,7 +5415,7 @@ The sample print studio's first screen: a big pink field with the headline overp
 | `gift` | Second button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `facts` | Short facts | yes | 2 to 4 items |
 | `facts[].text` | Fact | yes | up to 60 characters |
-| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
 
@@ -6144,7 +6144,7 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
 | `closedText` | Words while closed. {day} becomes today, tomorrow or a weekday, and {time} the opening time. | yes | up to 80 characters |
 | `bakeAction` | First button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `orderAction` | Second button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. The hero plays a short entrance in the demo stylesheet; the open-now line appears after load without movement.
 

@@ -7464,7 +7464,8 @@
           "kind": "image",
           "label": "Photo of a chair by a window",
           "required": false,
-          "shape": "3:2"
+          "shape": "3:2",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -9559,7 +9560,8 @@
           "kind": "image",
           "label": "Photo of a kitchen",
           "required": false,
-          "shape": "3:2"
+          "shape": "3:2",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -11829,7 +11831,8 @@
           "kind": "image",
           "label": "Photo",
           "required": false,
-          "shape": "4:3"
+          "shape": "4:3",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -13792,7 +13795,8 @@
           "kind": "image",
           "label": "Photo of the pastry case",
           "required": false,
-          "shape": "4:3"
+          "shape": "4:3",
+          "phoneCopy": true
         }
       ],
       "example": {

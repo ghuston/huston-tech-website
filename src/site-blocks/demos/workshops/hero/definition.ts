@@ -18,7 +18,7 @@ export const workshopsHeroDefinition = defineBlock({
       max: 4,
       of: { kind: "object", label: "Fact", fields: { text: { kind: "text", label: "Fact", max: 60 } } },
     },
-    image: { kind: "image", label: "Photo", shape: "4:3", required: false },
+    image: { kind: "image", phoneCopy: true, label: "Photo", shape: "4:3", required: false },
   },
   variants: [{ name: "default", description: "Fluorescent pink field, the headline in heavy blue type with a white offset copy that prints in two passes on load, the photo as a tilted print with a violet offset." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

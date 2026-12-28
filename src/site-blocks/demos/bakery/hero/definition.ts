@@ -13,7 +13,7 @@ export const bakeryHeroDefinition = defineBlock({
     closedText: { kind: "text", label: "Words while closed", help: "{day} becomes today, tomorrow or a weekday, and {time} the opening time.", max: 80, editInPlace: false },
     bakeAction: { kind: "action", label: "First button", labelMax: 30, required: false },
     orderAction: { kind: "action", label: "Second button", labelMax: 30, required: false },
-    image: { kind: "image", label: "Photo of the pastry case", shape: "4:3", required: false },
+    image: { kind: "image", phoneCopy: true, label: "Photo of the pastry case", shape: "4:3", required: false },
   },
   variants: [{ name: "default", description: "Butter page, the headline in heavy serif type on the left, the photo on a white card tilted a little on the right; they stack on a phone." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },
