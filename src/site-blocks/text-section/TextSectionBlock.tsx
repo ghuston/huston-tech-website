@@ -12,9 +12,9 @@ import type { textSectionDefinition } from "./definition";
 
 const paragraphClass = { intro: "mt-5 max-w-intro text-body", measure: "mt-5 max-w-measure text-body" } as const;
 
-export function TextSectionBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof textSectionDefinition.fields>>) {
+export function TextSectionBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof textSectionDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

@@ -1,9 +1,6 @@
 /** The answers and the plain lines of the questionnaire's routes. Every failure is `{ ok: false, error, message }`. */
-import business from "../src/content/business.json" with { type: "json" };
 import { startUi } from "../src/content/start.ts";
 import type { StartFailure } from "../src/lib/start-types.ts";
-
-export const PUBLIC_EMAIL: string = business.email;
 
 const SECURITY_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -36,12 +33,21 @@ const FAILURES = {
   not_saved: [503, "failed", "Not saved yet. Your answers are still on this device."],
   not_sent_on: [502, "failed", "That didn't send. Your answers are safe. Try again in a minute."],
   send_first: [409, "not_sent", "Send your answers first, then add files."],
-  no_files: [503, "no_files", `I can't take files here. Email them to me instead. ${PUBLIC_EMAIL}`],
-  kind: [400, "kind", `I can't take that kind of file here. Email it to me instead. ${PUBLIC_EMAIL}`],
-  file_too_big: [413, "too_big", `That file is too big for me to take here. Email it to me instead. ${PUBLIC_EMAIL}`],
-  full: [409, "full", `That's the most I can take here. Email me the rest. ${PUBLIC_EMAIL}`],
   file_failed: [502, "failed", "That file didn't arrive. Try it again."],
 } as const;
+
+/** The refusals that end with the site's public email. The owner can change it, so it is handed in, never written here. */
+const FILE_REFUSALS = {
+  no_files: [503, "no_files", "I can't take files here. Email them to me instead."],
+  kind: [400, "kind", "I can't take that kind of file here. Email it to me instead."],
+  file_too_big: [413, "too_big", "That file is too big for me to take here. Email it to me instead."],
+  full: [409, "full", "That's the most I can take here. Email me the rest."],
+} as const;
+
+export function refuseFile(name: keyof typeof FILE_REFUSALS, publicEmail: string): Response {
+  const [status, error, message] = FILE_REFUSALS[name];
+  return json(status, { ok: false, error, message: `${message} ${publicEmail}` } satisfies StartFailure);
+}
 
 export function fail(name: keyof typeof FAILURES, more: Pick<StartFailure, "fields" | "updatedAt"> = {}, extra: Record<string, string> = {}): Response {
   const [status, error, message] = FAILURES[name];

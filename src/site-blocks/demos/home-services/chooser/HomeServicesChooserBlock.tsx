@@ -15,10 +15,10 @@ const SLOTS = ["home-services/floors", "home-services/kitchens", "home-services/
  * (CSS `:has()` in home-services.css), so it works without JavaScript and the arrow keys move between the radios. Every
  * panel's words stay in the HTML; the other panels are `visibility: hidden`, so they are out of the accessibility tree too.
  */
-export function HomeServicesChooserBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesChooserDefinition.fields>>) {
+export function HomeServicesChooserBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeServicesChooserDefinition.fields>>) {
   const name = `${headingId}-room`;
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-chooser-section">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-chooser-section">
       <div className="hs-wide">
         <div className="hs-chooser-head" data-arrive="rise">
           <p className="hs-eyebrow" {...field("/eyebrow")}>

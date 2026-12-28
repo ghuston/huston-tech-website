@@ -7,9 +7,9 @@ import type { ContentOf } from "@/blocks/schema";
 import type { homeAboutDefinition } from "./definition";
 
 /** The two of us: two portraits side by side (the second a little lower), then the heading, one paragraph and the link. The heading id is `about-teaser-title` (anchor "about-teaser"). */
-export function HomeAboutBlock({ content }: BlockProps<ContentOf<typeof homeAboutDefinition.fields>>) {
+export function HomeAboutBlock({ content, labelId }: BlockProps<ContentOf<typeof homeAboutDefinition.fields>>) {
   return (
-    <section aria-labelledby="about-teaser-title">
+    <section aria-labelledby={labelId === undefined ? undefined : "about-teaser-title"}>
       <Container className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-16">
         <ul className="grid max-w-md grid-cols-2 gap-3.5 md:max-w-none md:gap-5">
           {content.portraits.map((portrait, index) => (

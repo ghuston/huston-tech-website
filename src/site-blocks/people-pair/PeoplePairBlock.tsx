@@ -13,10 +13,10 @@ const COLUMNS: Record<number, string> = {
   4: "md:grid-cols-2 lg:grid-cols-4",
 };
 
-export function PeoplePairBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof peoplePairDefinition.fields>>) {
+export function PeoplePairBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof peoplePairDefinition.fields>>) {
   const count = content.people.length;
   return (
-    <section id={anchor} aria-labelledby={headingId}>
+    <section id={anchor} aria-labelledby={labelId}>
       <Container>
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}

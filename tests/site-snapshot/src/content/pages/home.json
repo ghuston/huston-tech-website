@@ -1,0 +1,324 @@
+{
+  "path": "/",
+  "title": "Huston Logic | Small Business Websites You Can Change Yourself",
+  "description": "I build your website fast with AI, and you change it yourself by tapping or talking. Hosted and looked after by two real people. A website is $750 right now, plus hosting from $17 a month.",
+  "status": "live",
+  "menu": {
+    "label": "Say hello ↘",
+    "order": 8,
+    "places": [
+      "header"
+    ],
+    "anchor": "hello"
+  },
+  "blocks": [
+    {
+      "type": "home-hero",
+      "anchor": "hero",
+      "content": {
+        "eyebrow": "Websites and business apps for small businesses",
+        "line1": "A website you can change yourself.",
+        "line2": "Looked after by two real people.",
+        "subhead": "I build your site fast with AI. You change it by tapping or talking. I host it and check every change before it goes live.",
+        "priceLine": "A website is $750 right now, plus hosting from $17 a month.",
+        "cta": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "link": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
+        "credit": "Grant and Anaise Huston",
+        "picture": {
+          "ariaLabel": "The editor at work on a made-up shop called Corner Loaf: its headline, \"Fresh bread, baked at dawn\", is tapped, the editor's sheet opens with Text, Image and Style, a new line is typed in, and a chip says it was checked and then it's live.",
+          "shop": "Corner Loaf",
+          "shopHeadline": "Fresh bread, baked at dawn",
+          "tapLabel": "Tap",
+          "tiles": [
+            {
+              "label": "Text"
+            },
+            {
+              "label": "Image"
+            },
+            {
+              "label": "Style"
+            }
+          ],
+          "typed": "Open Saturdays now, 8 to 2",
+          "inputLabel": "Type a new line for Corner Loaf's page",
+          "chipFigure": "Checked",
+          "chipText": "Then it's live"
+        }
+      }
+    },
+    {
+      "type": "try-showcase",
+      "content": {
+        "heading": "See the AI-accelerated editor in action!",
+        "videos": [
+          {
+            "which": "phone",
+            "videoLabel": "Video: editing this site from a phone",
+            "posterAlt": "The Home page on a phone with the editor's bar at the bottom, before any change."
+          },
+          {
+            "which": "computer",
+            "videoLabel": "Video: editing this site from a computer",
+            "posterAlt": "The Home page in a browser window with the editor's panel at the side, before any change."
+          }
+        ],
+        "rowLabel": "Videos of the editor",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
+        "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
+        "tryHeading": "Try it yourself:",
+        "steps": [
+          {
+            "link": {
+              "label": "Tap a headline. Type.",
+              "href": "/?try-it=headline"
+            }
+          },
+          {
+            "link": {
+              "label": "Open Style. Pick a look.",
+              "href": "/?try-it=style"
+            }
+          },
+          {
+            "link": {
+              "label": "Run a sample ask.",
+              "href": "/?try-it=sample"
+            }
+          }
+        ],
+        "readLabel": "Read what happens"
+      }
+    },
+    {
+      "type": "home-doors",
+      "content": {
+        "label": "Two ways to start",
+        "doors": [
+          {
+            "name": "Websites you can change yourself",
+            "line": "I build it fast with AI. You change it by tapping or talking. I host it and check every change before it goes live. A website is $750 right now, plus hosting from $17 a month.",
+            "button": "Start a website →",
+            "href": "/contact?topic=website"
+          },
+          {
+            "name": "Business apps set up for you",
+            "line": "Your CRM and the apps around it: projects, analytics and bookkeeping. I set them up, connect them to what you already use, and train the people who'll use them.",
+            "button": "See business apps →",
+            "href": "/business-apps"
+          }
+        ],
+        "tryLink": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        }
+      }
+    },
+    {
+      "type": "home-samples",
+      "anchor": "samples",
+      "content": {
+        "heading": "Six sample sites, each with its own look.",
+        "line": "I built these for made-up businesses to show the work. Open one, look around, then try editing it.",
+        "link": {
+          "label": "See the sample sites →",
+          "href": "/demos"
+        },
+        "items": [
+          {
+            "name": "Same Side Couples Therapy",
+            "trade": "Couples therapy in Costa Mesa",
+            "href": "/demos/therapy"
+          },
+          {
+            "name": "Longhand Strength",
+            "trade": "A small-group strength studio in Costa Mesa",
+            "href": "/demos/fitness"
+          },
+          {
+            "name": "Fieldnote Civil",
+            "trade": "Civil engineering in Santa Ana",
+            "href": "/demos/engineering"
+          },
+          {
+            "name": "Harbor & Oak Floors and Remodeling",
+            "trade": "Floors, kitchens and baths in Orange",
+            "href": "/demos/home-services"
+          },
+          {
+            "name": "Overprint Studio",
+            "trade": "Print workshops in Laguna Beach",
+            "href": "/demos/workshops"
+          },
+          {
+            "name": "Navel & Rye Bakehouse",
+            "trade": "A cafe and bakery in Fullerton",
+            "href": "/demos/bakery"
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-about",
+      "anchor": "about-teaser",
+      "content": {
+        "portraits": [
+          {
+            "image": {
+              "src": "/images/people/grant-huston-patio-400.webp",
+              "alt": "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/people/anaise-huston-400.webp",
+              "alt": "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA"
+            }
+          }
+        ],
+        "heading": "Hi, I'm Grant. This is Anaise.",
+        "body": "I do the building, the software and the business apps. Anaise, my wife, does the design, the ads and the quality checks. We're a couple using our skills to help small businesses.",
+        "link": {
+          "label": "More about Grant and Anaise →",
+          "href": "/about"
+        }
+      }
+    },
+    {
+      "type": "home-why",
+      "anchor": "why",
+      "content": {
+        "eyebrow": "Why hire me",
+        "line1": "Anyone can vibe-code an app these days.",
+        "line2": "Here's why you'd still hire me.",
+        "body": "You could build this yourself with AI, and the first version would probably work. The hard part is knowing it still works next month, on a slow phone, after an update nobody noticed. So nothing I build goes live until it passes the checks a big software team would run. I can't skip them either.",
+        "stops": [
+          {
+            "title": "It builds clean.",
+            "line": "On a fresh machine, not only my laptop."
+          },
+          {
+            "title": "Everyone can use it.",
+            "line": "Every page scanned for accessibility, at phone and desktop size."
+          },
+          {
+            "title": "It's fast, and Google can read it.",
+            "line": "Audited as a mid-range phone on a slow connection."
+          },
+          {
+            "title": "The building blocks are safe.",
+            "line": "Every outside package checked against known vulnerabilities."
+          },
+          {
+            "title": "The code is safe.",
+            "line": "Scanned for the patterns attackers look for."
+          },
+          {
+            "title": "I've tried to break it.",
+            "line": "By hand, on a phone and with a keyboard."
+          },
+          {
+            "title": "Then it goes live."
+          }
+        ],
+        "callout": "I broke each automatic check on purpose to prove it blocks a bad change. Five tries, five blocked.",
+        "points": [
+          {
+            "title": "A real person answers.",
+            "body": "When something breaks, you reach one of the two people who built it."
+          },
+          {
+            "title": "You see the price first.",
+            "body": "Fixed, and agreed in writing before I start."
+          },
+          {
+            "title": "It's yours.",
+            "body": "Your domain, email and data stay in your name. Ask, and I hand everything over."
+          }
+        ]
+      }
+    },
+    {
+      "type": "home-proof",
+      "anchor": "proof",
+      "content": {
+        "heading": "What clients said afterward",
+        "tag": "Custom systems, 2024 to 2025",
+        "quotesLabel": "Client quotes",
+        "stats": [
+          {
+            "value": "3 of 3",
+            "label": "met the goals set at kickoff"
+          },
+          {
+            "value": "5/5",
+            "label": "on communication"
+          },
+          {
+            "value": "5/5",
+            "label": "on handoff & training"
+          }
+        ],
+        "footnote": "From client wrap-up surveys. A small sample, I know.",
+        "teasers": [
+          {
+            "name": "Hideout Fitness",
+            "body": "An owner dashboard for retention, revenue and profit by coach and client.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#hideout-fitness"
+            },
+            "image": {
+              "src": "/images/work/systems-1.webp",
+              "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
+            }
+          },
+          {
+            "name": "Irvine Family Counseling",
+            "body": "A staff app, payroll submissions and dashboards for a 10-practitioner practice.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#irvine-family-counseling"
+            },
+            "image": {
+              "src": "/images/work/systems-3.webp",
+              "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "latest-posts",
+      "variant": "list",
+      "anchor": "blog",
+      "content": {
+        "heading": "From the blog",
+        "count": 3
+      }
+    },
+    {
+      "type": "closing-call",
+      "content": {
+        "line1": "Twenty minutes.",
+        "line2": "Worst case, you get one good idea.",
+        "body": "Tell me what keeps landing on your plate. If I'm not the right person, I'll tell you who is.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
+        "secondary": {
+          "label": "Or send a quick note →",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

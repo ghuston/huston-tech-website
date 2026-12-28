@@ -10,9 +10,9 @@ import type { textStackDefinition } from "./definition";
 
 const stackClass = { intro: "mt-5 max-w-intro space-y-4 text-body", measure: "mt-5 max-w-measure space-y-4 text-body" } as const;
 
-export function TextStackBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof textStackDefinition.fields>>) {
+export function TextStackBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof textStackDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId}>
+    <section id={anchor} aria-labelledby={labelId}>
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

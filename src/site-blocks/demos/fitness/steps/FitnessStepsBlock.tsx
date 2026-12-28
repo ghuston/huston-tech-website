@@ -3,10 +3,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { fitnessStepsDefinition } from "./definition";
 
-export function FitnessStepsBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof fitnessStepsDefinition.fields>>) {
+export function FitnessStepsBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof fitnessStepsDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-dark lh-steps">
+    <section id={anchor} aria-labelledby={labelId} className="lh-section lh-dark lh-steps">
       <div className="lh-wide">
         <Heading id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

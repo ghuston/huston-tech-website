@@ -6,9 +6,9 @@ import { HOURS_LIST_ID } from "../shared/hours";
 import { HoursToday } from "./HoursToday";
 import type { bakeryHoursDefinition } from "./definition";
 
-export function BakeryHoursBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof bakeryHoursDefinition.fields>>) {
+export function BakeryHoursBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof bakeryHoursDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-hours">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-hours">
       <div className="nr-wide nr-hours-grid">
         <div className="nr-hours-main">
           <h2 id={headingId} className="nr-h2" data-arrive="rise" {...field("/heading")}>

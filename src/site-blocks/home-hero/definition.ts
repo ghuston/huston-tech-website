@@ -40,6 +40,7 @@ export const homeHeroDefinition = defineBlock({
       },
     },
   },
+  regionName: ["line1", "line2"],
   variants: [{ name: "default", description: "Words on the left, the picture on the right (below the words on phones), with the logo's ring behind the picture." }],
   placement: { position: "first", maxPerPage: 1, rhythm: "flush" },
   motion: { entrance: "none", reason: "Keeps this site's own load moment (STYLE-GUIDE §5, §9): the tap, the sheet, the typed line and the chip appear in order once, CSS only; the first block never waits on scroll." },

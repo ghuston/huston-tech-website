@@ -18,11 +18,11 @@ function kindOf(text: string): Kind {
 }
 const LEGEND_KINDS: Kind[] = ["foundations", "squat", "red", "full"];
 
-export function FitnessBoardBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessBoardDefinition.fields>>) {
+export function FitnessBoardBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof fitnessBoardDefinition.fields>>) {
   const tableId = `${headingId}-table`;
   let ring = 0;
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-boardsec">
+    <section id={anchor} aria-labelledby={labelId} className="lh-section lh-boardsec">
       <div className="lh-wide">
         <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

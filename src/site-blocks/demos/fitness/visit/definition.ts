@@ -12,6 +12,7 @@ export const fitnessVisitDefinition = defineBlock({
     parking: { kind: "list", label: "Parking and finding us", min: 1, max: 5, of: { kind: "object", label: "Line", fields: { text: { kind: "text", label: "Line", word: "Item", max: 200 } } } },
     hoursHeading: { kind: "text", label: "Heading for the hours", max: 40 },
   },
+  regionName: ["bringHeading"],
   variants: [{ name: "default", description: "A checklist with square ticks beside a plain list of directions." }],
   serves: ["hours"],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "main" },

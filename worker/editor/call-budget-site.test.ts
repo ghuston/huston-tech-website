@@ -1,35 +1,45 @@
-// This site's own call budget run: the same counting World as call-budget.test.ts, but on hustonlogic.com's real files (every
-// tracked path, with the real text of src/content, src/forms and docs), so the count is for this site's real pages, items and
-// forms, not only the template's 40-page fixture. It drives the routes an owner meets on a normal edit of the real Home page.
+// This site's own call budget run: the same counting World as call-budget.test.ts, but on hustonlogic.com's own files (every
+// path of the repo, with the real text of src/forms and docs, and the content of the site's snapshot, tests/site-snapshot/), so the
+// count is for this site's pages, items and forms, not only the template's 40-page fixture, and nothing an owner publishes can change
+// it (docs/PROCESS.md rule 21). It drives the routes an owner meets on a normal edit of the Home page.
 // CALL_TABLE=1 prints the table.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { registry } from "../../src/blocks/definitions.ts";
 import { editableFields, valueAt } from "../../src/edit-mode/fields.ts";
+import { REGISTRY_PATH, registrySource } from "../../src/forms/registry.ts";
+import { isOwnerWritable } from "../../src/settings/owner-writable.ts";
 import { BUDGET, countOf, World, type Settled } from "./call-budget-support.ts";
 import { FakeGitHub } from "./fake-github.ts";
 import { readSite, validateSet } from "./site-reader.ts";
 
 const TEXT = /^(src\/content\/|src\/forms\/|docs\/[^/]+\.md$)/;
 
-/** Every tracked file, as GitHub would list it; the files the editor reads keep their real text. */
+const SNAPSHOT = "tests/site-snapshot/";
+
+/** Every file of the repo, as GitHub would list it, with the snapshot's content in place of the content; the files the editor reads keep their real text. */
 function realSiteFiles(): Record<string, string> {
   const files: Record<string, string> = {};
-  const paths = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean);
-  for (const path of paths) files[path] = TEXT.test(path) ? readFileSync(path, "utf8") : "bytes";
-  return files;
+  // A file deleted but not committed is still on git's list.
+  const paths = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter((path) => path !== "" && existsSync(path));
+  for (const path of paths) {
+    if (path.startsWith(SNAPSHOT)) files[path.slice(SNAPSHOT.length)] = readFileSync(path, "utf8");
+    else if (!(path.startsWith("src/content/") && isOwnerWritable(path))) files[path] ??= TEXT.test(path) ? readFileSync(path, "utf8") : "bytes";
+  }
+  const forms = Object.keys(files).flatMap((path) => /^src\/content\/forms\/([^/]+)\.json$/.exec(path)?.[1] ?? []);
+  return { ...files, [REGISTRY_PATH]: registrySource(forms) };
 }
 
 const PAGE = "/";
 
 /**
- * The first plain words on the real Home page that Edit mode may change, found at run time (never a fixed block number), so an
- * owner's own edit of Home can never make this test fail. Its new words differ from what is there and fit the field's limit.
+ * The first plain words on the snapshot's Home page that Edit mode may change, found at run time (never a fixed block number), so a
+ * new snapshot cannot make this test fail. Its new words differ from what is there and fit the field's limit.
  */
 function homeField(): { pointer: string; value: string } {
-  const home = JSON.parse(readFileSync("src/content/pages/home.json", "utf8")) as { blocks: { type: string; content?: unknown }[] };
+  const home = JSON.parse(realSiteFiles()["src/content/pages/home.json"]) as { blocks: { type: string; content?: unknown }[] };
   for (const [index, block] of home.blocks.entries()) {
     const definition = registry.find((entry) => entry.type === block.type);
     if (!definition) continue;
@@ -42,6 +52,9 @@ function homeField(): { pointer: string; value: string } {
   throw new Error("Home has no plain words Edit mode can change");
 }
 const { pointer: POINTER, value: VALUE } = homeField();
+
+/** A heading font the snapshot does not have, so choosing it is a change. */
+const OTHER_FONT = (JSON.parse(realSiteFiles()["src/content/brand.json"]) as { fonts: { display: string } }).fonts.display === "manrope" ? "sora" : "manrope";
 
 const mcpOk = (answer: Settled): boolean => answer.status === 200 && !(answer.body as { isError: boolean }).isError;
 const jsonOk = (answer: Settled): boolean => answer.status === 200 && (answer.body as { ok?: boolean }).ok === true;
@@ -85,7 +98,7 @@ const scenarios: SiteScenario[] = [
   { name: "POST /owner/edit/review", prep: withDraft, run: (w) => w.owner("POST", "/owner/edit/review", {}), ok: jsonOk },
   {
     name: "POST /owner/edit/review (brand change, with its preview)",
-    prep: (w) => w.quietly(() => w.owner("POST", "/owner/edit/draft", { page: "settings:brand", pointer: "/fonts/display", value: "manrope" })),
+    prep: (w) => w.quietly(() => w.owner("POST", "/owner/edit/draft", { page: "settings:brand", pointer: "/fonts/display", value: OTHER_FONT })),
     run: (w) => w.owner("POST", "/owner/edit/review", {}),
     ok: (a) => jsonOk(a) && typeof (a.body as { preview?: { link?: unknown } }).preview?.link === "string",
   },

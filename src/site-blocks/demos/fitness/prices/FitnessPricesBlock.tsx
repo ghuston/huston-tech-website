@@ -3,9 +3,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { fitnessPricesDefinition } from "./definition";
 
-export function FitnessPricesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessPricesDefinition.fields>>) {
+export function FitnessPricesBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof fitnessPricesDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-tint">
+    <section id={anchor} aria-labelledby={labelId} className="lh-section lh-tint">
       <div className="lh-wide">
         <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

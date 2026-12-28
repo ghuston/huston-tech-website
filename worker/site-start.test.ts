@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, test } from "node:test";
 import { createStartWorker } from "./site-start.ts";
-import { call, fixture, IP, json, makeWorld, SECRET_WORDS, SITE, WHO, type World } from "./site-start-fake.ts";
+import { call, fixture, IP, json, makeWorld, PUBLIC_EMAIL, SECRET_WORDS, SITE, WHO, type World } from "./site-start-fake.ts";
 import { retryDelay } from "./site-start-store.ts";
 
-const worker = createStartWorker(fixture);
+const worker = createStartWorker(fixture, PUBLIC_EMAIL);
 let world: World;
 let keys: string[] = [];
 retryDelay.ms = 0;
@@ -329,7 +329,7 @@ describe("send", () => {
   });
 
   test("answers too long for one cell are cut and say so", async () => {
-    const big = createStartWorker({ version: 1, chapters: [], screens: Array.from({ length: 60 }, (_, i) => ({ id: `t${i}`, chapter: 1, kind: "text", size: "long", question: "Q", label: "L", brief: "words" })) });
+    const big = createStartWorker({ version: 1, chapters: [], screens: Array.from({ length: 60 }, (_, i) => ({ id: `t${i}`, chapter: 1, kind: "text", size: "long", question: "Q", label: "L", brief: "words" })) }, PUBLIC_EMAIL);
     const key = await begin();
     const long = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`t${i}`, "x".repeat(1200)]));
     assert.equal((await big.fetch(call("/api/start/send", { key, body: { ...sendBody, answers: long } }), world.env)).status, 200);
@@ -487,7 +487,7 @@ describe("a preview: nothing stored", () => {
     assert.equal((await send(at("/api/start/save", { version: 3, answers: {} }))).status, 503);
     const file = await send(at("/api/start/file", new Uint8Array([1])));
     assert.equal(file.status, 503);
-    assert.equal((await json(file)).message, "I can't take files here. Email them to me instead. grant@hustonlogic.com");
+    assert.equal((await json(file)).message, `I can't take files here. Email them to me instead. ${PUBLIC_EMAIL}`);
     assert.equal((await send(at("/api/start/files-done", {}))).status, 503);
   });
 });

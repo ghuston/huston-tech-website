@@ -5,6 +5,7 @@
  * route's own guard. The client's key travels in a header and is stored only as its SHA-256; no log line holds it, its
  * hash, an address or a client's words.
  */
+import business from "../src/content/business.json" with { type: "json" };
 import { honeypot } from "../src/content/contact-fields.ts";
 import { startQuestions } from "../src/content/start.ts";
 import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "../src/lib/start-answers.ts";
@@ -24,7 +25,7 @@ import { log, resolveMode, type Mode } from "./env.ts";
 import { readBody } from "./read-body.ts";
 import type { StartEnv } from "./site-start-env.ts";
 import { addFile, filesDone, listFiles, reportMissed } from "./site-start-files.ts";
-import { fail, json } from "./site-start-http.ts";
+import { fail, json, refuseFile } from "./site-start-http.ts";
 import { FROM, linkEmail, sendNote, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
 import { looksLikeKey, markSent, newKey, readEntry, returnSendSlot, sha256, takeMailSlot, takeSendSlot, writeEntry, type Entry, type StoredEntry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
@@ -49,6 +50,8 @@ interface Context {
   url: URL;
   mode: Mode;
   questions: StartQuestions;
+  /** Where a client is sent with a file this page does not take: the public email the site shows today. */
+  publicEmail: string;
   /** null where nothing is stored: a preview, always, and local development without a namespace. */
   kv: KVNamespace | null;
   ip: string | null;
@@ -279,7 +282,7 @@ async function send(ctx: Context): Promise<Response> {
 /** The two file routes: there is nowhere to put a file without both the namespace and the bucket. */
 async function file(ctx: Context, route: "file" | "files-done"): Promise<Response> {
   const bucket = ctx.env.UPLOADS;
-  if (!ctx.kv || !bucket) return fail("no_files");
+  if (!ctx.kv || !bucket) return refuseFile("no_files", ctx.publicEmail);
   if (route === "files-done") {
     const body = await readJson(ctx.request, ROUTES[route].maxBytes, []);
     if (body instanceof Response) return body;
@@ -287,10 +290,10 @@ async function file(ctx: Context, route: "file" | "files-done"): Promise<Respons
   const found = await keyed(ctx);
   if (found instanceof Response) return found;
   const stored = { env: ctx.env, bucket, ...found };
-  return route === "file" ? addFile(ctx.request, stored) : filesDone(stored, ctx.questions, ctx.mode);
+  return route === "file" ? addFile(ctx.request, stored, ctx.publicEmail) : filesDone(stored, ctx.questions, ctx.mode);
 }
 
-export function createStartWorker(questions: StartQuestions) {
+export function createStartWorker(questions: StartQuestions, publicEmail: string) {
   return {
     async fetch(request: Request, env: StartEnv, execution?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
@@ -309,7 +312,7 @@ export function createStartWorker(questions: StartQuestions) {
       }
       // A preview never touches a namespace, even one bound to it by mistake: that would be the live one.
       const kv = mode === "preview" ? null : (env.EDITOR_KV ?? null);
-      const ctx: Context = { request, env, url, mode, questions, kv, ip: request.headers.get("cf-connecting-ip") };
+      const ctx: Context = { request, env, url, mode, questions, publicEmail, kv, ip: request.headers.get("cf-connecting-ip") };
       if (execution) ctx.later = (work) => execution.waitUntil(work);
       try {
         if (route === "begin") return await begin(ctx);
@@ -326,4 +329,4 @@ export function createStartWorker(questions: StartQuestions) {
   };
 }
 
-export default createStartWorker(startQuestions);
+export default createStartWorker(startQuestions, business.email);

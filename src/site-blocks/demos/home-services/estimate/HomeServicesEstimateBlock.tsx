@@ -5,9 +5,9 @@ import type { ContentOf } from "@/blocks/schema";
 import { DemoForm } from "../../shared/on-demand";
 import type { homeServicesEstimateDefinition } from "./definition";
 
-export function HomeServicesEstimateBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
+export function HomeServicesEstimateBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof homeServicesEstimateDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-estimate-section">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-estimate-section">
       <div className="hs-wide">
         <div className="hs-estimate" data-arrive="rise">
           <div className="hs-estimate-words">

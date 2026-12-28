@@ -14,6 +14,7 @@ import { plainText } from "./http.ts";
 import { handleMcp } from "./editor/mcp.ts";
 import { handleOwner } from "./editor/owner-routes.ts";
 import { handleStartOwner, isStartOwnerPath } from "./site-start-owner.ts";
+import { scheduledTick } from "./editor/watch.ts";
 import { comesDownOnItsOwn } from "./timed.ts";
 
 type ProviderEnv = EditorEnv & { OAUTH_PROVIDER?: OAuthHelpers };
@@ -130,8 +131,9 @@ export default {
     if (isStartOwnerPath(url.pathname)) return handleStartOwner(request, env, url);
     return handleEditor(request, env, ctx, url);
   },
-  // The 15-minute timer, only while wrangler.jsonc has a cron (timed.rebuild, or a payments setting): the template's Worker runs it.
+  // Two timers, told apart by their own expression (worker/editor/watch.ts): every 5 minutes, only while the editor is on, a look at
+  // a change that was stopped; every 15 minutes (timed.rebuild, or a payments setting) the template's Worker's jobs.
   async scheduled(controller: ScheduledController, env: ProviderEnv): Promise<void> {
-    await templateWorker.scheduled(controller, env);
+    await scheduledTick(controller, env, workerConfig, () => templateWorker.scheduled(controller, env));
   },
 } satisfies ExportedHandler<ProviderEnv>;

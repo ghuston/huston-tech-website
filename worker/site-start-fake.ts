@@ -9,6 +9,8 @@ import { createFakeR2, type FakeR2 } from "./uploads/fake-r2.ts";
 export const SITE = "https://hustonlogic.com";
 export const IP = "203.0.113.9";
 export const WHO = { business: "Acme Roofing", firstName: "Adaline", email: "ada@example.org" };
+/** Stands in for the public email, which the owner can change at any time (src/settings/owner-writable.ts). */
+export const PUBLIC_EMAIL = "hello@example.test";
 export const SECRET_WORDS = "We patch leaky roofs in the rain.";
 
 const base = { chapter: 1 as const, question: "Q" };

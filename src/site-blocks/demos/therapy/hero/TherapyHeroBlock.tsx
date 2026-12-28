@@ -8,10 +8,10 @@ import { SameSideMark } from "../mark/SameSideMark";
 import type { therapyHeroDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function TherapyHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof therapyHeroDefinition.fields>>) {
+export function TherapyHeroBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof therapyHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="ss-hero">
+    <section id={anchor} aria-labelledby={labelId} className="ss-hero">
       <div className="ss-wide">
         <SameSideMark drift className="ss-mark-hero" />
         <Heading id={headingId} className="ss-h1 ss-in ss-in-1" {...field("/title")}>

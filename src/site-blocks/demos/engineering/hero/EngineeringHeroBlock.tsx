@@ -11,13 +11,14 @@ export function EngineeringHeroBlock({
   content,
   anchor,
   headingId,
+  labelId,
   primary,
   business,
   marked,
 }: BlockProps<ContentOf<typeof engineeringHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="fc-hero">
+    <section id={anchor} aria-labelledby={labelId} className="fc-hero">
       <div className="fc-wrap">
         <div className="fc-hero-grid">
           <div className="fc-hero-copy">

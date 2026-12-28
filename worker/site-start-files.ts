@@ -7,7 +7,7 @@ import { sendEmail } from "./email.ts";
 import { log, type Mode } from "./env.ts";
 import { readBytes } from "./read-body.ts";
 import type { StartEnv } from "./site-start-env.ts";
-import { fail, json } from "./site-start-http.ts";
+import { fail, json, refuseFile } from "./site-start-http.ts";
 import { filesNote, FROM, sheetRow, sheetTab, SITE_EMAIL } from "./site-start-mail.ts";
 import { readEntry, writeEntry, writeReported, type Entry } from "./site-start-store.ts";
 import { appendRow } from "./site-sheets.ts";
@@ -108,24 +108,24 @@ async function holding(bucket: R2Bucket, hash: string): Promise<{ files: number;
   };
 }
 
-export async function addFile(request: Request, { kv, bucket, hash, entry }: Stored): Promise<Response> {
+export async function addFile(request: Request, { kv, bucket, hash, entry }: Stored, publicEmail: string): Promise<Response> {
   if (entry.sent.length === 0) return fail("send_first");
   const limit = START_FILE_LIMITS.fileBytes;
-  if (Number(request.headers.get("content-length") ?? "0") > limit + BODY_SLACK) return fail("file_too_big");
+  if (Number(request.headers.get("content-length") ?? "0") > limit + BODY_SLACK) return refuseFile("file_too_big", publicEmail);
   const body = await readBytes(request, limit + BODY_SLACK);
-  if (body === null || body.length > limit) return fail("file_too_big");
+  if (body === null || body.length > limit) return refuseFile("file_too_big", publicEmail);
 
   const found = detectKind(body);
   if ("refused" in found || (found.kind === "pdf" && (tooManyNames(body) || !checkPdf(body, limit).ok))) {
     log("start_file_refused");
-    return fail("kind");
+    return refuseFile("kind", publicEmail);
   }
 
   const { filesPerClient, bytesPerClient, filesPerDay } = START_FILE_LIMITS;
   const before = await holding(bucket, hash);
   if (before.files >= filesPerClient || before.bytes + body.length > bytesPerClient || before.today >= filesPerDay) {
     log("start_file_full");
-    return fail("full");
+    return refuseFile("full", publicEmail);
   }
 
   const given = decoded(request.headers.get("x-file-name")?.slice(0, 1000)).split(/[\\/]/).pop() ?? "";
@@ -153,7 +153,7 @@ export async function addFile(request: Request, { kv, bucket, hash, entry }: Sto
     if (after.files > filesPerClient || after.bytes > bytesPerClient || after.today > filesPerDay) {
       await bucket.delete(path);
       log("start_file_full");
-      return fail("full");
+      return refuseFile("full", publicEmail);
     }
   } catch {
     log("start_file_recount_failed");

@@ -6,9 +6,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { pastWorkCardsDefinition } from "./definition";
 
-export function PastWorkCardsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof pastWorkCardsDefinition.fields>>) {
+export function PastWorkCardsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof pastWorkCardsDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}

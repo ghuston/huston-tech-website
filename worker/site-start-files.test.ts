@@ -5,10 +5,10 @@ import { START_FILE_LIMITS } from "../src/lib/start-types.ts";
 import { handleApi } from "./api.ts";
 import { newId } from "./site-start-files.ts";
 import { createStartWorker } from "./site-start.ts";
-import { call, fixture, json, makeWorld, WHO, type World } from "./site-start-fake.ts";
+import { call, fixture, json, makeWorld, PUBLIC_EMAIL, WHO, type World } from "./site-start-fake.ts";
 import { retryDelay } from "./site-start-store.ts";
 
-const worker = createStartWorker(fixture);
+const worker = createStartWorker(fixture, PUBLIC_EMAIL);
 let world: World;
 let key: string;
 retryDelay.ms = 0;
@@ -23,8 +23,8 @@ const PNG = bytes([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const WEBP = bytes("RIFF\u0010\u0000\u0000\u0000WEBP");
 const HEIC = bytes("\u0000\u0000\u0000\u0018ftypheic");
 const pdf = (inside = ""): Uint8Array => new TextEncoder().encode(`%PDF-1.4\n1 0 obj << /Type /Page ${inside} >> endobj\n%%EOF\n`);
-const REFUSED = "I can't take that kind of file here. Email it to me instead. grant@hustonlogic.com";
-const FULL = "That's the most I can take here. Email me the rest. grant@hustonlogic.com";
+const REFUSED = `I can't take that kind of file here. Email it to me instead. ${PUBLIC_EMAIL}`;
+const FULL = `That's the most I can take here. Email me the rest. ${PUBLIC_EMAIL}`;
 
 const send = (request: Request) => worker.fetch(request, world.env);
 const upload = (body: Uint8Array, name = "logo.png", headers: Record<string, string> = {}) =>
@@ -111,7 +111,7 @@ describe("adding a file", () => {
     const big = bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes + 1);
     const response = await upload(big, "big.jpg");
     assert.equal(response.status, 413);
-    assert.equal((await json(response)).message, "That file is too big for me to take here. Email it to me instead. grant@hustonlogic.com");
+    assert.equal((await json(response)).message, `That file is too big for me to take here. Email it to me instead. ${PUBLIC_EMAIL}`);
     assert.equal((await upload(JPEG, "a.jpg", { "content-length": String(START_FILE_LIMITS.fileBytes + 2000) })).status, 413);
     assert.equal(stored().length, 0);
     assert.equal((await upload(bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes), "just.jpg")).status, 200);

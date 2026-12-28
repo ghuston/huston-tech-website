@@ -9,6 +9,7 @@ export const readingGuideDefinition = defineBlock({
     title: { kind: "text", label: "Panel title", max: 60 },
     items: { kind: "list", label: "Items", min: 1, max: 5, of: { kind: "object", label: "Item", fields: { text: { kind: "text", label: "Words", max: 300 } } } },
   },
+  noRegion: true,
   variants: [{ name: "default", description: "A bordered white panel at a readable width." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this panel has none." },

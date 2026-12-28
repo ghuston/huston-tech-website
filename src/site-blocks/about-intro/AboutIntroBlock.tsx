@@ -7,10 +7,10 @@ import type { ContentOf } from "@/blocks/schema";
 import type { aboutIntroDefinition } from "./definition";
 
 /** A photo beside a heading and a paragraph: a wide photo card (About, the two owners), or one person's round photo in the logo's ring (`ring`). */
-export function AboutIntroBlock({ content, variant, anchor, headingId }: BlockProps<ContentOf<typeof aboutIntroDefinition.fields>>) {
+export function AboutIntroBlock({ content, variant, anchor, headingId, labelId }: BlockProps<ContentOf<typeof aboutIntroDefinition.fields>>) {
   const ring = variant === "ring";
   return (
-    <section id={anchor} aria-labelledby={headingId}>
+    <section id={anchor} aria-labelledby={labelId}>
       <Container className={ring ? "grid items-center gap-10 md:grid-cols-[320px_1fr] md:gap-16" : "grid items-center gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16"}>
         {ring ? (
           <RingHeadshot className="max-w-photo md:max-w-none" image={content.photo} mark={field("/photo")} />

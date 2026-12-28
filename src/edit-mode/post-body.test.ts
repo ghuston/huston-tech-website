@@ -60,8 +60,8 @@ test("bold inside a link, a [[placeholder]] and stray asterisks are kept as they
   assert.deepEqual(bodyFromNodes(nodesFromBody(odd)), odd);
 });
 
-test("every post on the site survives opening and saving", () => {
-  const dir = "src/content/collections/posts";
+test("every post of this site's snapshot survives opening and saving", () => {
+  const dir = "tests/site-snapshot/src/content/collections/posts";
   const names = readdirSync(dir).filter((name) => name.endsWith(".json"));
   assert.ok(names.length > 0);
   for (const name of names) {

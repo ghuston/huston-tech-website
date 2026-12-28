@@ -8,10 +8,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { contactNextDefinition } from "./definition";
 
-export function ContactNextBlock({ content, headingId }: BlockProps<ContentOf<typeof contactNextDefinition.fields>>) {
+export function ContactNextBlock({ content, headingId, labelId }: BlockProps<ContentOf<typeof contactNextDefinition.fields>>) {
   const email = getBusiness().email.trim();
   return (
-    <section aria-labelledby={headingId}>
+    <section aria-labelledby={labelId}>
       <Container>
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}

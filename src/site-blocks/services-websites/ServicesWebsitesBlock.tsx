@@ -9,10 +9,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { servicesWebsitesDefinition } from "./definition";
 
-export function ServicesWebsitesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof servicesWebsitesDefinition.fields>>) {
+export function ServicesWebsitesBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof servicesWebsitesDefinition.fields>>) {
   return (
     // scroll-mt: the renderer's padding is now above the section, so the old 48px margin plus that padding keeps the jump where it was.
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         <ArtAside art={<SiteFramesArt draw />}>
           <h2 id={headingId} className="font-ui text-h2 font-bold" {...field("/heading")}>

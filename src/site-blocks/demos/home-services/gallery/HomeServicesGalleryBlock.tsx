@@ -8,9 +8,9 @@ import type { homeServicesGalleryDefinition } from "./definition";
 const ART = [HardwareDetail, TileDetail, FloorDetail, VanityDetail] as const;
 const SLOTS = ["home-services/detail-hardware", "home-services/detail-tile", "home-services/detail-floor", "home-services/detail-vanity"] as const;
 
-export function HomeServicesGalleryBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesGalleryDefinition.fields>>) {
+export function HomeServicesGalleryBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeServicesGalleryDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-gallery-section">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-gallery-section">
       <div className="hs-wide">
         <h2 id={headingId} className="hs-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}
