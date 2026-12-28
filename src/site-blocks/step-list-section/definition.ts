@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const stepListSectionDefinition = defineBlock({
   type: "step-list-section",
+  buttons: "row",
   title: "Numbered list section",
   description: "A heading and a numbered list, each item starting with a bold lead-in.",
   source: "site",

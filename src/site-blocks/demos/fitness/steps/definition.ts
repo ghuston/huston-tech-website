@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const fitnessStepsDefinition = defineBlock({
   type: "fitness-steps",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Strength studio first session",
   description: "What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.",
   source: "site",

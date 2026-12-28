@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { PhoneScreens } from "@/components/hl/PhoneScreens";
 import { TalkPairs } from "@/components/hl/TalkPairs";
@@ -15,9 +16,12 @@ export function SystemsDemoBlock({ content, anchor, headingId, labelId }: BlockP
       <p className="mt-5 max-w-intro text-body" {...field("/body")}>
         {content.body}
       </p>
-      <div className="mt-10 max-w-note">
-        <TalkPairs pairs={content.pairs} pointer="/pairs" />
-      </div>
+      {buttonsUnder(
+        <div className="mt-10 max-w-note">
+          <TalkPairs pairs={content.pairs} pointer="/pairs" />
+        </div>,
+        content.buttons,
+      )}
     </>
   );
   const screens = <PhoneScreens screens={content.screens} label={content.screensLabel} note={content.screensNote} pointer={{ screens: "/screens", note: "/screensNote" }} />;

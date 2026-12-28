@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { TextLink } from "@/components/hl/TextLink";
@@ -18,20 +19,23 @@ export function TextStackBlock({ content, anchor, headingId, labelId }: BlockPro
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <div className={stackClass[content.width]}>
-          {content.paragraphs.map((paragraph, index) => (
-            <p key={paragraph.text}>
-              <Marked mark={field(`/paragraphs/${index}/text`)}>
-                <Text>{paragraph.text}</Text>
-              </Marked>
-              {paragraph.link ? (
-                <TextLink inline href={paragraph.link.href} mark={field(`/paragraphs/${index}/link/label`)}>
-                  {paragraph.link.label}
-                </TextLink>
-              ) : null}
-            </p>
-          ))}
-        </div>
+        {buttonsUnder(
+          <div className={stackClass[content.width]}>
+            {content.paragraphs.map((paragraph, index) => (
+              <p key={paragraph.text}>
+                <Marked mark={field(`/paragraphs/${index}/text`)}>
+                  <Text>{paragraph.text}</Text>
+                </Marked>
+                {paragraph.link ? (
+                  <TextLink inline href={paragraph.link.href} mark={field(`/paragraphs/${index}/link/label`)}>
+                    {paragraph.link.label}
+                  </TextLink>
+                ) : null}
+              </p>
+            ))}
+          </div>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

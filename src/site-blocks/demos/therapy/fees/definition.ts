@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const therapyFeesDefinition = defineBlock({
   type: "therapy-fees",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Couples therapy fees",
   description: "What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.",
   source: "site",

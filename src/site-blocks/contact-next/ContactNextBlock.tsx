@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { TextLink } from "@/components/hl/TextLink";
 import { BUSINESS_KEY } from "@/edit-mode/doc-keys";
@@ -28,16 +29,19 @@ export function ContactNextBlock({ content, headingId, labelId }: BlockProps<Con
             </li>
           ))}
         </ol>
-        <p className="mt-8 flex flex-wrap items-center gap-x-2 text-control">
-          <Marked mark={field("/emailLabel")}>{content.emailLabel}</Marked>{" "}
-          {email ? (
-            <span {...docMark(BUSINESS_KEY)}>
-              <TextLink inline href={`mailto:${email}`} mark={field("/email")}>
-                {email}
-              </TextLink>
-            </span>
-          ) : null}
-        </p>
+        {buttonsUnder(
+          <p className="mt-8 flex flex-wrap items-center gap-x-2 text-control">
+            <Marked mark={field("/emailLabel")}>{content.emailLabel}</Marked>{" "}
+            {email ? (
+              <span {...docMark(BUSINESS_KEY)}>
+                <TextLink inline href={`mailto:${email}`} mark={field("/email")}>
+                  {email}
+                </TextLink>
+              </span>
+            ) : null}
+          </p>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

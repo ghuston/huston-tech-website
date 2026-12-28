@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const therapyHeroDefinition = defineBlock({
   type: "therapy-hero",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Couples therapy opening",
   description: "The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).",
   source: "site",

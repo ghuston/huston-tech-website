@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const dotSectionDefinition = defineBlock({
   type: "dot-section",
+  buttons: "row",
   title: "Dotted list section",
   description: "A heading, an optional sentence, a list with green dots and, if wanted, one client quote; a fading line above if wanted.",
   source: "site",

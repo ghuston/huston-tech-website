@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const bakeryOrderDefinition = defineBlock({
   type: "bakery-order",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Bakery order-ahead form",
   description: "The order-ahead form that sends nothing: a pickup pre-order (items with quantity steppers and a running total, a pickup day from tomorrow, a time, name and phone) or a catering request (head count, date, time, kind of spread, details, name, email, phone). Pickup days and times come from the opening hours on the page. On submit it shows what a real shop would say, a summary, and a line that nothing was sent.",
   source: "site",

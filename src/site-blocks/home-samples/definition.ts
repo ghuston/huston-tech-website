@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeSamplesDefinition = defineBlock({
   type: "home-samples",
+  buttons: { none: "It ends with a link of its own." },
   title: "Sample sites on Home",
   description: "A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.",
   source: "site",

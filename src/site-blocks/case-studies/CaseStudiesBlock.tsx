@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { ProofChips } from "@/components/hl/ProofChips";
@@ -49,9 +50,12 @@ export function CaseStudiesBlock({ content, anchor, headingId, labelId }: BlockP
               <TestimonialRow testimonials={standalone.slice(0, 1)} />
             </div>
           </article>
-          <div className="mt-12">
-            <ProofChips content={{ stats: content.stats, footnote: content.footnote }} pointer="" />
-          </div>
+          {buttonsUnder(
+            <div className="mt-12">
+              <ProofChips content={{ stats: content.stats, footnote: content.footnote }} pointer="" />
+            </div>,
+            content.buttons,
+          )}
         </div>
       </Container>
     </section>

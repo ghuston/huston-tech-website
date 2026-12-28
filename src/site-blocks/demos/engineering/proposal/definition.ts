@@ -3,6 +3,7 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 
 export const engineeringProposalDefinition = defineBlock({
   type: "engineering-proposal",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering proposal request",
   description:
     "The one place to ask: a heading, a tap-to-call number, the office hours, a short form that sends nothing and a line on what happens next.",

@@ -5,7 +5,7 @@ import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import type { AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { activate, axeClean, expectNoWrites, headline as heroHeadline, HEADLINE_LABEL, isTouch, openScreen, OTHER_PAGE, otherPageUrl, press, sheet, startWords, watch, webkitHeaders, blocksHydrated, openAsk, openThing, openChooser, fromChanges, makePng, HEADLINE, libraryHeroTitle, HEADLINE_AT } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, headline as heroHeadline, HEADLINE_LABEL, isTouch, openScreen, OTHER_PAGE, otherPageUrl, press, sheet, startWords, watch, webkitHeaders, blocksHydrated, openAsk, openThing, openChooser, fromChanges, makePng, HEADLINE, HEADLINE_AT, demoHeadline } from "./edit-sheet-support";
 
 // Try-it mode in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-3-design.md, T12): the built site, opened the
 // way a visitor opens it. Nothing here is signed in, and no request may go to the owner's routes or write anything.
@@ -120,7 +120,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
 
   const bar = page.getByRole("region", { name: "Edit mode demo" });
   await expect(bar.getByText("No changes yet")).toBeVisible();
-  const headline = libraryHeroTitle(page);
+  const headline = demoHeadline(page);
   const original = await headline.innerText();
   const holder = page.locator('[data-block="photo-text"] [data-hl-f="/image"]');
   const img = holder.locator("img");
@@ -189,7 +189,7 @@ test("a photo is read in the browser, shown on the page, and put back by Reset",
   await expect(img).toHaveAttribute("alt", "A tiny test picture");
 
   await Promise.all([page.waitForEvent("load"), fromChanges(page, "Reset", touch)]);
-  await expect(libraryHeroTitle(page)).toHaveText(original);
+  await expect(demoHeadline(page)).toHaveText(original);
   await expect(page.locator('[data-block="photo-text"] [data-hl-f="/image"] img').first()).toHaveAttribute("src", originalSrc!);
   expectNoWrites(seen);
 });
@@ -242,7 +242,7 @@ test("the demo ask box: a stubbed Turnstile, a fixed answer and the used-up shee
   await expect(dialog).toBeVisible();
   await axeClean(page);
   await dialog.getByLabel("Ask for a change").fill("Make the headline different");
-  await activate(page, dialog.getByRole("button", { name: "Send", exact: true }), touch);
+  await activate(page, dialog.getByRole("button", { name: "Ask AI", exact: true }), touch);
   await expect(dialog.locator("slot[name=hl-try-ts]")).toHaveCount(1);
   await axeClean(page);
   release();

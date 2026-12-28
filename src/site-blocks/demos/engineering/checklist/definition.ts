@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const engineeringChecklistDefinition = defineBlock({
   type: "engineering-checklist",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering checklist",
   description:
     "A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.",

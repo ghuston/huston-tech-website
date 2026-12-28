@@ -92,6 +92,12 @@ export const darkShowcaseRoute = `${showcaseRoute}/dark`;
 /** The six sample sites' sections (docs/demos.md), apart so /blocks stays light (src/blocks/showcase-list.ts). Built, scanned and removed with /blocks. */
 export const sampleShowcaseRoute = `${showcaseRoute}/samples`;
 
+/**
+ * Every section with a row of buttons, and a text with every mark in it. Apart from /blocks because the state specs open and scan
+ * /blocks again and again; this page is scanned once a project (and in the dark palette by tests/a11y/dark-palette.spec.ts). Built and removed with /blocks.
+ */
+export const rowsShowcaseRoute = `${showcaseRoute}/rows`;
+
 /** The sample business page the try-it demo edits (src/content/sample-site.ts). Built, scanned for accessibility and removed with /blocks; never indexed, never audited by Lighthouse. */
 export const sampleRoute = SAMPLE_PATH;
 
@@ -125,7 +131,7 @@ export function ownerRoutes(outDir: string): string[] {
 
 /**
  * Real pages that stay out of the sitemap (noindex): the thanks page, `/card` (the NFC business card, a route of its own
- * outside the page files), `/start` (the client questionnaire), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, the sample page, one example item page, draft posts and draft catalog items. The other example
+ * outside the page files), `/start` (the client questionnaire), the sample sites (`/demos/<id>`), the owner's pages (editor on), the showcase, its page of button rows and marks, the sample page, one example item page, draft posts and draft catalog items. The other example
  * item pages are `showcaseItemRoutes`.
  */
-export const noindexRoutes = [THANKS_PATH, "/card", "/start", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];
+export const noindexRoutes = [THANKS_PATH, "/card", "/start", ...demoPaths, ...giftCardThanks, ...bookingThanks, ...ownerRoutes(join(process.cwd(), "out")), showcaseRoute, darkShowcaseRoute, rowsShowcaseRoute, sampleShowcaseRoute, sampleRoute, exampleItemRoute, ...blog.draftPosts, ...catalogItemRoutes.drafts];

@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeAboutDefinition = defineBlock({
   type: "home-about",
+  buttons: { none: "It ends with a link of its own." },
   title: "The two of us",
   description: "Two portraits side by side, a heading, one paragraph and a link to the About page.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesFooterDefinition = defineBlock({
   type: "home-services-footer",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services footer",
   description: "The sample showroom's footer: the name, the place, the phone number, the license line and a short note.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const privacyTextDefinition = defineBlock({
   type: "privacy-text",
+  buttons: { none: "Policy text is read, not acted on; a button would distract from it." },
   title: "The privacy statement",
   description: "The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.",
   source: "site",

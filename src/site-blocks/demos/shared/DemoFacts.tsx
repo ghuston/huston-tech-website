@@ -48,7 +48,8 @@ export function DemoContact({ by, business, marked, className }: Own & { by: "ph
   const { doc, mark } = marksFor(marked);
   return (
     <span className="demo-contact" {...doc}>
-      <a href={line.href ?? undefined} className={className}>
+      {/* A full tap area where no sample stylesheet is loaded (the showcase); a sample's own CSS, being unlayered, still wins. */}
+      <a href={line.href ?? undefined} className={["inline-flex min-h-11 items-center", className].filter(Boolean).join(" ")}>
         <Marked mark={mark(`/${by}`)}>{line.text}</Marked>
       </a>
     </span>

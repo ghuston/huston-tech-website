@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const workshopsClassesDefinition = defineBlock({
   type: "workshops-classes",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print studio classes",
   description: "The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.",
   source: "site",

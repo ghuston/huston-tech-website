@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeWhyDefinition = defineBlock({
   type: "home-why",
+  buttons: "row",
   title: "Why hire me",
   description: "A two-voice heading and a paragraph, the checks every build passes on a track, a callout and three points.",
   source: "site",

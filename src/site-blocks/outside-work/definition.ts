@@ -2,12 +2,13 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const outsideWorkDefinition = defineBlock({
   type: "outside-work",
+  buttons: { none: "It has its own button." },
   title: "Outside of work",
   description: "A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.",
   source: "site",
   fields: {
     heading: { kind: "text", label: "Heading", max: 60 },
-    body: { kind: "text", label: "Paragraph", max: 800 },
+    body: { kind: "text", label: "Paragraph", max: 800, format: "paragraph" },
     cta: { kind: "action", label: "Button", labelMax: 60, required: false, help: "The address @booking means your booking link." },
     wideLarge: { kind: "image", shape: "3:2", label: "Wide photo, large", help: "Spans the top of the cluster." },
     tallLarge: { kind: "image", shape: "4:5", label: "Tall photo, large", help: "Bottom left of the cluster; a mood photo works well here." },

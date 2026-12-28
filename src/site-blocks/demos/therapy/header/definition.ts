@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const therapyHeaderDefinition = defineBlock({
   type: "therapy-header",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Couples therapy header",
   description: "The sample therapist's header: the practice name, the full license line and one link to the call. There is no menu; the page is one letter.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const engineeringProcessDefinition = defineBlock({
   type: "engineering-process",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering process",
   description:
     "How a job runs as a numbered sheet set: each step is a sheet with its number, a title, a few sentences and a typical time, with a photo of survey stakes beside them.",

@@ -4,6 +4,7 @@ import { giftFields } from "./fields.ts";
 
 export const workshopsGiftDefinition = defineBlock({
   type: "workshops-gift",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print workshop gift certificates",
   description: "The second working flow: an amount (three chips or another amount from $25 to $300), to, from, a message of up to 140 characters, print or email on a date, a live preview of the printed certificate in two inks, a review, and a confirmation with a demo code that works in the booking section in the same tab. Nothing is charged and nothing is sent.",
   source: "site",

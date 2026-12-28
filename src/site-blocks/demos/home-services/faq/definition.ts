@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesFaqDefinition = defineBlock({
   type: "home-services-faq",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services questions",
   description: "A heading and a handful of questions that open to show their answers. Works without JavaScript and by keyboard.",
   source: "site",

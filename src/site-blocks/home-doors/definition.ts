@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeDoorsDefinition = defineBlock({
   type: "home-doors",
+  buttons: { none: "Each door has its own link already." },
   title: "The two doors",
   description: "Two ways to start, one card each: the offer's name, a line and a button. \"Say hello\" in the menu lands here.",
   source: "site",

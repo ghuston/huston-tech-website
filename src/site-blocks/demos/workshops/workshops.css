@@ -679,6 +679,9 @@ html:has([data-demo="workshops"]) {
   font-weight: 600;
 }
 [data-demo="workshops"] .op-groups a {
+  /* A link inside a sentence keeps the line it is in. */
+  display: inline;
+  min-height: auto;
   color: var(--op-ink);
   text-decoration-color: var(--op-pink);
   text-decoration-thickness: 2px;

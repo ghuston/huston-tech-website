@@ -3,6 +3,7 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 
 export const therapyContactDefinition = defineBlock({
   type: "therapy-contact",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Couples therapy contact",
   description: "The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-call number and the office hours (both from its business details), a short form that sends nothing (no free-text box) and, beside it, what happens next in a few steps.",
   source: "site",

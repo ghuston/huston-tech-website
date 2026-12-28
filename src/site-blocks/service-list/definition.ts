@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const serviceListDefinition = defineBlock({
   type: "service-list",
+  buttons: "row",
   title: "Service list",
   description: "A heading and a list of services, each with a small heading and a paragraph and a fading line between them, then a closing sentence.",
   source: "site",
@@ -20,7 +21,7 @@ export const serviceListDefinition = defineBlock({
         label: "Service",
         fields: {
           title: { kind: "text", label: "Small heading", max: 60 },
-          paragraph: { kind: "text", label: "Paragraph", max: 400 },
+          paragraph: { kind: "text", label: "Paragraph", max: 400, format: "paragraph" },
         },
       },
     },

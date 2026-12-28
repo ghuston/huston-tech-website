@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const engineeringFooterDefinition = defineBlock({
   type: "engineering-footer",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering footer",
   description:
     "The sample engineer's footer: the firm and license line, the city, a phone number and email, and one line that this is a sample.",

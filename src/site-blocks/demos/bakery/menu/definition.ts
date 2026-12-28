@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const bakeryMenuDefinition = defineBlock({
   type: "bakery-menu",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Bakery menu",
   description: "The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, each item with its price on a dotted leader and a short line where it helps. One column on a phone, two on a computer. Three photos sit above it.",
   source: "site",

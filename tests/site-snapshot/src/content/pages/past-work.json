@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Past work",
-    "order": 4,
+    "order": 40,
     "places": [
       "footer"
     ]

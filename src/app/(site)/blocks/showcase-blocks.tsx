@@ -27,12 +27,24 @@ function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<stri
   return { ...content, heading };
 }
 
-/** Every one of `definitions` (all blocks but the sample sites' own, which are on /blocks/samples) in every variant, built from its own example content by the same wrapper pages use. A list block shows its kind's example items, so the page does not change when real items are added. */
-export function ShowcaseBlocks({ definitions = showcaseDefinitions }: { definitions?: readonly AnyBlockDefinition[] }) {
-  const seenHeadings = new Set<string>();
+/** What a section on a showcase page needs besides its content: its kind's example items, the example business and the example settings. */
+export function showcaseGiven() {
   const showcaseCatalog = getShowcaseCatalog();
   const showcaseGiftCards = getShowcaseGiftCards();
   const showcaseBooking = getShowcaseBooking() ?? undefined;
+  return (def: AnyBlockDefinition) => ({
+    items: def.collection === undefined ? [] : (collectionFor(def.collection)?.example ?? []),
+    business: exampleBusiness,
+    catalog: def.collection === "catalog" ? showcaseCatalog : undefined,
+    giftCards: def.type === GIFT_CARD_BLOCK ? showcaseGiftCards : undefined,
+    booking: def.type === BOOKING_BLOCK ? showcaseBooking : undefined,
+  });
+}
+
+/** Every one of `definitions` (all blocks but the sample sites' own, which are on /blocks/samples) in every variant, built from its own example content by the same wrapper pages use. A list block shows its kind's example items, so the page does not change when real items are added. */
+export function ShowcaseBlocks({ definitions = showcaseDefinitions }: { definitions?: readonly AnyBlockDefinition[] }) {
+  const seenHeadings = new Set<string>();
+  const given = showcaseGiven();
   // The showcase's own hero is block 0; each example after it counts up, so a marker's index names its example.
   const before = definitions.map((_, i) => definitions.slice(0, i).reduce((sum, def) => sum + def.variants.length, 0));
   return (
@@ -61,11 +73,7 @@ export function ShowcaseBlocks({ definitions = showcaseDefinitions }: { definiti
                 index={1}
                 fileIndex={position}
                 primary={false}
-                items={def.collection === undefined ? [] : (collectionFor(def.collection)?.example ?? [])}
-                business={exampleBusiness}
-                catalog={def.collection === "catalog" ? showcaseCatalog : undefined}
-                giftCards={def.type === GIFT_CARD_BLOCK ? showcaseGiftCards : undefined}
-                booking={def.type === BOOKING_BLOCK ? showcaseBooking : undefined}
+                {...given(def)}
               />
             </div>
           );

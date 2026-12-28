@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const textSectionDefinition = defineBlock({
   type: "text-section",
+  buttons: { none: "It has its own button and links already." },
   title: "Text section",
   description: "A heading and one paragraph, with an optional link inside the paragraph, a link under it or a call button, and a fading line above if wanted.",
   source: "site",

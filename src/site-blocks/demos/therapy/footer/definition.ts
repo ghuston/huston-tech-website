@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const therapyFooterDefinition = defineBlock({
   type: "therapy-footer",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Couples therapy footer",
   description: "The sample therapist's footer: the practice name, city and phone number (from its business details), the license line and the emergency notice.",
   source: "site",

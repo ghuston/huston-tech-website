@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const demosIndexDefinition = defineBlock({
   type: "demos-index",
+  buttons: { none: "Each sample has its own two links." },
   title: "The list of sample sites",
   description: "A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const engineeringBandDefinition = defineBlock({
   type: "engineering-band",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering photo band",
   description:
     "A full-width photo of a graded site between the opening and the first section, framed in thin rules with its photo-log label under it.",

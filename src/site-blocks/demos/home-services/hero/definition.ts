@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesHeroDefinition = defineBlock({
   type: "home-services-hero",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services hero",
   description: "The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.",
   source: "site",

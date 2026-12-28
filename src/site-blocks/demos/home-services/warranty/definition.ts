@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesWarrantyDefinition = defineBlock({
   type: "home-services-warranty",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services warranty",
   description: "The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const closingCallDefinition = defineBlock({
   type: "closing-call",
+  buttons: { none: "It already holds two buttons of its own." },
   title: "Closing call",
   description: "The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.",
   source: "site",

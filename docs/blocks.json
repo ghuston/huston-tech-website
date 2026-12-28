@@ -220,6 +220,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -249,6 +252,30 @@
           "label": "Button",
           "required": false,
           "labelMax": 40
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -291,6 +318,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -340,6 +370,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -385,6 +439,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -413,6 +470,30 @@
                 "label": "Paragraph",
                 "required": true,
                 "max": 900
+              }
+            ]
+          }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
               }
             ]
           }
@@ -455,6 +536,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -490,6 +574,30 @@
                 "label": "Answer",
                 "required": true,
                 "max": 900
+              }
+            ]
+          }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
               }
             ]
           }
@@ -534,6 +642,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "heading",
@@ -562,6 +673,30 @@
           "label": "Small note under the button",
           "required": false,
           "max": 160
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -599,6 +734,9 @@
       },
       "fixedAnchor": "book",
       "interactive": null,
+      "buttons": {
+        "none": "Its form and booking button are the action; another button would compete with them."
+      },
       "fields": [
         {
           "name": "heading",
@@ -667,6 +805,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "The form's own send button is the action; another button would compete with it."
+      },
       "fields": [
         {
           "name": "form",
@@ -721,6 +862,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -767,6 +911,30 @@
           "help": "When given, the line shows the site's email address after these words.",
           "required": false,
           "max": 80
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -779,6 +947,14 @@
           {
             "lead": "The second step.",
             "body": "A sentence that describes the second step."
+          }
+        ],
+        "buttons": [
+          {
+            "action": {
+              "label": "Ask about the first step",
+              "href": "/contact"
+            }
           }
         ]
       }
@@ -808,6 +984,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Policy text is read, not acted on; a button would distract from it."
+      },
       "fields": [
         {
           "name": "sections",
@@ -892,6 +1071,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The play button swaps in the player only when it is pressed, so nothing loads from YouTube or Vimeo before that.",
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "url",
@@ -921,6 +1103,30 @@
           "help": "Shown before play. Without one the video shows a plain dark panel.",
           "required": false,
           "shape": "16:9"
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -959,6 +1165,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The play button swaps in the player only when it is pressed, so nothing loads from YouTube or Vimeo before that.",
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1009,6 +1218,30 @@
                 "label": "Cover picture",
                 "required": false,
                 "shape": "16:9"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
               }
             ]
           }
@@ -1065,6 +1298,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "image",
@@ -1111,6 +1347,30 @@
           "label": "Button",
           "required": false,
           "labelMax": 40
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1163,6 +1423,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1207,6 +1470,30 @@
                 "label": "Caption",
                 "required": false,
                 "max": 140
+              }
+            ]
+          }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
               }
             ]
           }
@@ -1289,6 +1576,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "heading",
@@ -1319,6 +1609,30 @@
           "label": "Link to all posts",
           "required": false,
           "labelMax": 40
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1361,6 +1675,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A paged list of posts is read through; each post is its own link."
+      },
       "fields": [
         {
           "name": "emptyText",
@@ -1405,6 +1722,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1412,6 +1732,30 @@
           "label": "Heading",
           "required": true,
           "max": 90
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1448,6 +1792,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The play button swaps in the player only when it is pressed, so nothing loads from YouTube or Vimeo before that.",
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1472,6 +1819,30 @@
           "required": false,
           "min": 1,
           "max": 24
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1510,6 +1881,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The play button swaps in the Spotify or Apple Podcasts player only when it is pressed, so nothing loads from them before that.",
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1534,6 +1908,30 @@
           "required": false,
           "min": 1,
           "max": 24
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1572,6 +1970,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1588,6 +1989,30 @@
           "required": false,
           "min": 1,
           "max": 12
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1625,6 +2050,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1639,6 +2067,30 @@
           "label": "Intro",
           "required": false,
           "max": 240
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1676,6 +2128,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The filter bar, the count, the empty state and Show more need JavaScript; they show and hide the cards the server already drew, so the whole catalog still lists without it.",
+      "buttons": {
+        "none": "Each card is its own link, and the filters and Show more sit there already."
+      },
       "fields": [
         {
           "name": "heading",
@@ -1727,6 +2182,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The options, the changing estimate and the quote form need JavaScript. Without it the panel shows the contact route.",
+      "buttons": {
+        "none": "The quote form's own button is the action; another would compete with it."
+      },
       "fields": [
         {
           "name": "heading",
@@ -1786,6 +2244,9 @@
       },
       "fixedAnchor": null,
       "interactive": "Choosing an amount, the form checks and the payment all need JavaScript. Without it the panel says so and gives the contact route.",
+      "buttons": {
+        "none": "The buy button is the action; another button would compete with it."
+      },
       "fields": [
         {
           "name": "heading",
@@ -1832,6 +2293,9 @@
       },
       "fixedAnchor": null,
       "interactive": "Choosing a service, the times and the booking itself all need JavaScript. Without it the block lists the services and says how to get in touch.",
+      "buttons": {
+        "none": "The booking panel's own button is the action; another would compete with it."
+      },
       "fields": [
         {
           "name": "heading",
@@ -1890,6 +2354,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -1913,6 +2380,30 @@
           "help": "Shown when no event is coming up.",
           "required": true,
           "max": 160
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -1951,6 +2442,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -1986,6 +2480,30 @@
           "label": "Last day",
           "help": "The last day the offer shows. Leave empty for an offer with no end.",
           "required": false
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -2028,6 +2546,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -2096,6 +2617,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -2125,6 +2670,14 @@
               "alt": "Abstract still life: a shallow bowl with three lemons on a pale table"
             },
             "caption": "A short line that says what changed in the second pair."
+          }
+        ],
+        "buttons": [
+          {
+            "action": {
+              "label": "Book a time to talk it over",
+              "href": "@booking"
+            }
           }
         ]
       }
@@ -2159,6 +2712,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 1
+      },
       "fields": [
         {
           "name": "heading",
@@ -2211,6 +2767,30 @@
           "label": "Button",
           "required": false,
           "labelMax": 32
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 1
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -2262,6 +2842,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -2321,6 +2904,30 @@
           "label": "Line at the end",
           "required": false,
           "max": 160
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -2375,6 +2982,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own buttons; another would compete with them."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -2476,6 +3086,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It already holds two buttons of its own."
+      },
       "fields": [
         {
           "name": "heading",
@@ -2561,6 +3174,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own button and link; another would compete with them."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -2773,6 +3389,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It ends with a link of its own."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -2932,6 +3551,9 @@
       },
       "fixedAnchor": "hello",
       "interactive": null,
+      "buttons": {
+        "none": "Each door has its own link already."
+      },
       "fields": [
         {
           "name": "label",
@@ -3044,6 +3666,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -3255,6 +3880,30 @@
               "max": 80
             }
           ]
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -3338,6 +3987,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -3436,6 +4088,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -3486,6 +4162,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Each teaser is its own link."
+      },
       "fields": [
         {
           "name": "heading",
@@ -3646,6 +4325,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It ends with a link of its own."
+      },
       "fields": [
         {
           "name": "portraits",
@@ -3756,6 +4438,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It ends with a link of its own."
+      },
       "fields": [
         {
           "name": "heading",
@@ -3863,6 +4548,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The note form is a client component: it checks the answers, loads the bot check on focus and posts the note.",
+      "buttons": {
+        "none": "The form's own send button is the action; another would compete with it."
+      },
       "fields": [
         {
           "name": "heading",
@@ -3926,6 +4614,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -3971,6 +4662,30 @@
           "label": "Words before the email address",
           "required": true,
           "max": 40
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4009,6 +4724,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Policy text is read, not acted on; a button would distract from it."
+      },
       "fields": [
         {
           "name": "body",
@@ -4056,6 +4774,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own link to ask a question."
+      },
       "fields": [
         {
           "name": "categories",
@@ -4138,6 +4859,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own button and links already."
+      },
       "fields": [
         {
           "name": "heading",
@@ -4232,6 +4956,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -4286,6 +5013,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4330,6 +5081,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -4396,6 +5150,30 @@
             "services",
             "about"
           ]
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4438,6 +5216,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "photo",
@@ -4460,6 +5241,30 @@
           "label": "Paragraph",
           "required": true,
           "max": 500
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4496,6 +5301,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -4520,6 +5328,30 @@
             "twenty-minutes",
             "site-frames"
           ]
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4553,6 +5385,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "steps",
@@ -4676,6 +5511,30 @@
               "max": 60
             }
           ]
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4745,6 +5604,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -4780,6 +5642,30 @@
                 "label": "Rest of the item",
                 "required": true,
                 "max": 200
+              }
+            ]
+          }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
               }
             ]
           }
@@ -4820,6 +5706,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -4917,6 +5806,30 @@
           "label": "Line under the screens",
           "required": true,
           "max": 30
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -4966,6 +5879,9 @@
       },
       "fixedAnchor": null,
       "interactive": "It marks the section in view with an IntersectionObserver.",
+      "buttons": {
+        "none": "It is a row of links to the page's sections."
+      },
       "fields": [
         {
           "name": "label",
@@ -5059,6 +5975,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It is a short note on how to read the page."
+      },
       "fields": [
         {
           "name": "title",
@@ -5126,6 +6045,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own buttons; another would compete with them."
+      },
       "fields": [
         {
           "name": "heading",
@@ -5298,6 +6220,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -5349,6 +6274,30 @@
           "label": "Closing sentence",
           "required": true,
           "max": 300
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -5387,6 +6336,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -5462,6 +6414,30 @@
             "services",
             "about"
           ]
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -5503,6 +6479,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -5547,6 +6526,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -5584,6 +6587,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -5875,6 +6881,30 @@
           "label": "Small print under the scores",
           "required": true,
           "max": 240
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -5960,6 +6990,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -6005,6 +7038,30 @@
           "label": "Small print",
           "required": true,
           "max": 400
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -6043,6 +7100,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Each sample has its own two links."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6148,6 +7208,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [],
       "example": {}
     },
@@ -6176,6 +7239,9 @@
       },
       "fixedAnchor": null,
       "interactive": "Checking the answers and showing the success state need JavaScript. Without it the form cannot be submitted, which is the same as a real form that sends nothing.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6309,6 +7375,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "license",
@@ -6358,6 +7427,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -6430,6 +7502,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6511,6 +7586,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6585,6 +7663,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6681,6 +7762,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6764,6 +7848,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6877,6 +7964,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -6952,6 +8042,9 @@
       },
       "fixedAnchor": "call",
       "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7148,6 +8241,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "license",
@@ -7194,6 +8290,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "place",
@@ -7243,6 +8342,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -7356,6 +8458,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7566,6 +8671,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7646,6 +8754,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "image",
@@ -7691,6 +8802,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7778,6 +8892,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7861,6 +8978,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -7961,6 +9081,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "bringHeading",
@@ -8076,6 +9199,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -8159,6 +9285,9 @@
       },
       "fixedAnchor": "first-session",
       "interactive": "The form checks answers and shows its success state with JavaScript. The phone and email links work without it.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -8300,6 +9429,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "health",
@@ -8338,6 +9470,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "place",
@@ -8387,6 +9522,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -8459,6 +9597,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -8696,6 +9837,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -8779,6 +9923,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -8880,6 +10027,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -8965,6 +10115,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "line",
@@ -9011,6 +10164,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "eyebrow",
@@ -9131,6 +10287,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -9206,6 +10365,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -9379,6 +10541,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "place",
@@ -9433,6 +10598,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "line",
@@ -9490,6 +10658,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -9632,6 +10803,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "image",
@@ -9677,6 +10851,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -9814,6 +10991,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -9942,6 +11122,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -10070,6 +11253,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -10169,6 +11355,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -10278,6 +11467,9 @@
       },
       "fixedAnchor": "proposal",
       "interactive": "The form checks answers and shows its success state with JavaScript. The phone link works without it.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "sheet",
@@ -10464,6 +11656,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "license",
@@ -10510,6 +11705,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "place",
@@ -10570,6 +11768,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -10677,6 +11878,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -10856,6 +12060,9 @@
       },
       "fixedAnchor": "book-a-class",
       "interactive": "The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -11623,6 +12830,9 @@
       },
       "fixedAnchor": "gift-certificates",
       "interactive": "The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12107,6 +13317,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12198,6 +13411,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12341,6 +13557,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12424,6 +13643,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "top",
@@ -12465,6 +13687,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "descriptor",
@@ -12514,6 +13739,9 @@
       },
       "fixedAnchor": null,
       "interactive": "The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "title",
@@ -12607,6 +13835,9 @@
       },
       "fixedAnchor": "bake",
       "interactive": "The Out of the oven stamps are worked out in the browser from the visitor's clock. Without JavaScript every ticket shows its oven time.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12758,6 +13989,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12928,6 +14162,9 @@
       },
       "fixedAnchor": "hours",
       "interactive": "Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -12991,6 +14228,9 @@
       },
       "fixedAnchor": "order",
       "interactive": "The form, its running total and its pickup days run in the browser; nothing is sent. The phone link works without JavaScript.",
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -13523,6 +14763,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -13613,6 +14856,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "heading",
@@ -13696,6 +14942,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "A sample site's section, drawn in that business's own design with its own buttons."
+      },
       "fields": [
         {
           "name": "allergy",
@@ -13734,6 +14983,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -13779,6 +15031,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -13821,6 +15097,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Each card has its own link."
+      },
       "fields": [
         {
           "name": "heading",
@@ -13939,6 +15218,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "Each column has its own links."
+      },
       "fields": [
         {
           "name": "columns",
@@ -14068,6 +15350,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "row": 2
+      },
       "fields": [
         {
           "name": "heading",
@@ -14122,6 +15407,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "buttons",
+          "kind": "list",
+          "label": "Buttons",
+          "required": false,
+          "items": {
+            "min": 0,
+            "max": 2
+          },
+          "of": {
+            "kind": "object",
+            "label": "Button",
+            "required": true,
+            "fields": [
+              {
+                "name": "action",
+                "kind": "action",
+                "label": "Button",
+                "required": true,
+                "labelMax": 40
+              }
+            ]
+          }
         }
       ],
       "example": {
@@ -14173,6 +15482,9 @@
       },
       "fixedAnchor": null,
       "interactive": null,
+      "buttons": {
+        "none": "It has its own button."
+      },
       "fields": [
         {
           "name": "heading",

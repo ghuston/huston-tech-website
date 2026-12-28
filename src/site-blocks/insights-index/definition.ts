@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const insightsIndexDefinition = defineBlock({
   type: "insights-index",
+  buttons: { none: "It has its own link to ask a question." },
   title: "The article list",
   description: "The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.",
   source: "site",

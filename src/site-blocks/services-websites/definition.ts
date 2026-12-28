@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const servicesWebsitesDefinition = defineBlock({
   type: "services-websites",
+  buttons: { none: "It has its own buttons; another would compete with them." },
   title: "The website offer",
   description: "The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.",
   source: "site",

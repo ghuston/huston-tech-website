@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesTrustDefinition = defineBlock({
   type: "home-services-trust",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services license band",
   description: "A slim band that states the license and insurance line in full, with one plain sentence about what it means for the homeowner.",
   source: "site",
