@@ -1,0 +1,89 @@
+/**
+ * The showcase film as data: what is on screen from which beat, where each take is entered, what the taps are, and where the view looks.
+ * Everything is in beats of the music (105 a minute, 18 bars of 4). To change the story, change this file. No imports: the stage loads it too.
+ */
+export const BPM = 105;
+export const BEAT = 60 / BPM;
+export const FPS = 30;
+export const BARS = 18;
+export const BEATS = BARS * 4;
+export const SECONDS = BEATS * BEAT;
+export const FRAMES = Math.round(SECONDS * FPS);
+export const at = (beat) => beat * BEAT;
+export const CUTS = { wide: { width: 1920, height: 1080 }, tall: { width: 1080, height: 1920 } };
+
+/** What the owner says, as it is sent, with the beat each word is heard on: one word every half beat. */
+export const SAID = "We're closing early this Saturday, and add a button under 'Try it now' that takes people to the demo.";
+export const SAID_FROM = 5.5;
+export const words = (text) => text.split(" ");
+export const saidAt = (index) => SAID_FROM + index / 2;
+/** The spoken words, big: three breaths, each shown word by word. The counts add up to the whole sentence. */
+export const BREATHS = [5, 8, 6];
+
+/** Taps and clicks (the beat each lands on), in their takes' own names (takes.mjs plays them, the stage draws the finger, the music a small sound). */
+export const TAPS = [
+  { beat: 4, take: "say", what: "Quick changes" },
+  { beat: 5, take: "say", what: "the microphone" },
+  { beat: 15, take: "say", what: "Ask AI" },
+  { beat: 18, take: "say", what: "2:00 pm" },
+  { beat: 25, take: "tap", what: "the headline" },
+  { beat: 29, take: "swap", what: "the photo" },
+  { beat: 30, take: "swap", what: "Choose a photo" },
+  { beat: 33, take: "yes", what: "Yes, closed" },
+  { beat: 37, take: "ask", what: "the ask box" },
+  { beat: 42, take: "ask", what: "Ask AI" },
+  { beat: 48, take: "ask", what: "Publish" },
+  { beat: 50, take: "ask", what: "Publish, on Ready to publish" },
+  { beat: 53, take: "undo", what: "Undo last change" },
+  { beat: 54, take: "undo", what: "Publish, on Ready to publish" },
+];
+
+/** What changes on screen because of them, for the table and the checks. */
+export const CHANGES = [
+  { beat: 16, after: 15, what: "The site says back what it understood" },
+  { beat: 20, after: 18, what: "The closing time" },
+  { beat: 21, after: 18, what: "The announcement" },
+  { beat: 22, after: 18, what: "The new button" },
+  { beat: 26, after: 25, what: "The headline, as it is typed" },
+  { beat: 31, after: 30, what: "The photo" },
+  { beat: 34, after: 33, what: "New Year's Day is closed" },
+  { beat: 44, after: 42, what: "The new section" },
+  { beat: 51, after: 50, what: "Going live" },
+  { beat: 55, after: 54, what: "The undo is going live" },
+];
+
+/** The cuts: every beat where one picture gives way to another. */
+export const SHOTS = [
+  { from: 0, name: "logo", ground: "green" },
+  { from: 1, name: "hook", ground: "green" },
+  { from: 4, name: "say", ground: "green" },
+  { from: 16, name: "sayback", ground: "paper" },
+  { from: 19, name: "three", ground: "paper" },
+  { from: 24, name: "tap", ground: "green" },
+  { from: 28, name: "swap", ground: "paper" },
+  { from: 32, name: "yes", ground: "green" },
+  { from: 36, name: "computer", ground: "paper" },
+  { from: 38, name: "ask", ground: "paper" },
+  { from: 43, name: "section", ground: "paper" },
+  { from: 48, name: "publish", ground: "paper" },
+  { from: 52, name: "undo", ground: "paper" },
+  { from: 56, name: "close", ground: "green" },
+];
+
+/** The big words. `accent` is the one line in the serif; `wide` is how they break in the wide cut, where they stand beside a computer. */
+export const WORDS = [
+  { from: 1, to: 4, lines: ["Say it."] },
+  { from: 2, to: 4, lines: ["Your website", "changes."], accent: true, slot: 1 },
+  { from: 16, to: 19, lines: ["It checks", "with you."] },
+  { from: 19, to: 24, lines: ["One sentence.", "Three changes."] },
+  { from: 24, to: 28, lines: ["Tap it."] },
+  { from: 28, to: 32, lines: ["Swap it."] },
+  { from: 32, to: 36, lines: ["It even asks."] },
+  { from: 36, to: 43, lines: ["Ask for more."], wide: ["Ask for", "more."] },
+  { from: 43, to: 48, lines: ["A whole", "new section."], wide: ["A whole", "new", "section."] },
+  { from: 48, to: 52, lines: ["Live in", "minutes."] },
+  { from: 52, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."] },
+];
+
+/** The close, line by line; everything is up from `logo` to the end. */
+export const CLOSE = { price: 56, then: 58, hosting: 60, logo: 64, words: { price: ["A custom website", "for $750."], then: ["Then change it as easily", "as sending a text."], hosting: "plus hosting from $17 a month", button: "Try editing this site" } };
