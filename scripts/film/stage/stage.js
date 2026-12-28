@@ -3,11 +3,10 @@
  * runs by itself, nothing is kept from the frame before. The story is timeline.mjs, the framing camera.mjs, the pictures and taps the takes' logs.
  */
 import { BREATHS, CLOSE, CUTS, FPS, SAID, SHOTS, TAPS, WORDS, at, saidAt, words } from "/film/timeline.mjs";
-import { STRIPS, camera } from "/film/camera.mjs";
+import { STRIPS, camera, look, soft } from "/film/camera.mjs";
 
 const $ = (id) => document.getElementById(id);
 const clamp = (value) => Math.max(0, Math.min(1, value));
-const soft = (value) => ((value = clamp(value)), value < 0.5 ? 4 * value ** 3 : 1 - (-2 * value + 2) ** 3 / 2);
 const out = (value) => 1 - (1 - clamp(value)) ** 4;
 const mix = (a, b, by) => a + (b - a) * by;
 const px = (value) => `${value.toFixed(2)}px`;
@@ -22,9 +21,9 @@ const make = (parent, name, text = "") => {
 };
 const place = (node, styles) => Object.assign(node.style, styles);
 
-/** A line that arrives: a short rise and a fade, then still. */
+/** A line that arrives: a short rise and a fade, then still. It is there from its first frame, so no cut opens on an empty picture. */
 function arrive(node, seconds, rise) {
-  const by = out(seconds / 0.3);
+  const by = out((seconds + 0.08) / 0.32);
   node.style.opacity = by;
   return (1 - by) * rise;
 }
@@ -100,21 +99,6 @@ async function show(node, take, name, styles) {
   node.append(img);
 }
 
-/** The window and the view at a moment, between the two keys around it. */
-function look(keys, beat) {
-  let a = keys[0];
-  let b = keys[0];
-  for (const key of keys) {
-    if (key.beat <= beat + 1e-6) a = b = key;
-    else {
-      b = key;
-      break;
-    }
-  }
-  const by = a === b ? 0 : soft((beat - a.beat) / (b.beat - a.beat));
-  return { win: a.win.map((value, step) => mix(value, b.win[step], by)), view: a.view.map((value, step) => mix(value, b.view[step], by)) };
-}
-
 function hand(kind, x, y, scale, press, ring) {
   const layer = $("hand");
   layer.replaceChildren();
@@ -170,10 +154,9 @@ async function picture(t, cut) {
   } else if (!last) by = soft((beat - next.beat + 1.15) / 1);
   else if (!next) by = soft((beat - last.beat - 0.45) / 0.8);
   else if (next.beat - last.beat > 3) {
-    // A long wait between two taps: the hand steps aside, so nothing it points at is covered.
-    const aside = [mix(from[0], rest[0], 0.3), Math.min(from[1] + (tall ? 330 : 260), height + 100)];
-    if (beat < next.beat - 1.3) [to, by] = [aside, soft((beat - last.beat - 0.4) / 0.7)];
-    else [from, by] = [aside, soft((beat - next.beat + 1.15) / 1)];
+    // A long wait between two taps: the hand leaves the picture and comes back.
+    if (beat < next.beat - 1.3) [to, by] = [rest, soft((beat - last.beat - 0.4) / 0.8)];
+    else [from, by] = [rest, soft((beat - next.beat + 1.15) / 1)];
   } else {
     const gone = Math.max(last.beat + 0.25, next.beat - 1.2);
     by = soft((beat - gone) / (next.beat - 0.1 - gone));
@@ -199,7 +182,7 @@ async function strips(layer, beat, t, tall) {
   let top = tall ? 500 : (1080 - total) / 2;
   for (const [step, { change, name }] of STRIPS.entries()) {
     const node = make(layer, "picture");
-    const by = out((t - at(19) - step * 0.05) / 0.34);
+    const by = out((t - at(19) + 0.1 - step * 0.03) / 0.34);
     const pulse = beat >= change ? Math.exp(-(((beat - change - 0.1) / 0.3) ** 2)) * 0.035 : 0;
     place(node, { left: px((tall ? 540 : 1420) - wide / 2), top: px(top + (1 - by) * 180), width: px(wide), height: px(heights[step]), borderRadius: "34px", opacity: by, transform: `scale(${1 + pulse})` });
     if (beat >= change) node.style.outline = `${mix(9, 5, clamp(beat - change))}px solid #6d28d9`;
@@ -222,11 +205,13 @@ function theClose(t, cut) {
     ? { price: [128, 170], then: [84, 520], hosting: [52, 745], logo: [330, 1100], button: [60, 1370, 700, 140] }
     : { price: [156, 120], then: [78, 312], hosting: [46, 424], logo: [240, 655], button: [42, 850, 500, 100] };
   const lines = [...(tall ? CLOSE.words.price : [CLOSE.words.price.join(" ")]).map((text, step) => [text, set.price, step, CLOSE.price]), ...(tall ? CLOSE.words.then : [CLOSE.words.then.join(" ")]).map((text, step) => [text, set.then, step, CLOSE.then]), [CLOSE.words.hosting, set.hosting, 0, CLOSE.hosting]];
+  // The words stand in the middle until the breath before the last chord, then make room for the logo.
+  const low = (1 - soft((t - at(CLOSE.logo - 1)) / at(0.95))) * (tall ? 330 : 225);
   for (const [text, [size, top], step, from] of lines) {
     if (t < at(from) - 1e-6) continue;
     const node = make(layer, "line center", text);
     const down = arrive(node, t - at(from), 40);
-    place(node, { fontSize: px(size), top: px(top + step * size * 1.06 + down), color: "var(--paper)", transform: "translateX(-50%)", fontWeight: from === CLOSE.price ? 650 : 500 });
+    place(node, { fontSize: px(size), top: px(top + step * size * 1.06 + down + low), color: "var(--paper)", transform: "translateX(-50%)", fontWeight: from === CLOSE.price ? 650 : 500 });
   }
   if (t < at(CLOSE.logo) - 1e-6) return;
   const by = out((t - at(CLOSE.logo) + 0.04) / 0.32);

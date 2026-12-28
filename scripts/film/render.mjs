@@ -1,6 +1,6 @@
 /**
  * Draws the film: `node scripts/film/render.mjs [wide|tall|all] [--small] [--out=<folder>] [--music=<file>]`. Chrome photographs the stage frame by
- * frame and ffmpeg joins the frames with the music. `--small` makes review copies; `--stills` only one still a second; a track of your own goes in with --music and has
+ * frame and ffmpeg joins the frames with the music. `--small` makes review copies; a track of your own goes in with --music and has
  * to be at the timeline's tempo. Chrome and ffmpeg come from the system (FILM_CHROME names the browser).
  */
 import { spawn, spawnSync } from "node:child_process";

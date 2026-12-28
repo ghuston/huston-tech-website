@@ -1,7 +1,8 @@
 /**
  * The takes: `node scripts/film/takes.mjs [name ...]` plays the owner in the real editor on the film set (set.mjs) and photographs every frame, 30 a
  * second, into out-film/takes/<name>/, with a log of every tap (beat and place). The page's clock is ours: each frame moves its timers, its
- * animations and its smooth scrolling on by one thirtieth of a second, so two runs give the same pictures and a tap lands on the frame of its beat.
+ * animations and its smooth scrolling on by one thirtieth of a second, so a tap lands on the frame of its beat in every run
+ * (some frames of a second run differ a little, where the page waits for its own work).
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

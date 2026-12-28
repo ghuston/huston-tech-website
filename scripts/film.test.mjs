@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { camera } from "./film/camera.mjs";
+import { BEATS, BREATHS, CHANGES, SAID, SHOTS, TAPS, WORDS, words } from "./film/timeline.mjs";
+
+const kept = JSON.parse(readFileSync(new URL("./film/kept.json", import.meta.url), "utf8"));
+const corpus = JSON.parse(readFileSync(new URL("../tests/asks/corpus.json", import.meta.url), "utf8"));
+
+test("every cut of the film is on a beat, and the shots follow one another to the end", () => {
+  for (const [step, shot] of SHOTS.entries()) {
+    assert.ok(Number.isInteger(shot.from) && shot.from < BEATS);
+    if (step) assert.ok(shot.from > SHOTS[step - 1].from);
+  }
+  for (const cut of ["wide", "tall"]) for (const shot of camera(cut)) assert.ok(Number.isInteger(shot.from) && Number.isInteger(shot.to) && shot.to > shot.from, `${cut}: ${shot.take} at ${shot.from}`);
+});
+
+test("a tap comes before each change", () => {
+  for (const change of CHANGES) {
+    assert.ok(TAPS.some((tap) => tap.beat === change.after), change.what);
+    assert.ok(change.after < change.beat, change.what);
+  }
+});
+
+test("the spoken sentence and every ask are the ones a real model was given", () => {
+  assert.equal(SAID, kept[31].ask);
+  assert.equal(BREATHS.reduce((sum, count) => sum + count, 0), words(SAID).length);
+  for (const [id, entry] of Object.entries(kept)) assert.equal(entry.ask, corpus.cases.find((ask) => ask.id === id).ask);
+});
+
+test("at most six big words are up at a time", () => {
+  for (let beat = 0; beat < BEATS; beat += 0.5) {
+    const up = WORDS.filter((entry) => beat >= entry.from && beat < entry.to).flatMap((entry) => entry.lines.join(" ").split(" "));
+    assert.ok(up.length <= 6, `beat ${beat}: ${up.join(" ")}`);
+  }
+});

@@ -53,11 +53,11 @@ export const CHANGES = [
   { beat: 55, after: 54.5, what: "The section is gone again (the five minutes are cut out)" },
 ];
 
-/** The cuts: every beat where one picture gives way to another. */
+/** The cuts: every beat where one picture gives way to another. `soft`: only the words change, the picture runs on. */
 export const SHOTS = [
   { from: 0, name: "logo", ground: "green" },
   { from: 1, name: "hook", ground: "green" },
-  { from: 5, name: "say", ground: "green" },
+  { from: 5, name: "say", ground: "green", soft: true },
   { from: 16, name: "sayback", ground: "paper" },
   { from: 19, name: "three", ground: "paper" },
   { from: 24, name: "tap", ground: "green" },

@@ -23,6 +23,7 @@
     "check:scope": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-change-scope.mjs",
     "check:search": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-search.mjs",
     "check:process": "node scripts/check-process.mjs",
+    "film": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/film/takes.mjs && node scripts/film/render.mjs",
     "showcase:record": "node --disable-warning=ExperimentalWarning scripts/showcase-record.mjs",
     "handoff:guide": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/handoff-guide.mjs",
     "demos:previews": "node scripts/demos-previews.mjs",
