@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Privacy",
-    "order": 10,
+    "order": 100,
     "places": [
       "legal"
     ]

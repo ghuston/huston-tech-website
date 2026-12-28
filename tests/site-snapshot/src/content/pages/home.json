@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Say hello ↘",
-    "order": 8,
+    "order": 80,
     "places": [
       "header"
     ],
@@ -93,6 +93,9 @@
               "href": "/?try-it=sample"
             }
           }
+        ],
+        "buttons": [
+          { "action": { "label": "Try editing this site", "href": "/?try-it" } }
         ],
         "readLabel": "Read what happens"
       }
