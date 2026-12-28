@@ -14,10 +14,10 @@ import type { homeHeroDefinition } from "./definition";
  * editor on this page and the booking link sits beside it; without it the booking link is the main button and nothing
  * sits beside it, so the live site has no dead link while try-it is off.
  */
-export function HomeHeroBlock({ content, primary }: BlockProps<ContentOf<typeof homeHeroDefinition.fields>>) {
+export function HomeHeroBlock({ content, primary, labelId }: BlockProps<ContentOf<typeof homeHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section aria-labelledby="hero-title" className="relative">
+    <section aria-labelledby={labelId === undefined ? undefined : "hero-title"} className="relative">
       <Glow variant="green" className="-right-50 -top-30 md:-right-65" />
       <Container className="hl-hero-grid">
         <div className="hl-hero-text">

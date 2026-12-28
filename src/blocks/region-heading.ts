@@ -10,8 +10,8 @@ import type { AnyBlockDefinition, BlockInstance } from "./schema.ts";
 export type RegionViews = { bookingOpen?: boolean; giftCardsOpen?: boolean; formDraws?: (id: unknown) => boolean };
 
 /** A heading's words alone, whatever their case, as a screen reader compares them. A heading in two parts is one. "" for none. */
-function headingWords(content: Record<string, unknown>): string {
-  const words = [content.heading, content.title, content.headline].map((value) => (typeof value === "string" ? value : typeof value === "object" && value !== null ? Object.values(value).filter((part) => typeof part === "string").join(" ") : ""));
+function headingWords(content: Record<string, unknown>, named?: readonly string[]): string {
+  const words = (named ? [Object.fromEntries(named.map((name) => [name, content[name]]))] : [content.heading, content.title, content.headline]).map((value) => (typeof value === "string" ? value : typeof value === "object" && value !== null ? Object.values(value).filter((part) => typeof part === "string").join(" ") : ""));
   return (words.find((text) => text.trim() !== "") ?? "").replace(/\*\*|\[\[|\]\]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
@@ -21,5 +21,5 @@ export function regionHeading(block: BlockInstance, def: AnyBlockDefinition | un
   if (block.type === BOOKING_BLOCK) return either(views.bookingOpen, bookingWords.closed.heading);
   if (block.type === GIFT_CARD_BLOCK) return either(views.giftCardsOpen, giftCardWords.closedHeading);
   if (block.type === "form" && views.formDraws?.(block.content.form) !== true) return "";
-  return headingWords(block.content);
+  return headingWords(block.content, def?.regionName);
 }
