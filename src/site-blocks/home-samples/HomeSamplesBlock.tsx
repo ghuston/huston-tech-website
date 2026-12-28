@@ -33,9 +33,11 @@ export function HomeSamplesBlock({ content, anchor, headingId, labelId }: BlockP
               {content.line}
             </p>
           </div>
-          <div>
-            <ActionLink action={content.link} fallback="link" mark={field("/link/label")} />
-          </div>
+          {content.link && (
+            <div>
+              <ActionLink action={content.link} fallback="link" mark={field("/link/label")} />
+            </div>
+          )}
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
           {content.items.map((item, index) => {

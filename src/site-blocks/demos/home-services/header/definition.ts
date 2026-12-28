@@ -8,7 +8,7 @@ export const homeServicesHeaderDefinition = defineBlock({
   source: "site",
   fields: {
     place: { kind: "text", label: "Words under the name", max: 60 },
-    action: { kind: "action", label: "Button", labelMax: 40 },
+    action: { kind: "action", label: "Button", labelMax: 40, required: false },
   },
   variants: [{ name: "default", description: "A round oak badge and the name on the left; the number and the button on the right, wrapping under on a phone." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "top" },

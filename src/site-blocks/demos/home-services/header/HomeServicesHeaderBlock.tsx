@@ -27,9 +27,11 @@ export function HomeServicesHeaderBlock({ content, business, marked }: BlockProp
         </div>
         <div className="hs-header-right">
           <DemoContact by="phone" business={business} marked={marked} className="hs-phone" />
-          <a className="hs-button hs-button-small" href={content.action.href} {...linkProps(content.action.href)}>
-            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-          </a>
+          {content.action && (
+            <a className="hs-button hs-button-small" href={content.action.href} {...linkProps(content.action.href)}>
+              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+            </a>
+          )}
         </div>
       </div>
     </header>

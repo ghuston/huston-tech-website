@@ -9,8 +9,8 @@ export const workshopsHeroDefinition = defineBlock({
   fields: {
     title: { kind: "text", label: "Headline", max: 80 },
     intro: { kind: "text", label: "Words under the heading", max: 240 },
-    book: { kind: "action", label: "First button", labelMax: 24 },
-    gift: { kind: "action", label: "Second button", labelMax: 30 },
+    book: { kind: "action", label: "First button", labelMax: 24, required: false },
+    gift: { kind: "action", label: "Second button", labelMax: 30, required: false },
     facts: {
       kind: "list",
       label: "Short facts",

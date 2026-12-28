@@ -9,7 +9,7 @@ export const therapyHeroDefinition = defineBlock({
   fields: {
     title: { kind: "text", label: "Headline", max: 90 },
     intro: { kind: "text", label: "Words under the headline", max: 160 },
-    action: { kind: "action", label: "Main button", labelMax: 40 },
+    action: { kind: "action", label: "Main button", labelMax: 40, required: false },
     note: { kind: "text", label: "Words under the button", max: 120 },
     image: { kind: "image", label: "Photo of a chair by a window", shape: "3:2", required: false },
   },

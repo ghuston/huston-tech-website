@@ -8,7 +8,7 @@ export const bakeryHeaderDefinition = defineBlock({
   source: "site",
   fields: {
     descriptor: { kind: "text", label: "Words under the name", max: 60 },
-    action: { kind: "action", label: "Order button", labelMax: 30 },
+    action: { kind: "action", label: "Order button", labelMax: 30, required: false },
   },
   variants: [{ name: "default", description: "Green and white awning with scalloped edge over a butter-colored bar: the sign on the left, the phone and the order button on the right." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "top" },

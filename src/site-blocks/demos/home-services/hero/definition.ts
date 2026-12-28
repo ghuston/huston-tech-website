@@ -9,7 +9,7 @@ export const homeServicesHeroDefinition = defineBlock({
   fields: {
     title: { kind: "text", label: "Headline", max: 110 },
     intro: { kind: "text", label: "Words under the headline", max: 300 },
-    action: { kind: "action", label: "Button", labelMax: 40 },
+    action: { kind: "action", label: "Button", labelMax: 40, required: false },
     note: { kind: "text", label: "Words by the button", max: 120 },
     image: { kind: "image", label: "Photo of a kitchen", shape: "3:2", required: false },
   },
