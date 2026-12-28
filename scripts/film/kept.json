@@ -1,0 +1,131 @@
+{
+  "31": {
+    "page": "the sample bakery's Home (tests/asks/bakery.ts), with a part headed \"Try it now\"",
+    "ask": "We're closing early this Saturday, and add a button under 'Try it now' that takes people to the demo.",
+    "kept": "answered on 28 December 2026 by a Claude Haiku model from the exact request the Worker sends (npm run asks:cases), checked by npm run asks:judge; the build 13 answers for the template's pull request 157, folder asks-answers-13c251a/haiku5/31.json",
+    "answer": [
+      {
+        "name": "set_closure",
+        "input": {
+          "do": "set",
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "closed": false,
+          "opens": "usual",
+          "closes": "",
+          "announce": false
+        }
+      },
+      {
+        "name": "button",
+        "input": {
+          "do": "add",
+          "section": 14,
+          "button": "",
+          "words": "Try the demo",
+          "goes_to": "demo",
+          "look": "same"
+        }
+      }
+    ]
+  },
+  "11": {
+    "page": "the sample bakery's Home (tests/asks/bakery.ts)",
+    "ask": "add a section about our catering with a heading that says We cater office breakfasts",
+    "kept": "answered on 28 December 2026 by a Claude Haiku model from the exact request the Worker sends (npm run asks:cases), checked by npm run asks:judge; the build 13 answers for the template's pull request 157, folder asks-answers-13c251a/haiku5/11.json",
+    "answer": [
+      {
+        "name": "add_section",
+        "input": {
+          "design": "prose/default",
+          "after": 4,
+          "words": [
+            {
+              "name": "heading",
+              "text": "We cater office breakfasts",
+              "target": ""
+            },
+            {
+              "name": "paragraphs/1/text",
+              "text": "A box of pastries for the team, ready to pick up at 8.",
+              "target": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "P2": {
+    "page": "the sample bakery's Home (tests/asks/bakery.ts)",
+    "ask": "make a new page called Catering with a headline and three things we cater, and put it in the menu",
+    "kept": "answered on 28 December 2026 by a Claude Sonnet model from the exact request the Worker sends (npm run asks:cases), checked by npm run asks:judge; the build 13 answers for the template's pull request 157, folder asks-answers-13c251a/sonnet5/P2.json",
+    "answer": [
+      {
+        "name": "new_page",
+        "input": {
+          "name": "Catering",
+          "title": "Catering | Example Bakery",
+          "description": "Bread, birthday cakes and office breakfasts from Example Bakery on Example Street in Sample City.",
+          "menu": true,
+          "words": [
+            {
+              "name": "title",
+              "text": "Catering from the bakery",
+              "target": ""
+            },
+            {
+              "name": "intro",
+              "text": "Bread, cakes and pastries, made by hand on Example Street.",
+              "target": ""
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_section",
+        "input": {
+          "page": "@new",
+          "design": "highlights/three-column",
+          "after": 1,
+          "words": [
+            {
+              "name": "heading",
+              "text": "What I cater",
+              "target": ""
+            },
+            {
+              "name": "items/1/title",
+              "text": "Office breakfasts",
+              "target": ""
+            },
+            {
+              "name": "items/1/body",
+              "text": "A box of pastries for the team, ready to pick up at 8.",
+              "target": ""
+            },
+            {
+              "name": "items/2/title",
+              "text": "Birthday cakes",
+              "target": ""
+            },
+            {
+              "name": "items/2/body",
+              "text": "Pick a size and a flavor, and add a name on top.",
+              "target": ""
+            },
+            {
+              "name": "items/3/title",
+              "text": "Bread",
+              "target": ""
+            },
+            {
+              "name": "items/3/body",
+              "text": "Sourdough, rye and soft white loaves, baked each morning.",
+              "target": ""
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

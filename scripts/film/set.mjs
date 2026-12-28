@@ -21,6 +21,9 @@ const BRAND = {
   approved: { brand: ["#a03c1c"], accent: ["#8a4a12"] },
 };
 
+/** This site's own stylesheet writes a few tints of its palette out as numbers (the header bar, the two glows): the bakery's stand in for them. */
+const TINTS = { "243, 245, 244": "251, 245, 234", "180, 222, 200": "246, 207, 157", "176, 220, 197": "246, 207, 157", "205, 230, 216": "248, 226, 196" };
+
 /** The photograph that stands in each example picture's place. */
 const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "jug-and-cups": "espresso", "stacked-books": "rye-loaves", "candle-and-plate": "pastry-box", "window-light": "bench" };
 
@@ -76,6 +79,8 @@ export async function build() {
   writeFileSync(join(SET, "src/app/(site)/film-plain/page.tsx"), route("plain"));
   writeFileSync(join(SET, "src/app/(site)/layout.tsx"), layout);
   writeFileSync(join(SET, "src/content/brand.json"), `${JSON.stringify(BRAND, null, 2)}\n`);
+  const css = join(SET, "src/app/hl.css");
+  writeFileSync(css, Object.entries(TINTS).reduce((text, [ours, theirs]) => text.replaceAll(`rgba(${ours},`, `rgba(${theirs},`), readFileSync(css, "utf8")));
   for (const [name, stand] of Object.entries(PHOTOS)) photo(join(root, `public/images/demos/bakery/${stand}.webp`), join(SET, `public/images/examples/${name}.jpg`));
   copyFileSync(join(root, "scripts/film/set.mjs"), join(SET, "FILM-SET"));
   run("npm", ["run", "-s", "sync:config"]);
