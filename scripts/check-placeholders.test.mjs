@@ -1,9 +1,11 @@
 // Tests for scripts/check-placeholders.mjs (the launch gate). Run with `npm run test:scripts`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { findPlaceholders, placeholdersInJson, placeholdersInCode } from "./check-placeholders.mjs";
 
 const off = { booking: null, payments: null };
@@ -146,4 +148,21 @@ test("a JSON file that does not parse is reported, not skipped silently", () => 
     assert.equal(result.problems.length, 1);
     assert.match(result.problems[0], /src\/content\/broken\.json  is not valid JSON/);
   });
+});
+
+test("a test file is never scanned: it is code that ships nowhere, and its fixtures may hold double brackets", () => {
+  const files = {
+    "src/content/pins.test.ts": `look('for (const [a, b] of [["x", "src/content/notice.json"]]) read(b);'); // [[note]]`,
+    "src/app/page.test.tsx": "export const El = () => <p>[[JSX words]]</p>;",
+    "src/content/testing.ts": 'export const title = "[[Real copy]]";',
+  };
+  withRepo(files, (root) => {
+    assert.deepEqual(findPlaceholders({ root, config: off }).problems, ["src/content/testing.ts:1  [[Real copy]]"]);
+  });
+});
+
+test("this site is live, so its launch gate passes: Cloudflare runs it first on main, and a failure there stops every deploy", () => {
+  const gate = fileURLToPath(new URL("./check-placeholders.mjs", import.meta.url));
+  const run = spawnSync(process.execPath, [gate], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
 });
