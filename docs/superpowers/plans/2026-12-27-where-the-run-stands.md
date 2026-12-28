@@ -39,3 +39,12 @@ run waits for that one before porting anything that touches `worker/editor` or `
   them all): each line is kept as written, for him to look at.
 - The private bucket's expiry rule may cover the whole bucket (the set-up command names no prefix), which would
   delete questionnaire files after 31 days: to check and scope to `inbox/`.
+
+## 07:20 UTC, 28 December 2026
+
+- Merged and deploying from `main`: #141 (part A: an owner's change cannot fail a check, a stopped change loses nothing) and #140 (the
+  questionnaire at `/start`). Nothing is open. Grant's steps for the questionnaire are in `docs/STATUS.md`, Needs Grant, E.
+- Next, first thing after the template's #156 merges: port only that (the taps, with Build it for me at 2 a month) here and tell Grant when
+  it is live, with his setup list. Then ask for anything, then the film.
+- The full order, the paused builders and the wake-up times are in the template's copy of this note, on its branch
+  `claude/sharp-ramanujan-45ld2c`.
