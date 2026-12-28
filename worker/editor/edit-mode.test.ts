@@ -228,7 +228,7 @@ test("a review that cannot be built after dropping the old proposal leaves a dra
   t.kv.resetRequest();
   const failed = await t.editor.editReview(owner);
   assert.equal(failed.isError, true);
-  assert.equal(failed.text, "Something in this change doesn't fit. Send this to Huston Logic.");
+  assert.equal(failed.text, "Something in this change doesn't fit. Send to a person.");
   assert.equal((await t.editor.waiting()).data.length, 0, "the old proposal is gone");
   assert.equal((await state(t, "/")).draft.review, null, "and the draft no longer names it");
 });

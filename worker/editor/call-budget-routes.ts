@@ -317,7 +317,7 @@ export const scenarios: Scenario[] = [
   {
     name: "POST /owner/edit/draft (a button's spot on a page)",
     prep: async (w) => {
-      const added = await w.quietly(() => w.owner("POST", "/owner/edit/layout", { page: PAGE, action: "add-item", block: 1, list: "/buttons", content: { action: { label: "Read about it", href: "/about" } } }));
+      const added = await w.quietly(() => w.owner("POST", "/owner/edit/layout", { page: PAGE, action: "add-item", block: 1, list: "/buttons", content: { action: { label: "Read about it", href: "/page-7" } } }));
       if (!jsonOk(added)) throw new Error(`prep: the button was not added: ${JSON.stringify(added.body).slice(0, 300)}`);
     },
     run: (w) => w.owner("POST", "/owner/edit/draft", { page: PAGE, pointer: "/blocks/1/content/buttons/@1/action/href", value: null, spot: { page: "/page-6", block: 1 } }),
