@@ -216,6 +216,19 @@ All of them live in `src/content/start.ts`, so rewording one is a change to that
 
 - "Your files arrived, but I didn't get the note about them. Email me so I look." (your public address follows it, as a link)
 
+## New, needs Grant's eye: when the site shows no public email
+
+You will not see these while your public email is on the site. If it is ever taken off, each line above that offers email ends early:
+
+- "This page needs JavaScript. Turn it on, then reload the page."
+- "I can't take files here."
+- "That one's over 15 MB."
+- "That one didn't go through. Try it again."
+- "Your files arrived, but I didn't get the note about them."
+- "I can't take that kind of file here."
+- "That file is too big for me to take here."
+- "That's the most I can take here."
+
 ## New, needs Grant's eye: the review fixes
 
 - "You've sent a few updates today. Your answers are saved. Send again tomorrow." (after six sends in 24 hours)

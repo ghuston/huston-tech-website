@@ -36,17 +36,18 @@ const FAILURES = {
   file_failed: [502, "failed", "That file didn't arrive. Try it again."],
 } as const;
 
-/** The refusals that end with the site's public email. The owner can change it, so it is handed in, never written here. */
+/** The refusals that offer the site's public email. The owner can change it or take it off the site, so it is handed in, never written here. */
 const FILE_REFUSALS = {
-  no_files: [503, "no_files", "I can't take files here. Email them to me instead."],
-  kind: [400, "kind", "I can't take that kind of file here. Email it to me instead."],
-  file_too_big: [413, "too_big", "That file is too big for me to take here. Email it to me instead."],
-  full: [409, "full", "That's the most I can take here. Email me the rest."],
+  no_files: [503, "no_files", "I can't take files here.", "Email them to me instead."],
+  kind: [400, "kind", "I can't take that kind of file here.", "Email it to me instead."],
+  file_too_big: [413, "too_big", "That file is too big for me to take here.", "Email it to me instead."],
+  full: [409, "full", "That's the most I can take here.", "Email me the rest."],
 } as const;
 
+/** With no public email the line ends before the offer: nothing else is offered in its place. */
 export function refuseFile(name: keyof typeof FILE_REFUSALS, publicEmail: string): Response {
-  const [status, error, message] = FILE_REFUSALS[name];
-  return json(status, { ok: false, error, message: `${message} ${publicEmail}` } satisfies StartFailure);
+  const [status, error, line, offer] = FILE_REFUSALS[name];
+  return json(status, { ok: false, error, message: publicEmail ? `${line} ${offer} ${publicEmail}` : line } satisfies StartFailure);
 }
 
 export function fail(name: keyof typeof FAILURES, more: Pick<StartFailure, "fields" | "updatedAt"> = {}, extra: Record<string, string> = {}): Response {

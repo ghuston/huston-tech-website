@@ -3,6 +3,7 @@ import { type Page, type Route } from "@playwright/test";
 import { expect, test } from "./palette-test";
 import { startQuestions, startUi } from "../../src/content/start";
 import business from "../../src/content/business.json";
+import { START_FILE_LIMITS } from "../../src/lib/start-types";
 import type {
   StartBeginAnswer,
   StartEntryAnswer,
@@ -365,5 +366,27 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("link", { name: /@/ })).toBeVisible();
     expect(sentBody(calls).turnstileToken).toBeTruthy();
     expect(calls.some((c) => c.path === "save")).toBe(false);
+  });
+
+  test("on a site with no public email the files offer names no email and has no empty link", async ({ page }) => {
+    const sent = [new Date().toISOString()];
+    const answers: StartEntryView["answers"] = { what: "Bread." };
+    await mock(page, { entry: { status: 200, body: entryBody({ answers, updatedAt: "2000-01-01T00:00:00.000Z", sent }) } });
+    // The page takes its email from the data in its own HTML: here, a site whose owner has taken it off.
+    await page.route("**/start", async (route) => {
+      const response = await route.fetch();
+      const html = await response.text();
+      const bare = html.replaceAll(`\\"email\\":\\"${business.email}\\"`, '\\"email\\":\\"\\"');
+      expect(bare).not.toBe(html);
+      await route.fulfill({ response, body: bare });
+    });
+    await page.goto("/start", { waitUntil: "networkidle" });
+    await jump(page, "thanks", { key: null, sent, answers });
+    await expect(page.getByText(startUi.withoutEmail.unavailable, { exact: true })).toBeVisible();
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    await jump(page, "thanks", { key: KEY, sent, filesOffered: true, answers });
+    await page.locator('input[type="file"]').setInputFiles({ name: "van.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(START_FILE_LIMITS.fileBytes + 1) });
+    await expect(page.getByText(startUi.withoutEmail.tooBig, { exact: true })).toBeVisible();
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   });
 });

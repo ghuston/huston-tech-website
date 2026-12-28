@@ -341,7 +341,7 @@ export const PAGE_FILE_RE = /^src\/content\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*(?:-
  * the catalog page are checked in validate). `files`, `images` and `brand` are folders of `public/` with their own headers
  * in `public/_headers` (`/files/*` always downloads), which a page under them would get.
  */
-export const RESERVED_FIRST_SEGMENTS: readonly string[] = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand"];
+export const RESERVED_FIRST_SEGMENTS: readonly string[] = ["blocks", "api", "_next", "mcp", "owner", "oauth", "booking", "gift-cards", "files", "images", "brand", "start"];
 
 /**
  * The path a page file holds: `home.json` is `/`, `about.json` is `/about`, `services--residential.json` is

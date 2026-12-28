@@ -3,7 +3,7 @@ import { useState, type SyntheticEvent } from "react";
 import { startUi } from "@/content/start";
 import { honeypot } from "@/content/contact-fields";
 import { START_CAPS, type StartWho } from "@/lib/start-types";
-import { unusableBoxes } from "./answers";
+import { emailLines, unusableBoxes } from "./answers";
 import { Email } from "./Files";
 import { Button, Tag, TextBox } from "./ui";
 
@@ -56,7 +56,7 @@ export function Welcome({
       <p className="mt-3 text-body text-ink-2">{words.intro}</p>
       <noscript>
         <p className="mt-4 text-body">
-          {startUi.noScript} <Email address={email} />
+          {emailLines(email).noScript} {email ? <Email address={email} /> : null}
         </p>
       </noscript>
       <div className="mt-5">

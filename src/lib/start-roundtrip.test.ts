@@ -2,8 +2,8 @@
 // come through the Worker's cleaner unchanged, and the screens must judge "needed" by the Worker's own rules.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { asRows, beforeAddress, followShown, isAnswered, missingNeeded, summary, unusableBoxes } from "../components/start/answers.ts";
-import { startQuestions } from "../content/start.ts";
+import { asRows, beforeAddress, emailLines, followShown, isAnswered, missingNeeded, summary, unusableBoxes } from "../components/start/answers.ts";
+import { startQuestions, startUi } from "../content/start.ts";
 import { cleanAnswers, cleanWho, neededMissing, whoProblems } from "./start-answers.ts";
 import { buildBrief } from "./start-brief.ts";
 import type { StartAnswer, StartAnswers, StartFollow, StartScreen, StartWho } from "./start-types.ts";
@@ -126,6 +126,14 @@ test("a refusal that names the address is shown with the address once, as the li
   assert.equal(beforeAddress(`I can't take that kind of file here. Email it to me instead. ${address}`, address), "I can't take that kind of file here. Email it to me instead.");
   assert.equal(beforeAddress("That file didn't arrive. Try it again.", address), "That file didn't arrive. Try it again.");
   assert.equal(beforeAddress("That file didn't arrive.", ""), "That file didn't arrive.");
+});
+
+test("with a public email every line that offers it is as written; with none, each ends before the offer", () => {
+  const { unavailable, tooBig, failed, noteMissing } = startUi.files;
+  assert.deepEqual(emailLines("hello@example.test"), { noScript: startUi.noScript, unavailable, tooBig, failed, noteMissing });
+  const without = emailLines("");
+  assert.deepEqual(Object.keys(without).sort(), ["failed", "noScript", "noteMissing", "tooBig", "unavailable"]);
+  for (const line of Object.values(without)) assert.doesNotMatch(line, /e-?mail|@/i);
 });
 
 test("in the brief, a label that is a question takes no colon after its question mark", () => {

@@ -65,6 +65,13 @@ export const unusableBoxes = (who: StartWho): (keyof StartWho)[] => whoProblems(
 export const missingNeeded = (who: StartWho, answers: StartAnswers): string[] =>
   neededMissing(cleanWho(who), cleanAnswers(startQuestions, answers), startQuestions);
 
+/** The lines that may offer email: with no public email there is nothing to offer, so they leave it out. */
+export function emailLines(email: string): Record<keyof typeof startUi.withoutEmail, string> {
+  if (!email) return startUi.withoutEmail;
+  const { unavailable, tooBig, failed, noteMissing } = startUi.files;
+  return { noScript: startUi.noScript, unavailable, tooBig, failed, noteMissing };
+}
+
 /** A refusal's line without the address it ends on, since the screen adds the address as a link. */
 export const beforeAddress = (note: string, address: string): string => (address ? note.replace(address, "").trim() : note);
 

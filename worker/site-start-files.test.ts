@@ -117,6 +117,16 @@ describe("adding a file", () => {
     assert.equal((await upload(bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes), "just.jpg")).status, 200);
   });
 
+  test("with no public email, each refusal ends before the offer and names no other address", async () => {
+    const quiet = createStartWorker(fixture, "");
+    const refusal = async (body: Uint8Array, env = world.env) => (await json(await quiet.fetch(call("/api/start/file", { key, body, headers: { "x-file-name": "a" } }), env))).message;
+    assert.equal(await refusal(bytes("GIF89a")), "I can't take that kind of file here.");
+    assert.equal(await refusal(bytes([0xff, 0xd8, 0xff], START_FILE_LIMITS.fileBytes + 1)), "That file is too big for me to take here.");
+    assert.equal(await refusal(PNG, { ...world.env, UPLOADS: undefined }), "I can't take files here.");
+    for (let i = 0; i < 20; i++) assert.equal((await upload(PNG)).status, 200, String(i));
+    assert.equal(await refusal(PNG), "That's the most I can take here.");
+  });
+
   test("stops at 20 files a client", async () => {
     for (let i = 0; i < 20; i++) assert.equal((await upload(PNG)).status, 200, String(i));
     const response = await upload(PNG);

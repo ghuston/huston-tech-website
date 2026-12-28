@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { startUi } from "@/content/start";
 import { START_FILE_LIMITS, type StartFile } from "@/lib/start-types";
-import { beforeAddress, earlierFiles } from "./answers";
+import { beforeAddress, earlierFiles, emailLines } from "./answers";
 import * as api from "./api";
 import { Button, LinkButton } from "./ui";
 
@@ -20,13 +20,14 @@ export function Email({ address, className = "" }: { address: string; className?
 }
 
 /** What is being added in this visit. The flow holds it, so it outlives the screen that shows it. */
-export function useUploads(fileKey: string | null, onAdded: (file: StartFile) => void) {
+export function useUploads(fileKey: string | null, email: string, onAdded: (file: StartFile) => void) {
   const [all, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
   /** True while files are in that Grant has not been told about. */
   const [noteMissing, setNoteMissing] = useState(false);
   const counter = useRef(0);
   const sending = useRef(false);
+  const lines = emailLines(email);
 
   async function add(list: readonly File[]) {
     const key = fileKey;
@@ -37,7 +38,7 @@ export function useUploads(fileKey: string | null, onAdded: (file: StartFile) =>
     for (const file of list) {
       const id = ++counter.current;
       const tooBig = file.size > START_FILE_LIMITS.fileBytes;
-      setItems((now) => [...now, { id, key, name: file.name, bytes: file.size, state: tooBig ? "refused" : "sending", note: tooBig ? startUi.files.tooBig : undefined }]);
+      setItems((now) => [...now, { id, key, name: file.name, bytes: file.size, state: tooBig ? "refused" : "sending", note: tooBig ? lines.tooBig : undefined }]);
       if (tooBig) continue;
       const answer = await api.sendFile(key, file);
       setItems((now) =>
@@ -46,7 +47,7 @@ export function useUploads(fileKey: string | null, onAdded: (file: StartFile) =>
             ? item
             : answer.ok
               ? { ...item, state: "added", fileId: answer.file.id, name: answer.file.name }
-              : { ...item, state: "refused", note: answer.message ?? startUi.files.failed },
+              : { ...item, state: "refused", note: answer.message ?? lines.failed },
         ),
       );
       if (answer.ok) {
@@ -81,11 +82,12 @@ export function FilesOffer({
   const [reopened, setReopened] = useState(false);
   const { items, busy, noteMissing, add } = uploads;
   const words = startUi.files;
+  const lines = emailLines(email);
 
   if (!offered || !fileKey)
     return (
       <p className="text-body">
-        {words.unavailable} {email ? <Email address={email} /> : null}
+        {lines.unavailable} {email ? <Email address={email} /> : null}
       </p>
     );
 
@@ -167,7 +169,7 @@ export function FilesOffer({
       </ul>
       {noteMissing ? (
         <p role="alert" className="mt-4 text-label text-rust">
-          {words.noteMissing} {email ? <Email address={email} /> : null}
+          {lines.noteMissing} {email ? <Email address={email} /> : null}
         </p>
       ) : null}
     </div>

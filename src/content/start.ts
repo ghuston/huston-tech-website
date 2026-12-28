@@ -581,6 +581,14 @@ export const startUi = {
     kb: "{n} KB",
     mb: "{n} MB",
   },
+  /** The lines above that offer email, for a site whose owner shows no public email: the same line without the offer. */
+  withoutEmail: {
+    noScript: "This page needs JavaScript. Turn it on, then reload the page.",
+    unavailable: "I can't take files here.",
+    tooBig: "That one's over 15 MB.",
+    failed: "That one didn't go through. Try it again.",
+    noteMissing: "Your files arrived, but I didn't get the note about them.",
+  },
   /** Words drawn inside the made-up page of the this-or-that cards. Decoration, not read aloud. */
   mock: { name: "Corner Loaf", headline: "Fresh bread", line: "Baked at dawn", button: "Order", book: "Book now" },
 } as const;

@@ -50,7 +50,7 @@ export function StartFlow({ email, badge }: { email: string; badge: React.ReactN
 
   const { draft, current, status, setStatus, replace, change, edit, moveTo, flush } = useStartDraft(() => setNotice("dead"));
   // Held here, so moving between the thanks and review screens during an upload loses nothing.
-  const uploads = useUploads(draft.key, (file) => change({ files: [...current.current.files, file] }));
+  const uploads = useUploads(draft.key, email, (file) => change({ files: [...current.current.files, file] }));
   const step: Step = (draft.begun ? steps[stepIndex(draft.at)] : undefined) ?? { id: "welcome" };
 
   const open = useCallback(

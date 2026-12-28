@@ -54,9 +54,8 @@ get.
 
 `/start` is added to `noindexRoutes` (`src/lib/routes.ts`), gets an `X-Robots-Tag: noindex` block through
 `extraHeaderBlocks`, is never in the sitemap (a code route is not), and is linked from nowhere. `/start` joins `RESERVED_PATHS` so an owner-made page can never take the address (a one-line
-change in a template-shared file, listed in section 12). `"start"` does not join `RESERVED_FIRST_SEGMENTS`: that list
-must equal the try-it script's own (a test holds them together), and the questionnaire owns one address, not a
-family of them.
+change in a template-shared file, listed in section 12). `"start"` joins `RESERVED_FIRST_SEGMENTS` too, and
+the try-it script's own copy of that list (a test holds them together), so no page can sit under `/start` either.
 
 ## 4. The key, saving and coming back
 
