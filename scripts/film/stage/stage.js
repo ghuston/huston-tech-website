@@ -38,7 +38,7 @@ function bigWords(t, cut, dark) {
   const now = WORDS.filter((entry) => t >= at(entry.from) - 1e-6 && t < at(entry.to) - 1e-6);
   const hook = now.some((entry) => entry.from < 4);
   const lines = now.flatMap((entry) => ((!tall && entry.wide) || entry.lines).map((text) => ({ text, entry })));
-  const said = t >= at(4) - 1e-6 && t < at(16) - 1e-6;
+  const said = t >= at(5) - 1e-6 && t < at(16) - 1e-6;
   if (said) {
     // Every word has its place from the start, so nothing moves while it is said. The tall cut shows one breath at a time, the wide cut the whole sentence.
     const list = words(SAID).map((word, step) => ({ word: `${step ? "" : "“"}${word.replace(/^'/, "‘").replaceAll("'", "’")}`, at: at(saidAt(step)) }));
@@ -125,7 +125,7 @@ function hand(kind, x, y, scale, press, ring) {
   }
   const finger = '<path d="M40 8c10 0 17 7 17 17v60c5-8 30-8 31 6 6-9 28-7 28 8 6-7 25-4 25 11v46c0 40-22 66-60 66-30 0-46-14-60-42L-2 128c-8-15 10-29 23-15l3 4V25C24 15 30 8 40 8z" fill="#fff" stroke="#29332d" stroke-width="7" stroke-linejoin="round"/><path d="M88 91v28M116 99v24" fill="none" stroke="#29332d" stroke-width="6" stroke-linecap="round"/>';
   const arrow = '<path d="M0 0v62l15-14 11 26 13-6-11-25h21z" fill="#29332d" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>';
-  const size = (kind === "finger" ? 1.0 : 1.0) * scale * (1 - press * 0.12);
+  const size = scale * (1 - press * 0.12);
   layer.insertAdjacentHTML("beforeend", kind === "finger" ? `<svg style="left:${px(x)};top:${px(y)};transform:rotate(-14deg) scale(${size}) translate(-40px,-14px);transform-origin:0 0">${finger}</svg>` : `<svg style="left:${px(x)};top:${px(y)};transform:scale(${size});transform-origin:0 0">${arrow}</svg>`);
 }
 
@@ -143,35 +143,47 @@ async function picture(t, cut) {
   const lift = shot.rise ? (1 - out((t - at(shot.from)) / at(0.95))) * (tall ? 1500 : 1100) : 0;
   const node = make(layer, "picture");
   const scale = w / vw;
-  place(node, { left: px(cx - w / 2), top: px(top + lift), width: px(w), height: px(h), borderRadius: px(shot.take === "ask" || shot.take === "undo" ? 26 : 46) });
+  place(node, { left: px(cx - w / 2), top: px(top + lift), width: px(w), height: px(h), borderRadius: px(log && !log.touch ? 26 : 46) });
   const index = log ? Math.max(0, Math.min(log.frames - 1, Math.round((t - at(log.from)) * FPS))) : 0;
   await show(node, log, log ? `${shot.take}/${String(index).padStart(5, "0")}.jpg` : shot.take, log ? { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) } : {});
   if (!log) return;
 
-  // The hand: it comes in before its first tap, moves on right after one, and leaves after the last of its take.
-  const spot = (tap) => [cx - w / 2 + (tap.x - vx) * scale, top + lift + (tap.y - vy) * scale];
-  const next = log.taps.find((tap) => tap.beat > beat + 1e-6);
-  const last = log.taps.findLast((tap) => tap.beat <= beat + 1e-6);
+  // The hand: it comes in before a tap, stands where it tapped even while the view moves on, and leaves after the last tap of the shot.
+  const mine = log.taps.filter((tap) => tap.beat >= shot.from - 1e-6 && tap.beat < shot.to - 1e-6);
+  const next = mine.find((tap) => tap.beat > beat + 1e-6);
+  const last = mine.findLast((tap) => tap.beat <= beat + 1e-6);
   if (!next && !last) return;
+  const spot = (tap) => {
+    const { win, view } = look(shot.keys, tap.beat);
+    const by = win[2] / view[2];
+    return [win[0] - win[2] / 2 + (tap.x - view[0]) * by, win[1] + lift + (tap.y - view[1]) * by];
+  };
   const { width, height } = CUTS[cut];
   const rest = [Math.min(width - 60, cx + w * 0.42), height + 160];
   let from = last ? spot(last) : rest;
   let to = next ? spot(next) : rest;
-  let by = 0;
-  if (next) by = soft((beat - (last ? Math.max(last.beat + 0.3, next.beat - 1.3) : next.beat - 1.15)) / (last ? Math.min(next.beat - 0.12 - last.beat - 0.3, 1.1) : 0.98));
-  else by = soft((beat - last.beat - 0.45) / 0.8);
-  if (last && next && next.beat - last.beat > 3) {
+  let by;
+  if (!last && next.beat - shot.from < 1.2) {
+    // A tap soon after a cut: the hand is already on its way.
+    from = [to[0] + 190, to[1] + 250];
+    by = out((beat - shot.from) / (next.beat - shot.from - 0.08));
+  } else if (!last) by = soft((beat - next.beat + 1.15) / 1);
+  else if (!next) by = soft((beat - last.beat - 0.45) / 0.8);
+  else if (next.beat - last.beat > 3) {
     // A long wait between two taps: the hand steps aside, so nothing it points at is covered.
-    const aside = [mix(from[0], rest[0], 0.3), Math.min(from[1] + 330 * (tall ? 1 : 0.8), height + 100)];
+    const aside = [mix(from[0], rest[0], 0.3), Math.min(from[1] + (tall ? 330 : 260), height + 100)];
     if (beat < next.beat - 1.3) [to, by] = [aside, soft((beat - last.beat - 0.4) / 0.7)];
-    else from = aside;
+    else [from, by] = [aside, soft((beat - next.beat + 1.15) / 1)];
+  } else {
+    const gone = Math.max(last.beat + 0.25, next.beat - 1.2);
+    by = soft((beat - gone) / (next.beat - 0.1 - gone));
   }
   const x = mix(from[0], to[0], by);
   const y = mix(from[1], to[1], by) - Math.sin(by * Math.PI) * 14;
-  const near = log.taps.find((tap) => Math.abs(beat - tap.beat) < 0.5);
+  const near = mine.find((tap) => Math.abs(beat - tap.beat) < 0.5);
   const press = near ? Math.exp(-(((beat - near.beat - 0.04) / 0.13) ** 2)) : 0;
   const ring = last && beat - last.beat < 0.85 ? (beat - last.beat) / 0.85 : null;
-  hand(log.touch ? "finger" : "arrow", x, y, (tall ? 1.25 : 0.95) * (log.touch ? 1 : 0.95), press, ring);
+  hand(log.touch ? "finger" : "arrow", x, y, log.touch ? (tall ? 1.25 : 0.95) : tall ? 1.35 : 1.1, press, ring);
   if (ring !== null) {
     const [rx, ry] = spot(last);
     place($("hand").querySelector(".ring"), { left: px(rx), top: px(ry) });
@@ -180,7 +192,7 @@ async function picture(t, cut) {
 
 async function strips(layer, beat, t, tall) {
   const log = logs.three;
-  const wide = tall ? 960 : 860;
+  const wide = tall ? 960 : 690;
   const gap = tall ? 44 : 34;
   const heights = STRIPS.map(({ name }) => (log ? (log.strips[name].height / 390) * wide : 240));
   const total = heights.reduce((sum, value) => sum + value + gap, -gap);

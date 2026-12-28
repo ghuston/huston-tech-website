@@ -18,7 +18,7 @@ export const OUT = process.env.FILM_OUT ?? join(root, "out-film");
 export const CHROME = process.env.FILM_CHROME ?? process.env.SHOWCASE_CHROME ?? "/opt/pw-browsers/chromium";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
 const FONTS = { "display-outfit.woff2": "src/brand/edit-fonts/display-outfit.woff2", "accent-newsreader.woff2": "src/brand/font-files/accent-newsreader-latin.woff2" };
-const TAKES = ["say", "three", "tap", "swap", "yes", "ask", "undo"];
+const TAKES = ["say", "three", "tap", "swap", "yes", "ask", "live", "undo", "undone"];
 
 /** The stage's own server: its page, the timeline, the site's fonts and logo, and the takes. */
 export async function serveStage() {

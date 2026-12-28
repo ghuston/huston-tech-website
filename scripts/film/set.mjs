@@ -27,8 +27,10 @@ const TINTS = { "243, 245, 244": "251, 245, 234", "180, 222, 200": "246, 207, 15
 /** The photograph that stands in each example picture's place. */
 const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "jug-and-cups": "espresso", "stacked-books": "rye-loaves", "candle-and-plate": "pastry-box", "window-light": "bench" };
 
-/** The two states of the page the film uses: with the "Try it now" part Grant's sentence names, and without it. */
-export const PAGES = { said: ["try-it-now"], plain: [] };
+/** The states of the page the film uses: with the "Try it now" part Grant's sentence names, and without it. */
+export const PAGES = { said: ["try-it-now"], plain: [], catered: [] };
+/** `catered` is the plain page once the computer's ask is published: takes.mjs holds this section to the one the editor really published. */
+export const CATERED = { after: "highlights", block: { type: "prose", variant: "default", content: { heading: "We cater office breakfasts", paragraphs: [{ text: "A box of pastries for the team, ready to pick up at 8." }] } } };
 
 const route = (name) => `import { BlockRenderer } from "@/blocks/BlockRenderer";
 import type { BlockInstance } from "@/blocks/schema";
@@ -72,11 +74,15 @@ export async function build() {
       const found = /collections\/([^/]+)\/(.+)\.json$/.exec(path);
       return found ? [{ kind: found[1], slug: found[2], status, data }] : [];
     });
-    writeFileSync(join(SET, `src/film/${name}.json`), JSON.stringify({ blocks: files["src/content/pages/home.json"].blocks, business: files["src/content/business.json"], items }));
+    const blocks = files["src/content/pages/home.json"].blocks;
+    if (name === "catered") blocks.splice(blocks.findIndex((block) => block.type === CATERED.after) + 1, 0, CATERED.block);
+    writeFileSync(join(SET, `src/film/${name}.json`), JSON.stringify({ blocks, business: files["src/content/business.json"], items }));
   }
   writeFileSync(join(SET, "src/app/(site)/page.tsx"), route("said"));
-  mkdirSync(join(SET, "src/app/(site)/film-plain"), { recursive: true });
-  writeFileSync(join(SET, "src/app/(site)/film-plain/page.tsx"), route("plain"));
+  for (const name of ["plain", "catered"]) {
+    mkdirSync(join(SET, `src/app/(site)/film-${name}`), { recursive: true });
+    writeFileSync(join(SET, `src/app/(site)/film-${name}/page.tsx`), route(name));
+  }
   writeFileSync(join(SET, "src/app/(site)/layout.tsx"), layout);
   writeFileSync(join(SET, "src/content/brand.json"), `${JSON.stringify(BRAND, null, 2)}\n`);
   const css = join(SET, "src/app/hl.css");

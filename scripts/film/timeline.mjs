@@ -32,10 +32,11 @@ export const TAPS = [
   { beat: 33, take: "yes", what: "Yes, closed" },
   { beat: 37, take: "ask", what: "the ask box" },
   { beat: 42, take: "ask", what: "Ask AI" },
+  { beat: 46, take: "ask", what: "Done, on what changed" },
   { beat: 48, take: "ask", what: "Publish" },
   { beat: 50, take: "ask", what: "Publish, on Ready to publish" },
-  { beat: 53, take: "undo", what: "Undo last change" },
-  { beat: 54, take: "undo", what: "Publish, on Ready to publish" },
+  { beat: 53.5, take: "undo", what: "Undo last change" },
+  { beat: 54.5, take: "undo", what: "Publish, on Ready to publish" },
 ];
 
 /** What changes on screen because of them, for the table and the checks. */
@@ -49,14 +50,14 @@ export const CHANGES = [
   { beat: 34, after: 33, what: "New Year's Day is closed" },
   { beat: 44, after: 42, what: "The new section" },
   { beat: 51, after: 50, what: "Going live" },
-  { beat: 55, after: 54, what: "The undo is going live" },
+  { beat: 55, after: 54.5, what: "The section is gone again (the five minutes are cut out)" },
 ];
 
 /** The cuts: every beat where one picture gives way to another. */
 export const SHOTS = [
   { from: 0, name: "logo", ground: "green" },
   { from: 1, name: "hook", ground: "green" },
-  { from: 4, name: "say", ground: "green" },
+  { from: 5, name: "say", ground: "green" },
   { from: 16, name: "sayback", ground: "paper" },
   { from: 19, name: "three", ground: "paper" },
   { from: 24, name: "tap", ground: "green" },
@@ -65,24 +66,28 @@ export const SHOTS = [
   { from: 36, name: "computer", ground: "paper" },
   { from: 38, name: "ask", ground: "paper" },
   { from: 43, name: "section", ground: "paper" },
-  { from: 48, name: "publish", ground: "paper" },
-  { from: 52, name: "undo", ground: "paper" },
+  { from: 47, name: "publish", ground: "paper" },
+  { from: 51, name: "going", ground: "paper" },
+  { from: 52, name: "live", ground: "paper" },
+  { from: 53, name: "undo", ground: "paper" },
+  { from: 55, name: "undone", ground: "paper" },
   { from: 56, name: "close", ground: "green" },
 ];
 
 /** The big words. `accent` is the one line in the serif; `wide` is how they break in the wide cut, where they stand beside a computer. */
 export const WORDS = [
-  { from: 1, to: 4, lines: ["Say it."] },
-  { from: 2, to: 4, lines: ["Your website", "changes."], accent: true, slot: 1 },
+  { from: 1, to: 5, lines: ["Say it."] },
+  { from: 2, to: 5, lines: ["Your website", "changes."], accent: true, slot: 1 },
   { from: 16, to: 19, lines: ["It checks", "with you."] },
   { from: 19, to: 24, lines: ["One sentence.", "Three changes."] },
   { from: 24, to: 28, lines: ["Tap it."] },
   { from: 28, to: 32, lines: ["Swap it."] },
-  { from: 32, to: 36, lines: ["It even asks."] },
-  { from: 36, to: 43, lines: ["Ask for more."], wide: ["Ask for", "more."] },
-  { from: 43, to: 48, lines: ["A whole", "new section."], wide: ["A whole", "new", "section."] },
-  { from: 48, to: 52, lines: ["Live in", "minutes."] },
-  { from: 52, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."] },
+  { from: 32, to: 36, lines: ["It even asks."], size: { wide: 142 } },
+  { from: 36, to: 44, lines: ["Ask for more."], wide: ["Ask for", "more."] },
+  { from: 44, to: 47, lines: ["A whole", "new section."], wide: ["A whole", "new", "section."] },
+  { from: 47, to: 50, lines: ["Publish."], size: { wide: 132 } },
+  { from: 50, to: 53, lines: ["Live in", "minutes."] },
+  { from: 53, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."], size: { wide: 100 } },
 ];
 
 /** The close, line by line; everything is up from `logo` to the end. */

@@ -11,6 +11,9 @@ const load = (path) => import(pathToFileURL(join(root, path)).href);
 /** The owner's files where no ask is made: photographs of this site's bakery sample. Where one is, the files are the ones the kept request lists (makeBakery). */
 export const ROLL = ["rye-loaves", "pastry-box", "morning-bun", "hero-case"];
 
+/** The description of the photograph that is swapped (set.mjs puts it in the example picture's place). */
+const ALTS = { "A pale blue vase beside a blue pear and a rust-red pear on a table": "Hands shaping dough beside a rolling pin and eggs" };
+
 export const kept = JSON.parse(readFileSync(new URL("./kept.json", import.meta.url), "utf8"));
 
 /** The rig for one state of the page (set.mjs, PAGES), its clock at `now` (ISO). `answers` are ids of kept.json, in the order they are asked. */
@@ -20,7 +23,10 @@ export async function makeOwner(state, { now, answers = [], nudges = false }) {
   const { JPEG, pdfBytes } = await load("worker/editor/uploads-test-support.ts");
   const pieces = readFileSync(join(SET, "out/_sections/pieces.json"));
   const assets = { fetch: async (request) => (new URL(request.url).pathname === "/_sections/pieces.json" ? new Response(pieces, { headers: { "content-type": "application/json" } }) : new Response("not found", { status: 404 })) };
-  const rig = await makeOwnerRig(bakeryFiles(PAGES[state]), { ai: {}, bare: true, now, site: { tryIt: true }, assets, ...(nudges ? { nudges: { country: "US" } } : {}) });
+  const files = bakeryFiles(PAGES[state]);
+  // Where no ask is made, the pictures' descriptions are of the photographs the set shows (an ask's request has to stay as it was answered).
+  if (answers.length === 0) for (const [path, text] of Object.entries(files)) if (typeof text === "string") files[path] = Object.entries(ALTS).reduce((all, [was, is]) => all.replaceAll(was, is), text);
+  const rig = await makeOwnerRig(files, { ai: {}, bare: true, now, site: { tryIt: true }, assets, ...(nudges ? { nudges: { country: "US" } } : {}) });
   if (answers.length > 0) {
     for (const name of ["the new oven", "shop front", "counter", "bread shelf"]) await rig.t.store.add(JPEG, `${name}.jpg`);
     await rig.t.store.add(pdfBytes(), "cake menu.pdf");
@@ -47,9 +53,10 @@ export async function sameRequest(rig, id) {
 /**
  * Sends the page's /owner requests to the rig, and returns what says how many are on their way. `upload` is the file the owner picks: the browser
  * hands a route an upload without its bytes, so the request is written again from the file, and its picture is served back as the file itself
- * (the rig's image service is a stand-in that makes no pictures).
+ * (the rig's image service is a stand-in that makes no pictures). `gate(path)` may give a promise that an answer waits for: a take uses it to
+ * let an answer arrive on the beat, as a network would let it arrive some time after the tap.
  */
-export async function routeOwner(page, { rig, accessToken, site }, upload) {
+export async function routeOwner(page, { rig, accessToken, site }, { upload, gate = () => null } = {}) {
   let open = 0;
   await page.route("**/owner/**", async (route) => {
     open += 1;
@@ -64,6 +71,12 @@ export async function routeOwner(page, { rig, accessToken, site }, upload) {
       const boundary = /boundary=(.+)$/.exec(headers["content-type"] ?? "")?.[1];
       if (upload && boundary && url.pathname === "/owner/uploads") body = Buffer.concat([Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="photo.jpg"\r\nContent-Type: image/jpeg\r\n\r\n`), upload, Buffer.from(`\r\n--${boundary}--\r\n`)]);
       const response = await rig.handle(new Request(`${site}${url.pathname}${url.search}`, { method: request.method(), headers, ...(body ? { body: new Uint8Array(body) } : {}) }));
+      const wait = gate(url.pathname);
+      if (wait) {
+        open -= 1;
+        await wait;
+        open += 1;
+      }
       if (upload && response.headers.get("content-type")?.startsWith("image/")) return void (await route.fulfill({ status: 200, contentType: "image/jpeg", body: upload }));
       const out = {};
       response.headers.forEach((value, name) => void (["set-cookie", "content-length"].includes(name) || (out[name] = value)));
