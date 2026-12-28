@@ -2847,9 +2847,10 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       var isA = ctx && ctx.piece ? "piece" : slot && ctx.kind === "text" ? fieldName(slot).kind : ctx ? ctx.kind : "";
       var small = isA === "headline" ? sampleSmall(slot) : null;
       var medium = sampleMedium();
-      var named = tryNamedSample();
-      var hide = tryHideSample();
-      var clock = tryLeftSample();
+      /* This site shows samples beside the demo AI too; build 13's three are only in the bundle without it (editor-js.ts). */
+      var named = BOOT.ask ? null : tryNamedSample();
+      var hide = BOOT.ask ? null : tryHideSample();
+      var clock = BOOT.ask ? null : tryLeftSample();
       var events = sampleEvents();
       var prices = samplePrices();
       var all = [
