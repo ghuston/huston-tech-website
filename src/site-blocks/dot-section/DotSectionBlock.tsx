@@ -11,10 +11,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { dotSectionDefinition } from "./definition";
 
-export function DotSectionBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof dotSectionDefinition.fields>>) {
+export function DotSectionBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof dotSectionDefinition.fields>>) {
   const [quote] = content.quote ? getTestimonials(content.quote) : [];
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

@@ -11,10 +11,10 @@ function minutesOf(time: string): number {
   return span === null ? -1 : span.open;
 }
 
-export function BakeryBakeBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof bakeryBakeDefinition.fields>>) {
+export function BakeryBakeBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof bakeryBakeDefinition.fields>>) {
   const railId = `${headingId}-rail`;
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-bake">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-bake">
       <div className="nr-wide">
         <h2 id={headingId} className="nr-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

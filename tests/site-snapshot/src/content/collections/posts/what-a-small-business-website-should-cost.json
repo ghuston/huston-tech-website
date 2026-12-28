@@ -1,0 +1,210 @@
+{
+  "status": "live",
+  "title": "What a small business website should cost in 2026",
+  "description": "The three ways to pay for a small business website in 2026, what I charge, and what you should get for the money, whoever builds it.",
+  "date": "2026-12-20",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Ask what a small business website costs and you'll hear everything from \"free\" to a number that ends the conversation. Both can be honest. They're answers to different questions."
+    },
+    {
+      "type": "paragraph",
+      "text": "I build websites for small businesses, so I have a stake in this. I'll give you my price, but most of this post is about what you should get for your money whoever you hire, and how to compare quotes that don't look alike."
+    },
+    {
+      "type": "photo",
+      "slot": "blog/quote-on-the-desk",
+      "caption": "Website quotes are hard to compare until you know what to ask."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "value": "54%",
+          "label": "of people go to a business's website after reading good reviews of it",
+          "source": "BrightLocal, Local Consumer Review Survey 2026"
+        },
+        {
+          "value": "85%",
+          "label": "say contact details and opening hours matter when they look into a local business",
+          "source": "BrightLocal, Consumer Search Behavior 2025"
+        },
+        {
+          "value": "41%",
+          "label": "of small business owners say they keep their website active",
+          "source": "BrightLocal, Small Business Marketing Report 2026"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it's worth getting right"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BrightLocal's 2026 Local Consumer Review Survey",
+          "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"
+        },
+        " asked 1,002 people in the US what they do after reading good reviews of a local business. The most common answer, at **54%**, was to go to the business's website."
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "What people do after reading good reviews of a local business",
+      "unit": "%",
+      "bars": [
+        {
+          "label": "Go to its website",
+          "value": 54
+        },
+        {
+          "label": "Read more reviews",
+          "value": 37
+        },
+        {
+          "label": "Visit in person",
+          "value": 31
+        },
+        {
+          "label": "Look at its social media",
+          "value": 24
+        },
+        {
+          "label": "Contact the business",
+          "value": 20
+        }
+      ],
+      "summary": "Going to the business's website was the most common next step, at 54% of people. Then reading more reviews at 37%, visiting in person at 31%, looking at its social media at 24% and contacting the business at 20%.",
+      "source": {
+        "text": "BrightLocal, Local Consumer Review Survey 2026",
+        "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": "The same survey found that more people do more research after a good review (**66%**) than book or buy straight away (34%). Your website is where much of that research lands. It's often the last thing someone looks at before they call you, or call someone else."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The three ways to pay for a website"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "**Build it yourself on a builder** like Wix or Squarespace. You pay a monthly plan, and you give it your time: choosing a template, writing every page, keeping it up to date.",
+        "**Have someone build it for you.** You pay once for the build, then a monthly fee for hosting. This is what I do.",
+        "**Hire an agency.** You pay for a team and a longer process, usually with more pages and features. It makes sense for bigger, more complex sites."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "I won't quote an average here. Builder plans change with promotions and with where you live, so check the plan you'd actually need on ",
+        {
+          "text": "Wix's plans page",
+          "href": "https://www.wix.com/plans"
+        },
+        " and ",
+        {
+          "text": "Squarespace's pricing page",
+          "href": "https://www.squarespace.com/pricing"
+        },
+        ". For a site someone builds, ask for the whole cost in writing: the build, the monthly fee, and what a change costs later."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I charge"
+    },
+    {
+      "type": "paragraph",
+      "text": "**A website is $750 right now, plus hosting from $17 a month.** It's agreed in writing before I start, and payment is 50% to start and 50% at launch."
+    },
+    {
+      "type": "paragraph",
+      "text": "Every site I build is designed from scratch for one business. AI does the slow parts of the build, so the price doesn't have to cover them. I design every page and check it myself before you see it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What you should get for the money, whoever builds it"
+    },
+    {
+      "type": "paragraph",
+      "text": "Whatever you pay, these are the things I'd expect. If a quote leaves one out, ask why."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "**A price in writing before work starts**, with the monthly cost and what later changes cost.",
+        "**Your domain in your name.** If the business that set it up goes away, your address shouldn't go with it.",
+        "**A site built for phones first**, that loads quickly on a weak signal.",
+        "**The basics on the first screen:** what you do, where you work and how to reach you.",
+        "**A contact form that really reaches you**, and tells the visitor it worked only when it did.",
+        "**Search basics done:** real page titles, a sitemap, and business details written so search engines can read them.",
+        "**A plan for changes.** Hours shift and services change. You should know who updates the site and how fast.",
+        "**A way to leave.** You should be able to take your site and your words with you."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Two of those come straight from what customers and owners say. In ",
+        {
+          "text": "BrightLocal's 2025 consumer search research",
+          "href": "https://www.brightlocal.com/research/consumer-search-behavior/"
+        },
+        ", **85%** of people said contact details and opening hours matter when they look into a local business. And the ",
+        {
+          "text": "BrightLocal Small Business Marketing Report 2026",
+          "href": "https://www.brightlocal.com/research/smb-report-confident-visibility/"
+        },
+        " found that only 41% of small business owners keep their website active. Keeping yours current already puts you ahead of most."
+      ]
+    },
+    {
+      "type": "photo",
+      "slot": "blog/checking-a-site-on-a-phone",
+      "caption": "Judge a quote by the site you'd get, on the phone your customers use."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When a builder is the cheaper right answer"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have the time, enjoy the work and need a simple site, a builder can be the right call. Where it gets expensive is the time: every page, photo and update is yours to do. I wrote more about choosing in another post on this blog, \"Wix, Squarespace or a site built for you\"."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Try this this week"
+    },
+    {
+      "type": "paragraph",
+      "text": "Get the full cost of your website in writing, whether it's the site you have or a quote you're weighing. You need three numbers:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "What you paid, or will pay, to build it",
+        "What it costs each month, with the domain and any email",
+        "What a small change costs, and how long it takes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you can't get all three, that tells you something. If you'd like a second opinion, I'm happy to look at it with you. It's a free 20-minute call, and you'll come away with a short list of what to fix first, whether or not we work together."
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { systemsDemoDefinition } from "./definition";
 
-export function SystemsDemoBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof systemsDemoDefinition.fields>>) {
+export function SystemsDemoBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof systemsDemoDefinition.fields>>) {
   const words = (
     <>
       <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
@@ -22,7 +22,7 @@ export function SystemsDemoBlock({ content, anchor, headingId }: BlockProps<Cont
   );
   const screens = <PhoneScreens screens={content.screens} label={content.screensLabel} note={content.screensNote} pointer={{ screens: "/screens", note: "/screensNote" }} />;
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-16">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-16">
       <Container>
         {content.sideBySide ? (
           <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center xl:gap-16">

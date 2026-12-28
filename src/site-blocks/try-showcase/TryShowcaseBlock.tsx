@@ -32,12 +32,12 @@ function beatWords(beat: { lines: string[]; typed?: string }, typedLabel: string
  * that carries try-it mode; otherwise they are plain words. An optional before-and-after picture (EditExample) opens the section
  * on a phone (it follows the heading) and, from 1024px, sits beside the line and the steps under the videos.
  */
-export function TryShowcaseBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof tryShowcaseDefinition.fields>>) {
+export function TryShowcaseBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof tryShowcaseDefinition.fields>>) {
   const tryId = `${headingId}-steps`;
   const example = content.example;
   const videos = content.videos.map((video) => ({ ...video, files: VIDEO_FILES[video.which], dir: `/showcase/${video.which}`, beats: videoBeats(video.which) }));
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-12 md:scroll-mt-18">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-12 md:scroll-mt-18">
       <Container className={example ? "hl-try-ex" : undefined}>
         <h2 id={headingId} {...field("/heading")} className="hl-try-head font-ui text-h2 font-bold">
           {content.heading}

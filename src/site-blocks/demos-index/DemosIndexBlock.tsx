@@ -19,9 +19,9 @@ function demoId(href: string): string {
 }
 
 /** The index of the sample sites (docs/demos.md): each in a large browser frame holding a screenshot of its page (made by `npm run demos:previews`) that pans down on hover or focus, with its name, trade, a sentence, and a link to see it and one to try editing it (`?try-it`). */
-export function DemosIndexBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof demosIndexDefinition.fields>>) {
+export function DemosIndexBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof demosIndexDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}

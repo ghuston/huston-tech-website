@@ -74,6 +74,8 @@ export const pageFiles = (): Record<string, string> => ({
       .filter((name) => name.endsWith(".json") && name !== "blog.json")
       .map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")]),
   ),
+  // A case study names its client quote by file, and the whole-site check asks for the file (src/site-blocks/page-rules.ts).
+  ...Object.fromEntries(readdirSync("src/content/collections/testimonials").map((name) => [`src/content/collections/testimonials/${name}`, readFileSync(`src/content/collections/testimonials/${name}`, "utf8")])),
 });
 
 /** The Worker's ASSETS binding for the one file the section route reads. */

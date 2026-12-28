@@ -20,9 +20,9 @@ function demoId(href: string): string {
  * Home's sample sites: each card is one link, held by the name (an h3) and stretched over the picture and the name; the picture is decoration and the trade is plain text under them. The pictures are
  * the top of each sample's page, made by `npm run demos:previews`; they load lazily, the phone copy first.
  */
-export function HomeSamplesBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeSamplesDefinition.fields>>) {
+export function HomeSamplesBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeSamplesDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-8">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-8">
       <Container>
         <div className="grid gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>

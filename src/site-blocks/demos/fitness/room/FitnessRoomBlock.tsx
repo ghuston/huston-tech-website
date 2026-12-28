@@ -11,10 +11,10 @@ const SLOTS = [
   { slot: "fitness/room-plates", Art: Plates },
 ];
 
-export function FitnessRoomBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof fitnessRoomDefinition.fields>>) {
+export function FitnessRoomBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof fitnessRoomDefinition.fields>>) {
   const sizes = "(max-width: 700px) 100vw, 33vw";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="lh-section lh-room">
+    <section id={anchor} aria-labelledby={labelId} className="lh-section lh-room">
       <div className="lh-wide">
         <h2 id={headingId} className="lh-h2" data-arrive="rise" {...field("/heading")}>
           {content.heading}

@@ -8,7 +8,7 @@ import { MarkedHeading } from "../mark/SameSideMark";
 import type { therapyContactDefinition } from "./definition";
 import { DemoContact, DemoHours } from "../../shared/DemoFacts";
 
-export function TherapyContactBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof therapyContactDefinition.fields>>) {
+export function TherapyContactBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof therapyContactDefinition.fields>>) {
   return (
     <>
       <div className="ss-break ss-break-before" data-arrive="fade">
@@ -16,7 +16,7 @@ export function TherapyContactBlock({ content, anchor, headingId, business, mark
           <QuietPathArt />
         </DemoPhoto>
       </div>
-      <section id={anchor} aria-labelledby={headingId} className="ss-section ss-band ss-contact">
+      <section id={anchor} aria-labelledby={labelId} className="ss-section ss-band ss-contact">
         <div className="ss-wide ss-contact-grid" data-arrive="fade">
           <div>
             <MarkedHeading mark>

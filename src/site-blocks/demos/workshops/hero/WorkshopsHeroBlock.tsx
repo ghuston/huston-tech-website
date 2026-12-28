@@ -7,10 +7,10 @@ import { HeroInk } from "../art/Art";
 import type { workshopsHeroDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function WorkshopsHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof workshopsHeroDefinition.fields>>) {
+export function WorkshopsHeroBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof workshopsHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="op-hero">
+    <section id={anchor} aria-labelledby={labelId} className="op-hero">
       <div className="op-hero-dots" aria-hidden="true" />
       <div className="op-wide op-hero-grid">
         <div className="op-hero-words">

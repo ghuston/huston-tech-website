@@ -6,9 +6,9 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { SampleBoard } from "../art/Art";
 import type { homeServicesShowroomDefinition } from "./definition";
 
-export function HomeServicesShowroomBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof homeServicesShowroomDefinition.fields>>) {
+export function HomeServicesShowroomBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof homeServicesShowroomDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-showroom">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-showroom">
       <div className="hs-wide">
         <DemoPhoto slot="home-services/showroom" image={content.image} mark={field("/image")} sizes="(max-width: 1200px) 100vw, 1150px" className="hs-showroom-photo">
           <SampleBoard />

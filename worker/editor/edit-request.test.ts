@@ -109,16 +109,10 @@ test("a GET is a 405 and the route is a 404 while Edit mode is off", async () =>
   assert.equal(off.t.github.issues.length, 0);
 });
 
-// This site's pages name their photo and screenshots as image fields, so the rig's repo also holds the pictures under
-// public/images (their bytes do not matter to the checks).
-const sitePages = (): Record<string, string> => ({
-  ...Object.fromEntries(
-    (readdirSync("public/images", { recursive: true }) as string[])
-      .filter((name) => /\.(jpe?g|png|webp|avif)$/i.test(name))
-      .map((name) => [`public/images/${name.split("\\").join("/")}`, "image-bytes"]),
-  ),
-  ...Object.fromEntries(readdirSync("src/content/pages").filter((name) => name.endsWith(".json")).map((name) => [`src/content/pages/${name}`, readFileSync(`src/content/pages/${name}`, "utf8")])),
-});
+// The template's own pages from the fixtures, never the site's: an owner's photo or link must not decide these two tests.
+const FIXTURE_PAGES = "worker/editor/fixtures/src/content/pages";
+const sitePages = (): Record<string, string> =>
+  Object.fromEntries(readdirSync(FIXTURE_PAGES).filter((name) => name.endsWith(".json") && name !== "blog.json").map((name) => [`src/content/pages/${name}`, readFileSync(`${FIXTURE_PAGES}/${name}`, "utf8")]));
 
 const post = async (rig: OwnerRig, path: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> => {
   const response = await rig.handle(
@@ -146,7 +140,7 @@ test("a brand change's review makes its preview, so Publish then passes the edit
 
 test("a review with no brand change makes no preview", async () => {
   const r = await makeOwnerRig(sitePages());
-  const saved = await post(r, "draft", { page: "/", pointer: "/blocks/0/content/line1", value: "Hello there, a new headline" });
+  const saved = await post(r, "draft", { page: "/", pointer: "/blocks/0/content/title", value: "Hello there, a new headline" });
   assert.equal(saved.status, 200, String(saved.body.message));
   const reviewed = await post(r, "review", {});
   assert.equal(reviewed.status, 200, String(reviewed.body.message));

@@ -11,6 +11,7 @@ export const contactPanelDefinition = defineBlock({
     buttonLabel: { kind: "text", label: "Booking button words", word: "Button", max: 40 },
     unsetNote: { kind: "text", label: "Note shown until a booking link is set", max: 80, editInPlace: false, help: "Seen only while there is no booking link yet." },
   },
+  noRegion: true,
   variants: [{ name: "default", description: "Booking column on the left, the note form on the right (form first on phones)." }],
   notInPicker: "It holds your contact form, which lives on the contact page.",
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", joinsHero: true, plainWrapper: true },

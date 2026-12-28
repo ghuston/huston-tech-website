@@ -13,6 +13,7 @@ export const closingCallDefinition = defineBlock({
     cta: { kind: "action", label: "Button", labelMax: 60, help: "The address @booking means your booking link." },
     secondary: { kind: "action", label: "Second link", labelMax: 40, required: false },
   },
+  noRegion: true,
   variants: [{ name: "default", description: "Left-aligned, with a soft seam glow along its top edge." }],
   placement: { position: "last", maxPerPage: 1, rhythm: "section" },
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4); this section has none." },

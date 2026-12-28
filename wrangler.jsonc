@@ -25,6 +25,8 @@
   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "huston-site-uploads" }],
   // Resizes and converts uploaded photos to WebP.
   "images": { "binding": "IMAGES" },
+  // Every 5 minutes: tells Huston Logic when a published change is stopped (worker/editor/watch.ts).
+  "triggers": { "crons": ["*/5 * * * *"] },
   // namespace_id is shared by every Worker in the account that uses the same id, so these are unique to this site.
   "ratelimits": [
     { "name": "CONTACT_RATE_LIMIT", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } },

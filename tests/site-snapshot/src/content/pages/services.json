@@ -1,0 +1,290 @@
+{
+  "path": "/services",
+  "title": "Websites You Can Change Yourself | Huston Logic",
+  "description": "I build your website fast with AI. You change it by tapping or talking, and I host it and look after it. A website is $750 right now, plus hosting from $17 a month.",
+  "status": "live",
+  "menu": {
+    "label": "Websites",
+    "order": 1,
+    "places": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "page-hero",
+      "content": {
+        "eyebrow": "Websites",
+        "title": "Websites you can change yourself.",
+        "intro": "I build the site fast with AI. Then you edit it by tapping the page or saying what you want. I host it and look after it, and a real person answers when something breaks.",
+        "cta": {
+          "label": "Try editing this site →",
+          "href": "/?try-it"
+        },
+        "fallbackCta": {
+          "label": "Start a website →",
+          "href": "/contact?topic=website"
+        }
+      }
+    },
+    {
+      "type": "section-nav",
+      "content": {
+        "label": "On this page",
+        "sticky": true,
+        "roomBelow": true,
+        "items": [
+          {
+            "label": "Changing it",
+            "href": "#change"
+          },
+          {
+            "label": "What you get",
+            "href": "#websites"
+          },
+          {
+            "label": "Looked after",
+            "href": "#care"
+          },
+          {
+            "label": "Questions",
+            "href": "#faq"
+          }
+        ]
+      }
+    },
+    {
+      "type": "try-showcase",
+      "anchor": "change",
+      "content": {
+        "heading": "See the AI-accelerated editor in action!",
+        "videos": [
+          {
+            "which": "phone",
+            "videoLabel": "Video: editing this site from a phone",
+            "posterAlt": "The Home page on a phone with the editor's bar at the bottom, before any change."
+          },
+          {
+            "which": "computer",
+            "videoLabel": "Video: editing this site from a computer",
+            "posterAlt": "The Home page in a browser window with the editor's panel at the side, before any change."
+          }
+        ],
+        "rowLabel": "Videos of the editor",
+        "stillAlt": "{video}, beat {n} of {total}: {words}",
+        "typedLabel": "Typed: {typed}",
+        "line": "Most changes, you make yourself. When you hit a wall, send it to me.",
+        "tryHeading": "Try it yourself:",
+        "steps": [
+          {
+            "link": {
+              "label": "Tap a headline. Type.",
+              "href": "/?try-it=headline"
+            }
+          },
+          {
+            "link": {
+              "label": "Open Style. Pick a look.",
+              "href": "/?try-it=style"
+            }
+          },
+          {
+            "link": {
+              "label": "Run a sample ask.",
+              "href": "/?try-it=sample"
+            }
+          }
+        ],
+        "readLabel": "Read what happens",
+        "example": {
+          "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
+          "shop": "Corner Loaf",
+          "beforeLabel": "Before",
+          "beforeLine": "Open Saturday 8 to 12",
+          "sayLabel": "You say",
+          "said": "Change Saturday to 9 to 2.",
+          "afterLabel": "After",
+          "afterLine": "Open Saturday 9 to 2",
+          "accessibilityCheck": "Accessibility checked",
+          "securityCheck": "Security checked",
+          "liveChip": "Live",
+          "note": "Corner Loaf is a made-up shop."
+        }
+      }
+    },
+    {
+      "type": "services-websites",
+      "anchor": "websites",
+      "content": {
+        "heading": "What you get",
+        "paragraphs": [
+          {
+            "text": "Every site is designed from scratch for one business. AI does the slow parts of the build, so the price doesn't have to cover them. Anaise designs the pages, I build them, and she checks them before you see them."
+          }
+        ],
+        "includesHeading": "What's included",
+        "includes": [
+          {
+            "text": "A custom design"
+          },
+          {
+            "text": "An editor of your own: change words and photos by tapping, or say what you want"
+          },
+          {
+            "text": "A contact form that writes back, and feeds your system if you have one"
+          },
+          {
+            "text": "Fast on phones, and checked for accessibility, security and search basics before launch"
+          },
+          {
+            "text": "Hosting in my own accounts, on a domain that stays in your name"
+          },
+          {
+            "text": "One round of revisions before launch"
+          }
+        ],
+        "details": [
+          {
+            "text": "**After launch:** you change the site yourself, and every change is checked before it goes live. For six weeks, small changes are also included, and I fix anything that doesn't work as agreed. Bigger changes get a quote first."
+          },
+          {
+            "text": "**Price:** a website is $750 right now, plus hosting from $17 a month. It's agreed in writing before I start, and payment is 50% to start and 50% at launch."
+          },
+          {
+            "text": "**Ads:** we can set up and run your ads."
+          }
+        ],
+        "cta": {
+          "label": "Start a website →",
+          "href": "/contact?topic=website"
+        },
+        "samples": {
+          "label": "See sample sites I built →",
+          "href": "/demos"
+        }
+      }
+    },
+    {
+      "type": "dot-section",
+      "anchor": "care",
+      "content": {
+        "heading": "How it's looked after",
+        "divider": true,
+        "intro": "I host your site and look after it. That means:",
+        "items": [
+          {
+            "text": "**Every change is checked.** For accessibility and security, before it goes live."
+          },
+          {
+            "text": "**Search basics are kept up,** so search engines can keep reading your site as it changes."
+          },
+          {
+            "text": "**You get a monthly note.** A short one, in plain words, on how your site is doing."
+          },
+          {
+            "text": "**A real person answers.** When something breaks, you reach me or Anaise."
+          },
+          {
+            "text": "**It stays yours.** Your domain and email stay in your name, and I hand everything over whenever you ask."
+          }
+        ]
+      }
+    },
+    {
+      "type": "service-groups",
+      "anchor": "every-project",
+      "content": {
+        "heading": "What every project includes",
+        "divider": true,
+        "groups": [
+          {
+            "label": "{scope}",
+            "items": [
+              {
+                "text": "A written plan or scope, so you know what \"done\" means before I start"
+              }
+            ]
+          },
+          {
+            "label": "{shape}",
+            "items": [
+              {
+                "text": "Testing before anything touches your live site or system"
+              }
+            ]
+          },
+          {
+            "label": "{ship}",
+            "items": [
+              {
+                "text": "A handoff guide, and training for the people who'll use it"
+              },
+              {
+                "text": "Your domain, email and data in your name, and a full handover whenever you ask"
+              }
+            ]
+          }
+        ],
+        "quote": "services"
+      }
+    },
+    {
+      "type": "faq-list",
+      "anchor": "faq",
+      "content": {
+        "heading": "Questions people ask",
+        "divider": true,
+        "items": [
+          {
+            "question": "What does it cost?",
+            "answer": "A website is $750 right now, plus hosting from $17 a month. It's agreed in writing before I start."
+          },
+          {
+            "question": "Do you use AI?",
+            "answer": "Yes, to build faster. A person still designs, decides and checks every page: Anaise or me."
+          },
+          {
+            "question": "Who owns it?",
+            "answer": "You do. Your domain and email stay in your name, and your data stays yours. I host the site, or your copy of the system, in my own accounts. Ask any time and I hand over everything, current code included, and move it to your own accounts. From then on you run it, and my responsibility ends."
+          },
+          {
+            "question": "Can I change it myself?",
+            "answer": "Yes. Tap a word or a photo and change it, or say what you want. Every change is checked before it goes live, and you can undo it. For anything bigger, send it to me from the editor."
+          },
+          {
+            "question": "What if something breaks?",
+            "answer": "A real person answers: me or Anaise."
+          },
+          {
+            "question": "We handle health or other protected information. Can you help?",
+            "answer": "With a website, yes, carefully. My follow-up app isn't set up for protected records yet."
+          },
+          {
+            "question": "Who does the work?",
+            "answer": "Two people. I do the building, and Anaise does the design and the quality checks."
+          },
+          {
+            "question": "Do you work remotely?",
+            "answer": "Yes, all of it can be done over video and screen-share. I'm based in Southern California and happy to meet in person locally."
+          },
+          {
+            "question": "What do you need from me?",
+            "answer": "Your words, photos and logo, two or three sites you like, and access to your domain."
+          }
+        ]
+      }
+    },
+    {
+      "type": "closing-call",
+      "content": {
+        "heading": "Bring the problem. The label can wait.",
+        "body": "Website, business apps or both: the free call sorts out which.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
+      }
+    }
+  ]
+}

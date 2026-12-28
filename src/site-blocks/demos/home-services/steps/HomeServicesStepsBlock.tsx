@@ -3,9 +3,9 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { homeServicesStepsDefinition } from "./definition";
 
-export function HomeServicesStepsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof homeServicesStepsDefinition.fields>>) {
+export function HomeServicesStepsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof homeServicesStepsDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-section hs-steps-section">
+    <section id={anchor} aria-labelledby={labelId} className="hs-section hs-steps-section">
       <div className="hs-wide">
         <p className="hs-eyebrow" data-arrive="rise" {...field("/eyebrow")}>
           {content.eyebrow}

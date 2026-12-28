@@ -43,6 +43,7 @@ export const homeWhyDefinition = defineBlock({
       },
     },
   },
+  regionName: ["line1", "line2"],
   variants: [{ name: "default", description: "Heading and paragraph side by side, then the check track, a tinted callout and a row of three points." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "why" },
   motion: { entrance: "none", reason: "Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the dot travels the track once in view." },

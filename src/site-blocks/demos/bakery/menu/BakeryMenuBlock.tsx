@@ -5,9 +5,9 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { Espresso, MorningBun, RyeLoaves } from "../art/Art";
 import type { bakeryMenuDefinition } from "./definition";
 
-export function BakeryMenuBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof bakeryMenuDefinition.fields>>) {
+export function BakeryMenuBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof bakeryMenuDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-menu">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-menu">
       <div className="nr-wide">
         <div className="nr-menu-head">
           <div>
@@ -33,8 +33,10 @@ export function BakeryMenuBlock({ content, anchor, headingId }: BlockProps<Conte
         <div className="nr-card nr-menu-card" data-arrive="rise" data-arrive-step="3">
           {content.sections.map((section, sectionIndex) => {
             const sectionId = `${headingId}-s${sectionIndex}`;
+            // Two parts of the menu with one name would be two regions a screen reader can't tell apart, so the later one is none.
+            const repeats = [content.heading, ...content.sections.slice(0, sectionIndex).map((earlier) => earlier.name)].some((name) => name.trim().toLowerCase() === section.name.trim().toLowerCase());
             return (
-              <section key={sectionIndex} className="nr-msec" aria-labelledby={sectionId}>
+              <section key={sectionIndex} className="nr-msec" aria-labelledby={repeats ? undefined : sectionId}>
                 <h3 id={sectionId} className="nr-h3" {...field(`/sections/${sectionIndex}/name`)}>
                   {section.name}
                 </h3>

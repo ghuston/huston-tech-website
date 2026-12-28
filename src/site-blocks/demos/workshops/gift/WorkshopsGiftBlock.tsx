@@ -5,9 +5,9 @@ import { Gifter } from "../on-demand";
 import type { workshopsGiftDefinition } from "./definition";
 import { DemoContact } from "../../shared/DemoFacts";
 
-export function WorkshopsGiftBlock({ content, anchor, headingId, business, marked }: BlockProps<ContentOf<typeof workshopsGiftDefinition.fields>>) {
+export function WorkshopsGiftBlock({ content, anchor, headingId, labelId, business, marked }: BlockProps<ContentOf<typeof workshopsGiftDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="op-section op-stock op-giftsec">
+    <section id={anchor} aria-labelledby={labelId} className="op-section op-stock op-giftsec">
       <div className="op-wide">
         <div className="op-head" data-arrive="rise">
           <h2 id={headingId} className="op-h2" {...field("/heading")}>

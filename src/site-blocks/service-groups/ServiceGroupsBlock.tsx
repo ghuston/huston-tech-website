@@ -9,10 +9,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { serviceGroupsDefinition } from "./definition";
 
-export function ServiceGroupsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof serviceGroupsDefinition.fields>>) {
+export function ServiceGroupsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof serviceGroupsDefinition.fields>>) {
   const [quote] = content.quote ? getTestimonials(content.quote) : [];
   return (
-    <section id={anchor} aria-labelledby={headingId}>
+    <section id={anchor} aria-labelledby={labelId}>
       <Container>
         {content.divider ? <FadingDivider className="mb-12 md:mb-16" /> : null}
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

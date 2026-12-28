@@ -6,10 +6,10 @@ import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
 import type { agencySnapshotsDefinition } from "./definition";
 
-export function AgencySnapshotsBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof agencySnapshotsDefinition.fields>>) {
+export function AgencySnapshotsBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof agencySnapshotsDefinition.fields>>) {
   return (
     // scroll-mt: the renderer's padding is now above the section, so the old 48px margin plus that padding keeps the jump where it was.
-    <section id={anchor} aria-labelledby={headingId} className="scroll-mt-24 md:scroll-mt-28">
+    <section id={anchor} aria-labelledby={labelId} className="scroll-mt-24 md:scroll-mt-28">
       <Container>
         <FadingDivider className="mb-12 md:mb-16" />
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">

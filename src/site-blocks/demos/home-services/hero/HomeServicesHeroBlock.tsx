@@ -7,10 +7,10 @@ import { HeroKitchen } from "../art/Art";
 import type { homeServicesHeroDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function HomeServicesHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof homeServicesHeroDefinition.fields>>) {
+export function HomeServicesHeroBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof homeServicesHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="hs-hero">
+    <section id={anchor} aria-labelledby={labelId} className="hs-hero">
       <div className="hs-wide hs-hero-grid">
         <div className="hs-hero-copy">
           <Heading id={headingId} className="hs-h1" {...field("/title")}>

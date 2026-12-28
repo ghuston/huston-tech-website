@@ -1,0 +1,199 @@
+{
+  "path": "/about",
+  "title": "About Grant and Anaise Huston | Huston Logic",
+  "description": "Huston Logic is two people. Grant Huston builds the websites, the software and the business apps. Anaise Huston does design, ads and quality checks. A couple helping small businesses.",
+  "status": "live",
+  "menu": {
+    "label": "About",
+    "order": 7,
+    "places": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "page-hero",
+      "content": {
+        "eyebrow": "About",
+        "title": "Hi, we're Grant and Anaise.",
+        "intro": "The technical side of your business, handled by people you can actually reach."
+      }
+    },
+    {
+      "type": "about-intro",
+      "anchor": "short",
+      "content": {
+        "photo": {
+          "src": "/images/people/grant-and-anaise-beach-1200.webp",
+          "alt": "Grant and Anaise Huston smiling on a beach at sunset, a pier behind them"
+        },
+        "heading": "The short version",
+        "body": "Huston Logic is the two of us. We're a married couple using our skills to help small businesses, and that is the difference we want to make."
+      }
+    },
+    {
+      "type": "people-pair",
+      "anchor": "who",
+      "content": {
+        "heading": "Who does what",
+        "people": [
+          {
+            "photo": {
+              "src": "/images/people/grant-huston-patio.webp",
+              "alt": "Grant Huston sitting cross-legged in a wicker chair on a patio, his gray tabby cat in front of him"
+            },
+            "name": "Grant Huston",
+            "title": "Founder and builder",
+            "body": "I do the building, the software and the business apps. I've spent my career where software meets business, as an application developer, business analyst and software consultant."
+          },
+          {
+            "photo": {
+              "src": "/images/people/anaise-huston.webp",
+              "alt": "Anaise Huston smiling in a blue leather jacket, under metal letters that spell ANA"
+            },
+            "name": "Anaise Huston",
+            "title": "Graphic designer, ads specialist, head of QA, Swiss army knife",
+            "body": "Anaise is my wife and the other half of Huston Logic. She does the design, the ads and the quality checks."
+          }
+        ]
+      }
+    },
+    {
+      "type": "text-section",
+      "anchor": "mission",
+      "content": {
+        "heading": "Why I do this",
+        "width": "intro",
+        "body": "Big companies have teams to bring AI into how they work. A small business has the owner, usually after hours. I started Huston Logic to bring small businesses into the AI age, one useful system at a time, with no fluff and no upselling."
+      }
+    },
+    {
+      "type": "text-stack",
+      "anchor": "how",
+      "content": {
+        "heading": "How I got here",
+        "width": "measure",
+        "paragraphs": [
+          {
+            "text": "I started in 2020 as an intern at a startup, connecting their website, booking calendar and CRM so nobody had to retype a sign-up. After that I joined a global consulting firm and ran the app that 50-plus consultants used on large bankruptcy cases. Reports from it went to court. Every change was tested before release, and releases went out every other Friday evening. (I got very good at Friday evenings.)"
+          },
+          {
+            "text": "In 2024 I started building systems for small businesses. My first big project was a group therapy practice that had outgrown doing everything by hand. I built the team a staff app, payroll submissions, an inquiry pipeline and dashboards, and the practice went on to grow from 5 to 10 people. Next came a personal training studio whose owner wanted real numbers on his coaches and clients, without giving up the scheduling app his team already used."
+          },
+          {
+            "text": "In 2026 I joined a Zoho consulting partner as a developer and moved into a consulting role within a few months. There, I led delivery for 21 client accounts: a Medicaid disability services provider, an interior design firm, a newly formed distributor, a wholesaler, a municipal government and more, often directing a team of developers. I learned a lot about what makes projects succeed, and about what happens when a business gets a system that's bigger than its problem."
+          },
+          {
+            "text": "So I started Huston Logic to do the work I like most: close to the owner, focused on the real problem, and sized to the business."
+          },
+          {
+            "text": "Since then I've worked with tech startups, therapy practices, fitness studios and structural engineering firms. Most were getting by on a template and a workaround, because custom software was priced for companies with an IT department."
+          },
+          {
+            "text": "That's what changed. AI does the slow parts of a build now, and I kept the habit from the big firm: nothing ships untested."
+          }
+        ]
+      }
+    },
+    {
+      "type": "text-section",
+      "anchor": "why",
+      "content": {
+        "heading": "Why websites",
+        "divider": true,
+        "width": "measure",
+        "body": "A website is where most of my clients' inquiries start, and the contact form is the first system a business has. AI does the slow parts of the build, so the price doesn't have to cover them. Anaise designs every page, and both of us check it before you see it."
+      }
+    },
+    {
+      "type": "dot-section",
+      "anchor": "working",
+      "content": {
+        "heading": "What working with me is like",
+        "divider": true,
+        "intro": "Every project runs the same three steps: **{stepsList}.** In practice:",
+        "items": [
+          {
+            "text": "**I listen first.** Before I suggest anything, I make sure I understand how your business actually works."
+          },
+          {
+            "text": "**I start with what you have.** New software isn't always the answer. Often the fix is a setting, a process or a connection between tools you already pay for."
+          },
+          {
+            "text": "**You see the price before I build.** The plan says what's included, what isn't, and what it costs."
+          },
+          {
+            "text": "**I try to break it before you see it.** Then I fix what broke."
+          },
+          {
+            "text": "**It's yours to take.** Your team is trained, the handoff is written down, and I hand everything over whenever you ask."
+          },
+          {
+            "text": "**I tell you the truth.** If you don't need a build, I'll say so."
+          }
+        ],
+        "quote": "about"
+      }
+    },
+    {
+      "type": "dot-section",
+      "anchor": "bring",
+      "content": {
+        "heading": "What I bring",
+        "divider": true,
+        "items": [
+          {
+            "text": "Website design and build, on fast hosting that I run for you"
+          },
+          {
+            "text": "Zoho, deeply: CRM, Creator, Analytics, Books, Desk, Flow, Forms and the rest of the suite"
+          },
+          {
+            "text": "Integrations and automations across many other tools"
+          },
+          {
+            "text": "Dashboards and reporting people actually use"
+          },
+          {
+            "text": "Requirements, process mapping, testing and training"
+          },
+          {
+            "text": "Experience with healthcare and other sensitive data, where the agreements and access controls come first"
+          },
+          {
+            "text": "Years of consulting experience across small businesses and large enterprises, and the boring certifications to go with it. I've seen how all kinds of small businesses, from therapists and interior design firms to wealth management and structural engineering, use technology to take the next step: automating the busywork so their people can get on with the real work."
+          }
+        ]
+      }
+    },
+    {
+      "type": "outside-work",
+      "anchor": "off",
+      "content": {
+        "heading": "Outside of work",
+        "body": "I was born and raised in Southern California, and I'm recently married (September 2026). Anaise and I like going on adventures, and my cat likes to supervise from a distance. I also play blues guitar and write songs, which turns out to be decent training for this work: listen first, keep time, and make the parts fit together. The rest of the time it's horror movies, video games, concerts, comedy shows and hunting down the best restaurants in town. I like building for people I'd want to work with anyway.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        },
+        "wideLarge": {
+          "src": "/images/people/grant-guitar-wall-1200.webp",
+          "alt": "Grant playing an electric guitar at home, under a wall of hung guitars"
+        },
+        "tallLarge": {
+          "src": "/images/people/grant-and-anaise-coast.webp",
+          "alt": "Grant and Anaise standing on a bluff above the ocean, the sun behind them"
+        },
+        "wideSmall": {
+          "src": "/images/people/grant-guitar-stage.webp",
+          "alt": "Grant playing guitar on stage under purple and orange lights"
+        },
+        "tallSmall": {
+          "src": "/images/people/grant-and-anaise-waterfall.webp",
+          "alt": "Grant and Anaise hugging on a beach in front of a large waterfall"
+        }
+      }
+    }
+  ]
+}

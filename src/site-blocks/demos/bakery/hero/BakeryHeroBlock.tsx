@@ -8,10 +8,10 @@ import { OpenNow } from "./OpenNow";
 import type { bakeryHeroDefinition } from "./definition";
 import { linkProps } from "../../shared/link-props";
 
-export function BakeryHeroBlock({ content, anchor, headingId, primary }: BlockProps<ContentOf<typeof bakeryHeroDefinition.fields>>) {
+export function BakeryHeroBlock({ content, anchor, headingId, labelId, primary }: BlockProps<ContentOf<typeof bakeryHeroDefinition.fields>>) {
   const Heading = primary ? "h1" : "h2";
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-hero">
+    <section id={anchor} aria-labelledby={labelId} className="nr-hero">
       <div className="nr-wide nr-hero-grid">
         <div className="nr-hero-copy">
           <Heading id={headingId} className="nr-h1 nr-in" data-i="0" {...field("/title")}>

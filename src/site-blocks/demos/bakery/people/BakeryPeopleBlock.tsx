@@ -5,9 +5,9 @@ import { DemoPhoto } from "../../shared/DemoPhoto";
 import { Bench } from "../art/Art";
 import type { bakeryPeopleDefinition } from "./definition";
 
-export function BakeryPeopleBlock({ content, anchor, headingId }: BlockProps<ContentOf<typeof bakeryPeopleDefinition.fields>>) {
+export function BakeryPeopleBlock({ content, anchor, headingId, labelId }: BlockProps<ContentOf<typeof bakeryPeopleDefinition.fields>>) {
   return (
-    <section id={anchor} aria-labelledby={headingId} className="nr-section nr-people">
+    <section id={anchor} aria-labelledby={labelId} className="nr-section nr-people">
       <div className="nr-wide nr-people-grid">
         <DemoPhoto slot="bakery/bench" slotId="bakery/bench" image={content.image} mark={field("/image")} sizes="(min-width: 62rem) 640px, 100vw" className="nr-bench-photo">
           <Bench />

@@ -1,0 +1,262 @@
+{
+  "path": "/business-apps",
+  "title": "Business Apps Set Up for Small Businesses | Huston Logic",
+  "description": "Your CRM and the apps around it, set up for you: projects, analytics and bookkeeping, connected to what you already use.",
+  "status": "live",
+  "menu": {
+    "label": "Business apps",
+    "order": 2,
+    "places": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "page-hero",
+      "content": {
+        "eyebrow": "Business apps",
+        "title": "Business apps, set up for you.",
+        "intro": "A CRM, and the apps around it: projects, analytics and bookkeeping. I set them up to fit how you already work, connect them, and train the people who'll use them.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
+      }
+    },
+    {
+      "type": "apps-setup",
+      "anchor": "setup",
+      "content": {
+        "heading": "What I set up",
+        "intro": "Most of this work is in Zoho CRM and the apps around it. I know Zoho deeply.",
+        "items": [
+          {
+            "title": "A CRM that fits how you sell",
+            "body": "Zoho CRM, set up around your own stages and follow-ups, with your contacts imported and your website form feeding it."
+          },
+          {
+            "title": "Projects",
+            "body": "Jobs and tasks tracked next to the customer they're for."
+          },
+          {
+            "title": "Analytics",
+            "body": "Dashboards and reports people actually use, built on the numbers you already have."
+          },
+          {
+            "title": "Bookkeeping",
+            "body": "Invoices and books connected to the rest, so nobody types the same thing twice."
+          },
+          {
+            "title": "Custom tools and connections",
+            "body": "Owner dashboards, staff tools, and connections between the software you already use. Often the fix is a setting, a process or a connection between tools you already pay for."
+          }
+        ]
+      }
+    },
+    {
+      "type": "about-intro",
+      "variant": "ring",
+      "anchor": "you-work-with-me",
+      "content": {
+        "photo": {
+          "src": "/images/people/grant-huston-patio-square.webp",
+          "alt": "Grant Huston smiling, sitting in a wicker chair on a patio"
+        },
+        "heading": "You work with me.",
+        "body": "The person on the call is the person doing the work."
+      }
+    },
+    {
+      "type": "systems-demo",
+      "anchor": "pipeline",
+      "content": {
+        "heading": "One of the apps is my own",
+        "body": "Pipeline is a sales follow-up app I built. Say what happened. It keeps the notes, tells you who to follow up with today, and has a brief ready before the next call. It drafts follow-ups in your voice, and you send them.",
+        "pairs": [
+          {
+            "said": "“Just talked to Dana. She wants a quote for three units by Friday.”",
+            "result": "Notes saved. Follow-up set for Friday."
+          },
+          {
+            "said": "“Who do I need to talk to today?”",
+            "result": "A short list, with what was said last time."
+          },
+          {
+            "said": "“From now on, nudge me three days after any proposal with no reply.”",
+            "result": "The rule is added, in plain English. Changed your mind? “Undo that.”"
+          }
+        ],
+        "screens": [
+          {
+            "image": {
+              "src": "/images/work/pipeline-today.webp",
+              "alt": "The Today screen of the follow-up app, with demo data"
+            },
+            "label": "Today"
+          },
+          {
+            "image": {
+              "src": "/images/work/pipeline-pipeline.webp",
+              "alt": "The Pipeline screen of the follow-up app, with demo data"
+            },
+            "label": "Pipeline"
+          },
+          {
+            "image": {
+              "src": "/images/work/pipeline-brief.webp",
+              "alt": "The Brief screen of the follow-up app, with demo data"
+            },
+            "label": "Brief"
+          },
+          {
+            "image": {
+              "src": "/images/work/pipeline-rule.webp",
+              "alt": "A rule preview in the follow-up app, with demo data"
+            },
+            "label": "Rule preview"
+          }
+        ],
+        "screensLabel": "App screens, demo data",
+        "screensNote": "Demo data",
+        "sideBySide": true
+      }
+    },
+    {
+      "type": "text-columns",
+      "content": {
+        "columns": [
+          {
+            "heading": "How the install goes",
+            "steps": [
+              {
+                "lead": "A design call.",
+                "rest": "We set your stages and your follow-up rules."
+              },
+              {
+                "lead": "Your own copy, hosted by me.",
+                "rest": "Your website form connected, your contacts imported from a spreadsheet."
+              },
+              {
+                "lead": "A rulebook in your voice,",
+                "rest": "and five starter rules."
+              },
+              {
+                "lead": "30 days of tuning,",
+                "rest": "then a one-page handoff."
+              }
+            ]
+          },
+          {
+            "heading": "You can change it yourself",
+            "body": "Add a rule, a stage or a field by asking. Those are settings, not code, so you can't break what's underneath. Every change is logged and can be undone. For anything bigger, ask me, and it goes through ",
+            "inlineLink": {
+              "label": "the same checks as the rest",
+              "href": "/#why"
+            },
+            "afterLink": "."
+          }
+        ]
+      },
+      "anchor": "install"
+    },
+    {
+      "type": "text-columns",
+      "content": {
+        "columns": [
+          {
+            "heading": "Which AI app does it work with?",
+            "body": "I'll check yours on the call. It needs an AI app that can connect to your own tools."
+          },
+          {
+            "heading": "Handle protected records?",
+            "body": "Patient files and the like need extra agreements, and Pipeline isn't set up for them yet. Talk to me first."
+          }
+        ]
+      },
+      "anchor": "pipeline-questions"
+    },
+    {
+      "type": "text-columns",
+      "content": {
+        "columns": [
+          {
+            "heading": "How it goes",
+            "body": "Every project runs the same three steps: **{stepsList}.**",
+            "more": {
+              "label": "See how I work →",
+              "href": "/how-i-work"
+            }
+          },
+          {
+            "heading": "What it costs",
+            "body": "A fixed price, agreed in writing before I start. For Pipeline, that's a one-time install plus a flat hosting fee, paid monthly or yearly. I'll share the numbers on the call."
+          },
+          {
+            "heading": "It's yours",
+            "body": "Your accounts and your data stay in your name. Your people are trained, the handoff is written down, and I hand everything over whenever you ask."
+          }
+        ]
+      },
+      "anchor": "how-it-goes"
+    },
+    {
+      "type": "past-work-cards",
+      "anchor": "past-work",
+      "content": {
+        "heading": "Past work",
+        "intro": "Two custom systems projects.",
+        "cards": [
+          {
+            "name": "Hideout Fitness",
+            "body": "An owner dashboard for retention, revenue and profit by coach and client.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#hideout-fitness"
+            },
+            "image": {
+              "src": "/images/work/systems-1.webp",
+              "alt": "An owner dashboard with pie charts of profit against trainer pay by session type and bar charts of average profit"
+            }
+          },
+          {
+            "name": "Irvine Family Counseling",
+            "body": "A staff app, payroll submissions and dashboards for a 10-practitioner practice.",
+            "link": {
+              "label": "Read the project →",
+              "href": "/past-work#irvine-family-counseling"
+            },
+            "image": {
+              "src": "/images/work/systems-3.webp",
+              "alt": "A staff app payroll screen with tables of pending and submitted payroll entries and an approve button on each row"
+            }
+          }
+        ],
+        "more": {
+          "label": "See past work →",
+          "href": "/past-work"
+        }
+      }
+    },
+    {
+      "type": "text-section",
+      "anchor": "dont",
+      "content": {
+        "heading": "What I don't do (so you can find the right person)",
+        "width": "measure",
+        "body": "Clinical, medical-coding or insurance-billing advice · debt collection · running payroll · 24/7 emergency support. If you need one of these, I'll point you somewhere useful."
+      }
+    },
+    {
+      "type": "closing-call",
+      "content": {
+        "heading": "Start with the free call.",
+        "body": "Tell me what keeps landing on your plate. If I'm not the right person, I'll tell you who is.",
+        "cta": {
+          "label": "Book a free 20-minute call →",
+          "href": "@booking"
+        }
+      }
+    }
+  ]
+}
