@@ -48,3 +48,23 @@ run waits for that one before porting anything that touches `worker/editor` or `
   it is live, with his setup list. Then ask for anything, then the film.
 - The full order, the paused builders and the wake-up times are in the template's copy of this note, on its branch
   `claude/sharp-ramanujan-45ld2c`.
+
+## State at 14:55 UTC, 28 December (the newest; it replaces what stands above)
+
+Grant's order: ask for anything, its port, the proof round, the film, then Dylan's site and the jewelry site last. No pauses.
+
+- **Live on hustonlogic.com:** the tap features (deploy checked, 14:29 UTC). Grant has the Build it for me setup list; he has not
+  yet said "pushed", so the one real build waits for him.
+- **Template:** pull requests 156 (taps), 157 (ask for anything) and 158 (launch gate) are merged.
+- **hustonlogic.com pull request 144** (the port of ask for anything): queued to merge. Its first run was red only because the busy
+  owner's page scan ran out of time on a slow machine; that one job was re-run once. If it is red for time again, share the scan
+  between two jobs (`SIX_SHARDS` in `scripts/test-a11y.mjs`). After it merges, look at the deploy before calling it live.
+- **Proof round:** round 1 is done (three first-time owners, ten jobs each; one accessibility review; the design looked at at
+  390 and 1440 wide). A builder is fixing what it found on `claude/b13-proof` in the template. Then: the jobs that failed again, the
+  full check, one pull request, its port, the tap report on Home and the six samples, one owner on the live demo's jobs.
+- **The film:** a builder is making the first cut on `claude/b13-film` in huston-tech-website (plan:
+  `docs/superpowers/plans/2026-12-27-showcase-film.md` there). The main session is the critic, at least three rounds; then the
+  section on Home and one pull request.
+- **After those:** the phone copy for uploads (`claude/b13-phone-copy`, built; merge main, full check, pull request), then
+  structural-integrity-engineering 46 (red only on Lighthouse until the phone copy is in it), then jewelry-creation-studios 30 on
+  top of 29 (never queued; Grant merges 29 first), then STATUS in all four repos and the summary.
