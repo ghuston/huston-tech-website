@@ -57,7 +57,7 @@ async function sendsNothing(page: Page, dlg: Locator, why: string, posts: Record
   await expect(box).toBeEditable();
   await expect(box).toHaveAccessibleDescription(new RegExp(why.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   await box.fill("Write me a poem");
-  await activate(page, dlg.getByRole("button", { name: "Send", exact: true }), touch);
+  await activate(page, dlg.getByRole("button", { name: "Ask AI", exact: true }), touch);
   await expect(dlg.locator("#hl-line-status")).toHaveText("On your own site, this asks the AI. Try a sample below.");
   await expect(dlg.getByText(why, { exact: true })).toBeVisible();
   await expect(dlg.getByRole("group", { name: "Try a sample:" })).toBeVisible();
@@ -91,7 +91,7 @@ test.describe("the demo AI's line: what it is, and its limit", () => {
     await axeClean(page);
 
     await box.fill("Make the headline different");
-    await activate(page, dlg.getByRole("button", { name: "Send", exact: true }), touch);
+    await activate(page, dlg.getByRole("button", { name: "Ask AI", exact: true }), touch);
     await expect.poll(() => posts.length).toBe(1);
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.sheet")).toBeHidden();
