@@ -764,6 +764,10 @@ export interface OutlineSite {
   business: Record<string, unknown>;
   showsHours: boolean;
   today: string;
+  /** The ask is on a sample site's page: nothing of this site is offered with it, neither its details nor its other pages. */
+  sample?: true;
+  /** Pages a button may go to that no step may change: the sample sites, from a page of this site. */
+  morePlaces?: { path: string; name: string }[];
 }
 
 /** One place that holds the same words (build 10, E1): the page path or document key, the pointer there, the field's name and where it is in the owner's words. */
@@ -942,7 +946,8 @@ export interface DraftMethods {
   /** The same check, then every edit as one step of history. A refused change is an error carrying `problems`, `refused` and the impact. */
   catalogSave(owner: Owner, input: CatalogEditsInput): Promise<ToolResult<CatalogSaveData | CatalogCheckData | { problems: string[] }>>;
   /** Every live and new page with its fields, sections and lists, and the owner's files, from one read of the site (the plan call's outline). */
-  planOutline(owner: Owner): Promise<ToolResult<PlanOutline | null>>;
+  /** `page` is the page the ask is about: a sample site's page is given alone, with nothing of this site (and this site's pages without any sample). */
+  planOutline(owner: Owner, page?: string): Promise<ToolResult<PlanOutline | null>>;
   /**
    * Runs a plan's steps through `ops` (the same methods a tap uses, over one read of the site) and makes them one step of history and one
    * "last ask". `run` says how many steps landed; with none, the draft and its history are left as they were.
@@ -4651,14 +4656,21 @@ function build(deps: DraftDeps): Built {
   // Every call that changes the draft records one step of history; an ask, whatever it changes, is one step.
   const methods: DraftMethods = {
     ...inner,
-    planOutline: (owner) =>
+    planOutline: (owner, page) =>
       guarded<PlanOutline | null>(async () => {
         const [snapshot, draft, uploads] = await Promise.all([deps.readSite(), load(owner), deps.uploadList()]);
+        // A sample site stands alone: its page is all an ask there is given, and no ask elsewhere is given it.
+        const sample = page !== undefined && isSampleSite(snapshot.pages.get(page));
+        const listed = listPages(snapshot.pages.values());
         const pages = [
-          ...listPages(snapshot.pages.values()).map((entry) => outlinePage(snapshot, draft, entry.path, entry.name, false)),
-          ...Object.entries(draft.pages).map(([path, info]) => outlinePage(snapshot, draft, path, info.name, true)),
+          ...listed.filter((entry) => (sample ? entry.path === page : !isSampleSite(snapshot.pages.get(entry.path)))).map((entry) => outlinePage(snapshot, draft, entry.path, entry.name, false)),
+          ...(sample ? [] : Object.entries(draft.pages).map(([path, info]) => outlinePage(snapshot, draft, path, info.name, true))),
         ];
-        return { text: "The site's outline.", data: { room: Math.max(0, MAX_OPERATIONS - operationsFor(draft, firstMenuOrder(snapshot), (target) => rootOf(snapshot, target)).length), pages, draftEdits: draft.edits, uploads: withUsage(uploads, snapshot, draft), docs: outlineDocs(snapshot, draft), site: outlineSite(snapshot, draft) } };
+        const whole = outlineSite(snapshot, draft);
+        const site: OutlineSite = sample
+          ? { linkTo: { spots: whole.linkTo.spots.filter((spot) => spot.page === page), files: [], booking: false, demo: false }, menu: null, brand: null, notice: { text: "", endsOn: null }, business: {}, showsHours: false, today: whole.today, sample: true }
+          : { ...whole, linkTo: { ...whole.linkTo, spots: whole.linkTo.spots.filter((spot) => !isSampleSite(snapshot.pages.get(spot.page))) }, morePlaces: listed.filter((entry) => isSampleSite(snapshot.pages.get(entry.path))).map(({ path, name }) => ({ path, name })) };
+        return { text: "The site's outline.", data: { room: Math.max(0, MAX_OPERATIONS - operationsFor(draft, firstMenuOrder(snapshot), (target) => rootOf(snapshot, target)).length), pages, draftEdits: draft.edits, uploads: withUsage(uploads, snapshot, draft), docs: sample ? [] : outlineDocs(snapshot, draft), site } };
       }, null),
     nudgeSite: (owner) =>
       guarded<NudgeSite | null>(async () => {

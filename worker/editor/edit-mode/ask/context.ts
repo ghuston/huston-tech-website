@@ -345,7 +345,7 @@ export function buildContext(input: ContextInput): BuiltContext {
   // ---- The site ----
 
   const { business } = site;
-  const details = [
+  const details = site.sample ? [] : [
     ...(["name", "phone", "email", "hoursNote", "serviceArea"] as const).map((key) => addField({ target: "settings:business", pointer: `/${key}`, kind: "text", name: { name: "Business name", phone: "Phone", email: "Email", hoursNote: "Note under the hours", serviceArea: "Towns and areas you serve" }[key], where: "", now: str(business[key]) }, { label: { name: "business name", phone: "phone number, everywhere it shows", email: "email address", hoursNote: "note under the hours", serviceArea: "area served" }[key], max: { name: 80, phone: 20, email: 120, hoursNote: 120, serviceArea: 120 }[key] })),
     addField({ target: "settings:business", pointer: "/address", kind: "lines", name: "Address", where: "", now: Array.isArray(business.address) ? business.address.filter((line) => typeof line === "string").join("\n") : "" }, { label: "address, one line each", max: 320 }),
   ];
@@ -355,12 +355,14 @@ export function buildContext(input: ContextInput): BuiltContext {
   const siteJson = {
     pages: outline.pages.map((page) => ({ page: page.path, name: page.name, ...(site.menu === null ? {} : { in_menu: inMenu.get(page.path)?.inMenu === true ? inMenu.get(page.path)?.name : false }) })),
     ...(site.menu === null ? {} : { menu_order: site.menu.filter((entry) => entry.inMenu).map((entry) => entry.path) }),
+    ...(site.sample ? {} : {
     announcement: site.notice.text === "" ? "none" : { text: site.notice.text, last_day: site.notice.endsOn ?? "none" },
     details,
     hours: hours === null ? "none set" : Object.fromEntries(WEEKDAYS.map((day) => { const value = hours[day]; return [day, value === "closed" ? "closed" : `${value.opens} to ${value.closes}`]; })),
     days_off_and_different_hours: specialNow(site).map((entry) => ({ from: entry.from, to: entry.to, ...("closed" in entry ? { closed: true } : { opens: entry.opens, closes: entry.closes }) })),
     social: Array.isArray(business.social) ? business.social.flatMap((entry) => SOCIAL_NETWORKS.filter((network) => isObject(entry) && network.id === entry.network).map((network) => network.id)) : [],
     ...(site.brand ? { looks: [...map.looks].map(([id, look]) => ({ id, name: look.name })), colors: { main: site.brand.colors.brand, accent: site.brand.colors.accent }, ...(fonts ? { fonts: { heading: fonts.display.map((font) => font.id), body: fonts.body.map((font) => font.id), accent: fonts.accent.map((font) => font.id), now: site.brand.fonts } } : {}) } : {}),
+    }),
   };
 
   // ---- Where a button goes, the files, the designs ----
@@ -371,6 +373,7 @@ export function buildContext(input: ContextInput): BuiltContext {
   };
   const places = [
     ...outline.pages.map((page) => place(page.path, { href: page.path }, page.name)),
+    ...(site.morePlaces ?? []).map((page) => place(page.path, { href: page.path }, page.name)),
     ...site.linkTo.spots.map((spot, at) => ({ ...place(`spot${at + 1}`, { spot: { page: spot.page, block: spot.block } }, `${map.pages.get(spot.page)?.name ?? spot.page}, at “${spot.heading}”`), ...(spot.page === input.page ? { section: map.pages.get(spot.page)?.sections.find((section) => section.key === String(spot.block))?.number } : {}) })),
     ...(site.linkTo.demo === false ? [] : [place("demo", { href: site.linkTo.demo }, "the demo: this site, for a visitor to try changing")]),
     ...(site.linkTo.booking ? [place("booking", { href: "@booking" }, "the booking link")] : []),
@@ -410,4 +413,4 @@ export function regularHours(site: OutlineSite): Hours | null {
 export const specialNow = (site: OutlineSite): SpecialHours[] => currentSpecialHours(site.business.specialHours, site.today);
 
 /** What this site lets an ask do. */
-export const offerOf = (outline: PlanOutline, catalog: boolean): Offer => ({ menu: outline.site.menu !== null, style: outline.site.brand !== null, files: outline.uploads !== null, catalog });
+export const offerOf = (outline: PlanOutline, catalog: boolean): Offer => ({ menu: outline.site.menu !== null, style: outline.site.brand !== null, files: outline.uploads !== null, catalog, ...(outline.site.sample ? { sample: true } : {}) });

@@ -16,6 +16,8 @@ export interface Offer {
   files: boolean;
   /** Catalog editing is on: `size_up` may carry a percent price change. */
   catalog: boolean;
+  /** The ask is on a sample site's page: the tools for this site's own things are not offered. */
+  sample?: true;
 }
 
 export const STEP_TOOLS = ["change_text", "set_photo", "add_section", "section", "add_item", "item", "button", "add_doc", "doc", "set_announcement", "set_closure", "set_hours", "set_social", "set_menu", "set_style", "new_page"] as const;
@@ -66,7 +68,15 @@ const WORDS = list(
 const GOES = "Where it goes: a \"to\" from <places> (a page like /contact, a spot like spot2, demo, booking, a file's id), a phone number, an email address, or a web address.";
 
 /** The tools of one request. `plan` is the call after Build: every section number is then said with its page, a new page can be made, and nothing is asked or sized. */
+/** The tools for what belongs to the whole site, which a sample site's page has none of. */
+const WHOLE_SITE = new Set(["add_doc", "doc", "set_announcement", "set_closure", "set_hours", "set_social", "new_page"]);
+
 export function askTools(offer: Offer, plan = false): unknown[] {
+  const tools = everyTool(offer, plan);
+  return offer.sample ? tools.filter((entry) => !WHOLE_SITE.has((entry as { name: string }).name)) : tools;
+}
+
+function everyTool(offer: Offer, plan: boolean): unknown[] {
   const page: Record<string, Schema> = plan ? { page: text(`The page's path, as in <site_outline>. ${NEW_PAGE} is the page your last new_page made.`) } : {};
   const at = (what: string): string => (plan ? `${what}, on that page.` : `${what}.`);
   return [

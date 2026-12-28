@@ -227,7 +227,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
 
   /** The first call's request, from one read of the site; or the refusal, before anything is spent. */
   async function buildAsk(owner: Owner, body: Pick<Body, "page" | "block" | "ask" | "tapped">): Promise<(Omit<BuiltAsk, "user"> & { message: (earlier?: { ask: string; question: string }) => string; catalog: AskCatalog | undefined }) | { status: number; body: AskAnswer }> {
-    const read = await editor.planOutline(owner);
+    const read = await editor.planOutline(owner, body.page);
     if (read.isError || !read.data) return reply(502, { ok: false, outcome: "unavailable", message: read.isError ? read.text : GITHUB_DOWN });
     const outline = read.data;
     const page = outline.pages.find((entry) => entry.path === body.page);
@@ -648,7 +648,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     const { gap } = held;
     if (gap === undefined) return refuse(HELD_GONE);
     if (gap.max !== undefined && said.length > gap.max) return stay(held.id, `Those words are ${said.length} letters. This fits ${gap.max}.`);
-    const read = await editor.planOutline(owner);
+    const read = await editor.planOutline(owner, held.page);
     if (read.isError || !read.data) return reply(502, { ok: false, outcome: "unavailable", message: read.isError ? read.text : GITHUB_DOWN });
     if (held.site !== (await fingerprint(held.steps, read.data))) {
       await kv.delete(`askheld:${key}`);
@@ -669,7 +669,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     const answer = raw?.answer;
     if (held.gap) return typeof answer === "string" && answer.trim() !== "" ? answerHeld(owner, held, answer) : stay(held.id, NO_WORDS);
     if (blank !== null && !(typeof answer === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(answer))) return stay(held.id, NO_TIME);
-    const read = await editor.planOutline(owner);
+    const read = await editor.planOutline(owner, held.page);
     if (read.isError || !read.data) return reply(502, { ok: false, outcome: "unavailable", message: read.isError ? read.text : GITHUB_DOWN });
     const outline = read.data;
     if (held.site !== (await fingerprint(held.steps, outline))) {
@@ -925,7 +925,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     try {
       // A price change was checked at the say-back and has its own edits: no plan call, the same scaling as the chat tool, one step of history.
       if (priceChange) return await buildPriceChange(owner, key, priceChange, { giveBack, failed, retry, hustonPart, page, asked, understood });
-      const read = await editor.planOutline(owner);
+      const read = await editor.planOutline(owner, page);
       if (read.isError || !read.data) {
         await giveBack();
         await failed(false);
