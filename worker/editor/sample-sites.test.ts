@@ -42,6 +42,6 @@ test("an ask on a sample site's page carries none of this site's facts, and no d
     assert.ok(sent);
     assert.equal(userMessageOf(sent).includes("Ridgeline"), own);
     assert.equal(userMessageOf(sent).includes("<today>"), own);
-    assert.equal(JSON.stringify(sent).includes("special_hours"), own);
+    assert.equal(JSON.stringify(sent).includes(`"set_closure"`), own);
   }
 });
