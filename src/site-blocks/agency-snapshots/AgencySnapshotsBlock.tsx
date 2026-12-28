@@ -1,3 +1,5 @@
+import { RichText } from "@/components/ui/RichText";
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { Text } from "@/components/ui/Text";
@@ -22,13 +24,16 @@ export function AgencySnapshotsBlock({ content, anchor, headingId, labelId }: Bl
           {content.snapshots.map((snapshot, index) => (
             <li key={snapshot.text}>
               {index > 0 ? <FadingDivider className="my-6" /> : null}
-              <p className="text-control leading-list" {...field(`/snapshots/${index}/text`)}>
-                <Text>{snapshot.text}</Text>
-              </p>
+              <RichText as="p" className="text-control leading-list" mark={field(`/snapshots/${index}/text`)}>
+                {snapshot.text}
+              </RichText>
             </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-measure text-small text-ink-2" {...field("/footnote")}>{content.footnote}</p>
+        {buttonsUnder(
+          <p className="mt-8 max-w-measure text-small text-ink-2" {...field("/footnote")}>{content.footnote}</p>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

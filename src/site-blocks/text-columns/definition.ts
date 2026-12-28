@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const textColumnsDefinition = defineBlock({
   type: "text-columns",
+  buttons: { none: "Each column has its own links." },
   title: "Short text columns",
   description: "Two or three short parts side by side on wide screens and one under the other on a phone, each with a heading and a paragraph or a numbered list, and optionally a link.",
   source: "site",

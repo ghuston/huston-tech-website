@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const serviceGroupsDefinition = defineBlock({
   type: "service-groups",
+  buttons: "row",
   title: "What every project includes",
   description: "A heading and three columns, one per step of the framework, each with a dotted list, and one client quote under them.",
   source: "site",

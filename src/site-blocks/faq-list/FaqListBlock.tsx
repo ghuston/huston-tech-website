@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { Faq } from "@/components/hl/Faq";
@@ -15,9 +16,12 @@ export function FaqListBlock({ content, anchor, headingId, labelId }: BlockProps
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <div className="mt-8 max-w-wide">
-          <Faq items={content.items} pointer="/items" />
-        </div>
+        {buttonsUnder(
+          <div className="mt-8 max-w-wide">
+            <Faq items={content.items} pointer="/items" />
+          </div>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

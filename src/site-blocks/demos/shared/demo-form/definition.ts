@@ -3,6 +3,7 @@ import { demoFormFieldList, demoFormWords } from "../fields.ts";
 
 export const demoFormDefinition = defineBlock({
   type: "demo-form",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Sample form",
   description: "A short form that sends nothing. The browser checks the answers, then the section shows the success words and a line that says it was a demo form. There is no place for free-text stories unless a field asks for one.",
   source: "site",

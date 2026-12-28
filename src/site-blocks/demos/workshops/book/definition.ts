@@ -4,6 +4,7 @@ import { bookFields } from "./fields.ts";
 
 export const workshopsBookDefinition = defineBlock({
   type: "workshops-book",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print workshop booking",
   description: "The page's working center: the visitor picks a class, a day and a time (the next two weeks, made-up seats), a party size with the price worked out, then gives a name and email, reviews, and gets a printed confirmation ticket. A gift certificate made in the same tab can be applied at the review. Nothing is charged and nothing is sent.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const contactPanelDefinition = defineBlock({
   type: "contact-panel",
+  buttons: { none: "The form's own send button is the action; another would compete with it." },
   title: "The contact form and booking",
   description: "The booking column (the scheduler button, with a drawing of the note's path beside the form) next to the note form.",
   source: "site",

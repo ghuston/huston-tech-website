@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesStepsDefinition = defineBlock({
   type: "home-services-steps",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services job steps",
   description: "How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.",
   source: "site",

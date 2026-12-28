@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const systemsDemoDefinition = defineBlock({
   type: "systems-demo",
+  buttons: "row",
   title: "What the system does",
   description: "A heading and a paragraph, the things an owner says with what the system does, and the app's phone screens.",
   source: "site",

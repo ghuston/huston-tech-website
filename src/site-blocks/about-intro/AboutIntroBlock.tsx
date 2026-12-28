@@ -1,3 +1,5 @@
+import { RichText } from "@/components/ui/RichText";
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { RingHeadshot } from "@/components/hl/AboutTeaser";
 import { Container } from "@/components/hl/Container";
 import { Photo } from "@/components/hl/Photo";
@@ -21,7 +23,10 @@ export function AboutIntroBlock({ content, variant, anchor, headingId, labelId }
           <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
             {content.heading}
           </h2>
-          <p className={`mt-5 max-w-intro ${ring ? "text-body" : "text-lede"}`} {...field("/body")}>{content.body}</p>
+          {buttonsUnder(
+            <RichText as="p" className={`mt-5 max-w-intro ${ring ? "text-body" : "text-lede"}`} mark={field("/body")}>{content.body}</RichText>,
+            content.buttons,
+          )}
         </div>
       </Container>
     </section>

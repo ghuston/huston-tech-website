@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const caseStudiesDefinition = defineBlock({
   type: "case-studies",
+  buttons: "row",
   title: "Custom systems case studies",
   description: "A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.",
   source: "site",

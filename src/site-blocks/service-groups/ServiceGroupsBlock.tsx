@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { DotList } from "@/components/hl/DotList";
 import { FadingDivider } from "@/components/hl/FadingDivider";
@@ -28,11 +29,14 @@ export function ServiceGroupsBlock({ content, anchor, headingId, labelId }: Bloc
             </div>
           ))}
         </div>
-        {quote ? (
-          <div className="mt-12">
-            <TestimonialRow testimonials={[quote]} />
-          </div>
-        ) : null}
+        {buttonsUnder(
+          quote ? (
+            <div className="mt-12">
+              <TestimonialRow testimonials={[quote]} />
+            </div>
+          ) : null,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

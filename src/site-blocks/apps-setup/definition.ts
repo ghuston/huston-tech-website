@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const appsSetupDefinition = defineBlock({
   type: "apps-setup",
+  buttons: "row",
   title: "What I set up",
   description: "A heading and a sentence on the left, and on the right the things set up for the owner, each with a small heading and a line, separated by fading lines.",
   source: "site",
@@ -20,7 +21,7 @@ export const appsSetupDefinition = defineBlock({
         label: "Item",
         fields: {
           title: { kind: "text", label: "Small heading", max: 60 },
-          body: { kind: "text", label: "One or two sentences", max: 400 },
+          body: { kind: "text", label: "One or two sentences", max: 400, format: "paragraph" },
         },
       },
     },

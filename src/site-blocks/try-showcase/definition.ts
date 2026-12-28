@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const tryShowcaseDefinition = defineBlock({
   type: "try-showcase",
+  buttons: "row",
   title: "The editing demo videos",
   description:
     "A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.",

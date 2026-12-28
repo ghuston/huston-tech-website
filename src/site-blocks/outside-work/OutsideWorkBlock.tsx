@@ -1,8 +1,8 @@
+import { RichText } from "@/components/ui/RichText";
 import { ActionLink } from "@/components/hl/ActionLink";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
 import { Photo } from "@/components/hl/Photo";
-import { Text } from "@/components/ui/Text";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -18,9 +18,9 @@ export function OutsideWorkBlock({ content, anchor, headingId, labelId }: BlockP
             <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
               {content.heading}
             </h2>
-            <p className="mt-5 max-w-measure text-body" {...field("/body")}>
-              <Text>{content.body}</Text>
-            </p>
+            <RichText as="p" className="mt-5 max-w-measure text-body" mark={field("/body")}>
+              {content.body}
+            </RichText>
             {content.cta ? (
               <div className="mt-8">
                 <ActionLink action={content.cta} fallback="button" mark={field("/cta/label")} />

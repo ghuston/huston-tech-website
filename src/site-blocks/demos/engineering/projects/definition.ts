@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const engineeringProjectsDefinition = defineBlock({
   type: "engineering-projects",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Civil engineering sample projects",
   description:
     "A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.",

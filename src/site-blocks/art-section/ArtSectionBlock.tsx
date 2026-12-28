@@ -1,3 +1,5 @@
+import { RichText } from "@/components/ui/RichText";
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { ArtAside, SiteFramesArt, TwentyMinutesArt } from "@/components/illustrations/BrandArt";
 import { field } from "@/edit-mode/markers";
@@ -15,7 +17,10 @@ export function ArtSectionBlock({ content, anchor, headingId, labelId }: BlockPr
           <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
             {content.heading}
           </h2>
-          <p className="mt-5 max-w-intro text-body" {...field("/body")}>{content.body}</p>
+          {buttonsUnder(
+            <RichText as="p" className="mt-5 max-w-intro text-body" mark={field("/body")}>{content.body}</RichText>,
+            content.buttons,
+          )}
         </ArtAside>
       </Container>
     </section>

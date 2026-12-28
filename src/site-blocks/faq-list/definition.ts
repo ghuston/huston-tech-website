@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const faqListDefinition = defineBlock({
   type: "faq-list",
+  buttons: "row",
   title: "Questions people ask",
   description: "A heading and questions that open to show their answers, with a fading line between them. Works without JavaScript and by keyboard.",
   source: "site",
@@ -20,7 +21,7 @@ export const faqListDefinition = defineBlock({
         label: "Question",
         fields: {
           question: { kind: "text", label: "Question", max: 120 },
-          answer: { kind: "text", label: "Answer", max: 600 },
+          answer: { kind: "text", label: "Answer", max: 600, format: "paragraph" },
         },
       },
     },

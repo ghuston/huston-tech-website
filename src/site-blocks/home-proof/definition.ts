@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeProofDefinition = defineBlock({
   type: "home-proof",
+  buttons: { none: "Each teaser is its own link." },
   title: "Client proof",
   description: "A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.",
   source: "site",

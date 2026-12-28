@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const contactNextDefinition = defineBlock({
   type: "contact-next",
+  buttons: "row",
   title: "What happens next",
   description: "A heading and a numbered list of what happens after a note is sent, then a line with the site's email address.",
   source: "site",

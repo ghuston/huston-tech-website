@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const workshopsHeaderDefinition = defineBlock({
   type: "workshops-header",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print studio header",
   description: "The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.",
   source: "site",

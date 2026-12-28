@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { Marked } from "@/edit-mode/Marked";
 import { field } from "@/edit-mode/markers";
@@ -12,16 +13,19 @@ export function StepListSectionBlock({ content, anchor, headingId, labelId }: Bl
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <ol className="mt-6 max-w-intro list-decimal space-y-3 pl-6 text-body marker:font-ui marker:font-bold">
-          {content.steps.map((step, index) => (
-            <li key={step.lead} className="pl-2">
-              <strong className="font-bold" {...field(`/steps/${index}/lead`)}>
-                {step.lead}
-              </strong>{" "}
-              <Marked mark={field(`/steps/${index}/rest`)}>{step.rest}</Marked>
-            </li>
-          ))}
-        </ol>
+        {buttonsUnder(
+          <ol className="mt-6 max-w-intro list-decimal space-y-3 pl-6 text-body marker:font-ui marker:font-bold">
+            {content.steps.map((step, index) => (
+              <li key={step.lead} className="pl-2">
+                <strong className="font-bold" {...field(`/steps/${index}/lead`)}>
+                  {step.lead}
+                </strong>{" "}
+                <Marked mark={field(`/steps/${index}/rest`)}>{step.rest}</Marked>
+              </li>
+            ))}
+          </ol>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

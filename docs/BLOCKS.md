@@ -1689,6 +1689,8 @@ The top of an inner page: a small line above, the page headline and a short intr
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. It has its own buttons; another would compete with them.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Left-aligned, with the ring and a green glow in the top-right corner.
@@ -1724,6 +1726,8 @@ The top of an inner page: a small line above, the page headline and a short intr
 The last block of a page: a heading (one line, or two in the second voice), an optional sentence, the call button and an optional second link, blended into the page by a soft glow.
 
 **Where it can go:** last on the page, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It already holds two buttons of its own.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -1765,6 +1769,8 @@ The last block of a page: a heading (one line, or two in the second voice), an o
 The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It has its own button and link; another would compete with them.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -1844,6 +1850,8 @@ A heading with the things an owner says and what the system does, the app's phon
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. It ends with a link of its own.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading, talk pairs, phone screens and a line, in one column, then two, then three as the screen widens.
@@ -1906,6 +1914,8 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 
 **Fixed anchor:** `#hello` (links can point to it; it cannot be changed).
 
+**Buttons of its own:** none. Each door has its own link already.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Two doors side by side (stacked on phones); each swings open on hover or focus.
@@ -1956,6 +1966,8 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.
@@ -1990,6 +2002,8 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `example.securityCheck` | Second check | yes | up to 40 characters |
 | `example.liveChip` | Tag when the change is live | yes | up to 20 characters |
 | `example.note` | Small line under the picture | yes | up to 80 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.
 
@@ -2059,6 +2073,8 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading and paragraph side by side, then the check track, a tinted callout and a row of three points.
@@ -2078,6 +2094,8 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 | `points` | Three points | yes | 1 to 3 items |
 | `points[].title` | Title | yes | up to 40 characters |
 | `points[].body` | Sentence | yes | up to 140 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the dot travels the track once in view.
 
@@ -2113,6 +2131,8 @@ A two-voice heading and a paragraph, the checks every build passes on a track, a
 A heading with a tag, the client quotes chosen for the home page, a row of survey scores and two case-study teasers with a screenshot each.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. Each teaser is its own link.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2174,6 +2194,8 @@ Two portraits side by side, a heading, one paragraph and a link to the About pag
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. It ends with a link of its own.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The portraits on the left, words on the right (portraits first on phones).
@@ -2224,6 +2246,8 @@ Two portraits side by side, a heading, one paragraph and a link to the About pag
 A heading, a line, a link to all the sample sites and, for each sample, its picture with its name and trade. Each one links to that sample.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It ends with a link of its own.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2276,6 +2300,8 @@ The booking column (the scheduler button, with a drawing of the note's path besi
 
 **Needs JavaScript:** The note form is a client component: it checks the answers, loads the bot check on focus and posts the note.
 
+**Buttons of its own:** none. The form's own send button is the action; another would compete with it.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Booking column on the left, the note form on the right (form first on phones).
@@ -2308,6 +2334,8 @@ A heading and a numbered list of what happens after a note is sent, then a line 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A numbered list with green numerals, then the email line.
@@ -2321,6 +2349,8 @@ A heading and a numbered list of what happens after a note is sent, then a line 
 | `steps[].lead` | Bold start of the step | yes | up to 80 characters |
 | `steps[].body` | Rest of the step | yes | up to 240 characters |
 | `emailLabel` | Words before the email address | yes | up to 40 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2344,6 +2374,8 @@ A heading and a numbered list of what happens after a note is sent, then a line 
 The privacy statement: one paragraph that ends with the site's email address, then the date it was last updated.
 
 **Where it can go:** anywhere, once; it sits close under the hero. This is one of this site's own blocks.
+
+**Buttons of its own:** none. Policy text is read, not acted on; a button would distract from it.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2372,6 +2404,8 @@ The privacy statement: one paragraph that ends with the site's email address, th
 The article list on Insights: a row of categories once there are articles, and until then one line with a link to ask a question.
 
 **Where it can go:** anywhere, once; it sits close under the hero. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It has its own link to ask a question.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2414,6 +2448,8 @@ A heading and one paragraph, with an optional link inside the paragraph, a link 
 
 **Where it can go:** anywhere, up to 12 times. This is one of this site's own blocks.
 
+**Buttons of its own:** none. It has its own button and links already.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading, then the paragraph at a readable line length.
@@ -2449,6 +2485,8 @@ A heading and a stack of paragraphs, each of which may end with a link, and a fa
 
 **Where it can go:** anywhere, up to 6 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading, then the paragraphs one under the other with a gap between.
@@ -2463,6 +2501,8 @@ A heading and a stack of paragraphs, each of which may end with a link, and a fa
 | `paragraphs` | Paragraphs | yes | 1 to 10 items |
 | `paragraphs[].text` | Paragraph | yes | up to 800 characters |
 | `paragraphs[].link` | Link at the end of the paragraph | no | button words up to 100 characters, a link, and optionally its look (button or link) |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2493,6 +2533,8 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 
 **Where it can go:** anywhere, up to 4 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading, the sentence, the dotted list and the quote.
@@ -2508,6 +2550,8 @@ A heading, an optional sentence, a list with green dots and, if wanted, one clie
 | `items[].text` | Words | yes | up to 700 characters |
 | `photoSlot` | Photo beside the list. A short code Huston Logic sets to choose the photo. It sits beside the list on a wide screen and above it on a phone. | no | up to 60 characters |
 | `quote` | Client quote under the list. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2531,6 +2575,8 @@ A photo of the people behind the business beside a heading and a paragraph: a wi
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A wide photo on the left, the words on the right; the photo above the words on a phone.
@@ -2543,6 +2589,8 @@ A photo of the people behind the business beside a heading and a paragraph: a wi
 | `photo` | Photo. A wide photo, cropped to 3:2. In the ring design, a square photo of one person, shown round. | yes | a picture under /images/ with real alt text, shape 3:2 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 500 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2565,6 +2613,8 @@ A heading and a paragraph with one of the site's line drawings beside it (under 
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Text on the left, the drawing on the right; the drawing sits small under the text on a phone.
@@ -2576,6 +2626,8 @@ A heading and a paragraph with one of the site's line drawings beside it (under 
 | `heading` | Heading | yes | up to 90 characters |
 | `body` | Paragraph | yes | up to 500 characters |
 | `art` | Drawing | yes | one of "twenty-minutes", "site-frames" |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the drawing is drawn once in view.
 
@@ -2594,6 +2646,8 @@ A heading and a paragraph with one of the site's line drawings beside it (under 
 The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2618,6 +2672,8 @@ The Scope, Shape and Ship steps down a white track with the rust dot resting at 
 | `proof` | Line under the steps | yes | a group of fields |
 | `proof.text` | Sentence | yes | up to 200 characters |
 | `proof.note` | Italic note after it | yes | up to 60 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); the steps are static.
 
@@ -2673,6 +2729,8 @@ A heading and a numbered list, each item starting with a bold lead-in.
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A decimal list with bold numerals.
@@ -2685,6 +2743,8 @@ A heading and a numbered list, each item starting with a bold lead-in.
 | `steps` | Items | yes | 1 to 8 items |
 | `steps[].lead` | Bold lead-in | yes | up to 80 characters |
 | `steps[].rest` | Rest of the item | yes | up to 200 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2708,6 +2768,8 @@ A heading and a paragraph, the things an owner says with what the system does, a
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading and paragraph, the talk pairs, then the four phone screens.
@@ -2727,6 +2789,8 @@ A heading and a paragraph, the things an owner says with what the system does, a
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `sideBySide` | Screens beside the words on wide screens | no | yes or no |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the talk pairs play once in view.
 
@@ -2763,6 +2827,8 @@ A row of links to the sections further down the page, with the current one under
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Needs JavaScript:** It marks the section in view with an IntersectionObserver.
+
+**Buttons of its own:** none. It is a row of links to the page's sections.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2805,6 +2871,8 @@ A white panel under the page hero with a title and a short list of what each kin
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. It is a short note on how to read the page.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A bordered white panel at a readable width.
@@ -2837,6 +2905,8 @@ A white panel under the page hero with a title and a short list of what each kin
 The website offer in full: a heading and paragraphs beside a line drawing, what is included, the details (after launch, price), a button and an optional text link under it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It has its own buttons; another would compete with them.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -2899,6 +2969,8 @@ A heading and a list of services, each with a small heading and a paragraph and 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The services one under the other, then the closing sentence.
@@ -2913,6 +2985,8 @@ A heading and a list of services, each with a small heading and a paragraph and 
 | `items[].title` | Small heading | yes | up to 60 characters |
 | `items[].paragraph` | Paragraph | yes | up to 400 characters |
 | `closing` | Closing sentence | yes | up to 300 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2937,6 +3011,8 @@ A heading and three columns, one per step of the framework, each with a dotted l
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Three columns side by side from a tablet up, stacked on a phone.
@@ -2952,6 +3028,8 @@ A heading and three columns, one per step of the framework, each with a dotted l
 | `groups[].items` | Items | yes | 1 to 4 items |
 | `groups[].items[].text` | Item | yes | up to 200 characters |
 | `quote` | Client quote under the columns. The first approved testimonial placed on that page. | no | one of "home", "past-work", "services", "about" |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -2979,6 +3057,8 @@ A heading and questions that open to show their answers, with a fading line betw
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A green ring beside each question that gains the logo's rust dot when opened.
@@ -2992,6 +3072,8 @@ A heading and questions that open to show their answers, with a fading line betw
 | `items` | Questions | yes | 1 to 15 items |
 | `items[].question` | Question | yes | up to 120 characters |
 | `items[].answer` | Answer | yes | up to 600 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); the answers open instantly.
 
@@ -3014,6 +3096,8 @@ A heading and questions that open to show their answers, with a fading line betw
 A heading and the systems case studies in full (screenshots, what happened in each phase, what I built, the client's quote, the results), then a short project, with the survey scores under it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3055,6 +3139,8 @@ A heading and the systems case studies in full (screenshots, what happened in ea
 | `stats[].value` | Figure | yes | up to 20 characters |
 | `stats[].label` | What it measures | yes | up to 80 characters |
 | `footnote` | Small print under the scores | yes | up to 240 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the phase strip and the score chips play once in view.
 
@@ -3126,6 +3212,8 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A fading line, the heading, the snapshots one under the other, and the small print.
@@ -3139,6 +3227,8 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 | `snapshots` | Snapshots | yes | 1 to 12 items |
 | `snapshots[].text` | Words | yes | up to 500 characters |
 | `footnote` | Small print | yes | up to 400 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -3162,6 +3252,8 @@ A heading and a sentence, a list of short snapshots of earlier work with a fadin
 A heading and, for each sample site (docs/demos.md): its name, the trade it is made up for, a sentence, a link to see the site and a link to try editing it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. Each sample has its own two links.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3210,6 +3302,8 @@ The slim band at the very top of a sample site. It says the site is a sample by 
 
 **Where it can go:** first on the page, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): One line on a dark band, wrapping on a phone.
@@ -3234,6 +3328,8 @@ A short form that sends nothing. The browser checks the answers, then the sectio
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
 **Needs JavaScript:** Checking the answers and showing the success state need JavaScript. Without it the form cannot be submitted, which is the same as a real form that sends nothing.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3286,6 +3382,8 @@ The sample therapist's header: the practice name, the full license line and one 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The name in a soft serif on the left, the call link on the right, a thin clay rule under both.
@@ -3316,6 +3414,8 @@ The sample therapist's header: the practice name, the full license line and one 
 The sample therapist's opening: one oversized headline, one sentence under it, the one action with its note, and a wide photo slot of an armchair beside a window (a designed placeholder until a photo is set).
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3352,6 +3452,8 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 A heading and four or five short moments couples will recognize, set as lines between thin rules, with one closing line. They are moments, not diagnoses.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3394,6 +3496,8 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): On an oat band: the letter in the reading column, the photo beside it (below it on a phone).
@@ -3427,6 +3531,8 @@ A heading and a few short paragraphs addressed to one person, set like a letter 
 How it works as three steps in order, each with its length in oversized serif figures, a title and a few sentences, with a photo slot of two cups below.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3471,6 +3577,8 @@ A short first-person introduction by the therapist beside a designed initials bl
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The initials on a sand panel beside the words; they stack on a phone.
@@ -3507,6 +3615,8 @@ A short first-person introduction by the therapist beside a designed initials bl
 What sessions cost, as a few oversized prices with their labels, followed by plain paragraphs: out of network, the superbill and the Good Faith Estimate notice.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3552,6 +3662,8 @@ A heading and a handful of questions that open to show their answers. Works with
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Questions in serif between thin rules, each opening with a plus that turns to a minus.
@@ -3590,6 +3702,8 @@ The one place to book: a wide photo slot of a quiet path, a heading, a tap-to-ca
 **Fixed anchor:** `#call` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone link works without it.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3659,6 +3773,8 @@ The sample therapist's footer: the practice name, city and phone number (from it
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Espresso band with cream words; the emergency notice sits last and is as large as the body.
@@ -3686,6 +3802,8 @@ The sample therapist's footer: the practice name, city and phone number (from it
 The sample studio's header: the name set in heavy type, the city and one link to the free first session. There is no menu; the page is one long sheet.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3717,6 +3835,8 @@ The sample studio's header: the name set in heavy type, the city and one link to
 The sample studio's opening: a full-width photo of the barbell with the headline over it, one sentence, the one action and three big numbers.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3766,6 +3886,8 @@ The sample studio's opening: a full-width photo of the barbell with the headline
 The week's class times as a real table (days across, times down) drawn as a whiteboard, with a color-and-shape key above it. Each class type has its own plate color and shape as well as its name; today's column is marked once the page has loaded. It scrolls sideways in a labelled region on a phone.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3846,6 +3968,8 @@ Photo slots of the room, in this order: the racks, the chalk, the stacked plates
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Tall photos in a hard-edged grid on a wide screen, stacked on a phone.
@@ -3886,6 +4010,8 @@ A wide full-width photo of the empty training floor in early light, with one lin
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Full-width, wide crop, the line low on the left.
@@ -3912,6 +4038,8 @@ A wide full-width photo of the empty training floor in early light, with one lin
 What a first session is, step by step: a heading, a sentence and a few numbered steps set with large numerals.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -3954,6 +4082,8 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Square initials blocks in orange and charcoal, with the line under each name.
@@ -3990,6 +4120,8 @@ The coaches as initials blocks (never faces), each with a name and one line in t
 What it costs, in plain numbers: an intro month and two memberships, each with a price, a name and a few plain details.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4031,6 +4163,8 @@ What it costs, in plain numbers: an intro month and two memberships, each with a
 Two plain columns: what to bring to a first session, then where to park, how to find the door and the opening hours.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4079,6 +4213,8 @@ Questions a nervous first-timer asks, each opening to a short plain answer.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heavy question lines between thin rules; each opens in place.
@@ -4125,6 +4261,8 @@ The one place to book: a heading, a few lines, the studio phone number and email
 **Fixed anchor:** `#first-session` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone and email links work without it.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4179,6 +4317,8 @@ The sample studio's footer: the studio's name, city and phone number (from its b
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Charcoal band with the name in heavy type; the health line sits last.
@@ -4204,6 +4344,8 @@ The sample studio's footer: the studio's name, city and phone number (from its b
 The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4235,6 +4377,8 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 The top of the page: the headline, a short promise, the one button and a large photo of a finished kitchen that settles into place when the page loads.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4271,6 +4415,8 @@ The top of the page: the headline, a short promise, the one button and a large p
 What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4387,6 +4533,8 @@ A close-up mosaic of photographed details, four to start (hardware, tile, a floo
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): One tall photo, two small ones and a wide one in a grid; two by two on a phone.
@@ -4429,6 +4577,8 @@ A close-up mosaic of photographed details, four to start (hardware, tile, a floo
 How a job goes, in order, from the estimate to the final walkthrough: numbered steps joined by a line, each with a title, a few words and who is there.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4479,6 +4629,8 @@ The showroom: a wide photo of the sample board, the place and the weekly hours a
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A wide photo on top; the words and the hours side by side below, stacking on a phone.
@@ -4516,6 +4668,8 @@ A slim band that states the license and insurance line in full, with one plain s
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A slate green rounded band with the line in large type and the words beside it.
@@ -4543,6 +4697,8 @@ A slim band that states the license and insurance line in full, with one plain s
 The warranty in plain words: a heading, a few short paragraphs and a row of three plain facts, each a short figure with a label.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4596,6 +4752,8 @@ A heading and a handful of questions that open to show their answers. Works with
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Each question in a rounded card with a round plus that turns to a minus when it opens.
@@ -4630,6 +4788,8 @@ A heading and a handful of questions that open to show their answers. Works with
 The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4694,6 +4854,8 @@ The sample showroom's footer: the name, the place, the phone number, the license
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A deep green footer with the name and the facts in two columns.
@@ -4723,6 +4885,8 @@ The sample showroom's footer: the name, the place, the phone number, the license
 The sample civil engineer's header, drawn like the title block of a drawing sheet: the firm's name and line on the left, a sheet note in the middle and the one action on the right. There is no menu; the page is one sheet.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4756,6 +4920,8 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 The sample civil engineer's opening: one headline, one sentence, the one action and a note, beside a site plan that draws itself in line art, with its four labels as fields and a title block in the corner of the drawing that lists a few plain facts.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4811,6 +4977,8 @@ A full-width photo of a graded site between the opening and the first section, f
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): One wide photo in the sheet's column, label below.
@@ -4837,6 +5005,8 @@ A full-width photo of a graded site between the opening and the first section, f
 A real table of what the sample engineer delivers: each deliverable with a sheet code, what it covers and a typical timeline in weeks. It stays a table on a phone.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4893,6 +5063,8 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Sheets laid out in a grid of ruled cards, each with its number in a monospace corner tab.
@@ -4944,6 +5116,8 @@ How a job runs as a numbered sheet set: each step is a sheet with its number, a 
 A short list of made-up sample projects as ruled rows: the size, the type, the city and one line about what was drawn, beside a photo of a drainage channel. No outcomes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -4997,6 +5171,8 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A square initials block with a title-block caption beside two or three paragraphs.
@@ -5037,6 +5213,8 @@ About the sample engineer: an initials block in place of a portrait (never a fac
 A plain checklist of what to send for a proposal, with a closing note and a photo of drawings on a table. The boxes are decoration; nothing is stored.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5086,6 +5264,8 @@ The one place to ask: a heading, a tap-to-call number, the office hours, a short
 **Fixed anchor:** `#proposal` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The form checks answers and shows its success state with JavaScript. The phone link works without it.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5151,6 +5331,8 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): A dark ink band with the details set in a monospace, ruled like the bottom edge of a sheet.
@@ -5178,6 +5360,8 @@ The sample engineer's footer: the firm and license line, the city, a phone numbe
 The sample print studio's header: the business's name as a two-ink wordmark in type, the city, links to the booking and to gift certificates, and the phone number.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5214,6 +5398,8 @@ The sample print studio's header: the business's name as a two-ink wordmark in t
 The sample print studio's first screen: a big pink field with the headline overprinted in blue, a paper card with a sentence, two actions and a few plain facts, and one photo set into the field like a print.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5263,6 +5449,8 @@ The sample print studio's first screen: a big pink field with the headline overp
 The four classes as tickets: a photo, the name, what you make, how long, who it suits and when it runs, with a perforation line above the price stub and a link that opens the booking with that class chosen.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5333,6 +5521,8 @@ The page's working center: the visitor picks a class, a day and a time (the next
 **Fixed anchor:** `#book-a-class` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The booking steps run in the browser with JavaScript. Without it the section lists the classes, times and the phone number.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5583,6 +5773,8 @@ The second working flow: an amount (three chips or another amount from $25 to $3
 
 **Needs JavaScript:** The certificate form runs in the browser with JavaScript. Without it the section shows its heading and the phone number.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The form on one side and the certificate preview on the other (stacked on a phone), on pink stock.
@@ -5725,6 +5917,8 @@ How a class goes, as four numbered steps (a real sequence), each with a short li
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Four columns on a computer, a single column on a phone, with large blue numerals over a pink offset copy.
@@ -5769,6 +5963,8 @@ How a class goes, as four numbered steps (a real sequence), each with a short li
 The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5821,6 +6017,8 @@ The questions people ask before they book (cancelling, groups, parking, what is 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Questions in bold blue between thin rules; each opens in place.
@@ -5864,6 +6062,8 @@ The sample studio's footer: the business's name, city, phone number, email and o
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Deep blue band with the name in heavy white type over a pink offset copy, the contact lines beside it and the link to the top.
@@ -5892,6 +6092,8 @@ The sample studio's footer: the business's name, city, phone number, email and o
 The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5925,6 +6127,8 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
 **Needs JavaScript:** The open-now line is worked out in the browser from the hours on the page. Without JavaScript the line is left empty and the hours section shows the week.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -5972,6 +6176,8 @@ Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped 
 **Fixed anchor:** `#bake` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The Out of the oven stamps are worked out in the browser from the visitor's clock. Without JavaScript every ticket shows its oven time.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -6035,6 +6241,8 @@ Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped 
 The sample bakery's menu on one paper card: coffee, pastry, bread and lunch, each item with its price on a dotted leader and a short line where it helps. One column on a phone, two on a computer. Three photos sit above it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -6106,6 +6314,8 @@ A green band with the business's opening hours, a row for each run of days, toda
 
 **Needs JavaScript:** Today's row is marked in the browser from the visitor's clock. Without JavaScript the hours are complete, only without the marker.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Grove-green band; the week's hours on the left with today's row lit, the place and phone on the right.
@@ -6141,6 +6351,8 @@ The order-ahead form that sends nothing: a pickup pre-order (items with quantity
 **Fixed anchor:** `#order` (links can point to it; it cannot be changed).
 
 **Needs JavaScript:** The form, its running total and its pickup days run in the browser; nothing is sent. The phone link works without JavaScript.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -6303,6 +6515,8 @@ Who is behind the counter: a wide photo of flour on the bench, a short paragraph
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): The wide photo on the left and the words on the right; initials in round stamps. They stack on a phone.
@@ -6340,6 +6554,8 @@ Who is behind the counter: a wide photo of flour on the bench, a short paragraph
 Four or five questions a neighbor asks (allergies, gluten, when the bread sells out, whole cakes, parking), each opening to a short plain answer.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -6384,6 +6600,8 @@ The sample bakery's footer: the business's name, city, phone, email and opening 
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
+**Buttons of its own:** none. A sample site's section, drawn in that business's own design with its own buttons.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Dark rye brown with the name in butter-colored serif type and the contact lines in a row.
@@ -6410,6 +6628,8 @@ A heading and a sentence on the left, and on the right the things set up for the
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Heading and sentence beside the list on wide screens; stacked on a phone.
@@ -6423,6 +6643,8 @@ A heading and a sentence on the left, and on the right the things set up for the
 | `items` | Things set up | yes | 1 to 6 items |
 | `items[].title` | Small heading | yes | up to 60 characters |
 | `items[].body` | One or two sentences | yes | up to 400 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -6450,6 +6672,8 @@ A heading and a sentence on the left, and on the right the things set up for the
 A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
+
+**Buttons of its own:** none. Each card has its own link.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
@@ -6503,6 +6727,8 @@ Two or three short parts side by side on wide screens and one under the other on
 
 **Where it can go:** anywhere, up to 4 times. This is one of this site's own blocks.
 
+**Buttons of its own:** none. Each column has its own links.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Parts side by side from a tablet up, stacked on a phone.
@@ -6550,6 +6776,8 @@ A heading and one to four people side by side, each with a photo, a name, a titl
 
 **Where it can go:** anywhere, up to 2 times. This is one of this site's own blocks.
 
+**Buttons of its own:** up to 2, in `buttons`, under the section's words or beside its own button. Leave it out for none.
+
 **Variants** (set with `variant`; the first is used when it is left out):
 
 - `default` (default): Two people side by side on wide screens (up to four across), stacked on a phone; photo above name, title and words.
@@ -6564,6 +6792,8 @@ A heading and one to four people side by side, each with a photo, a name, a titl
 | `people[].name` | Name | yes | up to 80 characters |
 | `people[].title` | Title. It may wrap onto a second line. | yes | up to 80 characters |
 | `people[].body` | A few words | yes | up to 400 characters |
+| `buttons` | Buttons | no | 0 to 2 items |
+| `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 
@@ -6600,6 +6830,8 @@ A heading and one to four people side by side, each with a photo, a name, a titl
 A heading, a paragraph and an optional button beside a small cluster of four photos in mixed shapes.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
+
+**Buttons of its own:** none. It has its own button.
 
 **Variants** (set with `variant`; the first is used when it is left out):
 

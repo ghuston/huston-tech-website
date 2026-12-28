@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const sectionNavDefinition = defineBlock({
   type: "section-nav",
+  buttons: { none: "It is a row of links to the page's sections." },
   title: "Links to this page's sections",
   description: "A row of links to the sections further down the page, with the current one underlined as the visitor scrolls. It can stay stuck under the header.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const bakeryHeaderDefinition = defineBlock({
   type: "bakery-header",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Bakery header",
   description: "The sample bakery's header: a striped awning, the business's name painted as a shop sign with a small drawn orange, the phone number and one link to the order-ahead form. There is no menu; the page is one long sheet.",
   source: "site",

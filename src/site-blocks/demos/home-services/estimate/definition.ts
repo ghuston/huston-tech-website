@@ -3,6 +3,7 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 
 export const homeServicesEstimateDefinition = defineBlock({
   type: "home-services-estimate",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services estimate form",
   description: "The one action: a heading, a few words and a short estimate form that sends nothing, beside the phone number and what happens after the form. The browser checks the answers; on submit the section shows the success words and a line that says it was a demo form.",
   source: "site",

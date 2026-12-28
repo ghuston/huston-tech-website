@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const pastWorkCardsDefinition = defineBlock({
   type: "past-work-cards",
+  buttons: { none: "Each card has its own link." },
   title: "Past work cards",
   description: "A heading, one line, one to four project cards with a screenshot, a sentence and a link each, and one link under them.",
   source: "site",

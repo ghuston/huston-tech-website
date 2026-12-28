@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const bakeryBakeDefinition = defineBlock({
   type: "bakery-bake",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Bakery today's bake",
   description: "Today's bake as a kitchen ticket rail: a steel rail with a paper ticket clipped to it for each bake, with its amount and oven time. After the page loads, tickets whose oven time has passed (by the visitor's clock) get an \"Out of the oven\" stamp. On a phone the rail scrolls sideways in a labelled region.",
   source: "site",

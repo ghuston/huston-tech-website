@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const workshopsStudioDefinition = defineBlock({
   type: "workshops-studio",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print studio: the room and the people",
   description: "The studio: a wide photo of the room, a few lines about it, the two printers who teach shown as initials blocks (never faces), and two practical notes (what to wear, ages).",
   source: "site",

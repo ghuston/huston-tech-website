@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesChooserDefinition = defineBlock({
   type: "home-services-chooser",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services cost chooser",
   description: "What things cost, as one chooser. Three choices (floors, kitchens, baths) sit above one large photo with its words and table of typical price ranges. Picking a choice swaps the photo and the prices in place; it works without a script and with the arrow keys. All three panels are always in the page.",
   source: "site",

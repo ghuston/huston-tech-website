@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeInstallingDefinition = defineBlock({
   type: "home-installing",
+  buttons: { none: "It ends with a link of its own." },
   title: "What I'm installing now",
   description: "A heading with the things an owner says and what the system does, the app's phone screens, and a line with a link.",
   source: "site",

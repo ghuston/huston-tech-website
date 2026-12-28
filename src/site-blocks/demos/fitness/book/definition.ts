@@ -3,6 +3,7 @@ import { demoFormFieldList, demoFormWords } from "../../shared/fields.ts";
 
 export const fitnessBookDefinition = defineBlock({
   type: "fitness-book",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Strength studio booking",
   description: "The one place to book: a heading, a few lines, the studio phone number and email (from its business details) and a short form that sends nothing.",
   source: "site",

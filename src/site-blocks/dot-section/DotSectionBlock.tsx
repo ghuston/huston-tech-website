@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { DotList } from "@/components/hl/DotList";
 import { FadingDivider } from "@/components/hl/FadingDivider";
@@ -35,11 +36,14 @@ export function DotSectionBlock({ content, anchor, headingId, labelId }: BlockPr
         ) : (
           <DotList items={content.items.map((item) => item.text)} pointer="/items" itemField="/text" className="mt-5 max-w-measure" />
         )}
-        {quote ? (
-          <div className="mt-12">
-            <TestimonialRow testimonials={[quote]} />
-          </div>
-        ) : null}
+        {buttonsUnder(
+          quote ? (
+            <div className="mt-12">
+              <TestimonialRow testimonials={[quote]} />
+            </div>
+          ) : null,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

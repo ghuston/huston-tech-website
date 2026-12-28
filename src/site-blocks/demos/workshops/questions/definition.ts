@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const workshopsQuestionsDefinition = defineBlock({
   type: "workshops-questions",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print studio questions",
   description: "The questions people ask before they book (cancelling, groups, parking, what is included, never having done it), each opening to a short plain answer.",
   source: "site",

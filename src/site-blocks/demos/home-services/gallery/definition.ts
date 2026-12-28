@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesGalleryDefinition = defineBlock({
   type: "home-services-gallery",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services detail mosaic",
   description: "A close-up mosaic of photographed details, four to start (hardware, tile, a floor, a vanity), each with a short caption tag, in an uneven grid of different sizes.",
   source: "site",

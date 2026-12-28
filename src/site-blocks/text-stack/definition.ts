@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const textStackDefinition = defineBlock({
   type: "text-stack",
+  buttons: "row",
   title: "Text section, several paragraphs",
   description: "A heading and a stack of paragraphs, each of which may end with a link, and a fading line above if wanted.",
   source: "site",

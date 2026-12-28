@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const peoplePairDefinition = defineBlock({
   type: "people-pair",
+  buttons: "row",
   title: "Who does what",
   description: "A heading and one to four people side by side, each with a photo, a name, a title and a few words about what they do.",
   source: "site",
@@ -21,7 +22,7 @@ export const peoplePairDefinition = defineBlock({
           photo: { kind: "image", shape: "4:5", label: "Photo", help: "A portrait, cropped to 4:5." },
           name: { kind: "text", label: "Name", max: 80 },
           title: { kind: "text", label: "Title", word: "Role", max: 80, help: "It may wrap onto a second line." },
-          body: { kind: "text", label: "A few words", word: "About", max: 400 },
+          body: { kind: "text", label: "A few words", word: "About", max: 400, format: "paragraph" },
         },
       },
     },

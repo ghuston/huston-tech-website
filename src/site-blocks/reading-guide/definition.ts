@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const readingGuideDefinition = defineBlock({
   type: "reading-guide",
+  buttons: { none: "It is a short note on how to read the page." },
   title: "How to read this page",
   description: "A white panel under the page hero with a title and a short list of what each kind of work on the page means.",
   source: "site",

@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const workshopsStepsDefinition = defineBlock({
   type: "workshops-steps",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Print studio: how a class goes",
   description: "How a class goes, as four numbered steps (a real sequence), each with a short line.",
   source: "site",

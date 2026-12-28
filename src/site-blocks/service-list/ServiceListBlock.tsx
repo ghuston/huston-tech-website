@@ -1,6 +1,7 @@
+import { RichText } from "@/components/ui/RichText";
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { Container } from "@/components/hl/Container";
 import { FadingDivider } from "@/components/hl/FadingDivider";
-import { Text } from "@/components/ui/Text";
 import { field } from "@/edit-mode/markers";
 import type { BlockProps } from "@/blocks/types";
 import type { ContentOf } from "@/blocks/schema";
@@ -23,16 +24,19 @@ export function ServiceListBlock({ content, anchor, headingId, labelId }: BlockP
                 <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/items/${index}/title`)}>
                   {item.title}
                 </h3>
-                <p className="mt-3 text-control leading-list" {...field(`/items/${index}/paragraph`)}>
-                  <Text>{item.paragraph}</Text>
-                </p>
+                <RichText as="p" className="mt-3 text-control leading-list" mark={field(`/items/${index}/paragraph`)}>
+                  {item.paragraph}
+                </RichText>
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-8 max-w-measure text-control leading-list" {...field("/closing")}>
-          {content.closing}
-        </p>
+        {buttonsUnder(
+          <p className="mt-8 max-w-measure text-control leading-list" {...field("/closing")}>
+            {content.closing}
+          </p>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

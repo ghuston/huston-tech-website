@@ -12,6 +12,7 @@ const column = (label: string) =>
 
 export const processStepsDefinition = defineBlock({
   type: "process-steps",
+  buttons: "row",
   title: "The three steps in full",
   description: "The Scope, Shape and Ship steps down a white track with the rust dot resting at the bottom, each with a Website and a System column, and a line of proof under them.",
   source: "site",

@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import Image from "next/image";
 import { ActionLink } from "@/components/hl/ActionLink";
 import { Container } from "@/components/hl/Container";
@@ -98,17 +99,20 @@ export function TryShowcaseBlock({ content, anchor, headingId, labelId }: BlockP
           <p id={tryId} className="mt-8 font-ui text-head font-bold leading-tight tracking-head" {...field("/tryHeading")}>
             {content.tryHeading}
           </p>
-          <ol aria-labelledby={tryId} className="mt-3 max-w-measure list-decimal space-y-1 pl-6 text-body">
-            {content.steps.map((step, index) => (
-              <li key={index}>
-                {TRY_IT ? (
-                  <ActionLink action={step.link} fallback="link" mark={field(`/steps/${index}/link/label`)} />
-                ) : (
-                  <span {...field(`/steps/${index}/link/label`)}>{step.link.label}</span>
-                )}
-              </li>
-            ))}
-          </ol>
+          {buttonsUnder(
+            <ol aria-labelledby={tryId} className="mt-3 max-w-measure list-decimal space-y-1 pl-6 text-body">
+              {content.steps.map((step, index) => (
+                <li key={index}>
+                  {TRY_IT ? (
+                    <ActionLink action={step.link} fallback="link" mark={field(`/steps/${index}/link/label`)} />
+                  ) : (
+                    <span {...field(`/steps/${index}/link/label`)}>{step.link.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>,
+            content.buttons,
+          )}
         </div>
       </Container>
     </section>

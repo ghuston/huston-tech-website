@@ -2,6 +2,7 @@ import { defineBlock } from "../../blocks/schema.ts";
 
 export const homeHeroDefinition = defineBlock({
   type: "home-hero",
+  buttons: { none: "It has its own button and link; another would compete with them." },
   title: "The top of Home",
   description: "The home page's first screen: a small line, the two-voice headline, a short pitch, the price line, the main button with a link beside it, a small credit, and a drawn picture of the editor at work on a stand-in shop.",
   source: "site",

@@ -1,3 +1,4 @@
+import { buttonsUnder } from "@/components/hl/ButtonRow";
 import { CheckTrack } from "@/components/hl/CheckTrack";
 import { Container } from "@/components/hl/Container";
 import { Eyebrow } from "@/components/hl/Eyebrow";
@@ -28,18 +29,21 @@ export function HomeWhyBlock({ content, anchor, headingId, labelId }: BlockProps
         <p className="mt-6 max-w-pitch rounded-card bg-tint px-5 py-4.5 text-chip leading-copy md:mt-10 md:text-control" {...field("/callout")}>
           {content.callout}
         </p>
-        <ul className="mt-8 grid md:mt-12 md:grid-cols-3 md:gap-x-12">
-          {content.points.map((point, index) => (
-            <li key={point.title} className="border-t border-hairline py-4 md:py-5">
-              <b className="font-ui text-item font-semibold" {...field(`/points/${index}/title`)}>
-                {point.title}
-              </b>
-              <p className="mt-1 text-chip leading-copy md:mt-1.5 md:text-control" {...field(`/points/${index}/body`)}>
-                {point.body}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {buttonsUnder(
+          <ul className="mt-8 grid md:mt-12 md:grid-cols-3 md:gap-x-12">
+            {content.points.map((point, index) => (
+              <li key={point.title} className="border-t border-hairline py-4 md:py-5">
+                <b className="font-ui text-item font-semibold" {...field(`/points/${index}/title`)}>
+                  {point.title}
+                </b>
+                <p className="mt-1 text-chip leading-copy md:mt-1.5 md:text-control" {...field(`/points/${index}/body`)}>
+                  {point.body}
+                </p>
+              </li>
+            ))}
+          </ul>,
+          content.buttons,
+        )}
       </Container>
     </section>
   );

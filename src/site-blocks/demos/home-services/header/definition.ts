@@ -2,6 +2,7 @@ import { defineBlock } from "../../../../blocks/schema.ts";
 
 export const homeServicesHeaderDefinition = defineBlock({
   type: "home-services-header",
+  buttons: { none: "A sample site's section, drawn in that business's own design with its own buttons." },
   title: "Home services header",
   description: "The sample showroom's header: its name and place, the phone number as a tap-to-call link and one button to the estimate form. There is no menu; the page is one long scroll.",
   source: "site",
