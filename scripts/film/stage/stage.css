@@ -12,7 +12,6 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--gr
 .center { left: 50%; transform-origin: 50% 50%; }
 .picture { position: absolute; overflow: hidden; background: #cdd5d1; box-shadow: 0 50px 90px -40px rgba(12, 30, 24, 0.55), 0 10px 30px rgba(12, 30, 24, 0.14); }
 .picture img { position: absolute; transform-origin: 0 0; max-width: none; }
-.pane { position: absolute; overflow: hidden; }
 .grey { position: absolute; inset: 0; display: grid; place-items: center; font: 500 44px Outfit; color: #47524c; background: #cdd5d1; }
 .logo { position: absolute; background: var(--paper); -webkit-mask: url(/brand/huston-logic-full-black.svg) center / contain no-repeat; mask: url(/brand/huston-logic-full-black.svg) center / contain no-repeat; }
 .button { position: absolute; left: 50%; display: grid; place-items: center; border-radius: 14px; background: var(--paper); color: var(--deep); font-family: Outfit; font-weight: 600; white-space: nowrap; }

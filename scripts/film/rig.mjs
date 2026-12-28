@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { casesOf, kept } from "./kept.mjs";
 import { PAGES, SET } from "./set.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -13,8 +14,6 @@ export const ROLL = ["rye-loaves", "pastry-box", "morning-bun", "hero-case"];
 
 /** The description of the photograph that is swapped (set.mjs puts it in the example picture's place). */
 const ALTS = { "A pale blue vase beside a blue pear and a rust-red pear on a table": "Hands shaping dough beside a rolling pin and eggs" };
-
-export const kept = JSON.parse(readFileSync(new URL("./kept.json", import.meta.url), "utf8"));
 
 /** The rig for one state of the page (set.mjs, PAGES), its clock at `now` (ISO). `answers` are ids of kept.json, in the order they are asked. */
 export async function makeOwner(state, { now, answers = [], nudges = false }) {
@@ -31,23 +30,24 @@ export async function makeOwner(state, { now, answers = [], nudges = false }) {
     for (const name of ["the new oven", "shop front", "counter", "bread shelf"]) await rig.t.store.add(JPEG, `${name}.jpg`);
     await rig.t.store.add(pdfBytes(), "cake menu.pdf");
   } else for (const name of ROLL) await rig.t.store.add(readFileSync(join(root, `public/images/demos/bakery/${name}.webp`)), `${name}.webp`);
-  for (const id of answers) {
-    const { ask, answer } = kept[id];
+  for (const { ask, calls } of answers.map((id) => kept[id])) for (const { answer } of calls) {
     rig.queue.push((body) => {
-      if (askTextOf(body) !== ask) throw new Error(`The film asked ${JSON.stringify(askTextOf(body))}, which is not the kept ask ${id}.`);
+      if (askTextOf(body) !== ask) throw new Error(`The film asked ${JSON.stringify(askTextOf(body))}, which is not the kept ask ${JSON.stringify(ask)}.`);
       return anthropicReply(answer.map((call, at) => ({ type: "tool_use", id: `toolu_${at}`, name: call.name, input: call.input })), "tool_use");
     });
   }
   return { rig, accessToken, site: RIG_SITE };
 }
 
-/** Stops the take unless the first ask was sent word for word as the request the kept answer was given to. */
+/** Stops the take unless every call of the ask was sent word for word as the request its kept answer was given to. */
 export async function sameRequest(rig, id) {
-  const { readCorpus } = await load("tests/asks/corpus.ts");
   const { requestOf } = await load("tests/asks/judge.ts");
-  const wanted = await requestOf(readCorpus().find((entry) => entry.id === id));
-  const sent = rig.requests[0];
-  for (const part of ["system", "messages", "tools"]) if (JSON.stringify(sent?.[part]) !== JSON.stringify(wanted[part])) throw new Error(`The film's ask ${id} was not sent as the kept one: its ${part} differ.`);
+  const cases = await casesOf(id);
+  if (rig.requests.length !== cases.length) throw new Error(`The film's ask ${id} was sent as ${rig.requests.length} requests, not ${cases.length}.`);
+  for (const [step, entry] of cases.entries()) {
+    const wanted = await requestOf(entry);
+    for (const part of ["system", "messages", "tools"]) if (JSON.stringify(rig.requests[step][part]) !== JSON.stringify(wanted[part])) throw new Error(`The film's ask ${id} (${entry.kind}) was not sent as the kept one: its ${part} differ.`);
+  }
 }
 
 /**

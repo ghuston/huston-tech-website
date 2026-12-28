@@ -125,12 +125,18 @@ async function picture(t, cut) {
   if (!shot) return;
   const log = logs[shot.take];
   const { win: [cx, top, w, h], view: [vx, vy, vw] } = look(shot.keys, beat);
-  const lift = shot.rise ? (1 - out((t - at(shot.from)) / at(0.95))) * (tall ? 1500 : 1100) : 0;
+  const lift = shot.rise ? (1 - out((t - at(shot.from)) / at(shot.rise))) * (tall ? 1400 : 1040) : 0;
   const node = make(layer, "picture");
   const scale = w / vw;
   place(node, { left: px(cx - w / 2), top: px(top + lift), width: px(w), height: px(h), borderRadius: px(log && !log.touch ? 26 : 46) });
   if (shot.arrives) node.style.transform = `scale(${mix(1.035, 1, out((beat - shot.from) / 0.7))})`;
-  if (shot.open && log) return opening(node, shot, log, beat, scale);
+  if (shot.turns && log) {
+    const full = { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) };
+    const by = soft((beat - shot.turns + 0.04) / 0.22);
+    if (by < 1) await show(node, log, `${shot.take}/00000.jpg`, full);
+    if (by > 0) await show(node, log, `${shot.take}/00001.jpg`, { ...full, opacity: by });
+    return;
+  }
   const index = log ? Math.max(0, Math.min(log.frames - 1, Math.round((t - at(log.from)) * FPS))) : 0;
   await show(node, log, log ? `${shot.take}/${String(index).padStart(5, "0")}.jpg` : shot.take, log ? { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) } : {});
   if (!log) return;
@@ -161,14 +167,15 @@ async function picture(t, cut) {
     if (beat < next.beat - 1.3) [to, by] = [rest, soft((beat - last.beat - 0.25) / 0.55)];
     else [from, by] = [rest, soft((beat - next.beat + 1.15) / 1)];
   } else {
-    const gone = Math.max(last.beat + 0.2, next.beat - 1.2);
-    by = soft((beat - gone) / (next.beat - 0.1 - gone));
+    const gone = next.beat - last.beat <= 2 ? last.beat + 0.2 : next.beat - 1.2;
+    // Between two close taps it goes at once, and waits at the second: what is read in between stays clear.
+    by = soft((beat - gone) / Math.min(0.8, next.beat - 0.1 - gone));
   }
   const x = mix(from[0], to[0], by);
   const y = mix(from[1], to[1], by) - Math.sin(by * Math.PI) * 14;
   const near = mine.find((tap) => Math.abs(beat - tap.beat) < 0.5);
-  const press = near ? Math.exp(-(((beat - near.beat - 0.04) / 0.13) ** 2)) : 0;
-  const ring = last && beat - last.beat < 0.85 ? (beat - last.beat) / 0.85 : null;
+  const press = near && !near.hover ? Math.exp(-(((beat - near.beat - 0.04) / 0.13) ** 2)) : 0;
+  const ring = last && !last.hover && beat - last.beat < 0.85 ? (beat - last.beat) / 0.85 : null;
   hand(log.touch ? "finger" : "arrow", x, y, log.touch ? (tall ? 0.88 : 0.8) : tall ? 1.1 : 0.95, press, ring);
   if (ring !== null) {
     const [rx, ry] = spot(last);
@@ -176,28 +183,11 @@ async function picture(t, cut) {
   }
 }
 
-/** A part of the page opens or closes: two stills of the same screen, the part under it moving down to make room, or up again. */
-async function opening(node, { take, open }, log, beat, scale) {
-  const full = { width: px(log.width * scale), left: 0, top: 0 };
-  const by = open.from ? soft((beat - open.on) / open.long) : 1;
-  const much = open.back ? 1 - by : by;
-  if (much <= 0) return show(node, log, `${take}/${open.from}.jpg`, full);
-  await show(node, log, `${take}/${open.to}.jpg`, full);
-  if (much >= 1) return;
-  const { from, to } = log[open.which];
-  const foot = open.which === "editor" ? log.bars[1] : log.height;
-  const pane = make(node, "pane");
-  place(pane, { left: 0, width: "100%", top: px(from.end * scale), height: px((foot - from.end) * scale) });
-  const lower = make(pane, "pane");
-  place(lower, { left: 0, width: "100%", top: px((to.next - from.next) * much * scale), height: "100%" });
-  await show(lower, log, `${take}/${open.from}.jpg`, { width: px(log.width * scale), left: 0, top: px(-from.end * scale) });
-}
-
 async function strips(layer, beat, t, tall) {
   const log = logs.three;
-  const wide = tall ? 860 : 780;
+  const wide = tall ? 900 : 830;
   const gap = tall ? 30 : 28;
-  const heights = STRIPS.map(({ name }) => (log ? (log.strips[name].height / 390) * wide : 240));
+  const heights = STRIPS.map(({ name }) => (log ? ((log.strips[name].height * (log.strips[name].zoom ?? 1)) / 390) * wide : 240));
   const total = heights.reduce((sum, value) => sum + value + gap, -gap);
   let top = tall ? 575 : (1080 - total) / 2;
   const live = beat >= LIVE - 1e-6;
@@ -205,11 +195,12 @@ async function strips(layer, beat, t, tall) {
   for (const [step, { change, name }] of STRIPS.entries()) {
     const node = make(layer, "picture");
     const by = out((t - at(19) + 0.1 - step * 0.03) / 0.34);
+    const zoom = log?.strips[name].zoom ?? 1;
     const short = log ? ((log.strips[name].short ?? 0) / 390) * wide * (1 - (live ? soft((beat - LIVE) / 0.35) : 0)) : 0;
     const pulse = beat >= change ? Math.exp(-(((beat - change - 0.1) / 0.3) ** 2)) * 0.035 : 0;
     place(node, { left: px((tall ? 540 : 1430) - wide / 2), top: px(top + (1 - by) * 180), width: px(wide), height: px(heights[step] - short), borderRadius: "34px", opacity: by, transform: `scale(${1 + (live ? settle : pulse)})` });
     if (beat >= change && !live) node.style.outline = `${mix(9, 5, clamp(beat - change))}px solid #6d28d9`;
-    await show(node, log, log ? `three/${name}-${live ? "live" : beat >= change - 1e-6 ? "after" : "before"}.jpg` : name, { width: "100%", left: 0, top: 0 });
+    await show(node, log, log ? `three/${name}-${live ? "live" : beat >= change - 1e-6 ? "after" : "before"}.jpg` : name, { width: px(wide * zoom), left: px((-wide * (zoom - 1)) / 2), top: 0 });
     top += heights[step] + gap;
   }
 }
@@ -225,18 +216,26 @@ function theClose(t, cut) {
   if (t < at(1) - 1e-6) return mark(tall ? 560 : 440, height / 2, out((t + 0.12) / 0.3));
   if (t < at(CLOSE.price) - 1e-6) return;
   const [first, answer] = CLOSE.words.then;
-  // Each line: its words, its size, its top, the beat it comes on, and whether it is the serif's. The groups stand in the middle of the frame.
+  // Each line: its words, its size (or, under 1, the part of the frame's width it takes), its top, the beat it comes on, and whether it is the serif's.
+  // The groups stand in the middle of the frame; the hosting line is the small print.
   const lines = tall
-    ? [[CLOSE.words.price[0], 128, 300, CLOSE.price], [CLOSE.words.price[1], 128, 434, CLOSE.price], [first, 84, 622, CLOSE.then], [answer[0], 128, 718, CLOSE.then, true], [answer[1], 128, 834, CLOSE.then, true], [CLOSE.words.hosting, 78, 986, CLOSE.hosting]]
-    : [[CLOSE.words.price.join(" "), 143, 78, CLOSE.price], [first, 74, 256, CLOSE.then], [answer.join(" "), 112, 344, CLOSE.then, true], [CLOSE.words.hosting, 66, 488, CLOSE.hosting]];
+    ? [[CLOSE.words.price[0], 0.88, 300, CLOSE.price], [CLOSE.words.price[1], 0, 434, CLOSE.price], [first, 84, 622, CLOSE.then], [answer[0], 128, 718, CLOSE.then, true], [answer[1], 128, 834, CLOSE.then, true], [CLOSE.words.hosting, 0.7, 994, CLOSE.hosting]]
+    : [[CLOSE.words.price.join(" "), 0.84, 78, CLOSE.price], [first, 74, 256, CLOSE.then], [answer.join(" "), 112, 344, CLOSE.then, true], [CLOSE.words.hosting, 54, 494, CLOSE.hosting]];
   const set = tall ? { logo: [300, 1280], button: [60, 1500, 700, 140] } : { logo: [196, 702], button: [42, 878, 500, 100] };
   // The words stand in the middle until the breath before the last chord, then make room for the logo.
   const low = (1 - soft((t - at(CLOSE.logo - 1)) / at(0.95))) * (tall ? 290 : 226);
+  let letters = 0;
   for (const [text, size, top, from, serif] of lines) {
     if (t < at(from) - 1e-6) continue;
     const node = make(layer, `line center${serif ? " accent" : ""}`, text);
     const down = arrive(node, t - at(from), 40);
-    place(node, { fontSize: px(size), top: px(top + down + low), color: "var(--paper)", transform: "translateX(-50%)", ...(serif ? {} : { fontWeight: from === CLOSE.price ? 650 : 500 }) });
+    const weight = serif ? {} : { fontWeight: from === CLOSE.price ? 650 : 500 };
+    if (size > 1) letters = size;
+    else if (size > 0) {
+      place(node, { fontSize: "100px", ...weight });
+      letters = (size * width * 100) / node.offsetWidth;
+    }
+    place(node, { fontSize: px(letters), top: px(top + down + low), color: "var(--paper)", transform: "translateX(-50%)", ...weight });
   }
   if (t < at(CLOSE.logo) - 1e-6) return;
   const by = out((t - at(CLOSE.logo) + 0.04) / 0.32);

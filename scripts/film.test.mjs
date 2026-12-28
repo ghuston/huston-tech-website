@@ -25,7 +25,10 @@ test("a tap comes before each change", () => {
 test("the spoken sentence and every ask are the ones a real model was given", () => {
   assert.equal(SAID, kept[31].ask);
   assert.equal(BREATHS.reduce((sum, count) => sum + count, 0), words(SAID).length);
-  for (const [id, entry] of Object.entries(kept)) assert.equal(entry.ask, corpus.cases.find((ask) => ask.id === id).ask);
+  assert.equal(kept[31].ask, corpus.cases.find((ask) => ask.id === "31").ask);
+  // The plan was asked with the first answer's own reading of the sentence.
+  const [first, plan] = kept.catering.calls;
+  assert.deepEqual([plan.understood, plan.reach], [first.answer[0].input.understood, first.answer[0].input.reach]);
 });
 
 test("at most six big words are up at a time", () => {

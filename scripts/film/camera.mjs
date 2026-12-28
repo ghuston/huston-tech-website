@@ -27,7 +27,7 @@ const SCREEN = 640;
 
 /**
  * The shots of one cut. `as` is the take's name on the timeline (the tall cut has its computer window narrower, so its takes are the `-slim` ones).
- * `open` draws a part of the page opening or closing, from two stills of it: `from` before, `to` with it, on the beat `on`.
+ * `turns` is the beat a second still takes the place of the first (a take of two stills). `arrives`: the picture settles as it comes.
  */
 export function camera(cut) {
   const tall = cut === "tall";
@@ -40,16 +40,16 @@ export function camera(cut) {
   const all = tall ? [0, 0, 500] : [0, 0, 1024];
   const [end, slim] = [tall ? 190 : 640 - 441, tall ? "-slim" : ""];
   return [
-    { from: 2, to: 16, take: "say", rise: true, keys: [{ beat: 2, ...whole }, { beat: 5.05, ...whole }, p(5.7, 0), p(15.1, 0), p(15.8, 90, 104)] },
+    { from: 1, to: 16, take: "say", rise: 1.7, keys: [{ beat: 1, ...whole }, { beat: 5.05, ...whole }, p(5.7, 0), p(15.1, 0), p(15.8, 90, 104)] },
     { from: 16, to: 19, take: "say", keys: [p(16, 90, 104), p(18.1, 104, 108), p(18.9, 0)] },
     { from: 24, to: 28, take: "tap", keys: [p(24, 0)] },
-    { from: 28, to: 32, take: "swap", keys: [p(28, 0), p(29.1, 0), p(29.7, 170, 190), p(30.05, 170, 190), p(30.7, 0)] },
+    { from: 28, to: 31, take: "swap", keys: [p(28, 0), p(29.1, 0), p(29.7, 170, 190)] },
+    { from: 31, to: 32, take: "swapped", arrives: true, keys: [p(31, 0)] },
     { from: 32, to: 36, take: "yes", keys: [p(32, end)] },
-    { from: 36, to: 43, take: "ask", keys: tall ? [desk(36, [608, 0, 416]), desk(38, [640, 0, 384])] : [desk(36, [30, 10, 994]), desk(37.1, [30, 10, 994]), desk(38, [440, 0, 584])] },
-    { from: 43, to: 47, take: `section${slim}`, keys: [desk(43, all)], open: { which: "editor", from: "before", to: "after", on: 44, long: 0.9 } },
-    { from: 47, to: 51, take: `publish${slim}`, as: "publish", keys: tall ? [desk(47, all)] : [desk(47, all), desk(48.1, all), desk(48.9, [340, 0, 684])] },
-    { from: 51, to: 53, take: `section${slim}`, keys: [desk(51, all)], arrives: true, open: { which: "site", to: "live" } },
-    { from: 53, to: 55, take: `undo${slim}`, as: "undo", keys: [desk(53, tall ? all : [340, 0, 684])] },
-    { from: 55, to: 56, take: `section${slim}`, keys: [desk(55, all)], open: { which: "site", from: "undone", to: "live", on: 55.1, long: 0.55, back: true } },
+    { from: 36, to: 44, take: "ask", keys: tall ? [desk(36, [608, 0, 416]), desk(38, [640, 0, 384]), desk(41.1, [640, 0, 384]), desk(41.8, [640, 170, 384])] : [desk(36, [30, 10, 994]), desk(37.1, [30, 10, 994]), desk(38, [440, 0, 584]), desk(41.1, [440, 0, 584]), desk(41.8, [440, 226, 584])] },
+    { from: 44, to: 51, take: `page${slim}`, as: "page", keys: tall ? [desk(44, all)] : [desk(44, [0, 64, 780]), desk(44.3, [0, 64, 780]), desk(45, all)] },
+    { from: 51, to: 53, take: `live${slim}`, as: "live", arrives: true, keys: [desk(51, all)] },
+    { from: 53, to: 56, take: `undo${slim}`, as: "undo", keys: tall ? [desk(53, all)] : [desk(53, all), desk(53.1, all), desk(53.8, [320, 0, 704])] },
+    { from: 56, to: 58, take: `home${slim}`, turns: 57, keys: tall ? [desk(56, all)] : [desk(56, all), desk(56.1, all), desk(56.9, [500, 0, 524])] },
   ];
 }

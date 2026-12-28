@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { makeCopy } from "../site-copy.mjs";
+import { casesOf, kept } from "./kept.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 export const SET = process.env.FILM_SET ?? join(tmpdir(), "huston-film-set");
@@ -31,9 +32,9 @@ const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "j
 /** The states of the page the film uses: with the "Try it now" part Grant's sentence names, and without it. */
 export const PAGES = { said: ["try-it-now"], plain: [] };
 /** The same pages once an ask of kept.json is published: their files are what the editor's own build put on `main`, so a visitor's page is never made by hand. */
-export const PUBLISHED = { done: "31", catered: "11" };
+export const PUBLISHED = { done: "31", catered: "catering" };
 
-const route = (name) => `import { BlockRenderer } from "@/blocks/BlockRenderer";
+const route = (name, path) => `import { BlockRenderer } from "@/blocks/BlockRenderer";
 import type { BlockInstance } from "@/blocks/schema";
 import type { CollectionKind, LoadedItem } from "@/collections/schema";
 import type { BusinessData } from "@/settings/business";
@@ -41,14 +42,18 @@ import data from "@/film/${name}.json";
 
 export default function Page() {
   const items = data.items as unknown as LoadedItem[];
-  return <BlockRenderer blocks={data.blocks as unknown as BlockInstance[]} path="/" own={{ business: data.business as unknown as BusinessData, items: (kind: CollectionKind) => items.filter((item) => item.kind === kind) }} />;
+  return <BlockRenderer blocks={data.blocks as unknown as BlockInstance[]} path="${path}" own={{ business: data.business as unknown as BusinessData, items: (kind: CollectionKind) => items.filter((item) => item.kind === kind) }} />;
 }
 `;
 
-const layout = (notice) => `import { SiteChrome } from "@/components/layout/SiteChrome";
+/** The header's links: the four pages the bakery has, and any page an ask put in the menu since. */
+const LINKS = [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "News", href: "/blog" }, { label: "Contact", href: "/contact" }];
+const linksOf = (files) => [...LINKS, ...Object.values(files).filter((file) => file.menu && file.blocks && !LINKS.some(({ href }) => href === file.path)).sort((a, b) => a.menu.order - b.menu.order).map((file) => ({ label: file.menu.label, href: file.path }))];
+
+const layout = (menu, notice) => `import { SiteChrome } from "@/components/layout/SiteChrome";
 import { sampleSite } from "@/content/sample-site";
 
-const menu = [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "News", href: "/blog" }, { label: "Contact", href: "/contact" }];
+const menu = ${JSON.stringify(menu)};
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <SiteChrome own={{ ...sampleSite.frame, home: "/", menu${notice ? `, notice: ${JSON.stringify(notice)}` : ""} }}>{children}</SiteChrome>;
 }
@@ -59,7 +64,7 @@ const load = (path) => import(pathToFileURL(join(root, path)).href);
 /** What the set was made from: every file of the site and of its content, and this one. A port of the editor makes a new set. */
 function stamp() {
   const git = (...args) => spawnSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 2 ** 28 }).stdout;
-  const parts = ["src", "worker", "public", "tests/asks", "site.config.ts", "next.config.ts", "package-lock.json", "scripts/film/set.mjs", "scripts/film/kept.json", "scripts/finish-build.mjs"];
+  const parts = ["src", "worker", "public", "tests/asks", "site.config.ts", "next.config.ts", "package-lock.json", "scripts/film/set.mjs", "scripts/film/kept.mjs", "scripts/film/kept.json", "scripts/finish-build.mjs"];
   return createHash("sha256").update(git("ls-files", "-s", ...parts)).update(git("diff", ...parts)).digest("hex");
 }
 
@@ -76,11 +81,9 @@ function photo(from, to) {
 /** The bakery's files after each of the film's asks: the kept answer, through the ask box, the draft, Publish and the merge, as asks:judge does it. */
 async function published() {
   const { judge } = await load("tests/asks/judge.ts");
-  const { readCorpus } = await load("tests/asks/corpus.ts");
-  const kept = JSON.parse(readFileSync(join(root, "scripts/film/kept.json"), "utf8"));
   const out = [];
   for (const [name, id] of Object.entries(PUBLISHED)) {
-    const { problems, judged } = await judge(readCorpus().find((entry) => entry.id === id), kept[id].answer);
+    const { problems, judged } = await judge((await casesOf(id)).at(-1), kept[id].calls.at(-1).answer);
     if (problems.length > 0) throw new Error(`The kept answer to ask ${id} no longer does what was asked: ${problems.join("; ")}`);
     out.push([name, judged.after]);
   }
@@ -98,17 +101,19 @@ export async function build() {
       const found = /^collections\/([^/]+)\/(.+)\.json$/.exec(path);
       return found ? [{ kind: found[1], slug: found[2], status, data }] : [];
     });
-    writeFileSync(join(SET, `src/film/${name}.json`), JSON.stringify({ blocks: files["pages/home.json"].blocks, business: files["business.json"], items }));
-    if (name === "said") {
-      writeFileSync(join(SET, "src/app/(site)/page.tsx"), route(name));
-      writeFileSync(join(SET, "src/app/(site)/layout.tsx"), layout());
-      continue;
-    }
-    const folder = join(SET, `src/app/(film)/film-${name}`);
-    mkdirSync(folder, { recursive: true });
-    writeFileSync(join(folder, "page.tsx"), route(name));
-    writeFileSync(join(folder, "layout.tsx"), layout(files["notice.json"]));
+    /** One page of these files, in the set at `folder`. */
+    const put = (folder, file, page) => {
+      writeFileSync(join(SET, `src/film/${file}.json`), JSON.stringify({ blocks: page.blocks, business: files["business.json"], items }));
+      mkdirSync(join(SET, folder), { recursive: true });
+      writeFileSync(join(SET, folder, "page.tsx"), route(file, page.path));
+      writeFileSync(join(SET, folder, "layout.tsx"), layout(linksOf(files), name === "said" ? undefined : files["notice.json"]));
+    };
+    put(name === "said" ? "src/app/(site)" : `src/app/(film)/film-${name}`, name, files["pages/home.json"]);
+    if (files["pages/catering.json"]) put("src/app/(film)/film-catering", "catering", files["pages/catering.json"]);
   }
+  // The 404 page, which a page that is not published yet is drawn on, wears the bakery's header and footer like every other page of the set.
+  const missing = join(SET, "src/app/not-found.tsx");
+  writeFileSync(missing, readFileSync(missing, "utf8").replace("<SiteChrome>", `<SiteChrome own={{ ...sampleSite.frame, home: "/", menu: ${JSON.stringify(LINKS)} }}>`).replace("export const metadata", 'import { sampleSite } from "@/content/sample-site";\n\nexport const metadata'));
   writeFileSync(join(SET, "src/content/brand.json"), `${JSON.stringify(BRAND, null, 2)}\n`);
   const css = join(SET, "src/app/hl.css");
   // The warm glow behind the first section would lie over the dark announcement bar and pale its last words: the bar stands above it.

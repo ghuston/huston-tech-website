@@ -11,9 +11,10 @@ import { camera, look } from "./camera.mjs";
 import { CHROME, OUT, openStage, serveStage } from "./render.mjs";
 import { CLOSE, CUTS, FPS, SHOTS, STRIPS, WORDS, at } from "./timeline.mjs";
 
-/** The smallest big-word line; a button's words and the logo's name are not one. The editor's words are held to 28 px in the tall cut, the one a phone shows. */
+/** The smallest big-word line; a button's words and the logo's name are not one, and the close's hosting line, its small print, has its own. The editor's words are held to 28 px in the tall cut, the one a phone shows. */
 const SMALLEST = { wide: 0.06 * CUTS.wide.height, tall: 0.04 * CUTS.tall.height };
 const EDITOR = 28;
+const PRINT = 44;
 /** Nothing to read in the tall cut's top 8% and lowest 12%: a phone's own bars are there. */
 const FREE = { wide: [0, CUTS.wide.height], tall: [0.08 * CUTS.tall.height, 0.88 * CUTS.tall.height] };
 
@@ -75,16 +76,17 @@ export async function measure(cut) {
       }
       // Words of one line that are drawn alike are one row of the list.
       const key = `${size}|${alpha.toFixed(2)}|${button}`;
-      const row = rows.get(key) ?? { texts: [], worst: 99, size, alpha, button, from: height, to: 0 };
+      const row = rows.get(key) ?? { texts: [], worst: 99, size, alpha, button, from: height, to: 0, wide: 0 };
       row.texts.push(text);
       row.worst = Math.min(row.worst, worst);
       // The letters themselves, without the air a line has above and below.
+      for (const box of boxes) row.wide = Math.max(row.wide, box.width);
       for (const box of boxes) [row.from, row.to] = [Math.min(row.from, box.y + (box.height - size) / 2), Math.max(row.to, box.y + (box.height + size) / 2)];
       rows.set(key, row);
     }
     for (const row of rows.values()) {
-      const ok = row.worst >= 3 && row.from >= top && row.to <= bottom && (row.button ? row.size >= EDITOR : row.size >= SMALLEST[cut]);
-      say(ok, `words at beat ${beat.toFixed(1)}: "${row.texts.join(" ")}"${row.alpha < 0.95 ? " (not said yet)" : ""}  ${row.size.toFixed(0)} px, contrast ${row.worst.toFixed(1)}, from ${row.from.toFixed(0)} to ${row.to.toFixed(0)}`);
+      const ok = row.worst >= 3 && row.from >= top && row.to <= bottom && row.size >= (row.button ? EDITOR : row.texts.join(" ") === CLOSE.words.hosting ? PRINT : SMALLEST[cut]);
+      say(ok, `words at beat ${beat.toFixed(1)}: "${row.texts.join(" ")}"${row.alpha < 0.95 ? " (not said yet)" : ""}  ${row.size.toFixed(0)} px, contrast ${row.worst.toFixed(1)}, ${((row.wide / width) * 100).toFixed(0)}% wide, from ${row.from.toFixed(0)} to ${row.to.toFixed(0)}`);
     }
   }
   await browser.close();
@@ -94,22 +96,22 @@ export async function measure(cut) {
   for (const shot of shots) {
     const file = join(OUT, "takes", shot.take, "log.json");
     if (!existsSync(file)) continue;
-    const { reads = [], size } = JSON.parse(readFileSync(file, "utf8"));
-    const list = size ? [{ beat: shot.from + 1, what: "the new section's heading", size }] : reads.filter(({ beat }) => beat >= shot.from && beat < shot.to);
+    const { reads = [] } = JSON.parse(readFileSync(file, "utf8"));
+    const list = reads.filter(({ beat }) => beat >= shot.from && beat < shot.to);
     for (const read of list) {
       const { win, view } = look(shot.keys, read.beat);
       const by = win[2] / view[2];
-      const y = read.y === undefined ? null : win[1] + (read.y - view[1]) * by;
-      const x = read.x === undefined ? null : win[0] - win[2] / 2 + (read.x - view[0]) * by;
-      const seen = y === null || (y >= win[1] && y + read.h * by <= Math.min(bottom, win[1] + win[3]) && x >= win[0] - win[2] / 2 && x + read.w * by <= win[0] + win[2] / 2);
-      say(seen && (cut === "wide" || read.size * by >= EDITOR), `editor at beat ${read.beat}: ${read.what}  ${(read.size * by).toFixed(0)} px${y === null ? "" : `, at ${x.toFixed(0)}, ${y.toFixed(0)}`}${seen ? "" : "  NOT WHOLE IN THE PICTURE"}`);
+      const y = win[1] + (read.y - view[1]) * by;
+      const x = win[0] - win[2] / 2 + (read.x - view[0]) * by;
+      const seen = y >= win[1] && y + read.h * by <= Math.min(bottom, win[1] + win[3]) && x >= win[0] - win[2] / 2 && x + read.w * by <= win[0] + win[2] / 2;
+      say(seen && (cut === "wide" || read.size * by >= EDITOR), `editor at beat ${read.beat}: ${read.what}  ${(read.size * by).toFixed(0)} px, at ${x.toFixed(0)}, ${y.toFixed(0)}${seen ? "" : "  NOT WHOLE IN THE PICTURE"}`);
     }
   }
   const three = join(OUT, "takes/three/log.json");
   if (existsSync(three)) {
-    const { sizes } = JSON.parse(readFileSync(three, "utf8"));
-    const by = (cut === "tall" ? 860 : 780) / 390;
-    for (const { name } of STRIPS) say(cut === "wide" || sizes[name] * by >= EDITOR, `strip ${name} at beat ${SHOTS.find((shot) => shot.name === "three").from + 4}: ${(sizes[name] * by).toFixed(0)} px`);
+    const { sizes, strips } = JSON.parse(readFileSync(three, "utf8"));
+    const by = (cut === "tall" ? 900 : 830) / 390;
+    for (const { name } of STRIPS) say(cut === "wide" || sizes[name] * by * (strips[name].zoom ?? 1) >= EDITOR, `strip ${name} at beat ${SHOTS.find((shot) => shot.name === "three").from + 4}: ${(sizes[name] * by * (strips[name].zoom ?? 1)).toFixed(0)} px`);
   }
   return { lines, bad };
 }

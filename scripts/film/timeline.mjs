@@ -29,14 +29,15 @@ export const TAPS = [
   { beat: 25, take: "tap", what: "the headline" },
   { beat: 29, take: "swap", what: "the photo" },
   { beat: 30, take: "swap", what: "Choose a photo" },
-  { beat: 31, take: "swap", what: "Close" },
   { beat: 33, take: "yes", what: "Yes, closed" },
   { beat: 37, take: "ask", what: "the ask box" },
-  { beat: 42, take: "ask", what: "Ask AI" },
-  { beat: 48, take: "publish", what: "Publish" },
-  { beat: 50, take: "publish", what: "Publish, on Ready to publish" },
-  { beat: 53.5, take: "undo", what: "Undo last change" },
-  { beat: 54.5, take: "undo", what: "Publish, on Ready to publish" },
+  { beat: 41, take: "ask", what: "Ask AI" },
+  { beat: 43, take: "ask", what: "Build" },
+  { beat: 49, take: "page", what: "Publish" },
+  { beat: 50, take: "page", what: "Publish, on Ready to publish" },
+  { beat: 52, take: "live", what: "the menu" },
+  { beat: 54, take: "undo", what: "Undo last change" },
+  { beat: 55, take: "undo", what: "Publish, on Ready to publish" },
 ];
 
 /** What changes on screen because of them, for the table and the checks. */
@@ -47,14 +48,18 @@ export const CHANGES = [
   { beat: 22, after: 18, what: "The new button" },
   { beat: 23, after: 18, what: "All three as a visitor sees them" },
   { beat: 25.8, after: 25, what: "The headline, as it is typed" },
-  { beat: 30.5, after: 30, what: "The photo" },
+  { beat: 31, after: 30, what: "The new photo (the upload is cut out)" },
   { beat: 34, after: 33, what: "New Year's Day is closed" },
-  { beat: 44, after: 42, what: "The new section opens" },
-  { beat: 51, after: 50, what: "The visitor's page, with the section (the minutes are cut out)" },
-  { beat: 55, after: 54.5, what: "The visitor's page, the section closing (the minutes are cut out)" },
+  { beat: 41.5, after: 41, what: "What it understood" },
+  { beat: 44, after: 43, what: "The new page (the building is cut out)" },
+  { beat: 51, after: 50, what: "The visitor's page, in the menu (the minutes are cut out)" },
+  { beat: 57, after: 55, what: "The page is out of the menu again (the minutes are cut out)" },
 ];
 
-/** The beats the three strips and the new section change on; `live` is when the strips become a visitor's page. */
+/** The beats the new page's three offers come in on, one after another, after its headline. */
+export const OFFERS = [45, 46, 47];
+
+/** The beats the three strips change on; `LIVE` is when the strips become a visitor's page. */
 export const STRIPS = [
   { change: 20, name: "hours" },
   { change: 21, name: "notice" },
@@ -73,12 +78,12 @@ export const SHOTS = [
   { from: 28, name: "swap", ground: "paper" },
   { from: 32, name: "yes", ground: "green" },
   { from: 36, name: "ask", ground: "paper" },
-  { from: 43, name: "section", ground: "paper" },
-  { from: 47, name: "publish", ground: "paper", soft: true },
+  { from: 44, name: "page", ground: "paper" },
+  { from: 48, name: "publish", ground: "paper", soft: true },
   { from: 51, name: "live", ground: "paper" },
   { from: 53, name: "undo", ground: "paper" },
-  { from: 55, name: "undone", ground: "paper" },
-  { from: 56, name: "close", ground: "green" },
+  { from: 56, name: "undone", ground: "paper" },
+  { from: 58, name: "close", ground: "green" },
 ];
 
 /** The big words. `accent` is a line in the serif: one here, and its answer in the close. `wide` is how they break in the wide cut, where they stand beside a computer. */
@@ -91,11 +96,11 @@ export const WORDS = [
   { from: 28, to: 32, lines: ["Swap it."] },
   { from: 32, to: 36, lines: ["It even asks."], size: { wide: 136 } },
   { from: 36, to: 44, lines: ["Ask for more."], wide: ["Ask for", "more."] },
-  { from: 44, to: 47, lines: ["A whole", "new section."], wide: ["A whole", "new", "section."] },
-  { from: 47, to: 51, lines: ["Publish."], size: { wide: 126 } },
+  { from: 44, to: 48, lines: ["A whole", "new page."], wide: ["A whole", "new", "page."] },
+  { from: 48, to: 51, lines: ["Publish."], size: { wide: 126 } },
   { from: 51, to: 53, lines: ["Live in", "minutes."] },
-  { from: 53, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."], size: { wide: 94 } },
+  { from: 53, to: 58, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."], size: { wide: 94 } },
 ];
 
-/** The close, line by line; everything is up from `logo` to the end, ten beats. */
-export const CLOSE = { price: 56, then: 58, hosting: 60, logo: 62, words: { price: ["A custom website", "for $750."], then: ["Then change it", ["as easily as", "sending a text."]], hosting: "plus hosting from $17 a month", button: "Try editing this site" } };
+/** The close, line by line; everything is up from `logo` to the end, nine beats. */
+export const CLOSE = { price: 58, then: 60, hosting: 61, logo: 63, words: { price: ["A custom website", "for $750."], then: ["Then change it", ["as easily as", "sending a text."]], hosting: "plus hosting from $17 a month", button: "Try editing this site" } };

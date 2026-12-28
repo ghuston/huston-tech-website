@@ -9,9 +9,10 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import { startPreviewServer } from "../preview.mjs";
 import { CHROME, OUT } from "./render.mjs";
-import { kept, makeOwner, routeOwner, sameRequest } from "./rig.mjs";
+import { kept } from "./kept.mjs";
+import { makeOwner, routeOwner, sameRequest } from "./rig.mjs";
 import { SET, build, ready } from "./set.mjs";
-import { FPS, SAID, at, saidAt, words } from "./timeline.mjs";
+import { FPS, OFFERS, SAID, at, saidAt, words } from "./timeline.mjs";
 
 const frameOf = (beat) => Math.round(at(beat) * FPS);
 /** A phone's page as its browser shows it, between the address bar and the buttons. */
@@ -99,6 +100,8 @@ async function openTake({ state, view, now, rig: options = {}, page: path = "/fi
     if (shown.path === "/film-said") return route.continue();
     await route.fulfill({ response: await route.fetch({ url: base + shown.path }) });
   });
+  // The page the ask makes: the site has none until it is published, and answers with its 404 page, on which the editor draws the draft.
+  await page.route(`${base}/catering`, async (route) => (shown.catering ? route.fulfill({ response: await route.fetch({ url: `${base}/film-catering` }) }) : route.continue()));
   await page.goto(`${base}/`);
   await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
   await page.getByRole("region", { name: "Edit mode" }).waitFor();
@@ -140,6 +143,13 @@ async function roll(name, take, view, from, to, cues, slow = []) {
     else await page.mouse.click(place.x, place.y);
     taps.push({ beat, ...place });
   };
+  /** The pointer only rests there: the site's own look for a link under it. */
+  const hover = async (beat, locator) => {
+    const box = await locator.boundingBox();
+    const place = { x: box.x + box.width * 0.7, y: box.y + box.height * 0.72 };
+    await page.mouse.move(place.x, place.y);
+    taps.push({ beat, ...place, hover: true });
+  };
   /** Notes how large words on the screen are and where they stand, for check.mjs to hold against the frame. */
   const read = async (beat, what, locator) => {
     const found = await locator.first().evaluate((node) => {
@@ -155,7 +165,7 @@ async function roll(name, take, view, from, to, cues, slow = []) {
   let clock = 0;
   for (let index = 0; index < frames; index += 1) {
     const due = list.filter((cue) => cue.frame === first + index);
-    for (const cue of due) await cue.act({ page, tap: (locator, spot) => tap(cue.beat, locator, spot), read: (what, locator) => read(cue.beat, what, locator) });
+    for (const cue of due) await cue.act({ page, tap: (locator, spot) => tap(cue.beat, locator, spot), hover: (locator) => hover(cue.beat, locator), read: (what, locator) => read(cue.beat, what, locator) });
     const next = Math.round(((index + 1) * 1000) / FPS);
     await page.clock.runFor(next - clock);
     await page.evaluate((ms) => window.__step(ms), next - clock);
@@ -190,9 +200,13 @@ const still = (page, path, clip) => page.screenshot({ path, type: "jpeg", qualit
 const scrollTo = (page, top) => page.evaluate((to) => window.scrollTo({ top: to, behavior: "instant" }), top);
 
 /** A visitor's own browser on one of the set's published pages: no sign-in, no editor. */
-async function visit(take, path, view) {
-  const context = await take.browser.newContext({ viewport: view.size, deviceScaleFactor: view.scale, isMobile: view.touch, hasTouch: view.touch, locale: "en-US", timezoneId: "America/Los_Angeles", reducedMotion: "reduce" });
+async function visit(take, path, view, filmed = false) {
+  const context = await take.browser.newContext({ viewport: view.size, deviceScaleFactor: view.scale, isMobile: view.touch, hasTouch: view.touch, locale: "en-US", timezoneId: "America/Los_Angeles", ...(filmed ? {} : { reducedMotion: "reduce" }) });
   const page = await context.newPage();
+  if (filmed) {
+    await page.clock.install({ time: new Date(ASKED) });
+    await page.addInitScript(stage);
+  }
   await page.goto(take.base + path);
   await page.waitForLoadState("networkidle");
   if (await page.getByRole("region", { name: /^Edit mode/ }).count()) throw new Error("A visitor sees the editor.");
@@ -212,7 +226,7 @@ const TAKES = {
     if (kept[31].ask !== SAID) throw new Error("The spoken sentence is not the kept ask.");
     const answer = take.hold("/owner/edit/ask");
     const heard = words(SAID).map((_, step) => [saidAt(step), ({ page: on }) => on.evaluate((transcript) => window.__hears.onresult({ results: [[{ transcript }]] }), words(SAID).slice(0, step + 1).join(" "))]);
-    await roll("say", take, PHONE, 2, 19, [
+    await roll("say", take, PHONE, 1, 19, [
       [3.8, ({ read }) => read("Quick changes", inBar("Quick changes")(page))],
       [4, press(inBar("Quick changes"))],
       [5, press(named("Speak your ask"))],
@@ -236,8 +250,9 @@ const TAKES = {
     const folder = folderOf("three");
     const take = await openTake({ state: "said", view: PHONE, now: ASKED, rig: { answers: ["31"] } });
     const { page } = take;
+    // `zoom`: the bar's smaller letters are enlarged to the size of the hours'.
     // `short`: the strip ends higher while it is in the editor, where another box begins under the new button; it grows by that much when it is live.
-    const strips = { hours: { height: 156, up: 14 }, notice: { height: 92 }, button: { height: 228, up: 22, short: 30 } };
+    const strips = { hours: { height: 156, up: 14 }, notice: { height: 36, zoom: 16 / 14 }, button: { height: 228, up: 22, short: 30 } };
     const found = {};
     const photograph = async (on, when) => {
       const heads = { hours: on.getByText("Monday to Friday").first(), button: on.getByRole("heading", { name: "Try it now" }) };
@@ -296,14 +311,22 @@ const TAKES = {
     await page.waitForTimeout(400);
     const kept = take.hold("/owner/uploads");
     const chooser = page.waitForEvent("filechooser");
-    await roll("swap", take, PHONE, 28, 32, [
+    await roll("swap", take, PHONE, 28, 31, [
       [29, ({ tap }) => tap(photo, "middle")],
       [29.8, ({ read }) => read("Choose a photo", named("Choose a photo")(page))],
       [30, press(named("Choose a photo"))],
-      [30.15, async () => (await chooser).setFiles(file)],
-      [30.5, () => kept()],
-      [31, press(inSheet("Close"))],
+      [30.3, async () => (await chooser).setFiles(file)],
     ]);
+    // The upload and the closing of the sheet are cut out: the next picture is the page as it then is, its passing note gone.
+    kept();
+    await page.clock.resume();
+    await sheet(page).getByText("Saved, not published.").waitFor();
+    await sheet(page).getByRole("button", { name: "Close", exact: true }).tap();
+    await page.clock.fastForward(20_000);
+    await page.waitForTimeout(1200);
+    const folder = folderOf("swapped");
+    await still(page, join(folder, "00000.jpg"));
+    writeFileSync(join(folder, "log.json"), JSON.stringify({ from: 31, to: 32, frames: 1, ...PHONE.size, touch: true, taps: [] }));
     await take.close();
   },
 
@@ -323,61 +346,52 @@ const TAKES = {
     await take.close();
   },
 
-  /** Beats 36 to 43: the bigger ask, typed on the computer. What it makes is the next two takes'. */
+  /** Beats 36 to 44: the bigger ask, typed on the computer, and what the site understood. What it builds is the next takes'. */
   async ask() {
-    const take = await openTake({ state: "plain", view: DESK, now: ASKED, page: "/film-plain", rig: { answers: ["11"] } });
+    const take = await openTake({ state: "plain", view: DESK, now: ASKED, page: "/film-plain", rig: { answers: ["catering"] } });
     const { page } = take;
     await bar(page).getByRole("button", { name: "Quick changes" }).click();
     await page.mouse.move(700, 400);
     await page.waitForTimeout(500);
     await page.evaluate(() => document.activeElement?.blur());
     const answer = take.hold("/owner/edit/ask");
-    await roll("ask", take, DESK, 36, 43, [
+    const built = take.hold("/owner/edit/ask/build");
+    const lines = kept.catering.calls[1].understood;
+    await roll("ask", take, DESK, 36, 44, [
       [37, ({ tap }) => tap(page.getByRole("textbox").first(), "middle")],
-      ...typing(37.5, 41.4, kept[11].ask),
-      [41.5, ({ read }) => read("the ask", page.getByRole("textbox").first())],
-      [41.6, ({ read }) => read("Ask AI", named("Ask AI")(page))],
-      [42, press(named("Ask AI"))],
+      ...typing(37.3, 40.6, kept.catering.ask),
+      [40.7, ({ read }) => read("the ask", page.getByRole("textbox").first())],
+      [40.75, ({ read }) => read("Ask AI", named("Ask AI")(page))],
+      [41, press(named("Ask AI"))],
+      [41.5, () => answer()],
+      [42.2, ({ read }) => read("the first thing it understood", sheet(page).getByText(lines[0]))],
+      [42.3, ({ read }) => read("the second", sheet(page).getByText(lines[1]))],
+      [42.5, ({ read }) => read("Build", named("Build")(page))],
+      [43, press(named("Build"))],
     ]);
-    await sameRequest(take.rig, "11");
-    answer();
+    await sameRequest(take.rig, "catering");
+    built();
     await take.close();
   },
 
-  section: () => section("", DESK),
-  slim: () => section("-slim", SLIM),
+  wide: () => made("", DESK),
+  slim: () => made("-slim", SLIM),
 };
 
 /**
- * Beats 43 to 56, in a wide or a narrow window: the page before the new section and after it (two stills the stage opens and closes), Publish, the
- * page a visitor then has, and the undo. The minutes between publishing and live are cut out; the editor's own check for "live" is what ends them.
+ * Beats 44 to 58, in a wide or a narrow window: the page the ask made, in the editor; Publish; the same page as a visitor then has it; the undo; and the
+ * home page with the page in its menu and without. The minutes between publishing and live are cut out; the editor's own check for "live" ends them.
  */
-async function section(suffix, view) {
-  const folder = folderOf(`section${suffix}`);
-  const take = await openTake({ state: "plain", view, now: ASKED, page: "/film-plain", rig: { answers: ["11"] } });
+async function made(suffix, view) {
+  const take = await openTake({ state: "plain", view, now: ASKED, page: "/film-plain", rig: { answers: ["catering"] } });
   const { page, rig } = take;
-  const heading = kept[11].answer[0].input.words.find((entry) => entry.name === "heading").text;
-  const next = "Bread and cake prices";
-  /** Where the section above ends and the next heading stands, on the screen. */
-  const seams = (on) => on.evaluate(([under, after]) => {
-    const head = (text) => [...document.querySelectorAll("h2")].find((node) => node.textContent.trim() === text);
-    const block = head(under).closest("[data-block]");
-    return { end: block.getBoundingClientRect().bottom, next: head(after).getBoundingClientRect().top };
-  }, ["What the bakery makes", next]);
-  /** Puts the end of the section above near the top of the screen: the new one opens under it and moves the prices down, and both are seen. */
-  const stand = async (on) => {
-    const at = Math.round(view.size.height * 0.2);
-    for (const wait of [1200, 600]) {
-      const { end } = await seams(on);
-      await scrollTo(on, Math.round((await on.evaluate(() => scrollY)) + end - at));
-      await on.waitForTimeout(wait);
-    }
-    return seams(on);
-  };
-  const goLive = async (number, path) => {
+  const asked = Object.fromEntries(kept.catering.calls[1].answer[1].input.words.map(({ name, text }) => [name, text]));
+  const title = (step) => page.getByText(asked[`items/${step}/title`], { exact: true });
+  const goLive = async (number, home) => {
     await bar(page).getByText("Going live.").waitFor();
     rig.t.github.merge(number);
-    take.shown.path = path;
+    take.shown.path = home;
+    take.shown.catering = home === "/film-catered";
     await page.clock.fastForward(16_000);
     rig.t.assets.commit = rig.t.github.pulls[number - 1].mergeCommitSha;
     // The editor says it is live, then loads the page again to show it.
@@ -391,63 +405,97 @@ async function section(suffix, view) {
     await bar(page).getByText("It's live.").waitFor();
     await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
   };
-  const barTop = async () => (await bar(page).boundingBox()).y;
+  /** The live page file as the editor published it, against the one the set was built from. */
+  const published = async (name) => JSON.parse(await rig.t.github.fileAt("main", `src/content/pages/${name}.json`));
 
-  const before = await stand(page);
-  await still(page, join(folder, "before.jpg"));
-  const bars = [await barTop()];
   await bar(page).getByRole("button", { name: "Quick changes" }).click();
-  await page.getByRole("textbox").first().fill(kept[11].ask);
+  await page.getByRole("textbox").first().fill(kept.catering.ask);
   await page.getByRole("button", { name: "Ask AI" }).click();
+  await page.getByRole("button", { name: "Build", exact: true }).click();
+  await page.waitForURL("**/catering");
+  await page.getByText("Changed: A new part").waitFor();
   await page.getByRole("button", { name: "Done", exact: true }).click();
-  await page.mouse.move(view.size.width * 0.6, view.size.height * 0.75);
-  await page.waitForTimeout(600);
-  await sameRequest(rig, "11");
-  const after = await stand(page);
-  await still(page, join(folder, "after.jpg"));
-  bars.push(await barTop());
-
+  await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+  await sameRequest(rig, "catering");
+  await page.waitForTimeout(1500);
+  const headline = page.locator("main h1");
+  const heading = page.getByRole("heading", { name: asked.heading });
+  // The headline stands under the header, its section's own mark in sight. In the narrow window the offers are further down, and the page scrolls to them.
+  const above = suffix ? 152 : 158;
+  const topOfPage = (on, locator, gap) => locator.evaluate((node, by) => window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - by, behavior: "instant" }), gap);
+  await topOfPage(page, headline, above);
+  // The pointer waits on the bar's empty part, where it points at nothing.
+  await page.mouse.move(view.size.width * 0.72, view.size.height - 28);
+  // The editor draws the whole page at once: the film brings its three offers in one by one.
+  const parts = [[heading, title(1).locator("xpath=..")], [title(2).locator("xpath=..")], [title(3).locator("xpath=..")]];
+  for (const part of parts.flat()) await part.evaluate((node) => void (node.style.opacity = 0));
+  const enter = (part) => part.evaluate((node) => {
+    node.style.opacity = "";
+    node.animate([{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+  });
   const going = take.hold("/owner/edit/publish");
-  await roll(`publish${suffix}`, take, view, 47, 51, [
-    [47.5, ({ read }) => read("the new heading", page.getByRole("heading", { name: heading }))],
-    [47.6, ({ read }) => read("Publish", inBar("Publish")(page))],
-    [48, press(inBar("Publish"))],
-    [49.8, ({ read }) => read("what is published", sheet(page).getByText("Added this part"))],
-    [49.9, ({ read }) => read("Publish, the second time", inSheet("Publish")(page))],
+  await roll(`page${suffix}`, take, view, 44, 51, [
+    [44.2, ({ read }) => read("the new page's headline", headline)],
+    ...(suffix ? [[44.6, () => heading.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - 100, behavior: "smooth" }))]] : []),
+    ...OFFERS.map((beat, step) => [beat - 0.08, async () => {
+      for (const part of parts[step]) await enter(part);
+    }]),
+    ...[1, 2, 3].map((step) => [47.7 + step / 20, ({ read }) => read(`offer ${step}`, title(step))]),
+    [48.7, ({ read }) => read("Publish", inBar("Publish")(page))],
+    [49, press(inBar("Publish"))],
+    [49.7, ({ read }) => read("what is published", sheet(page).getByText("New page: Catering"))],
+    [49.8, ({ read }) => read("Publish, the second time", inSheet("Publish")(page))],
     [50, press(inSheet("Publish"))],
-  ], [[48, 50]]);
+  ], [[49, 50]]);
   going();
   await page.clock.resume();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
   await goLive(1, "/film-catered");
   // The set's page is the kept answer published by the judge: it has to be what this very editor published too.
-  const live = JSON.parse(await rig.t.github.fileAt("main", "src/content/pages/home.json")).blocks;
-  if (JSON.stringify(live) !== JSON.stringify(JSON.parse(readFileSync(join(SET, "src/film/catered.json"), "utf8")).blocks)) throw new Error("The set's page is not what the editor published.");
-  const visitor = await visit(take, "/film-catered", view);
-  const shown = await stand(visitor);
-  const size = await visitor.getByRole("heading", { name: heading }).evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  await still(visitor, join(folder, "live.jpg"));
+  if (JSON.stringify((await published("catering")).blocks) !== JSON.stringify(JSON.parse(readFileSync(join(SET, "src/film/catering.json"), "utf8")).blocks)) throw new Error("The set's page is not what the editor published.");
+
+  const visitor = await visit(take, "/film-catering", view, true);
+  await visitor.getByRole("heading", { name: asked.heading }).waitFor();
+  const menu = visitor.getByRole("button", { name: "Menu" });
+  const link = visitor.locator("header").getByRole("link", { name: "Catering" });
+  await roll(`live${suffix}`, { page: visitor, pending: () => 0 }, view, 51, 53, [
+    [51.3, ({ read }) => read("the visitor's headline", visitor.locator("main h1"))],
+    ...(suffix ? [] : [1, 2, 3].map((step) => [51.4 + step / 20, ({ read }) => read(`the visitor's offer ${step}`, visitor.getByText(asked[`items/${step}/title`], { exact: true }))])),
+    [52, ({ tap, hover }) => (suffix ? tap(menu, "middle") : hover(link))],
+    [52.7, ({ read }) => read("Catering in the menu", link.locator("visible=true"))],
+  ]);
 
   await bar(page).getByRole("button", { name: /^(\d+ changes?|No changes yet)$/ }).click();
   await page.clock.runFor(1000);
-  // The panel takes room from the page, which moves: the section that is about to go is brought back beside it.
-  await page.evaluate((words) => [...document.querySelectorAll("h2")].find((node) => node.textContent.trim() === words).scrollIntoView({ block: "center", behavior: "instant" }), heading);
+  // The panel takes room from the page, which moves: it is brought back beside it.
+  await topOfPage(page, headline, above + (suffix ? 0 : 20));
   await page.clock.runFor(500);
   const undone = take.hold("/owner/edit/publish");
-  await roll(`undo${suffix}`, take, view, 53, 55, [
-    [53.3, ({ read }) => read("Undo last change", inSheet("Undo last change")(page))],
-    [53.5, press(inSheet("Undo last change"))],
-    [54.3, ({ read }) => read("what is taken back", sheet(page).getByText("Takes out this part"))],
-    [54.5, press(inSheet("Publish"))],
-  ], [[53.5, 55]]);
+  await roll(`undo${suffix}`, take, view, 53, 56, [
+    [53.6, ({ read }) => read("Undo last change", inSheet("Undo last change")(page))],
+    [54, press(inSheet("Undo last change"))],
+    [54.7, ({ read }) => read("what is taken back", sheet(page).getByText("Page taken off the site: Catering"))],
+    [55, press(inSheet("Publish"))],
+  ], [[54, 55]]);
   undone();
-  await goLive(2, "/film-plain");
-  if ((await rig.t.github.fileAt("main", "src/content/pages/home.json")).includes(heading)) throw new Error("The undo did not take the section out.");
-  const old = await visit(take, "/film-plain", view);
-  const gone = await stand(old);
-  await still(old, join(folder, "undone.jpg"));
-  writeFileSync(join(folder, "log.json"), JSON.stringify({ ...view.size, touch: false, taps: [], size, bars, editor: { from: before, to: after }, site: { from: gone, to: shown } }, null, 1));
-  console.log(`section${suffix}: 4 stills`, JSON.stringify({ before, after, shown, gone, bars }));
+  await bar(page).getByText("Going live.").waitFor();
+  rig.t.github.merge(2);
+  const after = await published("catering").catch(() => null);
+  if (after !== null && after.status === "live") throw new Error("The undo did not take the page off the site.");
+  if (JSON.stringify((await published("home")).blocks) !== JSON.stringify(JSON.parse(readFileSync(join(SET, "src/film/plain.json"), "utf8")).blocks)) throw new Error("The undo left the home page changed.");
+
+  const folder = folderOf(`home${suffix}`);
+  for (const [step, home] of ["/film-catered", "/film-plain"].entries()) {
+    const old = await visit(take, home, view);
+    // In the wide window two of the page's photographs stand under the menu; in the narrow one the menu is opened.
+    if (suffix) await old.getByRole("button", { name: "Menu" }).click();
+    else await topOfPage(old, old.locator("[data-block=before-after] img").first(), 116);
+    await old.waitForTimeout(1200);
+    if ((await old.locator("header").getByRole("link", { name: "Catering" }).locator("visible=true").count()) !== 1 - step) throw new Error("The menu is not the one of its state.");
+    await still(old, join(folder, `0000${step}.jpg`));
+  }
+  writeFileSync(join(folder, "log.json"), JSON.stringify({ from: 56, to: 58, frames: 2, ...view.size, touch: false, taps: [] }));
+  console.log(`home${suffix}: 2 stills`);
   await take.close();
 }
 
