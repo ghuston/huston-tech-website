@@ -1155,9 +1155,20 @@ To show a video on a page:
 - Give the video an accessible name and link `script.txt` (or print its lines) as the text version; the words are in the picture, so no running caption is needed under it.
 - With `prefers-reduced-motion: reduce`, show no video: the stills `beat-1.png` to `beat-8.png` one after another, each with its words (from `script.json`) as text beside it.
 
-On hustonlogic.com the block shows both videos in one sliding row instead (side by side from 768 px, a swipe row on a phone, each in a rounded card with soft shading like the phone screens on Work), and the stills are WebP files committed in `public/showcase/<name>/` (convert the recorder's `beat-N.png` to `beat-N.webp`). The text version is a "Read what happens" list under the row, one list per video, with each beat's words and what it types in, and each video's `aria-describedby` points at its list. The still alt text and the "Typed:" words are block fields (`stillAlt`, `typedLabel`), filled by token replacement.
+On hustonlogic.com the section shows the showcase film instead (next part), so this site has no recorded videos in `public/`; the recorder and its script file stay, for the client sites.
 
 `--live --url <address>` types the ask for real into the enabled ask line instead of playing the sample, for a later run against a live model: for example `npm run showcase:record -- --live --url "https://example.com/?try-it"` on a site whose demo ask is on. It is never the default, because it spends credits, and it is best effort. `scripts/showcase-record.test.mjs` tests the pure parts (the script file and its errors, the card colors, sizes and holds, the shot schedule, the cut list, the filters, the budget, the arguments).
+
+### The showcase film
+
+One film of the real editor, 41 seconds, in two cuts (wide 1920 by 1080, tall 1080 by 1920), with music written in code. `npm run film` makes all of it: it builds the film set if the site or the editor changed (a copy of this site outside the repo whose Home is the made-up bakery of the ask tests), plays the owner in the real editor and photographs every frame, draws both cuts, checks them by numbers and lays out review sheets. Everything goes to `out-film/` (git-ignored). With `-- --place`, and only if every check passed, the site's seven files go to `public/showcase/film/`: `film-wide` and `film-tall` as MP4 (6 MB at most) and WebM (5 MB at most), `poster-wide.webp` and `poster-tall.webp` (120 KB at most) and `music.m4a`.
+
+- **The story** is `scripts/film/timeline.mjs`: every cut, tap and word on a beat (105 a minute). `camera.mjs` says what part of each take is seen, `stage/` draws a frame, `takes.mjs` plays the owner.
+- **Only real answers.** The film's asks and the answers a real model gave to them are `scripts/film/kept.json`. A take stops if the editor's request is not, word for word, the one that was answered: after a change to the ask box, get new answers first.
+- **Dates.** The takes play in the week of 28 December 2026, because the answers were given for it.
+- **Another track:** `node scripts/film/render.mjs all --music=<file>`, at 105 beats a minute, or the cuts leave the beat.
+- **The text version** on the page is `src/content/showcase-film.json`. `scripts/film.test.mjs` holds its words to the timeline; change both together.
+- **Commit the finished film once.** Git keeps every version for good. The browser test needs no film: it records a second and a half of its own.
 
 ### The handoff guide
 

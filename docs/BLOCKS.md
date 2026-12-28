@@ -1960,9 +1960,9 @@ Two ways to start, one card each: the offer's name, a line and a button. "Say he
 }
 ```
 
-## The editing demo videos (`try-showcase`)
+## The film of the editor (`try-showcase`)
 
-A heading, two short videos of the try-it demo (one on a phone, one on a computer) in one sliding row, a line under them and three steps that each open the demo at the right place. A video starts only when the visitor presses Play; with reduced motion each video is its still pictures instead. The words are in the pictures; their text is the site's showcase script. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.
+A heading, one short film of the editor at work (a tall cut on a phone, a wide one from 768px), the button to try it right under the film, a text version of what it shows, a line and three steps that each open the demo at the right place. The film plays once, without sound, when it comes into view, with Pause and Sound on; a visitor who asks for less motion or less data gets its poster and Play. It can also draw one edit as a small before-and-after picture (a made-up shop's page, what the owner says, the page after, two checks and a Live chip) with a note under it.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -1970,25 +1970,24 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The phone video beside the computer video in one sliding row (a swipe row on a phone), the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.
+- `default` (default): The film, the button under it, the line, then the steps. With the before-and-after picture, the picture opens the section on a phone and sits beside the steps on a wide screen.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `heading` | Heading | yes | up to 80 characters |
-| `videos` | The two videos | yes | 2 to 2 items |
-| `videos[].which` | Which video. Which recording this shows. Huston Logic records them again when the editor changes. | yes | one of "phone", "computer" |
-| `videos[].videoLabel` | Name of the video, for screen readers | yes | up to 80 characters |
-| `videos[].posterAlt` | What the picture before Play shows | yes | up to 200 characters |
-| `rowLabel` | Name of the sliding row, for screen readers | yes | up to 60 characters |
-| `stillAlt` | What each still picture says, for screen readers. {video}, {n}, {total} and {words} fill in by themselves. | yes | up to 120 characters |
-| `typedLabel` | Words before what a video types. {typed} fills in by itself. | yes | up to 40 characters |
-| `line` | One line under both videos | yes | up to 160 characters |
+| `filmLabel` | Name of the film, for screen readers | yes | up to 80 characters |
+| `posterAlt` | What the picture before the film shows | yes | up to 200 characters |
+| `playLabel` | Words on the button that plays the film | yes | up to 20 characters |
+| `pauseLabel` | Words on the button that pauses it | yes | up to 20 characters |
+| `againLabel` | Words on the button that plays it again | yes | up to 20 characters |
+| `soundLabel` | Words on the button for the sound | yes | up to 20 characters |
+| `line` | One line under the film | yes | up to 160 characters |
 | `tryHeading` | Words over the steps | yes | up to 40 characters |
 | `steps` | The steps to try | yes | 1 to 5 items |
 | `steps[].link` | Step to try. An address like /?try-it=headline opens the editor to try at that screen. While that is turned off, the step is plain words. | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
-| `readLabel` | Words that open the text version of the videos' words | yes | up to 40 characters |
+| `readLabel` | Words that open the text version of the film | yes | up to 40 characters |
 | `example` | The before-and-after picture. One edit drawn start to finish: a made-up shop's page before, what the owner says, the page after, two checks and a Live chip. Leave it out and the section shows no picture. Every word in the picture is one field; a screen reader reads the picture once, as the sentence in "Sentence that reads the whole picture". | no | a group of fields |
 | `example.ariaLabel` | Sentence that reads the whole picture, for screen readers | yes | up to 400 characters |
 | `example.shop` | Name of the made-up shop | yes | up to 40 characters |
@@ -2005,29 +2004,20 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
 | `buttons` | Buttons | no | 0 to 2 items |
 | `buttons[].action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 
-**Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); a video starts only when the visitor presses Play.
+**Motion:** No entrance motion. The section's one moment is its before-and-after picture, played once in view (STYLE-GUIDE §9.4); the film is the one thing that plays by itself, once and without sound, with Pause.
 
 **Example:**
 
 ```json
 {
   "heading": "A heading about the demo",
-  "videos": [
-    {
-      "which": "phone",
-      "videoLabel": "Video: editing a page on a phone",
-      "posterAlt": "What the picture before Play shows"
-    },
-    {
-      "which": "computer",
-      "videoLabel": "Video: editing a page on a computer",
-      "posterAlt": "What the picture before Play shows"
-    }
-  ],
-  "rowLabel": "The editing demo videos",
-  "stillAlt": "{video}, beat {n} of {total}: {words}",
-  "typedLabel": "Typed: {typed}",
-  "line": "One line under both videos.",
+  "filmLabel": "The film's name",
+  "posterAlt": "What the picture before the film shows",
+  "playLabel": "Play",
+  "pauseLabel": "Pause",
+  "againLabel": "Play again",
+  "soundLabel": "Sound on",
+  "line": "One line under the film.",
   "tryHeading": "Try it yourself:",
   "steps": [
     {
@@ -2049,7 +2039,7 @@ A heading, two short videos of the try-it demo (one on a phone, one on a compute
       }
     }
   ],
-  "readLabel": "Read what happens",
+  "readLabel": "Read what the film shows",
   "example": {
     "ariaLabel": "A made-up shop's website before and after one change. Before: Open Saturday 8 to 12. The owner says: Change Saturday to 9 to 2. The change is checked for accessibility and security. After, live: Open Saturday 9 to 2.",
     "shop": "Corner Loaf",

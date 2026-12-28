@@ -802,7 +802,7 @@
     .hl-try-ex {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 21rem;
-      grid-template-areas: "head head" "vids vids" "text pic";
+      grid-template-areas: "head head" "film film" "text pic";
       column-gap: 40px;
     }
 
@@ -810,8 +810,8 @@
       grid-area: head;
     }
 
-    .hl-try-ex > .hl-try-vids {
-      grid-area: vids;
+    .hl-try-ex > .hl-try-film {
+      grid-area: film;
       min-width: 0;
     }
 

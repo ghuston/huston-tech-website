@@ -14,3 +14,4 @@ export const CatalogFilters = dynamic(() => import("@/blocks/library/catalog/Cat
 export const VideoFacade = dynamic(() => import("@/blocks/library/video/VideoFacade").then((m) => m.VideoFacade));
 export const TryToy = dynamic(() => import("./TryToy").then((m) => m.TryToy));
 export const AudioFacade = dynamic(() => import("@/blocks/library/episode-list/AudioFacade").then((m) => m.AudioFacade));
+export const FilmPlayer = dynamic(() => import("@/site-blocks/try-showcase/FilmPlayer").then((m) => m.FilmPlayer));

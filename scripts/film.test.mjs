@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { camera } from "./film/camera.mjs";
-import { BEATS, BREATHS, CHANGES, SAID, SHOTS, TAPS, WORDS, words } from "./film/timeline.mjs";
+import { BEATS, BREATHS, CHANGES, CLOSE, SAID, SHOTS, TAPS, WORDS, words } from "./film/timeline.mjs";
 
 const kept = JSON.parse(readFileSync(new URL("./film/kept.json", import.meta.url), "utf8"));
 const corpus = JSON.parse(readFileSync(new URL("../tests/asks/corpus.json", import.meta.url), "utf8"));
@@ -36,4 +36,13 @@ test("at most six big words are up at a time", () => {
     const up = WORDS.filter((entry) => beat >= entry.from && beat < entry.to).flatMap((entry) => entry.lines.join(" ").split(" "));
     assert.ok(up.length <= 6, `beat ${beat}: ${up.join(" ")}`);
   }
+});
+
+test("the page's text version has the film's words, in the film's order", () => {
+  const { moments } = JSON.parse(readFileSync(new URL("../src/content/showcase-film.json", import.meta.url), "utf8"));
+  const said = (list) => list.map((entry) => entry.lines.join(" ")).join(" ");
+  const { price, then: [first, answer], hosting } = CLOSE.words;
+  const big = [...new Set(WORDS.map(({ from }) => from))].filter((from) => from > 2).map((from) => said(WORDS.filter((entry) => entry.from === from)));
+  assert.deepEqual(moments.map((moment) => moment.words), [said(WORDS.filter(({ from }) => from <= 2)), `“${SAID}”`, ...big, [...price, first, ...answer, hosting].join(" ")]);
+  assert.ok(moments.some(({ shows }) => shows.includes(kept.catering.ask)));
 });
