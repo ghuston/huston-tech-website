@@ -16,6 +16,7 @@ import { getPage, getPages } from "@/lib/pages";
 import { pageMetadata } from "@/lib/metadata";
 import { staticParams, targetFor } from "@/lib/path-target";
 import type { Target } from "@/lib/path-target";
+import { searchWords } from "@/lib/search-words";
 
 type Props = { params: Promise<{ path: string[] }> };
 
@@ -36,8 +37,6 @@ function resolveAddress(path: string[]): Target | undefined {
   return targetFor(path, { thanksPath: THANKS_PATH, catalogPagePath: getCatalog().pagePath });
 }
 
-const cut = (text: string, max: number): string => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const target = resolveAddress((await params).path);
   if (target === undefined) return {};
@@ -50,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getItem("catalog", target.slug);
   if (!item) return {};
   const view = itemView(item);
-  return pageMetadata({ title: view.name, description: cut(view.description, 170), path: itemPathFor(target.pagePath, view.slug), noindex: view.draft });
+  return pageMetadata({ title: view.name, description: searchWords(view.description, 170), path: itemPathFor(target.pagePath, view.slug), noindex: view.draft });
 }
 
 /** The structured data a page carries besides its blocks: the Person on /about (the Organization is on Home). */

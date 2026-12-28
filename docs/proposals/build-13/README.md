@@ -26,7 +26,6 @@ For `ci.yml`, first add the variable: on GitHub, Settings, Secrets and variables
 
 ```bash
 cp docs/proposals/build-13/busy-owner.yml.proposed .github/workflows/busy-owner.yml
-cp docs/proposals/build-13/ci.yml.proposed .github/workflows/ci.yml
 ```
 
 `ci.yml.proposed` is this site's own `ci.yml` (six shards) of 27 December 2026 with the template's three changes: the two changed

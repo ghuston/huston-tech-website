@@ -91,6 +91,8 @@ export function allowed(): PlayerOptions["allow"] {
     fixedMenu: siteConfig.fixedMenu === true,
     // This site only: the fonts file the editor writes is the one check:config expects (brand-files-site.test.ts).
     preloadAccentFont: siteConfig.preloadAccentFont === true,
+    bookingLink: IS_TEMPLATE || (Boolean(siteConfig.contact.schedulerUrl) && String(siteConfig.contact.schedulerUrl) !== "none"),
+    tryIt: IS_TEMPLATE || editMode.tryIt.enabled,
   };
 }
 

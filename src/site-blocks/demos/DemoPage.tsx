@@ -34,11 +34,12 @@ export function DemoPage({ page }: { page: PageData & { demo: { id: string } } }
     endedWord: chrome.endedWord,
     itemsOf: () => [],
     headingOf: (block, def) => regionHeading(block, def, {}),
-  }).map((slot) => ({ slot, def: definitions.get(page.blocks["gone" in slot ? slot.gone.fileIndex : slot.shown.fileIndex].type) }));
+  }).map((slot) => ({ slot, def: definitions.get(page.blocks["place" in slot ? slot.place.fileIndex : "gone" in slot ? slot.gone.fileIndex : slot.shown.fileIndex].type) }));
   const region = (name: "top" | "main" | "bottom") => slots.flatMap(({ slot, def }) => (def?.placement.demo === name ? [slot] : []));
   const opening = region("main").flatMap((slot) => ("shown" in slot ? [slot.shown] : []))[0];
   const [ribbon, ...top] = region("top");
   const view = (slot: (typeof slots)[number]["slot"]) => {
+    if ("place" in slot) return <div key={`place-${slot.place.fileIndex}`} id={slot.place.anchor} className="scroll-mt-24" />;
     if ("gone" in slot) return <div key={`gone-${slot.gone.fileIndex}`} {...goneMark(slot.gone.fileIndex, slot.gone.name, slot.gone.ended)} />;
     const { block, fileIndex, index, previous, repeats } = slot.shown;
     return <BlockView key={fileIndex} block={block} index={index} fileIndex={fileIndex} previous={previous} repeats={repeats} primary={opening?.fileIndex === fileIndex} items={[]} business={own.business} marked />;

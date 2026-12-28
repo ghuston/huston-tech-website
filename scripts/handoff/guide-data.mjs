@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { resolveFacts, speakerFor } from "../../src/handoff/facts.ts";
+import { plainText } from "../../src/lib/marks.ts";
 
 const PLACEHOLDER = /\[\[[^\]]*\]\]/;
 const readJson = (file, fallback = null) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : fallback);
@@ -21,10 +22,10 @@ export function pageName(file) {
 export function homeHeadline(home) {
   const blocks = Array.isArray(home?.blocks) ? home.blocks : [];
   for (const block of blocks) {
-    const title = clean(block?.content?.title);
+    const title = plainText(clean(block?.content?.title)).trim();
     if (title !== "") return title;
     // A site's own home hero may write its headline as two lines (line1, line2) instead of one title.
-    const lines = [block?.content?.line1, block?.content?.line2].map(clean).filter((line) => line !== "").join(" ");
+    const lines = plainText([block?.content?.line1, block?.content?.line2].map(clean).filter((line) => line !== "").join(" ")).trim();
     if (lines !== "") return lines;
   }
   return "";
