@@ -391,8 +391,8 @@ export function buildContext(input: ContextInput): BuiltContext {
   });
 
   const tags: [string, string][] = [
-    ["today", safe({ date: site.today, weekday: weekdayName(site.today) })],
-    ["calendar", safe(calendar(site.today))],
+    // A sample site has no day off to set, so it is told no date.
+    ...(site.sample ? [] : ([["today", safe({ date: site.today, weekday: weekdayName(site.today) })], ["calendar", safe(calendar(site.today))]] as [string, string][])),
     [input.plan === undefined ? "page" : "site_outline", pagesJson],
     ["items", docsJson],
     ["site", safe(siteJson)],

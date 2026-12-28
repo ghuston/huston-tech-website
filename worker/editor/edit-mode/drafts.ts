@@ -4661,15 +4661,17 @@ function build(deps: DraftDeps): Built {
         const [snapshot, draft, uploads] = await Promise.all([deps.readSite(), load(owner), deps.uploadList()]);
         // A sample site stands alone: its page is all an ask there is given, and no ask elsewhere is given it.
         const sample = page !== undefined && isSampleSite(snapshot.pages.get(page));
+        // With no page named (the busy owner reads every page), nothing is left out.
+        const reach = (path: string): boolean => page === undefined || (sample ? path === page : !isSampleSite(snapshot.pages.get(path)));
         const listed = listPages(snapshot.pages.values());
         const pages = [
-          ...listed.filter((entry) => (sample ? entry.path === page : !isSampleSite(snapshot.pages.get(entry.path)))).map((entry) => outlinePage(snapshot, draft, entry.path, entry.name, false)),
+          ...listed.filter((entry) => reach(entry.path)).map((entry) => outlinePage(snapshot, draft, entry.path, entry.name, false)),
           ...(sample ? [] : Object.entries(draft.pages).map(([path, info]) => outlinePage(snapshot, draft, path, info.name, true))),
         ];
         const whole = outlineSite(snapshot, draft);
         const site: OutlineSite = sample
           ? { linkTo: { spots: whole.linkTo.spots.filter((spot) => spot.page === page), files: [], booking: false, demo: false }, menu: null, brand: null, notice: { text: "", endsOn: null }, business: {}, showsHours: false, today: whole.today, sample: true }
-          : { ...whole, linkTo: { ...whole.linkTo, spots: whole.linkTo.spots.filter((spot) => !isSampleSite(snapshot.pages.get(spot.page))) }, morePlaces: listed.filter((entry) => isSampleSite(snapshot.pages.get(entry.path))).map(({ path, name }) => ({ path, name })) };
+          : { ...whole, linkTo: { ...whole.linkTo, spots: whole.linkTo.spots.filter((spot) => reach(spot.page)) }, morePlaces: listed.filter((entry) => !reach(entry.path)).map(({ path, name }) => ({ path, name })) };
         return { text: "The site's outline.", data: { room: Math.max(0, MAX_OPERATIONS - operationsFor(draft, firstMenuOrder(snapshot), (target) => rootOf(snapshot, target)).length), pages, draftEdits: draft.edits, uploads: withUsage(uploads, snapshot, draft), docs: sample ? [] : outlineDocs(snapshot, draft), site } };
       }, null),
     nudgeSite: (owner) =>
