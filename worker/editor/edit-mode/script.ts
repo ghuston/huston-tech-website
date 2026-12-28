@@ -341,9 +341,10 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var e = edits[hp] || pubs[hp];
     var value = e ? (showBefore ? e.before : e.value) : slot.hrefOrig;
     if (typeof value !== "string" || value === "") return;
-    /* Only a page of the site or an https:// address is put on the page (the original link stays otherwise); an outside one opens apart. */
+    /* Only a page of the site, an https:// address, a phone number or an email address is put on the page (the original link stays otherwise); an outside one opens apart. */
     var outside = /^https:\/\//i.test(value);
-    if (value !== slot.hrefOrig && !outside && !/^\/(?!\/)/.test(value)) return;
+    /* A call or an email, which **Where it goes** offers for the business's own number and address, is one too. */
+    if (value !== slot.hrefOrig && !outside && !/^\/(?!\/)/.test(value) && !/^(tel|mailto):/i.test(value)) return;
     a.setAttribute("href", value);
     if (outside) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
     else if (!/^https?:\/\//i.test(slot.hrefOrig)) { a.removeAttribute("target"); a.removeAttribute("rel"); }
