@@ -172,7 +172,7 @@ test("Your menu with no room left at the top says so under the page it was about
   test.skip(SITE.fixedMenu, "this site's menu is code");
   const touch = isTouch(testInfo);
   // The site's own pages at the top, filled up to the limit, and one page more that is in no menu.
-  const atTop = Object.values(pageFiles()).map((text) => JSON.parse(text) as { status: string; menu?: { places?: string[] } }).filter((file) => file.status === "live" && file.menu && (file.menu.places ?? ["header"]).includes("header")).length;
+  const atTop = Object.entries(pageFiles()).filter(([path]) => path.startsWith("src/content/pages/")).map(([, text]) => JSON.parse(text) as { status: string; menu?: { places?: string[] } }).filter((file) => file.status === "live" && file.menu && (file.menu.places ?? ["header"]).includes("header")).length;
   const names = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"].slice(0, MAX_HEADER_LINKS - atTop);
   const file = (name: string, order: number | null): [string, string] => [`src/content/pages/${name.toLowerCase()}.json`, `${JSON.stringify({ path: `/${name.toLowerCase()}`, title: `${name} page`, description: `The ${name} page says a fair amount about itself, so this description is long enough.`, status: "live", ...(order === null ? {} : { menu: { label: name, order, places: ["header"] } }), blocks: [{ type: "hero", content: { title: name } }] }, null, 2)}\n`];
   await openOwnerDemo(page, browserName, ["faq"], { files: Object.fromEntries([...names.map((name, at) => file(name, 900 + at * 10)), file("Zulu", null)]) });
