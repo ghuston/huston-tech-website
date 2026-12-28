@@ -114,7 +114,8 @@ function listFiles(dir) {
   return entries.flatMap((entry) => {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) return listFiles(full);
-    return /\.(ts|tsx|md|mdx|json)$/.test(entry) ? [full] : [];
+    // A test file is code that ships nowhere: its fixtures may hold double brackets.
+    return /\.(ts|tsx|md|mdx|json)$/.test(entry) && !/\.test\.tsx?$/.test(entry) ? [full] : [];
   });
 }
 
