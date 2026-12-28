@@ -2,14 +2,17 @@
  * The stage: `frame(index, cut)` draws one frame of the film and settles when its pictures are in. A pure function of the frame and the cut: nothing
  * runs by itself, nothing is kept from the frame before. The story is timeline.mjs, the framing camera.mjs, the pictures and taps the takes' logs.
  */
-import { BREATHS, CLOSE, CUTS, FPS, SAID, SHOTS, TAPS, WORDS, at, saidAt, words } from "/film/timeline.mjs";
-import { STRIPS, camera, look, soft } from "/film/camera.mjs";
+import { BREATHS, CLOSE, CUTS, FPS, LIVE, SAID, SHOTS, STRIPS, TAPS, WORDS, at, saidAt, words } from "/film/timeline.mjs";
+import { camera, look, soft } from "/film/camera.mjs";
 
 const $ = (id) => document.getElementById(id);
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const out = (value) => 1 - (1 - clamp(value)) ** 4;
 const mix = (a, b, by) => a + (b - a) * by;
 const px = (value) => `${value.toFixed(2)}px`;
+/** The tone of a word not yet said, and where the words of the tall cut end (they start under its top 8%). */
+const LOW = 0.6;
+const WORDS_END = 520;
 
 const logs = await (await fetch("/takes.json")).json();
 const make = (parent, name, text = "") => {
@@ -39,35 +42,33 @@ function bigWords(t, cut, dark) {
   const lines = now.flatMap((entry) => ((!tall && entry.wide) || entry.lines).map((text) => ({ text, entry })));
   const said = t >= at(5) - 1e-6 && t < at(16) - 1e-6;
   if (said) {
-    // Every word has its place from the start, so nothing moves while it is said. The tall cut shows one breath at a time, the wide cut the whole sentence.
+    // A phrase is there whole, in a low tone, before it is said: every word has its place and nothing moves. The tall cut shows one at a time, the wide cut all three.
     const list = words(SAID).map((word, step) => ({ word: `${step ? "" : "“"}${word.replace(/^'/, "‘").replaceAll("'", "’")}`, at: at(saidAt(step)) }));
     list[list.length - 1].word += "”";
     let shown = list;
     if (tall) {
       const starts = BREATHS.map((_, step) => BREATHS.slice(0, step).reduce((sum, count) => sum + count, 0));
-      const now = starts.findLastIndex((first) => t >= list[first].at);
-      if (now < 0) return;
+      const now = Math.max(0, starts.findLastIndex((first) => t >= list[first].at - 1e-6));
       shown = list.slice(starts[now], starts[now] + BREATHS[now]);
     }
-    const size = tall ? 122 : 96;
     const box = make(layer, "line");
-    place(box, { left: px(tall ? 60 : 110), width: px(tall ? 980 : 880), whiteSpace: "normal", fontSize: px(size), lineHeight: 1.05 });
+    place(box, { left: px(tall ? 60 : 100), width: px(tall ? 980 : 830), whiteSpace: "normal", fontSize: px(tall ? 112 : 94), lineHeight: 1.08 });
     for (const { word, at: when } of shown) {
       const span = document.createElement("span");
       span.textContent = `${word} `;
-      span.style.opacity = t >= when - 1e-6 ? mix(0.35, 1, out((t - when) / 0.12)) : 0;
+      span.style.opacity = t >= when - 1e-6 ? mix(LOW, 1, out((t - when + 0.03) / 0.12)) : LOW;
       box.append(span);
     }
-    box.style.top = px(tall ? 440 - box.offsetHeight : (height - box.offsetHeight) / 2);
+    box.style.top = px(tall ? WORDS_END - box.offsetHeight : (height - box.offsetHeight) / 2);
     return;
   }
   const alone = lines.length === 1;
   const size = (line) => (line.entry.size?.[cut] ?? (tall ? (alone ? 160 : 136) : alone ? 190 : 122)) * (line.entry.accent ? 1.06 : 1);
   if (hook) {
     // The hook stands alone until the phone has risen: both of its lines keep their places from the first.
-    const all = [{ text: "Say it.", size: tall ? 200 : 200 }, { text: "Your website", size: tall ? 146 : 150, accent: true }, { text: "changes.", size: tall ? 146 : 150, accent: true }];
-    const total = 470;
-    let top = tall ? 44 : (height - total) / 2;
+    const all = [{ text: "Say it.", size: tall ? 172 : 210 }, { text: "Your website", size: tall ? 126 : 160, accent: true }, { text: "changes.", size: tall ? 126 : 160, accent: true }];
+    const total = 498;
+    let top = tall ? 158 : (height - total) / 2;
     all.forEach((line, step) => {
       const from = step === 0 ? 1 : 2;
       if (t >= at(from) - 1e-6) {
@@ -81,11 +82,11 @@ function bigWords(t, cut, dark) {
   }
   const sizes = lines.map(size);
   const total = sizes.reduce((sum, value) => sum + value * 1.04, 0);
-  let top = tall ? 430 - total - (alone ? 60 : 0) : (height - total) / 2;
+  let top = tall ? WORDS_END - total - (alone ? 50 : 0) : (height - total) / 2;
   lines.forEach((line, step) => {
     const node = make(layer, `line${line.entry.accent ? " accent" : ""}`, line.text);
     const down = arrive(node, t - at(line.entry.from) - (line.entry.steps ? at(line.entry.steps[step]) : 0), 44);
-    place(node, { left: px(tall ? 60 : line.entry.from >= 36 ? 90 : 120), top: px(top + down), fontSize: px(sizes[step]) });
+    place(node, { left: px(tall ? 60 : line.entry.from >= 36 ? 56 : 110), top: px(top + down), fontSize: px(sizes[step]) });
     top += sizes[step] * 1.04;
   });
 }
@@ -128,6 +129,8 @@ async function picture(t, cut) {
   const node = make(layer, "picture");
   const scale = w / vw;
   place(node, { left: px(cx - w / 2), top: px(top + lift), width: px(w), height: px(h), borderRadius: px(log && !log.touch ? 26 : 46) });
+  if (shot.arrives) node.style.transform = `scale(${mix(1.035, 1, out((beat - shot.from) / 0.7))})`;
+  if (shot.open && log) return opening(node, shot, log, beat, scale);
   const index = log ? Math.max(0, Math.min(log.frames - 1, Math.round((t - at(log.from)) * FPS))) : 0;
   await show(node, log, log ? `${shot.take}/${String(index).padStart(5, "0")}.jpg` : shot.take, log ? { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) } : {});
   if (!log) return;
@@ -155,10 +158,10 @@ async function picture(t, cut) {
   else if (!next) by = soft((beat - last.beat - 0.45) / 0.8);
   else if (next.beat - last.beat > 3) {
     // A long wait between two taps: the hand leaves the picture and comes back.
-    if (beat < next.beat - 1.3) [to, by] = [rest, soft((beat - last.beat - 0.4) / 0.8)];
+    if (beat < next.beat - 1.3) [to, by] = [rest, soft((beat - last.beat - 0.25) / 0.55)];
     else [from, by] = [rest, soft((beat - next.beat + 1.15) / 1)];
   } else {
-    const gone = Math.max(last.beat + 0.25, next.beat - 1.2);
+    const gone = Math.max(last.beat + 0.2, next.beat - 1.2);
     by = soft((beat - gone) / (next.beat - 0.1 - gone));
   }
   const x = mix(from[0], to[0], by);
@@ -166,27 +169,47 @@ async function picture(t, cut) {
   const near = mine.find((tap) => Math.abs(beat - tap.beat) < 0.5);
   const press = near ? Math.exp(-(((beat - near.beat - 0.04) / 0.13) ** 2)) : 0;
   const ring = last && beat - last.beat < 0.85 ? (beat - last.beat) / 0.85 : null;
-  hand(log.touch ? "finger" : "arrow", x, y, log.touch ? (tall ? 1.25 : 0.95) : tall ? 1.35 : 1.1, press, ring);
+  hand(log.touch ? "finger" : "arrow", x, y, log.touch ? (tall ? 0.88 : 0.8) : tall ? 1.1 : 0.95, press, ring);
   if (ring !== null) {
     const [rx, ry] = spot(last);
     place($("hand").querySelector(".ring"), { left: px(rx), top: px(ry) });
   }
 }
 
+/** A part of the page opens or closes: two stills of the same screen, the part under it moving down to make room, or up again. */
+async function opening(node, { take, open }, log, beat, scale) {
+  const full = { width: px(log.width * scale), left: 0, top: 0 };
+  const by = open.from ? soft((beat - open.on) / open.long) : 1;
+  const much = open.back ? 1 - by : by;
+  if (much <= 0) return show(node, log, `${take}/${open.from}.jpg`, full);
+  await show(node, log, `${take}/${open.to}.jpg`, full);
+  if (much >= 1) return;
+  const { from, to } = log[open.which];
+  const foot = open.which === "editor" ? log.bars[1] : log.height;
+  const pane = make(node, "pane");
+  place(pane, { left: 0, width: "100%", top: px(from.end * scale), height: px((foot - from.end) * scale) });
+  const lower = make(pane, "pane");
+  place(lower, { left: 0, width: "100%", top: px((to.next - from.next) * much * scale), height: "100%" });
+  await show(lower, log, `${take}/${open.from}.jpg`, { width: px(log.width * scale), left: 0, top: px(-from.end * scale) });
+}
+
 async function strips(layer, beat, t, tall) {
   const log = logs.three;
-  const wide = tall ? 960 : 690;
-  const gap = tall ? 44 : 34;
+  const wide = tall ? 860 : 780;
+  const gap = tall ? 30 : 28;
   const heights = STRIPS.map(({ name }) => (log ? (log.strips[name].height / 390) * wide : 240));
   const total = heights.reduce((sum, value) => sum + value + gap, -gap);
-  let top = tall ? 500 : (1080 - total) / 2;
+  let top = tall ? 575 : (1080 - total) / 2;
+  const live = beat >= LIVE - 1e-6;
+  const settle = live ? Math.exp(-(((beat - LIVE - 0.08) / 0.22) ** 2)) * 0.03 : 0;
   for (const [step, { change, name }] of STRIPS.entries()) {
     const node = make(layer, "picture");
     const by = out((t - at(19) + 0.1 - step * 0.03) / 0.34);
+    const short = log ? ((log.strips[name].short ?? 0) / 390) * wide * (1 - (live ? soft((beat - LIVE) / 0.35) : 0)) : 0;
     const pulse = beat >= change ? Math.exp(-(((beat - change - 0.1) / 0.3) ** 2)) * 0.035 : 0;
-    place(node, { left: px((tall ? 540 : 1420) - wide / 2), top: px(top + (1 - by) * 180), width: px(wide), height: px(heights[step]), borderRadius: "34px", opacity: by, transform: `scale(${1 + pulse})` });
-    if (beat >= change) node.style.outline = `${mix(9, 5, clamp(beat - change))}px solid #6d28d9`;
-    await show(node, log, log ? `three/${name}-${beat >= change - 1e-6 ? "after" : "before"}.jpg` : name, { width: "100%", left: 0, top: 0 });
+    place(node, { left: px((tall ? 540 : 1430) - wide / 2), top: px(top + (1 - by) * 180), width: px(wide), height: px(heights[step] - short), borderRadius: "34px", opacity: by, transform: `scale(${1 + (live ? settle : pulse)})` });
+    if (beat >= change && !live) node.style.outline = `${mix(9, 5, clamp(beat - change))}px solid #6d28d9`;
+    await show(node, log, log ? `three/${name}-${live ? "live" : beat >= change - 1e-6 ? "after" : "before"}.jpg` : name, { width: "100%", left: 0, top: 0 });
     top += heights[step] + gap;
   }
 }
@@ -201,17 +224,19 @@ function theClose(t, cut) {
   const mark = (w, middle, by, from = 0.94) => place(logo, { width: px(w), height: px((w * 932) / 824), left: px((width - w) / 2), top: px(middle - (w * 932) / 824 / 2), opacity: by, transform: `scale(${mix(from, 1, by)})` });
   if (t < at(1) - 1e-6) return mark(tall ? 560 : 440, height / 2, out((t + 0.12) / 0.3));
   if (t < at(CLOSE.price) - 1e-6) return;
-  const set = tall
-    ? { price: [128, 170], then: [84, 520], hosting: [52, 745], logo: [330, 1100], button: [60, 1370, 700, 140] }
-    : { price: [156, 120], then: [78, 312], hosting: [46, 424], logo: [240, 655], button: [42, 850, 500, 100] };
-  const lines = [...(tall ? CLOSE.words.price : [CLOSE.words.price.join(" ")]).map((text, step) => [text, set.price, step, CLOSE.price]), ...(tall ? CLOSE.words.then : [CLOSE.words.then.join(" ")]).map((text, step) => [text, set.then, step, CLOSE.then]), [CLOSE.words.hosting, set.hosting, 0, CLOSE.hosting]];
+  const [first, answer] = CLOSE.words.then;
+  // Each line: its words, its size, its top, the beat it comes on, and whether it is the serif's. The groups stand in the middle of the frame.
+  const lines = tall
+    ? [[CLOSE.words.price[0], 128, 300, CLOSE.price], [CLOSE.words.price[1], 128, 434, CLOSE.price], [first, 84, 622, CLOSE.then], [answer[0], 128, 718, CLOSE.then, true], [answer[1], 128, 834, CLOSE.then, true], [CLOSE.words.hosting, 78, 986, CLOSE.hosting]]
+    : [[CLOSE.words.price.join(" "), 143, 78, CLOSE.price], [first, 74, 256, CLOSE.then], [answer.join(" "), 112, 344, CLOSE.then, true], [CLOSE.words.hosting, 66, 488, CLOSE.hosting]];
+  const set = tall ? { logo: [300, 1280], button: [60, 1500, 700, 140] } : { logo: [196, 702], button: [42, 878, 500, 100] };
   // The words stand in the middle until the breath before the last chord, then make room for the logo.
-  const low = (1 - soft((t - at(CLOSE.logo - 1)) / at(0.95))) * (tall ? 330 : 225);
-  for (const [text, [size, top], step, from] of lines) {
+  const low = (1 - soft((t - at(CLOSE.logo - 1)) / at(0.95))) * (tall ? 290 : 226);
+  for (const [text, size, top, from, serif] of lines) {
     if (t < at(from) - 1e-6) continue;
-    const node = make(layer, "line center", text);
+    const node = make(layer, `line center${serif ? " accent" : ""}`, text);
     const down = arrive(node, t - at(from), 40);
-    place(node, { fontSize: px(size), top: px(top + step * size * 1.06 + down + low), color: "var(--paper)", transform: "translateX(-50%)", fontWeight: from === CLOSE.price ? 650 : 500 });
+    place(node, { fontSize: px(size), top: px(top + down + low), color: "var(--paper)", transform: "translateX(-50%)", ...(serif ? {} : { fontWeight: from === CLOSE.price ? 650 : 500 }) });
   }
   if (t < at(CLOSE.logo) - 1e-6) return;
   const by = out((t - at(CLOSE.logo) + 0.04) / 0.32);
@@ -226,7 +251,7 @@ window.frame = async (index, cut) => {
   const t = index / FPS;
   const shot = SHOTS.findLast((entry) => t >= at(entry.from) - 0.5 / FPS);
   // A frame belongs to the beat it is nearest to, so that a cut is never a frame late.
-  const snapped = [...SHOTS.map((entry) => entry.from), ...TAPS.map((tap) => tap.beat), ...WORDS.map((entry) => entry.from), ...STRIPS.map((strip) => strip.change), CLOSE.then, CLOSE.hosting, CLOSE.logo].map(at).find((when) => Math.abs(when - t) <= 0.5 / FPS);
+  const snapped = [...SHOTS.map((entry) => entry.from), ...TAPS.map((tap) => tap.beat), ...WORDS.map((entry) => entry.from), ...STRIPS.map((strip) => strip.change), LIVE, CLOSE.then, CLOSE.hosting, CLOSE.logo].map(at).find((when) => Math.abs(when - t) <= 0.5 / FPS);
   const time = snapped ?? t;
   $("ground").className = shot.ground;
   bigWords(time, cut, shot.ground === "green");

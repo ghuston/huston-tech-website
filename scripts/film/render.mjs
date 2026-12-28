@@ -18,7 +18,7 @@ export const OUT = process.env.FILM_OUT ?? join(root, "out-film");
 export const CHROME = process.env.FILM_CHROME ?? process.env.SHOWCASE_CHROME ?? "/opt/pw-browsers/chromium";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
 const FONTS = { "display-outfit.woff2": "src/brand/edit-fonts/display-outfit.woff2", "accent-newsreader.woff2": "src/brand/font-files/accent-newsreader-latin.woff2" };
-const TAKES = ["say", "three", "tap", "swap", "yes", "ask", "live", "undo", "undone"];
+const TAKES = ["say", "three", "tap", "swap", "yes", "ask", "section", "publish", "undo", "section-slim", "publish-slim", "undo-slim"];
 
 /** The stage's own server: its page, the timeline, the site's fonts and logo, and the takes. */
 export async function serveStage() {
@@ -73,7 +73,7 @@ async function film(cut, music, small, out) {
   const { width, height } = CUTS[cut];
   const size = small ? (cut === "wide" ? "1280:720" : "720:1280") : `${width}:${height}`;
   const file = join(out, `film-${cut}${small ? "-small" : ""}.mp4`);
-  const join264 = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", music, "-vf", `scale=${size}:flags=lanczos,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", small ? "24" : "20", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const join264 = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", music, "-vf", `scale=${size}:flags=lanczos,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", small ? "25" : "22", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const closed = new Promise((done, fail) => join264.on("close", (code) => (code ? fail(new Error(`ffmpeg ended with ${code}`)) : done())));
   for (let index = 0; index < FRAMES; index += 1) {
     await page.evaluate(([at, name]) => window.frame(at, name), [index, cut]);

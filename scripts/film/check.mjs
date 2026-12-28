@@ -2,14 +2,15 @@
  * Checks a rendered film by numbers: `node scripts/film/check.mjs <film.mp4> <wide|tall>`. Every cut of the timeline is looked for in the picture (the
  * frame that differs most from the one before it, or, where a take scrolls into the cut, the one where the words change) and every beat in the sound (where the loudness jumps), and both are held against the beat they
  * belong to. Prints one line a cut, the taps with the change that follows each, the loudness, and exits 1 if a cut is off its beat
- * or a tap is out of the picture (by the takes' logs and camera.mjs).
+ * or a tap is out of the picture (by the takes' logs and camera.mjs), or a word is too small, too pale or where a phone's own bars are (measure.mjs).
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { camera, look } from "./camera.mjs";
 import { OUT } from "./render.mjs";
-import { BEATS, CHANGES, CUTS, FPS, SHOTS, TAPS, at } from "./timeline.mjs";
+import { measure } from "./measure.mjs";
+import { CHANGES, CLOSE, CUTS, FPS, SHOTS, TAPS, at } from "./timeline.mjs";
 
 const [, , file, cut] = process.argv;
 if (!CUTS[cut]) throw new Error("Name the cut: wide or tall.");
@@ -51,8 +52,8 @@ for (const { from, name } of SHOTS.slice(1).filter((shot) => !shot.soft)) {
 // Every tap is in the picture, and in the tall cut above the part a phone's own buttons cover.
 const floor = cut === "tall" ? 1690 : CUTS.wide.height - 30;
 for (const { beat, take, what } of TAPS) {
-  const file = join(OUT, "takes", take, "log.json");
-  const shot = camera(cut).find((entry) => entry.take === take && beat >= entry.from && beat < entry.to);
+  const shot = camera(cut).find((entry) => (entry.as ?? entry.take) === take && beat >= entry.from && beat < entry.to);
+  const file = join(OUT, "takes", shot?.take ?? take, "log.json");
   const place = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).taps.find((entry) => entry.beat === beat) : null;
   if (!shot || !place) {
     bad += 1;
@@ -81,8 +82,8 @@ for (let i = 0; i + hop * 2 <= sound.length / 2; i += hop) {
   level.push(Math.log(1 + Math.sqrt(sum / hop)));
 }
 const offs = [];
-for (let beat = 1; beat < BEATS - 8; beat += 1) {
-  if (beat === 63) continue;
+for (let beat = 1; beat <= CLOSE.logo; beat += 1) {
+  if (beat === CLOSE.logo - 1) continue; // the breath
   const middle = Math.round(at(beat) * 200);
   let best = middle;
   for (let i = middle - 12; i <= middle + 12; i += 1) if ((level[i + 1] ?? 0) - level[i - 1] > (level[best + 1] ?? 0) - level[best - 1]) best = i;
@@ -93,7 +94,11 @@ console.log(`sound: ${offs.length} beats, middle distance to the nearest rise ${
 const heard = spawnSync("ffmpeg", ["-hide_banner", "-i", file, "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" }).stderr;
 const summary = heard.slice(heard.lastIndexOf("Summary"));
 console.log(`loudness ${/I:\s+(\S+) LUFS/.exec(summary)[1]} LUFS, true peak ${/Peak:\s+(\S+) dBFS/.exec(summary)[1]} dBTP`);
+const read = await measure(cut);
+bad += read.bad;
+console.log(read.lines.join("\n"));
+console.log(`${(statSync(file).size / 1e6).toFixed(2)} MB`);
 if (bad) {
-  console.error(`${bad} cuts are off their beat, or taps out of the picture.`);
+  console.error(`${bad} of these are wrong: a cut off its beat, a tap out of the picture, or words marked above.`);
   process.exitCode = 1;
 }

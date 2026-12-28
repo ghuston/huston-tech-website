@@ -29,12 +29,12 @@ export const TAPS = [
   { beat: 25, take: "tap", what: "the headline" },
   { beat: 29, take: "swap", what: "the photo" },
   { beat: 30, take: "swap", what: "Choose a photo" },
+  { beat: 31, take: "swap", what: "Close" },
   { beat: 33, take: "yes", what: "Yes, closed" },
   { beat: 37, take: "ask", what: "the ask box" },
   { beat: 42, take: "ask", what: "Ask AI" },
-  { beat: 46, take: "ask", what: "Done, on what changed" },
-  { beat: 48, take: "ask", what: "Publish" },
-  { beat: 50, take: "ask", what: "Publish, on Ready to publish" },
+  { beat: 48, take: "publish", what: "Publish" },
+  { beat: 50, take: "publish", what: "Publish, on Ready to publish" },
   { beat: 53.5, take: "undo", what: "Undo last change" },
   { beat: 54.5, take: "undo", what: "Publish, on Ready to publish" },
 ];
@@ -45,13 +45,22 @@ export const CHANGES = [
   { beat: 20, after: 18, what: "The closing time" },
   { beat: 21, after: 18, what: "The announcement" },
   { beat: 22, after: 18, what: "The new button" },
-  { beat: 26, after: 25, what: "The headline, as it is typed" },
-  { beat: 31, after: 30, what: "The photo" },
+  { beat: 23, after: 18, what: "All three as a visitor sees them" },
+  { beat: 25.8, after: 25, what: "The headline, as it is typed" },
+  { beat: 30.5, after: 30, what: "The photo" },
   { beat: 34, after: 33, what: "New Year's Day is closed" },
-  { beat: 44, after: 42, what: "The new section" },
-  { beat: 51, after: 50, what: "Going live" },
-  { beat: 55, after: 54.5, what: "The section is gone again (the five minutes are cut out)" },
+  { beat: 44, after: 42, what: "The new section opens" },
+  { beat: 51, after: 50, what: "The visitor's page, with the section (the minutes are cut out)" },
+  { beat: 55, after: 54.5, what: "The visitor's page, the section closing (the minutes are cut out)" },
 ];
+
+/** The beats the three strips and the new section change on; `live` is when the strips become a visitor's page. */
+export const STRIPS = [
+  { change: 20, name: "hours" },
+  { change: 21, name: "notice" },
+  { change: 22, name: "button" },
+];
+export const LIVE = 23;
 
 /** The cuts: every beat where one picture gives way to another. `soft`: only the words change, the picture runs on. */
 export const SHOTS = [
@@ -63,32 +72,30 @@ export const SHOTS = [
   { from: 24, name: "tap", ground: "green" },
   { from: 28, name: "swap", ground: "paper" },
   { from: 32, name: "yes", ground: "green" },
-  { from: 36, name: "computer", ground: "paper" },
-  { from: 38, name: "ask", ground: "paper" },
+  { from: 36, name: "ask", ground: "paper" },
   { from: 43, name: "section", ground: "paper" },
-  { from: 47, name: "publish", ground: "paper" },
-  { from: 51, name: "going", ground: "paper" },
-  { from: 52, name: "live", ground: "paper" },
+  { from: 47, name: "publish", ground: "paper", soft: true },
+  { from: 51, name: "live", ground: "paper" },
   { from: 53, name: "undo", ground: "paper" },
   { from: 55, name: "undone", ground: "paper" },
   { from: 56, name: "close", ground: "green" },
 ];
 
-/** The big words. `accent` is the one line in the serif; `wide` is how they break in the wide cut, where they stand beside a computer. */
+/** The big words. `accent` is a line in the serif: one here, and its answer in the close. `wide` is how they break in the wide cut, where they stand beside a computer. */
 export const WORDS = [
   { from: 1, to: 5, lines: ["Say it."] },
-  { from: 2, to: 5, lines: ["Your website", "changes."], accent: true, slot: 1 },
+  { from: 2, to: 5, lines: ["Your website", "changes."], accent: true },
   { from: 16, to: 19, lines: ["It checks", "with you."] },
   { from: 19, to: 24, lines: ["One sentence.", "Three changes."] },
   { from: 24, to: 28, lines: ["Tap it."] },
   { from: 28, to: 32, lines: ["Swap it."] },
-  { from: 32, to: 36, lines: ["It even asks."], size: { wide: 142 } },
+  { from: 32, to: 36, lines: ["It even asks."], size: { wide: 136 } },
   { from: 36, to: 44, lines: ["Ask for more."], wide: ["Ask for", "more."] },
   { from: 44, to: 47, lines: ["A whole", "new section."], wide: ["A whole", "new", "section."] },
-  { from: 47, to: 50, lines: ["Publish."], size: { wide: 132 } },
-  { from: 50, to: 53, lines: ["Live in", "minutes."] },
-  { from: 53, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."], size: { wide: 100 } },
+  { from: 47, to: 51, lines: ["Publish."], size: { wide: 126 } },
+  { from: 51, to: 53, lines: ["Live in", "minutes."] },
+  { from: 53, to: 56, lines: ["Changed your", "mind? Undo."], wide: ["Changed", "your mind?", "Undo."], size: { wide: 94 } },
 ];
 
-/** The close, line by line; everything is up from `logo` to the end. */
-export const CLOSE = { price: 56, then: 58, hosting: 60, logo: 64, words: { price: ["A custom website", "for $750."], then: ["Then change it as easily", "as sending a text."], hosting: "plus hosting from $17 a month", button: "Try editing this site" } };
+/** The close, line by line; everything is up from `logo` to the end, ten beats. */
+export const CLOSE = { price: 56, then: 58, hosting: 60, logo: 62, words: { price: ["A custom website", "for $750."], then: ["Then change it", ["as easily as", "sending a text."]], hosting: "plus hosting from $17 a month", button: "Try editing this site" } };

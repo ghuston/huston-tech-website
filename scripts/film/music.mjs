@@ -99,25 +99,28 @@ export function compose() {
   };
   const tick = (beat) => add(beat, 0.16, (t) => (Math.sin(TAU * (720 * t + 3 * (1 - Math.exp(-70 * t)))) + 0.4 * Math.sin(TAU * 1460 * t) * Math.exp(-t / 0.012)) * Math.exp(-t / 0.032) * Math.min(1, t / 0.002), { gain: 0.26, send: 0.2 });
 
+  /** The breath: the beat before the last chord, where all of this stops. */
+  const still = CLOSE.logo - 1;
   // The kicks first, because the rest makes room for them.
-  for (let beat = 0; beat < 62; beat += 1) {
+  for (let beat = 0; beat < still; beat += 1) {
     const bar = Math.floor(beat / 4);
-    if (bar === 0 ? beat !== 3 : bar < 6 || bar === 14 ? beat % 2 === 0 : bar < 14 || beat < 61) kick(beat, bar === 0 ? 0.8 : bar < 6 ? 0.75 : bar < 12 ? 1 : 0.8);
+    if (bar === 0 ? beat !== 3 : bar < 6 || bar === 14 ? beat % 2 === 0 : true) kick(beat, bar === 0 ? 0.8 : bar < 6 ? 0.75 : bar < 12 ? 1 : 0.8);
   }
-  for (let bar = 0; bar < 16; bar += 1) {
+  for (let bar = 0; bar * 4 < still; bar += 1) {
     const chord = CHORDS[bar % 4];
     const from = bar * 4;
     const lift = bar >= 6 && bar < 12;
-    const last = bar === 15;
+    const last = bar * 4 + 4 > still;
+    const left = Math.min(4, still - bar * 4);
     const open = lift ? 0.5 + (bar - 6) / 10 : bar < 6 ? bar / 14 : 0.35;
-    pad(from, last ? 3 : 4, lift ? [...chord.notes, chord.notes[0] + 12] : chord.notes, 0.5 + open * 0.6, last ? 1.5 : 0.65 + open * 0.75, open);
+    pad(from, left, lift ? [...chord.notes, chord.notes[0] + 12] : chord.notes, 0.5 + open * 0.6, last ? 1.5 : 0.65 + open * 0.75, open);
     if (bar > 0) {
-      const steps = lift ? [[0, 1.5], [1.5, 1], [2.5, 1.5]] : [[0, 2], [2, last ? 1 : 2]];
+      const steps = lift ? [[0, 1.5], [1.5, 1], [2.5, 1.5]] : [[0, 2], [2, 2]].filter(([step]) => step < left).map(([step, beats]) => [step, Math.min(beats, left - step)]);
       for (const [step, beats] of steps) bass(from + step, chord.bass + (step === 1.5 ? 12 : 0), beats, lift ? 1 : 0.85);
     }
     if (bar > 0) {
       FIGURE.forEach(([note, up], eighth) => {
-        if (last && eighth > 5) return;
+        if (eighth / 2 >= left) return;
         // Under the spoken words the plucks thin out.
         if (bar < 4 && eighth % 2 === 1 && bar !== 3) return;
         pluck(from + eighth / 2, chord.notes[note] + up * 12 + (lift && eighth % 4 === 2 ? 12 : 0), (eighth % 4 === 0 ? 1 : 0.76) * (bar < 4 ? 0.85 : 1), eighth % 2 ? 0.34 : -0.34);
@@ -139,7 +142,9 @@ export function compose() {
   bass(CLOSE.logo, 41, BEATS - CLOSE.logo, 0.95);
   [53, 60, 65, 69, 72, 76, 79].forEach((note, step) => pluck(CLOSE.logo + step * 0.03, note, 1.15, (step - 3) / 6, 1.5));
   bell(CLOSE.logo + 0.02, 84, 10, 1.3);
-  pad(CLOSE.logo, 7, [53, 57, 60, 64, 67], 1, 0.1, 0.5);
+  pad(CLOSE.logo, BEATS - CLOSE.logo, [53, 57, 60, 64, 67], 1, 0.12, 0.5);
+  // While the close is read, a few notes come back, each softer.
+  [[4, 77, 0.5], [4.5, 81, 0.42], [6, 76, 0.34], [6.5, 84, 0.28]].forEach(([after, note, gain], step) => pluck(CLOSE.logo + after, note, gain, step % 2 ? 0.3 : -0.3, 0.9));
   for (const { beat } of TAPS) tick(beat);
 
   // A small room: four combs and two all-passes a side.

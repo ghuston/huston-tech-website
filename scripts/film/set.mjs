@@ -4,7 +4,8 @@
 // bakery sample. The header and footer are the sample site's, with the four pages the bakery has.
 // `node scripts/film/set.mjs` makes and builds it; `--keep` only says where it is when it is already built.
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -28,9 +29,9 @@ const TINTS = { "243, 245, 244": "251, 245, 234", "180, 222, 200": "246, 207, 15
 const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "jug-and-cups": "espresso", "stacked-books": "rye-loaves", "candle-and-plate": "pastry-box", "window-light": "bench" };
 
 /** The states of the page the film uses: with the "Try it now" part Grant's sentence names, and without it. */
-export const PAGES = { said: ["try-it-now"], plain: [], catered: [] };
-/** `catered` is the plain page once the computer's ask is published: takes.mjs holds this section to the one the editor really published. */
-export const CATERED = { after: "highlights", block: { type: "prose", variant: "default", content: { heading: "We cater office breakfasts", paragraphs: [{ text: "A box of pastries for the team, ready to pick up at 8." }] } } };
+export const PAGES = { said: ["try-it-now"], plain: [] };
+/** The same pages once an ask of kept.json is published: their files are what the editor's own build put on `main`, so a visitor's page is never made by hand. */
+export const PUBLISHED = { done: "31", catered: "11" };
 
 const route = (name) => `import { BlockRenderer } from "@/blocks/BlockRenderer";
 import type { BlockInstance } from "@/blocks/schema";
@@ -44,14 +45,23 @@ export default function Page() {
 }
 `;
 
-const layout = `import { SiteChrome } from "@/components/layout/SiteChrome";
+const layout = (notice) => `import { SiteChrome } from "@/components/layout/SiteChrome";
 import { sampleSite } from "@/content/sample-site";
 
 const menu = [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "News", href: "/blog" }, { label: "Contact", href: "/contact" }];
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return <SiteChrome own={{ ...sampleSite.frame, home: "/", menu }}>{children}</SiteChrome>;
+  return <SiteChrome own={{ ...sampleSite.frame, home: "/", menu${notice ? `, notice: ${JSON.stringify(notice)}` : ""} }}>{children}</SiteChrome>;
 }
 `;
+
+const load = (path) => import(pathToFileURL(join(root, path)).href);
+
+/** What the set was made from: every file of the site and of its content, and this one. A port of the editor makes a new set. */
+function stamp() {
+  const git = (...args) => spawnSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 2 ** 28 }).stdout;
+  const parts = ["src", "worker", "public", "tests/asks", "site.config.ts", "next.config.ts", "package-lock.json", "scripts/film/set.mjs", "scripts/film/kept.json", "scripts/finish-build.mjs"];
+  return createHash("sha256").update(git("ls-files", "-s", ...parts)).update(git("diff", ...parts)).digest("hex");
+}
 
 function run(command, args) {
   const done = spawnSync(command, args, { cwd: SET, stdio: "inherit", env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
@@ -63,38 +73,54 @@ function photo(from, to) {
   if (done.status !== 0) throw new Error(`ffmpeg could not make ${to}.`);
 }
 
+/** The bakery's files after each of the film's asks: the kept answer, through the ask box, the draft, Publish and the merge, as asks:judge does it. */
+async function published() {
+  const { judge } = await load("tests/asks/judge.ts");
+  const { readCorpus } = await load("tests/asks/corpus.ts");
+  const kept = JSON.parse(readFileSync(join(root, "scripts/film/kept.json"), "utf8"));
+  const out = [];
+  for (const [name, id] of Object.entries(PUBLISHED)) {
+    const { problems, judged } = await judge(readCorpus().find((entry) => entry.id === id), kept[id].answer);
+    if (problems.length > 0) throw new Error(`The kept answer to ask ${id} no longer does what was asked: ${problems.join("; ")}`);
+    out.push([name, judged.after]);
+  }
+  return out;
+}
+
 export async function build() {
-  const { bakeryFiles } = await import(pathToFileURL(join(root, "tests/asks/bakery.ts")).href);
   rmSync(SET, { recursive: true, force: true });
   makeCopy({ from: root, to: SET });
   mkdirSync(join(SET, "src/film"), { recursive: true });
-  for (const [name, states] of Object.entries(PAGES)) {
-    const files = Object.fromEntries(Object.entries(bakeryFiles(states)).filter(([path]) => path.endsWith(".json")).map(([path, text]) => [path, JSON.parse(text)]));
+  const { bakeryFiles } = await load("tests/asks/bakery.ts");
+  const states = Object.entries(PAGES).map(([name, which]) => [name, Object.fromEntries(Object.entries(bakeryFiles(which)).filter(([path]) => path.endsWith(".json")).map(([path, text]) => [path.replace("src/content/", ""), JSON.parse(text)]))]);
+  for (const [name, files] of [...states, ...(await published())]) {
     const items = Object.entries(files).flatMap(([path, { status, ...data }]) => {
-      const found = /collections\/([^/]+)\/(.+)\.json$/.exec(path);
+      const found = /^collections\/([^/]+)\/(.+)\.json$/.exec(path);
       return found ? [{ kind: found[1], slug: found[2], status, data }] : [];
     });
-    const blocks = files["src/content/pages/home.json"].blocks;
-    if (name === "catered") blocks.splice(blocks.findIndex((block) => block.type === CATERED.after) + 1, 0, CATERED.block);
-    writeFileSync(join(SET, `src/film/${name}.json`), JSON.stringify({ blocks, business: files["src/content/business.json"], items }));
+    writeFileSync(join(SET, `src/film/${name}.json`), JSON.stringify({ blocks: files["pages/home.json"].blocks, business: files["business.json"], items }));
+    if (name === "said") {
+      writeFileSync(join(SET, "src/app/(site)/page.tsx"), route(name));
+      writeFileSync(join(SET, "src/app/(site)/layout.tsx"), layout());
+      continue;
+    }
+    const folder = join(SET, `src/app/(film)/film-${name}`);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, "page.tsx"), route(name));
+    writeFileSync(join(folder, "layout.tsx"), layout(files["notice.json"]));
   }
-  writeFileSync(join(SET, "src/app/(site)/page.tsx"), route("said"));
-  for (const name of ["plain", "catered"]) {
-    mkdirSync(join(SET, `src/app/(site)/film-${name}`), { recursive: true });
-    writeFileSync(join(SET, `src/app/(site)/film-${name}/page.tsx`), route(name));
-  }
-  writeFileSync(join(SET, "src/app/(site)/layout.tsx"), layout);
   writeFileSync(join(SET, "src/content/brand.json"), `${JSON.stringify(BRAND, null, 2)}\n`);
   const css = join(SET, "src/app/hl.css");
-  writeFileSync(css, Object.entries(TINTS).reduce((text, [ours, theirs]) => text.replaceAll(`rgba(${ours},`, `rgba(${theirs},`), readFileSync(css, "utf8")));
+  // The warm glow behind the first section would lie over the dark announcement bar and pale its last words: the bar stands above it.
+  writeFileSync(css, `${Object.entries(TINTS).reduce((text, [ours, theirs]) => text.replaceAll(`rgba(${ours},`, `rgba(${theirs},`), readFileSync(css, "utf8"))}\nsection.bg-ink.text-small { position: relative; z-index: 1; }\n`);
   for (const [name, stand] of Object.entries(PHOTOS)) photo(join(root, `public/images/demos/bakery/${stand}.webp`), join(SET, `public/images/examples/${name}.jpg`));
-  copyFileSync(join(root, "scripts/film/set.mjs"), join(SET, "FILM-SET"));
   run("npm", ["run", "-s", "sync:config"]);
   run("npm", ["run", "-s", "build"]);
+  writeFileSync(join(SET, "FILM-SET"), stamp());
 }
 
-/** Whether the set is built and was made by this very file. */
-export const ready = () => existsSync(join(SET, "out/index.html")) && existsSync(join(SET, "FILM-SET")) && readFileSync(join(SET, "FILM-SET"), "utf8") === readFileSync(join(root, "scripts/film/set.mjs"), "utf8");
+/** Whether the set is built, and from the code as it is now. */
+export const ready = () => existsSync(join(SET, "out/index.html")) && existsSync(join(SET, "FILM-SET")) && readFileSync(join(SET, "FILM-SET"), "utf8") === stamp();
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!process.argv.includes("--keep") || !ready()) await build();

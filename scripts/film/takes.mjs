@@ -10,12 +10,15 @@ import { chromium } from "@playwright/test";
 import { startPreviewServer } from "../preview.mjs";
 import { CHROME, OUT } from "./render.mjs";
 import { kept, makeOwner, routeOwner, sameRequest } from "./rig.mjs";
-import { CATERED, SET, build, ready } from "./set.mjs";
+import { SET, build, ready } from "./set.mjs";
 import { FPS, SAID, at, saidAt, words } from "./timeline.mjs";
 
 const frameOf = (beat) => Math.round(at(beat) * FPS);
-const PHONE = { size: { width: 390, height: 844 }, scale: 3, touch: true };
-const DESK = { size: { width: 1024, height: 660 }, scale: 2.6, touch: false };
+/** A phone's page as its browser shows it, between the address bar and the buttons. */
+const PHONE = { size: { width: 390, height: 640 }, scale: 3, touch: true };
+const DESK = { size: { width: 1024, height: 660 }, scale: 2, touch: false };
+/** The tall cut's computer window: narrow, so its words are large enough to read on a phone. */
+const SLIM = { size: { width: 500, height: 565 }, scale: 2.4, touch: false };
 const NEW_HEADLINE = ["every morning", "all day long"];
 
 /** Runs in the page before its own scripts: animations and smooth scrolling go by our clock, and speech comes from the take. */
@@ -76,6 +79,7 @@ function stage() {
   };
 }
 
+/** The owner here has changed things before, so the editor's first-visit hint has been seen: the editor keeps that itself, under this name. */
 async function openTake({ state, view, now, rig: options = {}, page: path = "/film-said" }) {
   const server = await startPreviewServer({ outDir: join(SET, "out"), port: 0, host: "127.0.0.1" });
   const base = `http://127.0.0.1:${server.port}`;
@@ -86,6 +90,7 @@ async function openTake({ state, view, now, rig: options = {}, page: path = "/fi
   page.on("pageerror", (error) => console.error(`page: ${error.message}`));
   await page.clock.install({ time: new Date(now) });
   await page.addInitScript(stage);
+  await page.addInitScript(() => window.localStorage.setItem("hl-edit-hint", "1"));
   const owner = await makeOwner(state, { now, ...options });
   const gates = new Map();
   const pending = await routeOwner(page, owner, { upload: options.upload, gate: (name) => gates.get(name)?.wait ?? null });
@@ -103,7 +108,7 @@ async function openTake({ state, view, now, rig: options = {}, page: path = "/fi
     gates.set(name, { wait: new Promise((done) => (open = done)) });
     return () => (gates.delete(name), open());
   };
-  return { page, rig: owner.rig, pending, hold, shown, close: async () => (await browser.close(), server.close()) };
+  return { page, base, browser, rig: owner.rig, pending, hold, shown, close: async () => (await browser.close(), server.close()) };
 }
 
 const bar = (page) => page.getByRole("region", { name: /^Edit mode/ });
@@ -119,20 +124,38 @@ async function roll(name, take, view, from, to, cues, slow = []) {
   const first = frameOf(from);
   const frames = frameOf(to) - first;
   const taps = [];
-  const list = cues.map(([beat, act]) => ({ beat, act, frame: frameOf(beat) })).sort((a, b) => a.frame - b.frame);
-  const tap = async (beat, locator) => {
+  const reads = [];
+  const list = cues.flatMap(([beat, act]) => {
+    const cue = { beat, act, frame: frameOf(beat) };
+    // A button shows that it is pressed for four frames before it lets go: the editor's own pressed look (its `button:active` rule).
+    return act.presses ? [{ beat, act: ({ page: on }) => act.presses(on).evaluate((node) => Object.assign(node.style, { transform: "scale(.97)", filter: "brightness(.92)" })), frame: cue.frame - 4 }, cue] : [cue];
+  });
+  list.sort((a, b) => a.frame - b.frame);
+  const tap = async (beat, locator, spot) => {
+    await locator.evaluate((node) => Object.assign(node.style, { transform: "", filter: "" }));
     const box = await locator.boundingBox();
-    const place = { x: box.x + Math.min(box.width / 2, 150), y: box.y + box.height / 2 };
+    // On a button the fingertip lands low and to the right, so its words can be read; on a picture or words, in the middle.
+    const place = spot === "middle" ? { x: box.x + box.width / 2, y: box.y + box.height / 2 } : { x: box.x + box.width - Math.min(box.width * 0.16, 22), y: box.y + box.height * 0.8 };
     if (view.touch) await page.touchscreen.tap(place.x, place.y);
     else await page.mouse.click(place.x, place.y);
     taps.push({ beat, ...place });
+  };
+  /** Notes how large words on the screen are and where they stand, for check.mjs to hold against the frame. */
+  const read = async (beat, what, locator) => {
+    const found = await locator.first().evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const box = node.tagName === "TEXTAREA" ? node.getBoundingClientRect() : range.getBoundingClientRect();
+      return { size: Number.parseFloat(getComputedStyle(node).fontSize), x: box.x, y: box.y, w: box.width, h: box.height };
+    });
+    reads.push({ beat, what, ...found });
   };
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 2000));
   await page.evaluate(() => window.__step(5000));
   let clock = 0;
   for (let index = 0; index < frames; index += 1) {
     const due = list.filter((cue) => cue.frame === first + index);
-    for (const cue of due) await cue.act({ page, tap: (locator) => tap(cue.beat, locator) });
+    for (const cue of due) await cue.act({ page, tap: (locator, spot) => tap(cue.beat, locator, spot), read: (what, locator) => read(cue.beat, what, locator) });
     const next = Math.round(((index + 1) * 1000) / FPS);
     await page.clock.runFor(next - clock);
     await page.evaluate((ms) => window.__step(ms), next - clock);
@@ -145,7 +168,7 @@ async function roll(name, take, view, from, to, cues, slow = []) {
     }
     await page.screenshot({ path: join(folder, `${String(index).padStart(5, "0")}.jpg`), type: "jpeg", quality: 93 });
   }
-  writeFileSync(join(folder, "log.json"), JSON.stringify({ from, to, frames, ...view.size, touch: view.touch, taps }, null, 1));
+  writeFileSync(join(folder, "log.json"), JSON.stringify({ from, to, frames, ...view.size, touch: view.touch, taps, reads }, null, 1));
   console.log(`${name}: ${frames} frames, ${taps.length} taps`);
 }
 
@@ -158,6 +181,30 @@ const typing = (from, to, text, erase = 0) => {
 const ASKED = "2026-12-27T15:00:00.000Z";
 const MONDAY = "2026-12-28T15:00:00.000Z";
 
+/** A cue that presses a button and lets go on its beat. */
+const press = (locate) => Object.assign(({ page, tap }) => tap(locate(page)), { presses: locate });
+const named = (name) => (page) => page.getByRole("button", { name, exact: typeof name === "string" });
+const inSheet = (name) => (page) => sheet(page).getByRole("button", { name, exact: typeof name === "string" });
+const inBar = (name) => (page) => bar(page).getByRole("button", { name, exact: true });
+const still = (page, path, clip) => page.screenshot({ path, type: "jpeg", quality: 93, ...(clip ? { clip } : {}) });
+const scrollTo = (page, top) => page.evaluate((to) => window.scrollTo({ top: to, behavior: "instant" }), top);
+
+/** A visitor's own browser on one of the set's published pages: no sign-in, no editor. */
+async function visit(take, path, view) {
+  const context = await take.browser.newContext({ viewport: view.size, deviceScaleFactor: view.scale, isMobile: view.touch, hasTouch: view.touch, locale: "en-US", timezoneId: "America/Los_Angeles", reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto(take.base + path);
+  await page.waitForLoadState("networkidle");
+  if (await page.getByRole("region", { name: /^Edit mode/ }).count()) throw new Error("A visitor sees the editor.");
+  return page;
+}
+const folderOf = (name) => {
+  const folder = join(OUT, "takes", name);
+  rmSync(folder, { recursive: true, force: true });
+  mkdirSync(folder, { recursive: true });
+  return folder;
+};
+
 const TAKES = {
   async say() {
     const take = await openTake({ state: "said", view: PHONE, now: ASKED, rig: { answers: ["31"] } });
@@ -166,63 +213,74 @@ const TAKES = {
     const answer = take.hold("/owner/edit/ask");
     const heard = words(SAID).map((_, step) => [saidAt(step), ({ page: on }) => on.evaluate((transcript) => window.__hears.onresult({ results: [[{ transcript }]] }), words(SAID).slice(0, step + 1).join(" "))]);
     await roll("say", take, PHONE, 2, 19, [
-      [4, ({ tap }) => tap(bar(page).getByRole("button", { name: "Quick changes" }))],
-      [5, ({ tap }) => tap(page.getByRole("button", { name: "Speak your ask" }))],
+      [3.8, ({ read }) => read("Quick changes", inBar("Quick changes")(page))],
+      [4, press(inBar("Quick changes"))],
+      [5, press(named("Speak your ask"))],
       ...heard,
+      [14.6, ({ read }) => read("the sentence in the ask box", page.getByRole("textbox"))],
+      [14.65, ({ read }) => read("Ask AI", named("Ask AI")(page))],
       [14.75, () => page.evaluate(() => window.__hears.stop())],
-      [15, ({ tap }) => tap(page.getByRole("button", { name: "Ask AI" }))],
+      [15, press(named("Ask AI"))],
       [16, () => answer()],
-      [18, ({ tap }) => tap(sheet(page).getByRole("button", { name: /^2:00 pm/ }))],
+      [17.4, ({ read }) => read("what will change", sheet(page).getByText("a different closing time"))],
+      [17.45, ({ read }) => read("the question", sheet(page).getByText("What time do you close"))],
+      [17.5, ({ read }) => read("2:00 pm", inSheet(/^2:00 pm/)(page))],
+      [18, press(inSheet(/^2:00 pm/))],
     ]);
     await sameRequest(take.rig, "31");
     await take.close();
   },
 
-  /** Beats 19 to 24: the three places of the page the one ask changes, before it and after it. */
+  /** Beats 19 to 24: the three places of the page the one ask changes: before it, in the editor after it, and as a visitor sees them once published. */
   async three() {
-    const folder = join(OUT, "takes/three");
-    rmSync(folder, { recursive: true, force: true });
-    mkdirSync(folder, { recursive: true });
+    const folder = folderOf("three");
     const take = await openTake({ state: "said", view: PHONE, now: ASKED, rig: { answers: ["31"] } });
     const { page } = take;
-    const strips = { hours: { height: 186 }, notice: { height: 92 }, button: { height: 214 } };
-    const photograph = async (when) => {
-      await page.mouse.move(0, 0);
-      const spots = {
-        hours: () => page.getByText("Monday to Friday", { exact: false }).first().evaluate((node) => (window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - 520, behavior: "instant" }), 510)),
-        notice: () => page.evaluate(() => (window.scrollTo({ top: 0, behavior: "instant" }), 0)),
-        button: () => page.getByRole("heading", { name: "Try it now" }).evaluate((node) => (window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - 520, behavior: "instant" }), 484)),
-      };
-      for (const [name, { height }] of Object.entries(strips)) {
+    // `short`: the strip ends higher while it is in the editor, where another box begins under the new button; it grows by that much when it is live.
+    const strips = { hours: { height: 156, up: 14 }, notice: { height: 92 }, button: { height: 228, up: 22, short: 30 } };
+    const found = {};
+    const photograph = async (on, when) => {
+      const heads = { hours: on.getByText("Monday to Friday").first(), button: on.getByRole("heading", { name: "Try it now" }) };
+      for (const [name, { height, up }] of Object.entries(strips)) {
+        const stand = () => (heads[name] ? heads[name].evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - 260, behavior: "instant" })) : scrollTo(on, 0));
         // Twice: the part comes up its last few pixels when it is first seen.
-        await spots[name]();
-        await page.waitForTimeout(1200);
-        const y = await spots[name]();
-        await page.waitForTimeout(500);
-        await page.screenshot({ path: join(folder, `${name}-${when}.jpg`), type: "jpeg", quality: 93, clip: { x: 0, y, width: 390, height } });
+        await stand();
+        await on.waitForTimeout(1200);
+        await stand();
+        await on.waitForTimeout(500);
+        const y = heads[name] ? (await heads[name].boundingBox()).y - up : 0;
+        await still(on, join(folder, `${name}-${when}.jpg`), { x: 0, y, width: 390, height });
       }
     };
-    await photograph("before");
+    await photograph(page, "before");
     await bar(page).getByRole("button", { name: "Quick changes" }).tap();
     await page.getByRole("textbox").first().fill(SAID);
     await page.getByRole("button", { name: "Ask AI" }).tap();
     await sheet(page).getByRole("button", { name: /^2:00 pm/ }).tap();
     await page.getByRole("button", { name: "Done", exact: true }).tap();
     await page.waitForTimeout(1500);
-    await photograph("after");
+    await photograph(page, "after");
     await sameRequest(take.rig, "31");
-    writeFileSync(join(folder, "log.json"), JSON.stringify({ strips }));
-    console.log("three: 6 stills");
+    const visitor = await visit(take, "/film-done", PHONE);
+    for (const [name, words] of [["hours", visitor.getByText("9 am to 2 pm").last()], ["notice", visitor.getByText("Open Saturday, January 2")], ["button", visitor.getByRole("link", { name: "Try the demo" })]]) {
+      await words.first().waitFor({ timeout: 5000 });
+      found[name] = await words.first().evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+    }
+    await photograph(visitor, "live");
+    writeFileSync(join(folder, "log.json"), JSON.stringify({ strips, sizes: found }));
+    console.log("three: 9 stills");
     await take.close();
   },
 
   async tap() {
     const take = await openTake({ state: "said", view: PHONE, now: MONDAY });
     const { page } = take;
+    const headline = page.locator("[data-block=hero] h1");
     await roll("tap", take, PHONE, 24, 28, [
-      [25, ({ tap }) => tap(page.locator("[data-block=hero] h1"))],
-      ...typing(25.55, 26, "", NEW_HEADLINE[0].length),
-      ...typing(26, 27.1, NEW_HEADLINE[1]),
+      [25, ({ tap }) => tap(headline, "middle")],
+      ...typing(25.35, 25.75, "", NEW_HEADLINE[0].length),
+      ...typing(25.8, 26.7, NEW_HEADLINE[1]),
+      [27, ({ read }) => read("the new headline", headline)],
     ]);
     await take.close();
   },
@@ -239,10 +297,12 @@ const TAKES = {
     const kept = take.hold("/owner/uploads");
     const chooser = page.waitForEvent("filechooser");
     await roll("swap", take, PHONE, 28, 32, [
-      [29, ({ tap }) => tap(photo)],
-      [30, ({ tap }) => tap(page.getByRole("button", { name: "Choose a photo" }))],
-      [30.4, async () => (await chooser).setFiles(file)],
-      [31, () => kept()],
+      [29, ({ tap }) => tap(photo, "middle")],
+      [29.8, ({ read }) => read("Choose a photo", named("Choose a photo")(page))],
+      [30, press(named("Choose a photo"))],
+      [30.15, async () => (await chooser).setFiles(file)],
+      [30.5, () => kept()],
+      [31, press(inSheet("Close"))],
     ]);
     await take.close();
   },
@@ -254,12 +314,16 @@ const TAKES = {
     await answer.waitFor();
     const done = take.hold("/owner/edit/nudge");
     await roll("yes", take, PHONE, 32, 36, [
-      [33, ({ tap }) => tap(answer)],
+      [32.7, ({ read }) => read("the question", page.getByText("Are you closed?"))],
+      [32.8, ({ read }) => read("Yes, closed", answer)],
+      [33, press(named("Yes, closed"))],
       [34, () => done()],
+      [35, ({ read }) => read("what it did", page.getByText("now shows as closed"))],
     ]);
     await take.close();
   },
 
+  /** Beats 36 to 43: the bigger ask, typed on the computer. What it makes is the next two takes'. */
   async ask() {
     const take = await openTake({ state: "plain", view: DESK, now: ASKED, page: "/film-plain", rig: { answers: ["11"] } });
     const { page } = take;
@@ -268,79 +332,124 @@ const TAKES = {
     await page.waitForTimeout(500);
     await page.evaluate(() => document.activeElement?.blur());
     const answer = take.hold("/owner/edit/ask");
-    const going = take.hold("/owner/edit/publish");
-    await roll("ask", take, DESK, 36, 52, [
-      [37, ({ tap }) => tap(page.getByRole("textbox").first())],
+    await roll("ask", take, DESK, 36, 43, [
+      [37, ({ tap }) => tap(page.getByRole("textbox").first(), "middle")],
       ...typing(37.5, 41.4, kept[11].ask),
-      [42, ({ tap }) => tap(page.getByRole("button", { name: "Ask AI" }))],
-      [44, () => answer()],
-      [46, ({ tap }) => tap(page.getByRole("button", { name: "Done", exact: true }))],
-      [48, ({ tap }) => tap(bar(page).getByRole("button", { name: "Publish", exact: true }))],
-      [50, ({ tap }) => tap(sheet(page).getByRole("button", { name: "Publish", exact: true }))],
-      [51, () => going()],
-    ], [[44, 45.5], [48, 50]]);
+      [41.5, ({ read }) => read("the ask", page.getByRole("textbox").first())],
+      [41.6, ({ read }) => read("Ask AI", named("Ask AI")(page))],
+      [42, press(named("Ask AI"))],
+    ]);
     await sameRequest(take.rig, "11");
+    answer();
     await take.close();
   },
 
-  /** The same owner some minutes later, in three takes: the change is live; it is taken back; and it is gone. The minutes between them are cut out. */
-  async undo() {
-    const take = await openTake({ state: "plain", view: DESK, now: ASKED, page: "/film-plain", rig: { answers: ["11"] } });
-    const { page, rig } = take;
-    const heading = CATERED.block.content.heading;
-    /** GitHub merges change `number`, the site is built from it, and the editor's own look every 15 seconds finds it live. */
-    const goLive = async (number, path) => {
-      await bar(page).getByText("Going live.").waitFor();
-      rig.t.github.merge(number);
-      take.shown.path = path;
-      await page.clock.fastForward(16_000);
-      rig.t.assets.commit = rig.t.github.pulls[number - 1].mergeCommitSha;
-      // The editor says it is live, then loads the page again to show it.
-      const again = page.waitForEvent("load", { timeout: 20_000 });
-      await page.clock.fastForward(16_000);
-      for (let tries = 0; tries < 20; tries += 1) {
-        await page.waitForTimeout(100);
-        await page.clock.runFor(200).catch(() => null);
-      }
-      await again;
-      await bar(page).getByText("It's live.").waitFor();
-      await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
-    };
-    const stand = async (top) => {
-      await page.evaluate((to) => window.scrollTo({ top: to, behavior: "instant" }), top);
-      await page.clock.runFor(300);
-      await page.waitForTimeout(700);
-    };
-    await bar(page).getByRole("button", { name: "Quick changes" }).click();
-    await page.getByRole("textbox").first().fill(kept[11].ask);
-    await page.getByRole("button", { name: "Ask AI" }).click();
-    await page.getByRole("button", { name: "Done", exact: true }).click();
-    await bar(page).getByRole("button", { name: "Publish", exact: true }).click();
-    await sheet(page).getByRole("button", { name: "Publish", exact: true }).click();
-    await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
-    await goLive(1, "/film-catered");
-    const home = JSON.parse(await rig.t.github.fileAt("main", "src/content/pages/home.json"));
-    const made = home.blocks.find((block) => block.type === "prose" && block.content.heading === heading);
-    if (JSON.stringify(made?.content) !== JSON.stringify(CATERED.block.content)) throw new Error(`The set's page is not what was published: ${JSON.stringify(made)}`);
-    const top = await page.getByRole("heading", { name: heading }).evaluate((node) => Math.round(node.getBoundingClientRect().top + scrollY - 290));
-    await stand(top);
-    await roll("live", take, DESK, 52, 53, []);
-
-    await bar(page).getByRole("button", { name: /^(\d+ changes?|No changes yet)$/ }).click();
-    await page.clock.runFor(1000);
-    const undone = take.hold("/owner/edit/publish");
-    await roll("undo", take, DESK, 53, 55, [
-      [53.5, ({ tap }) => tap(sheet(page).getByRole("button", { name: "Undo last change" }))],
-      [54.5, ({ tap }) => tap(sheet(page).getByRole("button", { name: "Publish", exact: true }))],
-    ], [[53.5, 55]]);
-    undone();
-    await goLive(2, "/film-plain");
-    if ((await rig.t.github.fileAt("main", "src/content/pages/home.json")).includes(heading)) throw new Error("The undo did not take the section out.");
-    await stand(top);
-    await roll("undone", take, DESK, 55, 56, []);
-    await take.close();
-  },
+  section: () => section("", DESK),
+  slim: () => section("-slim", SLIM),
 };
+
+/**
+ * Beats 43 to 56, in a wide or a narrow window: the page before the new section and after it (two stills the stage opens and closes), Publish, the
+ * page a visitor then has, and the undo. The minutes between publishing and live are cut out; the editor's own check for "live" is what ends them.
+ */
+async function section(suffix, view) {
+  const folder = folderOf(`section${suffix}`);
+  const take = await openTake({ state: "plain", view, now: ASKED, page: "/film-plain", rig: { answers: ["11"] } });
+  const { page, rig } = take;
+  const heading = kept[11].answer[0].input.words.find((entry) => entry.name === "heading").text;
+  const next = "Bread and cake prices";
+  /** Where the section above ends and the next heading stands, on the screen. */
+  const seams = (on) => on.evaluate(([under, after]) => {
+    const head = (text) => [...document.querySelectorAll("h2")].find((node) => node.textContent.trim() === text);
+    const block = head(under).closest("[data-block]");
+    return { end: block.getBoundingClientRect().bottom, next: head(after).getBoundingClientRect().top };
+  }, ["What the bakery makes", next]);
+  /** Puts the end of the section above near the top of the screen: the new one opens under it and moves the prices down, and both are seen. */
+  const stand = async (on) => {
+    const at = Math.round(view.size.height * 0.2);
+    for (const wait of [1200, 600]) {
+      const { end } = await seams(on);
+      await scrollTo(on, Math.round((await on.evaluate(() => scrollY)) + end - at));
+      await on.waitForTimeout(wait);
+    }
+    return seams(on);
+  };
+  const goLive = async (number, path) => {
+    await bar(page).getByText("Going live.").waitFor();
+    rig.t.github.merge(number);
+    take.shown.path = path;
+    await page.clock.fastForward(16_000);
+    rig.t.assets.commit = rig.t.github.pulls[number - 1].mergeCommitSha;
+    // The editor says it is live, then loads the page again to show it.
+    const again = page.waitForEvent("load", { timeout: 20_000 });
+    await page.clock.fastForward(16_000);
+    for (let tries = 0; tries < 20; tries += 1) {
+      await page.waitForTimeout(100);
+      await page.clock.runFor(200).catch(() => null);
+    }
+    await again;
+    await bar(page).getByText("It's live.").waitFor();
+    await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+  };
+  const barTop = async () => (await bar(page).boundingBox()).y;
+
+  const before = await stand(page);
+  await still(page, join(folder, "before.jpg"));
+  const bars = [await barTop()];
+  await bar(page).getByRole("button", { name: "Quick changes" }).click();
+  await page.getByRole("textbox").first().fill(kept[11].ask);
+  await page.getByRole("button", { name: "Ask AI" }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.mouse.move(view.size.width * 0.6, view.size.height * 0.75);
+  await page.waitForTimeout(600);
+  await sameRequest(rig, "11");
+  const after = await stand(page);
+  await still(page, join(folder, "after.jpg"));
+  bars.push(await barTop());
+
+  const going = take.hold("/owner/edit/publish");
+  await roll(`publish${suffix}`, take, view, 47, 51, [
+    [47.5, ({ read }) => read("the new heading", page.getByRole("heading", { name: heading }))],
+    [47.6, ({ read }) => read("Publish", inBar("Publish")(page))],
+    [48, press(inBar("Publish"))],
+    [49.8, ({ read }) => read("what is published", sheet(page).getByText("Added this part"))],
+    [49.9, ({ read }) => read("Publish, the second time", inSheet("Publish")(page))],
+    [50, press(inSheet("Publish"))],
+  ], [[48, 50]]);
+  going();
+  await page.clock.resume();
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  await goLive(1, "/film-catered");
+  // The set's page is the kept answer published by the judge: it has to be what this very editor published too.
+  const live = JSON.parse(await rig.t.github.fileAt("main", "src/content/pages/home.json")).blocks;
+  if (JSON.stringify(live) !== JSON.stringify(JSON.parse(readFileSync(join(SET, "src/film/catered.json"), "utf8")).blocks)) throw new Error("The set's page is not what the editor published.");
+  const visitor = await visit(take, "/film-catered", view);
+  const shown = await stand(visitor);
+  const size = await visitor.getByRole("heading", { name: heading }).evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+  await still(visitor, join(folder, "live.jpg"));
+
+  await bar(page).getByRole("button", { name: /^(\d+ changes?|No changes yet)$/ }).click();
+  await page.clock.runFor(1000);
+  // The panel takes room from the page, which moves: the section that is about to go is brought back beside it.
+  await page.evaluate((words) => [...document.querySelectorAll("h2")].find((node) => node.textContent.trim() === words).scrollIntoView({ block: "center", behavior: "instant" }), heading);
+  await page.clock.runFor(500);
+  const undone = take.hold("/owner/edit/publish");
+  await roll(`undo${suffix}`, take, view, 53, 55, [
+    [53.3, ({ read }) => read("Undo last change", inSheet("Undo last change")(page))],
+    [53.5, press(inSheet("Undo last change"))],
+    [54.3, ({ read }) => read("what is taken back", sheet(page).getByText("Takes out this part"))],
+    [54.5, press(inSheet("Publish"))],
+  ], [[53.5, 55]]);
+  undone();
+  await goLive(2, "/film-plain");
+  if ((await rig.t.github.fileAt("main", "src/content/pages/home.json")).includes(heading)) throw new Error("The undo did not take the section out.");
+  const old = await visit(take, "/film-plain", view);
+  const gone = await stand(old);
+  await still(old, join(folder, "undone.jpg"));
+  writeFileSync(join(folder, "log.json"), JSON.stringify({ ...view.size, touch: false, taps: [], size, bars, editor: { from: before, to: after }, site: { from: gone, to: shown } }, null, 1));
+  console.log(`section${suffix}: 4 stills`, JSON.stringify({ before, after, shown, gone, bars }));
+  await take.close();
+}
 
 if (!ready()) await build();
 const wanted = process.argv.slice(2).filter((name) => TAKES[name]);
