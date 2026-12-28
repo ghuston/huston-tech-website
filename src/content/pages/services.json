@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Websites",
-    "order": 1,
+    "order": 10,
     "places": [
       "header",
       "footer"

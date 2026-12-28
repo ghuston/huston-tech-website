@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "How I work",
-    "order": 5,
+    "order": 50,
     "places": [
       "footer"
     ]

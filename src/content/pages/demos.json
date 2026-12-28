@@ -5,7 +5,7 @@
   "status": "live",
   "menu": {
     "label": "Sample sites",
-    "order": 3,
+    "order": 30,
     "places": [
       "header",
       "footer"
