@@ -50,6 +50,6 @@ export function camera(cut) {
     { from: 44, to: 51, take: `page${slim}`, as: "page", keys: tall ? [desk(44, all)] : [desk(44, [0, 64, 780]), desk(44.3, [0, 64, 780]), desk(45, all)] },
     { from: 51, to: 53, take: `live${slim}`, as: "live", arrives: true, keys: [desk(51, all)] },
     { from: 53, to: 56, take: `undo${slim}`, as: "undo", keys: tall ? [desk(53, all)] : [desk(53, all), desk(53.1, all), desk(53.8, [320, 0, 704])] },
-    { from: 56, to: 58, take: `home${slim}`, turns: 57, keys: tall ? [desk(56, all)] : [desk(56, all), desk(56.1, all), desk(56.9, [500, 0, 524])] },
+    { from: 56, to: 58, take: `home${slim}`, turns: 57, keys: tall ? [desk(56, all)] : [desk(56, [0, 0, 820]), desk(56.1, [0, 0, 820]), desk(57.9, [26, 0, 776])] },
   ];
 }

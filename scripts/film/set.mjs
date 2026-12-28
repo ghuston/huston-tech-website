@@ -27,7 +27,7 @@ const BRAND = {
 const TINTS = { "243, 245, 244": "251, 245, 234", "180, 222, 200": "246, 207, 157", "176, 220, 197": "246, 207, 157", "205, 230, 216": "248, 226, 196" };
 
 /** The photograph that stands in each example picture's place. */
-const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "jug-and-cups": "espresso", "stacked-books": "rye-loaves", "candle-and-plate": "pastry-box", "window-light": "bench" };
+const PHOTOS = { "vase-and-pears": "bench", "bowl-and-lemons": "morning-bun", "jug-and-cups": "espresso", "stacked-books": "rye-loaves", "candle-and-plate": "pastry-box", "window-light": "hero-case" };
 
 /** The states of the page the film uses: with the "Try it now" part Grant's sentence names, and without it. */
 export const PAGES = { said: ["try-it-now"], plain: [] };
@@ -116,8 +116,9 @@ export async function build() {
   writeFileSync(missing, readFileSync(missing, "utf8").replace("<SiteChrome>", `<SiteChrome own={{ ...sampleSite.frame, home: "/", menu: ${JSON.stringify(LINKS)} }}>`).replace("export const metadata", 'import { sampleSite } from "@/content/sample-site";\n\nexport const metadata'));
   writeFileSync(join(SET, "src/content/brand.json"), `${JSON.stringify(BRAND, null, 2)}\n`);
   const css = join(SET, "src/app/hl.css");
+  // The header is 97% solid, which on a large screen lets a faint line of what passes behind it through: here it is solid.
   // The warm glow behind the first section would lie over the dark announcement bar and pale its last words: the bar stands above it.
-  writeFileSync(css, `${Object.entries(TINTS).reduce((text, [ours, theirs]) => text.replaceAll(`rgba(${ours},`, `rgba(${theirs},`), readFileSync(css, "utf8"))}\nsection.bg-ink.text-small { position: relative; z-index: 1; }\n`);
+  writeFileSync(css, `${Object.entries(TINTS).reduce((text, [ours, theirs]) => text.replaceAll(`rgba(${ours},`, `rgba(${theirs},`), readFileSync(css, "utf8"))}\nsection.bg-ink.text-small { position: relative; z-index: 1; }\n.hl-header { background: rgb(251, 245, 234); }\n`);
   for (const [name, stand] of Object.entries(PHOTOS)) photo(join(root, `public/images/demos/bakery/${stand}.webp`), join(SET, `public/images/examples/${name}.jpg`));
   run("npm", ["run", "-s", "sync:config"]);
   run("npm", ["run", "-s", "build"]);

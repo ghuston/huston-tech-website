@@ -1,6 +1,6 @@
 /**
  * Draws the film: `node scripts/film/render.mjs [wide|tall|all] [--small] [--out=<folder>] [--music=<file>]`. Chrome photographs the stage frame by
- * frame and ffmpeg joins the frames with the music. `--small` makes review copies; a track of your own goes in with --music and has
+ * frame and ffmpeg joins the frames with the music, into MP4 and WebM, with the poster of each cut. `--small` makes review copies (MP4 only); a track of your own goes in with --music and has
  * to be at the timeline's tempo. Chrome and ffmpeg come from the system (FILM_CHROME names the browser).
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -10,7 +10,7 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { compose, wav } from "./music.mjs";
-import { CUTS, FPS, FRAMES, SECONDS } from "./timeline.mjs";
+import { CUTS, FPS, FRAMES, SECONDS, at } from "./timeline.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const root = join(here, "../..");
@@ -66,6 +66,9 @@ export function run(args) {
   if (done.status !== 0) throw new Error(`ffmpeg failed: ${done.stderr}`);
 }
 
+/** The beat the poster shows: the hook, whole. */
+const POSTER = 3.5;
+
 async function film(cut, music, small, out) {
   const stage = await serveStage();
   const browser = await chromium.launch({ executablePath: CHROME });
@@ -73,16 +76,23 @@ async function film(cut, music, small, out) {
   const { width, height } = CUTS[cut];
   const size = small ? (cut === "wide" ? "1280:720" : "720:1280") : `${width}:${height}`;
   const file = join(out, `film-${cut}${small ? "-small" : ""}.mp4`);
-  const join264 = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", music, "-vf", `scale=${size}:flags=lanczos,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", small ? "25" : "22", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+  const webm = small ? [] : ["-pix_fmt", "yuv420p", "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-g", "240", "-row-mt", "1", "-tile-columns", "2", "-threads", "2", "-deadline", "good", "-cpu-used", "3", "-c:a", "libopus", "-b:a", "96k", "-shortest", file.replace(/mp4$/, "webm")];
+  const join264 = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", music, "-vf", `scale=${size}:flags=lanczos,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", small ? "25" : "22", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file, ...webm], { stdio: ["pipe", "inherit", "inherit"] });
   const closed = new Promise((done, fail) => join264.on("close", (code) => (code ? fail(new Error(`ffmpeg ended with ${code}`)) : done())));
   for (let index = 0; index < FRAMES; index += 1) {
-    await page.evaluate(([at, name]) => window.frame(at, name), [index, cut]);
+    await page.evaluate(([frame, name]) => window.frame(frame, name), [index, cut]);
     const shot = await page.screenshot({ type: "jpeg", quality: 94 });
     if (!join264.stdin.write(shot)) await new Promise((done) => join264.stdin.once("drain", done));
     if (index % 200 === 0) console.log(`${cut}: ${index} of ${FRAMES}`);
   }
   join264.stdin.end();
   await closed;
+  if (!small) {
+    await page.evaluate(([frame, name]) => window.frame(frame, name), [Math.round(at(POSTER) * FPS), cut]);
+    const shot = join(OUT, `poster-${cut}.png`);
+    await page.screenshot({ path: shot });
+    run(["-y", "-i", shot, "-vf", `scale=${cut === "wide" ? "1280:720" : "720:1280"}:flags=lanczos`, "-c:v", "libwebp", "-quality", "84", join(out, `poster-${cut}.webp`)]);
+  }
   await browser.close();
   stage.close();
   console.log(file);

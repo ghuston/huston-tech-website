@@ -20,6 +20,8 @@ const PHONE = { size: { width: 390, height: 640 }, scale: 3, touch: true };
 const DESK = { size: { width: 1024, height: 660 }, scale: 2, touch: false };
 /** The tall cut's computer window: narrow, so its words are large enough to read on a phone. */
 const SLIM = { size: { width: 500, height: 565 }, scale: 2.4, touch: false };
+/** The visitor's window the undone page is seen in: as small as the header still writes its menu out, so its words are larger. */
+const HOME = { size: { width: 820, height: 528 }, scale: 2.5, touch: false };
 const NEW_HEADLINE = ["every morning", "all day long"];
 
 /** Runs in the page before its own scripts: animations and smooth scrolling go by our clock, and speech comes from the take. */
@@ -352,7 +354,9 @@ const TAKES = {
     const { page } = take;
     await bar(page).getByRole("button", { name: "Quick changes" }).click();
     await page.mouse.move(700, 400);
-    await page.waitForTimeout(500);
+    // The gallery stands beside the panel, so the part of the page that stays in the picture is never an empty one.
+    await topOf(page, "[data-block=gallery] img", 172);
+    await page.waitForTimeout(1200);
     await page.evaluate(() => document.activeElement?.blur());
     const answer = take.hold("/owner/edit/ask");
     const built = take.hold("/owner/edit/ask/build");
@@ -485,16 +489,26 @@ async function made(suffix, view) {
   if (JSON.stringify((await published("home")).blocks) !== JSON.stringify(JSON.parse(readFileSync(join(SET, "src/film/plain.json"), "utf8")).blocks)) throw new Error("The undo left the home page changed.");
 
   const folder = folderOf(`home${suffix}`);
+  const seen = suffix ? view : HOME;
+  let place;
   for (const [step, home] of ["/film-catered", "/film-plain"].entries()) {
-    const old = await visit(take, home, view);
-    // In the wide window two of the page's photographs stand under the menu; in the narrow one the menu is opened.
+    // The top of Home, under its menu; in the narrow window the menu is opened.
+    const old = await visit(take, home, seen);
     if (suffix) await old.getByRole("button", { name: "Menu" }).click();
-    else await topOfPage(old, old.locator("[data-block=before-after] img").first(), 116);
     await old.waitForTimeout(1200);
-    if ((await old.locator("header").getByRole("link", { name: "Catering" }).locator("visible=true").count()) !== 1 - step) throw new Error("The menu is not the one of its state.");
+    const link = old.locator("header").getByRole("link", { name: "Catering" }).locator("visible=true");
+    if ((await link.count()) !== 1 - step) throw new Error("The menu is not the one of its state.");
+    // The pointer rests by the word, and stays where it was when the word is gone.
+    place ??= await link.evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const { right, bottom, height } = range.getBoundingClientRect();
+      return { x: right, y: bottom, by: height };
+    });
     await still(old, join(folder, `0000${step}.jpg`));
   }
-  writeFileSync(join(folder, "log.json"), JSON.stringify({ from: 56, to: 58, frames: 2, ...view.size, touch: false, taps: [] }));
+  const pointer = suffix ? { x: place.x + 14, y: place.y - place.by / 2 } : { x: place.x - 16, y: place.y + 5 };
+  writeFileSync(join(folder, "log.json"), JSON.stringify({ from: 56, to: 58, frames: 2, ...seen.size, touch: false, taps: [{ beat: 56, ...pointer, hover: true, stays: true }] }));
   console.log(`home${suffix}: 2 stills`);
   await take.close();
 }

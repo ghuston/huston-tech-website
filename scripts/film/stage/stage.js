@@ -135,10 +135,10 @@ async function picture(t, cut) {
     const by = soft((beat - shot.turns + 0.04) / 0.22);
     if (by < 1) await show(node, log, `${shot.take}/00000.jpg`, full);
     if (by > 0) await show(node, log, `${shot.take}/00001.jpg`, { ...full, opacity: by });
-    return;
+  } else {
+    const index = log ? Math.max(0, Math.min(log.frames - 1, Math.round((t - at(log.from)) * FPS))) : 0;
+    await show(node, log, log ? `${shot.take}/${String(index).padStart(5, "0")}.jpg` : shot.take, log ? { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) } : {});
   }
-  const index = log ? Math.max(0, Math.min(log.frames - 1, Math.round((t - at(log.from)) * FPS))) : 0;
-  await show(node, log, log ? `${shot.take}/${String(index).padStart(5, "0")}.jpg` : shot.take, log ? { width: px(log.width * scale), left: px(-vx * scale), top: px(-vy * scale) } : {});
   if (!log) return;
 
   // The hand: it comes in before a tap, stands where it tapped even while the view moves on, and leaves after the last tap of the shot.
@@ -147,7 +147,8 @@ async function picture(t, cut) {
   const last = mine.findLast((tap) => tap.beat <= beat + 1e-6);
   if (!next && !last) return;
   const spot = (tap) => {
-    const { win, view } = look(shot.keys, tap.beat);
+    // A pointer that stays goes with the picture under it.
+    const { win, view } = look(shot.keys, tap.stays ? beat : tap.beat);
     const by = win[2] / view[2];
     return [win[0] - win[2] / 2 + (tap.x - view[0]) * by, win[1] + lift + (tap.y - view[1]) * by];
   };
@@ -161,7 +162,7 @@ async function picture(t, cut) {
     from = [to[0] + 190, to[1] + 250];
     by = out((beat - shot.from) / (next.beat - shot.from - 0.08));
   } else if (!last) by = soft((beat - next.beat + 1.15) / 1);
-  else if (!next) by = soft((beat - last.beat - 0.45) / 0.8);
+  else if (!next) by = last.stays ? 0 : soft((beat - last.beat - 0.45) / 0.8);
   else if (next.beat - last.beat > 3) {
     // A long wait between two taps: the hand leaves the picture and comes back.
     if (beat < next.beat - 1.3) [to, by] = [rest, soft((beat - last.beat - 0.25) / 0.55)];
