@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { showcaseDefinitions } from "../../src/blocks/showcase-list";
-import type { AnyBlockDefinition } from "../../src/blocks/schema";
+import { exampleFor as heldExample, type AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { assets, fromChanges, axeClean, headline, HEADLINE_LABEL, FIRST_HEADLINES, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated, openAsk, openMore, openChooser, FIRST_BLOCK, firstTextOf, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
 
@@ -512,7 +512,7 @@ test.describe("the sheet with the ask box off", () => {
 
 /** The showcase gives a repeated heading its block and variant; the first block to use a heading keeps it. */
 function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<string>): Record<string, unknown> {
-  const content = def.example as Record<string, unknown>;
+  const content = heldExample(def, variantName) as Record<string, unknown>;
   if (typeof content.heading !== "string") return content;
   const heading = seen.has(content.heading) ? `${content.heading} (${def.type}, ${variantName})` : content.heading;
   seen.add(content.heading);

@@ -2,7 +2,7 @@ import { expect, test, type Route } from "@playwright/test";
 import { siteConfig } from "../../site.config";
 import { registry } from "../../src/blocks/definitions";
 import { showcaseDefinitions } from "../../src/blocks/showcase-list";
-import type { AnyBlockDefinition } from "../../src/blocks/schema";
+import { exampleFor as heldExample, type AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
 import { axeClean, changeWords, expectNoWrites, HEADLINE_LABEL, isTouch, openScreen, openSheet, order, press, sheet, tile, watch, webkitHeaders, blocksHydrated, openAsk, openThing, openChooser, headline as heroHeadline, fromChanges, makePng, toReview, HEADLINE_AT, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
@@ -34,7 +34,7 @@ const EDITOR_JS_PATH = "../../worker/editor/edit-mode/try-it/editor-js";
 const editorJs = (): Promise<EditorJs> => import(EDITOR_JS_PATH) as Promise<EditorJs>;
 
 function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<string>): Record<string, unknown> {
-  const content = def.example as Record<string, unknown>;
+  const content = heldExample(def, variantName) as Record<string, unknown>;
   if (typeof content.heading !== "string") return content;
   const heading = seen.has(content.heading) ? `${content.heading} (${def.type}, ${variantName})` : content.heading;
   seen.add(content.heading);
