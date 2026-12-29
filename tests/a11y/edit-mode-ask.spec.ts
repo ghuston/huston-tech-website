@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, isTouch, ownerSession, sheet, openAsk, fromChanges } from "./edit-sheet-support";
+import { activate, assets, axeClean, headline, HEADLINE_LABEL, HEADLINE_SAID, isTouch, ownerSession, sheet, openAsk, fromChanges } from "./edit-sheet-support";
 
 // The ask box in a real browser (docs/superpowers/specs/2026-12-10-edit-mode-build-2-design.md, A12), as the sheet shows it since
 // build 12: tap (or Enter on) the words, then Ask under them. The built site, every /owner/** request answered by
@@ -109,7 +109,7 @@ test("a change comes back as a draft on the page, and Drop last ask puts the ori
   await expect(headline(page)).toHaveAttribute("data-hl-changed", "draft");
   await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
   await expect(headline(page)).toBeFocused();
-  await expect(bar.getByText(`Changed: ${HEADLINE_LABEL.toLowerCase()} on Home, not yet published.`)).toBeAttached();
+  await expect(bar.getByText(`Changed: ${HEADLINE_SAID} on Home, not yet published.`)).toBeAttached();
   await axeClean(page);
 
   await fromChanges(page, "Drop last ask", touch);
