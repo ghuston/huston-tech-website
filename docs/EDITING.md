@@ -1245,6 +1245,7 @@ One film of the real editor, 41 seconds, in two cuts (wide 1920 by 1080, tall 10
 - **Dates.** The takes play in the week of 28 December 2026, because the answers were given for it.
 - **Another track:** `node scripts/film/render.mjs all --music=<file>`, at 105 beats a minute, or the cuts leave the beat.
 - **The text version** on the page is `src/content/showcase-film.json`. `scripts/film.test.mjs` holds its words to the timeline; change both together.
+- **The live site sends a film whole.** Cloudflare's static files answer a request for a part of a file with all of it. So **Play again** and **Sound on** load the film anew instead of going back in it. Safari may ask for parts before it plays at all (Cloudflare's docs, "Static assets", "Range requests"): try the film on an iPhone after a deploy that changes it.
 - **Commit the finished film once.** Git keeps every version for good. The browser test needs no film: it records a second and a half of its own.
 
 ### The handoff guide

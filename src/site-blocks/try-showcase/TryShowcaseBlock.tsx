@@ -26,10 +26,11 @@ function Poster({ alt, label }: { alt: string; label: string }) {
         <img {...tall} alt={alt} className="absolute inset-0 size-full object-cover" />
       </picture>
       <noscript>
-        <video aria-label={label} controls playsInline preload="none" className="absolute inset-0 z-10 size-full bg-tint object-contain">
-          <source media={WIDE} src={FILM.wide.mp4} type="video/mp4" />
-          <source src={FILM.tall.mp4} type="video/mp4" />
-        </video>
+        {(["tall", "wide"] as const).map((cut) => (
+          <video key={cut} aria-label={label} controls playsInline preload="none" poster={FILM[cut].poster.src} className={`absolute inset-0 z-10 size-full bg-tint object-contain ${cut === "wide" ? "max-md:hidden" : "md:hidden"}`}>
+            <source src={FILM[cut].mp4} type="video/mp4" />
+          </video>
+        ))}
       </noscript>
     </>
   );

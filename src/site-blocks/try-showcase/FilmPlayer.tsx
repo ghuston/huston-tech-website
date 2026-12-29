@@ -34,6 +34,14 @@ const wantsStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches 
 
 /** A browser may refuse to start a film by itself (a phone saving power does): the poster and Play then stay. */
 const start = (film: HTMLVideoElement) => void film.play().catch(() => undefined);
+/**
+ * From the beginning, by loading it again: a browser drops what it has played, and going back to it needs a host that serves parts of a
+ * file. Cloudflare's static files are always sent whole, and Chrome then ends with an error instead of the film.
+ */
+const startAgain = (film: HTMLVideoElement) => {
+  film.load();
+  start(film);
+};
 
 /**
  * The film in one of its two cuts, over its poster. Nothing of it is asked for until the page has loaded and its first edge comes on screen; it
@@ -95,7 +103,8 @@ export function FilmPlayer({ label, words, poster }: FilmPlayerProps) {
     if (stopped.current) film.pause();
     else {
       film.muted = !sound;
-      start(film);
+      if (film.ended || film.error) startAgain(film);
+      else start(film);
     }
   };
   const soundOnOrOff = () => {
@@ -107,8 +116,7 @@ export function FilmPlayer({ label, words, poster }: FilmPlayerProps) {
     if (!on) return;
     // The sound belongs to the whole film: it starts again with it.
     stopped.current = false;
-    film.currentTime = 0;
-    start(film);
+    startAgain(film);
   };
 
   const [says, icon] = state === "playing" ? [words.pause, PAUSE] : state === "ended" ? [words.again, AGAIN] : [words.play, PLAY];
@@ -127,6 +135,8 @@ export function FilmPlayer({ label, words, poster }: FilmPlayerProps) {
             setSeen(true);
             setState("playing");
           }}
+          onEmptied={() => setSeen(false)}
+          onError={() => setState("paused")}
           onPause={(event) => setState(event.currentTarget.ended ? "ended" : "paused")}
           onEnded={() => {
             stopped.current = true;

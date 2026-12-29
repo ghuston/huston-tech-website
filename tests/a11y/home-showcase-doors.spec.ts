@@ -176,7 +176,10 @@ test.describe("the Home showcase", () => {
         await page.waitForTimeout(400);
         expect(await time(page)).toBe(end);
         await expect(section(page).getByRole("img", { name: showcase.posterAlt!, exact: true })).toBeHidden();
+        // Again loads the film anew: the live site sends a film whole, never a part, and Chrome cannot go back to what it has dropped.
+        const anew = video.evaluate((node: HTMLVideoElement) => new Promise<boolean>((done) => node.addEventListener("emptied", () => done(true), { once: true })));
         await button(page, showcase.againLabel!).click();
+        expect(await anew).toBe(true);
         await expect.poll(() => time(page)).toBeLessThan(end);
         await expect(button(page, showcase.pauseLabel!)).toBeVisible();
         // Only this screen's cut was asked for, and no part of the page has moved.
@@ -203,7 +206,7 @@ test.describe("the Home showcase", () => {
       const sound = button(page, showcase.soundLabel!);
       await expect(sound).toHaveAttribute("aria-pressed", "false");
       const before = await time(page);
-      const from = section(page).locator("video").evaluate((video: HTMLVideoElement) => new Promise<number>((done) => video.addEventListener("seeked", () => done(video.currentTime), { once: true })));
+      const from = section(page).locator("video").evaluate((video: HTMLVideoElement) => new Promise<number>((done) => video.addEventListener("loadeddata", () => done(video.currentTime), { once: true })));
       await sound.focus();
       await page.keyboard.press("Enter");
       expect(await from).toBeLessThanOrEqual(before);
