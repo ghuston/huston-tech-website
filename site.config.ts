@@ -343,6 +343,11 @@ export const siteConfig = {
       headers: { "X-Robots-Tag": "noindex" },
     },
   ] as { comment: string; path: string; headers: Record<string, string> }[],
+  /**
+   * Paths only this site needs the Worker to answer before the static files, added to `run_worker_first` in wrangler.jsonc by
+   * `npm run sync:config`. The showcase film: worker/site-film.ts serves it in parts. Its posters stay plain files.
+   */
+  extraWorkerFirst: ["/showcase/film/*.mp4", "/showcase/film/*.webm"] as string[],
   /** Fonts: the accent font is preloaded when the first screen uses it above the fold (the Home hero's second line). Outfit and Inter always preload. */
   preloadAccentFont: true,
   /**

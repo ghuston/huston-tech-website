@@ -36,7 +36,7 @@ const wantsStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches 
 const start = (film: HTMLVideoElement) => void film.play().catch(() => undefined);
 /**
  * From the beginning, by loading it again: a browser drops what it has played, and going back to it needs a host that serves parts of a
- * file. Cloudflare's static files are always sent whole, and Chrome then ends with an error instead of the film.
+ * file. The live site does (worker/site-film.ts); a plain file server may send it whole, and Chrome then ends with an error instead.
  */
 const startAgain = (film: HTMLVideoElement) => {
   film.load();

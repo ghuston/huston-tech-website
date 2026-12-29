@@ -520,6 +520,22 @@ describe("extraHeaderBlocks: site-only header blocks", () => {
   });
 });
 
+describe("extraWorkerFirst: paths only this site's Worker answers first", () => {
+  const paths = ["/showcase/film/*.mp4", "/showcase/film/*.webm"];
+  const first = (c) => JSON.parse(wranglerText(c).replace(/^\s*\/\/.*$/gm, "")).assets.run_worker_first;
+
+  test("they come after the paths that were there, with the editor on or off", () => {
+    assert.deepEqual(first({ ...config(), extraWorkerFirst: paths }), ["/api/*", ...paths]);
+    assert.deepEqual(first({ ...withEditor(), extraWorkerFirst: paths }), ["/api/*", ...EDITOR_PATHS, ...paths]);
+    assert.equal(wranglerText({ ...config(), extraWorkerFirst: [] }), wranglerText(config()));
+  });
+
+  test("only a list of paths, and never the whole site", () => {
+    assert.deepEqual(configProblems({ ...config(), extraWorkerFirst: paths }), []);
+    for (const extraWorkerFirst of ["/x", ["x"], ["/*"], ["!/x"], ["/a b"], [1]]) assert.match(configProblems({ ...config(), extraWorkerFirst })[0], /extraWorkerFirst must be a list/, JSON.stringify(extraWorkerFirst));
+  });
+});
+
 describe("wranglerText: notes for the site that still saves to the Sheet", () => {
   test("a Pipeline address with the sheet destination explains why INTAKE_SECRET is not listed", () => {
     const text = wranglerText(config({ pipelineUrl: "https://pipeline.example.test", sheetWriter: "service-account" }));

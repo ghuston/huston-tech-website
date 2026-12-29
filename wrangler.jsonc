@@ -8,7 +8,7 @@
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/mcp", "/owner", "/owner/*", "/oauth/*", "/_sections/*", "/_owner/*", "/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/*"]
+    "run_worker_first": ["/api/*", "/mcp", "/owner", "/owner/*", "/oauth/*", "/_sections/*", "/_owner/*", "/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/*", "/showcase/film/*.mp4", "/showcase/film/*.webm"]
   },
   "vars": { "SITE_ENV": "production" },
   // Names only. Values are set with `wrangler secret put` (README, "Contact form").
