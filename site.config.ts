@@ -198,8 +198,8 @@ export const siteConfig = {
         model: "claude-haiku-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
         /** Writes a medium ask's plan after the owner says Build (build 9). */
         planModel: "claude-sonnet-5-5" as "claude-haiku-5-5" | "claude-sonnet-5-5",
-        monthlyCredits: 100,
-        dailyCredits: 30,
+        monthlyCredits: 300,
+        dailyCredits: 60,
         /**
          * Build it for me (docs/EDITING.md, that part): a section that does not exist yet, built as a preview the owner accepts or
          * drops. On by default: `perMonth` is how many a month, 0 to 10. The owner sees the offer only once the ask box is on, the

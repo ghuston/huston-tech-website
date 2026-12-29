@@ -1,7 +1,7 @@
 /**
  * The whole film in one command: `npm run film [-- --out=<folder>] [--place]`. Builds the set if the site or the editor changed, shoots every take, draws both cuts
  * and their small copies, checks both by numbers, and lays out the contact sheets. Everything goes to out-film/, or to the folder named; ends with 1
- * if a check fails. `--place` then puts the site's files (both cuts, their posters, the music) in public/showcase/film/, if every check passed. The takes show days near today (the answers were given for the week of 28 December 2026): a take stops when a day it needs has passed.
+ * if a check fails. `--place` then puts the site's files (both cuts, their posters) in public/showcase/film/ and the music beside this script, if every check passed. The takes show days near today (the answers were given for the week of 28 December 2026): a take stops when a day it needs has passed.
  */
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, statSync, writeFileSync } from "node:fs";
@@ -46,7 +46,7 @@ if (process.argv.includes("--place")) {
   const place = fileURLToPath(new URL("../../public/showcase/film/", import.meta.url));
   mkdirSync(place, { recursive: true });
   for (const [name] of SITE) cpSync(join(out, name), join(place, name));
-  cpSync(join(OUT, "music.m4a"), join(place, "music.m4a"));
+  cpSync(join(OUT, "music.m4a"), join(here, "music.m4a"));
   console.log(`Placed in ${place}`);
 }
 console.log(`The film is in ${out} (${Math.round((Date.now() - started) / 60_000)} minutes)`);

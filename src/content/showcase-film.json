@@ -2,15 +2,15 @@
   "moments": [
     {
       "words": "Say it. Your website changes.",
-      "shows": "A bakery's website on a phone, with the editor's bar under it."
+      "shows": "The Huston Logic logo, then a made-up bakery's website on a phone, with the editor's bar under it."
     },
     {
       "words": "“We're closing early this Saturday, and add a button under 'Try it now' that takes people to the demo.”",
-      "shows": "The owner taps the microphone and says this. The words appear in the ask box."
+      "shows": "The owner taps Quick changes, then the microphone, and says this. The words appear in the ask box."
     },
     {
       "words": "It checks with you.",
-      "shows": "The editor lists what will change and asks: What time do you close on Saturday? The owner taps 2:00 pm."
+      "shows": "The editor lists what will change and asks: What time do you close on Saturday, January 2, 2027? The owner taps 2:00 pm."
     },
     {
       "words": "One sentence. Three changes.",
@@ -49,7 +49,7 @@
       "shows": "The owner clicks Undo last change and publishes that. Catering is gone from the menu."
     },
     {
-      "words": "A custom website for $750. Then change it as easily as sending a text. Plus hosting from $17 a month",
+      "words": "A custom website for $750. Then change it as easily as sending a text. Plus hosting from $17 a month.",
       "shows": "The Huston Logic logo and the words Try editing this site."
     }
   ]

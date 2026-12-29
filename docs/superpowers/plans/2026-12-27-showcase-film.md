@@ -1,5 +1,9 @@
 # Plan: the showcase film (made last in the run of 27 December 2026)
 
+**Done.** The cut on the site is the one of 28 December (41 seconds); Grant kept it on 29 December, so it shows the
+editor before the ask box became a conversation. How it is made now: docs/EDITING.md, "The showcase film"
+(`npm run film`, `scripts/film/`).
+
 Source: Grant's brief of 27 December, "THE VIDEO". It replaces both showcase videos on Home with one film of the real
 editor, in two cuts. It is made after build 13 is ported here and to the two client sites, so no screen in it is out
 of date. Kind: live-site change, its own pull request.
@@ -49,7 +53,7 @@ he can try each once on the live site.
 5. **The music** (`scripts/showcase/music.mjs`): written in code, no download and no licence: warm, light and
    upbeat, 105 beats a minute, a soft kick, plucked notes, a rising pad and a clear last hit on the logo. Rendered to
    a WAV by the script, then mixed by ffmpeg to about -16 LUFS and kept as its own file
-   (`public/showcase/film/music.m4a`). STATUS says how Grant swaps in another track: replace that one file (or pass
+   (`scripts/film/music.m4a`). STATUS says how Grant swaps in another track: replace that one file (or pass
    `--music <file>`), run `npm run showcase:record`, and the cuts stay on the beat if the new track is 105 beats a
    minute; if not, set its tempo in the timeline.
 

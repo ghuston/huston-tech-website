@@ -18,7 +18,7 @@ export function ServiceListBlock({ content, anchor, headingId, labelId }: BlockP
         </h2>
         <div className="mt-8">
           {content.items.map((item, index) => (
-            <div key={item.title}>
+            <div key={index}>
               {index > 0 ? <FadingDivider className="my-12" /> : null}
               <div className="max-w-measure">
                 <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/items/${index}/title`)}>

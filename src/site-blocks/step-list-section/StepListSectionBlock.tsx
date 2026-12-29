@@ -16,7 +16,7 @@ export function StepListSectionBlock({ content, anchor, headingId, labelId }: Bl
         {buttonsUnder(
           <ol className="mt-6 max-w-intro list-decimal space-y-3 pl-6 text-body marker:font-ui marker:font-bold">
             {content.steps.map((step, index) => (
-              <li key={step.lead} className="pl-2">
+              <li key={index} className="pl-2">
                 <strong className="font-bold" {...field(`/steps/${index}/lead`)}>
                   {step.lead}
                 </strong>{" "}

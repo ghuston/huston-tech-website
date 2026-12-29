@@ -74,7 +74,7 @@ export function TryToy({ content }: { content: TryStackContent }) {
       <div className="hl-try-sheet">
         <ul className="hl-try-tiles" aria-hidden="true">
           {content.tiles.map((tile, index) => (
-            <li key={tile.label} className={index === 0 ? "hl-try-tile hl-try-tile-on" : "hl-try-tile"}>
+            <li key={index} className={index === 0 ? "hl-try-tile hl-try-tile-on" : "hl-try-tile"}>
               <TileGlyph index={index} />
               <span>{tile.label}</span>
             </li>

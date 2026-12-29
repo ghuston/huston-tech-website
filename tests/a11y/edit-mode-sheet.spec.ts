@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { showcaseDefinitions } from "../../src/blocks/showcase-list";
-import type { AnyBlockDefinition } from "../../src/blocks/schema";
+import { exampleFor as heldExample, type AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { assets, fromChanges, axeClean, headline, HEADLINE_LABEL, FIRST_HEADLINES, JPEG, makeRig, openScreen, order, pageFiles, press, routeOwner, sheet, startWords, tile, type OwnerRig, webkitHeaders, withHeadline, blocksHydrated, openAsk, openMore, openChooser, FIRST_BLOCK, firstTextOf, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
 
@@ -258,7 +258,7 @@ test.describe("the tap sheet on the home page", () => {
     const view = sheet(page, "This part of the page");
     await expect(view).toBeVisible();
     // The section's own screen: move, hide and remove, then Ask and More.
-    for (const name of ["Move up", "Move down", "Hide", "Remove", "Ask", "More"]) await expect(tile(view, name)).toBeVisible();
+    for (const name of ["Move up", "Move down", "Duplicate", "Hide", "Remove", "Ask", "More"]) await expect(tile(view, name)).toBeVisible();
     await expect(view.getByRole("button", { name: "Move up" })).toHaveAttribute("aria-disabled", "true");
     await axeClean(page);
   });
@@ -512,7 +512,7 @@ test.describe("the sheet with the ask box off", () => {
 
 /** The showcase gives a repeated heading its block and variant; the first block to use a heading keeps it. */
 function exampleFor(def: AnyBlockDefinition, variantName: string, seen: Set<string>): Record<string, unknown> {
-  const content = def.example as Record<string, unknown>;
+  const content = heldExample(def, variantName) as Record<string, unknown>;
   if (typeof content.heading !== "string") return content;
   const heading = seen.has(content.heading) ? `${content.heading} (${def.type}, ${variantName})` : content.heading;
   seen.add(content.heading);
@@ -580,7 +580,7 @@ test("a photo: Choose a photo opens the chooser and saves it at once, then the d
   await dlg.getByRole("button", { name: "Save" }).click();
   await expect(dlg).toBeHidden();
   const img = page.locator('[data-block="photo-text"] [data-hl-f="/image"] img');
-  await expect(img).toHaveAttribute("src", /\/owner\/uploads\/up\d{6}\/preview$/);
+  await expect(img).toHaveAttribute("src", /\/owner\/uploads\/[a-z0-9]{8}\/preview$/);
   await expect(img).toHaveAttribute("alt", "The team on the shop steps");
   await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
 

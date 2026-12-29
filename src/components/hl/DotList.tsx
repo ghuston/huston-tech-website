@@ -10,7 +10,7 @@ export function DotList({ items, className = "", pointer, itemField = "" }: { it
   return (
     <ul className={`space-y-3 text-control leading-list ${className}`}>
       {items.map((item, index) => (
-        <li key={item} className="flex gap-3">
+        <li key={index} className="flex gap-3">
           <span aria-hidden="true" className="mt-dot size-1.75 shrink-0 rounded-pill bg-green" />
           <span {...(pointer ? field(`${pointer}/${index}${itemField}`) : {})}>
             <Text>{item}</Text>

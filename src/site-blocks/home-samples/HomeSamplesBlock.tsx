@@ -39,11 +39,11 @@ export function HomeSamplesBlock({ content, anchor, headingId, labelId }: BlockP
             </div>
           )}
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+        <ul className="hl-pairs hl-samples mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
           {content.items.map((item, index) => {
             const preview = PREVIEWS[demoId(item.href)];
             return (
-              <li key={item.href} className="hl-sample">
+              <li key={index} className="hl-sample">
                 {/* The link covers the picture and the name. The trade sits under it, outside the link, so it stays its own tap target in Edit mode. */}
                 <div className="relative">
                   {preview ? (

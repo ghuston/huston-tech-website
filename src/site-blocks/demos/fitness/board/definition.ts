@@ -20,7 +20,7 @@ export const fitnessBoardDefinition = defineBlock({
     caption: { kind: "text", label: "Words above the table", max: 120 },
     hint: { kind: "text", label: "Hint for phones", max: 60 },
     timeHeader: { kind: "text", label: "Heading of the time column", max: 20 },
-    days: { kind: "list", label: "Day columns", min: 2, max: 6, of: { kind: "object", label: "Day", fields: { text: { kind: "text", label: "Day", max: 12 } } } },
+    days: { kind: "list", label: "Day columns", min: 6, max: 6, of: { kind: "object", label: "Day", fields: { text: { kind: "text", label: "Day", max: 12 } } } },
     rows: {
       kind: "list",
       label: "Time rows",
@@ -31,7 +31,7 @@ export const fitnessBoardDefinition = defineBlock({
         label: "Time row",
         fields: {
           time: { kind: "text", label: "Start time", max: 12 },
-          cells: { kind: "list", label: "Class for each day, in the order of the day columns", min: 2, max: 7, of: { kind: "object", label: "Class", fields: { text: { kind: "text", label: "Class", max: 18 } } } },
+          cells: { kind: "list", label: "Class for each day, in the order of the day columns", min: 6, max: 6, of: { kind: "object", label: "Class", fields: { text: { kind: "text", label: "Class", max: 18 } } } },
         },
       },
     },
@@ -48,8 +48,8 @@ export const fitnessBoardDefinition = defineBlock({
     caption: "Class times, Monday to Saturday",
     hint: "Swipe sideways for the rest of the week",
     timeHeader: "Time",
-    days: [{ text: "Mon" }, { text: "Tue" }],
-    rows: [{ time: "6:00 am", cells: [{ text: "Foundations" }, { text: "Squat" }] }],
+    days: [{ text: "Mon" }, { text: "Tue" }, { text: "Wed" }, { text: "Thu" }, { text: "Fri" }, { text: "Sat" }],
+    rows: [{ time: "6:00 am", cells: [{ text: "Foundations" }, { text: "Squat" }, { text: "Press" }, { text: "Hinge" }, { text: "Pull" }, { text: "Full body" }] }],
     note: "Sundays we are closed.",
   },
 });

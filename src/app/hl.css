@@ -1880,3 +1880,97 @@ main:has([data-block="demos-index"]) [data-block="text-section"] {
   font-style: italic;
   font-weight: 400;
 }
+
+/*
+ * Lists that know how many things they hold, so no count an owner can reach looks unfinished. Edit mode draws its own
+ * furniture among the items ([data-hl-strip]), so every count here leaves it out. Nothing changes at today's counts.
+ */
+/* Two across: an odd one at the end takes the whole row. */
+.hl-pairs > :where(:nth-child(odd of :not([data-hl-strip])):nth-last-child(1 of :not([data-hl-strip]))) {
+  grid-column: 1 / -1;
+}
+
+/* Two doors: a third one takes the row, its words kept to a readable line. */
+.hl-doors > :nth-child(odd of :not([data-hl-strip])):nth-last-child(1 of :not([data-hl-strip])) p {
+  max-width: var(--container-intro);
+}
+
+@media (min-width: 768px) {
+  /* Project cards: one that takes the whole row sets its picture beside its words. */
+  .hl-teasers > :nth-child(odd of :not([data-hl-strip])):nth-last-child(1 of :not([data-hl-strip])) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+  }
+
+  /* Three columns: one or two share the whole width. */
+  .hl-three:has(> :nth-child(1 of :not([data-hl-strip])):nth-last-child(1 of :not([data-hl-strip]))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hl-three:has(> :nth-child(1 of :not([data-hl-strip])):nth-last-child(2 of :not([data-hl-strip]))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hl-three > :nth-child(1 of :not([data-hl-strip])):nth-last-child(1 of :not([data-hl-strip])) :is(p, ul) {
+    max-width: var(--container-intro);
+  }
+}
+
+/* The sample pictures: three across on a wide screen at six; other counts fill their last row. */
+@media (min-width: 1024px) {
+  .hl-samples.hl-pairs > li {
+    grid-column: auto;
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(2 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(4 of li)),
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(8 of li)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Five: three, then two. */
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li:nth-child(n) {
+    grid-column: span 2;
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)) {
+    grid-column: span 3;
+  }
+  /* Seven: four, then three. */
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(7 of li)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(7 of li)) > li:nth-child(n) {
+    grid-column: span 3;
+  }
+  .hl-samples:has(> :nth-child(1 of li):nth-last-child(7 of li)) > :nth-child(n + 5 of li) {
+    grid-column: span 4;
+  }
+}
+
+/* Every second portrait sits a little lower, by its place, so one added or moved in Edit mode follows. */
+.hl-portraits > :where(:nth-child(even of li)) {
+  margin-top: calc(var(--spacing) * 6);
+}
+@media (min-width: 768px) {
+  .hl-portraits > :where(:nth-child(even of li)) {
+    margin-top: calc(var(--spacing) * 10);
+  }
+}
+
+/* The two of us. One portrait has its column to itself. */
+.hl-portraits:has(> :nth-child(1 of li):nth-last-child(1 of li)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Three stand in one row at every width, the middle one a little lower. */
+.hl-portraits-more:has(> :nth-child(1 of li):nth-last-child(3 of li)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+}
+/* Beside the words, three get the wider share, so each stays near the size of one of two. */
+@media (min-width: 1024px) {
+  .hl-about-more:has(.hl-portraits > :nth-child(1 of li):nth-last-child(3 of li)) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}

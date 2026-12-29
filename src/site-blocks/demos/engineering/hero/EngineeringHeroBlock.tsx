@@ -73,7 +73,7 @@ export function EngineeringHeroBlock({
                 {content.planRevision}
               </p>
             </div>
-            <dl className="fc-titleblock">
+            <dl className="fc-titleblock hl-pairs">
               <div className="fc-titleblock-cell">
                 <dt className="fc-mono" {...field("/preparedLabel")}>
                   {content.preparedLabel}

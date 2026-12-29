@@ -17,7 +17,7 @@ export function TextColumnsBlock({ content, anchor }: BlockProps<ContentOf<typeo
         {content.columns.map((column, index) => {
           const at = `/columns/${index}`;
           return (
-            <div key={column.heading}>
+            <div key={index}>
               <h2 {...field(`${at}/heading`)} className="font-ui text-h3 font-bold leading-tight tracking-head">
                 {column.heading}
               </h2>
@@ -41,7 +41,7 @@ export function TextColumnsBlock({ content, anchor }: BlockProps<ContentOf<typeo
               {column.steps && column.steps.length > 0 ? (
                 <ol className="mt-4 max-w-measure list-decimal space-y-3 pl-6 text-body marker:font-ui marker:font-bold">
                   {column.steps.map((step, stepIndex) => (
-                    <li key={step.lead} className="pl-2">
+                    <li key={stepIndex} className="pl-2">
                       <strong className="font-bold" {...field(`${at}/steps/${stepIndex}/lead`)}>
                         {step.lead}
                       </strong>{" "}
