@@ -17,7 +17,7 @@ export function HomeAboutBlock({ content, variant, headingId, labelId }: BlockPr
       <Container className={`grid items-center gap-8 md:gap-16 ${more ? "hl-about-more lg:grid-cols-2" : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"}`}>
         <ul className={`hl-portraits grid max-w-md grid-cols-2 gap-3.5 md:max-w-none md:gap-5 ${more ? "hl-portraits-more md:grid-cols-4 lg:grid-cols-2" : ""}`}>
           {content.portraits.map((portrait, index) => (
-            <li key={index} className={index % 2 === 1 ? "mt-6 md:mt-10" : undefined}>
+            <li key={index}>
               <Photo image={portrait.image} shape="4:5" sizes="(min-width: 1100px) 260px, (min-width: 768px) 22vw, 42vw" mark={field(`/portraits/${index}/image`)} />
             </li>
           ))}

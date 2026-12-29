@@ -1949,6 +1949,16 @@ main:has([data-block="demos-index"]) [data-block="text-section"] {
   }
 }
 
+/* Every second portrait sits a little lower, by its place, so one added or moved in Edit mode follows. */
+.hl-portraits > :where(:nth-child(even of li)) {
+  margin-top: calc(var(--spacing) * 6);
+}
+@media (min-width: 768px) {
+  .hl-portraits > :where(:nth-child(even of li)) {
+    margin-top: calc(var(--spacing) * 10);
+  }
+}
+
 /* The two of us. One portrait has its column to itself. */
 .hl-portraits:has(> :nth-child(1 of li):nth-last-child(1 of li)) {
   grid-template-columns: minmax(0, 1fr);
