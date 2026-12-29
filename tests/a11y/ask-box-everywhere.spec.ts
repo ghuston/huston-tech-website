@@ -107,6 +107,8 @@ const doorsOf = (page: Page): readonly Door[] => {
       if (!(await chat(page).isVisible())) await seeChat(page, true);
     }],
     ["a person's options", () => press(page.locator('[data-block="team"]').getByRole("button", { name: /: options$/ }).first(), true)],
+    // Where New sends the owner to another page to add a person (this site), the Add after the last person opens the same form.
+    ["a person's Add", () => press(page.locator('[data-block="team"]').getByRole("button", { name: /^Add/ }).first(), true)],
     ["the button's More", () => openMore(page, page.locator('[data-block="closing-cta"] [data-hl-f$="/label"]').first(), true)],
   ];
 };

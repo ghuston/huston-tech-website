@@ -3437,35 +3437,19 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
         line.box.setAttribute("aria-describedby", "hl-line-chip hl-line-hint hl-line-demo hl-line-status");
         tryLinePaint();
       };
-      /* The line stays live, because a free command needs no AI. Once this visitor's or the site's asks are used up, or the demo's AI
-         does not answer, the note says why, and so does the line when anything else is sent. */
+      /* The box stays live, because a free command needs no AI. Once this visitor's or the site's asks are used up, or the demo's AI
+         does not answer, the note says why. */
       tryLinePaint = function () {
         if (!line.demo) return;
         var s = T.status;
         var why = T.askDown ? TRY_LIMIT_DOWN : !s ? "" : !s.siteLeft ? TRY_LIMIT_SITE : s.visitorLeft === 0 ? TRY_LIMIT_VISITOR : "";
-        EXTRA.noAsk = why || (s ? "" : TRY_WAIT);
+        /* Once they are used up, or the demo's AI is down, a send is refused as on a real site: the words stay in the box. */
+        EXTRA.noAsk = why || s ? "" : TRY_WAIT;
         line.demo.textContent = why || TRY_AI_NOTE;
       };
-      /* While asks are left, the AI's own suggestions come first and the prepared samples after them. */
-      SAMPLES = function (ctx) {
-        var wrap = el("div", "");
-        if (ctx && ctx.kind === "text" && suggestOk(ctx.slot)) suggestChips(wrap, ctx);
-        wrap.appendChild(samplesNode(ctx));
-        return wrap;
-      };
-    } else {
-      /* "Shorten it for me" with no AI: one prepared answer, the words cut at a word so they fit. */
-      SHORTEN = function (slot, typed) {
-        var plain = String(typed).replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
-        var max = room(slot);
-        var cut = plain.slice(0, max + 1);
-        var at = cut.lastIndexOf(" ");
-        var fit = plain.length <= max ? plain : (at > 0 ? cut.slice(0, at) : plain.slice(0, max)).replace(/[\s,;:.\u2013\u2014-]+$/, "");
-        return Promise.resolve({ ok: true, outcome: "options", options: [fit], sample: true });
-    };
-      /* The line is live: a free command runs in this tab, and anything else is answered with the samples under it. */
-      EXTRA.noAsk = "On your own site, this asks the AI. Try a sample below.";
-  }
+      /* While asks are left, More has the AI's own suggestions, and the prepared samples stay in the chat. */
+      SAMPLES_BESIDE_AI = true;
+    }
   }
 
   EXTRA.ownerHome = false;

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, press, ringWhole, sheet, watch, webkitHeaders, fromChanges, closeChanges, sampleHeadline, newestTurn, openSamples, HEADLINE_CHANGED } from "./edit-sheet-support";
+import { activate, axeClean, expectNoWrites, expectShortened, headline, isTouch, press, ringWhole, sheet, watch, webkitHeaders, fromChanges, closeChanges, sampleHeadline, newestTurn, openSamples, HEADLINE_CHANGED, HEADLINE_SAID } from "./edit-sheet-support";
 
 // Try-it mode, build 9 (A9) at 390 wide, no sign-in, with the demo AI off: the conversation offers prepared "Sample" answers.
 // They play in the tab as messages of it; nothing is sent, nothing is saved, and none of them claims to be a live answer.
@@ -37,7 +37,7 @@ test.describe("the demo's sample asks, at 390 wide", () => {
     await expect(page.locator("dialog.sheet")).toBeHidden();
     await expectShortened(hero, original);
     await expect(bar.getByText("1 change", { exact: true })).toBeVisible();
-    await expect(bar.getByRole("button", { name: /^Undo: headline on / })).toBeVisible();
+    await expect(bar.getByRole("button", { name: new RegExp(`^Undo: ${HEADLINE_SAID} on `) })).toBeVisible();
     // One change is said as it is now.
     const said = `Changed: ${HEADLINE_CHANGED} on Home is now “${await hero.innerText()}”, in this demo only.`;
     await expect(page.getByRole("region", { name: "What changed" })).toContainText(said);

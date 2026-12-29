@@ -3578,7 +3578,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (ctx.alts) body.appendChild(altRow(ctx));
     if (slot && slot.target === "settings:business") body.appendChild(el("p", "snote", EVERY_LINE));
     if (ctx.kind === "piece" && ctx.href) row(body, "Go to this page", "go", function () { leaveTo(ctx.href); });
-    if (ctx.kind === "text" && !SAMPLES && suggestOk(slot)) suggestChips(body, ctx);
+    if (ctx.kind === "text" && (!SAMPLES || SAMPLES_BESIDE_AI) && suggestOk(slot)) suggestChips(body, ctx);
     if (ctx.kind === "text" && lookable(slot)) row(body, "How it looks", "looks", function () { lookView(ctx); });
     if (ctx.kind === "photo" && FILES_ON) row(body, "Pick from your files", "pick", function () { filesView(ctx, slot); }, filesOn() ? "" : NO_UPLOADS);
     addRows(ctx).forEach(function (a) { row(body, a.label, a.key, a.run, a.why); });
@@ -3671,6 +3671,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
   var line = { wrap: null, chipText: null, chipClear: null, label: null, box: null, mic: null, send: null, add: null, strip: null, status: null, count: null, us: null, usWrap: null, chip: { on: false, text: LINE_WHOLE, block: null, tapped: null }, ctx: null, tappedNow: false, photos: [], going: false, sendAfter: false, rec: null, listening: false, level: 0, busy: false, answering: false, max: 1000, lastHidden: null, attempt: 0, mute: false, also: "", hint: null, folding: 0 };
   /* Sample asks on the chat screen: a function of what was tapped that returns their node, or null (only the demo sets it). */
   var SAMPLES = null;
+  /* A demo that shows its samples beside a live AI keeps the AI's own suggestions in More. */
+  var SAMPLES_BESIDE_AI = false;
 
   function buildAskLine() {
     var wrap = line.wrap = el("div", "askline");

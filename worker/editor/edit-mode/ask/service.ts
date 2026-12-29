@@ -489,7 +489,7 @@ function createSession(deps: AskDeps & { big?: BigDesk }) {
     const stale = body.tappedNow !== true && newest !== undefined && (body.block !== null || body.tapped !== undefined) && newest.page === body.page && newest.block === body.block && newest.tapped === (body.tapped ?? null);
     const chain = answeredBy(before, question);
     const said = [...chain.map((turn) => turn.ask), body.ask].filter((words) => words !== "");
-    const shown = await picturesFor(body, before, chain, outline, map, said.length === 0 && !asksForPhoto(newest));
+    const shown = await picturesFor(body, told, chain, outline, map, said.length === 0 && !asksForPhoto(newest));
     if (!("photos" in shown)) return shown;
     const user = built.message({ photos: shown.photos, conversation: conversation(told, map, marks, now()), answers: question !== undefined, tappedEarlier: stale });
     const asked = said.join("\n");
