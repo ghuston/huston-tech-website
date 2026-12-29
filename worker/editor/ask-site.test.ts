@@ -129,3 +129,30 @@ test("asks on a sample page stay on that sample, and asks elsewhere leave the sa
   const site = tagOf(rig.requests[0], "site") as { pages: { page: string }[] };
   assert.equal(site.pages.some((page) => page.page.startsWith("/demos/")), false);
 });
+
+test("what was said on a sample page is no part of an ask about this site, nor the other way round", async () => {
+  const rig = await rigOf();
+  const sample = SAMPLES[0] as PageFile;
+  const left = () => toolsReply([callOf.left("That needs a person.")]);
+  rig.queue.push(left, left, left);
+  await ask(rig, "a first ask about the whole home page");
+  await ask(rig, "a second ask about the made up shop", sample.path);
+  await ask(rig, "a third ask about the whole home page");
+  const sent = (at: number) => JSON.stringify(rig.requests[at]);
+  assert.ok(!sent(1).includes("a first ask about"), "the sample page was told what was said about this site");
+  assert.ok(sent(2).includes("a first ask about"), "the conversation about this site goes on");
+  assert.ok(!sent(2).includes("made up shop"), "this site was told what was said on a sample page");
+});
+
+test("a sample page's own parts: none is added or copied, the header stays above them, and each says so in the owner's words", async () => {
+  const rig = await rigOf();
+  for (const sample of SAMPLES) {
+    const state = (await rig.t.editor.editState({ email: "owner@example.test" }, sample.path)).data;
+    const entries = state?.layout?.entries ?? [];
+    assert.match(String(entries[1]?.down), /^This part stays at the top of the page\.$/, sample.path);
+    assert.match(String(entries.at(-1)?.up), /^This part stays at the end of the page\.$/, sample.path);
+    for (const entry of entries) if (entry.dup !== null) assert.equal(entry.dup, "This page takes no second part like this one. Change its words or photos instead.", `${sample.path} ${entry.type}`);
+    const added = await rig.t.editor.layoutSave({ email: "owner@example.test" }, { page: sample.path, action: "add", after: entries[1]?.key ?? null, type: "faq" });
+    assert.deepEqual((added.data as { problems: string[] }).problems, ["This sample page is made of its own parts, so another can't be added. Change the ones it has instead."], sample.path);
+  }
+});

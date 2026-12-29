@@ -114,10 +114,10 @@ test("the editor's own rules still apply: over the limit, an HTML tag, an added 
   assert.equal(long.text, "This headline is 200 letters. It fits 90.");
   const tag = await save(t, "/", "/blocks/0/content/title", "Hello <b>there</b>");
   assert.equal(tag.isError, true);
-  assert.equal(tag.text, "Something in this change doesn't fit. Send to a person.");
+  assert.equal(tag.text, "Your site's own rules didn't take that change, so nothing was changed. Try it another way, or send to a person.");
   const placeholder = await save(t, "/", "/blocks/0/content/title", "Hello [[name]]");
   assert.equal(placeholder.isError, true);
-  assert.equal(placeholder.text, "Something in this change doesn't fit. Send to a person.");
+  assert.equal(placeholder.text, "Your site's own rules didn't take that change, so nothing was changed. Try it another way, or send to a person.");
   assert.equal((await state(t, "/")).draft.count, 0);
 });
 
@@ -228,7 +228,7 @@ test("a review that cannot be built after dropping the old proposal leaves a dra
   t.kv.resetRequest();
   const failed = await t.editor.editReview(owner);
   assert.equal(failed.isError, true);
-  assert.equal(failed.text, "Something in this change doesn't fit. Send to a person.");
+  assert.equal(failed.text, "Your site's own rules didn't take that change, so nothing was changed. Try it another way, or send to a person.");
   assert.equal((await t.editor.waiting()).data.length, 0, "the old proposal is gone");
   assert.equal((await state(t, "/")).draft.review, null, "and the draft no longer names it");
 });
