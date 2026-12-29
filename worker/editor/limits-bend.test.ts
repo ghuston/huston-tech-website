@@ -105,3 +105,21 @@ test("by ask it is the same: the AI is told the room of the roomiest design, and
   assert.deepEqual(ran.left, []);
   assert.match(JSON.stringify(ran.run), /That design holds 2 questions, so I changed it to the one that holds 4\./);
 });
+
+test("this site's \"The two of us\": a third photo changes it to its larger design, and one Undo brings two back", async () => {
+  const def = registry.find((entry) => entry.type === "home-about") ?? assert.fail("no section");
+  const content = def.example as { portraits: unknown[] };
+  const files = Object.fromEntries(["window-light", "vase-and-pears"].map((name) => [`public/images/examples/${name}.jpg`, "jpg-bytes"]));
+  const home = JSON.parse(seedFiles()["src/content/pages/home.json"]) as { blocks: unknown[] };
+  home.blocks.splice(1, 0, { type: "home-about", content: { ...content, portraits: content.portraits.slice(0, 2), link: { label: "More about me", href: "/" } } });
+  const t = makeTestEditor({ github: seedSite({ "src/content/pages/home.json": JSON.stringify(home, null, 2), ...files }) });
+  const add = (body: Record<string, unknown>) => t.editor.layoutSave(OWNER, { page: "/", block: 1, list: "/portraits", ...body } as never);
+  const added = ok(await add({ action: "add-item", content: content.portraits[1] })).data as LayoutSaveData;
+  assert.equal(added.bent, "That design holds 2 photos, so I changed it to the one that holds 4.");
+  assert.equal((await publishedPage(t, "home.json")).blocks[1].variant, "three-or-four");
+
+  const again = makeTestEditor({ github: seedSite({ "src/content/pages/home.json": JSON.stringify(home, null, 2), ...files }) });
+  ok(await again.editor.layoutSave(OWNER, { page: "/", block: 1, list: "/portraits", action: "duplicate-item", index: 0 } as never));
+  ok(await again.editor.editHistory(OWNER, "undo"));
+  assert.equal(((await again.editor.editState(OWNER, "/")).data as EditStateData).draft.count, 0);
+});
