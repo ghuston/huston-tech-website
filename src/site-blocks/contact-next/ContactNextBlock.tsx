@@ -19,7 +19,7 @@ export function ContactNextBlock({ content, headingId, labelId }: BlockProps<Con
         </h2>
         <ol className="mt-8 max-w-measure space-y-5 text-control leading-list">
           {content.steps.map((step, index) => (
-            <li key={step.lead} className="flex gap-4">
+            <li key={index} className="flex gap-4">
               <span aria-hidden="true" className="w-6 shrink-0 font-ui text-item font-semibold text-green">
                 {index + 1}
               </span>

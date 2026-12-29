@@ -31,7 +31,7 @@ export function DemosIndexBlock({ content, anchor, headingId, labelId }: BlockPr
             const id = demoId(item.see.href);
             const preview = PREVIEWS[id];
             return (
-              <li key={item.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <li key={index} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
                 {/* The words come first on a phone, so a sample's name and links lead and its screenshot follows. */}
                 <div className={preview ? `lg:col-span-5 ${index % 2 === 1 ? "lg:order-1" : "lg:order-2"}` : "lg:col-span-12"}>
                   <h3 className="font-ui text-card-title font-bold" {...field(`/items/${index}/name`)}>

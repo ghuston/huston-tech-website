@@ -50,7 +50,7 @@ export function SectionNav({ label, items, sticky = false, className = "", marks
       <div className="mx-auto w-full max-w-page px-5 md:px-10">
         <ul className="-mx-5 flex gap-7 overflow-x-auto px-5 md:mx-0 md:px-0">
           {items.map((item, index) => (
-            <li key={item.href} className="shrink-0">
+            <li key={index} className="shrink-0">
               <a
                 href={item.href}
                 aria-current={current === item.href.slice(1) ? "location" : undefined}

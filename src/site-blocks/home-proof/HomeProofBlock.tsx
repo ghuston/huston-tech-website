@@ -33,7 +33,7 @@ export function HomeProofBlock({ content, anchor, headingId, labelId }: BlockPro
         <div className="mt-7 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-7">
           {content.teasers.map((teaser, index) => (
             <CaseStudyTeaser
-              key={teaser.name}
+              key={index}
               name={teaser.name}
               body={teaser.body}
               href={teaser.link.href}

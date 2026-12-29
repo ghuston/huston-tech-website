@@ -25,7 +25,7 @@ export function AppsSetupBlock({ content, anchor, headingId, labelId }: BlockPro
         </div>
         <div>
           {content.items.map((item, index) => (
-            <div key={item.title}>
+            <div key={index}>
               {index > 0 ? <FadingDivider className="my-8" /> : null}
               <h3 className="font-ui text-item font-semibold" {...field(`/items/${index}/title`)}>
                 {item.title}

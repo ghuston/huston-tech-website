@@ -15,7 +15,7 @@ export function TalkPairs({ pairs, pointer }: { pairs: readonly TalkPair[]; poin
   return (
     <InViewOnce as="ul" className="hl-pairs flex flex-col gap-5.5 md:gap-6.5" threshold={0.35}>
       {pairs.map((pair, index) => (
-        <li key={pair.said} data-pair="" className="flex flex-col gap-2">
+        <li key={index} data-pair="" className="flex flex-col gap-2">
           <p className="hl-bubble self-end" {...fieldAt(pointer, `/${index}/said`)}>
             {pair.said}
           </p>

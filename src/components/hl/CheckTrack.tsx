@@ -20,7 +20,7 @@ export function CheckTrack({ stops, pointer }: { stops: readonly Stop[]; /** Edi
         const last = index === stops.length - 1;
         return (
           <li
-            key={stop.title}
+            key={index}
             className={last ? "hl-stop hl-stop-end" : "hl-stop"}
           >
             <span aria-hidden="true" className="hl-stop-bar" />

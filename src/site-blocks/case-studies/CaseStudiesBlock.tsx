@@ -25,7 +25,7 @@ export function CaseStudiesBlock({ content, anchor, headingId, labelId }: BlockP
         </h2>
         <div className="mt-10">
           {content.studies.map((study, index) => (
-            <div key={study.id}>
+            <div key={index}>
               {index > 0 ? <FadingDivider className="my-15" /> : null}
               <SystemsCaseStudy study={study} phasesHeading={content.phasesHeading} pointer={`/studies/${index}`} phasesPointer="/phasesHeading" />
             </div>

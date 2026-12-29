@@ -32,7 +32,7 @@ export function HomeWhyBlock({ content, anchor, headingId, labelId }: BlockProps
         {buttonsUnder(
           <ul className="mt-8 grid md:mt-12 md:grid-cols-3 md:gap-x-12">
             {content.points.map((point, index) => (
-              <li key={point.title} className="border-t border-hairline py-4 md:py-5">
+              <li key={index} className="border-t border-hairline py-4 md:py-5">
                 <b className="font-ui text-item font-semibold" {...field(`/points/${index}/title`)}>
                   {point.title}
                 </b>
