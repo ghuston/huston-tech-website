@@ -608,6 +608,14 @@ body:has([data-demo="bakery"]) > a[href="#main"] {
     right: 0;
     border-radius: 0 8px 8px 0;
   }
+  /* Three tickets fill the rail: three across, and the rail ends at the third. */
+  .nr-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nr-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)) > :nth-child(3 of li)::before {
+    right: 0;
+    border-radius: 0 8px 8px 0;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* The ol is the one data-arrive target (a ticket clipped by the sideways-scrolling rail would never intersect); once it is released the tickets drop in a stagger. */

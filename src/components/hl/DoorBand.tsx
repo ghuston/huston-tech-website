@@ -29,7 +29,7 @@ export function DoorBand({ doors, label, link, linkMark }: DoorBandProps) {
   return (
     <section id="hello" aria-label={label} className="scroll-mt-6 md:scroll-mt-12">
       <Glow variant="seam" className="left-1/2 -top-65 -ml-162.5" />
-      <Container className="relative grid gap-4.5 md:grid-cols-2 md:gap-7">
+      <Container className="hl-pairs hl-doors relative grid gap-4.5 md:grid-cols-2 md:gap-7">
         {doors.map((door, index) => (
           <Door key={index}>
             <h2 className="font-ui text-h3 font-bold" {...field(`/doors/${index}/name`)}>

@@ -2190,7 +2190,7 @@ A heading with a tag, the client quotes chosen for the home page, a row of surve
 
 ## The two of us (`home-about`)
 
-Two portraits side by side, a heading, one paragraph and a link to the About page.
+Portraits side by side, a heading, one paragraph and a link to the About page.
 
 **Where it can go:** anywhere, once. This is one of this site's own blocks.
 
@@ -2198,13 +2198,14 @@ Two portraits side by side, a heading, one paragraph and a link to the About pag
 
 **Variants** (set with `variant`; the first is used when it is left out):
 
-- `default` (default): The portraits on the left, words on the right (portraits first on phones).
+- `default` (default): The portraits on the left, words on the right (portraits first on phones). Holds 1 to 2 in `portraits`.
+- `three-or-four`: Three or four portraits, every second one a little lower, with the words beside them on a wide screen and under them on a smaller one. Holds 3 to 4 in `portraits`.
 
 **Fields** (inside `content`):
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `portraits` | Portraits. Shown side by side, the second one a little lower. | yes | 1 to 2 items |
+| `portraits` | Portraits. Shown side by side, every second one a little lower. | yes | 1 to 4 items |
 | `portraits[].image` | Portrait | yes | a picture under /images/ with real alt text, shape 4:5 |
 | `heading` | Heading | yes | up to 60 characters |
 | `body` | Paragraph | yes | up to 400 characters |
@@ -2227,8 +2228,20 @@ Two portraits side by side, a heading, one paragraph and a link to the About pag
     },
     {
       "image": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
+      }
+    },
+    {
+      "image": {
         "src": "/images/examples/window-light.jpg",
         "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+      }
+    },
+    {
+      "image": {
+        "src": "/images/examples/vase-and-pears.jpg",
+        "alt": "Abstract still life: a pale vase and two pears in soft window light"
       }
     }
   ],
@@ -3904,11 +3917,11 @@ The week's class times as a real table (days across, times down) drawn as a whit
 | `caption` | Words above the table | yes | up to 120 characters |
 | `hint` | Hint for phones | yes | up to 60 characters |
 | `timeHeader` | Heading of the time column | yes | up to 20 characters |
-| `days` | Day columns | yes | 2 to 6 items |
+| `days` | Day columns | yes | 6 to 6 items |
 | `days[].text` | Day | yes | up to 12 characters |
 | `rows` | Time rows | yes | 1 to 8 items |
 | `rows[].time` | Start time | yes | up to 12 characters |
-| `rows[].cells` | Class for each day, in the order of the day columns | yes | 2 to 7 items |
+| `rows[].cells` | Class for each day, in the order of the day columns | yes | 6 to 6 items |
 | `rows[].cells[].text` | Class | yes | up to 18 characters |
 | `note` | Words under the table | yes | up to 200 characters |
 
@@ -3943,6 +3956,18 @@ The week's class times as a real table (days across, times down) drawn as a whit
     },
     {
       "text": "Tue"
+    },
+    {
+      "text": "Wed"
+    },
+    {
+      "text": "Thu"
+    },
+    {
+      "text": "Fri"
+    },
+    {
+      "text": "Sat"
     }
   ],
   "rows": [
@@ -3954,6 +3979,18 @@ The week's class times as a real table (days across, times down) drawn as a whit
         },
         {
           "text": "Squat"
+        },
+        {
+          "text": "Press"
+        },
+        {
+          "text": "Hinge"
+        },
+        {
+          "text": "Pull"
+        },
+        {
+          "text": "Full body"
         }
       ]
     }
