@@ -618,7 +618,8 @@ export const LISTS_SCRIPT = String.raw`  /* ---------- lists, on the page (build
       if (list.row) announce("Moved this button " + (dir === "up" ? "first" : "second") + ", not published.");
       else announce("Moved this " + itemOne(list) + " " + dir + (thing ? ", now " + thing.place + " of " + thing.total : "") + ", not published.");
       if (after && sh.open) { after(ref); return; }
-      var stays = sh.open && (sh.view === "more" || (sh.view === "main" && sh.ctx.kind === "item"));
+      /* Said in the ask box, the sheet closes and the page shows where the item went. */
+      var stays = !line.mute && sh.open && (sh.view === "more" || (sh.view === "main" && sh.ctx.kind === "item"));
       if (stays) {
         if (thing) thing.el.scrollIntoView({ block: "center", behavior: "auto" });
         /* The sheet stays, so an item can go up twice. */
@@ -1510,7 +1511,15 @@ export const LISTS_SCRIPT = String.raw`  /* ---------- lists, on the page (build
     var host = el("div", "");
     var inputs = {};
     var helps = {};
+    /* Two times stand side by side, so the form leaves room above it for the part of the page it adds to. */
+    var beside = null;
     c.fields.forEach(function (f) {
+      var into = host;
+      if (f.kind === "time") {
+        if (!beside) { beside = el("div", "pair"); host.appendChild(beside); }
+        into = el("div", "");
+        beside.appendChild(into);
+      } else beside = null;
       var id = "hl-doc-" + f.name;
       var long = f.kind === "text" && f.max >= 300;
       var inp = el(long ? "textarea" : "input", "");
@@ -1522,15 +1531,15 @@ export const LISTS_SCRIPT = String.raw`  /* ---------- lists, on the page (build
       if (item) inp.value = item.values[f.name] || "";
       var lab = el("label", "fld", f.label);
       lab.setAttribute("for", id);
-      host.appendChild(lab);
+      into.appendChild(lab);
       if (f.help) {
         var h = el("p", "help", f.help);
         h.id = id + "-h";
-        host.appendChild(h);
+        into.appendChild(h);
         helps[f.name] = h.id;
         inp.setAttribute("aria-describedby", h.id);
       }
-      host.appendChild(inp);
+      into.appendChild(inp);
       inputs[f.name] = inp;
     });
     var tick = null;

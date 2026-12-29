@@ -5,7 +5,7 @@ import { showcaseDefinitions } from "../../src/blocks/showcase-list";
 import { exampleFor as heldExample, type AnyBlockDefinition } from "../../src/blocks/schema";
 import { showcase } from "../../src/content/showcase";
 import { tryItPage } from "../../src/edit-mode/try-it-pages";
-import { axeClean, changeWords, expectNoWrites, HEADLINE_LABEL, isTouch, openScreen, openSheet, order, press, sheet, tile, watch, webkitHeaders, blocksHydrated, openAsk, openThing, openChooser, headline as heroHeadline, fromChanges, makePng, toReview, HEADLINE_AT, HEADLINE, HEADLINE_SHEET } from "./edit-sheet-support";
+import { axeClean, changeWords, expectNoWrites, HEADLINE_LABEL, isTouch, openScreen, openSheet, order, press, sheet, tile, watch, webkitHeaders, blocksHydrated, openThing, openChooser, headline as heroHeadline, fromChanges, makePng, toReview, HEADLINE_AT, HEADLINE, HEADLINE_SHEET, openMore } from "./edit-sheet-support";
 
 // Try-it mode with the tap sheet (docs/superpowers/specs/2026-12-11-edit-mode-build-5-design.md, P10): the walk a visitor makes with
 // no sign-in (no hl_edit cookie; "/?try-it") at 390 wide: tap the words and change them (in the top card on a touch screen, in place with
@@ -78,7 +78,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
       const card = page.getByRole("dialog", { name: HEADLINE_SHEET });
       await expect(card).toBeVisible();
       await axeClean(page);
-      const box = card.getByRole("textbox");
+      const box = card.getByRole("textbox").first();
       await box.fill("Words I changed in the demo");
       await expect(hero).toHaveText("Words I changed in the demo");
       await card.getByRole("button", { name: "Done" }).tap();
@@ -258,8 +258,8 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     const hero = heroHeadline(page);
     // The chips show once the demo's status has come back.
     await expect.poll(async () => {
-      const dlg = await openAsk(page, hero, touch, HEADLINE_LABEL);
-      const there = await dlg.getByRole("group", { name: "Or pick one (each uses 1 ask):" }).count();
+      const dlg = await openMore(page, hero, touch, HEADLINE_LABEL);
+      const there = await dlg.getByRole("group", { name: "Have the AI write it (each uses 1 ask):" }).count();
       if (there === 0) {
         await page.keyboard.press("Escape");
         await expect(page.locator("dialog.sheet")).toBeHidden();
@@ -267,7 +267,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
       }
       return there;
     }).toBe(1);
-    const dlg = sheet(page, "Ask");
+    const dlg = sheet(page, "More");
     await axeClean(page);
 
     // A refusal is said in words, with a way back.
@@ -278,7 +278,7 @@ test.describe("the try-it walk, no sign-in, at 390 wide", () => {
     await press(refused.getByRole("button", { name: "Back" }), touch);
 
     // Options are picked from; the pick is a change in this tab.
-    await press(sheet(page, "Ask").getByRole("button", { name: "Shorter", exact: true }), touch);
+    await press(sheet(page, "More").getByRole("button", { name: "Shorter", exact: true }), touch);
     const view = sheet(page, "Shorter");
     await expect(view.getByText("Pick one")).toBeVisible();
     await expect(view.locator("button.opt2")).toHaveCount(3);

@@ -257,7 +257,9 @@ export interface AskAnswer {
   bigBuild?: BigAllowance;
   /** done and partial after a plan: where each change is, in order, for the tour that shows them one by one. */
   tour?: AskTarget[];
-  /** done and partial after a plan: what its steps did that is not one field (a section added, moved or removed, a list item, a new page), one plain line each. */
+  /** Where something changed: the stamp of its step in the draft's history (`undoAt` while it is the newest), so Undo under the reply never takes back another change. */
+  step?: string;
+  /** done and partial: every change that was made, one plain line each, as things are now ("“Our tea” is hidden now"). The message holds the line of a single change as it stands here. */
   did?: string[];
 }
 

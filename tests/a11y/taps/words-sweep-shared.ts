@@ -9,7 +9,7 @@ import { OWNER_WORDS } from "../../../src/edit-mode/owner-words";
 /** The editor's own words: its screens and its buttons. A new one is added here, where a review sees it. */
 const EDITOR_WORDS = new Set([
   "Remove this button", "See sample asks", "Hide this part",
-  "Done", "Bold", "Cancel", "Format", "Italic", "Link", "Accent", "List", "New line", "Take the link off", "Ask", "Ask AI", "More", "Back", "Close", "Quick changes", "What do you want to do?", "Change this page", "Speak your ask", "Ask about the whole page instead", "Shorten it for me",
+  "Done", "Bold", "Cancel", "Format", "Italic", "Link", "Accent", "List", "New line", "Take the link off", "Ask", "Add photo", "Microphone", "Send", "See chat", "Start over", "Try again", "Undo", "See what changed", "Do it", "Build", "Change my ask", "More", "Back", "Close", "Quick changes", "What do you want to do?", "Change this page", "Ask about the whole page", "Shorten it for me",
   "More things you can do", "Everything else",
   "Choose a photo", "Add photos", "Choose what shows", "Describe it", "Pick from your files",
   "Move up", "Move down", "Duplicate", "Duplicate this part", "Room for more", "Hide", "Remove", "Give it a last day", "Change the last day", "Next", "Save", "Take back", "Put them back in order", "How this part looks", "Change the address",
@@ -51,9 +51,9 @@ export const read = (page: Page): Promise<Surface | null> =>
     if (!root || !open) return null;
     const line = (node: Element | null | undefined): string => (node?.textContent ?? "").replace(/\s+/g, " ").trim();
     const shown = (node: Element): boolean => node.getClientRects().length > 0;
-    const buttons = [...open.querySelectorAll("button")].filter(shown);
     // A sample ask is a sentence to send, not a label: it may take two lines.
-    const wrapped = buttons.filter((b) => !b.hasAttribute("data-sample")).filter((b) => {
+    const buttons = [...open.querySelectorAll("button:not([data-sample])")].filter(shown);
+    const wrapped = buttons.filter((b) => {
       const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const range = document.createRange();
@@ -89,9 +89,10 @@ export async function look(page: Page, narrowed?: Set<string>): Promise<Surface 
   return wide && { ...wide, wrapped: [...wide.wrapped, ...(narrow?.wrapped ?? []).map((name) => `${name} (at 320)`)] };
 }
 
+export const QUICK = "What do you want to do?";
 export const PEOPLE = "Send to a person";
-/** The line under each of the two, on a screen that has both (the demo says its own of the second). */
-export const BOTH = [/^The AI changes your draft\. Nothing is live until you publish\.$/, /^(?:Goes to Grant at Huston Logic\.|On your own site, this sends your request)/];
+/** The line under it where the ask box could be taken for it: Quick changes and the conversation (the demo says its own). */
+const WHO = /^(?:Goes to Grant at Huston Logic\.|On your own site, this sends your request)/;
 
 /** What is wrong with one screen, in words that say where it is. */
 export function problems(where: string, s: Surface | null): string[] {
@@ -99,12 +100,11 @@ export function problems(where: string, s: Surface | null): string[] {
   const out: string[] = [];
   if (!known(s.title)) out.push(`${where}: the title "${s.title}" is on neither list`);
   if (s.title !== "Switch page" && s.title !== "Files" && s.title !== DESIGNS) for (const b of s.buttons) if (!known(b)) out.push(`${where}, ${s.title}: the button "${b}" is on neither list`);
-  // One way to a person on a screen; beside the ask's own button, each has its line.
+  // One way to a person on a screen; where asks are sent and answered, its line says who that is.
   const people = s.buttons.filter((b) => b === "Send to a person").length;
   if (people > 1) out.push(`${where}, ${s.title}: ${people} buttons that send to a person`);
-  if (people > 0 && s.buttons.includes("Ask AI")) for (const said of BOTH) if (!s.texts.some((text) => said.test(text))) out.push(`${where}, ${s.title}: Ask AI and Send to a person with no line ${String(said)}`);
-  const saidWho = s.texts.filter((text) => BOTH[1]!.test(text)).length;
-  if (saidWho > 1 || (saidWho === 0 && s.title === PEOPLE)) out.push(`${where}, ${s.title}: where a request to a person goes is said ${saidWho} times`);
+  const saidWho = s.texts.filter((text) => WHO.test(text)).length;
+  if (saidWho > 1 || (saidWho === 0 && (s.title === PEOPLE || (people > 0 && (s.title === QUICK || s.title === "Ask"))))) out.push(`${where}, ${s.title}: where a request to a person goes is said ${saidWho} times`);
   for (const b of s.wrapped) out.push(`${where}, ${s.title}: the button "${b}" takes two lines`);
   // A title of ours is found alone, or after "in", "after" or a colon: inside a sentence its words are plain English.
   for (const text of s.texts) for (const name of OURS) if (text === name || new RegExp(`(?:: |, in |^in |after |^About )${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.?$`, "i").test(text)) out.push(`${where}, ${s.title}: "${text}" shows our own name "${name}"`);
