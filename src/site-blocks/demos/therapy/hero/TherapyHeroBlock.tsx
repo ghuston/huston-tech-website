@@ -21,11 +21,13 @@ export function TherapyHeroBlock({ content, anchor, headingId, labelId, primary 
           <p className="ss-lede ss-in ss-in-2" {...field("/intro")}>
             {content.intro}
           </p>
-          <p className="ss-in ss-in-3">
-            <a className="ss-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
-              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-            </a>
-          </p>
+          {content.action && (
+            <p className="ss-in ss-in-3">
+              <a className="ss-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
+                <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+              </a>
+            </p>
+          )}
           <p className="ss-note ss-in ss-in-3" {...field("/note")}>
             {content.note}
           </p>

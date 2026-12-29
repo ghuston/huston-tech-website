@@ -18,9 +18,11 @@ export function FitnessHeaderBlock({ content, business, marked }: BlockProps<Con
             {content.place}
           </p>
         </div>
-        <a className="lh-header-link" href={content.action.href} {...linkProps(content.action.href)}>
-          <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-        </a>
+        {content.action && (
+          <a className="lh-header-link" href={content.action.href} {...linkProps(content.action.href)}>
+            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+          </a>
+        )}
       </div>
     </header>
   );

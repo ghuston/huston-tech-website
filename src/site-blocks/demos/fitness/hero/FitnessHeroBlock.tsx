@@ -23,9 +23,11 @@ export function FitnessHeroBlock({ content, anchor, headingId, labelId, primary 
           {content.intro}
         </p>
         <p className="lh-action-row lh-in" data-i="3">
-          <a className="lh-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
-            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-          </a>
+          {content.action && (
+            <a className="lh-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
+              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+            </a>
+          )}
           <span className="lh-note" {...field("/note")}>
             {content.note}
           </span>

@@ -51,12 +51,14 @@ export function EngineeringHeaderBlock({
         <p className="fc-header-sheet fc-mono" {...field("/sheet")}>
           {content.sheet}
         </p>
-        <a
-          className="fc-button demo-press fc-header-action"
-          href={content.action.href} {...linkProps(content.action.href)}
-        >
-          <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-        </a>
+        {content.action && (
+          <a
+            className="fc-button demo-press fc-header-action"
+            href={content.action.href} {...linkProps(content.action.href)}
+          >
+            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+          </a>
+        )}
       </div>
     </header>
   );

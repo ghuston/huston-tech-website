@@ -8,7 +8,7 @@ export const therapyHeaderDefinition = defineBlock({
   source: "site",
   fields: {
     license: { kind: "text", label: "Therapist and license line", max: 120 },
-    action: { kind: "action", label: "Call button", labelMax: 40 },
+    action: { kind: "action", label: "Call button", labelMax: 40, required: false },
   },
   variants: [{ name: "default", description: "The name in a soft serif on the left, the call link on the right, a thin clay rule under both." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "top" },

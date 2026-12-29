@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, headline, HEADLINE_LABEL, openAsk, ownerSession, pageFiles, sheet, type OwnerRig } from "./edit-sheet-support";
+import { activate, answerRoom, assets, axeClean, headline, HEADLINE_LABEL, openAsk, ownerSession, pageFiles, ringWhole, sheet, withHeadline, type OwnerRig } from "./edit-sheet-support";
 
 // Ask for anything, the screens (docs/superpowers/plans/2026-12-27-edit-mode-build-13-pr5.md, B5b), against the real Worker
 // routes with the rig's scripted fake AI: a held ask said back, its one blank, the parts no step can do, a question with chips.
@@ -20,8 +20,8 @@ function pages(): Record<string, string> {
 }
 
 type Extra = Parameters<typeof ownerSession>[4];
-async function start(page: Page, context: BrowserContext, browserName: string, options: Extra = {}): Promise<OwnerRig> {
-  const rig = await ownerSession(page, context, browserName, pages(), { ai: {}, assets, ...options });
+async function start(page: Page, context: BrowserContext, browserName: string, options: Extra = {}, words = ""): Promise<OwnerRig> {
+  const rig = await ownerSession(page, context, browserName, words ? withHeadline(pages(), words) : pages(), { ai: {}, assets, ...options });
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Edit mode" }).getByText("No changes yet")).toBeVisible();
   return rig;
@@ -349,3 +349,55 @@ test("a plan that would empty a line is listed first with that line at the top, 
   expect((await sent).postDataJSON()).toEqual({ held: "p1" });
   await expect(view).toBeHidden();
 });
+
+test("the outline of an answer's heading is whole, however long the answer under it is", async ({ page, context, browserName }, testInfo) => {
+  const touch = touchOf(testInfo);
+  await start(page, context, browserName);
+  const heading = async (words: string, reply: Record<string, unknown> | null): Promise<void> => {
+    if (reply) await answered(page, "ask", reply);
+    const view = await ask(page, NAMED, touch);
+    await ringWhole(view.getByText(words, { exact: true }));
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+  };
+  // Short enough that the answer is taller than its sheet, which then brings the heading to its top.
+  await page.setViewportSize({ width: 390, height: 500 });
+  await heading("Here is what will change:", null);
+  const many = Array.from({ length: 9 }, (_, i) => `Part ${i + 1} of what you want, in words that take more than one line of the sheet.`);
+  await heading("Here is what I think you want:", { ok: true, outcome: "say-back", message: "Here is what I think you want:", understood: many, reach: "page", cost: 5 });
+  await heading("Which Friday do you mean?", { ok: true, outcome: "question", message: "Which Friday do you mean?", question: "Which Friday do you mean?", choices: ["Friday, January 1", "Friday, January 8"] });
+});
+
+// The words above an answer are the site's and the owner's, so they can be long: a headline that is cut to fill two lines of the
+// sheet, and an ask that fills its box. Whatever comes back is still read through more than a slot, down to the smallest phone.
+const LONG_HEADLINE = "Handmade things for your home, finished by hand and looked after for years.";
+const LONG_ASK = "Please make the whole page calmer and shorter, take out anything that sounds like an advert, say that we are open on Sundays from now on, and add a part near the top about the new workshop.";
+const NINE = Array.from({ length: 9 }, (_, i) => `Part ${i + 1} of what you want, in words that take more than one line of the sheet.`);
+const UNDONE = [{ what: "Online ordering", kind: "person" }, { what: "A countdown clock", kind: "build" }];
+/** Every way an ask can come back, with the words that open the answer; `heading` where the focus goes to them. */
+const ANSWERS: { first: string | RegExp; heading: boolean; reply: Record<string, unknown> }[] = [
+  { first: "Here is what I think you want:", heading: true, reply: { ok: true, outcome: "say-back", message: "Here is what I think you want:", understood: NINE, reach: "page", cost: 5 } },
+  { first: "Here is what I think you want:", heading: true, reply: { ok: true, outcome: "big", message: "This needs Huston Logic to build.", understood: NINE.slice(0, 3), needs: "A clock that counts down needs to be built." } },
+  { first: "Here is what will change:", heading: true, reply: { ok: true, outcome: "say-back", held: "r1", message: "Here is what will change:", lines: NINE, left: [] } },
+  { first: "Which Friday do you mean?", heading: true, reply: { ok: true, outcome: "question", message: "Which Friday do you mean?", question: "Which Friday do you mean?", choices: ["Friday, January 1", "Friday, January 8"] } },
+  { first: /^I couldn't do 2 parts/, heading: true, reply: { ok: true, outcome: "nothing", message: "I can't do that here.", left: UNDONE } },
+  { first: "What is the new price of the workshop?", heading: false, reply: { ok: true, outcome: "question", message: "What is the new price of the workshop?", question: "What is the new price of the workshop?" } },
+  { first: "Those words are too long for this part.", heading: false, reply: { ok: true, outcome: "refused", message: "Those words are too long for this part.", problems: ["The headline is 90 letters, and 80 fit.", "The introduction is 300 letters, and 240 fit."] } },
+];
+for (const [width, height] of [[390, 700], [390, 500], [320, 480]] as const) {
+  test(`an answer has room to be read, with a long headline and a long ask above it, at ${width} by ${height}`, async ({ page, context, browserName }, testInfo) => {
+    const touch = touchOf(testInfo);
+    await page.setViewportSize({ width, height });
+    await start(page, context, browserName, {}, LONG_HEADLINE);
+    for (const { first, heading, reply } of ANSWERS) {
+      await answered(page, "ask", reply);
+      const view = await ask(page, LONG_ASK, touch);
+      const words = view.locator(".sbody").getByText(first, { exact: true });
+      await answerRoom(view, words);
+      if (heading) await ringWhole(words);
+      else await expect(view.getByLabel("Ask for a change").or(view.getByLabel("Your answer"))).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
+    }
+  });
+}

@@ -25,9 +25,11 @@ export function BakeryHeaderBlock({ content, business, marked }: BlockProps<Cont
         </div>
         <div className="nr-header-actions">
           <DemoContact by="phone" className="nr-phone" business={business} marked={marked} />
-          <a className="nr-button nr-button-small demo-press" href={content.action.href} {...linkProps(content.action.href)}>
-            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-          </a>
+          {content.action && (
+            <a className="nr-button nr-button-small demo-press" href={content.action.href} {...linkProps(content.action.href)}>
+              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+            </a>
+          )}
         </div>
       </div>
     </header>

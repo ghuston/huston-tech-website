@@ -22,9 +22,11 @@ export function TherapyHeaderBlock({ content, business, marked }: BlockProps<Con
             </p>
           </div>
         </div>
-        <a className="ss-header-call" href={content.action.href} {...linkProps(content.action.href)}>
-          <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-        </a>
+        {content.action && (
+          <a className="ss-header-call" href={content.action.href} {...linkProps(content.action.href)}>
+            <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+          </a>
+        )}
       </div>
     </header>
   );

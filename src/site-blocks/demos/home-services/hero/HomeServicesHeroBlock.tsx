@@ -20,9 +20,11 @@ export function HomeServicesHeroBlock({ content, anchor, headingId, labelId, pri
             {content.intro}
           </p>
           <p className="hs-hero-action">
-            <a className="hs-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
-              <Marked mark={field("/action/label")}>{content.action.label}</Marked>
-            </a>
+            {content.action && (
+              <a className="hs-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
+                <Marked mark={field("/action/label")}>{content.action.label}</Marked>
+              </a>
+            )}
             <span className="hs-note" {...field("/note")}>
               {content.note}
             </span>

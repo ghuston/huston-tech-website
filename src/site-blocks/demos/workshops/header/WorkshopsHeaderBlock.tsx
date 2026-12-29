@@ -18,13 +18,17 @@ export function WorkshopsHeaderBlock({ content, anchor, business, marked }: Bloc
           </p>
         </div>
         <nav className="op-nav" aria-label="Studio">
-          <a className="op-nav-link" href={content.gift.href} {...linkProps(content.gift.href)}>
-            <Marked mark={field("/gift/label")}>{content.gift.label}</Marked>
-          </a>
+          {content.gift && (
+            <a className="op-nav-link" href={content.gift.href} {...linkProps(content.gift.href)}>
+              <Marked mark={field("/gift/label")}>{content.gift.label}</Marked>
+            </a>
+          )}
           <DemoContact by="phone" className="op-phone-link" business={business} marked={marked} />
-          <a className="op-button op-button-small demo-press" href={content.book.href} {...linkProps(content.book.href)}>
-            <Marked mark={field("/book/label")}>{content.book.label}</Marked>
-          </a>
+          {content.book && (
+            <a className="op-button op-button-small demo-press" href={content.book.href} {...linkProps(content.book.href)}>
+              <Marked mark={field("/book/label")}>{content.book.label}</Marked>
+            </a>
+          )}
         </nav>
       </div>
     </header>

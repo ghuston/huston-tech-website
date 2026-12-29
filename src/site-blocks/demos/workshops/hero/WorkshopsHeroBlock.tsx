@@ -21,14 +21,20 @@ export function WorkshopsHeroBlock({ content, anchor, headingId, labelId, primar
             <p className="op-lede" {...field("/intro")}>
               {content.intro}
             </p>
-            <p className="op-action-row">
-              <a className="op-button demo-press" href={content.book.href} {...linkProps(content.book.href)}>
-                <Marked mark={field("/book/label")}>{content.book.label}</Marked>
-              </a>
-              <a className="op-button op-button-ghost demo-press" href={content.gift.href} {...linkProps(content.gift.href)}>
-                <Marked mark={field("/gift/label")}>{content.gift.label}</Marked>
-              </a>
-            </p>
+            {(content.book || content.gift) && (
+              <p className="op-action-row">
+                {content.book && (
+                  <a className="op-button demo-press" href={content.book.href} {...linkProps(content.book.href)}>
+                    <Marked mark={field("/book/label")}>{content.book.label}</Marked>
+                  </a>
+                )}
+                {content.gift && (
+                  <a className="op-button op-button-ghost demo-press" href={content.gift.href} {...linkProps(content.gift.href)}>
+                    <Marked mark={field("/gift/label")}>{content.gift.label}</Marked>
+                  </a>
+                )}
+              </p>
+            )}
             <ul className="op-facts">
               {content.facts.map((fact, index) => (
                 <li key={index} {...field(`/facts/${index}/text`)}>

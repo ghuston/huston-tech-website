@@ -8,8 +8,8 @@ export const workshopsHeaderDefinition = defineBlock({
   source: "site",
   fields: {
     place: { kind: "text", label: "Words under the name", max: 60 },
-    book: { kind: "action", label: "Booking button", labelMax: 24 },
-    gift: { kind: "action", label: "Gift certificate link", labelMax: 30 },
+    book: { kind: "action", label: "Booking button", labelMax: 24, required: false },
+    gift: { kind: "action", label: "Gift certificate link", labelMax: 30, required: false },
   },
   variants: [{ name: "default", description: "White bar with the name in heavy blue type over a pink offset copy, the two links and the phone on the right." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "top" },

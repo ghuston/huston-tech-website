@@ -33,9 +33,11 @@ export function InsightsIndexBlock({ content, items }: BlockProps<ContentOf<type
         ) : null}
         <p className="max-w-intro text-body">
           <Marked mark={field("/emptyText")}>{content.emptyText}</Marked>{" "}
-          <TextLink inline href={content.askLink.href} mark={field("/askLink/label")}>
-            {content.askLink.label}
-          </TextLink>
+          {content.askLink && (
+            <TextLink inline href={content.askLink.href} mark={field("/askLink/label")}>
+              {content.askLink.label}
+            </TextLink>
+          )}
         </p>
       </Container>
     </section>

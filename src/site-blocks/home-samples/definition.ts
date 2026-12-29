@@ -9,7 +9,7 @@ export const homeSamplesDefinition = defineBlock({
   fields: {
     heading: { kind: "text", label: "Headline", max: 80 },
     line: { kind: "text", label: "Line under the heading", max: 200 },
-    link: { kind: "action", label: "Link to all the samples", labelMax: 40 },
+    link: { kind: "action", label: "Link to all the samples", labelMax: 40, required: false },
     items: {
       kind: "list",
       label: "Samples",

@@ -8,7 +8,7 @@ export const workshopsFooterDefinition = defineBlock({
   source: "site",
   serves: ["hours"],
   fields: {
-    top: { kind: "action", label: "Link back to the top", labelMax: 30 },
+    top: { kind: "action", label: "Link back to the top", labelMax: 30, required: false },
   },
   variants: [{ name: "default", description: "Deep blue band with the name in heavy white type over a pink offset copy, the contact lines beside it and the link to the top." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "bottom" },

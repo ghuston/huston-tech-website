@@ -10,7 +10,7 @@ export const engineeringHeroDefinition = defineBlock({
   fields: {
     title: { kind: "text", label: "Headline", max: 90 },
     intro: { kind: "text", label: "Words under the headline", max: 200 },
-    action: { kind: "action", label: "Button", labelMax: 30 },
+    action: { kind: "action", label: "Button", labelMax: 30, required: false },
     note: { kind: "text", label: "Words under the button", max: 140 },
     planTitle: { kind: "text", label: "Drawing title on the plan", max: 24 },
     planPad: { kind: "text", label: "Height note on the plan", max: 24 },
