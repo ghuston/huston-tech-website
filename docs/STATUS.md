@@ -94,7 +94,6 @@ Part of an autonomous run over four repos, in the cloud. The main session planne
 - **Merged:** #138 and #139 (an owner's edit cannot fail a check), #140 (the questionnaire), #141 to #144 (build 13: the taps, ask for anything), #145 (Build it for me's workflows), #146 (Ask AI answers again), #147 (easier the first time), #148 (your limits), #149 (Duplicate, limits that bend, saves that are not lost), #150 (roomier sections), #151 (the film) and #152 (the chat).
 - **Faults you met, and their causes:** "The assistant could not be reached" was a request the AI service refuses (too many strict tools); lost saves were the Free plan's 10 milliseconds; "this section holds 2 photos" was a design with no bigger brother: now there is one.
 - **Test owners:** the last round, three people on the finished chat, did every job with no hard dead end; the nine faults they found are fixed (the template's #167).
-- **Known, small:** in the demo on the therapy and engineering samples, the editor's Add buttons stand inside a list or a table in a way a screen reader does not expect; on a computer, after a chat, tapping a headline and then See chat offers samples for the whole page only. Both are the template's, for its next change.
 - **Held by you:** the jewelry site and Dylan's site take this later.
 
 | Measure | Value |
