@@ -1,0 +1,20 @@
+@font-face { font-family: Outfit; src: url(/fonts/display-outfit.woff2); font-weight: 100 900; }
+@font-face { font-family: Newsreader; src: url(/fonts/accent-newsreader.woff2); font-style: italic; font-weight: 400; }
+:root { --green: #2b6455; --deep: #1e4a3d; --paper: #f7f9f8; --ink: #29332d; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--green); }
+#ground, #pictures, #words, #close { position: absolute; inset: 0; }
+.green { background: radial-gradient(120% 90% at 50% 0%, #2f6d5d, var(--green) 45%, var(--deep)); color: var(--paper); }
+.paper { background: radial-gradient(120% 90% at 50% 0%, #fff, var(--paper) 50%, #e6ece9); color: var(--ink); }
+#ground { background-size: 100% 100%; }
+.line { position: absolute; white-space: nowrap; font-family: Outfit; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.accent { font-family: Newsreader; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+.center { left: 50%; transform-origin: 50% 50%; }
+.picture { position: absolute; overflow: hidden; background: #cdd5d1; box-shadow: 0 50px 90px -40px rgba(12, 30, 24, 0.55), 0 10px 30px rgba(12, 30, 24, 0.14); }
+.picture img { position: absolute; transform-origin: 0 0; max-width: none; }
+.grey { position: absolute; inset: 0; display: grid; place-items: center; font: 500 44px Outfit; color: #47524c; background: #cdd5d1; }
+.logo { position: absolute; background: var(--paper); -webkit-mask: url(/brand/huston-logic-full-black.svg) center / contain no-repeat; mask: url(/brand/huston-logic-full-black.svg) center / contain no-repeat; }
+.button { position: absolute; left: 50%; display: grid; place-items: center; border-radius: 14px; background: var(--paper); color: var(--deep); font-family: Outfit; font-weight: 600; white-space: nowrap; }
+#hand { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+#hand svg { position: absolute; overflow: visible; filter: drop-shadow(0 10px 14px rgba(12, 30, 24, 0.35)); }
+#hand .ring { position: absolute; border-radius: 50%; border: 6px solid #6d28d9; transform: translate(-50%, -50%); }

@@ -1,0 +1,56 @@
+{
+  "moments": [
+    {
+      "words": "Say it. Your website changes.",
+      "shows": "The Huston Logic logo, then a made-up bakery's website on a phone, with the editor's bar under it."
+    },
+    {
+      "words": "“We're closing early this Saturday, and add a button under 'Try it now' that takes people to the demo.”",
+      "shows": "The owner taps Quick changes, then the microphone, and says this. The words appear in the ask box."
+    },
+    {
+      "words": "It checks with you.",
+      "shows": "The editor lists what will change and asks: What time do you close on Saturday, January 2, 2027? The owner taps 2:00 pm."
+    },
+    {
+      "words": "One sentence. Three changes.",
+      "shows": "The opening hours, the announcement at the top and a new button change, one after another."
+    },
+    {
+      "words": "Tap it.",
+      "shows": "The owner taps the headline and types new words: Fresh bread, baked all day long."
+    },
+    {
+      "words": "Swap it.",
+      "shows": "The owner taps a photo of dough and chooses another. The page now shows croissants."
+    },
+    {
+      "words": "It even asks.",
+      "shows": "The editor asks: Friday is New Year's Day. Are you closed? The owner taps Yes, closed, and the hours say so."
+    },
+    {
+      "words": "Ask for more.",
+      "shows": "On a computer, the owner types: Make us a catering page with office breakfasts, birthday cakes and bread, and put it in the menu. The editor says back what it understood, and the owner clicks Build."
+    },
+    {
+      "words": "A whole new page.",
+      "shows": "The Catering page appears, with office breakfasts, birthday cakes and bread."
+    },
+    {
+      "words": "Publish.",
+      "shows": "The owner clicks Publish."
+    },
+    {
+      "words": "Live in minutes.",
+      "shows": "The page as a visitor sees it, with Catering in the menu."
+    },
+    {
+      "words": "Changed your mind? Undo.",
+      "shows": "The owner clicks Undo last change and publishes that. Catering is gone from the menu."
+    },
+    {
+      "words": "A custom website for $750. Then change it as easily as sending a text. Plus hosting from $17 a month.",
+      "shows": "The Huston Logic logo and the words Try editing this site."
+    }
+  ]
+}

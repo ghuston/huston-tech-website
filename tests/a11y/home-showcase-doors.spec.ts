@@ -3,16 +3,13 @@ import { expect, test, type Page } from "@playwright/test";
 import { activate, assets, axeClean, expectNoWrites, isTouch, openMore, ownerSession, typingBox, watch, webkitHeaders } from "./edit-sheet-support";
 
 // This site's Home: the two doors (their words are fields of the block, typed in place on a tap; the cards carry no link of their own) and the
-// showcase (two videos that load nothing until Play, and stills under reduced motion). The owner may take either part out or hide it: its
+// showcase (one film, asked for only near the screen; its poster and Play under reduced motion). The owner may take either part out or hide it: its
 // tests then have nothing to look at.
-const home: { blocks: { type: string; hidden?: boolean; content: { heading?: string; videos?: { which: string; videoLabel: string }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
+const home: { blocks: { type: string; hidden?: boolean; content: { heading?: string; filmLabel?: string; posterAlt?: string; playLabel?: string; pauseLabel?: string; againLabel?: string; soundLabel?: string; readLabel?: string; buttons?: { action: { label: string; href: string } }[]; steps?: { link: { label: string; href: string } }[] } }[] } = JSON.parse(readFileSync("src/content/pages/home.json", "utf8"));
 const shown = (type: string) => home.blocks.find((block) => block.type === type && block.hidden !== true)?.content;
 const showcase = shown("try-showcase") ?? {};
 const needs = (type: string): void => test.skip(shown(type) === undefined, `Home does not show its ${type} part`);
-// What the recorder types into the headline (src/content/showcase-script.json); the text version under the videos repeats it.
-const script: { beats: { action: string; cards: string[]; typed?: string }[] } = JSON.parse(readFileSync("src/content/showcase-script.json", "utf8"));
-const headlineBeat = script.beats.find((beat) => beat.action === "headline")!;
-const VIDEO_FILES = /\/showcase\/(phone|computer)\/(video\.(mp4|webm)|beat-\d+\.webp)$/;
+const film: { moments: { words: string; shows: string }[] } = JSON.parse(readFileSync("src/content/showcase-film.json", "utf8"));
 
 test.describe("the Home doors in the demo, at 390 wide", () => {
   needs("home-doors");
@@ -70,82 +67,179 @@ test.describe("the Home doors for the signed-in owner, at 390 wide", () => {
   });
 });
 
+/** A film of about a second and a half with a tone, drawn and recorded by the test's own browser: the tests need no film file, and do not wait for the real one. */
+async function smallFilm(page: Page): Promise<Buffer> {
+  const bytes = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 36;
+    const pen = canvas.getContext("2d")!;
+    const audio = new AudioContext();
+    const tone = audio.createOscillator();
+    const out = audio.createMediaStreamDestination();
+    tone.connect(out);
+    tone.start();
+    const recorder = new MediaRecorder(new MediaStream([...canvas.captureStream(20).getTracks(), ...out.stream.getTracks()]), { mimeType: "video/webm" });
+    const parts: Blob[] = [];
+    recorder.ondataavailable = ({ data }) => parts.push(data);
+    const done = new Promise((resolve) => (recorder.onstop = resolve));
+    recorder.start();
+    for (let step = 0; step < 30; step += 1) {
+      pen.fillStyle = step % 2 ? "#2b6455" : "#ffffff";
+      pen.fillRect(0, 0, 64, 36);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    recorder.stop();
+    await done;
+    return [...new Uint8Array(await new Blob(parts).arrayBuffer())];
+  });
+  return Buffer.from(bytes);
+}
+
+/** Answers every request for a film with the small one and for a poster with a drawing, and keeps the names asked for. */
+async function withFilm(page: Page): Promise<string[]> {
+  await page.goto("/404-for-the-small-film");
+  const body = await smallFilm(page);
+  const asked: string[] = [];
+  await page.route("**/showcase/film/*", async (route) => {
+    const name = new URL(route.request().url()).pathname.split("/").pop()!;
+    if (name.endsWith(".webp")) return route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"><rect width="16" height="9" fill="#2b6455"/></svg>' });
+    asked.push(name);
+    await route.fulfill({ contentType: "video/webm", body });
+  });
+  return asked;
+}
+
 test.describe("the Home showcase", () => {
   needs("try-showcase");
-  test("two videos in one sliding row, the phone first, each with a poster, and the words from the page file", async ({ page }) => {
+  test.skip(({ browserName }) => browserName !== "chromium", "the small film is recorded by Chromium");
+  const section = (page: Page) => page.locator('[data-block="try-showcase"]');
+  const button = (page: Page, name: string) => section(page).getByRole("button", { name, exact: true });
+  const time = (page: Page) => section(page).locator("video").evaluate((video: HTMLVideoElement) => video.currentTime);
+  const paused = (page: Page) => section(page).locator("video").evaluate((video: HTMLVideoElement) => video.paused);
+  /** Brings the player to the middle of the screen. */
+  const reach = (page: Page) => section(page).locator("picture img").evaluate((node) => node.parentElement!.parentElement!.parentElement!.scrollIntoView({ block: "center", behavior: "instant" }));
+
+  test("the poster, the button to try it right under the film, the steps, and what the film shows as text", async ({ page }) => {
+    await withFilm(page);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 2, name: showcase.heading! })).toBeVisible();
-    const videos = page.locator("video");
-    await expect(videos).toHaveCount(2);
-    await expect(videos.first()).toHaveAttribute("aria-label", showcase.videos![0]!.videoLabel);
-    for (const video of await videos.all()) {
-      await expect(video).toHaveAttribute("preload", "none");
-      await expect(video).not.toHaveAttribute("autoplay", /.*/);
-      await expect(video).not.toHaveAttribute("loop", /.*/);
-      await expect(video).toHaveAttribute("poster", /\/showcase\/(phone|computer)\/poster\.jpg$/);
-      await expect(video).toHaveAttribute("playsinline", "");
-      await expect(video.locator("track")).toHaveCount(0);
-    }
+    await expect(section(page).getByRole("img", { name: showcase.posterAlt!, exact: true })).toBeVisible();
+    const [tryIt] = showcase.buttons!;
+    const link = section(page).getByRole("link", { name: tryIt!.action.label, exact: true });
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute("href", tryIt!.action.href);
+    const under = (await link.boundingBox())!.y;
+    const end = await section(page).locator("picture img").evaluate((node) => node.getBoundingClientRect().bottom);
+    expect(under).toBeGreaterThanOrEqual(end);
+    expect(under - end).toBeLessThan(60);
     for (const step of showcase.steps!) await expect(page.getByRole("link", { name: step.link.label, exact: true })).toHaveAttribute("href", step.link.href);
-  });
-
-  test("the words are a text version under the row, from the showcase script", async ({ page }) => {
-    await page.goto("/");
-    const details = page.locator('[data-block="try-showcase"] details');
-    await details.locator("summary").click();
-    const items = await details.locator("li").allInnerTexts();
-    expect(items).toContain("Your website. Edited from your phone.");
-    expect(items).toContain("Your website. Edited from your computer.");
-    expect(items).toContain(`${headlineBeat.cards.join(" ")} Typed: ${headlineBeat.typed}`);
+    const read = section(page).locator("details");
+    await expect(read.locator("li").first()).toBeHidden();
+    await read.locator("summary", { hasText: showcase.readLabel! }).click();
+    expect(await read.locator("li").allInnerTexts()).toEqual(film.moments.map(({ words, shows }) => `${words} ${shows}`));
+    await axeClean(page);
   });
 
   test.describe("with motion allowed", () => {
     test.use({ reducedMotion: "no-preference" });
 
-    test("no video file loads before Play, and Play starts that video's file", async ({ page }) => {
-      const files: string[] = [];
-      page.on("request", (request) => {
-        if (VIDEO_FILES.test(new URL(request.url()).pathname)) files.push(new URL(request.url()).pathname);
+    for (const [cut, size] of [
+      ["tall", { width: 390, height: 844 }],
+      ["wide", { width: 1280, height: 800 }],
+    ] as const) {
+      test(`the ${cut} cut at ${size.width} wide: nothing before it is near, then it plays once without sound, and nothing moves`, async ({ page }) => {
+        const asked = await withFilm(page);
+        await page.setViewportSize(size);
+        await page.addInitScript(() => {
+          const kept = window as Window & { __moved?: number };
+          kept.__moved = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) kept.__moved! += (entry as PerformanceEntry & { value: number }).value;
+          }).observe({ type: "layout-shift", buffered: true });
+        });
+        await page.goto("/");
+        await page.waitForTimeout(1000);
+        expect(asked).toEqual([]);
+        await expect(section(page).locator("video")).toHaveCount(0);
+        await reach(page);
+        await expect(button(page, showcase.pauseLabel!)).toBeVisible();
+        const video = section(page).locator("video");
+        await expect(video).toHaveAttribute("aria-label", showcase.filmLabel!);
+        await expect(video).toHaveAttribute("playsinline", "");
+        await expect(video).not.toHaveAttribute("loop", /.*/);
+        expect(await video.evaluate((node: HTMLVideoElement) => node.muted)).toBe(true);
+        // It plays once and rests on its end, with a way to see it again.
+        await expect(button(page, showcase.againLabel!)).toBeVisible();
+        const end = await time(page);
+        expect(end).toBeGreaterThan(1);
+        await page.waitForTimeout(400);
+        expect(await time(page)).toBe(end);
+        await expect(section(page).getByRole("img", { name: showcase.posterAlt!, exact: true })).toBeHidden();
+        // Again loads the film anew: the live site sends a film whole, never a part, and Chrome cannot go back to what it has dropped.
+        const anew = video.evaluate((node: HTMLVideoElement) => new Promise<boolean>((done) => node.addEventListener("emptied", () => done(true), { once: true })));
+        await button(page, showcase.againLabel!).click();
+        expect(await anew).toBe(true);
+        await expect.poll(() => time(page)).toBeLessThan(end);
+        await expect(button(page, showcase.pauseLabel!)).toBeVisible();
+        // Only this screen's cut was asked for, and no part of the page has moved.
+        expect([...new Set(asked.map((name) => name.split(".")[0]))]).toEqual([`film-${cut}`]);
+        expect(await page.evaluate(() => (window as Window & { __moved?: number }).__moved)).toBeLessThan(0.01);
+        // Last, because the scan scrolls the page, and a film out of view waits.
+        await axeClean(page);
       });
+    }
+
+    test("Pause stops it for good; Sound on is a pressed button and starts the film from the beginning", async ({ page }) => {
+      await withFilm(page);
       await page.goto("/");
-      const videos = page.locator("video");
-      await videos.first().scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1500);
-      expect(files).toEqual([]);
-      await expect(videos.first()).toBeVisible();
-      await videos.first().evaluate((video: HTMLVideoElement) => video.play());
-      await expect.poll(() => files.some((file) => /\/showcase\/phone\/video\.(mp4|webm)$/.test(file))).toBe(true);
-      await expect.poll(() => videos.first().evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.5);
-      // The second video has not been asked for.
-      expect(files.some((file) => file.includes("/computer/"))).toBe(false);
-      await videos.first().evaluate((video: HTMLVideoElement) => video.pause());
+      await reach(page);
+      await button(page, showcase.pauseLabel!).click();
+      await expect(button(page, showcase.playLabel!)).toBeVisible();
+      expect(await paused(page)).toBe(true);
+      // Leaving and coming back starts nothing the visitor has stopped.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await page.waitForTimeout(200);
+      await reach(page);
+      await page.waitForTimeout(400);
+      expect(await paused(page)).toBe(true);
+      const sound = button(page, showcase.soundLabel!);
+      await expect(sound).toHaveAttribute("aria-pressed", "false");
+      const before = await time(page);
+      const from = section(page).locator("video").evaluate((video: HTMLVideoElement) => new Promise<number>((done) => video.addEventListener("loadeddata", () => done(video.currentTime), { once: true })));
+      await sound.focus();
+      await page.keyboard.press("Enter");
+      expect(await from).toBeLessThanOrEqual(before);
+      expect(await from).toBeLessThan(0.1);
+      await expect(sound).toHaveAttribute("aria-pressed", "true");
+      expect(await section(page).locator("video").evaluate((video: HTMLVideoElement) => video.muted)).toBe(false);
+      await expect(button(page, showcase.pauseLabel!)).toBeVisible();
+      await sound.click();
+      await expect(sound).toHaveAttribute("aria-pressed", "false");
+      expect(await section(page).locator("video").evaluate((video: HTMLVideoElement) => video.muted)).toBe(true);
     });
 
-    test("the stills are not shown, and the videos are", async ({ page }) => {
+    test("a visitor who saves data gets the poster and Play", async ({ page }) => {
+      const asked = await withFilm(page);
+      await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
       await page.goto("/");
-      await expect(page.locator("video").first()).toBeVisible();
-      await expect(page.locator('[data-block="try-showcase"] img').first()).toBeHidden();
+      await reach(page);
+      await page.waitForTimeout(800);
+      expect(asked).toEqual([]);
+      await expect(button(page, showcase.playLabel!)).toBeVisible();
     });
   });
 
-  test.describe("with reduced motion", () => {
-    test.use({ reducedMotion: "reduce" });
-
-    test("each video is its still pictures with their words as alt text, and no video is shown or loaded", async ({ page }) => {
-      const files: string[] = [];
-      page.on("request", (request) => {
-        if (/\/showcase\/(phone|computer)\/video\./.test(request.url())) files.push(request.url());
-      });
-      await page.goto("/");
-      const section = page.locator('[data-block="try-showcase"]');
-      await section.scrollIntoViewIfNeeded();
-      await expect(section.locator("video").first()).toBeHidden();
-      const images = section.locator("img");
-      expect(await images.count()).toBe(2 * 8);
-      for (const image of await images.all()) expect(((await image.getAttribute("alt")) ?? "").length).toBeGreaterThan(20);
-      expect(files).toEqual([]);
-      await axeClean(page);
-    });
+  test("with reduced motion it stays the poster until Play is pressed", async ({ page }) => {
+    const asked = await withFilm(page);
+    await page.goto("/");
+    await reach(page);
+    await page.waitForTimeout(800);
+    expect(asked).toEqual([]);
+    await expect(section(page).getByRole("img", { name: showcase.posterAlt!, exact: true })).toBeVisible();
+    await button(page, showcase.playLabel!).click();
+    await expect(button(page, showcase.pauseLabel!)).toBeVisible();
+    expect(asked.length).toBeGreaterThan(0);
   });
 });
 

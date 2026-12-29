@@ -388,7 +388,7 @@ export function wranglerText(c) {
     : "";
   const rate = (name, id, lim, period) => `{ "name": "${name}", "namespace_id": "${id}", "simple": { "limit": ${lim}, "period": ${period} } }`;
   const contactRate = (id) => rate("CONTACT_RATE_LIMIT", id, limit, periodSeconds);
-  const paths = ["/api/*", ...(editor ? EDITOR_PATHS : [])].map((p) => `"${p}"`).join(", ");
+  const paths = ["/api/*", ...(editor ? EDITOR_PATHS : []), ...(c.extraWorkerFirst ?? [])].map((p) => `"${p}"`).join(", ");
   const kv = editor
     ? `  // The owner's chat tools: OAuth tokens, and drafts with change times (docs/SECRETS.md).
   "kv_namespaces": [
@@ -650,6 +650,13 @@ function contactPathProblems(c) {
   return problems;
 }
 
+/** Problems with `extraWorkerFirst` (paths only this site's Worker answers before the static files). Nothing is checked while it is missing. */
+function extraWorkerFirstProblems(c) {
+  const paths = c.extraWorkerFirst;
+  if (paths === undefined || (Array.isArray(paths) && paths.every((path) => typeof path === "string" && /^\/[a-z0-9]\S*$/i.test(path)))) return [];
+  return ['site.config.ts  extraWorkerFirst must be a list of paths that start with "/" and name a folder or a file, such as "/showcase/film/*.mp4"'];
+}
+
 /** Problems with the `start` block (the client questionnaire's rate-limit ids). Missing means no questionnaire bindings. */
 function startProblems(c) {
   if (c.start === undefined || c.start === null) return [];
@@ -747,7 +754,7 @@ function siteProblems(c) {
   const ids = contact.rateLimitIds;
   if (!ids || typeof ids !== "object") {
     problems.push("site.config.ts  contact.rateLimitIds is missing. Set { production, preview } to two whole numbers from docs/HOSTING.md");
-    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
+    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...extraWorkerFirstProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
   }
   let numeric = true;
   for (const key of ["production", "preview"]) {
@@ -772,7 +779,7 @@ function siteProblems(c) {
       }
     }
   }
-    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
+    return [...problems, ...formsProblems(c), ...editorProblems(c), ...uploadsProblems(c), ...extraHeaderProblems(c), ...extraWorkerFirstProblems(c), ...editModeProblems(c), ...signInLinkProblems(c)];
 }
 
 /**
