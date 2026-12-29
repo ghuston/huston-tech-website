@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { activate, assets, axeClean, changeWords, headline, HEADLINE_LABEL, isTouch, openSheet, order, ownerSession, SECOND_LINKED, SECOND_TEXT, sheet, tile, type OwnerRig, openAsk, startWords, HEADLINE_AT, ABOVE_LAST } from "./edit-sheet-support";
+import { activate, assets, axeClean, changeWords, headline, HEADLINE_LABEL, HEADLINE_SAID, isTouch, openSheet, order, ownerSession, SECOND_LINKED, SECOND_TEXT, sheet, tile, type OwnerRig, openAsk, startWords, HEADLINE_AT, ABOVE_LAST } from "./edit-sheet-support";
 
 // Ask from anywhere (Edit mode, build 11): one line, on the Ask screen of whatever was tapped (build 12), signed in as the owner, at 390 wide on a
 // phone and at 1280 on a desktop. The built site, every /owner/** request answered by the real Worker routes over the editor's fakes,
@@ -96,7 +96,7 @@ test("a tap, then an ask about it: the fake AI sees which field was tapped, and 
   await l.box.fill("make this shorter");
   await activate(page, l.send, touch);
   await expect(headline(page)).toHaveText("A shorter headline");
-  await expect(bar.getByText(`Changed: ${HEADLINE_LABEL.toLowerCase()} on Home, not yet published.`)).toBeAttached();
+  await expect(bar.getByText(`Changed: ${HEADLINE_SAID} on Home, not yet published.`)).toBeAttached();
 
   expect(posted).toHaveLength(1);
   expect(posted[0]).toMatchObject({ page: "/", block: HEADLINE_AT, ask: "make this shorter", answering: false });
@@ -128,7 +128,7 @@ test("a small ask applies at once with the note, and Undo takes it back", async 
   else await line(page).box.press("Enter");
   await expect(sheet(page)).toBeHidden();
   await expect(headline(page)).toHaveText("A shorter headline");
-  await expect(bar.getByText(`Changed: ${HEADLINE_LABEL.toLowerCase()} on Home, not yet published.`)).toBeAttached();
+  await expect(bar.getByText(`Changed: ${HEADLINE_SAID} on Home, not yet published.`)).toBeAttached();
   const undo = bar.getByRole("button", { name: `Undo: ${HEADLINE_LABEL.toLowerCase()} on Home`, exact: true });
   await expect(undo).toBeVisible();
   await activate(page, undo, touch);

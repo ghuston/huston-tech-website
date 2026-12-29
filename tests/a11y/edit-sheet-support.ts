@@ -335,6 +335,8 @@ export const FIRST_HEADLINES: string = textFieldsOf(homeFirst)
   .join(", ");
 export const HEADLINE_LABEL = HEADLINE.label;
 export const HEADLINE_SHEET = HEADLINE_LABEL;
+/** What the line after an ask calls it: "headline" is kept for the top section's, and a heading further down is a "section heading" (ask/context.ts). */
+export const HEADLINE_SAID: string = HEADLINE_AT !== 0 && HEADLINE_LABEL === "Headline" ? "section heading" : HEADLINE_LABEL.toLowerCase();
 /** The headline's words exactly as the Home page file holds them (a template's placeholder keeps its brackets). */
 export const HEADLINE_RAW: string = String(homeFile.blocks?.[HEADLINE_AT]?.content?.[HEADLINE.pointer.slice(1)] ?? "");
 /** The headline's words in the Home page file, without placeholder brackets. */
