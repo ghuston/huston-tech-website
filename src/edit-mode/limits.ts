@@ -59,7 +59,6 @@ export const clampLine = (edge: "top" | "closing", to: number | null): string =>
 export const PUT_ABOVE_CLOSING = "Nothing can go below the closing section, so I put it just above that.";
 export const PUT_UNDER_TOP = "Nothing can go above the top section, so I put it right under it.";
 export const PUT_LAST = "This part closes a page, so I put it at the end.";
-/** A part a page has once by its place: what to do in place of a copy. */
 /** A sample site's page (docs/demos.md) is made of parts that are only its own: none can be added or copied there, and each stays in its part of the page. */
 export const SAMPLE_NO_ADD = "This sample page is made of its own parts, so another can't be added. Change the ones it has instead.";
 export const SAMPLE_ONE = "This page takes no second part like this one. Change its words or photos instead.";
@@ -67,6 +66,7 @@ export const SAMPLE_AT_TOP = "This part stays at the top of the page.";
 export const SAMPLE_AT_END = "This part stays at the end of the page.";
 export const SAMPLE_HIGHEST = "This part can't go any higher on this page.";
 export const SAMPLE_LOWEST = "This part can't go any lower on this page.";
+/** A part a page has once by its place: what to do in place of a copy. */
 export const ONE_TOP = "A page has one top section, so this one can't be duplicated. Add another part under it instead.";
 export const ONE_CLOSING = "A page has one closing section, so this one can't be duplicated. Add another part above it instead.";
 
