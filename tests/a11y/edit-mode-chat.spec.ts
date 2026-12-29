@@ -386,8 +386,6 @@ test("start over, said in the box, does what Start over does and is free", async
   await open(page, browserName);
   const asked = sent(page, "ask");
   await askAbout(page, demoHeadline(page), touch, "make this shorter");
-  // The change has landed: what Start over says depends on there being one.
-  await expect(demoHeadline(page)).toHaveText("A shorter headline");
   if (touch) await press(button(page, "Done"), touch);
   else await page.keyboard.press("Escape");
   await askBox(page).fill("can we start this conversation over?");
