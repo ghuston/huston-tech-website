@@ -5,7 +5,7 @@
 import { sectionContent, type Resolved } from "./ask/new-words.ts";
 import { partHeading } from "../../../src/edit-mode/owner-words.ts";
 import { PAGE_PATH_RE, designsBeside, exampleFor, unheld, type AnyBlockDefinition } from "../../../src/blocks/schema.ts";
-import { PUT_ABOVE_CLOSING, PUT_LAST, PUT_UNDER_TOP, clampLine, designThatHolds, type LimitName } from "../../../src/edit-mode/limits.ts";
+import { SAMPLE_NO_ADD, PUT_ABOVE_CLOSING, PUT_LAST, PUT_UNDER_TOP, clampLine, designThatHolds, type LimitName } from "../../../src/edit-mode/limits.ts";
 import { copyLimit, mustKeep, moveLimits, pickable, placeFor, roomLimit } from "../../../src/edit-mode/sections.ts";
 import { isObject } from "../json.ts";
 
@@ -410,6 +410,7 @@ export function applyLayoutAction(entries: readonly LayoutEntry[], input: Layout
     }
     const here = list.filter((item) => item.removed !== true);
     const types = here.map((item) => typeOf(item, ctx));
+    if (types.some((type) => ctx.registry.find((item) => item.type === type)?.placement.demo !== undefined)) return no(SAMPLE_NO_ADD, "stays");
     const why = roomLimit(types, def.type, ctx.registry, ctx.liveKinds);
     if (why !== null) return no(why.problem, why.limit);
     // Asked for above the top, below the closing section or in the middle for a closing one: the nearest place it can have.
@@ -471,6 +472,7 @@ export function applyLayoutAction(entries: readonly LayoutEntry[], input: Layout
 
   // move: step by step, so every step meets the limits of the order it starts from. Asked for a place it can't have, it goes as far as it can.
   let edge: "top" | "closing" | null = null;
+  let sample: string | null = null;
   let target = "to" in input ? input.to : place + (input.direction === "up" ? -1 : 1) + 1;
   if (!Number.isInteger(target) || target < 1 || target > kept.length) return no("There is no such place on this page.");
   const types = kept.map((item) => typeOf(item, ctx));
@@ -482,6 +484,8 @@ export function applyLayoutAction(entries: readonly LayoutEntry[], input: Layout
       const own = ctx.registry.find((def) => def.type === types[now])?.placement.position;
       if (!("to" in input) || now === 0 || own === "first" || own === "last") return no(limit, now === 0 || own === "first" || own === "last" ? "stays" : dir === "up" ? "top" : "closing");
       edge = dir === "up" ? "top" : "closing";
+      // A sample page's own limit says itself: it has no top or closing section of this kind to name.
+      if (ctx.registry.find((def) => def.type === types[now])?.placement.demo !== undefined) sample = limit;
       target = now + 1;
       break;
     }
@@ -489,7 +493,7 @@ export function applyLayoutAction(entries: readonly LayoutEntry[], input: Layout
     [types[now], types[next]] = [types[next], types[now]];
     now = next;
   }
-  const said = edge === null ? {} : { said: clampLine(edge, now === place ? null : target) };
+  const said = edge === null ? {} : { said: sample === null ? clampLine(edge, now === place ? null : target) : now === place ? sample : `${sample} I moved it as far as it goes.` };
   if (now === place) return { ok: true, entries: list, position: place + 1, total: kept.length, ...said };
   const rest = list.filter((item) => item !== entry);
   const keptRest = rest.filter((item) => item.removed !== true);

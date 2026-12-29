@@ -302,14 +302,14 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
     return n;
   }
   function tryPlace(e) {
-    return { key: e.key, from: e.from, type: e.type, variant: e.variant, title: e.title, position: e.position, maxPerPage: e.maxPerPage, keep: e.keep || null, heads: e.heads || {}, isNew: !!e.isNew, removed: false, copyOf: e.copyOf, own: e.own, hid: e.hid };
+    return { key: e.key, from: e.from, type: e.type, variant: e.variant, title: e.title, position: e.position, demo: e.demo, maxPerPage: e.maxPerPage, keep: e.keep || null, heads: e.heads || {}, isNew: !!e.isNew, removed: false, copyOf: e.copyOf, own: e.own, hid: e.hid };
   }
   /* The page's sections in this tab's order, from the page file's layout the first time the page is asked about. */
   function tryEnsure(page) {
     if (!page || !Array.isArray(page.layout)) return null;
     if (!T.lay[page.path]) {
       T.lay[page.path] = page.layout.map(function (l) {
-        var placed = tryPlace({ key: String(l.index), from: l.index, type: l.type, variant: l.variant, title: l.title, position: l.position, maxPerPage: l.maxPerPage, keep: l.keep, heads: tryHeads(((page.blocks || []).filter(function (b) { return b.index === l.index; })[0] || {}).fields) });
+        var placed = tryPlace({ key: String(l.index), from: l.index, type: l.type, variant: l.variant, title: l.title, position: l.position, demo: l.demo, maxPerPage: l.maxPerPage, keep: l.keep, heads: tryHeads(((page.blocks || []).filter(function (b) { return b.index === l.index; })[0] || {}).fields) });
         placed.fileHidden = l.hidden === true;
         return placed;
       });
@@ -332,12 +332,17 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
         if (i === live.length - 1) down = "It is already the last section.";
         else if (live[i + 1].position === "last") down = "The closing section stays last.";
       }
+      if (e.demo) {
+        if (up === null && live[i - 1].demo !== e.demo) up = e.demo === "bottom" ? HLLimits.SAMPLE_AT_END : HLLimits.SAMPLE_HIGHEST;
+        if (i < live.length - 1 && live[i + 1].demo !== e.demo && down === null) down = e.demo === "top" ? HLLimits.SAMPLE_AT_TOP : HLLimits.SAMPLE_LOWEST;
+      }
       return { up: up, down: down };
     });
   }
   /* Why a section can't be duplicated: the same rules as copyLimit in src/edit-mode/sections.ts. */
   function tryCopyWhy(live, i) {
     var e = live[i];
+    if (e.demo && (i === 0 || e.position !== "any")) return HLLimits.SAMPLE_ONE;
     if (i === 0 || e.position === "first") return HLLimits.ONE_TOP;
     if (e.position === "last") return HLLimits.ONE_CLOSING;
     return tryRoomWhy(live, e, true);
@@ -346,7 +351,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
   function tryRoomWhy(live, e, here) {
     if (live.length >= HLLimits.MAX_SECTIONS) return HLLimits.pageFullLine(HLLimits.MAX_SECTIONS);
     var fits = function (x) { return typeof x.maxPerPage !== "number" || live.filter(function (y) { return y.type === x.type; }).length < x.maxPerPage; };
-    return fits(e) ? null : here ? HLLimits.mostHereLine(e.maxPerPage) : HLLimits.mostLine(e.maxPerPage, e.title, HLLimits.nearestTo(e.type, T.sec.filter(function (x) { return x.pickable && fits(x); })));
+    return fits(e) ? null : e.demo ? HLLimits.SAMPLE_ONE : here ? HLLimits.mostHereLine(e.maxPerPage) : HLLimits.mostLine(e.maxPerPage, e.title, HLLimits.nearestTo(e.type, T.sec.filter(function (x) { return x.pickable && fits(x); })));
   }
   /* The largest set of existing sections that keep their order (a longest increasing run); the rest are the moved ones. The same rule as stayingSet in layout.ts. */
   function tryStaying(order) {
@@ -583,7 +588,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
         var id = "t" + String(T.nextId).padStart(5, "0");
         T.nextId += 1;
         var own = tryWholeOf(page, e);
-        list.splice(at + 1, 0, tryPlace({ key: "@" + id, type: e.type, variant: entry.variant, title: e.title, position: e.position, maxPerPage: e.maxPerPage, heads: tryHeads(own.fields), isNew: true, copyOf: e.key, own: own, hid: entry.hidden || undefined }));
+        list.splice(at + 1, 0, tryPlace({ key: "@" + id, type: e.type, variant: entry.variant, title: e.title, position: e.position, demo: e.demo, maxPerPage: e.maxPerPage, heads: tryHeads(own.fields), isNew: true, copyOf: e.key, own: own, hid: entry.hidden || undefined }));
         return tryLayoutAnswer(path, { id: "@" + id, position: live.indexOf(e) + 2 });
       });
       if (body.action === "remove") {
@@ -599,13 +604,22 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
         var edge = to === body.to ? "" : "top";
         if (live[live.length - 1].position === "last" && to === live.length && was !== to) { to -= 1; edge = "closing"; }
         if (was === 1) to = 1;
+        var held = undefined;
+        if (e.demo && was !== 1) {
+          var own = [];
+          live.forEach(function (x, n) { if (x.demo === e.demo && n > 0) own.push(n + 1); });
+          var kept = Math.min(Math.max(body.to, own[0]), own[own.length - 1]);
+          if (kept !== body.to) { held = tryLimits(live)[was - 1][body.to < was ? "up" : "down"] || (body.to < was ? HLLimits.SAMPLE_HIGHEST : HLLimits.SAMPLE_LOWEST); if (kept === was) return tryRefuse(held); }
+          to = kept;
+          edge = "";
+        }
         var rest = list.filter(function (x) { return x !== e; });
         var keptRest = rest.filter(function (x) { return !x.removed; });
         var before = keptRest[to - 1];
         rest.splice(before ? rest.indexOf(before) : rest.length, 0, e);
         list.length = 0;
         rest.forEach(function (x) { list.push(x); });
-        return tryLayoutAnswer(path, { position: to, said: edge && was !== 1 ? HLLimits.clampLine(edge, to === was ? null : to) : undefined });
+        return tryLayoutAnswer(path, { position: to, said: held ? held + " I moved it as far as it goes." : edge && was !== 1 ? HLLimits.clampLine(edge, to === was ? null : to) : undefined });
       }
       if (body.action === "move") {
         var dir = body.direction === "up" ? "up" : body.direction === "down" ? "down" : "";
@@ -631,6 +645,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       var piece = null;
       file.sections.forEach(function (x) { if (x.type === body.type && x.variant === body.variant && x.pickable) piece = x; });
       if (!piece) return tryRefuse("That section can't be added here.");
+      if (live.some(function (x) { return x.demo; })) return tryRefuse(HLLimits.SAMPLE_NO_ADD);
       var no = tryRoomWhy(live, piece);
       if (no) return tryRefuse(no, "most");
       if (piece.position === "last") {

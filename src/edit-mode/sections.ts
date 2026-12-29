@@ -2,7 +2,7 @@
 // block schema, so the Worker, the build and the browser share one copy.
 import { MAX_BLOCKS, PAGE_PATH_RE, RESERVED_FIRST_SEGMENTS } from "../blocks/schema.ts";
 import type { AnyBlockDefinition } from "../blocks/schema.ts";
-import { ONE_CLOSING, ONE_TOP, mostHereLine, mostLine, nearestTo, pageFullLine, staysLine, type LimitName } from "./limits.ts";
+import { ONE_CLOSING, ONE_TOP, SAMPLE_AT_END, SAMPLE_AT_TOP, SAMPLE_HIGHEST, SAMPLE_LOWEST, SAMPLE_ONE, mostHereLine, mostLine, nearestTo, pageFullLine, staysLine, type LimitName } from "./limits.ts";
 
 /** The longest address a new page may get from its name. */
 export const PATH_MAX = 40;
@@ -38,6 +38,8 @@ export function roomLimit(types: readonly string[], type: string, registry: read
   if (types.length >= MAX_BLOCKS) return { problem: pageFullLine(MAX_BLOCKS), limit: "page" };
   const has = (name: string): number => types.filter((entry) => entry === name).length;
   if (!def || typeof most !== "number" || has(type) < most) return null;
+  // A sample site's own part can go on no other page, and no other part can take its place here.
+  if (def.placement.demo !== undefined) return { problem: SAMPLE_ONE, limit: "stays" };
   if (here) return { problem: mostHereLine(most), limit: "most" };
   const fitting = registry.filter((entry) => pickable(entry, liveKinds) && (entry.placement.maxPerPage === undefined || has(entry.type) < entry.placement.maxPerPage));
   return { problem: mostLine(most, def.title, nearestTo(type, fitting)), limit: "most" };
@@ -54,6 +56,7 @@ export function placeFor(types: readonly string[], at: number, type: string, reg
 /** Why the section at `at` can't be duplicated, or null when a copy can stand right after it. */
 export function copyLimit(types: readonly string[], at: number, registry: readonly AnyBlockDefinition[], liveKinds: ReadonlySet<string>): Limited | null {
   const placement = registry.find((def) => def.type === types[at])?.placement;
+  if (placement?.demo !== undefined && (at === 0 || placement.position !== "any")) return { problem: SAMPLE_ONE, limit: "stays" };
   if (at === 0 || placement?.position === "first") return { problem: ONE_TOP, limit: "most" };
   if (placement?.position === "last") return { problem: ONE_CLOSING, limit: "most" };
   return roomLimit(types, types[at], registry, liveKinds, true);
@@ -79,6 +82,13 @@ export function moveLimits(types: readonly string[], registry: readonly AnyBlock
       if (i === 1) up = "Nothing can go above the top section.";
       if (i === types.length - 1) down = "It is already the last section.";
       else if (placement(types[i + 1]) === "last") down = "The closing section stays last.";
+    }
+    // On a sample page the header stays above the page's parts and the footer below them (src/blocks/validate.ts).
+    const region = (at: number) => registry.find((def) => def.type === types[at])?.placement.demo;
+    const own = region(i);
+    if (own !== undefined) {
+      if (up === null && region(i - 1) !== own) up = own === "bottom" ? SAMPLE_AT_END : SAMPLE_HIGHEST;
+      if (i < types.length - 1 && region(i + 1) !== own && down === null) down = own === "top" ? SAMPLE_AT_TOP : SAMPLE_LOWEST;
     }
     return { up, down };
   });

@@ -73,6 +73,7 @@ export function tryItPage(file: unknown, registry: readonly AnyBlockDefinition[]
         variant,
         title: definition.title,
         position: definition.placement.position,
+        ...(definition.placement.demo === undefined ? {} : { demo: definition.placement.demo }),
         ...(typeof maxPerPage === "number" ? { maxPerPage } : {}),
         keep: mustKeep({ page: path, type, index, contactPath: context.contactPath, catalogPath: context.catalogPath }),
         ...(block["hidden"] === true ? { hidden: true as const } : {}),
