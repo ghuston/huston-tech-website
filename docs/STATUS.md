@@ -8,7 +8,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 Updated 2026-12-29, the end of build 13 (see Last run). What was here before is in `docs/history/STATUS-history.md`, "Moved out of STATUS.md on 2026-12-29".
 
-- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. The refresh (#125: two offers, the two of us, the new Home, `/business-apps`) and the call budget (#126) are live. Edit mode build 12 (#127) and its follow-up (#128) merged on 24 December and are live: `/site-version.json` names `1615066` (read 05:20 UTC).
+- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. Everything through #152 is live (Cloudflare's build of `b023b77` finished 19:45 UTC on 29 December); #153 goes live when it merges.
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
 - **At the template's newest code (its #169):** Edit mode builds 12 and 13. On here: the ask box, photos, the quick questions (US), Build it for me (2 a month). Off: reviews, `timed.rebuild`, catalog editing, the demo's own AI, every `motion` option.
 - **The ask box is a chat** (#152): always there on every editing screen, with photos and the microphone; messages and answers stay in order through closing, switching pages and a failed answer (**Try again**); **Start over** clears it and keeps the changes. A full section takes a design that holds more, or a second section takes the rest; what cannot be done is answered with what can; **Duplicate**; no save or press is lost.
