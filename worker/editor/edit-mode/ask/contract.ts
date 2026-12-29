@@ -113,6 +113,8 @@ export const ASK_DOC_KINDS = ["events", "posts", "team", "videos", "episodes"] a
  */
 export interface LeftPart {
   what: string;
+  /** What it is, in the owner's own words (step-words.ts, `leftName`). */
+  name?: string;
   kind?: "build" | "person";
   /** The limit that stopped it, by the name of its row in src/edit-mode/limits.ts. */
   limit?: string;
@@ -123,13 +125,15 @@ export interface LeftPart {
 /** What a button beside a part that was not done does. The screens have one handler for each `go`. */
 export interface LeftButton {
   label: string;
-  go: "publish" | "new-page" | "duplicate" | "build" | "add-photo" | "open-page";
+  go: "publish" | "new-page" | "duplicate" | "build" | "add-photo" | "open-page" | "changes" | "ask";
   /** What it is about: the page, the section's key and the list's pointer, where the handler needs them. */
   page?: string;
   section?: string;
   list?: string;
-  /** open-page: the message to send once that page is open, with the same photos and a new id. */
+  /** open-page: the message to send once that page is open, with the same photos and a new id. ask: the one that takes up the offer. */
   ask?: string;
+  /** ask: what can be done instead, as one line that starts with "I can"; it stands above the button. */
+  says?: string;
 }
 
 /** The one detail a say-back asks for in place of Do it: a time. `choices` are written HH:MM, as the answer is. */

@@ -609,7 +609,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   function tourNode(t) {
     if (!t || t.page !== pagePath) return null;
-    if (t.pointer) return foundNode(t.pointer);
+    if (t.pointer) { var on = foundNode(t.pointer); if (on || !t.section) return on; }
     if (t.section) return wrapOf(String(t.section));
     return null;
   }
@@ -630,15 +630,21 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var wrap = t.section && t.page === pagePath ? wrapOf(String(t.section)) : null;
     if (!wrap || t.pointer) return [];
     var out = [stoodAt(wrap, String(t.section))];
+    var part = { key: String(t.section), wrap: wrap };
     listsOf(t.section).forEach(function (l) {
       var els = itemEls(wrap, l.pointer).els;
-      Object.keys(els).forEach(function (k) { out.push(stoodAt(els[k], "")); });
+      Object.keys(els).forEach(function (k) { var one = stoodAt(els[k], ""); if (one) one.part = part; out.push(one); });
     });
     return out.filter(function (w) { return !!w; });
   }
   /* The one of them that has gone from the page since. */
   function goneOf(stood) {
-    return (stood || []).filter(function (w) { return !!w && !isShowable(w.node); })[0] || null;
+    return (stood || []).filter(function (w) {
+      if (!w || isShowable(w.node)) return false;
+      /* A part that was drawn again (another design of a new one) has not gone, and nor has what was in it. */
+      var now = w.key ? wrapOf(w.key) : w.part ? wrapOf(w.part.key) : null;
+      return !(now && now !== (w.key ? w.node : w.part.wrap) && isShowable(now));
+    })[0] || null;
   }
   /* A thing taken out or hidden: its place comes near the top of the screen, with its strip where it left one, and what stands there now. */
   function showPlace(was) {
@@ -651,11 +657,18 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var r = n.getBoundingClientRect();
     /* It was the last: the end of what is above it. */
     var by = here ? r.top - top : r.bottom - top - Math.min(r.height, (pageEnd() - top) * 0.4);
+    glide(by);
+  }
+  function glide(by) {
+    ui.gliding = reduced() ? 0 : Date.now() + 900;
     window.scrollBy({ top: by, behavior: reduced() ? "instant" : "smooth" });
   }
   /* The same after a tap: once the sheet has stepped back over its history entry. */
   function showGone(was) {
-    if (goneOf([was])) afterPop(function () { showPlace(was); });
+    if (!goneOf([was])) return;
+    var presses = ui.presses;
+    /* A new press first: the page stays still under it. */
+    afterPop(function () { if (ui.presses === presses) showPlace(was); });
   }
   function tourSlot(t) {
     if (!t || !t.pointer || t.page !== pagePath) return null;
@@ -1431,7 +1444,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     ui.status = el("span", "note");
     ui.status.setAttribute("aria-live", "polite");
     row.appendChild(ui.status);
-    /* The ask box puts Drop last ask here. */
+    /* The ask box puts Take back the AI's last change here. */
     ui.slot = el("div", "slot2");
     ui.toggle = button("Show before", "act", function () { closeSheet({}); toggleBefore(); });
     ui.review = button("Publish", "primary last", function () {
@@ -1441,14 +1454,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     });
     ui.discard = button("Discard all changes", "act", function () { closeSheet({}); askDiscard(); });
     ui.undo = button("Undo last change", "act", function () { closeSheet({}); undoLast(); });
-    ui.hundo = button("Undo", "hbtn", function () { stepHistory("undo"); });
-    ui.hredo = button("Redo", "act", function () { stepHistory("redo").then(redone); });
+    ui.hundo = button("Undo", "hbtn", function () { stepInTurn("undo"); });
+    ui.hredo = button("Redo", "act", function () { stepInTurn("redo").then(redone); });
     ui.hundo.hidden = true;
     ui.hredo.hidden = true;
     ui.exit = button("Exit", "last", exitEdit);
     ui.exit2 = button("Exit", "act", exitEdit);
     /* With no change left the bar has no Undo, but the last step (a Take back, say) can still be undone from Your changes. */
-    ui.hundo2 = button("Undo", "act", function () { closeSheet({}); stepHistory("undo"); });
+    ui.hundo2 = button("Undo", "act", function () { closeSheet({}); stepInTurn("undo"); });
     /* The page's own jobs (Business, Style, another page) without tapping a thing first. */
     ui.more = button("Quick changes", "", function () {
       if (!st || dead) return;
@@ -1509,7 +1522,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || ""; lastDown = e.target; if (e.composedPath().indexOf(ui.over) < 0) { dropAlso(); ui.good.textContent = ""; } }, true);
     /* Whether the last thing the owner did was with a key: only then is a lost focus missed. */
     window.addEventListener("keydown", function () { ui.keyed = true; }, true);
-    window.addEventListener("pointerdown", function () { ui.keyed = false; ui.pressed = true; window.clearTimeout(ui.lifting); }, true);
+    window.addEventListener("pointerdown", function () {
+      ui.keyed = false;
+      ui.pressed = true;
+      ui.presses = (ui.presses || 0) + 1;
+      window.clearTimeout(ui.lifting);
+      /* The page the editor is still moving stops where it is. */
+      if (ui.gliding > Date.now()) { ui.gliding = 0; window.scrollTo({ top: window.scrollY, behavior: "instant" }); }
+    }, true);
     /* The room a line left goes once the click has been delivered; a press with no click (a scroll) ends a moment after it. */
     var lifted = function (ms) {
       return function () {
@@ -1607,7 +1627,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (!ui.hundo.hidden || !st || !st.history || !st.history.undo) return;
     ui.undoLine = { at: st.history.undoAt };
     ui.good.appendChild(document.createTextNode(" "));
-    var b = button("Undo", "", function () { stepHistory("undo"); });
+    var b = button("Undo", "", function () { stepInTurn("undo"); });
     b.setAttribute("aria-label", "Undo: " + st.history.undo);
     ui.good.appendChild(b);
     fitBody();
@@ -1646,7 +1666,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     ui.discard.hidden = n === 0;
     ui.undo.hidden = !(st && n === 0 && st.undoable);
     ui.exit2.hidden = n === 0;
-    /* The count opens Your changes; with no change it does so only when something is waiting there (Redo, Undo last change, Drop last ask). */
+    /* The count opens Your changes; with no change it does so only when something is waiting there (Redo, Undo last change, Take back the AI's last change). */
     var waiting = n > 0 || !ui.hundo2.hidden || !ui.hredo.hidden || !ui.undo.hidden || !!(ui.drop && !ui.drop.hidden);
     var countWords = n === 0 ? "No changes yet" : plural(n, "change");
     /* While a change is stopped the count stays: Undo last change is behind it. */
@@ -1656,7 +1676,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     ui.changesBtn.textContent = waiting ? countWords : "";
     ui.changesBtn.hidden = !waiting;
     ui.hundo.hidden = n === 0;
-    ui.hundo.disabled = !hist.undo || busy;
+    /* While a change is being saved a press waits its turn (stepInTurn). */
+    ui.hundo.disabled = !hist.undo || !!session;
     tourPaint();
     [["hundo", "Undo", hist.undo], ["hundo2", "Undo", hist.undo], ["hredo", "Redo", hist.redo]].forEach(function (p) {
       var full = p[2] ? p[1] + ": " + p[2] : p[1];
@@ -2670,6 +2691,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (m && m.btn.isConnected) { m.btn.focus({ preventScroll: true }); return; }
     toBar();
   }
+  /* The bar's button at a point. Everything behind an open dialog is out of reach of a hit test, so it is measured. */
+  function barButtonAt(x, y) {
+    if (ui.bar.contains(sh.dlg) || sh.dlg.contains(ui.bar)) return null;
+    return Array.prototype.filter.call(ui.bar.querySelectorAll("button"), function (b) {
+      var r = b.getBoundingClientRect();
+      return !b.disabled && r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    })[0] || null;
+  }
   /* A tap behind the sheet closes it and opens it again for what is under the finger, so there is never a second sheet. */
   function retarget(x, y) {
     /* A form with something typed in it is saved first, when the tap goes on to another thing. */
@@ -2677,11 +2706,10 @@ export const RAW_SCRIPT = String.raw`"use strict";
       var go = underPoint(x, y, sh.dlg);
       if (go) { sh.finish.save(go); return; }
     }
+    /* One press is enough for the bar's own buttons too. Which one is read before the sheet closes: the ask line goes back to the bar then, and its buttons move. */
+    var press = barButtonAt(x, y);
     closeSheet({ keepHistory: true, noFocus: true, keepRoom: true });
-    var t = document.elementFromPoint(x, y);
-    /* One press is enough for the bar's own buttons too. */
-    var own = t === ui.host ? ui.root.elementFromPoint(x, y) : null;
-    var press = own && ui.bar.contains(own) ? own.closest("button") : null;
+    var t = press ? null : document.elementFromPoint(x, y);
     var ctx = t && t !== ui.host ? ctxFor(t) : null;
     if (ctx && !typedKind(ctx)) { openSheet(ctx); return; }
     panelRoom(false);
@@ -4265,13 +4293,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (e && !e.removed && st && st.layout) return { section: e };
     return null;
   }
-  /* Said after what plain words did: only where asks are counted, so an owner never wonders whether one is gone. The demo counts none. */
+  /* Said after what plain words did, only once asks are running low: before that an owner has no reason to count them. */
   function freeNote() {
-    return askOn() ? " This was free. It didn't use one of your asks." : "";
+    var c = askOn() ? askCredits() : null;
+    return c && Math.min(c.left, c.dailyLeft) <= 5 ? " This was free. It didn't use one of your asks." : "";
   }
   /* A free command done: a message of the conversation like any other. Over the bar once nothing is open; beside a side panel, in the chat. */
-  function freeDone(what, noStep) {
-    var asked = line.box.value.trim();
+  function freeDone(what, noStep, words1) {
+    var asked = words1 || line.box.value.trim();
     lineClear();
     line.tappedNow = false;
     var t = chatFree(asked, what + freeNote(), noStep ? "" : tourStep());
@@ -6490,7 +6519,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     box.setAttribute("maxlength", String(SEND_MAX));
     box.setAttribute("rows", "4");
     box.setAttribute("aria-describedby", "hl-send-help hl-send-count");
-    if (prefill) box.value = prefill.slice(0, SEND_MAX);
+    /* Never cut: what is longer than one request holds is all here, with its count, for the owner to shorten. */
+    if (prefill) box.value = prefill;
     var label = el("label", "fld", "What do you need? Say it in your own words.");
     label.setAttribute("for", box.id);
     var help = el("p", "help", SEND_HELP);
@@ -6503,10 +6533,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     err.setAttribute("role", "alert");
     var level = 0;
     var boxWhy = errLine();
+    function counted() {
+      count.textContent = box.value.length >= SEND_MAX * 0.8 ? box.value.length + " of " + SEND_MAX : "";
+    }
+    counted();
     box.addEventListener("input", function () {
       boxErr(box, boxWhy, "");
       var n = box.value.length;
-      count.textContent = n >= SEND_MAX * 0.8 ? n + " of " + SEND_MAX : "";
+      counted();
       var now = n >= SEND_MAX ? 2 : n >= SEND_MAX * 0.8 ? 1 : 0;
       if (now > level) announce(now === 2 ? "That's the most you can send." : n + " of " + SEND_MAX + " characters.");
       level = now;
@@ -6896,7 +6930,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   /* Scrolls a thing into sight, between the site's own top bar and the editor's line. After a sheet has closed it is called through afterPop, or the browser would undo it. */
   function bringTo(n) {
-    window.scrollBy({ top: scrollFor(n, pageEnd(), true), behavior: reduced() ? "instant" : "smooth" });
+    glide(scrollFor(n, pageEnd(), true));
   }
   /* The changed thing is scrolled into view and outlined until the next tap or key, or eight seconds. */
   function showFound(target) {
@@ -7060,6 +7094,53 @@ export const RAW_SCRIPT = String.raw`"use strict";
         afterStep(pressed);
       });
     }).catch(function (err) { if (!isSignin(err)) result.message = lostWords(err); failed(err); }).then(function () { ui.stepping = false; tourPaint(); return result; });
+  }
+  /* A press on Undo or Redo is never lost: while a change is being saved, or another step is being taken, it waits its turn. at: the step it is about, when it is about one. */
+  function stepInTurn(action, at) {
+    return inTurn(function () {
+      var hist = st && st.history ? st.history : {};
+      var now = action === "undo" ? hist.undoAt : hist.redoAt;
+      var why = !(action === "undo" ? hist.undo : hist.redo) ? "There is nothing to " + action + "." : at && now !== at ? "Something else changed meanwhile, so that wasn't undone. Your changes has Take back beside each one." : "";
+      if (!why) return stepHistory(action);
+      say(why);
+      return { ok: false, message: why };
+    });
+  }
+  /* The same for every other press: it runs once what is being saved is saved and drawn, in the order the presses came. */
+  function inTurn(run) {
+    var turn = function () {
+      return new Promise(function (resolve) {
+        var tries = 0;
+        var look = function () {
+          tries += 1;
+          if (tries < 200 && (lay.busy || ui.stepping)) { window.setTimeout(look, 60); return; }
+          resolve();
+        };
+        look();
+      }).then(run);
+    };
+    ui.turns = (ui.turns || Promise.resolve()).then(turn, turn);
+    return ui.turns;
+  }
+  /* A change pressed while another is on its way: null when nothing is, and it can go at once. The same press again (a double tap) is one press, but for a move, which is one place more each time. */
+  function waits(body, again) {
+    if (lay.frozen) return Promise.resolve(false);
+    var what = JSON.stringify(body);
+    if (!lay.busy && !ui.stepping) { lay.sent = what; return null; }
+    if (lay.busy && lay.sent === what && !/^move/.test(String(body.action))) return Promise.resolve(false);
+    return inTurn(function () { return lay.busy ? false : again(); });
+  }
+  /* Runs once no finger or mouse button is down: what is under it never moves, and is never drawn again, before its press is done. */
+  function untouched() {
+    if (!ui.pressed) return Promise.resolve();
+    return new Promise(function (go) {
+      var tries = 0;
+      var look = function () {
+        tries += 1;
+        if (ui.pressed && tries < 100) window.setTimeout(look, 20); else go();
+      };
+      look();
+    });
   }
   /* Redo is pressed in Your changes: the list is drawn again there, and what happened is said there too, where the owner is looking. */
   function redone(result) {
@@ -7791,18 +7872,21 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var keys = docKeys();
     return api("GET", stateUrl(pagePath) + (keys.length ? "&docs=" + encodeURIComponent(keys.join(",")) : "")).then(function (res) {
       if (!res.ok) { say(whyNot(res, "That wasn't done")); return; }
-      ingest(res);
-      applyLayout();
-      applyLists();
-      collect();
-      paintAll();
-      update();
-      rescueFocus();
+      return untouched().then(function () {
+        ingest(res);
+        applyLayout();
+        applyLists();
+        collect();
+        paintAll();
+        update();
+        rescueFocus();
+      });
     });
   }
   /* Answers a promise of true once the change is made and drawn, false when it was refused or did not go (the free commands wait on it). */
   function layoutCall(body, done, fail) {
-    if (lay.busy || lay.frozen) return Promise.resolve(false);
+    var turn = waits(body, function () { return layoutCall(body, done, fail); });
+    if (turn) return turn;
     var report = fail || say;
     lay.busy = true;
     report("");
@@ -8163,7 +8247,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   /* Hide or show one thing: a set on its hidden, through the draft route, then the state again. */
   function hideCall(pointer, value, done, fail) {
-    if (lay.busy || lay.frozen) return Promise.resolve(false);
+    var turn = waits({ pointer: pointer, value: value }, function () { return hideCall(pointer, value, done, fail); });
+    if (turn) return turn;
     var report = fail || say;
     lay.busy = true;
     report("");
@@ -8474,7 +8559,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
         pic.setAttribute("aria-hidden", "true");
         pic.setAttribute("inert", "");
         pick.appendChild(pic);
-        pick.appendChild(el("span", "ptitle", p.variant.charAt(0).toUpperCase() + p.variant.slice(1).replace(/-/g, " ")));
+        pick.appendChild(el("span", "ptitle", p.looks ? p.looks.charAt(0).toUpperCase() + p.looks.slice(1) : p.title));
         var isNow = p.variant === now;
         pick.setAttribute("aria-pressed", String(isNow));
         if (isNow) pick.appendChild(el("span", "pdesc", "On the page now"));
@@ -8566,7 +8651,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     io.observe(pic);
   }
   function openPickerView(after, atEndOfPage) {
-    if (lay.busy || lay.frozen || session) return;
+    if (lay.busy) { inTurn(function () { if (sh.open && !lay.busy) openPickerView(after, atEndOfPage); }); return; }
+    if (lay.frozen || session) return;
     loadPieces().then(function (pieces) {
       if (!sh.open) return;
       var offered = pieces.filter(function (p) { return p.pickable; });
@@ -8594,7 +8680,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
         pic.setAttribute("aria-hidden", "true");
         pic.setAttribute("inert", "");
         pick.appendChild(pic);
-        pick.appendChild(el("span", "ptitle", p.title + (variants[p.type] > 1 ? " (" + p.variant + ")" : "")));
+        pick.appendChild(el("span", "ptitle", p.title + (variants[p.type] > 1 && p.looks ? ": " + p.looks : "")));
         pick.appendChild(el("span", "pdesc", p.description));
         var reason = "";
         var fits = function (x) { return typeof x.maxPerPage !== "number" || (counts[x.type] || 0) < x.maxPerPage; };
@@ -8654,7 +8740,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   /* A new page asks for one thing, its name; the two Google boxes are filled in from it and the business's own details. */
   function newPageView() {
-    if (lay.busy || lay.frozen || session) return;
+    if (lay.busy) { inTurn(function () { if (sh.open && !lay.busy) newPageView(); }); return; }
+    if (lay.frozen || session) return;
     var addr = el("p", "help");
     addr.id = "hl-np-addr";
     var box = function (tag, id, max) {

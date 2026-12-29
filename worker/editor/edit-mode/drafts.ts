@@ -2,7 +2,7 @@
 // list of edits, never a proposal: each save runs the editor's own build (the same operations, validator and change list as
 // the chat tools) and stores nothing but the draft. Review stores an ordinary proposal; publishing goes through the editor.
 import { CANT, NO_REVIEW_COPY, bentLine, designLine, designThatHolds, fewLine, itemsFullLine, publishLine, type LimitName } from "../../../src/edit-mode/limits.ts";
-import { ACTION_STYLES, IMAGE_FOCUS, PAGE_PATH_RE, designsBeside, unheld, type AnyBlockDefinition, type BodyPart, fileForPath } from "../../../src/blocks/schema.ts";
+import { ACTION_STYLES, IMAGE_FOCUS, PAGE_PATH_RE, designsBeside, looksOf, unheld, type AnyBlockDefinition, type BodyPart, fileForPath } from "../../../src/blocks/schema.ts";
 import { askStepLabel, stepSentence } from "../../../src/edit-mode/step-words.ts";
 import { CONTACT_PATH } from "../../../src/blocks/schema.ts";
 import { MENU_LABEL_MAX, seoKey, vagueLinkProblem, validateFields } from "../../../src/blocks/validate.ts";
@@ -47,6 +47,7 @@ import { MENU_FIXED_MESSAGE } from "../../../src/settings/menu-fixed.ts";
 import { exampleWarnings, nameOnlyWarning, type AddedLine } from "../../../src/pristine/example.ts";
 import { tidyWords, wordsWarnings, type WordsWarning } from "../../../src/pristine/words.ts";
 import { CURATED_FONTS, type FontRole } from "../../../src/brand/fonts.ts";
+import { colorUses } from "../../../src/brand/color-uses.ts";
 import { LOOK_PAIRINGS, looksFor, lookNow, type LookView } from "../../../src/edit-mode/looks.ts";
 import type { Palette } from "../../../src/brand/contrast-pairs.ts";
 import { log } from "../../env.ts";
@@ -211,8 +212,8 @@ interface Draft {
   items: Items;
   review?: string;
   published?: { change: number; edits: Edit[]; /** It was stopped before it went live (build 13, 4.4). */ stuck?: true };
-  /** The last ask box answer's edits (and layout), so "Drop last ask" can put things back. Cleared by a discard or a publish. */
-  lastAsk?: { items: AskItem[]; layout?: AskLayout; /** A plan (build 9): one history step, named by its time; Drop last ask undoes that step. */ plan?: { step: string; count: number } };
+  /** The last ask box answer's edits (and layout), so "Take back the AI's last change" can put things back. Cleared by a discard or a publish. */
+  lastAsk?: { items: AskItem[]; layout?: AskLayout; /** A plan (build 9): one history step, named by its time; Take back the AI's last change undoes that step. */ plan?: { step: string; count: number } };
   /** The look being tried, when the owner tried one and has not changed a brand color or font by hand since. */
   look?: LookRecord;
   /** Undo and Redo (build 9, F1): the words and stamp of the newest step each way. The steps themselves are under their own key (`edithist:`), so a state read never parses them. Cleared by a discard or a publish. */
@@ -765,8 +766,10 @@ export interface PlanOutlinePage {
   rows: Record<string, { room: number; why?: string }>;
   /** The collection each section shows, by the section's key, and how many of its items when the section says so. */
   shows: Record<string, { kind: string; count?: number }>;
-  /** The designs of each section that has more than one, by the section's key. */
-  designs: Record<string, string[]>;
+  /** The designs of each section that has more than one, by the section's key: each by its name, as a person sees it. */
+  designs: Record<string, Record<string, string>>;
+  /** What a phone shows of each, where that is something else (`onPhone` in its definition). */
+  phones: Record<string, Record<string, string>>;
   /** What each section that is on the page holds, by the section's key: an ask that makes one into another kind says what would be lost. */
   holds: Record<string, Holds>;
   /** The kinds of section the page file holds, in order: a held ask is applied only while they are still these. */
@@ -813,7 +816,7 @@ export interface OutlineSite {
   /** Null where the menu is fixed. */
   menu: MenuPage[] | null;
   /** Null where the brand is fixed or cannot be read. */
-  brand: { looks: { id: string; name: string }[]; colors: { brand: string; accent: string }; fonts: Record<FontRole, string>; options: FontOptions } | null;
+  brand: { /** `fonts`: the ones a look brings, by name. */ looks: { id: string; name: string; fonts: string }[]; /** `buttons`: what the filled buttons are drawn in, whichever color sets it. */ colors: { brand: string; accent: string; buttons: string }; fonts: Record<FontRole, string>; options: FontOptions } | null;
   notice: { text: string; endsOn: string | null };
   business: Record<string, unknown>;
   showsHours: boolean;
@@ -855,7 +858,7 @@ export interface PlanOutline {
 
 /** The draft methods a plan's steps go through: the ones every tap uses. */
 export type PlanOps = Pick<DraftMethods, "editSave" | "layoutSave" | "pageSave" | "pageDrop" | "itemSave" | "saveClosure" | "editSavePost" | "planOutline"> & {
-  /** Puts back the newest ask's change, while it is still the newest step (`step` is its stamp). */
+  /** Puts back the newest change, an ask's or the owner's own, while it is still the newest step (`step` is its stamp). */
   takeBack(step: string): Promise<{ isError?: boolean; text: string; data: unknown; /** What that change was about, for the message that takes it back. */ about?: About[] }>;
   /** Several saves that are one change: when the last answer is a refusal, the draft is as it was before the first. */
   whole<T extends { isError?: boolean } | null>(run: () => Promise<T>): Promise<T>;
@@ -869,6 +872,8 @@ export interface SectionChoice {
   examples: string[];
   type: string;
   variant: string;
+  /** The design as a person sees it, where the section has more than one. */
+  looks?: string;
   title: string;
   description: string;
 }
@@ -2283,7 +2288,7 @@ function editText(kept: Edit, today: string, item = ""): string {
   if (edit.pointer === "/body" && Array.isArray(value)) return `${edit.label} changed`;
   if (isObject(value) && typeof value.src === "string") {
     const was = isObject(edit.before) ? edit.before : {};
-    if (value.src !== was.src) return `${edit.label}: new photo`;
+    if (value.src !== was.src) return `${edit.label}: new photo${typeof value.alt === "string" && value.alt.trim() !== "" ? ` (${quote(value.alt)})` : ""}`;
     return value.alt !== was.alt ? `${edit.label} description: ${quote(String(value.alt))}` : `${edit.label}: shows another part`;
   }
   return `${edit.label}: changed`;
@@ -3540,7 +3545,10 @@ function build(deps: DraftDeps): Built {
         const block = snapshot ? livePage(snapshot, page)?.blocks[named.block] : undefined;
         const definition = isObject(block) ? registry.find((entry) => entry.type === block.type) : undefined;
         const spec = definition ? listSpecs(definition).find((entry) => entry.pointer === named.pointer) : undefined;
-        const wordsOf = (content: unknown): string => (spec ? firstWords(spec, content) : "");
+        const wordsOf = (content: unknown): string => {
+          const on = spec ? itemSays(spec, content) : { words: "", shows: "" };
+          return on.words || on.shows;
+        };
         const base = { where: where(page), href: page, target: `section:${named.block}` };
         const entries = (snapshot ? layoutView(snapshot, draft, page) : null)?.entries ?? [];
         const home = entries.find((entry) => entry.key === String(named.block));
@@ -3623,7 +3631,7 @@ function build(deps: DraftDeps): Built {
         const at = Math.max(Date.now(), ...Object.values(after.stamps ?? {}), 0) + 1;
         for (const [id, sig] of now) stamps[id] = was.get(id) === sig ? (after.stamps?.[id] ?? 0) : at;
         after.stamps = stamps;
-        // A later change leaves a plan's step behind: Drop last ask no longer reaches it (Undo still does).
+        // A later change leaves a plan's step behind: Take back the AI's last change no longer reaches it (Undo still does).
         if (after.lastAsk?.plan && contentKey({ ...after, lastAsk: undefined }) !== contentKey({ ...before, lastAsk: undefined })) delete after.lastAsk;
         const history = await scoped.loadHistory(owner, before);
         const all = [...history.undo, { label: labelOf(before, after, result, namesFor(seen, after), seen).slice(0, 120), page, at: new Date(at).toISOString(), snapshot: snapOf(before) }];
@@ -4715,7 +4723,7 @@ function build(deps: DraftDeps): Built {
     async editSections() {
       return guarded<SectionChoice[] | null>(async () => {
         const kinds = liveKindsOf(await deps.readSite());
-        const choices = registry.filter((def) => pickable(def, kinds)).flatMap((def) => def.variants.map((variant) => ({ type: def.type, variant: variant.name, title: def.title, description: `${def.description} ${variant.description}`.trim(), takes: sectionTakes(def), needs: sectionNeeds(def), examples: exampleSentences(def.example) })));
+        const choices = registry.filter((def) => pickable(def, kinds)).flatMap((def) => def.variants.map((variant) => ({ type: def.type, variant: variant.name, ...(def.variants.length > 1 ? { looks: looksOf(variant) } : {}), title: def.title, description: `${def.description} ${variant.description}`.trim(), takes: sectionTakes(def), needs: sectionNeeds(def), examples: exampleSentences(def.example) })));
         return { text: "The sections that can be added.", data: choices };
       }, null);
     },
@@ -4852,10 +4860,14 @@ function build(deps: DraftDeps): Built {
     const rows: PlanOutlinePage["rows"] = {};
     const shows: PlanOutlinePage["shows"] = {};
     const designs: PlanOutlinePage["designs"] = {};
+    const phones: PlanOutlinePage["phones"] = {};
     const seen = (key: string, type: unknown, content: unknown): void => {
       const definition = registry.find((entry) => entry.type === type);
       if (definition?.collection !== undefined) shows[key] = { kind: definition.collection, ...(isObject(content) && typeof content.count === "number" ? { count: content.count } : {}) };
-      if (definition && definition.variants.length > 1) designs[key] = definition.variants.map((variant) => variant.name);
+      if (definition && definition.variants.length > 1) {
+        designs[key] = Object.fromEntries(definition.variants.map((variant) => [variant.name, looksOf(variant)]));
+        phones[key] = Object.fromEntries(definition.variants.flatMap((variant) => (variant.onPhone === undefined ? [] : [[variant.name, variant.onPhone]])));
+      }
       if (typeof definition?.buttons === "object") rows[key] = { room: 0, why: definition.buttons.none };
     };
     found?.blocks.forEach((block, index) => isObject(block) && seen(String(index), block.type, block.content));
@@ -4864,7 +4876,7 @@ function build(deps: DraftDeps): Built {
     const holds: PlanOutlinePage["holds"] = {};
     for (const { key, type, removed } of layout?.entries ?? []) if (!removed) holds[key] = holdsOf(registry.find((entry) => entry.type === type), copyOf(snapshot, draft, path, key)?.content);
     for (const list of lists) if (list.row) rows[String(list.block)] = { room: list.canAdd ? list.max - list.refs.length : 0 };
-    return { path, name, isNew, blocks, layout, lists: lists.filter((list) => !list.row), meta: metaState(snapshot, draft, path)?.fields.filter((field) => field.pointer !== MENU_LABEL) ?? [], buttons: outlineButtons(found, draft, path, blocks, lists), rows, shows, designs, holds, types: (found?.blocks ?? []).map((block) => (isObject(block) ? String(block.type) : "")) };
+    return { path, name, isNew, blocks, layout, lists: lists.filter((list) => !list.row), meta: metaState(snapshot, draft, path)?.fields.filter((field) => field.pointer !== MENU_LABEL) ?? [], buttons: outlineButtons(found, draft, path, blocks, lists), rows, shows, designs, phones, holds, types: (found?.blocks ?? []).map((block) => (isObject(block) ? String(block.type) : "")) };
   }
 
   /** Every button of a page as the draft has it, by the label field it is offered with. */
@@ -4940,7 +4952,7 @@ function build(deps: DraftDeps): Built {
     return {
       linkTo: linkTargets(snapshot, draft),
       menu: deps.fixedMenu ? null : menuPages(snapshot, draft),
-      brand: state && !state.fixed ? { looks: offers.map(({ id, name }) => ({ id, name })), colors: state.colors, fonts: state.fonts, options: state.fontOptions } : null,
+      brand: state && !state.fixed ? { looks: offers.map(({ id, name, fontNames }) => ({ id, name, fonts: [...new Set([fontNames.display, fontNames.body])].join(" and ") })), colors: { ...state.colors, buttons: state.palette[colorUses().buttons.token] }, fonts: state.fonts, options: state.fontOptions } : null,
       notice: noticeWith(snapshot, heldAndDraft(draft)),
       business: isObject(business) ? business : {},
       showsHours: showsHours(snapshot, draft),
@@ -4975,9 +4987,12 @@ function build(deps: DraftDeps): Built {
       return saved;
     };
     const takeBack: PlanOps["takeBack"] = async (step) => {
-      const { lastAsk, top, asked } = await scoped.load(owner);
-      if (lastAsk?.plan?.step !== step || top?.undo?.at !== step) return fail(CANT.back, null);
-      return { ...(await scoped.methods.editDropAsk(owner)), about: asked?.find((ask) => ask.step === step)?.did.flatMap((done) => done.about) ?? [] };
+      const now = await scoped.load(owner);
+      const { lastAsk, top, asked } = now;
+      if (step === "" || top?.undo?.at !== step) return fail(countOf(now) === 0 ? CANT.noBack : CANT.back, null);
+      // The newest change may be the owner's own tap, or one the ask line made with no AI: it goes back as Undo takes it.
+      const undone = lastAsk?.plan?.step === step ? await scoped.methods.editDropAsk(owner) : await scoped.methods.editHistory(owner, "undo", step);
+      return { ...undone, about: asked?.find((ask) => ask.step === step)?.did.flatMap((done) => done.about) ?? [] };
     };
     const done = await run({ ...scoped.methods, whole, takeBack });
     const after = await scoped.load(owner);
@@ -5208,7 +5223,9 @@ function build(deps: DraftDeps): Built {
     async askMarks(owner) {
       const draft = await load(owner);
       const { asked = [], trimmed } = draft;
-      return { last: asked.at(-1) ?? null, ...(asked.length > 1 ? { before: asked.slice(0, -1) } : {}), ...(trimmed === undefined ? {} : { trimmed }), steps: (await loadHistory(owner, draft)).undo.map((step) => step.at), published: draft.publishedAt ?? null };
+      const { undo } = await loadHistory(owner, draft);
+      const newest = undo.at(-1)?.label;
+      return { last: asked.at(-1) ?? null, ...(asked.length > 1 ? { before: asked.slice(0, -1) } : {}), ...(trimmed === undefined ? {} : { trimmed }), steps: undo.map((step) => step.at), ...(newest === undefined ? {} : { newest }), published: draft.publishedAt ?? null };
     },
     planTry: async (owner, run) => {
       const tried = await applyAsOne(owner, null, async (ops) => ({ landed: 0, value: await run(ops) }), true);

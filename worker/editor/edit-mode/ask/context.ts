@@ -2,6 +2,8 @@
 // with an id for each thing a step may name; what the rest of the site holds, by name; and the map from those ids to the real targets. The AI
 // never sees a pointer, and an id that is not on the map is refused. A review's words are on neither: only the person's name, to take it out.
 // Everything here is content to work on. It travels as JSON inside tags (`safe`), never as instructions.
+import { colorUses } from "../../../../src/brand/color-uses.ts";
+import { lookColorWord } from "../../../../src/edit-mode/looks.ts";
 import { changeName, placeName } from "../../../../src/edit-mode/owner-words.ts";
 import { SOCIAL_NETWORKS, WEEKDAYS, checkHours, type Hours } from "../../../../src/settings/business-facts.ts";
 import { currentSpecialHours, dayAfter, weekdayName, type SpecialHours } from "../../../../src/settings/special-hours.ts";
@@ -91,6 +93,9 @@ export interface SectionRef {
   hidden: boolean;
   isNew: boolean;
   designs: string[];
+  /** Each of them as a person sees it, by its name. */
+  looks?: Record<string, string>;
+  onPhone?: Record<string, string>;
   design: string;
   /** Its row of buttons has no room for one more. */
   full: boolean;
@@ -110,15 +115,15 @@ export interface AskMap {
   docs: Map<string, DocRef>;
   places: Map<string, Place & { says: string }>;
   files: Map<string, { name: string; kind: "photo" | "pdf" }>;
-  looks: Map<string, { id: string; name: string }>;
+  looks: Map<string, { id: string; name: string; fonts: string }>;
   choices: SectionChoice[];
   site: OutlineSite;
   /** The collections each section shows, "<page>|<section key>" to kind: a change to one of its items is about that section. */
   shows: Map<string, string>;
   /** What the owner tapped: the section, and the thing in it, as a target a step can be compared with and by its id. */
   tapped: { section: string | null; target: string | null; id: string | null };
-  /** The newest message whose change is still the newest step of the draft, which `take_back` puts back: its stamp and what it did. Null when there is none. */
-  last: { step: string; says: string } | null;
+  /** The newest step of the draft, which `take_back` puts back: its stamp and, for a message's change, how things are without it. `label`: what it did in Undo's words, where no message made it. Null when there is none. */
+  last: { step: string; says: string; label?: string } | null;
 }
 
 export interface BuiltContext {
@@ -223,7 +228,7 @@ export function buildContext(input: ContextInput): BuiltContext {
     const names = namesOn(page, outline.draftEdits);
     const entries = page.layout?.entries ?? [];
     const ordered = [...entries.filter((entry) => !entry.removed), ...entries.filter((entry) => entry.removed)];
-    const refs = ordered.map((entry, at): SectionRef => ({ number: at + 1, key: entry.key, type: entry.type, says: plainName(entry.heading) || entry.title, out: entry.removed, hidden: entry.hidden, isNew: entry.isNew, designs: page.designs[entry.key] ?? [], design: entry.variant, full: page.rows[entry.key]?.why === undefined && page.rows[entry.key]?.room === 0 }));
+    const refs = ordered.map((entry, at): SectionRef => ({ number: at + 1, key: entry.key, type: entry.type, says: plainName(entry.heading) || entry.title, out: entry.removed, hidden: entry.hidden, isNew: entry.isNew, designs: Object.keys(page.designs[entry.key] ?? {}), looks: page.designs[entry.key] ?? {}, onPhone: page.phones[entry.key] ?? {}, design: entry.variant, full: page.rows[entry.key]?.why === undefined && page.rows[entry.key]?.room === 0 }));
     for (const ref of refs) {
       if (Object.hasOwn(page.holds, ref.key)) ref.holds = page.holds[ref.key];
       const whole = names.parts.get(ref.key);
@@ -387,7 +392,7 @@ export function buildContext(input: ContextInput): BuiltContext {
     hours: hours === null ? "none set" : Object.fromEntries(WEEKDAYS.map((day) => { const value = hours[day]; return [day, value === "closed" ? "closed" : `${value.opens} to ${value.closes}`]; })),
     days_off_and_different_hours: specialNow(site).map((entry) => ({ from: entry.from, to: entry.to, ...("closed" in entry ? { closed: true } : { opens: entry.opens, closes: entry.closes }) })),
     social: Array.isArray(business.social) ? business.social.flatMap((entry) => SOCIAL_NETWORKS.filter((network) => isObject(entry) && network.id === entry.network).map((network) => network.id)) : [],
-    ...(site.brand ? { looks: [...map.looks].map(([id, look]) => ({ id, name: look.name })), colors: { main: site.brand.colors.brand, accent: site.brand.colors.accent }, ...(fonts ? { fonts: { heading: fonts.display.map((font) => font.id), body: fonts.body.map((font) => font.id), accent: fonts.accent.map((font) => font.id), now: site.brand.fonts } } : {}) } : {}),
+    ...(site.brand ? { looks: [...map.looks].map(([id, look]) => ({ id, name: look.name, fonts: look.fonts })), colors: colorsNow(site.brand.colors), ...(fonts ? { fonts: { heading: fonts.display.map((font) => font.id), body: fonts.body.map((font) => font.id), accent: fonts.accent.map((font) => font.id), now: site.brand.fonts } } : {}) } : {}),
     }),
   };
 
@@ -423,6 +428,16 @@ export function buildContext(input: ContextInput): BuiltContext {
     ...(input.catalog === undefined ? [] : [["catalog_prices", safe(input.catalog)] as [string, string]]),
   ];
   return { map, parts: tags.map(([name, json]) => `<${name}>${json}</${name}>`), tags: tags.map(([name]) => name) };
+}
+
+/** The two colors an owner can change with what each is seen on, and what the filled buttons take: a site's own answer (src/brand/color-uses.ts). */
+function colorsNow(now: { brand: string; accent: string; buttons: string }): Record<string, unknown> {
+  const uses = colorUses();
+  return {
+    main_color: { now: now.brand, seen_on: uses.brand },
+    accent_color: { now: now.accent, seen_on: uses.accent },
+    filled_buttons: { now: `${now.buttons} (${lookColorWord(now.buttons)})`, set_by: uses.buttons.role === "brand" ? "main_color" : uses.buttons.role === "accent" ? "accent_color" : "neither: no color here changes them" },
+  };
 }
 
 /** The regular week, or null when none is set. */

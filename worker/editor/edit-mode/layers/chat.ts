@@ -338,7 +338,7 @@ export const CHAT_SCRIPT = String.raw`
     if (chatCanUndo(t) && !chatAsks(t)) {
       ui.chat.appendChild(button("Undo", "", function () {
         chatLine(null);
-        stepHistory("undo");
+        stepInTurn("undo", t.step);
       }));
     }
     var see = button("See chat", "", chatSee);
@@ -435,12 +435,15 @@ export const CHAT_SCRIPT = String.raw`
     if (!reply) return;
     var above = b.getBoundingClientRect().top - reply.getBoundingClientRect().top;
     if (above > -8) b.scrollTop -= above + 8;
+    chat.at = b.scrollTop;
   }
   function chatPhoto(p) {
     var src = p.url || previewUrl("upload:" + p.id);
     var img = el("img", "chatpic");
     img.setAttribute("alt", p.name || "Photo");
     img.setAttribute("src", src);
+    /* It has no height until it is there: a chat nobody has scrolled since stays at its end. */
+    img.addEventListener("load", function () { if (chatOpen() && Math.abs(sh.body.scrollTop - chat.at) < 2) chatDown(); });
     /* A photo taken out of the files since has no picture any more: its name stands there. */
     img.addEventListener("error", function () { if (img.parentNode) img.parentNode.replaceChild(el("span", "chatname", p.name || "Photo"), img); });
     return img;
@@ -520,16 +523,18 @@ export const CHAT_SCRIPT = String.raw`
   /* An older reply, or one whose moment has gone: its words, and no buttons. */
   function chatOld(host, t) {
     var lines = String(t.said || "").split("\n").filter(function (s) { return s !== ""; });
+    var last = t.undone && lines.length > 1 ? lines.pop() : "";
     var first = chatSaysLine(host, lines[0] || "");
     lines.slice(1, 5).forEach(function (s) { host.appendChild(el("p", "", s)); });
     if (lines.length > 5) host.appendChild(el("p", "help", "And " + (lines.length - 5) + " more."));
+    if (last) host.appendChild(el("p", "", last));
     chatDid(host, t.did, t.said);
     return first;
   }
   /* What was done, one line each. A single change that the reply's own words tell ("Changed: ...") is not said again under them. */
   function chatDid(host, did, said) {
     var words = String(said || "");
-    var list = (did || []).filter(function (s) { return words.indexOf(s) < 0; });
+    var list = HLSteps.sameAsOne((did || []).filter(function (s) { return words.indexOf(s) < 0; }));
     if (list.length === 0 || (list.length === 1 && words.indexOf("Changed: ") >= 0)) return;
     askListOf(host, list.slice(0, 3));
     if (list.length > 3) host.appendChild(el("p", "help", "And " + (list.length - 3) + " more."));
@@ -545,9 +550,9 @@ export const CHAT_SCRIPT = String.raw`
     if (!chatCanUndo(t)) return;
     var row = el("div", "lesser");
     var back = button("Undo", "linkbtn", function () {
-      if (session || lay.busy || ui.stepping) { announce(BUSY_WORDS); return; }
+      if (session) { announce(BUSY_WORDS); return; }
       back.setAttribute("aria-disabled", "true");
-      stepHistory("undo").then(function (r) {
+      stepInTurn("undo", t.step).then(function (r) {
         if (!r.ok) { back.removeAttribute("aria-disabled"); if (r.message) { t.trouble = r.message; chatDraw(false); announce(r.message); } return; }
         /* Under a phone's sheet the bar's own line cannot be heard. */
         if (sh.open && !panelMode()) chatSpeak(r.text);
@@ -591,10 +596,12 @@ export const CHAT_SCRIPT = String.raw`
     host.appendChild(row);
   }
   /* The whole ask: an answer to a question joins the words it answered. */
-  function chatWords(t) {
+  function chatWhole(t) {
     var asked = t.answers ? chat.turns.filter(function (x) { return x.id === t.answers; })[0] : null;
-    return ((asked ? chatWords(asked) + " " : "") + t.ask).trim().slice(0, line.max);
+    return ((asked ? chatWhole(asked) + " " : "") + t.ask).trim();
   }
+  /* As much of it as one ask holds. */
+  function chatWords(t) { return chatWhole(t).slice(0, line.max); }
   /* What was typed or added meanwhile stays, after the words of the ask. */
   function chatChange(t) {
     var words1 = chatWords(t);
@@ -761,7 +768,8 @@ export const CHAT_SCRIPT = String.raw`
       note: a.note,
       offer: BIGHOOK,
       started: function () {},
-      send: chatPerson,
+      /* What the owner asked for, in their words, never the answer's. Where some of it was done, only what is left, by its name. */
+      send: function (words1) { chatPerson(a.outcome === "partial" ? words1 : a.words || chatWhole(t) || words1); },
       buttons: parts.length > 0 ? function (host) { chatButtons(host, t, a, parts); } : null
     });
   }
@@ -771,7 +779,7 @@ export const CHAT_SCRIPT = String.raw`
     askList(box, a.understood, "hl-ask-lines");
     if (a.needs) box.appendChild(el("p", "", a.needs));
     if (a.understood && a.understood.length) box.appendChild(el("p", "", a.message || "This needs Huston Logic to build."));
-    var send = personButton("primary", function () { chatPerson(a.words || chatWords(t)); });
+    var send = personButton("primary", function () { chatPerson(a.words || chatWhole(t)); });
     if (a.bigBuild && BIGHOOK) {
       send.className = "";
       box.appendChild(BIGHOOK(a.bigBuild, send, function () {}));
@@ -789,12 +797,22 @@ export const CHAT_SCRIPT = String.raw`
     list.forEach(function (b, i) {
       var btn = button(b.label, i === 0 ? "primary" : "", function () { chatPress(t, b, btn); });
       btn.setAttribute("data-act", "chat-" + b.go);
-      row.appendChild(btn);
+      if (!b.says) { row.appendChild(btn); return; }
+      /* An offer stands above its own button. */
+      var says = el("p", "", b.says);
+      says.id = "hl-ask-offer-" + i;
+      btn.setAttribute("aria-describedby", says.id);
+      host.appendChild(says);
+      var own = el("div", "acts");
+      own.appendChild(btn);
+      host.appendChild(own);
     });
-    host.appendChild(row);
+    if (row.firstChild) host.appendChild(row);
   }
   function chatPress(t, b, btn) {
     if (b.go === "add-photo") { linePick(); return; }
+    if (b.go === "ask") { chatSay(b.ask, t.photos); return; }
+    if (b.go === "changes") { closeSheet({ noFocus: true }); openChanges(); return; }
     if (b.go === "publish") { closeSheet({ noFocus: true }); reviewDraft(); return; }
     if (b.go === "open-page") { chatThere(b.page, { ask: b.ask || t.ask, photos: t.photos.map(function (p) { return { id: p.id, name: p.name }; }) }); return; }
     if (b.go === "new-page") { if (st && st.layout) newPageView(); else newView(sh.ctx || lineCtx()); return; }
@@ -886,7 +904,10 @@ export const CHAT_SCRIPT = String.raw`
       hit.forEach(function (t) {
         if (action === "undo") {
           t.undone = { state: t.state, said: t.said, did: t.did, answer: t.answer };
-          Object.assign(t, { state: "done", said: r.text, did: [], answer: null, landed: false, waiting: false, trouble: "" });
+          /* What was answered stays, and that it was taken back is one more line. */
+          var words1 = String(t.said || "");
+          var also = (t.did || []).filter(function (s) { return words1.indexOf(s) < 0; });
+          Object.assign(t, { state: "done", said: [words1].concat(also, [r.text]).join("\n"), did: [], answer: null, landed: false, waiting: false, trouble: "" });
         } else {
           Object.assign(t, t.undone, { landed: true });
           delete t.undone;
@@ -1042,7 +1063,7 @@ export const CHAT_SCRIPT = String.raw`
       ".me .sampletag{margin:4px 0 0}",
       "button.samplechip .sampletag{margin:2px 0 0 2px}",
       ".chatline:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0}",
-      ".chatline p{flex:1 1 10rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}"
+      ".chatline p{flex:1 1 10rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}"
     ].join("\n");
   };
 `;

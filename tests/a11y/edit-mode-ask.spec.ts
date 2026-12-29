@@ -80,7 +80,7 @@ test("the bar and the conversation fit a 390 wide phone", async ({ page, context
   await axeClean(page);
 });
 
-test("a change comes back as a draft on the page, and Drop last ask puts the original back", async ({ page, context, browserName }, testInfo) => {
+test("a change comes back as a draft on the page, and Take back the AI's last change puts the original back", async ({ page, context, browserName }, testInfo) => {
   const touch = isTouch(testInfo);
   const bar = await start(page, context, browserName);
   const original = await headline(page).innerText();
@@ -95,10 +95,10 @@ test("a change comes back as a draft on the page, and Drop last ask puts the ori
   await expect(newestTurn(page).getByRole("button", { name: "Undo", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
 
-  await fromChanges(page, "Drop last ask", touch);
+  await fromChanges(page, "Take back the AI's last change", touch);
   await expect(headline(page)).toHaveText(original);
   await expect(bar.getByText("No changes yet")).toBeVisible();
-  await expect(bar.getByRole("button", { name: "Drop last ask" })).toBeHidden();
+  await expect(bar.getByRole("button", { name: "Take back the AI's last change" })).toBeHidden();
   await expect(bar.getByRole("button", { name: "Quick changes", exact: true })).toBeFocused();
   await axeClean(page);
 });
@@ -151,7 +151,7 @@ test("something Edit mode cannot do can be sent to Huston Logic", async ({ page,
 
   await activate(page, sendUs, touch);
   const person = sheet(page, "Send to a person");
-  await expect(person.getByLabel("What do you need? Say it in your own words.")).toHaveValue("Booking online needs to be set up by a person.");
+  await expect(person.getByLabel("What do you need? Say it in your own words.")).toHaveValue("let people book online");
   await activate(page, person.getByRole("button", { name: "Send to a person", exact: true }), touch);
   const sentLine = person.getByRole("status").filter({ hasText: "Sent to Huston Logic. Grant replies within two business days." });
   await expect(sentLine).toBeVisible();

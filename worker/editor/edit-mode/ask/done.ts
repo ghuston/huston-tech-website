@@ -1,11 +1,13 @@
 // How a step is said once it is made: things as they are after it, never what to do. `stepLine` (steps.ts) is the other half: what will change,
 // for a say-back. Both are made from the step and from what the draft answered, never from what the AI said about it.
+import { looksOf } from "../../../../src/blocks/schema.ts";
 import { plainText } from "../../../../src/lib/marks.ts";
 import { ITEM_WORD } from "../../../../src/edit-mode/item-forms.ts";
 import { clockWords, formatHours } from "../../../../src/settings/business-facts.ts";
 import { formatDates, isDay } from "../../../../src/settings/special-hours.ts";
 import type { PlanOutline } from "../drafts.ts";
 import { called } from "../../../../src/edit-mode/thing-names.ts";
+import { stepSentence } from "../../../../src/edit-mode/step-words.ts";
 import type { About } from "./about.ts";
 import { insteadLine } from "./instead.ts";
 import type { Stands } from "./landed.ts";
@@ -35,13 +37,17 @@ export function doneLine(step: Step, now: Stands, today: string, short = false):
     }
     case "photo": {
       const what = `${upper(step.ref.name)}${placeWords(step.ref, short)}`;
-      return step.file ? `${what} is now your photo ${quote(step.file.name, max)}` : `${what} now shows ${step.shows === "center" ? "the middle" : step.shows === "left" || step.shows === "right" ? `the ${step.shows} side` : `the ${step.shows}`}`;
+      return step.file ? `${what} is now your photo ${quote(step.file.name, max)}${now.under ? `. The words under it still say ${quote(now.under.replace(/[.\s]+$/, ""), max)}` : ""}` : `${what} now shows ${step.shows === "center" ? "the middle" : step.shows === "left" || step.shows === "right" ? `the ${step.shows} side` : `the ${step.shows}`}`;
     }
     case "section-add": return step.instead ? insteadLine(step.instead, true) : went(stepLine(now.said === undefined ? step : { ...step, after: { ...step.after, says: "" } }, today), now.said);
     case "section": {
       const it = upper(nameOf(step));
       if (step.act === "move") return now.said === undefined ? `${it} is now ${sideWords(step.next?.side ?? "after")} ${nameOf(step.next)}` : went(`${it} moved`, now.said);
-      if (step.act === "design") return `${it} has the ${(step.design ?? "").replaceAll("-", " ")} design now`;
+      if (step.act === "design") {
+        const line = `${step.onPhone === undefined ? it : nameOf(step)} has ${looksOf({ name: step.design ?? "", looks: step.looks })} now`;
+        // The page may be read on either: what a wide screen shows is not what a phone does.
+        return step.onPhone === undefined ? line : `On a computer, ${line}. On a phone ${step.onPhone}`;
+      }
       return { hide: `${it} is hidden now`, show: `${it} shows again`, remove: `${it} is taken out`, put_back: `${it} is back`, duplicate: went(`${it} has a copy right below it`, now.said) }[step.act];
     }
     case "item": {
@@ -76,7 +82,7 @@ export function doneLine(step: Step, now: Stands, today: string, short = false):
       const it = quote(step.name);
       return step.act === "add" ? `${it} is in the menu now${step.label === step.name ? "" : ` as ${quote(step.label)}`}` : step.act === "take_out" ? `${it} is out of the menu` : step.act === "rename" ? `${it} is called ${quote(step.label)} in the menu now` : `${it} is now ${step.next?.side ?? "after"} ${quote(step.next?.says ?? "")} in the menu`;
     }
-    case "take_back": return `Taken back. ${step.says === "" ? "It is as it was before" : upper(step.says)}`;
+    case "take_back": return step.label !== undefined ? stepSentence("Undid", step.label).replace(/\.$/, "") : `Taken back. ${step.says === "" ? "It is as it was before" : upper(step.says)}`;
     // Something new, a look, a color or a font is said as a thing, not as a thing to do.
     case "item-add":
     case "button-add":
