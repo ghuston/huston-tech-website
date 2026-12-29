@@ -49,7 +49,14 @@ run waits for that one before porting anything that touches `worker/editor` or `
 - The full order, the paused builders and the wake-up times are in the template's copy of this note, on its branch
   `claude/sharp-ramanujan-45ld2c`.
 
-## State at 21:06 UTC, 29 December
+## The run is finished (22:12 UTC, 29 December)
+
+- **Live on hustonlogic.com:** everything of build 13, through its #153 (merge d83c3f3; Cloudflare built it at 22:11 UTC). The template has everything through #169; #170 is its status page only.
+- **Held by Grant (29 December):** the ports to Dylan's site and to the jewelry site (its #32, docs only, is open for Grant to merge). Do not start them unasked; next for Dylan's: the template's #163, #164 and #166 to #169.
+- **Left for Grant:** the iPhone walk and one real **Build it for me** (0 runs so far). Both are in hustonlogic.com's `docs/STATUS.md`, "Needs Grant".
+
+### Before that, at 21:06 UTC
+
 
 - **Live on hustonlogic.com:** the film (its #151) and the ask box as a conversation (its #152, merge b023b77; Cloudflare built it at 19:45). The template has everything through #168.
 - **In work:** the last small faults a pretend owner found in the demo. Template pull request 169 (`claude/b13-last`, fe67bf8) is reviewed and queued. Its port to hustonlogic.com is being built on `claude/b13-last-port` (worktree `wt/hl-chat`, range 75c9fb5..fe67bf8); then its pull request, queued while its checks run, and a look at the deploy ("Workers Builds: huston-site").
