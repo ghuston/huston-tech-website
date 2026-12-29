@@ -123,6 +123,8 @@ function suite(args) {
 /**
  * Which shard scans which copy when there are six, as on this site (.github/workflows/ci.yml). The template gives the spare copy to the first
  * shard; here that one took 531 s of tests on 27 December 2026 (the six: 531, 335, 342, 488, 319 and 363 s), so the short fifth has it.
+ * On a slow machine the busy copy takes about 320 s and the spare one 142 s, so shards.json gives those two shards fewer tests (measured on
+ * 29 December 2026: each of the six then has about 640 s of work, where the second had over 800 and ran out of time three times).
  */
 export const SIX_SHARDS = { spare: 5, busy: 2 };
 
