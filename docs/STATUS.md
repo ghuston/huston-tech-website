@@ -8,7 +8,7 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 Updated 2026-12-29, the end of build 13 (see Last run). What was here before is in `docs/history/STATUS-history.md`, "Moved out of STATUS.md on 2026-12-29".
 
-- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. Everything through #152 is live (Cloudflare's build of `b023b77` finished 19:45 UTC on 29 December); #153 goes live when it merges.
+- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. Everything through #153 is live (Cloudflare's build of `d83c3f3` finished 22:11 UTC on 29 December); #154 changes only a test and this page.
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
 - **At the template's newest code (its #169):** Edit mode builds 12 and 13. On here: the ask box, photos, the quick questions (US), Build it for me (2 a month). Off: reviews, `timed.rebuild`, catalog editing, the demo's own AI, every `motion` option.
 - **The ask box is a chat** (#152): always there on every editing screen, with photos and the microphone; messages and answers stay in order through closing, switching pages and a failed answer (**Try again**); **Start over** clears it and keeps the changes. A full section takes a design that holds more, or a second section takes the rest; what cannot be done is answered with what can; **Duplicate**; no save or press is lost.
@@ -100,6 +100,6 @@ Part of an autonomous run over four repos, in the cloud. The main session planne
 | Measure | Value |
 |---|---|
 | Wall-clock time | 06:30 UTC 27 December to 29 December, with stops for usage limits |
-| Pull requests | 15 merged here (#138 to #152), then #153 |
+| Pull requests | 15 merged here (#138 to #152), then #153 and #154 (a browser test that could fail by bad luck on a slow machine, and with it one of your own changes) |
 | Time in checks | a full `npm run check` about 7 minutes and the browser suite about 30, before each pull request, side by side with the building; for #153 the full check, and 8 minutes of the editor's specs |
 | Time waiting on CI | 9 to 45 minutes from open to merge; #140 waited a night for your four steps |
