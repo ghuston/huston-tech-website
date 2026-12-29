@@ -49,26 +49,12 @@ run waits for that one before porting anything that touches `worker/editor` or `
 - The full order, the paused builders and the wake-up times are in the template's copy of this note, on its branch
   `claude/sharp-ramanujan-45ld2c`.
 
-## State at 22:35 UTC, 28 December (older)
+## State at 19:47 UTC, 29 December
 
-The weekly limit stopped the run from about 17:50 to 22:00 UTC; nothing was lost.
-
-Grant's order: the proof round, the film, then Dylan's site and the jewelry site last. No pauses.
-
-- **Live on hustonlogic.com:** the tap features and ask for anything (pull request 144, deploy checked). Grant has the Build it for me
-  setup list; he has not yet said "pushed", so the one real build waits for him.
-- **jewelry-creation-studios:** Grant merged 29 and 30 himself (live, deploy checked). Its `check` and `lighthouse` on main were red only
-  for time and for Lighthouse's own recording fault; re-run once.
-- **Proof round (template, `claude/b13-proof`):** every fault of round 1 is fixed, the full check passed at 3422f6c, the code is read. One
-  owner is doing the failed jobs again; then its pull request, then its port to hustonlogic.com.
-- **Phone copy (template, `claude/b13-phone-copy-main`, replaces `claude/b13-phone-copy`):** on today's main, with the lasting fix for the
-  page scans that run out of time (each page is loaded once for all its scans). Its full check is running; then a pull request after the
-  proof one.
-- **The film (huston-tech-website, `claude/b13-film`):** three rounds of critique done; the player on Home is built and checked. Left: the
-  port of the proof fixes, then the final shoot (`npm run film -- --place`, before 2 January), one commit of the films, the three
-  reviews, the pull request. The film files are not in git yet, so that branch must not be merged before.
-- **After those:** structural-integrity-engineering 46 (one port with everything above, everything off), then jewelry-creation-studios
-  (a new pull request, never queued), then STATUS in all four repos and the summary.
+- **Live on hustonlogic.com:** the film (its #151) and the ask box as a conversation (its #152, merge b023b77; Cloudflare built it at 19:45). The template has everything through #168.
+- **In work:** the last small faults a pretend owner found in the demo, template first, on `claude/b13-last` (Undo's words after Take back, a new button that looks like one, hide and show by name, a label out of its box, three faults from the port). Then its pull request, queued while its checks run, and one port to hustonlogic.com.
+- **Held by Grant (29 December):** the ports to Dylan's site (its #48 says so) and to the jewelry site (its #32 says so; open, for Grant to merge, never queued).
+- **After that:** both STATUS pages, this note, and the final summary with the iPhone walk. Build it for me has had no real run yet.
 
 ## State at 16:55 UTC, 29 December (the newest; it replaces what stands above)
 
