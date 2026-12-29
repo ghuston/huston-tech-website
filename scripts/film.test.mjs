@@ -43,6 +43,7 @@ test("the page's text version has the film's words, in the film's order", () => 
   const said = (list) => list.map((entry) => entry.lines.join(" ")).join(" ");
   const { price, then: [first, answer], hosting } = CLOSE.words;
   const big = [...new Set(WORDS.map(({ from }) => from))].filter((from) => from > 2).map((from) => said(WORDS.filter((entry) => entry.from === from)));
-  assert.deepEqual(moments.map((moment) => moment.words), [said(WORDS.filter(({ from }) => from <= 2)), `“${SAID}”`, ...big, [...price, first, ...answer, hosting].join(" ")]);
+  // As sentences: the hosting line begins small in the picture, where it is small print.
+  assert.deepEqual(moments.map((moment) => moment.words), [said(WORDS.filter(({ from }) => from <= 2)), `“${SAID}”`, ...big, [...price, first, ...answer, hosting[0].toUpperCase() + hosting.slice(1)].join(" ")]);
   assert.ok(moments.some(({ shows }) => shows.includes(kept.catering.ask)));
 });
