@@ -3178,7 +3178,8 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
   CHATHOOK = {
     ask: function (body, turn) {
       if (turn.photos.length > 0) return tryPromise(tryPhotoAsk(body, turn));
-      if (!tryAsked) return tryPromise(tryPrepared(turn)).then(tryOnly);
+      /* A sample is a prepared answer whether or not the demo asks an AI: it sends nothing and spends none of the visitor's asks. */
+      if (!tryAsked || turn.sample) return tryPromise(tryPrepared(turn)).then(tryOnly);
       var asked = turn.answers ? chat.turns.filter(function (t) { return t.id === turn.answers; })[0] : null;
       return tryAsked.ask(Object.assign({}, body, { turns: tryTurns(turn), earlier: asked ? { ask: asked.ask, question: asked.said.split("\n")[0] } : null })).then(tryOnly, function () { return tryAskFail(NETWORK); });
     },
@@ -3466,6 +3467,7 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
       var TRY_LIMIT_SITE = "The demo's asks are used up for today. You can still try the samples.";
       var TRY_LIMIT_DOWN = "The demo's AI isn't available right now. You can still try the samples.";
       var TRY_WAIT = "One moment: the demo is checking how many asks it has left.";
+      var tryNoMore = false;
       var aiBaseBuildUi = buildUi;
       buildUi = function () {
         aiBaseBuildUi();
@@ -3484,7 +3486,18 @@ export const TRY_IT_SCRIPT = String.raw`  /* ---------- try-it mode: a demo, not
         var why = T.askDown ? TRY_LIMIT_DOWN : !s ? "" : !s.siteLeft ? TRY_LIMIT_SITE : s.visitorLeft === 0 ? TRY_LIMIT_VISITOR : "";
         /* Once they are used up, or the demo's AI is down, a send is refused as on a real site: the words stay in the box. */
         EXTRA.noAsk = why || s ? "" : TRY_WAIT;
+        tryNoMore = !!why;
         line.demo.textContent = why || TRY_AI_NOTE;
+      };
+      /* The note then says the samples still work, so Send with nothing typed opens them. */
+      var aiBaseSend = lineSend;
+      lineSend = function (aim) {
+        if (tryNoMore && !line.busy && !lineHolds() && line.box.value.trim() === "" && line.photos.length === 0) {
+          var about = line.ctx;
+          lineLeave(function () { if (about) lineAim(about); chatGo(true); });
+          return;
+        }
+        aiBaseSend(aim);
       };
       /* While asks are left, More has the AI's own suggestions, and the prepared samples stay in the chat. */
       SAMPLES_BESIDE_AI = true;

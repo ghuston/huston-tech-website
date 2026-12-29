@@ -8,7 +8,7 @@ import { OWNER_WORDS } from "../../../src/edit-mode/owner-words";
 
 /** The editor's own words: its screens and its buttons. A new one is added here, where a review sees it. */
 const EDITOR_WORDS = new Set([
-  "Remove this button", "See sample asks", "Hide this part",
+  "Remove this button", "See sample asks", "Try a sample ask", "Hide this part",
   "Done", "Bold", "Cancel", "Format", "Italic", "Link", "Accent", "List", "New line", "Take the link off", "Ask", "Add photo", "Microphone", "Send", "See chat", "Start over", "Try again", "Undo", "See what changed", "Do it", "Build", "Change my ask", "More", "Back", "Close", "Quick changes", "What do you want to do?", "Change this page", "Ask about the whole page", "Shorten it for me",
   "More things you can do", "Everything else",
   "Choose a photo", "Add photos", "Choose what shows", "Describe it", "Pick from your files",
