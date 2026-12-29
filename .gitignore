@@ -78,3 +78,5 @@ secrets/
 # First-time-owner sessions (npm run sim:owner)
 /out-sim/
 /out-asks/
+# The film (npm run film): takes, frames and review sheets
+/out-film/

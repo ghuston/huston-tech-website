@@ -13,6 +13,7 @@ import { editorActive, isEditorPath, missingBindings } from "./editor/gate.ts";
 import { plainText } from "./http.ts";
 import { handleMcp } from "./editor/mcp.ts";
 import { handleOwner } from "./editor/owner-routes.ts";
+import { isFilm, serveFilm } from "./site-film.ts";
 import { handleStartOwner, isStartOwnerPath } from "./site-start-owner.ts";
 import { scheduledTick } from "./editor/watch.ts";
 import { requestNotifier } from "./editor/request-email.ts";
@@ -123,6 +124,8 @@ export { TryItMeter } from "./try-it/meter-object.ts";
 export default {
   async fetch(request: Request, env: ProviderEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    // This site's own: the showcase film in parts, on every host and with the editor on or off.
+    if (env.ASSETS && isFilm(request, url.pathname)) return serveFilm(request, env.ASSETS);
     if (url.pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     // The section pieces are served only through /owner/edit/sections; never from the public side (wrangler.jsonc runs the Worker first for this path).
     if (url.pathname.startsWith("/_sections/")) return notFound();
