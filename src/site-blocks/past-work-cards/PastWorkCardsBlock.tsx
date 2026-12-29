@@ -16,10 +16,10 @@ export function PastWorkCardsBlock({ content, anchor, headingId, labelId }: Bloc
         <p className="mt-5 max-w-intro text-body" {...field("/intro")}>
           {content.intro}
         </p>
-        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-7">
+        <div className="hl-pairs hl-teasers mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-7">
           {content.cards.map((card, index) => (
             <CaseStudyTeaser
-              key={card.name}
+              key={index}
               name={card.name}
               body={card.body}
               href={card.link.href}

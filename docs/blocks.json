@@ -4303,13 +4303,30 @@
     {
       "type": "home-about",
       "title": "The two of us",
-      "description": "Two portraits side by side, a heading, one paragraph and a link to the About page.",
+      "description": "Portraits side by side, a heading, one paragraph and a link to the About page.",
       "source": "site",
       "variants": [
         {
           "name": "default",
           "description": "The portraits on the left, words on the right (portraits first on phones).",
-          "default": true
+          "default": true,
+          "holds": {
+            "portraits": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "name": "three-or-four",
+          "description": "Three or four portraits, every second one a little lower, with the words beside them on a wide screen and under them on a smaller one.",
+          "default": false,
+          "holds": {
+            "portraits": {
+              "min": 3,
+              "max": 4
+            }
+          }
         }
       ],
       "placement": {
@@ -4333,11 +4350,11 @@
           "name": "portraits",
           "kind": "list",
           "label": "Portraits",
-          "help": "Shown side by side, the second one a little lower.",
+          "help": "Shown side by side, every second one a little lower.",
           "required": true,
           "items": {
             "min": 1,
-            "max": 2
+            "max": 4
           },
           "of": {
             "kind": "object",
@@ -4400,8 +4417,20 @@
           },
           {
             "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
+            }
+          },
+          {
+            "image": {
               "src": "/images/examples/window-light.jpg",
               "alt": "Abstract still life: a round stool and a plant pot beneath a bright window"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/examples/vase-and-pears.jpg",
+              "alt": "Abstract still life: a pale vase and two pears in soft window light"
             }
           }
         ],
@@ -8529,7 +8558,7 @@
           "label": "Day columns",
           "required": true,
           "items": {
-            "min": 2,
+            "min": 6,
             "max": 6
           },
           "of": {
@@ -8574,8 +8603,8 @@
                 "label": "Class for each day, in the order of the day columns",
                 "required": true,
                 "items": {
-                  "min": 2,
-                  "max": 7
+                  "min": 6,
+                  "max": 6
                 },
                 "of": {
                   "kind": "object",
@@ -8629,6 +8658,18 @@
           },
           {
             "text": "Tue"
+          },
+          {
+            "text": "Wed"
+          },
+          {
+            "text": "Thu"
+          },
+          {
+            "text": "Fri"
+          },
+          {
+            "text": "Sat"
           }
         ],
         "rows": [
@@ -8640,6 +8681,18 @@
               },
               {
                 "text": "Squat"
+              },
+              {
+                "text": "Press"
+              },
+              {
+                "text": "Hinge"
+              },
+              {
+                "text": "Pull"
+              },
+              {
+                "text": "Full body"
               }
             ]
           }

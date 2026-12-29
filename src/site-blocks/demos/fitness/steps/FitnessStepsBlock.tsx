@@ -14,7 +14,7 @@ export function FitnessStepsBlock({ content, anchor, headingId, labelId, primary
         <p className="lh-p lh-steps-intro" {...field("/intro")}>
           {content.intro}
         </p>
-        <ol className="lh-step-list">
+        <ol className="lh-step-list hl-pairs">
           {content.steps.map((step, index) => (
             <li key={index} data-arrive="rise" data-arrive-step={index + 1}>
               <span className="lh-plate" aria-hidden="true">

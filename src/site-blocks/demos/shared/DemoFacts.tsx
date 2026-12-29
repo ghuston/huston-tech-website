@@ -65,8 +65,8 @@ export function DemoHours({ business, marked, className = "", id }: Own & { clas
   const view = businessDetailsView(shownBusiness(business), todayIn(siteConfig.business.timeZone, new Date()));
   const { doc, mark } = marksFor(marked);
   const rows = (list: { days: string; time: string }[]) =>
-    list.map((row) => (
-      <div key={row.days}>
+    list.map((row, index) => (
+      <div key={index}>
         <dt>{row.days}</dt>
         <dd>{row.time}</dd>
       </div>

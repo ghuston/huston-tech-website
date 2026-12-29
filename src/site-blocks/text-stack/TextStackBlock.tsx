@@ -22,7 +22,7 @@ export function TextStackBlock({ content, anchor, headingId, labelId }: BlockPro
         {buttonsUnder(
           <div className={stackClass[content.width]}>
             {content.paragraphs.map((paragraph, index) => (
-              <p key={paragraph.text}>
+              <p key={index}>
                 <Marked mark={field(`/paragraphs/${index}/text`)}>
                   <Text>{paragraph.text}</Text>
                 </Marked>

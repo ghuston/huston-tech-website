@@ -19,7 +19,7 @@ export function ServiceGroupsBlock({ content, anchor, headingId, labelId }: Bloc
         <h2 id={headingId} {...field("/heading")} className="font-ui text-h2 font-bold">
           {content.heading}
         </h2>
-        <div className="mt-8 grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
+        <div className="hl-three mt-8 grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
           {content.groups.map((group, index) => (
             <div key={index}>
               <h3 className="font-ui text-head font-bold leading-tight tracking-head" {...field(`/groups/${index}/label`)}>

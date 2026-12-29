@@ -1195,21 +1195,96 @@ html.demo-arrive .lh-cls.lh-k-foundations::after {
   border-bottom: 3px solid var(--lh-charcoal);
 }
 
-/* One more than the usual three: two by two, then four across, so none sits alone. */
+/*
+ * Counts other than the usual, so no list looks unfinished: one has the row, two share it, four sit two by two and then
+ * four across, five sit three and two. Edit mode's own furniture ([data-hl-strip]) is never counted.
+ */
+@media (min-width: 30rem) {
+  .lh-facts:has(> :nth-child(1 of li):nth-last-child(2 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (min-width: 44rem) {
-  .lh-room-grid:has(> figure:nth-child(4):last-child),
-  .lh-coaches:has(> li:nth-child(4):last-child) {
-    grid-template-columns: repeat(2, 1fr);
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(1 of li)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lh-coaches > :nth-child(1 of li):nth-last-child(1 of li) {
+    display: grid;
+    grid-template-columns: 18.75rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 0.75rem;
+    align-content: stretch;
+  }
+  .lh-coaches > :nth-child(1 of li):nth-last-child(1 of li) .lh-portrait {
+    grid-row: 1 / -1;
+    margin-bottom: 0;
+  }
+  .lh-coaches > :nth-child(1 of li):nth-last-child(1 of li) .lh-h3 {
+    align-self: end;
+  }
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(2 of li)),
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(4 of li)),
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(4 of figure)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(5 of li)),
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(5 of figure)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li,
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(5 of figure)) > figure {
+    grid-column: span 2;
+  }
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)),
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(5 of figure)) > :is(:nth-child(4 of figure), :nth-child(5 of figure)) {
+    grid-column: span 3;
+  }
+  /* The two wide ones are cut shorter, so they stand no taller than the three above. */
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(5 of figure)) > :is(:nth-child(4 of figure), :nth-child(5 of figure)) .lh-photo {
+    aspect-ratio: 4 / 3;
   }
 }
 @media (min-width: 52rem) {
-  .lh-plans:has(> li:nth-child(4):last-child) {
-    grid-template-columns: repeat(2, 1fr);
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(1 of li)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(2 of li)),
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(4 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li {
+    grid-column: span 2;
+  }
+  .lh-plans:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)) {
+    grid-column: span 3;
   }
 }
 @media (min-width: 66rem) {
-  .lh-room-grid:has(> figure:nth-child(4):last-child),
-  .lh-coaches:has(> li:nth-child(4):last-child) {
-    grid-template-columns: repeat(4, 1fr);
+  .lh-coaches:has(> :nth-child(1 of li):nth-last-child(4 of li)),
+  .lh-room-grid:has(> :nth-child(1 of figure):nth-last-child(4 of figure)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Steps are four across; other counts fill their rows. */
+  .lh-step-list.hl-pairs > li {
+    grid-column: auto;
+  }
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(2 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(3 of li)),
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(6 of li)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li:nth-child(n) {
+    grid-column: span 2;
+  }
+  .lh-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)) {
+    grid-column: span 3;
   }
 }

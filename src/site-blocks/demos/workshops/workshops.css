@@ -2154,3 +2154,66 @@ html.js [data-demo="workshops"] .op-nojs {
     position: static;
   }
 }
+
+/*
+ * Counts other than four, so no row is left part empty. Columns are written out for them: three, five and six classes, and three
+ * and five steps. Edit mode's own furniture ([data-hl-strip]) is never counted.
+ */
+@media (min-width: 38rem) {
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)),
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)),
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(6 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 38rem) and (max-width: 55.99rem) {
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)) > :nth-child(3 of li),
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :nth-child(5 of li) {
+    grid-column: 1 / -1;
+  }
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)) > :nth-child(3 of li) .op-photo,
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :nth-child(5 of li) .op-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 56rem) {
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(3 of li)),
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(6 of li)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li {
+    grid-column: span 2;
+  }
+  [data-demo="workshops"] .op-tickets:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 30rem) {
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(3 of li)),
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(3 of li)) > :nth-child(3 of li),
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :nth-child(5 of li) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 48rem) {
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(3 of li)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) > li {
+    grid-column: span 2;
+  }
+  [data-demo="workshops"] .op-step-list:has(> :nth-child(1 of li):nth-last-child(5 of li)) > :is(:nth-child(4 of li), :nth-child(5 of li)) {
+    grid-column: span 3;
+  }
+}

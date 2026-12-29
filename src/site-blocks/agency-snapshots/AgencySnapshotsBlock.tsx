@@ -22,7 +22,7 @@ export function AgencySnapshotsBlock({ content, anchor, headingId, labelId }: Bl
         </p>
         <ul className="hl-leads mt-8 max-w-wide">
           {content.snapshots.map((snapshot, index) => (
-            <li key={snapshot.text}>
+            <li key={index}>
               {index > 0 ? <FadingDivider className="my-6" /> : null}
               <RichText as="p" className="text-control leading-list" mark={field(`/snapshots/${index}/text`)}>
                 {snapshot.text}

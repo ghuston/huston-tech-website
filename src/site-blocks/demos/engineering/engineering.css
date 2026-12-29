@@ -347,7 +347,8 @@ body:has([data-demo="engineering"]) > a[href="#main"] {
   border-right: 1px solid var(--fc-grid);
   border-bottom: 1px solid var(--fc-grid);
 }
-.fc-titleblock-cell:nth-child(2n) {
+.fc-titleblock-cell:nth-child(2n),
+.fc-titleblock-cell:nth-child(odd of .fc-titleblock-cell):nth-last-child(1 of .fc-titleblock-cell) {
   border-right: 0;
 }
 .fc-titleblock dt {
