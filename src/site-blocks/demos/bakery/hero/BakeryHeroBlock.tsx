@@ -23,14 +23,20 @@ export function BakeryHeroBlock({ content, anchor, headingId, labelId, primary }
           <div className="nr-open nr-in" data-i="2">
             <OpenNow openText={content.openText} closedText={content.closedText} />
           </div>
-          <p className="nr-action-row nr-in" data-i="3">
-            <a className="nr-button demo-press" href={content.bakeAction.href} {...linkProps(content.bakeAction.href)}>
-              <Marked mark={field("/bakeAction/label")}>{content.bakeAction.label}</Marked>
-            </a>
-            <a className="nr-button nr-button-ghost demo-press" href={content.orderAction.href} {...linkProps(content.orderAction.href)}>
-              <Marked mark={field("/orderAction/label")}>{content.orderAction.label}</Marked>
-            </a>
-          </p>
+          {(content.bakeAction || content.orderAction) && (
+            <p className="nr-action-row nr-in" data-i="3">
+              {content.bakeAction && (
+                <a className="nr-button demo-press" href={content.bakeAction.href} {...linkProps(content.bakeAction.href)}>
+                  <Marked mark={field("/bakeAction/label")}>{content.bakeAction.label}</Marked>
+                </a>
+              )}
+              {content.orderAction && (
+                <a className="nr-button nr-button-ghost demo-press" href={content.orderAction.href} {...linkProps(content.orderAction.href)}>
+                  <Marked mark={field("/orderAction/label")}>{content.orderAction.label}</Marked>
+                </a>
+              )}
+            </p>
+          )}
         </div>
         <div className="nr-hero-photo-wrap nr-in" data-i="2">
           <DemoPhoto slot="bakery/hero-case" slotId="bakery/hero-case" image={content.image} mark={field("/image")} sizes="(min-width: 62rem) 560px, 100vw" className="nr-hero-photo">

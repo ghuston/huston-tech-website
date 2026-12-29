@@ -213,11 +213,15 @@ export const RAW_SCRIPT = String.raw`"use strict";
     clear(slot.node);
     slot.orig.forEach(function (child) { slot.node.appendChild(child.cloneNode(true)); });
   }
+  /* A picture's <source> (a phone copy, say) wins over its img, so none may stay beside an img that shows another photo. */
+  function sourcesOf(img) {
+    return img.parentNode && img.parentNode.tagName === "PICTURE" ? Array.prototype.slice.call(img.parentNode.querySelectorAll("source")) : [];
+  }
+  function dropSources(img) { sourcesOf(img).forEach(function (source) { source.parentNode.removeChild(source); }); }
   function paintImage(slot, value) {
     var img = slot.node.querySelector("img");
     if (!img) return;
-    /* A picture's <source> (an AVIF twin) wins over the img, so it is set aside while another photo shows. */
-    if (!slot.orig) slot.orig = { src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), sizes: img.getAttribute("sizes"), alt: img.getAttribute("alt"), pos: img.style.objectPosition, sources: img.parentNode && img.parentNode.tagName === "PICTURE" ? Array.prototype.slice.call(img.parentNode.querySelectorAll("source")) : [] };
+    if (!slot.orig) slot.orig = { src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), sizes: img.getAttribute("sizes"), alt: img.getAttribute("alt"), pos: img.style.objectPosition, sources: sourcesOf(img) };
     var o = slot.orig;
     if (same(value, slot.field.value)) {
       [["src", o.src], ["srcset", o.srcset], ["sizes", o.sizes], ["alt", o.alt]].forEach(function (pair) {
@@ -228,7 +232,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       img.style.objectPosition = o.pos;
       return;
     }
-    o.sources.forEach(function (source) { if (source.parentNode) source.parentNode.removeChild(source); });
+    dropSources(img);
     img.removeAttribute("srcset");
     img.removeAttribute("sizes");
     img.setAttribute("src", previewUrl(value.src));
@@ -337,9 +341,10 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var e = edits[hp] || pubs[hp];
     var value = e ? (showBefore ? e.before : e.value) : slot.hrefOrig;
     if (typeof value !== "string" || value === "") return;
-    /* Only a page of the site or an https:// address is put on the page (the original link stays otherwise); an outside one opens apart. */
+    /* Only a page of the site, an https:// address, a phone number or an email address is put on the page (the original link stays otherwise); an outside one opens apart. */
     var outside = /^https:\/\//i.test(value);
-    if (value !== slot.hrefOrig && !outside && !/^\/(?!\/)/.test(value)) return;
+    /* A call or an email, which **Where it goes** offers for the business's own number and address, is one too. */
+    if (value !== slot.hrefOrig && !outside && !/^\/(?!\/)/.test(value) && !/^(tel|mailto):/i.test(value)) return;
     a.setAttribute("href", value);
     if (outside) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
     else if (!/^https?:\/\//i.test(slot.hrefOrig)) { a.removeAttribute("target"); a.removeAttribute("rel"); }
@@ -549,13 +554,28 @@ export const RAW_SCRIPT = String.raw`"use strict";
     return t.pointer ? t.pointer : t.section ? "section:" + t.section : "";
   }
   function tourSave() {
-    try { window.sessionStorage.setItem(TOUR_KEY, JSON.stringify({ targets: tour.targets, i: tour.i, extra: tour.extra })); } catch (e) { /* no storage: the tour ends on this page */ }
+    try { window.sessionStorage.setItem(TOUR_KEY, JSON.stringify({ targets: tour.targets, i: tour.i, extra: tour.extra, at: tour.at })); } catch (e) { /* no storage: the tour ends on this page */ }
   }
   function tourEnd() {
     if (tour && tour.note) { tour.note.remove(); fitBody(); }
     clearFound();
     try { window.sessionStorage.removeItem(TOUR_KEY); } catch (e) { /* no storage */ }
     tour = null;
+  }
+  /* The note is answered: the keyboard goes on from the thing that changed, or from the bar. */
+  function tourDone() {
+    var node = tour ? tourNode(tour.targets[tour.i]) : null;
+    tourEnd();
+    say("");
+    var to = node && isShowable(node) ? stopOf(node) : null;
+    if (to && to.matches("a[href],button,[tabindex]")) to.focus({ preventScroll: true });
+    if (!to || focusLost()) toBar();
+  }
+  /* The ask's changes are not there any more (taken back elsewhere, thrown away, published): the note has nothing left to say. */
+  function tourOver() {
+    if (!tour || tour.own) return;
+    tourEnd();
+    if (focusLost()) toBar();
   }
   /* The old words fade out, the new fade in: opacity only, on the element, inline. */
   function tourFade(node, slot, before) {
@@ -588,7 +608,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (!tour) return;
     var t = tour.targets[tour.i];
     var many = tour.targets.length > 1;
-    if (!tour.note) {
+    var fresh = !tour.note;
+    if (fresh) {
       tour.note = el("div", "tournote");
       tour.note.setAttribute("role", "region");
       tour.note.setAttribute("aria-label", "What changed");
@@ -605,7 +626,10 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ui.root.appendChild(tour.note);
     }
     clear(tour.acts);
-    tour.line.textContent = "Changed: " + t.label + (many ? " (" + (tour.i + 1) + " of " + tour.targets.length + ")" : "");
+    var says = "Changed: " + t.label + (many ? " (" + (tour.i + 1) + " of " + tour.targets.length + ")" : "") + (t.also ? ". " + t.also : "");
+    if (!fresh) tourSays(says);
+    /* A line that arrives with its words in it is not read out: a new note's words come a moment after it. */
+    else window.setTimeout(function () { if (tour && tour.targets[tour.i] === t && tour.line && tour.line.textContent === "") { tourSays(says); fitBody(); } }, 50);
     tourChoicesFor(tour.extra).forEach(function (c) {
       tour.acts.appendChild(button(c.label, "primary", function () { c.run(tourSays); }));
     });
@@ -616,11 +640,11 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var back = button("Undo", "", function () { tourUndo(); });
     tour.acts.appendChild(back);
     tour.takes = Array.prototype.filter.call(tour.acts.querySelectorAll("button"), function (b) { return b === back || b.textContent === "Drop it"; });
-    var fin = button("Done", "", function () { tourEnd(); say(""); });
+    var fin = button("Done", "", tourDone);
     tour.acts.appendChild(fin);
     fitBody();
     /* The button that was pressed is gone: the keyboard stays on the note, on the next step or, at the end, on Done. */
-    if (refocus) (next || fin).focus({ preventScroll: true });
+    if (refocus && !session && !sh.open) (next || fin).focus({ preventScroll: true });
     tourPaint();
   }
   /* Why the note's Undo and Drop it cannot take anything back right now; "" when they can. */
@@ -632,6 +656,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
   /* Both are off, with the reason under them, for as long as the editor cannot take a step back. */
   function tourPaint() {
     if (!tour || !tour.note || !tour.takes) return;
+    if (st && !(st.history && st.history.undo) && !session && !lay.busy && !ui.stepping && !tour.own) { tourOver(); return; }
     var why = tourBlocked();
     tour.takes.forEach(function (b) {
       if (why) { b.setAttribute("aria-disabled", "true"); b.setAttribute("aria-describedby", tour.why.id); }
@@ -650,10 +675,12 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (!was) return;
     var why = tourBlocked();
     if (why) { tourPaint(); announce(why); return; }
+    was.own = true;
     /* The step may leave this page, so the tour is not kept for the next one; the note stays until the step is back. */
     try { window.sessionStorage.removeItem(TOUR_KEY); } catch (e) { /* no storage */ }
     stepHistory("undo").then(function (r) {
       if (tour !== was) return;
+      was.own = false;
       if (r.ok || !r.message) { tourEnd(); if (focusLost()) afterStep(null); return; }
       tourSave();
       tourSays(r.message);
@@ -704,16 +731,24 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var lead = !first ? Promise.resolve() : new Promise(function (seen) {
       afterPop(function () { showFound(tourFind(list[0])); seen(); });
     }).then(function () { return tourWait(reduced() ? 400 : 700); });
-    return lead.then(function () { return apply(); }).then(function () { return tourShow(0); });
+    return lead.then(function () { return apply(); }).then(function () {
+      if (tour) tour.at = tourStep();
+      return tourShow(0);
+    });
+  }
+  /* The step the bar's Undo would take now. */
+  function tourStep() {
+    return (st && st.history && st.history.undoAt) || "";
   }
   /* A tour waiting in this tab (another page's change) picks up where it left off. */
   function tourResume() {
     var saved = null;
     try { saved = JSON.parse(window.sessionStorage.getItem(TOUR_KEY) || "null"); } catch (e) { saved = null; }
     if (!saved || !Array.isArray(saved.targets) || typeof saved.i !== "number" || !saved.targets[saved.i] || saved.targets[saved.i].page !== pagePath) return;
-    tour = { targets: saved.targets, i: saved.i, extra: null, before: {}, note: null, line: null, acts: null };
+    tour = { targets: saved.targets, i: saved.i, extra: null, before: {}, note: null, line: null, acts: null, at: typeof saved.at === "string" ? saved.at : "" };
     tour.extra = saved.extra && typeof saved.extra === "object" ? saved.extra : null;
-    tourShow(saved.i);
+    /* The page was left with Next change under the keyboard: it is on the note again, and the note is read out. */
+    tourShow(saved.i, true);
   }
   /* New, on the events list an ask built: the sheet opens on that section's New screen, where Add an event is. */
   function tourAddEvents() {
@@ -890,6 +925,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ".title{font-weight:700}",
       ".note{color:" + C.muted + "}",
       ".err{color:" + C.warn + ";font-weight:600;margin:6px 0 0}",
+      ".err:empty{margin:0}",
       ".err.note{color:" + C.ink + "}",
       ".err a{display:inline-flex;align-items:center;min-height:44px;color:inherit}",
       ".slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}",
@@ -991,10 +1027,13 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ".sbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 16px 12px;-webkit-overflow-scrolling:touch}",
       /* The handle's tap: a sheet with more than it shows grows (build 12). */
       "dialog.sheet.tall{max-height:85vh;max-height:85dvh}",
+      /* An answer with the ask line still over it: the line gives way until the owner writes in it again, and the chip says in full what it is about. */
+      "dialog.sheet.answer .ssub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      "dialog.sheet.answer .askline textarea:not(:focus){max-height:66px}",
       /* The screen a tap opens is as tall as what it holds, in whatever font the owner's device has: only one taller than the screen scrolls. */
       "dialog.sheet.own{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}",
       ".pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}",
-      ".pair button.act{justify-content:center;text-align:center;margin:0}",
+      ".pair button.act,.pair~button.act[data-act=add-buttons]{justify-content:center;text-align:center;margin:0}",
       "button.act.mid{justify-content:center;text-align:center}",
       "button.act.primary{background:" + A + ";border-color:" + A + ";color:" + C.white + "}",
       "button.big,button.act.big{display:block;width:100%;min-height:52px;margin:0 0 8px;font-size:1.0625rem;text-align:center}",
@@ -1055,6 +1094,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ".chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
       ".chips.four{grid-template-columns:repeat(2,minmax(0,1fr))}",
       "button.chip{padding:8px 6px;border-radius:999px;white-space:nowrap;text-align:center;border-color:" + A + ";background:" + C.soft + ";color:" + C.acc2 + "}",
+      ".choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}",
+      ".choices button.chip{white-space:normal;margin:0;padding-inline:14px}",
       ".quiet{margin:4px 0 8px;color:" + C.muted + "}",
       "button.opt2{display:block;width:100%;margin:0 0 8px;text-align:left;font-weight:400}",
       ".askstatus{margin:12px 0 0}",
@@ -1064,6 +1105,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ".sayback{margin:12px 0 0}",
       ".sayback p{margin:0 0 6px}",
       ".sayback ul{margin:0 0 6px;padding-left:1.25rem}",
+      /* The room above it keeps its outline whole when it is brought to the top of the sheet. */
       ".sayhead{font-weight:600}",
       ".sayhead:focus{outline:3px solid " + A + ";outline-offset:2px}",
       "button.linkbtn{min-height:44px;border:0;background:transparent;color:" + A + ";text-decoration:underline;padding:8px 6px;font-weight:600;border-radius:8px}",
@@ -1118,7 +1160,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       ".fmt{padding:6px;margin:-6px;flex-basis:calc(100% + 12px)}",
       ".fmt button,.selrow button{flex:none;white-space:nowrap}",
       "@media (max-width:480px){.fmt{gap:6px}.fmt button{flex:1 0 auto;padding-inline:4px}}",
-      "@media (max-width:359px){.fmt{gap:3px}.fmt button{min-width:40px;font-size:.875rem;padding-inline:2px}}",
+      "@media (max-width:359px){dialog.card{padding-inline:8px}.fmt{gap:2px}.fmt button{min-width:44px;font-size:.875rem;padding-inline:2px}}",
       ".fmt[hidden],.selrow[hidden]{display:none}",
       ".selrow{position:absolute;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;z-index:2147483000;display:flex;gap:8px;padding:8px;background:" + C.white + ";border:2px solid " + A + ";border-radius:16px;font:16px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px rgba(31,27,45,.25)}",
       ".fmt button[aria-pressed=true],.selrow button[aria-pressed=true]{box-shadow:inset 0 0 0 2px " + A + ";font-weight:700}",
@@ -1709,12 +1751,14 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var blank = clean.replace(/\s/g, "") === "";
     return blank ? "" : slot.arrow ? clean.trimEnd() + " " + slot.arrow : clean;
   }
+  /* Why a line needs words. A button that may go says how to take it away (layers/buttons.ts). */
+  function emptyWhy() { return "This line can't be empty."; }
   function checkWords(slot, raw) {
     var field = slot.field;
     var clean = fmClean(raw);
     var blank = clean.replace(/\s/g, "") === "";
     var read = HLMarks.visibleLength(clean, marksOf(field));
-    if (blank && field.required) return "This line can't be empty.";
+    if (blank && field.required) return emptyWhy(slot);
     if (read > room(slot)) return TOO_LONG;
     if (!blank && read < field.min) return "Use at least " + plural(field.min, "character") + ".";
     if (session && session.tick && !session.tick.checked) return CONSENT_OFF;
@@ -1905,9 +1949,10 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   /* What stands beside Done and Cancel: Format between them where the field takes marks (layers/format.ts), or, for a button, a row of its own that says where it goes. */
   function wordActs(host, slot, done, cancel) {
+    /* Done and Cancel stand together on the first line of a phone's card, for words as for a button. */
     host.appendChild(done);
-    var marks = linkable(slot) ? null : formatActs(host, slot);
     host.appendChild(cancel);
+    var marks = linkable(slot) ? null : formatActs(host, slot);
     if (marks) host.appendChild(marks);
     if (!linkable(slot)) return;
     var goes = button("Where it goes: " + placeOf(currentHref(slot) || ""), "goesbtn", function () { leaveWords("goes"); });
@@ -3409,14 +3454,12 @@ export const RAW_SCRIPT = String.raw`"use strict";
   var LINE_LABEL = "Ask for a change";
   var LINE_ANSWER = "Your answer";
   var LINE_WHOLE = "About the whole page";
-  var FREE_DONE = "Done. That one didn't use an ask.";
   var MIC_HELP = "Use the microphone key on your keyboard to speak.";
   var NO_ASKBOX = "That needs the ask box, which isn't on for this site.";
-  var LOCK_WORDS = "Build, change or cancel this ask first.";
   var ANSWER_FIRST = "Answer the question first, then change what the ask is about.";
   var LINE_HINT = "Enter sends. Shift+Enter starts a new line.";
   var BUSY_WORDS = "One moment, then try again.";
-  var line = { wrap: null, chipText: null, chipClear: null, label: null, box: null, mic: null, send: null, status: null, count: null, us: null, usWrap: null, aiNote: null, demo: null, chip: { on: false, text: LINE_WHOLE, block: null, tapped: null }, rec: null, listening: false, level: 0, busy: false, locked: false, spent: false, answering: false, max: 1000, lastHidden: null, attempt: 0, mute: false, hint: null };
+  var line = { wrap: null, chipText: null, chipClear: null, label: null, box: null, mic: null, send: null, status: null, count: null, us: null, usWrap: null, aiNote: null, demo: null, chip: { on: false, text: LINE_WHOLE, block: null, tapped: null }, rec: null, listening: false, level: 0, busy: false, spent: false, answering: false, max: 1000, lastHidden: null, attempt: 0, mute: false, hint: null };
   /* Sample asks that sit under the line on the Ask screen: a function of what was tapped that returns their node, or null (only the demo sets it). */
   var SAMPLES = null;
 
@@ -3555,13 +3598,12 @@ export const RAW_SCRIPT = String.raw`"use strict";
   }
   /* A busy or used-up Send keeps focus and says why (aria-disabled, described by the ask screen's status), instead of dropping focus as a disabled button does. */
   function linePaintSend() {
-    var off = line.busy || line.locked || line.spent;
+    var off = line.busy || line.spent;
     if (off) line.send.setAttribute("aria-disabled", "true"); else line.send.removeAttribute("aria-disabled");
     if (line.busy || line.spent) line.send.setAttribute("aria-describedby", "hl-ask-status");
     else line.send.removeAttribute("aria-describedby");
-    /* The chip cannot change while a question back or a say-back is waiting: the button says so instead of dropping focus. */
-    var held = line.locked || line.answering;
-    if (held) { line.chipClear.setAttribute("aria-disabled", "true"); line.chipClear.setAttribute("aria-describedby", "hl-line-status"); }
+    /* The chip cannot change while a question back is waiting: the button says so instead of dropping focus. */
+    if (line.answering) { line.chipClear.setAttribute("aria-disabled", "true"); line.chipClear.setAttribute("aria-describedby", "hl-line-status"); }
     else { line.chipClear.removeAttribute("aria-disabled"); line.chipClear.removeAttribute("aria-describedby"); }
   }
   function lineBusy(on) {
@@ -3572,14 +3614,6 @@ export const RAW_SCRIPT = String.raw`"use strict";
   function lineSpent(on) {
     line.spent = !!on;
     linePaintSend();
-  }
-  /* A say-back is up: the words are read-only until it is built, changed or cancelled. */
-  function lineLock(on) {
-    line.locked = !!on;
-    line.box.readOnly = !!on;
-    linePaintSend();
-    if (on) lineSay(LOCK_WORDS);
-    else if (line.status.textContent === LOCK_WORDS) lineSay("");
   }
   /* Called when the sheet opens for a tap: what the ask is about, in plain words. The whole page when the tap was on the page itself, a link in the menu or a document. */
   function lineAim(ctx) {
@@ -3606,7 +3640,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     line.chipClear.hidden = !line.chip.on;
   }
   function lineClearChip() {
-    if (line.locked || line.answering) { lineSay(line.locked ? LOCK_WORDS : ANSWER_FIRST); return; }
+    if (line.answering) { lineSay(ANSWER_FIRST); return; }
     var chip = line.chip;
     chip.on = false;
     chip.text = LINE_WHOLE;
@@ -3635,9 +3669,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     lineClear();
     lineLabel(null);
     line.busy = false;
-    line.locked = false;
     line.spent = false;
-    line.box.readOnly = false;
     linePaintSend();
     lineSay("");
     lineHide(true);
@@ -3660,7 +3692,6 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (r) { try { r.abort(); } catch (e) { /* already over */ } }
   }
   function lineMic() {
-    if (line.locked) return;
     if (line.listening && line.rec) {
       try { line.rec.stop(); } catch (e) { lineStopMic(); }
       return;
@@ -3697,7 +3728,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     };
     var begin = function () {
       /* The check may have taken a moment: only the newest press, with the sheet still open and the line still usable, goes on. */
-      if (attempt !== line.attempt || line.rec !== null || !sh.open || line.locked) return;
+      if (attempt !== line.attempt || line.rec !== null || !sh.open) return;
       base = line.box.value;
       line.rec = mine;
       line.listening = true;
@@ -3720,7 +3751,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
   /* ---------- sending the line: free commands first, then the ask box ---------- */
 
   function lineSend() {
-    if (line.busy || line.locked) return;
+    if (line.busy) return;
     lineStopMic();
     var text = line.box.value.trim();
     lineSay("");
@@ -3764,9 +3795,13 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (e && !e.removed && st && st.layout) return { section: e };
     return null;
   }
+  /* Said after what plain words did: only where asks are counted, so an owner never wonders whether one is gone. The demo counts none. */
+  function freeNote() {
+    return askOn() ? " This was free. It didn't use one of your asks." : "";
+  }
   /* A free command done, said with what it did: in the line while the sheet is up, in the bar once it has gone. One speaker either way. */
   function freeDone(what) {
-    var text = (what ? what + " " : "") + FREE_DONE;
+    var text = (what || "Done.") + freeNote();
     if (sh.open) { lineClear(); lineSay(text, true); line.box.focus({ preventScroll: true }); }
     else say(text, true);
   }
@@ -3802,7 +3837,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
         if (r && r.ok) {
           /* The page may have changed under the chip: the sheet closes and the bar says what was done. */
           closeSheet({});
-          say((r.text ? r.text + " " : "") + FREE_DONE, true);
+          say((r.text || "Done.") + freeNote(), true);
         } else if (r && r.message) lineSay(r.message);
       });
       return true;
@@ -3812,11 +3847,15 @@ export const RAW_SCRIPT = String.raw`"use strict";
       pageList().forEach(function (p) { if (p.path === cmd.path) target = p; });
       if (!target) return false;
       if (target.path === pagePath) return freeWhy("You are already on this page.");
-      try { sessionStorage.setItem("hl-edit-note", FREE_DONE); } catch (e) { /* no storage */ }
+      try { sessionStorage.setItem("hl-edit-note", "Done." + freeNote()); } catch (e) { /* no storage */ }
       if (target.isNew) gotoNewPage(target.path); else leaveTo(pageHref(target.path));
       return true;
     }
     if (name === "show") return freeShow();
+    if (name === "button-out" || (name === "remove" && !cmd.section)) {
+      var gone = freeButton(cmd.name || "", name === "button-out");
+      if (gone !== null) return gone;
+    }
     var t = freeTarget();
     if (!t) return false;
     if (t.item) {
@@ -3848,6 +3887,8 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (name === "up" || name === "down") return e[name] ? freeWhy(e[name]) : freeAct(function () { return moveSection(e, name); }, "Moved the section " + sname + " " + name + ".");
     return e.keep ? freeWhy(e.keep) : freeAct(function () { return removeSection(e); }, "Took out the section: " + sname + ".");
   }
+  /* A button by its words, or the tapped one, taken out as its own Remove does it (layers/buttons.ts). null: these words are not about one of its buttons. */
+  function freeButton() { return null; }
   /* Show again: the tapped thing when it is hidden; with the chip cleared (the whole page), the last thing hidden on this page. */
   function freeShow() {
     var found = null;
@@ -5199,6 +5240,21 @@ export const RAW_SCRIPT = String.raw`"use strict";
     if (list.length) node.setAttribute("aria-describedby", list.join(" "));
     else node.removeAttribute("aria-describedby");
   }
+  /* What is wrong with a box, right under it and tied to it, so it is read with the box: "" once it is typed in again. */
+  function boxErr(box, err, text) {
+    if (!err.id) err.id = box.id + "-err";
+    err.textContent = text;
+    setToken(box, err.id, text !== "");
+    if (text === "") { box.removeAttribute("aria-invalid"); return; }
+    box.setAttribute("aria-invalid", "true");
+    box.focus({ preventScroll: true });
+    showNear(err);
+  }
+  function errLine() {
+    var err = el("p", "err");
+    err.setAttribute("role", "alert");
+    return err;
+  }
   function showNear(node) {
     if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest", behavior: "auto" });
   }
@@ -5952,8 +6008,9 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var err = el("p", "err");
     err.setAttribute("role", "alert");
     var level = 0;
+    var boxWhy = errLine();
     box.addEventListener("input", function () {
-      box.removeAttribute("aria-invalid");
+      boxErr(box, boxWhy, "");
       var n = box.value.length;
       count.textContent = n >= SEND_MAX * 0.8 ? n + " of " + SEND_MAX : "";
       var now = n >= SEND_MAX ? 2 : n >= SEND_MAX * 0.8 ? 1 : 0;
@@ -5964,7 +6021,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var acts = el("div", "acts");
     /* The answer is said once, by the status line, and the keyboard goes to it. */
     function sent(message) {
-      [label, box, help, count, acts].forEach(function (n) { n.hidden = true; });
+      [label, box, boxWhy, help, count, acts].forEach(function (n) { n.hidden = true; });
       status.textContent = message || "Sent to Huston Logic.";
       status.setAttribute("tabindex", "-1");
       status.focus({ preventScroll: true });
@@ -5973,7 +6030,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       if (busy) return;
       var text = box.value.trim();
       err.textContent = "";
-      if (text.length < 1 || text.length > SEND_MAX) { err.textContent = "Type what you need, in up to " + SEND_MAX + " characters."; box.setAttribute("aria-invalid", "true"); box.focus({ preventScroll: true }); return; }
+      if (text.length < 1 || text.length > SEND_MAX) { boxErr(box, boxWhy, "Type what you need, in up to " + SEND_MAX + " characters."); return; }
       busy = true;
       go.setAttribute("aria-disabled", "true");
       status.textContent = "Sending";
@@ -5990,7 +6047,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
       });
     });
     acts.appendChild(go);
-    showView({ id: "send", title: PERSON, sub: what, nodes: [label, box, acts, help, count, status, err], focus: box });
+    showView({ id: "send", title: PERSON, sub: what, nodes: [label, box, boxWhy, acts, help, count, status, err], focus: box });
     if (prefill) box.setSelectionRange(box.value.length, box.value.length);
   }
 
@@ -6424,6 +6481,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var gone = row.back.route === "page/drop" && row.back.body.path === pagePath;
     api("POST", "/owner/edit/" + row.back.route, row.back.body).then(function (res) {
       if (!res.ok) { btn.removeAttribute("aria-disabled"); sheetSay(words(res.problems, res.message || "That could not be taken back.")); return null; }
+      if (tour && tour.targets.some(function (t) { return tourFind(t) !== "" && tourFind(t) === row.target; })) tourOver();
       if (gone) { try { sessionStorage.setItem("hl-edit-note", "Took back: " + row.text + "."); } catch (e) { /* no storage */ } if (lay.inPlace) location.reload(); else location.assign("/"); return null; }
       var items = btn.closest ? btn.closest("ul") : null;
       var buttons = items ? Array.prototype.slice.call(items.querySelectorAll("li button")) : [];
@@ -6486,10 +6544,12 @@ export const RAW_SCRIPT = String.raw`"use strict";
     var pressed = action === "undo" ? ui.hundo : ui.hredo;
     var hist = st && st.history ? st.history : {};
     var expect = action === "undo" ? hist.undoAt : hist.redoAt;
+    var asks = !!tour && !tour.own && action === "undo" && !!tour.at && tour.at === hist.undoAt;
     var here = ((st && st.newPages) || []).some(function (p) { return p.path === pagePath; });
     return api("POST", "/owner/edit/history", expect ? { action: action, expect: expect } : { action: action }).then(function (res) {
       if (!res.ok) { result.message = res.message || "That could not be changed."; say(result.message); return refresh().then(function () { afterStep(pressed); }); }
       var text = HLSteps.stepSentence(action === "undo" ? "Undid" : "Redid", res.label);
+      if (asks) tourOver();
       return refresh().then(function () {
         var still = ((st && st.newPages) || []).some(function (p) { return p.path === pagePath; });
         if (here && !still) {
@@ -7310,6 +7370,7 @@ export const RAW_SCRIPT = String.raw`"use strict";
     } else if (field.value && typeof field.value === "object") {
       var img = node.querySelector("img");
       if (!img) return;
+      dropSources(img);
       img.removeAttribute("srcset");
       img.removeAttribute("sizes");
       img.setAttribute("src", previewUrl(field.value.src));

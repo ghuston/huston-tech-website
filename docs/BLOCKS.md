@@ -1871,7 +1871,7 @@ A heading with the things an owner says and what the system does, the app's phon
 | `screensLabel` | Name of the swipe row, for screen readers | yes | up to 60 characters |
 | `screensNote` | Line under the screens | yes | up to 30 characters |
 | `line` | Closing sentence | yes | up to 320 characters |
-| `link` | Link under the sentence | yes | button words up to 60 characters, a link, and optionally its look (button or link) |
+| `link` | Link under the sentence | no | button words up to 60 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own one-moment-per-section motion (STYLE-GUIDE §9.4): the talk pairs play once in view.
 
@@ -2249,7 +2249,7 @@ A heading, a line, a link to all the sample sites and, for each sample, its pict
 | --- | --- | --- | --- |
 | `heading` | Headline | yes | up to 80 characters |
 | `line` | Line under the heading | yes | up to 200 characters |
-| `link` | Link to all the samples | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `link` | Link to all the samples | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `items` | Samples. Each picture goes with the sample's address. Huston Logic makes the pictures. | yes | 2 to 8 items |
 | `items[].name` | Name | yes | up to 60 characters |
 | `items[].trade` | What it is, in a few words | yes | up to 60 characters |
@@ -2408,7 +2408,7 @@ The article list on Insights: a row of categories once there are articles, and u
 | `categories` | Categories. Shown only once there are articles. The first is the active one. | yes | 1 to 10 items |
 | `categories[].text` | Category | yes | up to 40 characters |
 | `emptyText` | Line shown while there are no articles | yes | up to 160 characters |
-| `askLink` | Link after that line | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `askLink` | Link after that line | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Plain list and text with no motion of its own (STYLE-GUIDE §9.4); it shows at once.
 
@@ -3383,7 +3383,7 @@ The sample therapist's header: the practice name, the full license line and one 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `license` | Therapist and license line | yes | up to 120 characters |
-| `action` | Call button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Call button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3417,9 +3417,9 @@ The sample therapist's opening: one oversized headline, one sentence under it, t
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
 | `intro` | Words under the headline | yes | up to 160 characters |
-| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Main button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the button | yes | up to 120 characters |
-| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of a chair by a window | no | a picture under /images/ with real alt text, shape 3:2; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3804,7 +3804,7 @@ The sample studio's header: the name set in heavy type, the city and one link to
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `place` | Words under the name | yes | up to 60 characters |
-| `action` | Booking button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Booking button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -3838,7 +3838,7 @@ The sample studio's opening: a full-width photo of the barbell with the headline
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 100 characters |
 | `intro` | Words under the headline | yes | up to 200 characters |
-| `action` | Main button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Main button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the button | yes | up to 120 characters |
 | `image` | Photo behind the headline | no | a picture under /images/ with real alt text, shape 16:9 |
 | `facts` | Big numbers | yes | 2 to 3 items |
@@ -4346,7 +4346,7 @@ The sample showroom's header: its name and place, the phone number as a tap-to-c
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `place` | Words under the name | yes | up to 60 characters |
-| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4380,9 +4380,9 @@ The top of the page: the headline, a short promise, the one button and a large p
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 110 characters |
 | `intro` | Words under the headline | yes | up to 300 characters |
-| `action` | Button | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `action` | Button | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `note` | Words by the button | yes | up to 120 characters |
-| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2 |
+| `image` | Photo of a kitchen | no | a picture under /images/ with real alt text, shape 3:2; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. A sample site plays its own load animation in CSS.
 
@@ -4888,7 +4888,7 @@ The sample civil engineer's header, drawn like the title block of a drawing shee
 | --- | --- | --- | --- |
 | `line` | Words under the name | yes | up to 80 characters |
 | `sheet` | Note on the sheet | yes | up to 40 characters |
-| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `action` | Button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -4923,7 +4923,7 @@ The sample civil engineer's opening: one headline, one sentence, the one action 
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 90 characters |
 | `intro` | Words under the headline | yes | up to 200 characters |
-| `action` | Button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `action` | Button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `note` | Words under the button | yes | up to 140 characters |
 | `planTitle` | Drawing title on the plan | yes | up to 24 characters |
 | `planPad` | Height note on the plan | yes | up to 24 characters |
@@ -5362,8 +5362,8 @@ The sample print studio's header: the business's name as a two-ink wordmark in t
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `place` | Words under the name | yes | up to 60 characters |
-| `book` | Booking button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `gift` | Gift certificate link | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `book` | Booking button | no | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Gift certificate link | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -5401,11 +5401,11 @@ The sample print studio's first screen: a big pink field with the headline overp
 | --- | --- | --- | --- |
 | `title` | Headline | yes | up to 80 characters |
 | `intro` | Words under the heading | yes | up to 240 characters |
-| `book` | First button | yes | button words up to 24 characters, a link, and optionally its look (button or link) |
-| `gift` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `book` | First button | no | button words up to 24 characters, a link, and optionally its look (button or link) |
+| `gift` | Second button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 | `facts` | Short facts | yes | 2 to 4 items |
 | `facts[].text` | Fact | yes | up to 60 characters |
-| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3 |
+| `image` | Photo | no | a picture under /images/ with real alt text, shape 4:3; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. The headline plays its own two-pass print in the demo stylesheet.
 
@@ -6062,7 +6062,7 @@ The sample studio's footer: the business's name, city, phone number, email and o
 
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
-| `top` | Link back to the top | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `top` | Link back to the top | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -6094,7 +6094,7 @@ The sample bakery's header: a striped awning, the business's name painted as a s
 | Field | What it is | Required | Limits |
 | --- | --- | --- | --- |
 | `descriptor` | Words under the name | yes | up to 60 characters |
-| `action` | Order button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `action` | Order button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. A sample site moves nothing unless the visitor asks.
 
@@ -6132,9 +6132,9 @@ The sample bakery's first screen: a big headline, a live open-now line worked ou
 | `intro` | Words under the heading | yes | up to 200 characters |
 | `openText` | Words while open. {close} becomes the closing time. | yes | up to 60 characters |
 | `closedText` | Words while closed. {day} becomes today, tomorrow or a weekday, and {time} the opening time. | yes | up to 80 characters |
-| `bakeAction` | First button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `orderAction` | Second button | yes | button words up to 30 characters, a link, and optionally its look (button or link) |
-| `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3 |
+| `bakeAction` | First button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `orderAction` | Second button | no | button words up to 30 characters, a link, and optionally its look (button or link) |
+| `image` | Photo of the pastry case | no | a picture under /images/ with real alt text, shape 4:3; an uploaded one also gets a copy for phones |
 
 **Motion:** No entrance motion. The hero plays a short entrance in the demo stylesheet; the open-now line appears after load without movement.
 
@@ -6680,7 +6680,7 @@ A heading, one line, one to four project cards with a screenshot, a sentence and
 | `cards[].body` | One sentence | yes | up to 200 characters |
 | `cards[].link` | Link. Usually a project on Past work, written /past-work#name. | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
 | `cards[].image` | Screenshot. Shown at its own shape, never cropped. | yes | a picture under /images/ with real alt text, shape 16:9 |
-| `more` | Link under the cards | yes | button words up to 40 characters, a link, and optionally its look (button or link) |
+| `more` | Link under the cards | no | button words up to 40 characters, a link, and optionally its look (button or link) |
 
 **Motion:** No entrance motion. Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none.
 

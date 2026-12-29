@@ -9,7 +9,7 @@ export const fitnessHeroDefinition = defineBlock({
   fields: {
     title: { kind: "text", label: "Headline", max: 100 },
     intro: { kind: "text", label: "Words under the headline", max: 200 },
-    action: { kind: "action", label: "Main button", labelMax: 40 },
+    action: { kind: "action", label: "Main button", labelMax: 40, required: false },
     note: { kind: "text", label: "Words under the button", max: 120 },
     image: { kind: "image", label: "Photo behind the headline", shape: "16:9", required: false },
     facts: {

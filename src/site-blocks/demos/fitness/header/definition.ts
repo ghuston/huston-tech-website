@@ -8,7 +8,7 @@ export const fitnessHeaderDefinition = defineBlock({
   source: "site",
   fields: {
     place: { kind: "text", label: "Words under the name", max: 60 },
-    action: { kind: "action", label: "Booking button", labelMax: 40 },
+    action: { kind: "action", label: "Booking button", labelMax: 40, required: false },
   },
   variants: [{ name: "default", description: "Name in heavy type on charcoal with a hot orange bar, the booking link on the right." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "flush", demo: "top" },

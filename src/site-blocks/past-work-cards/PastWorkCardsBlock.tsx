@@ -29,9 +29,11 @@ export function PastWorkCardsBlock({ content, anchor, headingId, labelId }: Bloc
             />
           ))}
         </div>
-        <div className="mt-6">
-          <ActionLink action={content.more} fallback="link" mark={field("/more/label")} />
-        </div>
+        {content.more && (
+          <div className="mt-6">
+            <ActionLink action={content.more} fallback="link" mark={field("/more/label")} />
+          </div>
+        )}
       </Container>
     </section>
   );

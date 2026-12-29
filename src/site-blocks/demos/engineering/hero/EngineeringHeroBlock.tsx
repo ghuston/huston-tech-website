@@ -32,13 +32,15 @@ export function EngineeringHeroBlock({
             <p className="fc-lede fc-in" {...field("/intro")}>
               {content.intro}
             </p>
-            <p className="fc-in">
-              <a className="fc-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
-                <Marked mark={field("/action/label")}>
-                  {content.action.label}
-                </Marked>
-              </a>
-            </p>
+            {content.action && (
+              <p className="fc-in">
+                <a className="fc-button demo-press" href={content.action.href} {...linkProps(content.action.href)}>
+                  <Marked mark={field("/action/label")}>
+                    {content.action.label}
+                  </Marked>
+                </a>
+              </p>
+            )}
             <p className="fc-note fc-mono fc-in" {...field("/note")}>
               {content.note}
             </p>

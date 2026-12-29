@@ -27,11 +27,13 @@ export function WorkshopsFooterBlock({ content, business, marked }: BlockProps<C
           <li>
             <DemoHours className="op-footer-hours" business={business} marked={marked} />
           </li>
-          <li>
-            <a href={content.top.href} {...linkProps(content.top.href)}>
-              <Marked mark={field("/top/label")}>{content.top.label}</Marked>
-            </a>
-          </li>
+          {content.top && (
+            <li>
+              <a href={content.top.href} {...linkProps(content.top.href)}>
+                <Marked mark={field("/top/label")}>{content.top.label}</Marked>
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </footer>

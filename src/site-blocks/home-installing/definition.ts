@@ -42,7 +42,7 @@ export const homeInstallingDefinition = defineBlock({
     screensLabel: { kind: "text", label: "Name of the swipe row, for screen readers", max: 60, editInPlace: false },
     screensNote: { kind: "text", label: "Line under the screens", max: 30 },
     line: { kind: "text", label: "Closing sentence", max: 320 },
-    link: { kind: "action", label: "Link under the sentence", labelMax: 60 },
+    link: { kind: "action", label: "Link under the sentence", labelMax: 60, required: false },
   },
   variants: [{ name: "default", description: "Heading, talk pairs, phone screens and a line, in one column, then two, then three as the screen widens." }],
   placement: { position: "any", maxPerPage: 1, rhythm: "installing" },

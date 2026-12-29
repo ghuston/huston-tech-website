@@ -31,9 +31,11 @@ export function HomeInstallingBlock({ content, anchor, headingId, labelId }: Blo
           <p className="max-w-intro text-body" {...field("/line")}>
             {content.line}
           </p>
-          <div className="mt-1 md:mt-2">
-            <ActionLink action={content.link} fallback="link" mark={field("/link/label")} />
-          </div>
+          {content.link && (
+            <div className="mt-1 md:mt-2">
+              <ActionLink action={content.link} fallback="link" mark={field("/link/label")} />
+            </div>
+          )}
         </div>
       </Container>
     </section>

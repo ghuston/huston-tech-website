@@ -10,7 +10,7 @@ export const engineeringHeaderDefinition = defineBlock({
   fields: {
     line: { kind: "text", label: "Words under the name", max: 80 },
     sheet: { kind: "text", label: "Note on the sheet", max: 40, word: "Small heading" },
-    action: { kind: "action", label: "Button", labelMax: 30 },
+    action: { kind: "action", label: "Button", labelMax: 30, required: false },
   },
   variants: [
     {

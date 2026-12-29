@@ -3495,7 +3495,7 @@
           "name": "link",
           "kind": "action",
           "label": "Link under the sentence",
-          "required": true,
+          "required": false,
           "labelMax": 60
         }
       ],
@@ -4428,7 +4428,7 @@
           "name": "link",
           "kind": "action",
           "label": "Link to all the samples",
-          "required": true,
+          "required": false,
           "labelMax": 40
         },
         {
@@ -4782,7 +4782,7 @@
           "name": "askLink",
           "kind": "action",
           "label": "Link after that line",
-          "required": true,
+          "required": false,
           "labelMax": 40
         }
       ],
@@ -7358,7 +7358,7 @@
           "name": "action",
           "kind": "action",
           "label": "Call button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         }
       ],
@@ -7417,7 +7417,7 @@
           "name": "action",
           "kind": "action",
           "label": "Main button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         },
         {
@@ -7432,7 +7432,8 @@
           "kind": "image",
           "label": "Photo of a chair by a window",
           "required": false,
-          "shape": "3:2"
+          "shape": "3:2",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -8273,7 +8274,7 @@
           "name": "action",
           "kind": "action",
           "label": "Booking button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         }
       ],
@@ -8332,7 +8333,7 @@
           "name": "action",
           "kind": "action",
           "label": "Main button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         },
         {
@@ -9453,7 +9454,7 @@
           "name": "action",
           "kind": "action",
           "label": "Button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         }
       ],
@@ -9512,7 +9513,7 @@
           "name": "action",
           "kind": "action",
           "label": "Button",
-          "required": true,
+          "required": false,
           "labelMax": 40
         },
         {
@@ -9527,7 +9528,8 @@
           "kind": "image",
           "label": "Photo of a kitchen",
           "required": false,
-          "shape": "3:2"
+          "shape": "3:2",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -10588,7 +10590,7 @@
           "name": "action",
           "kind": "action",
           "label": "Button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         }
       ],
@@ -10648,7 +10650,7 @@
           "name": "action",
           "kind": "action",
           "label": "Button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         },
         {
@@ -11688,14 +11690,14 @@
           "name": "book",
           "kind": "action",
           "label": "Booking button",
-          "required": true,
+          "required": false,
           "labelMax": 24
         },
         {
           "name": "gift",
           "kind": "action",
           "label": "Gift certificate link",
-          "required": true,
+          "required": false,
           "labelMax": 30
         }
       ],
@@ -11758,14 +11760,14 @@
           "name": "book",
           "kind": "action",
           "label": "First button",
-          "required": true,
+          "required": false,
           "labelMax": 24
         },
         {
           "name": "gift",
           "kind": "action",
           "label": "Second button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         },
         {
@@ -11797,7 +11799,8 @@
           "kind": "image",
           "label": "Photo",
           "required": false,
-          "shape": "4:3"
+          "shape": "4:3",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -13619,7 +13622,7 @@
           "name": "top",
           "kind": "action",
           "label": "Link back to the top",
-          "required": true,
+          "required": false,
           "labelMax": 30
         }
       ],
@@ -13670,7 +13673,7 @@
           "name": "action",
           "kind": "action",
           "label": "Order button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         }
       ],
@@ -13745,14 +13748,14 @@
           "name": "bakeAction",
           "kind": "action",
           "label": "First button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         },
         {
           "name": "orderAction",
           "kind": "action",
           "label": "Second button",
-          "required": true,
+          "required": false,
           "labelMax": 30
         },
         {
@@ -13760,7 +13763,8 @@
           "kind": "image",
           "label": "Photo of the pastry case",
           "required": false,
-          "shape": "4:3"
+          "shape": "4:3",
+          "phoneCopy": true
         }
       ],
       "example": {
@@ -15134,7 +15138,7 @@
           "name": "more",
           "kind": "action",
           "label": "Link under the cards",
-          "required": true,
+          "required": false,
           "labelMax": 40
         }
       ],

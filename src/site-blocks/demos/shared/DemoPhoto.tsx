@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { photoFile } from "@/lib/photo-files";
 import type { ReactNode } from "react";
 import type { ImageFocus } from "@/blocks/schema";
 import type { FieldMark } from "@/edit-mode/markers";
@@ -29,6 +30,9 @@ export function DemoPhoto({ image, mark, sizes, children, slot, slotId, classNam
   const entry = slotId === undefined ? null : photoSlot(slotId);
   if (slotId !== undefined && entry === null) throw new Error(`Photo slot "${slotId}" is not in src/content/photo-slots.json.`);
   const placed = image ?? (entry !== null && slotFileExists(entry) ? { src: entry.file, alt: entry.alt } : undefined);
+  // The phone copy of an uploaded photo (its field asks for one with `phoneCopy`), when the editor made one.
+  const small = image === undefined ? undefined : photoFile(image.src).small;
+  const picture = placed && <Image src={placed.src} alt={placed.alt} fill sizes={sizes} className="demo-photo-img" />;
   return (
     <div className={`demo-photo ${className}`} data-slot={slot} {...(image === undefined ? {} : mark)}>
       {placed === undefined ? (
@@ -36,7 +40,14 @@ export function DemoPhoto({ image, mark, sizes, children, slot, slotId, classNam
           {children}
         </div>
       ) : (
-        <Image src={placed.src} alt={placed.alt} fill sizes={sizes} className="demo-photo-img" />
+        small === undefined ? (
+          picture
+        ) : (
+          <picture>
+            <source media="(max-width: 767px)" srcSet={small.src} width={small.width} height={small.height} />
+            {picture}
+          </picture>
+        )
       )}
     </div>
   );

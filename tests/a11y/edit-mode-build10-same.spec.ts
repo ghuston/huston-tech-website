@@ -235,8 +235,10 @@ test.describe("an ask that goes to a person, signed in, at 390 wide", () => {
   test("Send to a person opens one screen with the words; sending gives way to the sent line, and it takes the keyboard", async ({ page }, testInfo) => {
     const touch = isTouch(testInfo);
     const say = await bigAsk(page, touch);
-    // Both ways are on this screen, so each has its line, and only one button reaches a person.
-    await expect(say.getByText("The AI changes your draft. Nothing is live until you publish.")).toBeVisible();
+    // The answer has the sheet to itself: Ask AI is put away with its line, and one button reaches a person, with the line that says so.
+    await expect(say.getByRole("button", { name: "Ask AI", exact: true })).toBeHidden();
+    await expect(say.getByText("The AI changes your draft. Nothing is live until you publish.")).toBeHidden();
+    await expect(say.getByText("Goes to Grant at Huston Logic. He replies by email within two business days.").filter({ visible: true })).toBeVisible();
     await expect(say.getByRole("button", { name: "Send to a person", exact: true })).toHaveCount(1);
     await activate(page, say.getByRole("button", { name: "Send to a person", exact: true }), touch);
     const view = sheet(page, "Send to a person");
@@ -287,7 +289,7 @@ test.describe("the request screen from the ask line, with the ask box off, signe
     const box = view.getByLabel("What do you need? Say it in your own words.");
     await page.route("**/owner/edit/request", (route) => route.fulfill({ status: 502, json: { ok: false, message: "GitHub could not be reached right now." } }), { times: 1 });
     await activate(page, view.getByRole("button", { name: "Send to a person", exact: true }), touch);
-    await expect(view.getByRole("alert")).toHaveText("GitHub could not be reached right now.");
+    await expect(view.getByRole("alert").filter({ hasText: /\S/ })).toHaveText("GitHub could not be reached right now.");
     await expect(box).toHaveValue("Please add a gallery.");
     const sent = page.waitForRequest((request) => new URL(request.url()).pathname === "/owner/edit/request");
     await activate(page, view.getByRole("button", { name: "Send to a person", exact: true }), touch);
