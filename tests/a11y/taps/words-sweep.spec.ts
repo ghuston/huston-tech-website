@@ -164,6 +164,10 @@ for (const door of DOORS) {
       // Its answer is a message of the conversation, with the samples under it.
       await expect(newestTurn(page).getByText(/^On your own site, this asks the AI\./)).toBeVisible();
       found.push(...problems("the answer", await look(page)));
+      // Words that name a job of the list are answered with that job, and the samples one tap away.
+      await say(page, "hide the trampoline part");
+      await expect(newestTurn(page).getByText(/You can also do it yourself:$/)).toBeVisible();
+      found.push(...quickProblems("the answer that names a job", await look(page)));
     } else {
       await expect(page.locator("dialog[open] #hl-line-status")).not.toBeEmpty();
       const now = (await look(page))!;

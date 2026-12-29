@@ -8,9 +8,9 @@ here. Update it in place at the end of every run; do not create dated handoff fi
 
 Updated 2026-12-29, the end of build 13 (see Last run). What was here before is in `docs/history/STATUS-history.md`, "Moved out of STATUS.md on 2026-12-29".
 
-- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. The refresh (#125: two offers, the two of us, the new Home, `/business-apps`) and the call budget (#126) are live. Edit mode build 12 (#127) and its follow-up (#128) merged on 24 December and are live: `/site-version.json` names `1615066` (read 05:20 UTC).
+- **Live:** hustonlogic.com serves `main`; `https://hustonlogic.com/site-version.json` names the commit. Everything through #152 is live (Cloudflare's build of `b023b77` finished 19:45 UTC on 29 December); #153 goes live when it merges.
 - **The editor, uploads, Edit mode and its ask box are on** (Grant's own accounts, 19 December). The try-it demo is on for everyone; its own AI is off.
-- **At the template's newest code (its #167):** Edit mode builds 12 and 13. On here: the ask box, photos, the quick questions (US), Build it for me (2 a month). Off: reviews, `timed.rebuild`, catalog editing, the demo's own AI, every `motion` option.
+- **At the template's newest code (its #169):** Edit mode builds 12 and 13. On here: the ask box, photos, the quick questions (US), Build it for me (2 a month). Off: reviews, `timed.rebuild`, catalog editing, the demo's own AI, every `motion` option.
 - **The ask box is a chat** (#152): always there on every editing screen, with photos and the microphone; messages and answers stay in order through closing, switching pages and a failed answer (**Try again**); **Start over** clears it and keeps the changes. A full section takes a design that holds more, or a second section takes the rest; what cannot be done is answered with what can; **Duplicate**; no save or press is lost.
 - **Home and the Websites page show one film** (#151), 41 seconds, in place of the two videos: it plays once, without sound, when it comes into view, with Pause, Play again and Sound on; still and silent for visitors who ask for less motion. It shows the editor of 28 December, before the chat. The Worker sends its files in parts, because Safari asks for parts.
 - **A draft saved before the port still opens** (a test opens one written by the old version); one that can't be read is set aside with a plain message, never lost silently.
@@ -94,12 +94,12 @@ Part of an autonomous run over four repos, in the cloud. The main session planne
 - **Merged:** #138 and #139 (an owner's edit cannot fail a check), #140 (the questionnaire), #141 to #144 (build 13: the taps, ask for anything), #145 (Build it for me's workflows), #146 (Ask AI answers again), #147 (easier the first time), #148 (your limits), #149 (Duplicate, limits that bend, saves that are not lost), #150 (roomier sections), #151 (the film) and #152 (the chat).
 - **Faults you met, and their causes:** "The assistant could not be reached" was a request the AI service refuses (too many strict tools); lost saves were the Free plan's 10 milliseconds; "this section holds 2 photos" was a design with no bigger brother: now there is one.
 - **Test owners:** the last round, three people on the finished chat, did every job with no hard dead end; the nine faults they found are fixed (the template's #167).
-- **Known, small:** in the demo on the therapy and engineering samples, the editor's Add buttons stand inside a list or a table in a way a screen reader does not expect; on a computer, after a chat, tapping a headline and then See chat offers samples for the whole page only. Both are the template's, for its next change.
+- **Then the last small editor fixes** (#153, the template's #169): **Undo** says in plain words what it did, a button you add looks like a real one at once, and you can hide or bring back a part of a page by typing its name. It also fixed the two small faults the chat port found. Visitors see no change.
 - **Held by you:** the jewelry site and Dylan's site take this later.
 
 | Measure | Value |
 |---|---|
 | Wall-clock time | 06:30 UTC 27 December to 29 December, with stops for usage limits |
-| Pull requests | 15 merged here (#138 to #152) |
-| Time in checks | a full `npm run check` about 7 minutes and the browser suite about 30, before each pull request, side by side with the building |
+| Pull requests | 15 merged here (#138 to #152), then #153 |
+| Time in checks | a full `npm run check` about 7 minutes and the browser suite about 30, before each pull request, side by side with the building; for #153 the full check, and 8 minutes of the editor's specs |
 | Time waiting on CI | 9 to 45 minutes from open to merge; #140 waited a night for your four steps |
