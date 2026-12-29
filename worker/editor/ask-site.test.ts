@@ -57,7 +57,7 @@ test("closing early and a button to the demo, said at once: the section is named
   const asked = await ask(rig, sentence);
   const named = pageOf(rig.requests[0]).sections[numberOf("try-showcase") - 1];
   assert.equal(named.heading, heading);
-  assert.ok(Number(named.room_for_buttons) > 0, "the demo section has room for one more button");
+  assert.ok(Number(named.more_buttons_that_fit) > 0, "the demo section has room for one more button");
   // This site shows no opening hours, so the times are asked for outright.
   assert.equal(asked.outcome, "question", JSON.stringify(asked));
   assert.match(String(asked.question), /^What time do you open and close on Saturday, /);

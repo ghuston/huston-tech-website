@@ -12,8 +12,8 @@ export const aboutIntroDefinition = defineBlock({
     body: { kind: "text", label: "Paragraph", max: 500, format: "paragraph" },
   },
   variants: [
-    { name: "default", description: "A wide photo on the left, the words on the right; the photo above the words on a phone." },
-    { name: "ring", description: "One person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone." },
+    { name: "default", looks: "a wide photo on the left", onPhone: "it comes above the words", description: "A wide photo on the left, the words on the right; the photo above the words on a phone." },
+    { name: "ring", looks: "a round photo on the left", onPhone: "it comes above the words", description: "One person's round photo inside the logo's ring on the left, the words on the right; the photo above the words on a phone." },
   ],
   placement: { position: "any", maxPerPage: 1, rhythm: "compact", plainWrapper: true },
   motion: { entrance: "none", reason: "Keeps this site's own motion rules (STYLE-GUIDE §9.4); this section has none." },

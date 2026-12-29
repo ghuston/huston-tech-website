@@ -780,3 +780,37 @@ An autonomous live-site change on #125 (no new pull request; `main` merged in; G
 | Commits | 3 |
 | Time in checks | about 1 hour (three local a11y runs of 13 minutes, builds, check:fast) |
 | Time waiting on CI | in the pull request |
+
+# Moved out of STATUS.md on 2026-12-29
+
+- **At the template's newest code (its #148):** Edit mode build 12. A tap types words at once; photos, prices, hours, days off and the announcement each have a short screen; **Quick changes** lists the jobs; lists are added to and moved on the page; the site asks one quick question at a time; **Publish** checks how the changes look first. On here: the questions (US). Off: reviews, `timed.rebuild`, catalog editing, big builds, the demo's AI, every `motion` option.
+
+- **Try publishing a change again.** Your test closure for January 1 (#137) was closed without going live, on Dec 27. Its checks had failed because our own tests expected an empty announcement; your change was fine, and the tests are fixed (#138). In Edit mode, make the closure (or any small change) again and press Publish. It should go live by itself in about 20 minutes.
+
+- **A. Test it on your phone, in this order.** (1) The samples, in a **private window** (signed in, you would get your real editor instead of the demo): `https://hustonlogic.com/demos/bakery?try-it`, then the other five. (2) Your own site: `https://hustonlogic.com/owner`, **Edit this site**: answer the quick question, change the headline, press **Undo**. (3) One ask: tap the headline, **Ask**, type "make this shorter", **Send**; expect new words marked unpublished. If it says "could not be reached": Cloudflare, Workers & Pages, `huston-site`, Logs (Live), ask again, send Claude the `ask_no_answer` or `github_error` line.
+
+- **C. Decide: Workers Paid ($5 a month for the account; docs/HOSTING.md, "Workers plan"), recommended.** An ask fits the Free plan's 50-call limit (16), but Free's CPU time and 1,000 KV writes a day are not measured here. Cloudflare dashboard, Billing.
+
+- **F. Build it for me, about 10 minutes** (`docs/proposals/big-ask-files/README.md`, steps 1 to 5). (1) Anthropic: a workspace `Site builds` with a monthly spend limit (suggested $50) and a key. (2) GitHub, this repo, Settings, Secrets and variables, Actions: the secret `ANTHROPIC_API_KEY`. (3) The variables `EDITOR_BOT_LOGIN` = `huston-logic-editor[bot]` and `BIG_ASKS` = `on`. (4) Copy the three workflow files in and push. (5) Tell a run "pushed". A build costs about $2 to $5 (an estimate, not measured).
+
+- hustonlogic.com has the newest editor (build 12): tap a thing and change it, a list of common jobs, hours and days off, and a check before publishing; anyone can try it on the site and its six sample sites, with nothing saved.
+
+- The site editor, photo uploads, Edit mode and its ask box are on for hustonlogic.com; one ask now makes 16 outgoing calls instead of about 220, under the Workers Free plan's 50-call limit (Paid still recommended), and every failure says why in the log. The try-it demo's own AI is ready but off: 20 asks a day, 3 per visitor, at most about $1.70 a month at those caps.
+
+## Last run: the template's build 12 ported here (2026-12-23 and 24)
+
+Step 1 of an autonomous run over four repos, in the cloud: #127, and a small follow-up (#128) with the later template fixes. Opus led and reviewed; Sonnet and Opus builders did the port, the sample sites and the specs.
+- **Ported:** everything the template had through its #148 (Edit mode build 12, #100 to #102, catalog editing, all off but the quick questions).
+- **This site's own:** plain names and marks on its sections, the six samples' hours, prices and Quick changes, the "Try editing this site" button, fresh showcase videos and sample pictures.
+- **Found here and fixed in the template first:** site-template #141 (a site's sections say which jobs they answer) and #142 (a signed-in owner on a sample page is not offered this site's hours, closures or contact details; "Tap to change" on a two-line headline). Later, from Dylan's site: #144 (the name beside a logo picture is typed) and #145 (the editor's rings show on a dark page); from the jewelry site: #148 (the demo's new page opens at its top).
+- **Browser tests on GitHub:** the suite outgrew its 13-minute limit on this site's bigger pages. Fixed without touching a limit or a test's checks: recordings no longer film the screen (site-template #143), and the samples' sections have a showcase page of their own (`/blocks/samples`).
+- **Test owners** (simulated, not technical, 390 wide): the bakery 7 of 7 jobs, Home 7 of 7, no wrong tap. Both noticed that a day off comes down only at the next publish (Needs Grant D).
+- **Lines corrected in this file:** "Edit mode is off", the old port point (#105) and the finished phone checks; the old text is in the history file.
+- **Reviews:** code (9 findings), accessibility (4), security (7): fixed, or left by ruling: the days-off list has no heading of its own (as in the template), and `site-organization.ts` stays unused here.
+
+| Measure | Value |
+|---|---|
+| Wall-clock time | 3 hours 25 minutes, 22:46 to 02:11 UTC (#127 merged) |
+| Commits | 36 |
+| Time in checks | about 1 hour 30 minutes of machine time, side by side with the building |
+| Time waiting on CI | about 28 minutes for the last push (one group rerun on a faster machine) |

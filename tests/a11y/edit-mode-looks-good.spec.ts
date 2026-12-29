@@ -1,6 +1,6 @@
 import { registry } from "../../src/blocks/definitions";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { footerDetail, activate, assets, axeClean, changeWords as typeWords, fromChanges, headline, isTouch, JPEG, openChooser, openMore, openOwnerDemo, openScreen, openThing, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, READY, sheet, SITE, toReview, type OwnerRig } from "./edit-sheet-support";
+import { footerDetail, activate, assets, axeClean, changeWords as typeWords, fromChanges, headline, HEADLINE_CHANGED, isTouch, JPEG, openChooser, openMore, openOwnerDemo, openScreen, openThing, OTHER_PAGE, otherPageUrl, ownerSession, pageFiles, press, READY, sheet, SITE, toReview, type OwnerRig } from "./edit-sheet-support";
 
 // Edit mode build 12, "Pristine by construction": Publish first checks how the changes look. The page's own HTML is measured in two
 // hidden frames under the site's real headers, the Worker looks at the words and the outside links, and what is worth a line stands on
@@ -72,7 +72,7 @@ test("all quiet: the check, a small Looks good, the review with one button, and 
   await expect(ready.locator(".lgood")).toBeVisible();
   await expect(ready.getByText("It takes about five minutes. You can close this.")).toBeVisible();
   await expect(ready.getByText(/Measured at/)).toHaveCount(0);
-  await expect(ready.getByRole("list", { name: "What will change" })).toContainText("Headline: Fresh bread daily");
+  await expect(ready.getByRole("list", { name: "What will change" })).toContainText(`${HEADLINE_CHANGED}: Fresh bread daily`);
   await expect(ready.locator(".lfoot").getByRole("button")).toHaveText(["Publish"]);
   await expect(ready.getByRole("button", { name: "Publish" })).toBeFocused();
   // The old and new words are folded away until asked for.

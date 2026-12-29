@@ -9,10 +9,10 @@
 // On GitHub, for code, the pages of the busy owner's two copies are scanned too (scripts/busy-owner.mjs, --stage scans). On this site each
 // copy goes after one of the short shards (SIX_SHARDS), because the first one fills its job by itself.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { onGitHubForCode } from "./busy-owner/run.mjs";
+import { onGitHubForCode, scansInCheck } from "./busy-owner/run.mjs";
 import { hasSnapshot, SNAPSHOT_DIR, SNAPSHOT_PLACES } from "./site-snapshot.mjs";
 import { cleanEnv, copyFolder, makeCopy } from "./site-copy.mjs";
 
@@ -37,8 +37,25 @@ export const argsIn = (args, from, to) => args.map((arg) => (arg.startsWith(from
 /** The arguments without the shard: what is asked is whether a part has any test, in whichever shard. */
 export const withoutShard = (args) => args.filter((arg, at) => !arg.startsWith("--shard=") && arg !== "--shard" && args[at - 1] !== "--shard");
 
+/** The `n/total` a run was asked for, or undefined. */
+export function shardOf(args) {
+  const at = args.indexOf("--shard");
+  return at === -1 ? args.find((arg) => arg.startsWith("--shard="))?.slice("--shard=".length) : args[at + 1];
+}
+
+/**
+ * How many of every so many tests each shard takes, for this number of shards (tests/a11y/shards.json: measured, not guessed). Playwright
+ * gives each shard the same number of tests, and a phone's tests take longer than a computer's, so one shard ran out of the job's time
+ * while another stood still. Every test still runs in exactly one shard. A number of shards the file does not name is shared evenly.
+ */
+export function shardEnv(args, env, weights) {
+  const share = weights[shardOf(args)?.split("/")[1] ?? ""];
+  return share === undefined ? env : { ...env, PWTEST_SHARD_WEIGHTS: share.join(":") };
+}
+const WEIGHTS = JSON.parse(readFileSync(join(repo, "tests", "a11y", "shards.json"), "utf8"));
+
 const PLAYWRIGHT = ["--no-install", "playwright", "test"];
-const playwright = (cwd, args, env) => spawnSync("npx", [...PLAYWRIGHT, ...args], { cwd, env, stdio: "inherit" }).status ?? 1;
+const playwright = (cwd, args, env) => spawnSync("npx", [...PLAYWRIGHT, ...args], { cwd, env: shardEnv(args, env, WEIGHTS), stdio: "inherit" }).status ?? 1;
 
 /**
  * What Playwright's list says of a part: how many tests it has, or, when the list itself failed, `error` with what it printed. Playwright
@@ -106,18 +123,20 @@ function suite(args) {
 /**
  * Which shard scans which copy when there are six, as on this site (.github/workflows/ci.yml). The template gives the spare copy to the first
  * shard; here that one took 531 s of tests on 27 December 2026 (the six: 531, 335, 342, 488, 319 and 363 s), so the short fifth has it.
+ * On a slow machine the busy copy takes about 320 s and the spare one 142 s, so shards.json gives those two shards fewer tests (measured on
+ * 29 December 2026: each of the six then has about 640 s of work, where the second had over 800 and ran out of time three times).
  */
 export const SIX_SHARDS = { spare: 5, busy: 2 };
 
 /**
  * Which of the busy owner's two copies this run scans afterwards: none unless it is on GitHub, for code (never an owner's own publish)
  * and the whole suite was asked for. One copy a shard: with both in the first, the template's took 13 min 54 s of the job's 15. A run with no
- * shard, or a suite of one shard, scans both. They run in this job because it is the one with a browser.
+ * shard, or a suite of one shard, scans both. They run in this job because it is the one with a browser. A suite with too few shards for that scans none here: the `check` job does
+ * (`scansInCheck`), which this site's six shards do not.
  */
-export function copiesToScan(args, env) {
-  if (!onGitHubForCode(env) || env.A11Y_GROUP || choosesTests(args)) return [];
-  const at = args.indexOf("--shard");
-  const shard = at === -1 ? args.find((arg) => arg.startsWith("--shard="))?.slice("--shard=".length) : args[at + 1];
+export function copiesToScan(args, env, inCheck = scansInCheck()) {
+  if (inCheck || !onGitHubForCode(env) || env.A11Y_GROUP || choosesTests(args)) return [];
+  const shard = shardOf(args);
   if (shard === undefined || shard === "1/1") return ["busy", "spare"];
   const [current, total] = shard.split("/").map(Number);
   const { spare, busy } = total === 6 ? SIX_SHARDS : { spare: 1, busy: 2 };

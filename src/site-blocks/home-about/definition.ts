@@ -28,9 +28,9 @@ export const homeAboutDefinition = defineBlock({
     },
   },
   variants: [
-    { name: "default", description: "The portraits on the left, words on the right (portraits first on phones).", holds: { portraits: { max: 2 } } },
+    { name: "default", looks: "the photos on the left", onPhone: "they come above the words", description: "The portraits on the left, words on the right (portraits first on phones).", holds: { portraits: { max: 2 } } },
     {
-      name: "three-or-four",
+      name: "three-or-four", looks: "room for four photos", onPhone: "they come above the words",
       description: "Three or four portraits, every second one a little lower, with the words beside them on a wide screen and under them on a smaller one.",
       holds: { portraits: { min: 3 } },
     },
