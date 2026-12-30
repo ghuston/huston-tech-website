@@ -94,12 +94,12 @@ Part of an autonomous run over four repos, in the cloud. The main session planne
 - **Faults you met, and their causes:** "The assistant could not be reached" was a request the AI service refuses (too many strict tools); lost saves were the Free plan's 10 milliseconds; "this section holds 2 photos" was a design with no bigger brother: now there is one.
 - **Test owners:** the last round, three people on the finished chat, did every job with no hard dead end; the nine faults they found are fixed (the template's #167).
 - **Then the last small editor fixes** (#153, the template's #169): **Undo** says in plain words what it did, a button you add looks like a real one at once, and you can hide or bring back a part of a page by typing its name. It also fixed the two small faults the chat port found. Visitors see no change.
-- **Then "See it as visitors will"** (the template's #171; Grant said yes on 29 December): with changes waiting, a button shows the page without the editor, before Publish. On your sample pages too.
+- **Then "See it as visitors will"** (#155, the template's #171; Grant said yes on 29 December): with changes waiting, a button shows the page without the editor, before Publish. On your sample pages too.
 - **Held by you:** the jewelry site and Dylan's site take this later.
 
 | Measure | Value |
 |---|---|
 | Wall-clock time | 06:30 UTC 27 December to 29 December, with stops for usage limits |
-| Pull requests | 15 merged here (#138 to #152), then #153 and #154 (a browser test that could fail by bad luck on a slow machine, and with it one of your own changes) |
+| Pull requests | 15 merged here (#138 to #152), then #153 and #154 (a browser test that could fail by bad luck on a slow machine, and with it one of your own changes), then #155 |
 | Time in checks | a full `npm run check` about 7 minutes and the browser suite about 30, before each pull request, side by side with the building; for #153 the full check, and 8 minutes of the editor's specs |
 | Time waiting on CI | 9 to 45 minutes from open to merge; #140 waited a night for your four steps |
