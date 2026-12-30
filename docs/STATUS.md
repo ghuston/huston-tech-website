@@ -94,7 +94,7 @@ Part of an autonomous run over four repos, in the cloud. The main session planne
 - **Faults you met, and their causes:** "The assistant could not be reached" was a request the AI service refuses (too many strict tools); lost saves were the Free plan's 10 milliseconds; "this section holds 2 photos" was a design with no bigger brother: now there is one.
 - **Test owners:** the last round, three people on the finished chat, did every job with no hard dead end; the nine faults they found are fixed (the template's #167).
 - **Then the last small editor fixes** (#153, the template's #169): **Undo** says in plain words what it did, a button you add looks like a real one at once, and you can hide or bring back a part of a page by typing its name. It also fixed the two small faults the chat port found. Visitors see no change.
-- **Then "See it as visitors will"** (#155, the template's #171; Grant said yes on 29 December): with changes waiting, a button shows the page without the editor, before Publish. On your sample pages too.
+- **Then "See it as visitors will"** (#155, the template's #171; Grant said yes on 29 December): with changes waiting, a button shows the page without the editor, before Publish. On your sample pages too. The editor also draws Home, How I work and Past work at their real height now: it had drawn some parts too tall (the template's #172).
 - **Held by you:** the jewelry site and Dylan's site take this later.
 
 | Measure | Value |
