@@ -85,3 +85,11 @@ say that two designs look the same on a phone; ask case T22 (the small model hid
 `docs/proposals/a11y-shards/ci.yml.proposed` (five browser shards; three are tight on a slow GitHub machine).
 
 Then the end of the run: `docs/STATUS.md` in all four repos and one summary for Grant.
+
+## Added after the run (Grant's message of 29 December; finished 30 December, 02:33 UTC)
+
+- **See it as visitors will**: the template's 171, and 172 (a site's own spacing drawn right in the editor); live on
+  hustonlogic.com in its 155 (Workers Build success 02:32 UTC). 155 also shares the six browser shards evenly again.
+- The jewelry site's stuck-payment alert is sent from its own address: its 33, merged by Grant and live.
+- The film's music stays. Nothing is open from this run. Still on hold, at Grant's word: build 13's later parts for the
+  jewelry site and Structural Integrity Engineering.
