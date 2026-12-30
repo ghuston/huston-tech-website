@@ -125,6 +125,8 @@ function suite(args) {
  * shard; here that one took 531 s of tests on 27 December 2026 (the six: 531, 335, 342, 488, 319 and 363 s), so the short fifth has it.
  * On a slow machine the busy copy takes about 320 s and the spare one 142 s, so shards.json gives those two shards fewer tests (measured on
  * 29 December 2026: each of the six then has about 640 s of work, where the second had over 800 and ran out of time three times).
+ * Measured again on 30 December 2026, when new specs had moved 50 more tests into the fifth and its scans ran out of time: each now has
+ * 505 to 534 s on a usual machine, scans included. New specs move the borders, so measure again when one shard runs far longer than the rest.
  */
 export const SIX_SHARDS = { spare: 5, busy: 2 };
 

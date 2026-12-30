@@ -16,6 +16,7 @@ const EDITOR_WORDS = new Set([
   "Section", "Catalog", "Make this bigger", "Top of every page", "Bottom of every page", "Part of the design", "Switch page", "New", "Files", "Style", "Business", "How it looks", "Go to this page", "Send to a person", "Item in this list", "Phone, email and address", "Social media links", "Towns and areas you serve", "How your site sounds", "Make the page", "Logo",
   "Change its name in the menu", "Name in the menu", "Add a part to this page",
   "A day off or different hours", "Same as the day above", "Closed", "Open different hours", "Closed or different hours", "Save", "Change", "Take it down", "Show until",
+  "See it as visitors will", "Back to editing",
 ]);
 /** Buttons that carry a word of the list, or the owner's own words. */
 const PATTERNS = [/^Menu link: \S/, /^Where it goes: \S/, /^(?:Add an? |New |Take out this )(.+)$/, /^(.+) \u201c.+\u201d$/, /^This card's link$/, /^Need more \S.*\?$/];
